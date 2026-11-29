@@ -1,4 +1,8 @@
-# Nine defects to report to CDC — CDSi 4.65-508
+# Nine defects to report to CDC — CDSi 4.66-508
+
+Found on 4.65-508. All nine were checked again on 2026-11-28 against 4.66-508
+(published 2026-10-09), in its Excel and its XML, and all nine are still there.
+Its release notes mention none of them.
 
 Found while running cicada against the published test cases. Three are defects in
 the **supporting data**, one is a defective **test expectation**, one is an
@@ -8,7 +12,7 @@ than the data it is tested against.
  Each was
 checked in the published **Excel** supporting data — the authoritative form, and
 the one cicada's generator builds from — and cross-checked against the XML and
-the 4.64 release, so none is new to this version.
+the 4.64 release, so none is new to 4.65.
 
 ---
 
@@ -225,7 +229,7 @@ also included is arbitrary once the indication guarantees pregnancy.
 or pregnancy-capability condition rather than an administrative-sex one
 (Dufendach KR et al., *Pediatrics* 2024;154(4):e2024068509).
 
-This is the only one of the eleven gender-gated series in 4.65-508 whose
+This is the only one of the eleven gender-gated series in 4.66-508 (as in 4.65-508) whose
 indication is the qualifying state itself. The other ten are HPV, gated on age
 or immunocompromise, and are duplicated male and non-male pairs with identical
 doses, ages and intervals, where the gate routes rather than excludes.
@@ -259,11 +263,16 @@ Found by expanding SNOMED with a text filter on "meningococcal", which returns
 
 ---
 
-## 9. Eighteen SNOMED coded values in the schedule supporting data are inactive concepts
+## 9. Nineteen SNOMED coded values in the schedule supporting data are inactive concepts
 
 **Where:** the SNOMED `codedValue`s of the CDSi observations in the schedule
-supporting data. Of the 275 SNOMED coded values CDC publishes, 20 (18 distinct
-concepts, on 18 observations) are inactive in SNOMED CT. Checked on 2026-09-07 with
+supporting data. Of the 277 SNOMED coded values CDC publishes in 4.66-508, 21 (19 distinct
+concepts, on 19 observations) are inactive in SNOMED CT. The two values 4.66
+added (observations 281 and 285) are active. The nineteenth inactive concept,
+End-stage renal disease, went inactive after the first check: active in the
+International 2025-02-01 release checked on 2026-09-07, inactive in
+tx.fhir.org's International 2026-07-01 on 2026-11-28, and dated 2026-06-01 by
+Ontoserver. First checked on 2026-09-07 with
 `CodeSystem/$lookup` and the `inactive` property on tx.fhir.org (International
 2025-02-01; US edition 2025-09-01 for the two US-extension concepts) and on CSIRO's
 Ontoserver (International 2026-01-01, which also gives the inactivation date). A
@@ -290,6 +299,7 @@ same query, so the flag distinguishes.
 | `77358003` | Congenital leukocyte adherence deficiency [disorder] | 153 Phagocytic function - Leukocyte adhesion defect, and myeloperoxidase deficiency | 2021-11-30 |
 | `91930004` | Allergy to eggs [disorder] | 101 Allergic reaction to egg protein | 2020-07-31 |
 | `233997009` | Dissection of distal aorta [disorder] | 254 Chronic cardiovascular disease | International 2025-02-01 |
+| `46177005` | End stage renal disease [disorder] | 114 End stage renal disease | 2026-06-01 |
 
 The two US-extension concepts (HPV and zoster vaccine reactions) are reported
 inactive by tx.fhir.org's US edition 2025-09-01, where their preferred term has
@@ -299,7 +309,7 @@ release is where they changed.
 
 **Why it matters clinically.** A record coded today carries the concept that
 replaced the inactive one, and a conformant engine matching CDC's coded values
-matches nothing. For ten of the 18 observations CDC also lists an active SNOMED
+matches nothing. For eleven of the 19 observations CDC also lists an active SNOMED
 concept, so a modern record can still reach the observation by another code.
 **Eight observations have no active SNOMED concept at all:**
 
