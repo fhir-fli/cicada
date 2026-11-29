@@ -94,7 +94,12 @@ forecast was on screen 1.63-1.81 s after the second load began before (six
 runs), 1.48-1.62 s after (three runs). The second part had always arrived
 before the token did. Of the rest, Epic's token takes about 0.75 s and its
 seven chart reads about 0.6 s.
-A launch from Epic's own launcher has not been timed for this page yet.
+Two launches from Epic's own launcher (the sandbox's LaunchPad, one patient
+with 7 conditions and 18 lab results) on 2026-11-22: the forecast was on
+screen 3.97 s and 4.01 s after the launch link opened, with no login screen.
+In the second, Epic's steps took 3.63 s (configuration 0.17 s, authorize
+1.04 s, token 0.73 s, chart reads 1.69 s, the condition read alone 1.22 s)
+and cicada's own work about 0.38 s (engine 86 ms).
 
 ## Changes cicada needs before a health system can use it
 
