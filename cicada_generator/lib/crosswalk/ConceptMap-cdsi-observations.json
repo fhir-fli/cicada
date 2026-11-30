@@ -18525,18 +18525,6 @@
      ]
     },
     {
-     "code": "D84.822",
-     "display": "Immunodeficiency due to external causes",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
      "code": "D84.9",
      "display": "Immunodeficiency, unspecified",
      "target": [
@@ -21597,6 +21585,18 @@
      ]
     },
     {
+     "code": "F64.0",
+     "display": "Transsexualism",
+     "target": [
+      {
+       "code": "075",
+       "display": "Transgender person",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 27 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-11-29: gender incongruence with sex recorded at birth is what transgender means; sufficient, not necessary)"
+      }
+     ]
+    },
+    {
      "code": "F99",
      "display": "Mental disorder, not otherwise specified",
      "target": [
@@ -23123,18 +23123,6 @@
        "display": "HIV Infection",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "H60.519",
-     "display": "Acute actinic otitis externa, unspecified ear",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
       }
      ]
     },
@@ -32967,182 +32955,14 @@
      ]
     },
     {
-     "code": "L55.0",
-     "display": "Sunburn of first degree",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
-     "code": "L55.1",
-     "display": "Sunburn of second degree",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
-     "code": "L55.2",
-     "display": "Sunburn of third degree",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
-     "code": "L56.1",
-     "display": "Drug photoallergic response",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
-     "code": "L56.3",
-     "display": "Solar urticaria",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
-     "code": "L56.4",
-     "display": "Polymorphous light eruption",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 10 of 10 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
-     "code": "L56.5",
-     "display": "Disseminated superficial actinic porokeratosis (DSAP)",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
-     "code": "L56.9",
-     "display": "Acute skin change due to ultraviolet radiation, unspecified",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
-     "code": "L57.1",
-     "display": "Actinic reticuloid",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
-     "code": "L57.2",
-     "display": "Cutis rhomboidalis nuchae",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
-     "code": "L57.5",
-     "display": "Actinic granuloma",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
-     "code": "L57.9",
-     "display": "Skin changes due to chronic exposure to nonionizing radiation, unspecified",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
      "code": "L58.0",
      "display": "Acute radiodermatitis",
      "target": [
       {
        "code": "159",
        "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
-     "code": "L58.1",
-     "display": "Chronic radiodermatitis",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
-     "code": "L58.9",
-     "display": "Radiodermatitis, unspecified",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. awaiting review"
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-11-29: acute radiodermatitis falls within 90 days of radiotherapy, inside ACIP's window (therapy current or within about 3 months))"
       }
      ]
     },
@@ -35135,30 +34955,6 @@
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "N52.35",
-     "display": "Erectile dysfunction following radiation therapy",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 2 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
-     "code": "N52.36",
-     "display": "Erectile dysfunction following interstitial seed therapy",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
       }
      ]
     },
@@ -40023,6 +39819,18 @@
      ]
     },
     {
+     "code": "T66.XXXA",
+     "display": "Radiation sickness, unspecified, initial encounter",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 30 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-11-29: acute radiation sickness, initial encounter: exposure is recent, almost always radiotherapy in a clinic (lower confidence))"
+      }
+     ]
+    },
+    {
      "code": "T74.21XA",
      "display": "Adult sexual abuse, confirmed, initial encounter",
      "target": [
@@ -41501,30 +41309,6 @@
        "display": "Transplantation",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 5 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: whole-organ or unspecified transplant (borderline-yes))"
-      }
-     ]
-    },
-    {
-     "code": "Y84.2",
-     "display": "Radiological procedure and radiotherapy as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 57 of 83 SNOMED concepts mapped here are this observation. awaiting review"
-      }
-     ]
-    },
-    {
-     "code": "Y93.G3",
-     "display": "Activity, cooking and baking",
-     "target": [
-      {
-       "code": "159",
-       "display": "Radiation therapy",
-       "equivalence": "narrower",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
       }
      ]
     },

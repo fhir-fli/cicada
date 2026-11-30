@@ -5865,6 +5865,10 @@
             "display": "Other psychoactive substance use, unspecified with unspecified psychoactive substance-induced disorder"
           },
           {
+            "code": "F64.0",
+            "display": "Transsexualism"
+          },
+          {
             "code": "F99",
             "display": "Mental disorder, not otherwise specified"
           },
@@ -9193,6 +9197,10 @@
             "display": "Alcohol-induced chronic pancreatitis"
           },
           {
+            "code": "L58.0",
+            "display": "Acute radiodermatitis"
+          },
+          {
             "code": "L97.501",
             "display": "Non-pressure chronic ulcer of other part of unspecified foot limited to breakdown of skin"
           },
@@ -11403,6 +11411,10 @@
           {
             "code": "T63.484S",
             "display": "Toxic effect of venom of other arthropod, undetermined, sequela"
+          },
+          {
+            "code": "T66.XXXA",
+            "display": "Radiation sickness, unspecified, initial encounter"
           },
           {
             "code": "T74.21XA",
