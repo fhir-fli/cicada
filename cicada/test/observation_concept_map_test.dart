@@ -476,6 +476,28 @@ void main() {
     expect(_codes(_icd10, 'L55.0'), isNot(contains('159')));
   });
 
+  // OpenEvidence, 2026-11-29 (CROSSWALK-REVIEW.tsv 'decided by').
+  group('OpenEvidence rulings, 2026-11-29', () {
+    test('transsexualism is 075', () {
+      expect(_codes(_icd10, 'F64.0'), contains('075'));
+    });
+
+    // ACIP's radiation rules cover therapy current or within about 3 months.
+    test('acute radiodermatitis is 159, chronic is not', () {
+      expect(_codes(_icd10, 'L58.0'), contains('159'));
+      expect(_codes(_icd10, 'L58.1'), isNot(contains('159')));
+    });
+
+    // Names no product and no severity.
+    test(
+      'a reaction to any varicella-zoster vaccine is neither 100 nor 172',
+      () {
+        expect(_codes(_snomed, '1303852006'), isNot(contains('100')));
+        expect(_codes(_snomed, '1303852006'), isNot(contains('172')));
+      },
+    );
+  });
+
   test('a code the map does not hold asserts nothing', () {
     expect(_codes(_icd10, 'S52.501A'), isEmpty);
     expect(_codes('http://example.org/unknown', '160'), isEmpty);
