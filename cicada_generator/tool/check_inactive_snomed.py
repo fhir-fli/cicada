@@ -10,7 +10,15 @@ Excel parse), asks tx.fhir.org `CodeSystem/$lookup` with the `inactive` and
 edition 731000124108 when International does not have the concept), and writes
 cicada_generator/results/inactive_snomed.tsv one row per code as it goes. The
 instrument is checked first: a known-active concept must read inactive=false.
-Behind CDC-REPORT.md finding 10.
+Behind CDC-REPORT.md finding 9.
+
+For every inactive code it then asks CSIRO's Ontoserver for SNOMED's historical
+associations (the implicit ConceptMaps http://snomed.info/sct?fhir_cm=<refset>
+for REPLACED BY, SAME AS, POSSIBLY EQUIVALENT TO and ALTERNATIVE; tx.fhir.org
+exposes none of them through $lookup) and writes
+cicada_generator/results/snomed_history.tsv, read by snomed_history.py. That
+instrument is checked too: 255409004 Pregnant woman must be REPLACED BY
+77386006 (it is in UMLS 2025AB and on Ontoserver, 2026-11-29).
 """
 import json
 import pathlib
@@ -21,6 +29,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 DATA = ROOT / "cicada_generator" / "lib" / "generated_files" / "schedule_supporting_data.json"
 OUT = ROOT / "cicada_generator" / "results" / "inactive_snomed.tsv"
 TX = "https://tx.fhir.org/r4"
+ONTO = "https://r4.ontoserver.csiro.au/fhir"
+HISTORY = ROOT / "cicada_generator" / "results" / "snomed_history.tsv"
+POLICY = ROOT / "cicada_generator" / "lib" / "crosswalk" / "observation_map_policy.json"
+TARGETS = ROOT / "cicada_generator" / "results" / "snomed_policy_targets.tsv"
+REFSETS = {"900000000000526001": "replaced_by", "900000000000527005": "same_as",
+           "900000000000523009": "possibly_equivalent_to", "900000000000530003": "alternative"}
 US = "http://snomed.info/sct/731000124108"
 
 
@@ -46,6 +60,27 @@ def lookup(code, version=None):
                 "valueBoolean", parts.get("value", {}).get("valueString"))
     return {"inactive": props.get("inactive"), "effectiveTime": props.get("effectiveTime"),
             "display": display, "version": ver.split("/")[-1]}
+
+
+def history(code, refset):
+    """[(target code, display, source)] for one historical association refset, or None on failure."""
+    url = (f"{ONTO}/ConceptMap/$translate?url=http://snomed.info/sct?fhir_cm={refset}"
+           f"&system=http://snomed.info/sct&code={code}")
+    raw = subprocess.run(["curl", "-s", url, "-H", "Accept: application/fhir+json"],
+                         capture_output=True, text=True).stdout
+    try:
+        j = json.loads(raw)
+    except json.JSONDecodeError:
+        return None
+    if j.get("resourceType") != "Parameters":
+        return None
+    out = []
+    for p in j["parameter"]:
+        if p["name"] == "match":
+            parts = {q["name"]: q for q in p["part"]}
+            coding = parts.get("concept", {}).get("valueCoding", {})
+            out.append((coding.get("code"), coding.get("display", ""), parts.get("source", {}).get("valueUri", "")))
+    return out
 
 
 control = lookup("73211009")
@@ -89,3 +124,40 @@ print(f"{len(no_active)} observations with no active SNOMED concept:", flush=Tru
 for n in no_active:
     print("  ", n, flush=True)
 print(OUT, flush=True)
+
+known = history("255409004", "900000000000526001")
+if not known or "77386006" not in [t for t, _, _ in known]:
+    sys.exit(f"instrument check failed: 255409004 should be REPLACED BY 77386006, got {known}")
+with open(OUT, encoding="utf-8") as f:
+    inactive = sorted({line.split("\t")[2] for line in f if line.split("\t")[6:7] == ["True"]})
+with open(HISTORY, "w") as out:
+    out.write("code\tassociation\ttarget\ttarget_display\tsource\n")
+    out.flush()
+    for code in inactive:
+        for refset, rela in REFSETS.items():
+            found = history(code, refset)
+            if found is None:
+                sys.exit(f"Ontoserver did not answer for {code} {rela}; nothing is written past this point")
+            for target, display, source in found:
+                out.write(f"{code}\t{rela}\t{target}\t{display}\t{source}\n")
+                out.flush()
+                print(code, rela, target, display, flush=True)
+print(HISTORY, flush=True)
+
+# The codes observation_map_policy.json retired_snomed puts in a retired
+# code's place must themselves be current: look each one up the same way.
+policy = json.load(open(POLICY, encoding="utf-8")).get("retired_snomed", {})
+targets = sorted({u for k, v in policy.items() if not k.startswith("_") for u in v["use"]})
+with open(TARGETS, "w") as out:
+    out.write("code\tedition\tversion\tinactive\tpreferred_term\n")
+    out.flush()
+    for code in targets:
+        r, edition = lookup(code), "International"
+        if r is None:
+            r, edition = lookup(code, US), "US"
+        if r is None:
+            r, edition = {"inactive": None, "version": "", "display": "NOT FOUND"}, "none"
+        out.write(f"{code}\t{edition}\t{r['version']}\t{r['inactive']}\t{r['display']}\n")
+        out.flush()
+        print("target", code, edition, "inactive=" + str(r["inactive"]), r["display"], flush=True)
+print(TARGETS, flush=True)

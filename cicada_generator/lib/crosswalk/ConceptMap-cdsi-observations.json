@@ -18525,6 +18525,18 @@
      ]
     },
     {
+     "code": "D84.822",
+     "display": "Immunodeficiency due to external causes",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
      "code": "D84.9",
      "display": "Immunodeficiency, unspecified",
      "target": [
@@ -23115,6 +23127,18 @@
      ]
     },
     {
+     "code": "H60.519",
+     "display": "Acute actinic otitis externa, unspecified ear",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
      "code": "I05.0",
      "display": "Rheumatic mitral stenosis",
      "target": [
@@ -23536,7 +23560,7 @@
        "code": "114",
        "display": "End stage renal disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 7 of 11 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: stage 5 CKD or ESRD)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 10 of 11 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: stage 5 CKD or ESRD)"
       },
       {
        "code": "161",
@@ -23603,6 +23627,12 @@
        "display": "Chronic heart disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 3 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: hypertensive heart disease is cardiac involvement beyond isolated hypertension (OpenEvidence: borderline-yes))"
+      },
+      {
+       "code": "114",
+       "display": "End stage renal disease",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 3 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-11-29)"
       },
       {
        "code": "161",
@@ -32937,6 +32967,186 @@
      ]
     },
     {
+     "code": "L55.0",
+     "display": "Sunburn of first degree",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
+     "code": "L55.1",
+     "display": "Sunburn of second degree",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
+     "code": "L55.2",
+     "display": "Sunburn of third degree",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
+     "code": "L56.1",
+     "display": "Drug photoallergic response",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
+     "code": "L56.3",
+     "display": "Solar urticaria",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
+     "code": "L56.4",
+     "display": "Polymorphous light eruption",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 10 of 10 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
+     "code": "L56.5",
+     "display": "Disseminated superficial actinic porokeratosis (DSAP)",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
+     "code": "L56.9",
+     "display": "Acute skin change due to ultraviolet radiation, unspecified",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
+     "code": "L57.1",
+     "display": "Actinic reticuloid",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
+     "code": "L57.2",
+     "display": "Cutis rhomboidalis nuchae",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
+     "code": "L57.5",
+     "display": "Actinic granuloma",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
+     "code": "L57.9",
+     "display": "Skin changes due to chronic exposure to nonionizing radiation, unspecified",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
+     "code": "L58.0",
+     "display": "Acute radiodermatitis",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
+     "code": "L58.1",
+     "display": "Chronic radiodermatitis",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
+     "code": "L58.9",
+     "display": "Radiodermatitis, unspecified",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
      "code": "L97.501",
      "display": "Non-pressure chronic ulcer of other part of unspecified foot limited to breakdown of skin",
      "target": [
@@ -34795,6 +35005,12 @@
      "display": "Chronic kidney disease, stage 5",
      "target": [
       {
+       "code": "114",
+       "display": "End stage renal disease",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 15 of 15 SNOMED concepts mapped here are this observation. every one is"
+      },
+      {
        "code": "161",
        "display": "Chronic kidney disease",
        "equivalence": "wider",
@@ -34919,6 +35135,30 @@
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "N52.35",
+     "display": "Erectile dysfunction following radiation therapy",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 2 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
+     "code": "N52.36",
+     "display": "Erectile dysfunction following interstitial seed therapy",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
       }
      ]
     },
@@ -37871,6 +38111,18 @@
        "display": "Down syndrome",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 13 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+      }
+     ]
+    },
+    {
+     "code": "Q93.81",
+     "display": "Velo-cardio-facial syndrome",
+     "target": [
+      {
+       "code": "148",
+       "display": "T-lymphocyte [cell-mediated and humoral] - Partial defects",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -41253,6 +41505,30 @@
      ]
     },
     {
+     "code": "Y84.2",
+     "display": "Radiological procedure and radiotherapy as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 57 of 83 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
+     "code": "Y93.G3",
+     "display": "Activity, cooking and baking",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "narrower",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. awaiting review"
+      }
+     ]
+    },
+    {
      "code": "Z04.81",
      "display": "Encounter for examination and observation of victim following forced sexual exploitation",
      "target": [
@@ -42106,7 +42382,7 @@
        "code": "104",
        "display": "Allergic reaction to latex",
        "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -42370,7 +42646,7 @@
        "code": "114",
        "display": "End stage renal disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 14 of 30 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 15 of 30 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
       },
       {
        "code": "161",
@@ -44037,6 +44313,30 @@
    "target": "http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes",
    "element": [
     {
+     "code": "1003755004",
+     "display": "Allergy to latex",
+     "target": [
+      {
+       "code": "104",
+       "display": "Allergic reaction to latex",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 300916003, retired in SNOMED CT (policy: Latex allergy: POSSIBLY EQUIVALENT TO 'Allergy to Hevea brasiliensis latex protein', the same allergy (natural rubber latex is Hevea latex). Claude, confident.)."
+      }
+     ]
+    },
+    {
+     "code": "1003758002",
+     "display": "Anaphylaxis caused by Hevea brasiliensis latex protein",
+     "target": [
+      {
+       "code": "104",
+       "display": "Allergic reaction to latex",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 441593005, retired in SNOMED CT (policy: Anaphylaxis due to latex: POSSIBLY EQUIVALENT TO 'Anaphylaxis caused by Hevea brasiliensis latex protein', the same reaction. Claude, confident.)."
+      }
+     ]
+    },
+    {
      "code": "102874004",
      "display": "Possible pregnancy [finding]",
      "target": [
@@ -44163,6 +44463,18 @@
      ]
     },
     {
+     "code": "1187233008",
+     "display": "Leucocyte adhesion deficiency",
+     "target": [
+      {
+       "code": "153",
+       "display": "Phagocytic function - Leukocyte adhesion defect, and myeloperoxidase deficiency",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 77358003, retired in SNOMED CT (SNOMED CT historical association replaced_by)."
+      }
+     ]
+    },
+    {
      "code": "12271241000119109",
      "display": "Transgender identify [finding]",
      "target": [
@@ -44207,6 +44519,18 @@
        "display": "Immunoglobulin deficiency",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "1269353008",
+     "display": "Hypersensitivity to gentamicin",
+     "target": [
+      {
+       "code": "106",
+       "display": "Severe allergic reaction to gentamicin",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 419522004, retired in SNOMED CT (policy: Gentamycin sensitivity: POSSIBLY EQUIVALENT TO 'Allergy to gentamicin' (already a CDC code for 106) and 'Hypersensitivity to gentamicin'. CDC's own codes for 106 already include the broader 420094007 Gentamicin adverse reaction. Claude, confident.)."
       }
      ]
     },
@@ -44283,6 +44607,18 @@
      ]
     },
     {
+     "code": "1287742003",
+     "display": "Radiotherapy",
+     "target": [
+      {
+       "code": "159",
+       "display": "Radiation therapy",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 53438000, retired in SNOMED CT (policy: Radiation therapy procedure or service: POSSIBLY EQUIVALENT TO 'Radiotherapy' (the other two targets are retired grouping concepts). Claude, confident.)."
+      }
+     ]
+    },
+    {
      "code": "1303726005",
      "display": "Dissection of infrarenal aorta [disorder]",
      "target": [
@@ -44291,6 +44627,78 @@
        "display": "Chronic cardiovascular disease",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "1303851004",
+     "display": "Adverse reaction to component of vaccine product containing Human papillomavirus antigen (disorder)",
+     "target": [
+      {
+       "code": "090",
+       "display": "Severe allergic reaction after previous dose of HPV",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 429311000124103, retired in SNOMED CT (SNOMED CT historical association same_as)."
+      }
+     ]
+    },
+    {
+     "code": "1332082008",
+     "display": "Transgender female",
+     "target": [
+      {
+       "code": "075",
+       "display": "Transgender person",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 12271241000119109, retired in SNOMED CT (policy: Transgender identify (finding). SNOMED's only associations are POSSIBLY EQUIVALENT TO 'Identifies as female/male/nonbinary gender' and 'Gender dysphoria', none of which means transgender. Taken instead: the current concepts 'Identifies as transgender', 'Transgender female', 'Transgender male', found by text search 'transgender' on Ontoserver 2026-11-29. Claude, confident.)."
+      }
+     ]
+    },
+    {
+     "code": "1332083003",
+     "display": "Transgender male",
+     "target": [
+      {
+       "code": "075",
+       "display": "Transgender person",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 12271241000119109, retired in SNOMED CT (policy: Transgender identify (finding). SNOMED's only associations are POSSIBLY EQUIVALENT TO 'Identifies as female/male/nonbinary gender' and 'Gender dysphoria', none of which means transgender. Taken instead: the current concepts 'Identifies as transgender', 'Transgender female', 'Transgender male', found by text search 'transgender' on Ontoserver 2026-11-29. Claude, confident.)."
+      }
+     ]
+    },
+    {
+     "code": "1344840006",
+     "display": "Type III dissection of descending aorta",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 233997009, retired in SNOMED CT (policy: Dissection of distal aorta: SNOMED's POSSIBLY EQUIVALENT TO targets are the four type B / type III descending aortic dissections, which is what a distal aortic dissection is. 254 includes chronic arterial and aortic disease (OpenEvidence 2026-10-21). Claude, confident.)."
+      }
+     ]
+    },
+    {
+     "code": "1344841005",
+     "display": "Type B dissection of descending aorta",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 233997009, retired in SNOMED CT (policy: Dissection of distal aorta: SNOMED's POSSIBLY EQUIVALENT TO targets are the four type B / type III descending aortic dissections, which is what a distal aortic dissection is. 254 includes chronic arterial and aortic disease (OpenEvidence 2026-10-21). Claude, confident.)."
+      }
+     ]
+    },
+    {
+     "code": "1344842003",
+     "display": "Type IIIb dissection of descending aorta",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 233997009, retired in SNOMED CT (policy: Dissection of distal aorta: SNOMED's POSSIBLY EQUIVALENT TO targets are the four type B / type III descending aortic dissections, which is what a distal aortic dissection is. 254 includes chronic arterial and aortic disease (OpenEvidence 2026-10-21). Claude, confident.)."
       }
      ]
     },
@@ -44325,6 +44733,18 @@
      ]
     },
     {
+     "code": "1384187000",
+     "display": "Identifies as transgender",
+     "target": [
+      {
+       "code": "075",
+       "display": "Transgender person",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 12271241000119109, retired in SNOMED CT (policy: Transgender identify (finding). SNOMED's only associations are POSSIBLY EQUIVALENT TO 'Identifies as female/male/nonbinary gender' and 'Gender dysphoria', none of which means transgender. Taken instead: the current concepts 'Identifies as transgender', 'Transgender female', 'Transgender male', found by text search 'transgender' on Ontoserver 2026-11-29. Claude, confident.)."
+      }
+     ]
+    },
+    {
      "code": "145101000119102",
      "display": "Intravenous cocaine abuse [disorder]",
      "target": [
@@ -44333,6 +44753,18 @@
        "display": "Illicit injection drug use",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "146799005",
+     "display": "Possible pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 102874004, retired in SNOMED CT (SNOMED CT historical association replaced_by, same_as)."
       }
      ]
     },
@@ -46083,6 +46515,18 @@
      ]
     },
     {
+     "code": "41444002",
+     "display": "Invagination",
+     "target": [
+      {
+       "code": "028",
+       "display": "Intussusception",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 35327006, retired in SNOMED CT (SNOMED CT historical association same_as)."
+      }
+     ]
+    },
+    {
      "code": "414915002",
      "display": "Obese [finding]",
      "target": [
@@ -46253,6 +46697,18 @@
        "display": "Cochlear implants",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "433146000",
+     "display": "Chronic kidney disease stage 5",
+     "target": [
+      {
+       "code": "114",
+       "display": "End stage renal disease",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 46177005, retired in SNOMED CT (SNOMED CT historical association replaced_by)."
       }
      ]
     },
@@ -46577,6 +47033,18 @@
        "display": "Tuberculosis",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "56890008",
+     "display": "Victim of sexual aggression",
+     "target": [
+      {
+       "code": "169",
+       "display": "History of sexual abuse or assault",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 422608009, retired in SNOMED CT (policy: Sexual assault (finding): POSSIBLY EQUIVALENT TO 'Sexual assault' (already a CDC code for 169) and 'Victim of sexual aggression'. The third target, 786919007 'Sexually assaultive behaviour', describes the person committing it, not a history of being assaulted, and is left out. Claude, confident.)."
       }
      ]
     },
@@ -46923,6 +47391,24 @@
      ]
     },
     {
+     "code": "767263007",
+     "display": "22q11.2 deletion syndrome",
+     "target": [
+      {
+       "code": "147",
+       "display": "T-lymphocyte [cell-mediated and humoral] - Complete defects",
+       "equivalence": "narrower",
+       "comment": "Replaces CDC code 77128003, retired in SNOMED CT (SNOMED CT historical association replaced_by). OpenEvidence 2026-10-21: DiGeorge sequence spans the immunologic spectrum; complete DiGeorge (congenital athymia, 1-2%) needs immunologic evidence the code does not carry. The code is a partial defect (148) only."
+      },
+      {
+       "code": "148",
+       "display": "T-lymphocyte [cell-mediated and humoral] - Partial defects",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 77128003, retired in SNOMED CT (SNOMED CT historical association replaced_by)."
+      }
+     ]
+    },
+    {
      "code": "77128003",
      "display": "DiGeorge sequence [disorder]",
      "target": [
@@ -47001,6 +47487,30 @@
      ]
     },
     {
+     "code": "796936501000119105",
+     "display": "Type IIIa dissection of descending thoracic aorta",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 233997009, retired in SNOMED CT (policy: Dissection of distal aorta: SNOMED's POSSIBLY EQUIVALENT TO targets are the four type B / type III descending aortic dissections, which is what a distal aortic dissection is. 254 includes chronic arterial and aortic disease (OpenEvidence 2026-10-21). Claude, confident.)."
+      }
+     ]
+    },
+    {
+     "code": "801201000124105",
+     "display": "Adverse reaction to component of vaccine product containing only Human alphaherpesvirus 3 recombinant surface glycoprotein E antigen (disorder)",
+     "target": [
+      {
+       "code": "172",
+       "display": "Severe allergic reaction after previous dose of recombinant zoster",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 451291000124104, retired in SNOMED CT (SNOMED CT historical association replaced_by)."
+      }
+     ]
+    },
+    {
      "code": "80141007",
      "display": "hemoglobinopathy [disorder]",
      "target": [
@@ -47075,6 +47585,18 @@
        "display": "Illicit injection drug use",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "860956003",
+     "display": "Allergy to yeast",
+     "target": [
+      {
+       "code": "110",
+       "display": "Hypersensitivity to yeast",
+       "equivalence": "equivalent",
+       "comment": "Replaces CDC code 703936006, retired in SNOMED CT (policy: Allergy to yeast (disorder): POSSIBLY EQUIVALENT TO 'Allergy to yeast (finding)', the same allergy re-filed as a finding. Claude, confident.)."
       }
      ]
     },

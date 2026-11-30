@@ -173,9 +173,23 @@ test cases send CDSi observation codes directly and never reach this path**;
   the ICD10CM set is read, and its `?` 7th-character placeholders are expanded to real codes.
 - `cicada_generator/lib/main.dart` emits `cicada/lib/generated_files/observation_concept_map.dart`;
   `tool/generate_ig_terminology.py` copies the map into the IG and regenerates the
-  ICD-10/LOINC/CPT value sets from it. Rebuild order: builder → main.dart → IG generator,
-  all three run by `cicada_generator/tool/rebuild_observation_map.sh`, which fails if the
-  Dart map and the ConceptMap disagree on target count.
+  ICD-10/LOINC/CPT value sets from it. Rebuild order: review sheet → builder → SNOMED
+  closure → main.dart → IG generator, all run by
+  `cicada_generator/tool/rebuild_observation_map.sh`, which fails if the Dart map and the
+  ConceptMap disagree on target count.
+- 🔴 **CDC publishes retired SNOMED codes** (21 of 277 in 4.66-508, CDC-REPORT.md finding 9).
+  Until 2026-11-29 the map copied them as they were, so a chart coded with the current
+  concept missed latex, yeast and HPV/zoster vaccine reaction contraindications.
+  `tool/snomed_history.py` now adds what replaces each one: SNOMED's REPLACED BY / SAME AS
+  automatically, anything else only by a decision in the policy's `retired_snomed`, and the
+  build stops on an undecided retired code. Its inputs come from
+  `tool/check_inactive_snomed.py` (network, ~6 min; run after new CDC data or a new SNOMED
+  release): `results/inactive_snomed.tsv`, `results/snomed_history.tsv` (Ontoserver's
+  historical associations), `results/snomed_policy_targets.tsv`.
+- SNOMED subtypes match through `cicada/lib/generated_files/snomed_closure.dart` (engine
+  pass 3), built from the ConceptMap's asserting SNOMED codes by
+  `tool/build_snomed_closure.py` against tx.fhir.org. Until 2026-11-29 it had no generator
+  and was last built 2026-09-03 from SNOMED International 2025-02-01.
 - Unconfirmed, provisional and differential Conditions count (Grey, 2026-10-18); only
   refuted and entered-in-error are dropped. Only completed Immunizations and Procedures count.
 - A completed total splenectomy (CPT 38100, 38102, 38120) asserts 160 (Grey, 2026-10-18).

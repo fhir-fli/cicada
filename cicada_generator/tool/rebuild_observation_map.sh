@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 # Rebuild the chart-code -> CDSi observation map and everything generated from it,
-# in the order cicada/CLAUDE.md gives: review sheet -> builder -> main.dart -> IG terminology.
-# Run after any change to observation_map_policy.json or CROSSWALK-REVIEW.tsv.
+# in the order cicada/CLAUDE.md gives: review sheet -> builder -> SNOMED closure -> main.dart ->
+# IG terminology. Run after any change to observation_map_policy.json or CROSSWALK-REVIEW.tsv,
+# and after new CDC supporting data.
+#
+# Before it, after new CDC data or a new SNOMED release, and whenever
+# retired_snomed changes: cicada_generator/tool/check_inactive_snomed.py (network,
+# ~6 min). The builder stops if its results do not cover every CDC SNOMED code.
 #
 # Usage: cicada_generator/tool/rebuild_observation_map.sh [UMLS META dir]
 # The decisions TSV and logs go to scratch/observation_map/ (gitignored scratch).
@@ -24,6 +29,11 @@ python3 -I cicada_generator/tool/build_observation_concept_map.py \
   cicada_generator/lib/generated_files/schedule_supporting_data.json "$META" \
   cicada_generator/lib/crosswalk/observation_map_policy.json CROSSWALK-REVIEW.tsv \
   cicada_generator/lib/crosswalk/ConceptMap-cdsi-observations.json "$OUT/map_decisions.tsv"
+
+# Network: tx.fhir.org, one paged expansion per asserting SNOMED code.
+python3 -I cicada_generator/tool/build_snomed_closure.py \
+  cicada_generator/lib/crosswalk/ConceptMap-cdsi-observations.json "$OUT/snomed_closure.tsv" \
+  cicada/lib/generated_files/snomed_closure.dart "$META"
 
 dart run cicada_generator/lib/main.dart > "$OUT/main_dart.log" 2>&1 \
   || { echo "main.dart failed, see $OUT/main_dart.log" >&2; exit 1; }

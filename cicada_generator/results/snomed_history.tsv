@@ -1,0 +1,25 @@
+code	association	target	target_display	source
+102874004	replaced_by	146799005	Possible pregnancy	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000526001
+12271241000119109	possibly_equivalent_to	446141000124107	Identifies as female gender	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+12271241000119109	possibly_equivalent_to	93461009	Gender dysphoria	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+12271241000119109	possibly_equivalent_to	446151000124109	Identifies as male gender	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+12271241000119109	possibly_equivalent_to	33791000087105	Identifies as nonbinary gender	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+233997009	possibly_equivalent_to	1344841005	Type B dissection of descending aorta	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+233997009	possibly_equivalent_to	796936501000119105	Type IIIa dissection of descending thoracic aorta	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+233997009	possibly_equivalent_to	1344840006	Type III dissection of descending aorta	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+233997009	possibly_equivalent_to	1344842003	Type IIIb dissection of descending aorta	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+255409004	replaced_by	77386006	Pregnant	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000526001
+300916003	possibly_equivalent_to	1003755004	Hevea brasiliensis latex protein allergy	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+35327006	same_as	41444002	Invagination	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000527005
+419522004	possibly_equivalent_to	294469003	Gentamicin allergy	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+419522004	possibly_equivalent_to	1269353008	Hypersensitivity to gentamicin	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+422608009	possibly_equivalent_to	56890008	Victim of sexual aggression	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+422608009	possibly_equivalent_to	248110007	Sexual assault	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+422608009	possibly_equivalent_to	786919007	Sexually assaultive behaviour	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+441593005	possibly_equivalent_to	1003758002	Anaphylaxis caused by Hevea brasiliensis latex protein	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+46177005	replaced_by	433146000	Chronic kidney disease stage 5	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000526001
+53438000	possibly_equivalent_to	1287742003	Radiotherapy	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+703936006	possibly_equivalent_to	860956003	Allergy to yeast	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009
+77128003	replaced_by	767263007	22q11.2 deletion syndrome	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000526001
+77358003	replaced_by	1187233008	Leucocyte adhesion deficiency	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000526001
+91930004	possibly_equivalent_to	213020009	Allergy to egg protein	http://snomed.info/sct/32506021000036107/version/20261130?fhir_cm=900000000000523009

@@ -13,6 +13,11 @@ row graded (R4 equivalence, read target to source; 'equivalent' and 'wider'
 assert the observation, 'narrower' and 'relatedto' do not). Rows come from:
   * CDC's Coded Observations data (SNOMED, CVX, PHIN VS), graded 'equivalent'
     unless crosswalk/observation_map_policy.json says otherwise;
+  * the current concept replacing each CDC SNOMED code SNOMED has retired
+    (snomed_history.py), graded as the code it replaces; the build stops on a
+    retired code nobody has decided. SNOMED subtypes are not rows here: the
+    engine follows the hierarchy from cicada/lib/generated_files/
+    snomed_closure.dart (build_snomed_closure.py, run after this script);
   * NLM's SNOMED CT to ICD-10-CM map, derived per observation
     (derive_icd10_observation_rows.py), with Grey's yes/no from
     CROSSWALK-REVIEW.tsv for the rows the derivation cannot grade;
@@ -105,8 +110,11 @@ def review_decisions(path):
 def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
     policy = json.load(open(policy_path, encoding='utf-8'))
     not_from = {k: v for k, v in policy['not_from_a_code'].items() if not k.startswith('_')}
-    grades = {k: v for k, v in policy['code_grades'].items() if not k.startswith('_')}
     observations = cdc_observations(schedule_path)
+    snomed, replacements, policy = derive_icd.with_successors(
+        {k: (v[0], {c for s, c, _ in v[1] if s == 'SNOMED'}) for k, v in observations.items()},
+        meta, policy)
+    grades = {k: v for k, v in policy['code_grades'].items() if not k.startswith('_')}
     titles = {k: v[0] for k, v in observations.items()}
     decisions = review_decisions(review_path)
     cvx_names = cvx_displays()
@@ -141,11 +149,23 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
             equivalence, reason = (grade if grade else ('equivalent', ''))
             add(system, code, text, obs, equivalence, f'CDC Coded Observations {cdsi}', reason)
 
-    # 2. ICD-10-CM, derived from NLM's map.
+    # 1b. What replaces each retired CDC SNOMED code.
+    snomed_names = derive_icd.snomed_history.displays()
+    if any(new not in snomed_names for _, new in replacements):
+        # US-extension replacements (801201000124105) are only in UMLS.
+        snomed_names = {**derive_icd.umls_snomed.snomed_atoms(meta)[1], **snomed_names}
     counts = defaultdict(int)
-    snomed_only = derive_icd.asserting_roots(
-        {k: (v[0], {c for s, c, _ in v[1] if s == 'SNOMED'}) for k, v in observations.items()}, policy)
+    for (obs, new), (old, how) in sorted(replacements.items()):
+        grade = grades.get(f'SNOMED|{new}|{obs}')
+        equivalence, reason = (grade if grade else ('equivalent', ''))
+        add('SNOMED', new, snomed_names.get(new, ''), obs, equivalence,
+            f'Replaces CDC code {old}, retired in SNOMED CT ({how})', reason)
+        counts['SNOMED replacing a retired CDC code'] += 1
+
+    snomed_only = derive_icd.asserting_roots(snomed, policy)
     broad, review_rows = derive_icd.policy_review(policy)
+
+    # 2. ICD-10-CM, derived from NLM's map.
     for row in derive_icd.derive(snomed_only, meta, broad, review_rows):
         obs, icd = row['observation'], row['icd10cm']
         if obs in not_from:
@@ -258,7 +278,7 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
     total = sum(len(e['target']) for els in groups.values() for e in els)
     print(f'{total} targets on {sum(len(v) for v in groups.values())} source codes -> {out_map}', flush=True)
     for k, v in sorted(counts.items()):
-        print(f'  ICD-10-CM {k}: {v}', flush=True)
+        print(f'  {"" if k.startswith("SNOMED") else "ICD-10-CM "}{k}: {v}', flush=True)
 
 
 if __name__ == '__main__':

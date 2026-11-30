@@ -2697,6 +2697,7 @@ Description: "ICD-10-CM codes that assert a CDSi observation in ConceptMap cdsi-
 * include http://hl7.org/fhir/sid/icd-10-cm#Q90.1 "Trisomy 21, mosaicism (mitotic nondisjunction)"
 * include http://hl7.org/fhir/sid/icd-10-cm#Q90.2 "Trisomy 21, translocation"
 * include http://hl7.org/fhir/sid/icd-10-cm#Q90.9 "Down syndrome, unspecified"
+* include http://hl7.org/fhir/sid/icd-10-cm#Q93.81 "Velo-cardio-facial syndrome"
 * include http://hl7.org/fhir/sid/icd-10-cm#R50.9 "Fever, unspecified"
 * include http://hl7.org/fhir/sid/icd-10-cm#R54 "Age-related physical debility"
 * include http://hl7.org/fhir/sid/icd-10-cm#S06.2X5A "Diffuse traumatic brain injury with loss of consciousness greater than 24 hours with return to pre-existing conscious levels, initial encounter"
