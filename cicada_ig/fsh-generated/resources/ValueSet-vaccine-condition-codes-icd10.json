@@ -6065,6 +6065,18 @@
             "display": "Neuralgic amyotrophy"
           },
           {
+            "code": "G60.0",
+            "display": "Hereditary motor and sensory neuropathy"
+          },
+          {
+            "code": "G60.2",
+            "display": "Neuropathy in association with hereditary ataxia"
+          },
+          {
+            "code": "G60.9",
+            "display": "Hereditary and idiopathic neuropathy, unspecified"
+          },
+          {
             "code": "G70.00",
             "display": "Myasthenia gravis without (acute) exacerbation"
           },
@@ -6089,16 +6101,48 @@
             "display": "Other specified myoneural disorders"
           },
           {
+            "code": "G70.9",
+            "display": "Myoneural disorder, unspecified"
+          },
+          {
+            "code": "G71.00",
+            "display": "Muscular dystrophy, unspecified"
+          },
+          {
             "code": "G71.09",
             "display": "Other specified muscular dystrophies"
+          },
+          {
+            "code": "G71.11",
+            "display": "Myotonic muscular dystrophy"
           },
           {
             "code": "G71.13",
             "display": "Myotonic chondrodystrophy"
           },
           {
+            "code": "G71.19",
+            "display": "Other specified myotonic disorders"
+          },
+          {
+            "code": "G71.29",
+            "display": "Other congenital myopathy"
+          },
+          {
+            "code": "G71.8",
+            "display": "Other primary disorders of muscles"
+          },
+          {
+            "code": "G71.9",
+            "display": "Primary disorder of muscle, unspecified"
+          },
+          {
             "code": "G72.1",
             "display": "Alcoholic myopathy"
+          },
+          {
+            "code": "G72.3",
+            "display": "Periodic paralysis"
           },
           {
             "code": "G73.1",
@@ -6107,6 +6151,10 @@
           {
             "code": "G73.3",
             "display": "Myasthenic syndromes in other diseases classified elsewhere"
+          },
+          {
+            "code": "G73.7",
+            "display": "Myopathy in diseases classified elsewhere"
           },
           {
             "code": "G83.82",
@@ -9205,6 +9253,10 @@
             "display": "Polymyositis with respiratory involvement"
           },
           {
+            "code": "M41.40",
+            "display": "Neuromuscular scoliosis, site unspecified"
+          },
+          {
             "code": "M47.012",
             "display": "Anterior spinal artery compression syndromes, cervical region"
           },
@@ -10201,6 +10253,10 @@
             "display": "Newborn affected by multiple pregnancy"
           },
           {
+            "code": "P07.20",
+            "display": "Extreme immaturity of newborn, unspecified weeks of gestation"
+          },
+          {
             "code": "P07.21",
             "display": "Extreme immaturity of newborn, gestational age less than 23 completed weeks"
           },
@@ -10715,6 +10771,10 @@
           {
             "code": "Q90.9",
             "display": "Down syndrome, unspecified"
+          },
+          {
+            "code": "Q93.81",
+            "display": "Velo-cardio-facial syndrome"
           },
           {
             "code": "R50.9",

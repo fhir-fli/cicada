@@ -34,6 +34,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import snomed_history  # noqa: E402
 import umls_snomed  # noqa: E402
 
 
@@ -124,6 +125,33 @@ def derive(observations, meta, broad=None, review_rows=None):
                     f'{c} {names.get(c, "?")}' for c in sorted(f_x - s_o)[:3]),
                 'review': review,
             }
+
+
+def with_successors(observations, meta, policy):
+    """CDC's SNOMED codes per observation plus what replaces each retired one.
+
+    Returns (observations, provenance, policy): every observation's codes with
+    the replacements added; (observation, replacement) -> (retired code, how
+    decided); and a copy of the policy whose code_grades and broad_codes carry
+    each retired code's entry over to its replacements, so a replacement
+    asserts exactly what the code it replaces did (snomed_history.py).
+    """
+    resolved = snomed_history.resolve(observations, meta, policy)
+    out = {k: (t, set(c)) for k, (t, c) in observations.items()}
+    provenance = {}
+    grades = dict(policy.get('code_grades', {}))
+    broad = {k: (dict(v) if isinstance(v, dict) else v) for k, v in policy.get('broad_codes', {}).items()}
+    for (obs, old), (use, how) in sorted(resolved.items()):
+        for new in use:
+            if new in out[obs][1]:
+                continue
+            out[obs][1].add(new)
+            provenance[(obs, new)] = (old, how)
+            if f'SNOMED|{old}|{obs}' in grades:
+                grades[f'SNOMED|{new}|{obs}'] = grades[f'SNOMED|{old}|{obs}']
+            if old in broad.get(obs, {}):
+                broad[obs][new] = f'replaces {old}: ' + broad[obs][old]
+    return out, provenance, {**policy, 'code_grades': grades, 'broad_codes': broad}
 
 
 def policy_review(policy):

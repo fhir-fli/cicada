@@ -386,6 +386,96 @@ void main() {
     });
   });
 
+  // CDC-REPORT.md finding 9: 21 of CDC's 277 SNOMED values in 4.66-508 are
+  // retired, so a chart coded today carries the concept that replaced them.
+  // Replacements are SNOMED's own historical associations
+  // (cicada_generator/results/snomed_history.tsv) or the reviewed decision in
+  // observation_map_policy.json retired_snomed.
+  group('what replaces a retired CDC code', () {
+    // 300916003 Latex allergy, POSSIBLY EQUIVALENT TO 1003755004.
+    test('current latex allergy is 104', () {
+      expect(_codes(_snomed, '1003755004'), contains('104'));
+    });
+
+    // 53438000, POSSIBLY EQUIVALENT TO 1287742003 Radiotherapy.
+    test('radiotherapy is 159', () {
+      expect(_codes(_snomed, '1287742003'), contains('159'));
+    });
+
+    // 429311000124103, SAME AS 1303851004.
+    test('current HPV vaccine reaction is 090', () {
+      expect(_codes(_snomed, '1303851004'), contains('090'));
+    });
+
+    // 451291000124104 REPLACED BY 801201000124105, the recombinant
+    // glycoprotein E vaccine only: 172, never live zoster's 100.
+    test('recombinant zoster vaccine reaction is 172 and not 100', () {
+      final found = _codes(_snomed, '801201000124105');
+      expect(found, contains('172'));
+      expect(found, isNot(contains('100')));
+    });
+
+    // 46177005 End-stage renal disease REPLACED BY 433146000 (Ontoserver,
+    // 2026-11-30 release; retired after UMLS 2025AB).
+    test('chronic kidney disease stage 5 is 114', () {
+      expect(_codes(_snomed, '433146000'), contains('114'));
+    });
+
+    // 422608009's third association, 786919007 Sexually assaultive
+    // behaviour, is the person committing it.
+    test('sexually assaultive behaviour is not 169', () {
+      expect(_codes(_snomed, '786919007'), isNot(contains('169')));
+      expect(_codes(_snomed, '56890008'), contains('169'));
+    });
+
+    // 12271241000119109's associations are gender identities, not
+    // transgender.
+    test('identifies as female gender is not 075', () {
+      expect(_codes(_snomed, '446141000124107'), isNot(contains('075')));
+      expect(_codes(_snomed, '1384187000'), contains('075'));
+    });
+
+    // The retired code stays: older charts carry it.
+    test('the retired code itself still matches', () {
+      expect(_codes(_snomed, '300916003'), contains('104'));
+    });
+  });
+
+  // SNOMED subtypes match through snomed_closure.dart, rebuilt from the map's
+  // asserting codes by cicada_generator/tool/build_snomed_closure.py. Before
+  // 2026-11-29 it had no generator and was last built 2026-09-03.
+  group('SNOMED subtypes', () {
+    // 65147003 Twin pregnancy is a Multiple pregnancy, a Pregnancy (77386006).
+    test('twin pregnancy is 007', () {
+      expect(_codes(_snomed, '65147003'), contains('007'));
+    });
+
+    // Under 1287742003 Radiotherapy, which replaces CDC's retired 53438000;
+    // a retired code has no descendants on tx.fhir.org.
+    test('brachytherapy is 159', () {
+      expect(_codes(_snomed, '152198000'), contains('159'));
+    });
+
+    // 363346000 Malignant neoplastic disease is CDC's code for 198 Cancer.
+    // The 2026-09-03 closure held none of its descendants.
+    test('a specific malignancy is 198', () {
+      expect(_codes(_snomed, '93210001'), contains('198'));
+    });
+
+    // 111411000119103 sat under 46177005 End-stage renal disease, retired in
+    // 2026; older charts carry it. Its subtypes come from UMLS 2025AB.
+    test('ESRD due to hypertension is still 114', () {
+      expect(_codes(_snomed, '111411000119103'), contains('114'));
+    });
+  });
+
+  // 1287742003 Radiotherapy is a broad code for 159
+  // (observation_map_policy.json broad_codes): through UMLS's links from
+  // disorders due to it, it reached sunburn and light eruptions.
+  test('sunburn is not 159', () {
+    expect(_codes(_icd10, 'L55.0'), isNot(contains('159')));
+  });
+
   test('a code the map does not hold asserts nothing', () {
     expect(_codes(_icd10, 'S52.501A'), isEmpty);
     expect(_codes('http://example.org/unknown', '160'), isEmpty);
