@@ -174,7 +174,8 @@ test cases send CDSi observation codes directly and never reach this path**;
 - `cicada_generator/lib/main.dart` emits `cicada/lib/generated_files/observation_concept_map.dart`;
   `tool/generate_ig_terminology.py` copies the map into the IG and regenerates the
   ICD-10/LOINC/CPT value sets from it. Rebuild order: review sheet → builder → SNOMED
-  closure → main.dart → IG generator, all run by
+  closure fetch → SNOMED closure and its review sheet → OpenEvidence questions → main.dart →
+  IG generator, all run by
   `cicada_generator/tool/rebuild_observation_map.sh`, which fails if the Dart map and the
   ConceptMap disagree on target count.
 - 🔴 **CDC publishes retired SNOMED codes** (21 of 277 in 4.66-508, CDC-REPORT.md finding 9).
@@ -188,8 +189,14 @@ test cases send CDSi observation codes directly and never reach this path**;
   historical associations), `results/snomed_policy_targets.tsv`.
 - SNOMED subtypes match through `cicada/lib/generated_files/snomed_closure.dart` (engine
   pass 3), built from the ConceptMap's asserting SNOMED codes by
-  `tool/build_snomed_closure.py` against tx.fhir.org. Until 2026-11-29 it had no generator
-  and was last built 2026-09-03 from SNOMED International 2025-02-01.
+  `tool/build_snomed_closure.py` (tx.fhir.org; raw TSV) and `tool/write_snomed_closure.py`
+  (Dart). Until 2026-11-29 it had no generator and was last built 2026-09-03 from SNOMED
+  International 2025-02-01.
+- A SNOMED subtype reached only through a `broad_codes` entry asserts nothing until
+  `SNOMED-SUBTYPE-REVIEW.tsv` (repo root) decides it yes, the same rule as the ICD-10-CM
+  rows. 3,600 rows on 2026-11-29 (258: 1,604, 016: 837, 254: 413, 159: 286, 269: 160, ...);
+  every one goes to OpenEvidence. Claude's proposals come from
+  `tool/propose_snomed_subtypes.py`, which fills only empty proposal cells.
 - Unconfirmed, provisional and differential Conditions count (Grey, 2026-10-18); only
   refuted and entered-in-error are dropped. Only completed Immunizations and Procedures count.
 - A completed total splenectomy (CPT 38100, 38102, 38120) asserts 160 (Grey, 2026-10-18).

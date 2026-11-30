@@ -450,11 +450,31 @@ void main() {
       expect(_codes(_snomed, '65147003'), contains('007'));
     });
 
-    // Under 1287742003 Radiotherapy, which replaces CDC's retired 53438000;
-    // a retired code has no descendants on tx.fhir.org.
-    test('brachytherapy is 159', () {
-      expect(_codes(_snomed, '152198000'), contains('159'));
+    // Under 1287742003 Radiotherapy, which replaces CDC's retired 53438000
+    // and is a broad code for 159, so its subtypes wait on
+    // SNOMED-SUBTYPE-REVIEW.tsv (proposed yes, not yet decided).
+    test('brachytherapy waits for its review decision', () {
+      expect(_codes(_snomed, '152198000'), isNot(contains('159')));
     });
+
+    // A subtype reached only through a broad CDC code asserts nothing until
+    // SNOMED-SUBTYPE-REVIEW.tsv decides it yes (write_snomed_closure.py), as
+    // for the ICD-10-CM rows. OpenEvidence 2026-10-21 ruled malignancy is
+    // not 258 and venous disease is not 254.
+    test("Hodgkin's disease is not a chronic hematologic disorder", () {
+      expect(_codes(_snomed, '93493001'), isNot(contains('258')));
+    });
+
+    test('fever after a vaccine is not a vaccine-component allergy', () {
+      expect(_codes(_snomed, '123471000119103'), isNot(contains('080')));
+    });
+
+    test(
+      'chronic deep vein thrombosis is not chronic cardiovascular disease',
+      () {
+        expect(_codes(_snomed, '15760351000119105'), isNot(contains('254')));
+      },
+    );
 
     // 363346000 Malignant neoplastic disease is CDC's code for 198 Cancer.
     // The 2026-09-03 closure held none of its descendants.

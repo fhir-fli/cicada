@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Rebuild the chart-code -> CDSi observation map and everything generated from it,
-# in the order cicada/CLAUDE.md gives: review sheet -> builder -> SNOMED closure -> main.dart ->
+# in the order cicada/CLAUDE.md gives: review sheet -> builder -> SNOMED closure and its review
+# sheet -> OpenEvidence questions -> main.dart ->
 # IG terminology. Run after any change to observation_map_policy.json or CROSSWALK-REVIEW.tsv,
 # and after new CDC supporting data.
 #
@@ -21,10 +22,6 @@ python3 -I cicada_generator/tool/write_review_sheet.py \
   cicada_generator/lib/generated_files/schedule_supporting_data.json "$META" \
   cicada_generator/lib/crosswalk/observation_map_policy.json CROSSWALK-REVIEW.tsv
 
-# The unsure rows go to OpenEvidence; the question file is rebuilt with the sheet.
-python3 -I cicada_generator/tool/write_oe_code_questions.py CROSSWALK-REVIEW.tsv \
-  CHART-CODE-OE-QUESTIONS.md cicada_generator/lib/crosswalk/oe_policy_questions.md
-
 python3 -I cicada_generator/tool/build_observation_concept_map.py \
   cicada_generator/lib/generated_files/schedule_supporting_data.json "$META" \
   cicada_generator/lib/crosswalk/observation_map_policy.json CROSSWALK-REVIEW.tsv \
@@ -32,8 +29,20 @@ python3 -I cicada_generator/tool/build_observation_concept_map.py \
 
 # Network: tx.fhir.org, one paged expansion per asserting SNOMED code.
 python3 -I cicada_generator/tool/build_snomed_closure.py \
+  cicada_generator/lib/crosswalk/ConceptMap-cdsi-observations.json "$OUT/snomed_closure.tsv" "$META"
+
+# The closure, less every route through a broad CDC code not decided yes on
+# SNOMED-SUBTYPE-REVIEW.tsv, which is rebuilt here.
+python3 -I cicada_generator/tool/write_snomed_closure.py \
   cicada_generator/lib/crosswalk/ConceptMap-cdsi-observations.json "$OUT/snomed_closure.tsv" \
-  cicada/lib/generated_files/snomed_closure.dart "$META"
+  cicada_generator/lib/crosswalk/observation_map_policy.json \
+  cicada_generator/lib/generated_files/schedule_supporting_data.json \
+  SNOMED-SUBTYPE-REVIEW.tsv cicada/lib/generated_files/snomed_closure.dart
+
+# The unsure rows of both sheets go to OpenEvidence; the question file is rebuilt with them.
+python3 -I cicada_generator/tool/write_oe_code_questions.py CROSSWALK-REVIEW.tsv \
+  CHART-CODE-OE-QUESTIONS.md cicada_generator/lib/crosswalk/oe_policy_questions.md \
+  SNOMED-SUBTYPE-REVIEW.tsv
 
 dart run cicada_generator/lib/main.dart > "$OUT/main_dart.log" 2>&1 \
   || { echo "main.dart failed, see $OUT/main_dart.log" >&2; exit 1; }
