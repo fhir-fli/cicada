@@ -15,7 +15,13 @@ none holds more than MAX_CODES lines; the 7th-character variants of one code
 gives the open count. Rebuild after every change to the sheet; delete a
 section once its answers are copied into the decision column.
 
+The SNOMED CT subtype sheet (SNOMED-SUBTYPE-REVIEW.tsv, written by
+write_snomed_closure.py; added 2026-11-29) is asked the same way: every row
+is a subtype reached only through a broad CDC code, so every row goes until
+OpenEvidence has answered it. Its sections follow the ICD-10-CM ones.
+
 Usage: write_oe_code_questions.py <CROSSWALK-REVIEW.tsv> <out.md> <extra-questions.md>
+       [SNOMED-SUBTYPE-REVIEW.tsv]
 The extra-questions file holds hand-written sections (policy questions) that
 are appended as they are.
 """
@@ -27,6 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from write_review_sheet import BROAD  # noqa: E402
+from write_snomed_closure import BROAD as SNOMED_BROAD  # noqa: E402
 
 MAX_CODES = 40
 HELD = 'held for policy question'
@@ -75,40 +82,60 @@ def self_contained(reason, titles):
     return reason
 
 
-def main(sheet, out_path, extra_path):
-    every = list(csv.DictReader(open(sheet, encoding='utf-8'), delimiter='\t'))
-    all_titles = {r['observation']: r['observation title'] for r in every}
-    rows = [r for r in every
+def asked(every, broad):
+    return [r for r in every
             if not r['decided by'].startswith(HELD)
             and ((r['unsure'].strip() == 'unsure' and not r['decision (yes/no)'].strip())
-                 or (r['why it is here'].startswith(BROAD)
+                 or (r['why it is here'].startswith(broad)
                      and not r['decided by'].startswith('OpenEvidence')))]
-    for r in rows:
-        r['why proposed'] = self_contained(r['why proposed'], all_titles)
+
+
+def sectioned(rows, lines_of, system):
     by_obs = defaultdict(list)
-    titles = {}
     for r in rows:
         by_obs[r['observation']].append(r)
-        titles[r['observation']] = r['observation title']
-    sections = []
+    out = []
     for obs in sorted(by_obs):
-        lines = fold(by_obs[obs])
+        lines = lines_of(by_obs[obs])
         parts = [lines[i:i + MAX_CODES] for i in range(0, len(lines), MAX_CODES)]
         for n, part in enumerate(parts, 1):
-            sections.append((obs, n, len(parts), part))
+            out.append((obs, n, len(parts), part, system))
+    return out
+
+
+def snomed_lines(rows):
+    return [(r['snomed'], r['snomed name'], r['proposed (Claude)'],
+             'doubt' if r['unsure'].strip() == 'unsure' else 'reason', r['why proposed']) for r in rows]
+
+
+def main(sheet, out_path, extra_path, snomed_sheet=None):
+    every = list(csv.DictReader(open(sheet, encoding='utf-8'), delimiter='\t'))
+    snomed_every = (list(csv.DictReader(open(snomed_sheet, encoding='utf-8'), delimiter='\t'))
+                    if snomed_sheet else [])
+    all_titles = {r['observation']: r['observation title'] for r in every + snomed_every}
+    rows = asked(every, BROAD)
+    snomed_rows = asked(snomed_every, SNOMED_BROAD)
+    for r in rows + snomed_rows:
+        r['why proposed'] = self_contained(r['why proposed'], all_titles)
+    titles = all_titles
+    sections = (sectioned(rows, fold, 'ICD-10-CM')
+                + sectioned(snomed_rows, snomed_lines, 'SNOMED CT'))
     extra = open(extra_path, encoding='utf-8').read().strip()
     n_extra = extra.count('\n## ') + (1 if extra.startswith('## ') else 0)
     with open(out_path, 'w', encoding='utf-8') as f:
+        n_icd = sum(1 for s in sections if s[4] == 'ICD-10-CM')
         f.write(f'# {len(sections) + n_extra} QUESTIONS OPEN ({len(rows)} ICD-10-CM codes in '
-                f'{len(sections)} sections, plus {n_extra} policy questions)\n\n')
+                f'{n_icd} sections, {len(snomed_rows)} SNOMED CT codes in {len(sections) - n_icd} '
+                f'sections, plus {n_extra} policy questions)\n\n')
         f.write('Each section below is pasted into OpenEvidence as it stands. Delete a section once '
                 'its answers are applied.\n\n')
-        for obs, n, total, part in sections:
-            part_label = f' (part {n} of {total})' if total > 1 else ''
+        for obs, n, total, part, system in sections:
+            label = ([system] if system != 'ICD-10-CM' else []) + ([f'part {n} of {total}'] if total > 1 else [])
+            part_label = f' ({", ".join(label)})' if label else ''
             f.write(f'## {titles[obs]}{part_label}\n\n')
             f.write(f'CDC\'s immunization decision-support logic (CDSi) has a patient condition '
                     f'"{titles[obs]}" (CDSi observation {obs}) that changes vaccine recommendations. '
-                    'A clinic system has only the ICD-10-CM code on the problem list. For each code '
+                    f'A clinic system has only the {system} code on the problem list. For each code '
                     'below, does a patient carrying that code meet this condition for the purpose of '
                     'the ACIP recommendations that use it? Answer yes or no for every code, with the '
                     'reason and a source. The tentative answer and its reason (or the doubt) are given '
@@ -118,8 +145,9 @@ def main(sheet, out_path, extra_path):
             f.write('\n')
             f.flush()
         f.write(extra + '\n')
-    print(f'{len(sections)} sections, {len(rows)} codes, {n_extra} extra -> {out_path}', flush=True)
+    print(f'{len(sections)} sections, {len(rows)} ICD-10-CM and {len(snomed_rows)} SNOMED CT codes, '
+          f'{n_extra} extra -> {out_path}', flush=True)
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])
