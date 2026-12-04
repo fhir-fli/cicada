@@ -1,0 +1,73 @@
+Chronic cardiovascular disease (SNOMED CT, part 3 of 8)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: OpenEvidence 2026-10-21: chronic structural arterial disease, usually atherosclerotic, counts; this code does not say the narrowing is chronic or structural
+- 16014791000119105 Occlusion of left popliteal artery
+- 16014871000119101 Occlusion of right femoral artery
+- 18000001000004101 Stenosis of left subclavian artery
+- 21631000119105 Limb ischemia
+- 233958001 Peripheral ischemia
+- 233967001 Common iliac artery stenosis
+- 233968006 External iliac artery stenosis
+- 233969003 Superficial femoral artery stenosis
+- 235842000 Occlusive mesenteric ischemia
+- 236488005 Renal artery occlusion
+- 266520007 Chronic gastrointestinal tract vascular insufficiency
+- 271432005 Congenital renal artery stenosis
+- 282664001 Renal artery stenosis of unknown cause
+- 289923007 Acquired renal artery stenosis
+- 300921000 Subclavian artery stenosis
+- 302233006 Stenosis of renal artery
+- 302300004 Femoral popliteal occlusion
+- 306848006 Occlusion of femoropopliteal bypass graft
+- 306849003 Occlusion of femorofemoral crossover bypass graft
+- 306852006 Occlusion of renal artery bypass graft
+- 312496009 Stenosis of iliac artery
+- 312825008 Common iliac artery occlusion
+- 312826009 External iliac artery occlusion
+- 312827000 Superficial femoral artery occlusion
+- 312828005 Common femoral artery occlusion
+- 312829002 Common femoral artery stenosis
+- 314187004 Iliac artery occlusion
+- 314188009 Femoral artery occlusion
+- 314189001 Popliteal artery occlusion
+- 34881000119105 Peripheral vascular disease associated with another disorder
+- 36251000146104 Stenosis of inferior mesenteric artery
+- 402861007 Ischemic gangrene
+- 405545007 Stenosis of mesenteric artery
+- 405556007 Stenosis of lower limb artery
+- 405557003 Occlusion of lower limb artery
+- 405588004 Stenosis of artery of upper limb
+- 421365002 Peripheral circulatory disorder due to type 1 diabetes mellitus
+- 421895002 Peripheral vascular disorder due to diabetes mellitus
+- 422166005 Peripheral circulatory disorder due to type 2 diabetes mellitus
+- 425414000 Bilateral renal artery stenosis
+- 427592000 Occlusion of superior mesenteric artery
+- 431706008 Occlusion of artery of upper extremity
+- 51147005 Chronic vascular insufficiency
+- 713825007 Transplant renal artery stenosis
+- 93388003 Congenital stenosis of subclavian artery
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; a skin or small-vessel condition
+- 111199007 Purpura pigmentosa chronica
+- 1230397006 Pigmented purpuric dermatosis
+- 197712008 Chronic nephritic syndrome, diffuse endocapillary proliferative glomerulonephritis
+- 21112004 Vascular hemostatic disease
+- 238782003 Lichen aureus
+- 238783008 Familial pigmented purpuric eruption
+- 254782003 Multiple progressive hemangiomata
+- 361210001 Stasis purpura
+- 37151006 Erythromelalgia
+- 402850004 Purpura due to prolonged vomiting and/or coughing
+- 403189002 Erythrocyanosis with nodules
+- 403390002 Primary erythromelalgia
+- 403391003 Secondary erythromelalgia
+- 403393000 Stellate pseudoscar in senile purpura
+- 403668007 Drug-induced erythromelalgia
+- 53751009 Senile purpura
+- 56253000 Parapsoriasis en plaques
+- 64146000 Progressive pigmentary dermatosis of Schamberg
+- 7014009 Mechanical purpura
+- 74725000 Erythrocyanosis
+- 77788005 Vasomotor acroparesthesia

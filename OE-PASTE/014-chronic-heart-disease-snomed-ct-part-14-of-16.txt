@@ -1,0 +1,72 @@
+Chronic heart disease (SNOMED CT, part 14 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; transient, fetal or neonatal
+- 240298005 Fetal tachycardia
+- 240299002 Fetal bradycardia
+- 276512006 Fetal dysrhythmia
+- 276513001 Neonatal dysrhythmia
+- 276516009 Neonatal myocardial ischemia
+- 276517000 Transient myocardial ischemia of newborn
+- 281092007 Stunned myocardium
+- 315026000 Transient myocardial ischemia
+- 4006006 Fetal tachycardia affecting management of mother
+- 413341007 Neonatal bradycardia
+- 413342000 Neonatal tachycardia
+- 413933004 Neonatal coxsackie myocarditis
+- 462169004 Fetal supraventricular tachycardia with short ventriculoatrial interval
+- 462170003 Fetal supraventricular tachycardia with long ventriculoatrial interval
+- 462174007 Fetal heart failure with myocardial hypertrophy
+- 472322002 Disorder of fetal myocardium
+- 472323007 Fetal cardiomyopathy
+- 472324001 Fetal hypertrophic cardiomyopathy
+- 472325000 Fetal hypertrophic cardiomyopathy due to twin to twin transfusion syndrome
+- 472326004 Fetal hypertrophic cardiomyopathy associated with renal disease
+- 472327008 Fetal dilated cardiomyopathy
+- 472707009 Fetal myocarditis
+- 472773007 Fetal ventricular dysfunction
+- 472774001 Fetal right ventricular dysfunction
+- 472775000 Fetal left ventricular dysfunction
+- 472776004 Fetal biventricular dysfunction
+- 704241002 Fetal hypertrophic cardiomyopathy due to maternal diabetes mellitus
+- 715560009 Idiopathic neonatal atrial flutter
+
+Tentative no; reason: OpenEvidence 2026-10-19: a nonspecific or acute rhythm, not chronic heart disease
+- 12026006 Paroxysmal tachycardia
+- 1220643007 Regular wide QRS complex tachycardia
+- 1296683001 Stable tachyarrhythmia
+- 195069001 Atrial paroxysmal tachycardia
+- 40593004 Fibrillation
+- 425582007 Inappropriate sinus tachycardia
+- 46220003 Tic-tac rhythm
+- 6285003 Tachyarrhythmia
+- 82838007 Irregular tachycardia
+
+Tentative no; reason: OpenEvidence 2026-10-19: an arrhythmia complicating an acute event
+- 1204124006 Cardiac arrhythmia due to coronary artery spasm
+- 16415081000119104 Supraventricular tachycardia following acute myocardial infarction
+- 194867006 Rupture of papillary muscle as current complication following acute myocardial infarction
+- 472810005 Arrhythmia due to vegetation of infective endocarditis
+- 723860000 Arrhythmia due to and following acute myocardial infarction
+
+Tentative yes; doubt: OpenEvidence 2026-10-21 on this condition; an inherited channelopathy, a lifelong arrhythmia risk
+- 1204129001 Catecholaminergic polymorphic ventricular tachycardia due to RYR2 mutation
+- 1204167003 Catecholaminergic polymorphic ventricular tachycardia due to calsequestrin mutation
+- 1208861007 Long QT syndrome type 4
+- 1208863005 Long QT syndrome type 5
+- 1208864004 Long QT syndrome type 2
+- 1208866002 Long QT syndrome type 3
+- 1208868001 Long QT syndrome type 12
+- 1208870005 Long QT syndrome type 13
+- 1208881008 Long QT syndrome type 11
+- 1208884000 Long QT syndrome type 10
+- 1208909006 Long QT syndrome type 6
+- 1208911002 Long QT syndrome type 9
+- 1230096008 Timothy syndrome
+- 1230097004 Atypical Timothy syndrome
+- 1388909009 Calcium release deficiency syndrome
+- 20852007 Romano-Ward syndrome
+- 373905003 Jervell and Lange-Nielsen syndrome
+- 418818005 Brugada syndrome
+- 419671004 Catecholaminergic polymorphic ventricular tachycardia

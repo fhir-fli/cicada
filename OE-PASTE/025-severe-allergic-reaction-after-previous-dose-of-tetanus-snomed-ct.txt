@@ -1,0 +1,13 @@
+Severe allergic reaction after previous dose of Tetanus (SNOMED CT)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Severe allergic reaction after previous dose of Tetanus" (CDSi observation 088) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: an adverse effect is not documented as a severe allergic reaction (Liang 2018)
+- 1162639000 Adverse reaction to diphtheria and acellular pertussis and Haemophilus influenzae type b and hepatitis B and inactivated poliomyelitis and tetanus vaccine
+- 293108006 Adverse reaction to diphtheria and tetanus vaccine
+- 293109003 Adverse reaction to diphtheria, pertussis, and tetanus vaccine
+- 698578005 Fever caused by vaccine product containing only Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae antigens
+- 698580004 Fever caused by tetanus vaccine
+
+Tentative no; reason: OpenEvidence 2026-10-21: a severe allergic reaction, not an adverse effect; an encephalopathy after the vaccine is a separate contraindication, not an allergy
+- 192710009 Encephalitis caused by tetanus vaccine

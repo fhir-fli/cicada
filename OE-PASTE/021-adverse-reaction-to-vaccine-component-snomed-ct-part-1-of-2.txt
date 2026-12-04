@@ -1,0 +1,54 @@
+Adverse reaction to vaccine component (SNOMED CT, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Adverse reaction to vaccine component" (CDSi observation 080) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: a severe allergic reaction, not an adverse effect; an adverse reaction or effect, not stated to be a severe allergy
+- 1142181004 Adverse reaction to COVID-19 mRNA vaccine
+- 1142182006 Adverse reaction to COVID-19 antigen vaccine
+- 1156256003 Adverse reaction to COVID-19 vaccine
+- 1157106007 Adverse reaction to COVID-19 non-replicating viral vector vaccine
+- 1157195001 Adverse reaction to inactivated whole COVID-19 antigen vaccine
+- 1162639000 Adverse reaction to diphtheria and acellular pertussis and Haemophilus influenzae type b and hepatitis B and inactivated poliomyelitis and tetanus vaccine
+- 1162644007 Adverse reaction to COVID-19 recombinant spike protein antigen vaccine
+- 1179495001 Adverse reaction to COVID-19 virus-like particle antigen vaccine
+- 1193581003 Adverse reaction to COVID-19 DNA plasmid encoding spike protein vaccine
+- 123471000119103 Fever caused by vaccine
+- 1303850003 Adverse reaction to Tick-borne encephalitis vaccine
+- 1303851004 Adverse reaction to Human papillomavirus vaccine
+- 1303852006 Adverse reaction to Varicella-zoster virus vaccine
+- 1356777003 Arthritis caused by vaccine
+- 1356779000 Encephalitis caused by vaccine
+- 1356780002 Myelitis caused by vaccine
+- 1357719001 Arthritis of intervertebral joint caused by vaccine product
+- 1357727005 Arthritis of knee joint caused by vaccine product
+- 1357729008 Arthritis of left knee joint caused by vaccine product
+- 1357731004 Arthritis of right knee joint caused by vaccine product
+- 1357733001 Arthritis of bilateral knee joints caused by vaccine product
+- 1357736009 Arthritis of joint of wrist region caused by vaccine product
+- 1357740000 Arthritis of joint of left wrist region caused by vaccine product
+- 1357741001 Arthritis of joint of right wrist region caused by vaccine product
+- 1357742008 Arthritis of joint of bilateral wrist regions caused by vaccine product
+- 1371006000 Neurologic disorder caused by component of vaccine product containing Yellow fever virus antigen
+- 192705005 Encephalitis caused by bacillus Calmette-Guerin vaccine
+- 192706006 Encephalitis caused by typhoid vaccine
+- 192708007 Encephalitis caused by cholera vaccine
+- 192709004 Encephalitis caused by plague vaccine
+- 192710009 Encephalitis caused by tetanus vaccine
+- 192711008 Encephalitis caused by diphtheria vaccine
+- 192712001 Encephalitis caused by pertussis vaccine
+- 192713006 Encephalitis caused by smallpox vaccine
+- 192714000 Encephalitis caused by rabies vaccine
+- 192715004 Encephalitis caused by typhus vaccine
+- 192716003 Encephalitis caused by yellow fever vaccine
+- 192717007 Encephalitis caused by measles vaccine
+- 192718002 Encephalitis caused by polio vaccine
+- 192719005 Encephalitis caused by mumps vaccine
+- 192720004 Encephalitis caused by rubella vaccine
+- 192721000 Encephalitis caused by influenza vaccine
+- 192722007 Encephalitis caused by hepatitis A vaccine
+- 192723002 Encephalitis caused by hepatitis B vaccine
+- 192724008 Encephalitis caused by mixed vaccine
+- 219075006 Adverse reaction to bacterial vaccine
+- 219076007 Adverse reaction to tuberculosis vaccine
+- 219082005 Adverse reaction to cholera vaccine
+- 219083000 Adverse reaction to plague vaccine

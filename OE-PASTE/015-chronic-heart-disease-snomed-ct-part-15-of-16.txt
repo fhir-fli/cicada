@@ -1,0 +1,74 @@
+Chronic heart disease (SNOMED CT, part 15 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: OpenEvidence 2026-10-21 on this condition; an inherited channelopathy, a lifelong arrhythmia risk
+- 422348008 Andersen Tawil syndrome
+- 442917000 Familial long QT syndrome
+- 698271000 Cardiac channelopathy
+- 698272007 Short QT syndrome
+- 699256006 Timothy syndrome type 1
+- 719907006 Timothy syndrome type 2
+- 764457005 Ankyrin-B syndrome
+- 9651007 Long QT syndrome
+
+Tentative no; doubt: OpenEvidence 2026-10-21 on this condition; an acute injury
+- 1204460007 Myocardial dysfunction with sepsis
+- 251061000 Myocardial necrosis
+- 405547004 Abscess of myocardium
+- 66595008 Drug-related myocardial necrosis syndrome
+- 863954001 Cardiotoxicity
+
+Tentative no; doubt: a cardiac neoplasm; chronic structural disease only if it leaves one
+- 126732009 Neoplasm of myocardium
+- 92238001 Benign neoplasm of myocardium
+- 94954008 Neoplasm of uncertain behavior of myocardium
+
+Tentative yes; doubt: OpenEvidence 2026-10-19: an implanted cardiac device implies underlying heart disease
+- 129575004 Cardiac pacemaker twiddler syndrome
+
+Tentative yes; doubt: OpenEvidence 2026-10-21 on this condition; ventricular dysfunction, chronic not stated
+- 134401001 Left ventricular systolic dysfunction
+- 233928007 Myocardial dysfunction
+- 395704004 Left ventricular diastolic dysfunction
+- 416158002 Right ventricular systolic dysfunction
+- 416610007 Right ventricular diastolic dysfunction
+- 429589006 Left ventricular cardiac dysfunction
+- 472784000 Right ventricular dysfunction due to disorder of left ventricle
+- 473365008 Dysfunction of right cardiac ventricle
+- 64077000 Myocardial degeneration
+- 698592004 Asymptomatic left ventricular systolic dysfunction
+- 9909003 Fatty degeneration of heart
+
+Tentative no; doubt: OpenEvidence 2026-10-21: type 2 myocardial infarction does not establish coronary disease
+- 1365968005 Subsequent myocardial infarction due to demand ischemia
+- 16837681000119104 Myocardial infarction due to demand ischemia
+- 879955009 Myocardial infarction with non-obstructive coronary artery
+
+Tentative yes; doubt: OpenEvidence 2026-10-21: ventricular tachycardia (other) is yes, re-entry ventricular arrhythmia is no
+- 195070000 Paroxysmal atrioventricular tachycardia
+- 195105007 Re-entry ventricular arrhythmia
+- 21421000119109 Nonsustained paroxysmal ventricular tachycardia
+- 233897008 Re-entrant atrioventricular tachycardia
+- 278482008 Atrioventricular tachycardia
+- 44103008 Ventricular arrhythmia
+- 442559009 Bundle branch reentrant ventricular tachycardia
+- 5761000119100 Nonsustained paroxysmal supraventricular tachycardia
+- 6456007 Supraventricular tachycardia
+- 6624005 Ventricular tachyarrhythmia
+- 66657009 Paroxysmal ventricular tachycardia
+- 67198005 Paroxysmal supraventricular tachycardia
+- 72654001 Supraventricular arrhythmia
+
+Tentative no; reason: OpenEvidence 2026-10-19: ventricular fibrillation is no
+- 195083004 Ventricular fibrillation and flutter
+- 233915000 Paroxysmal familial ventricular fibrillation
+- 429243003 Sustained ventricular fibrillation
+- 71908006 Ventricular fibrillation
+- 723866006 Idiopathic ventricular fibrillation not Brugada type
+
+Tentative yes; doubt: OpenEvidence 2026-10-19: rheumatic myocarditis (chronic) is yes; acute rheumatic myocarditis is no
+- 195136004 Rheumatoid myocarditis
+
+Tentative yes; doubt: OpenEvidence 2026-10-21: congenital heart block is yes
+- 204383001 Congenital complete atrioventricular heart block

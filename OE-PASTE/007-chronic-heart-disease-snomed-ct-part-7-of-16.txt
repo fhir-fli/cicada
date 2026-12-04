@@ -1,0 +1,56 @@
+Chronic heart disease (SNOMED CT, part 7 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: OpenEvidence 2026-10-21 on this condition; a structural variant, often of no consequence
+- 13453009 Anomalous muscle bands of left ventricle
+- 204394002 Congenital anomaly of myocardium
+- 253390008 Tricuspid papillary muscle abnormality
+- 253391007 Parachute malformation of tricuspid valve
+- 253392000 Congenital absence of tricuspid papillary muscle
+- 253393005 Fused tricuspid papillary muscle
+- 253394004 Hypoplastic tricuspid papillary muscle
+- 253410006 Mitral papillary muscle abnormality
+- 253411005 Absent mitral papillary muscle
+- 253412003 Fused mitral papillary muscles
+- 253413008 Hypoplastic mitral papillary muscle
+- 263944006 Anterolateral muscle band
+- 264162009 Posteromedial muscle band
+- 264571006 Septoparietal trabeculations
+- 266252006 Mitral papillary muscle dysfunction
+- 406428006 Hypertrophy of septomarginal trabeculation
+- 424045003 Myocardial bridge of coronary artery
+- 448073002 Congenital abnormality of tricuspid papillary muscle
+- 448159009 Abnormality of tricuspid subvalvar apparatus
+- 448844001 Multiple mitral papillary muscles with hammock valve
+- 448966009 Hypoplasia of trabecular portion of right ventricle
+- 449353008 Hypoplasia of trabecular portion of left ventricle
+- 460599007 Dysfunction of tricuspid valve papillary muscle
+- 88445007 Anomalous muscle bands of right ventricle
+- 897159003 Structural abnormality of trabeculae carnea of left ventricle
+- 897161007 Structural abnormality of trabeculae carneae cordis
+- 897162000 Structural abnormality of trabeculae carnea of right ventricle
+- 897406005 Structural abnormality of ventricular myocardium
+
+Tentative no; doubt: a perioperative infarction; coronary disease is not stated
+- 10971000087107 Myocardial ischemia during surgery
+- 1163440003 Postoperative acute myocardial infarction
+- 129574000 Postoperative myocardial infarction
+- 311792005 Postoperative transmural myocardial infarction of anterior wall
+- 311793000 Postoperative transmural myocardial infarction of inferior wall
+- 311796008 Postoperative subendocardial myocardial infarction
+- 703212004 Acute myocardial infarction during procedure
+
+Tentative yes; reason: OpenEvidence 2026-10-21 on this condition; a myocardial infarction or chronic ischemia shows coronary disease
+- 111000119104 Nonischemic congestive cardiomyopathy
+- 1204152002 Acute inferior non-ST segment elevation myocardial infarction
+- 1204154001 Acute non-ST segment elevation myocardial infarction of anterior wall involving right ventricle
+- 1204155000 Acute anterior non-ST segment elevation myocardial infarction
+- 1204222000 Acute non-ST segment elevation myocardial infarction of right ventricle
+- 1208872002 Subsequent anterior non-ST segment elevation myocardial infarction
+- 1208873007 Subsequent inferior non-ST segment elevation myocardial infarction
+- 12238111000119106 Acute ST segment elevation myocardial infarction of inferolateral wall
+- 12238151000119107 Acute ST segment elevation myocardial infarction of inferoposterior wall
+- 12238231000119106 Subsequent ST segment elevation myocardial infarction of anterolateral wall
+- 12238311000119109 Subsequent ST segment elevation myocardial infarction of inferolateral wall
+- 1366348003 Myocardial ischemia due to coronary arteriosclerosis

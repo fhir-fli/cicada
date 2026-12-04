@@ -1,0 +1,56 @@
+Chronic hematologic disorders (SNOMED CT, part 22 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: hematologic and other malignancy, and myeloproliferative, myelodysplastic and lymphoproliferative neoplasms, are immunocompromising conditions, not this one
+- 725390002 Acute myeloid leukemia with t(8;16)(p11;p13) translocation
+- 725437002 Chronic lymphocytic leukemia genetic mutation variant
+- 733598001 Acute myeloid leukemia with t(6;9)(p23;q34) translocation
+- 762315004 Therapy related acute myeloid leukemia due to and following administration of antineoplastic agent
+- 763309005 Acute myeloid leukemia with NPM1 somatic mutation
+- 763796007 Megakaryoblastic acute myeloid leukemia with t(1;22)(p13;q13)
+- 764855007 Acute myeloid leukemia with CEBPA somatic mutations
+- 764940002 Inherited acute myeloid leukemia
+- 766045006 Acute myeloid leukemia and myelodysplastic syndrome related to alkylating agent
+- 766046007 Acute myeloid leukemia and myelodysplastic syndrome related to topoisomerase type 2 inhibitor
+- 766048008 Acute myeloid leukemia and myelodysplastic syndrome related to ionizing radiation
+- 76621000 Cutaneous mastocytosis, infantile form
+- 773537001 Differentiation syndrome due to and following chemotherapy co-occurrent with acute promyelocytic leukemia
+- 780817000 Undifferentiated myeloproliferative disease
+- 780844005 Acute myeloid leukemia with inv(3)(q21q26.2) or t(3;3)(q21;q26.2); RPN1-EVI1
+- 788874003 B-cell prolymphocytic leukemia in remission
+- 788972003 Juvenile myelomonocytic leukemia in remission
+- 789697006 Mast cell gastritis
+- 838340006 B lymphoblastic leukemia lymphoma with t(5;14)(q31;q32); IL3-IGH
+- 838341005 B lymphoblastic leukemia lymphoma with t(v;11q23); MLL rearranged
+- 838342003 B lymphoblastic leukemia lymphoma with t(12;21) (p13;q22); TEL/AML1 (ETV6-RUNX1)
+- 838343008 B lymphoblastic leukemia lymphoma with t(1;19)(Q23;P13.3); E2A-PBX1 (TCF3/PBX1)
+- 838344002 B lymphoblastic leukemia lymphoma with hypodiploidy
+- 838346000 B lymphoblastic leukemia lymphoma with hyperdiploidy
+- 838355002 Acute myeloid leukemia with CBFB::MYH11 fusion
+- 84821000119100 Primary follicular dendritic cell sarcoma of spleen
+- 871540009 Post-polycythemia vera myelofibrosis
+- 871541008 Post-essential thrombocythemia myelofibrosis
+- 898197001 Adult T-cell leukemia/lymphoma in remission
+- 898198006 T-cell prolymphocytic leukemia in remission
+- 91854005 Acute leukemia in remission
+- 91855006 Acute leukemia
+- 91856007 Acute lymphoid leukemia in remission
+- 91857003 Acute lymphoid leukemia
+- 91858008 Acute monocytic leukemia in remission
+- 91860005 Acute myeloid leukemia in remission
+- 91861009 Acute myeloid leukemia, disease
+- 92524007 Carcinoma in situ of adenoid
+- 92642005 Carcinoma in situ of lingual tonsil
+- 92671006 Carcinoma in situ of tonsil
+- 92754004 Carcinoma in situ of spleen
+- 92803008 Carcinoma in situ of Waldeyer's ring
+- 92811003 Chronic leukemia in remission
+- 92812005 Chronic leukemia
+- 92813000 Chronic lymphoid leukemia in remission
+- 92814006 Chronic lymphoid leukemia, disease
+- 92817004 Chronic myeloid leukemia in remission
+- 92818009 Chronic myeloid leukemia
+- 93142004 Leukemia in remission
+- 93143009 Leukemia
+- 93144003 Leukemic reticuloendotheliosis of intra-abdominal lymph nodes

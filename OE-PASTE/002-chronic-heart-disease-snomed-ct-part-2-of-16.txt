@@ -1,0 +1,68 @@
+Chronic heart disease (SNOMED CT, part 2 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-19: benign ectopy
+- 251181002 Ventricular quadrigeminy
+- 251182009 Paired ventricular premature complexes
+- 251183004 Aberrantly conducted complex
+- 251186007 Ventricular escape complex
+- 251187003 Atrial escape complex
+- 251188008 Atrial parasystole
+- 27337007 Unifocal premature ventricular complexes
+- 284470004 Premature atrial contraction
+- 287057009 Atrial premature complex
+- 29717002 Premature beats
+- 38274001 Interpolated ventricular premature complexes
+- 406461004 Ectopic atrial beats
+- 47830009 Junctional escape beats
+- 59272004 Ventricular parasystole
+- 63232000 Multifocal premature beats
+- 63593006 Supraventricular premature beats
+- 719823007 Ventricular extrasystoles with syncope, perodactyly and Robin sequence syndrome
+- 75532003 Ventricular escape beat
+- 771179007 Extrasystoles, short stature, hyperpigmentation, microcephaly syndrome
+- 81681009 Junctional premature beats
+- 81898007 Ventricular escape rhythm
+- 871686004 Multiple atrial ectopics
+- 871832005 Multifocal atrial ectopics
+
+Tentative no; doubt: OpenEvidence 2026-10-21 on this condition; complete heart block, often paced; chronic disease not stated
+- 102451000119107 Complete atrioventricular block as complication of atrioventricular nodal ablation
+- 27885002 Complete atrioventricular block
+- 283645003 Lev's syndrome
+- 54016002 Mobitz type I incomplete atrioventricular block
+- 733125004 Acquired complete atrioventricular block
+- 77221000 Incomplete atrioventricular block with atrioventricular response
+
+Tentative yes; reason: OpenEvidence 2026-10-21 on this condition; a cardiomyopathy
+- 103331000119103 Toxic cardiomyopathy
+- 1086051000119107 Cardiomyopathy due to diphtheria
+- 108701000119102 Cardiomyopathy due to hypertension
+- 11104006 Dilated cardiomyopathy due to phytanic acid storage disease
+- 111285003 Dilated cardiomyopathy due to metabolic disorder
+- 1137377003 Thyrotoxic cardiomyopathy
+- 1149109001 Dilated cardiomyopathy due to electrolyte imbalance
+- 1177176009 Intermediate epidermolysis bullosa simplex with cardiomyopathy
+- 1179293006 Erythrokeratodermia cardiomyopathy syndrome
+- 1186866009 Acromegalic cardiomyopathy
+- 1187635008 Maternally inherited mitochondrial cardiomyopathy
+- 1187642008 Macrocephaly, intellectual disability, left ventricular non compaction syndrome
+- 119731000146105 Cardiomyopathy due to COVID-19
+- 1204192000 Apical hypertrophic cardiomyopathy with aneurysm
+- 1204194004 Apical hypertrophic cardiomyopathy
+- 1230303001 Fatal congenital hypertrophic cardiomyopathy due to glycogen storage disease
+- 1234750000 Dilated cardiomyopathy caused by alcohol
+- 12563008 Dilated cardiomyopathy caused by ionizing radiation
+- 1264404009 Dilated cardiomyopathy due to scleroderma
+- 1279844009 Primary triglyceride deposit cardiomyovasculopathy
+- 1373754008 Triglyceride deposit cardiomyovasculopathy
+- 15544002 Restrictive cardiomyopathy secondary to infiltrations
+- 15629741000119102 Systolic heart failure stage C due to ischemic cardiomyopathy
+- 16228931000119102 Cardiomyopathy caused by drug
+- 16253001 Dilated peripartum cardiomyopathy
+- 165468981000119105 Toxic dilated cardiomyopathy
+- 195020003 Hypertrophic cardiomyopathy without obstruction
+- 195021004 Primary dilated cardiomyopathy
+- 195025008 Cardiac glycogenosis
+- 195027000 Cardiomyopathy due to mucopolysaccharidosis

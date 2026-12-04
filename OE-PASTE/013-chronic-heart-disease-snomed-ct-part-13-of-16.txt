@@ -1,0 +1,71 @@
+Chronic heart disease (SNOMED CT, part 13 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: OpenEvidence 2026-10-21 on this condition; a supraventricular tachycardia, whose chronicity the code does not state
+- 770784003 Sinoatrial node dysfunction and deafness
+- 88412007 AV node arrhythmia
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; drug-induced or acquired, reversible
+- 1142110005 Sinus bradycardia caused by drug
+- 184004 Withdrawal arrhythmia
+- 442946007 Acquired long QT syndrome
+- 443478002 Heart block caused by drug
+- 715971003 Long QT syndrome caused by drug
+- 789693005 Acquired Brugada syndrome
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; bradycardia or a sinus pause, not chronic heart disease
+- 1142111009 Sinus bradycardia due to metabolic disease
+- 1296782003 Stable bradyarrhythmia
+- 251152003 Marked sinus arrhythmia
+- 251162005 AV-junctional (nodal) bradycardia
+- 29894000 Vagal autonomic bradycardia
+- 421869004 Bradyarrhythmia
+- 444605001 Symptomatic sinus bradycardia
+- 44602002 Persistent sinus bradycardia
+- 450919004 Atrial standstill
+- 49044005 Severe sinus bradycardia
+- 49710005 Sinus bradycardia
+- 762534000 Supraventricular bradyarrhythmia
+
+Tentative no; doubt: OpenEvidence 2026-10-21 on this condition; a genetic syndrome; heart disease only where it is present
+- 1172698005 Recurrent metabolic encephalomyopathic crises, rhabdomyolysis, cardiac arrhythmia, intellectual disability syndrome
+- 1172839002 Lethal left ventricular non-compaction, seizures, hypotonia, cataract, developmental delay syndrome
+- 1186711002 GNB5-related intellectual disability, cardiac arrhythmia syndrome
+- 19092004 Holt-Oram syndrome
+- 55475008 Lown-Ganong-Levine syndrome
+- 698270004 Cardiac arrhythmia associated with genetic disorder
+- 721010003 Heart-hand syndrome type 2
+- 721013001 Heart-hand syndrome type 3
+- 721014007 Heart-hand syndrome Slovenian type
+- 733454004 Long thumb brachydactyly syndrome
+- 773587008 X-linked intellectual disability, cardiomegaly, congestive heart failure syndrome
+
+Tentative yes; doubt: OpenEvidence 2026-10-21 on this condition; heart involvement, chronic disease not established
+- 1173036000 Combined oxidative phosphorylation defect type 23
+- 1186844002 Type 2B juvenile hereditary hemochromatosis
+- 1186849007 Type 2A juvenile hereditary hemochromatosis
+- 1197430005 QRSL1-related combined oxidative phosphorylation defect
+- 27277001 Gouty tophus of heart
+- 301122000 Myocardial lesion
+- 471863000 Disorder of myocardium due to sickle cell hemoglobinopathy
+- 50855007 Juvenile hemochromatosis
+- 61179004 Cardiac beriberi
+- 725027004 Muscle and heart glycogen synthase deficiency
+- 774148007 Polyglucosan body myopathy type 1
+- 775908005 Combined oxidative phosphorylation defect type 17
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; a rhythm finding
+- 11849007 AV junctional rhythm
+- 29320008 Ectopic rhythm
+- 49260003 Idioventricular rhythm
+- 50799005 Atrioventricular dissociation
+- 61277005 Accelerated idioventricular rhythm
+- 71792006 Nodal rhythm disorder
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; transient, fetal or neonatal
+- 1186718008 Neonatal encephalomyopathy, cardiomyopathy, respiratory distress syndrome
+- 1264229001 Fetal cardiac arrest
+- 180906006 Neonatal cardiac arrest
+- 181869007 Neonatal cardiorespiratory arrest
+- 194943002 Neonatal acute aseptic myocarditis

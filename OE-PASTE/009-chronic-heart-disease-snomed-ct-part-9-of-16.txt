@@ -1,0 +1,49 @@
+Chronic heart disease (SNOMED CT, part 9 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: OpenEvidence 2026-10-21 on this condition; a myocardial infarction or chronic ischemia shows coronary disease
+- 281093002 Hibernating myocardium
+- 285981000119103 Acute ST segment elevation myocardial infarction involving left anterior descending coronary artery
+- 304914007 Acute Q wave myocardial infarction
+- 307140009 Acute non-Q wave infarction
+- 314207007 Non-Q wave myocardial infarction
+- 32574007 Past myocardial infarction diagnosed on ECG AND/OR other special investigation, but currently presenting no symptoms
+- 35401000087106 Old infarct of myocardium of apex of heart
+- 35411000087108 Old infarct of myocardium of anterolateral region
+- 35421000087100 Old inferolateral myocardial infarction
+- 35431000087103 Old infarct of high lateral wall of myocardium
+- 35441000087109 Old infarct of myocardium of posterolateral region
+- 35451000087107 Old infarct of myocardium of ventricular septum
+- 394710008 First myocardial infarction
+- 401303003 Acute ST segment elevation myocardial infarction
+- 401314000 Acute non-ST segment elevation myocardial infarction
+- 418044006 Myocardial infarction in recovery phase
+- 42531007 Microinfarct of heart
+- 426856002 Ischemic congestive cardiomyopathy
+- 428196007 Mixed myocardial ischemia and infarction
+- 44811000087108 Acute ST segment elevation myocardial infarction due to distal left circumflex coronary artery occlusion
+- 44821000087100 Acute ST segment elevation myocardial infarction due to mid left circumflex coronary artery occlusion
+- 44831000087103 Acute ST segment elevation myocardial infarction due to obtuse marginal branch of left circumflex coronary artery occlusion
+- 44841000087109 Acute ST segment elevation myocardial infarction due to posterolateral branch of left circumflex coronary artery occlusion
+- 44851000087107 Acute ST segment elevation myocardial infarction due to proximal left circumflex coronary artery occlusion
+- 472100003 Ischemic dilated cardiomyopathy due to coronary artery disease
+- 52035003 Acute anteroapical myocardial infarction
+- 54329005 Acute myocardial infarction of anterior wall
+- 57054005 Acute myocardial infarction
+- 58612006 Acute myocardial infarction of lateral wall
+- 59063002 Acute myocardial infarction of apical-lateral wall
+- 62695002 Acute anteroseptal myocardial infarction
+- 64627002 Acute myocardial infarction of high lateral wall
+- 65547006 Acute myocardial infarction of inferolateral wall
+- 699668009 Secondary nonischemic congestive cardiomyopathy
+- 70211005 Acute myocardial infarction of anterolateral wall
+- 703164000 Acute anterior ST segment elevation myocardial infarction
+- 703165004 Acute ST segment elevation myocardial infarction of anterior wall involving right ventricle
+- 703209002 Subsequent ST segment elevation myocardial infarction of inferior wall
+- 703210007 Subsequent ST segment elevation myocardial infarction of anterior wall
+- 703211006 Subsequent ST segment elevation myocardial infarction
+- 703213009 Acute ST segment elevation myocardial infarction of inferior wall
+- 703251009 Acute myocardial infarction of inferior wall involving right ventricle
+- 703252002 Acute myocardial infarction of anterior wall involving right ventricle
+- 703253007 Acute ST segment elevation myocardial infarction of inferior wall involving right ventricle

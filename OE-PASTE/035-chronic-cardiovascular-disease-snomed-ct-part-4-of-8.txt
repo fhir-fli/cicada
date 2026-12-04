@@ -1,0 +1,67 @@
+Chronic cardiovascular disease (SNOMED CT, part 4 of 8)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; a skin or small-vessel condition
+- 8214000 Telangiectasia macularis eruptiva perstans
+- 91304009 Capillary fragility abnormality
+
+Tentative no; reason: OpenEvidence 2026-10-19: cerebrovascular disease has its own CDSi condition
+- 111298007 Chronic cerebral ischemia
+- 1173997008 Pontine autosomal dominant microangiopathy with leukoencephalopathy
+- 1187126002 ITM2B-related amyloidosis
+- 124171000119105 Chronic intractable migraine without aura
+- 427419006 Transformed migraine
+- 443095000 Hemicrania continua
+- 45639009 Hereditary cerebral amyloid angiopathy, Icelandic type
+- 56453003 Hereditary cerebral amyloid angiopathy, Dutch type
+- 724357007 Hereditary cerebral hemorrhage with amyloidosis
+- 783161005 ABri amyloidosis
+- 783258000 ADan amyloidosis
+- 783787000 Retinal vasculopathy with cerebral leukoencephalopathy and systemic manifestations
+- 95657009 Chronic mixed headache syndrome
+
+Tentative no; doubt: OpenEvidence 2026-10-21 on this condition; an acute arterial occlusion; chronic arterial disease is not stated
+- 116291000119103 Occlusion of renal artery due to embolism
+- 1204126008 Cholesterol atheromatous embolism of digital artery
+- 16009271000119101 Embolism of artery of right upper limb
+- 16009311000119101 Bilateral atheroembolism of upper limbs
+- 16009351000119100 Atheroembolism of artery of left upper limb
+- 16009391000119105 Atheroembolism of artery of right upper limb
+- 16009431000119100 Embolism of artery of left upper limb
+- 16012511000119101 Embolism of artery of left lower limb
+- 16012551000119100 Embolism of artery of right lower limb
+- 16012591000119105 Embolism of left popliteal artery
+- 16012671000119108 Embolism of right popliteal artery
+- 16012711000119107 Bilateral atheroembolism of lower limbs
+- 196999001 Superior mesenteric artery embolus
+- 233973000 Femoral artery embolus
+- 233974006 Brachial artery embolus
+- 243286001 Acute mesenteric arterial occlusion
+- 276500007 Mesenteric embolus
+- 286959000 Peripheral arterial embolism
+- 297135003 Subclavian artery embolus
+- 297136002 Axillary artery embolus
+- 297140006 Inferior mesenteric artery embolus
+- 297141005 Popliteal artery embolus
+- 312375001 Upper limb arterial embolus
+- 312377009 Post-radiological embolism of upper limb artery
+- 312378004 Lower limb arterial embolus
+- 312380005 Post-radiological embolism of lower limb artery
+- 425527003 Atheromatous embolus of lower limb
+- 427567003 Atheromatous embolus of upper limb
+- 51677000 Atheroembolism of renal arteries
+- 735572005 Acute occlusion of artery of upper limb
+- 735574006 Acute occlusion of artery of lower limb
+- 80383008 Embolism of iliac artery
+- 95580006 Renal artery embolism
+
+Tentative no; doubt: OpenEvidence 2026-10-19: renal or other organ, not cardiac
+- 1179295004 BVES-related limb girdle muscular dystrophy
+- 1336124006 Complement component 4 dense deposit disease
+- 1373674009 Chronic cardiorenal syndrome
+- 1373675005 Chronic renocardiac syndrome
+- 24001002 Chronic gastrojejunal ulcer with hemorrhage, with perforation and with obstruction
+- 45640006 Chronic gastrojejunal ulcer with hemorrhage and perforation
+- 46523000 Chronic gastrojejunal ulcer with hemorrhage and with perforation but without obstruction
+- 57246001 Chronic gastric ulcer with hemorrhage

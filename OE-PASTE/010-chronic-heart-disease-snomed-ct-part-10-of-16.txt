@@ -1,0 +1,45 @@
+Chronic heart disease (SNOMED CT, part 10 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: OpenEvidence 2026-10-21 on this condition; a myocardial infarction or chronic ischemia shows coronary disease
+- 703360004 Subsequent non-ST segment elevation myocardial infarction
+- 70422006 Acute subendocardial infarction
+- 70998009 Acute myocardial infarction of posterobasal wall
+- 726499301000119105 Myocardial infarction due to atherothrombotic coronary artery disease
+- 73795002 Acute myocardial infarction of inferior wall
+- 76593002 Acute myocardial infarction of inferoposterior wall
+- 79009004 Acute myocardial infarction of septum
+- 836293000 Acute myocardial infarction of right ventricle
+- 836294006 Acute myocardial infarction of apex of heart
+- 836295007 Acute myocardial infarction of inferolateral wall with posterior extension
+- 840309000 Acute ST segment elevation myocardial infarction due to proximal left anterior descending coronary artery occlusion
+- 840312002 Acute ST segment elevation myocardial infarction due to mid left anterior descending coronary artery occlusion
+- 840316004 Acute ST segment elevation myocardial infarction due to distal left anterior descending coronary artery occlusion
+- 840609007 Acute ST segment elevation myocardial infarction due to occlusion of anterior descending branch of left coronary artery
+- 840680009 Acute ST segment elevation myocardial infarction due to occlusion of septal branch of anterior descending branch of left coronary artery
+- 846668006 Acute ST segment elevation myocardial infarction due to occlusion of diagonal branch of anterior descending branch of left coronary artery
+- 846683001 Acute ST segment elevation myocardial infarction due to occlusion of intermediate artery
+- 868214006 Acute ST segment elevation myocardial infarction due to occlusion of proximal portion of right coronary artery
+- 868217004 Acute ST segment elevation myocardial infarction due to occlusion of distal portion of right coronary artery
+- 868220007 Acute ST segment elevation myocardial infarction due to occlusion of mid portion of right coronary artery
+- 868224003 Acute ST segment elevation myocardial infarction due to occlusion of marginal branch of right coronary artery
+- 868225002 Acute ST segment elevation myocardial infarction due to occlusion of posterior descending branch of right coronary artery
+- 868226001 Acute ST segment elevation myocardial infarction due to occlusion of posterior lateral branch of right coronary artery
+- 87343002 Prinzmetal angina
+- 896689003 Acute myocardial infarction due to occlusion of circumflex branch of left coronary artery
+- 896691006 Acute ST segment elevation myocardial infarction due to occlusion of circumflex branch of left coronary artery
+- 896696001 Acute ST segment elevation myocardial infarction of apex of heart
+- 896697005 Acute ST segment elevation myocardial infarction of right ventricle
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; acute carditis
+- 11176009 Acute myopericarditis
+- 18484008 Subacute interstitial myocarditis
+- 194709000 Acute rheumatic myocarditis
+- 194942007 Acute myocarditis associated with another disorder
+- 194944008 Acute myocarditis - coxsackie
+- 194945009 Acute myocarditis - diphtheritic
+- 194946005 Acute myocarditis - influenzal
+- 194947001 Acute syphilitic myocarditis
+- 194948006 Acute myocarditis - toxoplasmosis
+- 194949003 Acute tuberculous myocarditis

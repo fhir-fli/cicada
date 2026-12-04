@@ -1,0 +1,56 @@
+Chronic hematologic disorders (SNOMED CT, part 12 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: hematologic and other malignancy, and myeloproliferative, myelodysplastic and lymphoproliferative neoplasms, are immunocompromising conditions, not this one
+- 10294000 Reactive mastocytosis
+- 105111000119109 Primary squamous cell carcinoma of thymus
+- 109391009 Kaposi's sarcoma of lymph nodes
+- 109991003 Acute panmyelosis with myelofibrosis
+- 109992005 Polycythemia vera
+- 109993000 Chronic myeloproliferative disorder
+- 109995007 Myelodysplastic syndrome
+- 109998009 Myelodysplastic syndrome with ring sideroblasts and single lineage dysplasia
+- 110002002 Mast cell leukemia
+- 110004001 Acute promyelocytic leukemia, FAB M3
+- 110005000 Acute myelomonocytic leukemia, FAB M4
+- 110006004 Prolymphocytic leukemia
+- 110007008 Adult T-cell leukemia/lymphoma
+- 110013004 Overlapping malignant neoplasm of tonsil
+- 1142186009 Myelodysplasia of bilineage
+- 1142195001 Myelodysplasia of single lineage
+- 1148891004 Bullous diffuse cutaneous mastocytosis
+- 1148906001 Acute myeloid leukemia with t(8;21)(q22;q22) RUNX1-RUNX1T1
+- 1153341001 Myeloproliferative hypereosinophilic syndrome
+- 1153344009 Pseudoxanthomatous nodular cutaneous mastocytosis
+- 1153366002 Inflammatory pseudoneoplasm of spleen
+- 1153374001 Myelofibrosis caused by drug
+- 1153377008 Mixed phenotype acute leukemia with t(9;22) (q34;q11.2); BCR-ABL1
+- 1153379006 Mixed phenotype acute leukemia with T-cell and myeloid lineage
+- 1153381008 Mixed phenotype acute leukemia with myeloid and B-cell lymphoid phenotypes
+- 1156784009 Localized Castleman disease
+- 1156805003 Multicentric Castleman disease
+- 1157157006 Acute myeloid leukemia with 11q23 abnormality
+- 1162531007 Acute myeloid leukemia in complete remission
+- 116701000119101 Marginal zone lymphoma of lymph nodes of pelvis
+- 116811000119106 Non-Hodgkin lymphoma of central nervous system metastatic to lymph node of lower limb
+- 116821000119104 Non-Hodgkin lymphoma of central nervous system metastatic to lymph node of upper limb
+- 116841000119105 Marginal zone lymphoma of lymph nodes of multiple sites
+- 116861000119109 Marginal zone lymphoma of lymph nodes of upper limb
+- 116871000119103 Mantle cell lymphoma of lymph nodes of multiple sites
+- 116881000119100 Mantle cell lymphoma of lymph nodes of pelvis
+- 116891000119102 Mantle cell lymphoma of lymph nodes of lower limb
+- 116911000119100 Mantle cell lymphoma of lymph nodes of upper limb
+- 116941000119101 Mantle cell lymphoma of lymph nodes of thorax
+- 117211000119105 Peripheral T-cell lymphoma of lymph nodes of multiple sites
+- 118612006 Malignant histiocytosis
+- 118613001 Hairy cell leukemia
+- 118615008 Mast cell sarcoma
+- 1187123005 Mixed phenotype acute leukemia
+- 1197276007 Primary squamous cell carcinoma of Waldeyer ring
+- 1197285007 Metastatic squamous cell carcinoma to thoracic lymph node
+- 1197292002 Metastatic squamous cell carcinoma of pelvic lymph node
+- 1197293007 Metastatic squamous cell carcinoma of lymph nodes of head and neck
+- 1197295000 Metastatic squamous cell carcinoma to lymph nodes of multiple sites
+- 1197297008 Metastatic squamous cell carcinoma to lymph node of lower limb
+- 1197299006 Metastatic squamous cell carcinoma to lymph node of upper limb

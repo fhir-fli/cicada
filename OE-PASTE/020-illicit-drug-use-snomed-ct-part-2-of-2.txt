@@ -1,0 +1,39 @@
+Illicit drug use (SNOMED CT, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Illicit drug use" (CDSi observation 040) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: OpenEvidence 2026-10-19: illicit drug use as CDC defines it (2012); injection drug use, or heroin or cocaine
+- 226034001 Injecting drug user
+- 228386005 Injects drugs subcutaneously
+- 228387001 Injects drugs intramuscularly
+- 228388006 Intravenous drug user
+- 228389003 Groin injector
+- 228395002 Shares drug injecting equipment
+- 228397005 Shares drug equipment
+- 228398000 Frontloading
+- 228399008 Shares syringes
+- 228400001 Shares needles
+- 228402009 Cleans drug injection equipment
+- 228405006 Obtains clean needles
+- 228406007 Uses needle exchange scheme
+- 228407003 Obtains clean syringes
+- 228410005 Uses needle and syringe exchange scheme
+- 365984004 Drug injection behavior - finding
+- 365985003 Drug injecting equipment hygiene - finding
+- 373613000 Cleans own needles
+- 429782000 Cocaine misuse
+- 715818002 Cleans drug injection needle with bleach
+
+Tentative no; reason: a behaviour that does not establish drug use
+- 228440007 Drug-related offending behavior
+- 228441006 Dealing with drugs
+- 228442004 Selling drugs
+- 228443009 Buying drugs
+- 228444003 Possession of drugs
+- 460751000124103 Has access to opioid
+
+Tentative yes; reason: OpenEvidence 2026-10-19: illicit drug use as CDC defines it (2012)
+- 424848002 Recreational drug user
+
+Tentative no; doubt: drug seeking concerns prescribed drugs; an illegal drug is not established
+- 441668002 Drug seeking behavior

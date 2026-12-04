@@ -1,0 +1,66 @@
+Transplantation (SNOMED CT, part 1 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Transplantation" (CDSi observation 269) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: OpenEvidence 2026-10-21: an unspecified transplant is Transplantation only
+- 11173001 Bypass transplantation with allogeneic transplant
+- 28372008 Delayed allogeneic transplantation, cadaver donor
+- 50053001 Delayed allogeneic transplantation, living donor
+- 50223000 Allogeneic transplantation
+- 53959004 Xenogeneic transplantation
+- 58844008 Bypass transplantation with xenogeneic transplant
+- 86403000 Immediate allogeneic transplantation, living donor
+- 91321000 Immediate allogeneic transplantation, cadaver donor
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; an autograft needs no immunosuppression
+- 112891005 Autotransplantation of thyroid tissue
+- 175899003 Autotransplantation of kidney
+- 180000003 Autotransplantation of adrenal medulla to caudate nucleus of brain
+- 345797001 Autotransplantation of pancreatic tissue
+- 405768001 Autotransplantation of heart
+- 53088000 Autogenous transplantation
+- 62399001 Autotransplantation of ovary
+- 62511003 Autotransplant of lung
+
+Tentative yes; reason: OpenEvidence 2026-10-21: a hematopoietic (bone marrow or stem cell) transplant is HSCT and Transplantation
+- 1172516002 High-dose chemotherapy with stem cell transplant
+- 1269349006 Stem cell transplant
+- 174241000112100 Transplantation of allogeneic hematopoietic stem cell
+- 234332000 Allogeneic T-cell depleted allogeneic bone marrow transplant
+- 234334004 Allogeneic related bone marrow transplant
+- 234335003 Allogeneic unrelated bone marrow transplant
+- 234336002 Hemopoietic stem cell transplant
+- 23719005 Transplantation of bone marrow
+- 278257006 Peripheral blood stem cell transplantation
+- 425563003 Cord blood transplant to bone marrow
+- 425843001 Allogeneic peripheral blood stem cell transplant
+- 426425001 Allograft of bone marrow from sibling donor
+- 427423003 Allogeneic bone marrow transplant from matched unrelated donor
+- 427615008 Allogeneic cord blood transplant to bone marrow
+- 442557006 Allogeneic bone marrow transplant from unmatched unrelated donor
+- 445757003 Allogeneic bone marrow transplantation without purging
+- 446253009 Allogeneic bone marrow transplantation with purging
+- 58390007 Allogeneic bone marrow transplantation
+
+Tentative no; reason: OpenEvidence 2026-10-19: corneal or tissue graft; no systemic immunosuppression
+- 119911006 Salivary gland transplantation
+- 120065003 Fallopian tube transplantation
+- 120094005 Orbit transplantation
+- 120095006 Eye transplantation
+- 120110004 Eyelid transplantation
+- 120127007 Posterior segment of eye transplantation
+- 120131001 Extraocular muscle transplantation
+- 1222623009 Penetrating keratoplasty with implantation of posterior chamber intraocular lens
+- 1230281003 Transplant of bilateral cornea of eyes
+- 1304064008 Excision of pterygium with corneal graft
+- 1413003 Penetrating keratoplasty with homograft
+- 145131000146103 Repair of burn injury with transplantation of skin
+- 173278008 Allotransplantation of tooth
+- 173279000 Autotransplantation of tooth
+- 24670001 Transplantation of conjunctiva for pterygium
+- 38487005 Closure of fistula of cornea with lamellar autograft
+- 38948000 Lamellar keratoplasty with autograft
+- 40073002 Penetrating keratoplasty in pseudophakia
+- 40464001 Epikeratophakia
+- 42101009 Penetrating keratoplasty
+- 426926007 Transplantation of conjunctiva

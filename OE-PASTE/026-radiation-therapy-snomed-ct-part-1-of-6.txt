@@ -1,0 +1,59 @@
+Radiation therapy (SNOMED CT, part 1 of 6)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Radiation therapy" (CDSi observation 159) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: radiotherapy; OpenEvidence 2026-11-29: counts while current or within about 3 months, as ACIP's radiation rules require
+- 10611004 External beam radiation therapy using protons
+- 1103661000000108 Radioligand therapy using lutetium (177-Lu) labeled somatostatin analog
+- 1127003 Interstitial radium application
+- 113117004 External beam radiation therapy particulate radiation
+- 113120007 Interstitial brachytherapy
+- 11331000224100 Tomotherapy
+- 1148692008 Radiation therapy following chemotherapy
+- 1156382005 Intensity modulated intracavitary brachytherapy
+- 1156384006 Pulsed dose rate brachytherapy
+- 1156505006 External beam radiation therapy using carbon ions
+- 1156506007 External beam radiation therapy using photons
+- 1156524009 Intensity modulated external beam neutron radiation therapy
+- 1156525005 Mixed beam external beam radiation therapy
+- 1156526006 Two dimensional external beam radiation therapy
+- 1156528007 External beam radiation therapy using particle spot scanning technique
+- 1156529004 External beam radiation therapy using particle passive scattering technique
+- 1156530009 Volumetric modulated arc therapy
+- 1156707000 Low dose rate brachytherapy
+- 1156708005 Low dose rate brachytherapy using temporary radioactive source
+- 115959002 Stereotactic radiosurgery
+- 115960007 Total skin electron beam therapy
+- 1162782007 Three dimensional external beam radiation therapy
+- 1163157007 Ultra high dose rate radiotherapy
+- 118640001 Radioimmunotherapy
+- 1204242009 External beam radiation therapy using particle scanning technique
+- 1255359001 Fractionated dose stereotactic radiation therapy
+- 1263392007 Extracorporeal irradiation of tumor bearing bone and reimplantation
+- 1263784000 Radioligand therapy using lutetium (Lu-177) vipivotide tetraxetan
+- 1264389002 Radiation therapy to oral cavity
+- 1269317006 Radiotherapy to urinary bladder
+- 1286801002 Real time neoplasm tracking external beam radiotherapy
+- 1286802009 External beam radiotherapy using internal target volume approach
+- 1287682002 Intraoperative electron beam radiotherapy for malignant colorectal neoplasm
+- 1296900004 Rhenium 188 brachytherapy
+- 1297069006 Fractionated dose radiotherapy
+- 1297350006 Surface guided radiation therapy
+- 1304313004 Robotic radiotherapy
+- 1332089004 External beam radiation therapy using electromagnetic transponder real time tumor tracking
+- 1335864002 Imaging guided radiotherapy using fiducial marker target localization
+- 1343390005 Irradiation of neoplasm of bone
+- 1343391009 Irradiation of metastatic neoplasm to bone
+- 1343392002 Irradiation of neoplasm of thyroid
+- 1343393007 Irradiation of metastatic neoplasm to thyroid
+- 1343419009 Gamma radiation brachytherapy using surface mold applicator
+- 1344958001 Radiotherapy for palliation of neoplasm
+- 1356887006 Radionuclide therapy of neuroendocrine tumor using lutetium-177 dotatate
+- 1359774006 External beam radiation therapy to thyroid
+- 1370942004 Low energy contact X-ray brachytherapy of rectum
+- 1389186006 Theranostics therapy
+- 1389435007 Image-guided radiotherapy
+- 14473006 Surface brachytherapy
+- 152198000 Brachytherapy
+- 16554781000119103 Intravenous radionuclide therapy using strontium 89
+- 16554931000119102 Intravenous radionuclide therapy using radium 223 dichloride

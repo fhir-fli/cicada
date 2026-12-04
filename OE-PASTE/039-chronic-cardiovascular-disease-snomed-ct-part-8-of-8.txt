@@ -1,0 +1,59 @@
+Chronic cardiovascular disease (SNOMED CT, part 8 of 8)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-19: isolated hypertension is excluded
+- 1396372003 Hypertension in chronic kidney disease stage 5 on dialysis
+- 1396374002 Hypertension in chronic kidney disease stage 5 on dialysis due to type 1 diabetes mellitus
+- 1396375001 Hypertension in chronic kidney disease stage 5 on dialysis due to type 2 diabetes mellitus
+- 140101000119109 Hypertension in chronic kidney disease stage 5 due to type 2 diabetes mellitus
+- 140111000119107 Hypertension in chronic kidney disease stage 4 due to type 2 diabetes mellitus
+- 140121000119100 Hypertension in chronic kidney disease stage 3 due to type 2 diabetes mellitus
+- 140131000119102 Hypertension in chronic kidney disease stage 2 due to type 2 diabetes mellitus
+- 423674003 Chronic peripheral venous hypertension
+- 71421000119105 Hypertension in chronic kidney disease due to type 2 diabetes mellitus
+- 71701000119105 Hypertension in chronic kidney disease due to type 1 diabetes mellitus
+
+Tentative no; doubt: OpenEvidence 2026-10-19: pericardial, not established as chronic heart disease
+- 233886008 Chronic infective pericarditis
+- 233887004 Chronic cholesterol pericardial effusion
+- 23627006 Chronic pericarditis
+- 27017003 Chronic effusive pericarditis
+- 39244004 Pericarditis secondary to myxedema
+- 42999000 Chronic adhesive pericarditis
+- 52535005 Chronic constrictive pericarditis
+- 756003 Chronic rheumatic myopericarditis
+- 78069008 Chronic rheumatic pericarditis
+- 90453003 Chronic rheumatic mediastinopericarditis
+
+Tentative yes; doubt: OpenEvidence 2026-10-21 on this condition; heart, chronicity not stated
+- 26950008 Chronic ectopic atrial tachycardia
+- 470752003 Progression of fetal right ventricular outflow tract obstruction
+- 470753008 Progression of fetal left ventricular outflow tract obstruction
+- 720507006 Chronic atrial and intestinal dysrhythmia
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; low blood pressure, not heart or arterial disease
+- 286963007 Idiopathic chronic hypotension
+- 718685006 Orthostatic hypotension co-occurrent and due to Parkinson's disease
+- 72585000 Parkinsonian syndrome with idiopathic orthostatic hypotension
+- 75181005 Chronic orthostatic hypotension
+- 77545000 Chronic hypotension
+- 84438001 Pure autonomic failure
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; not heart or arterial disease
+- 37980001 Concato's disease
+- 402416000 Urticarial vasculitis with monoclonal IgM component, Schnitzler
+- 42402006 Kartagener syndrome
+- 45256007 Cruveilhier-Baumgarten syndrome
+
+Tentative no; doubt: OpenEvidence 2026-10-21 on this condition; aortitis occurs in a minority
+- 405810005 Cogan's syndrome
+
+Tentative yes; reason: OpenEvidence 2026-10-19: hypertensive heart disease is cardiac involvement beyond isolated hypertension
+- 8501000119104 Hypertensive heart and chronic kidney disease
+- 96701000119107 Hypertensive heart AND chronic kidney disease on dialysis
+- 96711000119105 Hypertensive heart AND chronic kidney disease stage 5
+- 96721000119103 Hypertensive heart AND chronic kidney disease stage 4
+- 96731000119100 Hypertensive heart AND chronic kidney disease stage 3
+- 96741000119109 Hypertensive heart AND chronic kidney disease stage 2
+- 96751000119106 Hypertensive heart AND chronic kidney disease stage 1

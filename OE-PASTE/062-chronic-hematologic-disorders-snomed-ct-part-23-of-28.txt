@@ -1,0 +1,56 @@
+Chronic hematologic disorders (SNOMED CT, part 23 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: hematologic and other malignancy, and myeloproliferative, myelodysplastic and lymphoproliferative neoplasms, are immunocompromising conditions, not this one
+- 93145002 Leukemic reticuloendotheliosis of intrapelvic lymph nodes
+- 93146001 Leukemic reticuloendotheliosis of intrathoracic lymph nodes
+- 93150008 Leukemic reticuloendotheliosis of lymph nodes of multiple sites
+- 93151007 Hairy cell leukemia of spleen
+- 93169003 Lymphoid leukemia in remission
+- 93182006 Malignant histiocytosis of intra-abdominal lymph nodes
+- 93183001 Malignant histiocytosis of intrapelvic lymph nodes
+- 93184007 Malignant histiocytosis of intrathoracic lymph nodes
+- 93188005 Malignant histiocytosis of lymph nodes of multiple sites
+- 93189002 Malignant histiocytosis of spleen
+- 93191005 Malignant lymphoma of intra-abdominal lymph nodes
+- 93192003 Malignant lymphoma of intrapelvic lymph nodes
+- 93193008 Malignant lymphoma of intrathoracic lymph nodes
+- 93197009 Malignant lymphoma of lymph nodes of multiple sites
+- 93198004 Malignant lymphoma of spleen
+- 93200005 Mast cell sarcoma of intra-abdominal lymph nodes
+- 93201009 Mast cell sarcoma of intrapelvic lymph nodes
+- 93202002 Mast cell sarcoma of intrathoracic lymph nodes
+- 93451002 Erythroleukemia, FAB M6
+- 93493001 Hodgkin's disease, lymphocytic-histiocytic predominance of intra-abdominal lymph nodes
+- 93494007 Hodgkin's disease, lymphocytic-histiocytic predominance of intrapelvic lymph nodes
+- 93495008 Hodgkin's disease, lymphocytic-histiocytic predominance of intrathoracic lymph nodes
+- 93500006 Hodgkin's disease, lymphocytic-histiocytic predominance of spleen
+- 93509007 Hodgkin's disease, mixed cellularity of spleen
+- 93518009 Hodgkin's disease, nodular sclerosis of spleen
+- 93520007 Hodgkin's disease of intra-abdominal lymph nodes
+- 93521006 Hodgkin's disease of intrapelvic lymph nodes
+- 93522004 Hodgkin's disease of intrathoracic lymph nodes
+- 93526001 Hodgkin's disease of lymph nodes of multiple sites
+- 93527005 Hodgkin's disease of spleen
+- 93530003 Hodgkin's granuloma of intrapelvic lymph nodes
+- 93531004 Hodgkin's granuloma of intrathoracic lymph nodes
+- 93536009 Hodgkin's granuloma of spleen
+- 93547002 Hodgkin's sarcoma of intra-abdominal lymph nodes
+- 93548007 Hodgkin's sarcoma of intrapelvic lymph nodes
+- 93549004 Hodgkin's sarcoma of intrathoracic lymph nodes
+- 93554008 Hodgkin's sarcoma of spleen
+- 93662008 Primary malignant neoplasm of adenoid
+- 93720005 Primary malignant neoplasm of bone marrow
+- 93868009 Primary malignant neoplasm of lingual tonsil
+- 94071006 Primary malignant neoplasm of spleen
+- 94096009 Primary malignant neoplasm of thymus
+- 94144008 Primary malignant neoplasm of Waldeyer's ring
+- 94148006 Megakaryocytic leukemia in remission
+- 94158005 Metastatic malignant neoplasm to adenoid
+- 94181007 Metastatic malignant neoplasm to axillary lymph nodes
+- 94217008 Metastatic malignant neoplasm to bone marrow
+- 94227002 Metastatic malignant neoplasm to bronchopulmonary lymph nodes
+- 94268006 Metastatic malignant neoplasm to cubital lymph nodes
+- 94285008 Metastatic malignant neoplasm to epitrochlear lymph nodes
+- 94299007 Metastatic malignant neoplasm to femoral lymph nodes

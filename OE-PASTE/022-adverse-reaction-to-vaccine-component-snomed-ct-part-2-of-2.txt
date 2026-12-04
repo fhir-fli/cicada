@@ -1,0 +1,44 @@
+Adverse reaction to vaccine component (SNOMED CT, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Adverse reaction to vaccine component" (CDSi observation 080) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: a severe allergic reaction, not an adverse effect; an adverse reaction or effect, not stated to be a severe allergy
+- 219084006 Adverse reaction to tetanus vaccine
+- 219085007 Adverse reaction to diphtheria vaccine
+- 219088009 Adverse reaction to meningococcal vaccine
+- 219094001 Adverse reaction to typhus vaccine
+- 219095000 Adverse reaction to yellow fever vaccine
+- 219096004 Adverse reaction to measles vaccine
+- 293105009 Adverse reaction to anthrax vaccine
+- 293108006 Adverse reaction to diphtheria and tetanus vaccine
+- 293109003 Adverse reaction to diphtheria, pertussis, and tetanus vaccine
+- 293110008 Adverse reaction to hepatitis B vaccine
+- 293114004 Adverse reaction to mumps vaccine
+- 293115003 Adverse reaction to pertussis vaccine
+- 293116002 Adverse reaction to pneumococcal vaccine
+- 293117006 Adverse reaction to poliomyelitis vaccine
+- 293118001 Adverse reaction to rabies vaccine
+- 293119009 Adverse reaction to rubella vaccine
+- 293120003 Adverse reaction to smallpox vaccine
+- 293122006 Adverse reaction to typhoid vaccine
+- 293125008 Adverse reaction to measles and mumps and rubella vaccine
+- 293126009 Adverse reaction to hepatitis A vaccine
+- 293127000 Adverse reaction to Haemophilus influenzae type b vaccine
+- 31367003 Encephalomyelitis caused by vaccine
+- 408672009 Adverse reaction to viral vaccine
+- 420113004 Adverse reaction to influenza virus vaccine
+- 698578005 Fever caused by vaccine product containing only Bordetella pertussis and Clostridium tetani and Corynebacterium diphtheriae antigens
+- 698579002 Fever caused by diphtheria vaccine
+- 698580004 Fever caused by tetanus vaccine
+- 698581000 Fever caused by pertussis vaccine
+
+Tentative no; reason: OpenEvidence 2026-10-19: anti-PF4 disorders are not an allergy to a vaccine component
+- 1156746003 VITT - vaccine-induced immune thrombotic thrombocytopenia
+- 1340018008 TTS (thrombosis with thrombocytopenia syndrome) following non-replicating adenovirus vector COVID-19 vaccination
+
+Tentative yes; reason: OpenEvidence 2026-10-21: a severe allergic reaction, not an adverse effect; anaphylaxis is a severe allergic reaction
+- 1217476001 Anaphylaxis caused by component of vaccine product
+- 914587451000119107 Anaphylaxis caused by component of vaccine product against severe acute respiratory syndrome coronavirus 2
+
+Tentative yes; doubt: OpenEvidence 2026-10-21: a severe allergic reaction, not an adverse effect; an allergic reaction, severity not stated
+- 15920121000119103 Allergic reaction caused by vaccine product

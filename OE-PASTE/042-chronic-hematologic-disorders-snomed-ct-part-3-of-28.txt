@@ -1,0 +1,73 @@
+Chronic hematologic disorders (SNOMED CT, part 3 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; lymph node, spleen, tonsil, thymus or bone, an infection, an injury or a finding
+- 1162654006 Splenomegaly due to storage disease
+- 1179378005 Osteomyelitis caused by Salmonella enterica enterica serovar Typhi
+- 1187113001 Mucopolysaccharidosis-like plus disease
+- 1197362009 STAT3-related early-onset multisystem autoimmune disease
+- 1197594000 Periodic fever, infantile enterocolitis, autoinflammatory syndrome
+- 1204159006 Acute mediastinal lymphadenitis
+- 1204161002 Acute inguinal lymphadenitis
+- 1204199009 Acute occipital lymphadenitis
+- 1204201006 Acute pelvic lymphadenitis
+- 1204221007 Acute inflammation of retroperitoneal lymph node
+- 1204420006 Chronic nonbacterial osteomyelitis/chronic recurrent multifocal osteomyelitis
+- 1231681002 Parinaud oculoglandular syndrome
+- 1235004000 Lymphadenitis caused by Toxoplasma gondii
+- 123616008 Granulocytic hyperplasia of bone marrow
+- 123617004 Fleckmilz
+- 123725008 Mild bone marrow hyperplasia
+- 123726009 Moderate bone marrow hyperplasia
+- 123727000 Severe bone marrow hyperplasia
+- 123728005 Recurrent bone marrow hyperplasia
+- 125574005 Angiolymphoid hyperplasia with eosinophilia
+- 127074004 Superficial lymphadenopathy
+- 127075003 Deep lymphadenopathy
+- 127076002 Occipital lymphadenopathy
+- 127077006 Posterior auricular lymphadenopathy
+- 127078001 Anterior auricular lymphadenopathy
+- 127079009 Inferior auricular lymphadenopathy
+- 127080007 Parotid lymphadenopathy
+- 127081006 Facial lymphadenopathy
+- 127082004 Submandibular lymphadenopathy
+- 127083009 Submental lymphadenopathy
+- 127084003 Mandibular lymphadenopathy
+- 127085002 Submaxillary lymphadenopathy
+- 127086001 Cervical lymphadenopathy
+- 127087005 Lateral cervical lymphadenopathy
+- 127088000 Supraclavicular lymphadenopathy
+- 127089008 Jugular lymphadenopathy
+- 127090004 Anterior cervical lymphadenopathy
+- 127091000 Retropharyngeal lymphadenopathy
+- 127092007 Prelaryngeal lymphadenopathy
+- 127094008 Pretracheal lymphadenopathy
+- 127095009 Infraclavicular lymphadenopathy
+- 127096005 Scalene lymphadenopathy
+- 127097001 Thoracic lymphadenopathy
+- 127098006 Prevertebral lymphadenopathy
+- 127099003 Prepericardial lymphadenopathy
+- 127100006 Lateral pericardial lymphadenopathy
+- 127101005 Pulmonary lymphadenopathy
+- 127103008 Tracheobronchial lymphadenopathy
+- 127104002 Superior tracheobronchial lymphadenopathy
+- 127105001 Inferior tracheobronchial lymphadenopathy
+- 127107009 Parasternal lymphadenopathy
+- 127109007 Anterior mediastinal lymphadenopathy
+- 127110002 Posterior mediastinal lymphadenopathy
+- 127111003 Esophageal lymphadenopathy
+- 127112005 Intercostal lymphadenopathy
+- 127113000 Diaphragmatic lymphadenopathy
+- 127114006 Innominate lymphadenopathy
+- 127116008 Gut-associated lymphadenopathy
+- 127117004 Celiac lymphadenopathy
+- 127118009 Superior mesenteric lymphadenopathy
+- 127119001 Juxtaintestinal lymphadenopathy
+- 127120007 Hepatic lymphadenopathy
+- 127121006 Cystic lymphadenopathy
+- 127122004 Lymphadenopathy of epiploic foramen
+- 127123009 Left gastric lymphadenopathy
+- 127124003 Lymphadenopathy of lesser curvature of stomach
+- 127125002 Lymphadenopathy of greater curvature of stomach
+- 127126001 Lymphadenopathy of lymph node ring of cardia of stomach

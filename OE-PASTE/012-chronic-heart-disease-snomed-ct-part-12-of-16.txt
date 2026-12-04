@@ -1,0 +1,64 @@
+Chronic heart disease (SNOMED CT, part 12 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-19: an isolated conduction finding
+- 4973001 Left bundle branch hemiblock
+- 59118001 Right bundle branch block
+- 6180003 Complete left bundle branch block
+- 62026008 Left posterior fascicular block
+- 63467002 Left bundle branch block
+- 6374002 Bundle branch block
+- 65778007 Sinoatrial block
+- 66568003 Right bundle branch block, posterior fascicular block AND incomplete anterior fascicular block
+- 698252002 Non-specific intraventricular conduction delay
+- 725145002 Atrial septal defect, atrioventricular conduction defect syndrome
+- 73459006 Right branch block, incomplete anterior fascicular block AND incomplete posterior fascicular block
+- 74021003 Bifascicular block
+- 764732004 Microcephalus, cerebellar hypoplasia, cardiac conduction defect syndrome
+- 76887001 Anterior fascicular block, posterior fascicular block AND incomplete right bundle branch block
+- 82226007 Diffuse intraventricular block
+- 86014007 Trifascicular block
+
+Tentative no; doubt: OpenEvidence 2026-10-21 on this condition; a supraventricular tachycardia, whose chronicity the code does not state
+- 1142082008 Idiopathic junctional ectopic tachycardia
+- 1142086006 Congenital junctional ectopic tachycardia
+- 1142105006 Typical atrioventricular nodal re-entry tachycardia
+- 1142117008 Atypical slow slow atrioventricular nodal re-entry tachycardia
+- 1142118003 Atypical atrioventricular nodal re-entry tachycardia
+- 1142119006 Atypical fast slow atrioventricular nodal re-entry tachycardia
+- 1142120000 Orthodromic atrioventricular reciprocating tachycardia utilizing manifest accessory pathway
+- 1142121001 Atrioventricular nodal reentry tachycardia with twin atrioventricular nodes
+- 1142204001 Orthodromic atrioventricular reciprocating tachycardia utilizing concealed accessory pathway
+- 17366009 Atrial arrhythmia
+- 17869006 Anomalous atrioventricular excitation
+- 195060002 Ventricular pre-excitation
+- 195071001 Paroxysmal junctional tachycardia
+- 195072008 Paroxysmal nodal tachycardia
+- 233891009 Sinoatrial node tachycardia
+- 233892002 Ectopic atrial tachycardia
+- 233893007 Re-entrant atrial tachycardia
+- 233894001 Incessant atrial tachycardia
+- 233895000 Ectopic atrioventricular node tachycardia
+- 233896004 Re-entrant atrioventricular node tachycardia
+- 233898003 Orthodromic atrioventricular re-entrant tachycardia
+- 233899006 Antidromic atrioventricular re-entrant tachycardia
+- 233901002 His bundle tachycardia
+- 233902009 Congenital His bundle tachycardia
+- 233904005 Permanent junctional reciprocating tachycardia
+- 233922008 Concealed accessory pathway
+- 233923003 Unidirectional retrograde accessory pathway
+- 251155001 Junctional ectopic tachycardia
+- 251165007 AV junctional (nodal) tachycardia
+- 276796006 Atrial tachycardia
+- 39260000 Nonparoxysmal AV nodal tachycardia
+- 418493005 Right atrial incisional tachycardia
+- 419400008 Incisional tachycardia
+- 419752005 Sinoatrial nodal reentrant tachycardia
+- 420002000 Left atrial incisional tachycardia
+- 49982000 Multifocal atrial tachycardia
+- 69730002 Idiojunctional tachycardia
+- 710878005 Mahaim fiber tachycardia
+- 718212006 TMEM70 related mitochondrial encephalo-cardio-myopathy
+- 735685003 Atrioventricular reciprocating tachycardia
+- 74390002 Wolff-Parkinson-White pattern

@@ -1,0 +1,58 @@
+Chronic heart disease (SNOMED CT, part 4 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: OpenEvidence 2026-10-21 on this condition; a cardiomyopathy
+- 52029003 Primary familial dilated cardiomyopathy
+- 53043001 Primary idiopathic dilated cardiomyopathy
+- 53703001 Primary eosinophilic endomyocardial cardiomyopathy
+- 56941009 Restrictive cardiomyopathy secondary to hemochromatosis
+- 58629009 Dilated cardiomyopathy due to amyloidosis
+- 58911001 Dilated cardiomyopathy due to glycogen storage disease
+- 6022005 Dilated cardiomyopathy due to sarcoidosis
+- 60514000 Dilated cardiomyopathy due to familial storage disease
+- 62377009 Postpartum cardiomyopathy
+- 63183009 Primary idiopathic hypertrophic cardiomyopathy
+- 64041007 Primary idiopathic restrictive cardiomyopathy
+- 64615000 Restrictive cardiomyopathy secondary to glycogen storage disease
+- 64749001 Dilated cardiomyopathy due to infiltration
+- 68602002 Primary endomyocardial fibrosis cardiomyopathy
+- 69609002 Nonobstructive cardiomyopathy
+- 700065003 Primary hypertrophic cardiomyopathy
+- 702424003 Dilated cardiomyopathy 3B
+- 713523008 Cardiomyopathy co-occurrent with human immunodeficiency virus infection
+- 715535009 Naxos disease
+- 715626008 Tropical endomyocardial fibrosis
+- 715655000 Transthyretin related familial amyloid cardiomyopathy
+- 715865008 Familial isolated arrhythmogenic right ventricular dysplasia
+- 717812000 Congenital cataract, hypertrophic cardiomyopathy, mitochondrial myopathy syndrome
+- 718713000 Hypertrophic cardiomyopathy with hypotonia and lactic acidosis syndrome
+- 719272007 Progressive sensorineural hearing loss and hypertrophic cardiomyopathy syndrome
+- 719380003 Microcephalus cardiomyopathy syndrome
+- 719451006 Dilated cardiomyopathy with hypergonadotropic hypogonadism syndrome
+- 719824001 Vici syndrome
+- 719835006 Wooly hair and palmoplantar keratoderma with dilated cardiomyopathy syndrome
+- 719839000 Tubular renal disease with cardiomyopathy syndrome
+- 720609003 Cardiomyopathy with cataract and hip spine disease syndrome
+- 720610008 Cardiomyopathy and renal anomaly syndrome
+- 723993005 Sensorineural deafness with dilated cardiomyopathy syndrome
+- 724173009 Maternally inherited cardiomyopathy and hearing loss syndrome
+- 72972005 Dilated cardiomyopathy caused by drug
+- 74249003 Dilated cardiomyopathy due to malignancy
+- 763280005 Encephalopathy, hypertrophic cardiomyopathy, renal tubular disease syndrome
+- 766883006 Familial dilated cardiomyopathy with conduction defect due to LMNA mutation
+- 76931005 Restrictive cardiomyopathy secondary to granulomas
+- 771478008 Mitochondrial hypertrophic cardiomyopathy with lactic acidosis due to MTO1 deficiency
+- 771509001 Hypertrophic cardiomyopathy and renal tubular disease due to mitochondrial DNA mutation
+- 771513008 Infantile hypertrophic cardiomyopathy due to MRPL44 deficiency
+- 788878000 Diabetic cardiomyopathy
+- 789037005 Rheumatic cardiomyopathy
+- 79152002 Dilated cardiomyopathy due to neuromuscular disorder
+- 79754008 Restrictive cardiomyopathy secondary to amyloidosis
+- 8209004 Dilated cardiomyopathy due to hemochromatosis
+- 8254003 Endomyocardial disease
+- 83978005 Primary familial hypertrophic cardiomyopathy
+- 84725008 Restrictive cardiomyopathy due to mucopolysaccharidosis
+- 84733009 Dilated cardiomyopathy due to nutritional deficiency
+- 85898001 Cardiomyopathy
+- 860837007 Cardiomyopathy due to connective tissue disease

@@ -1,0 +1,66 @@
+Chronic hematologic disorders (SNOMED CT, part 8 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; lymph node, spleen, tonsil, thymus or bone, an infection, an injury or a finding
+- 262822009 Laceration of spleen
+- 262823004 Capsular tear of spleen
+- 262824005 Transection of spleen
+- 264508001 Bilateral hilar adenopathy
+- 264564001 Red pulp hamartoma
+- 266343004 Tonsil and/or adenoid hypertrophy
+- 267548000 Nonspecific mesenteric adenitis
+- 268017000 Acute osteomyelitis of ankle and/or foot
+- 268019002 Chronic osteomyelitis of ankle and/or foot
+- 268826001 Spleen rupture due to birth trauma
+- 271981000 Tonsillar debris
+- 27254001 Extramedullary hematopoiesis of spleen
+- 274740001 Enlarged submandibular lymph gland
+- 274741002 Generalized enlarged lymph nodes
+- 274744005 Localized enlarged lymph nodes
+- 275364007 Spleen injury due to birth trauma
+- 275486007 Chronic disease of tonsil
+- 275487003 Chronic adenoid disease
+- 275525005 Acute abscess lymph node
+- 27878001 Follicular tonsillitis
+- 283981003 Crushing injury of spleen
+- 28399005 Tuberculosis of spleen
+- 283998003 Lymph node injury
+- 287050006 Acute osteomyelitis of elbow
+- 287052003 Acute osteomyelitis of hip
+- 287053008 Chronic osteomyelitis of elbow
+- 287055001 Chronic osteomyelitis of hip
+- 287056000 Chronic osteomyelitis of knee
+- 28769004 Osteomyelitis of ankle AND/OR foot
+- 288242005 Acute osteomyelitis of knee
+- 294981000119103 Osteomyelitis of foot
+- 295221000119105 Acute hematogenous osteomyelitis of ankle
+- 295231000119108 Acute hematogenous osteomyelitis of foot
+- 295241000119104 Acute hematogenous osteomyelitis of femur
+- 295251000119102 Acute hematogenous osteomyelitis of hand
+- 295261000119100 Acute hematogenous osteomyelitis of humerus
+- 295281000119109 Acute hematogenous osteomyelitis of ulna
+- 295291000119107 Acute hematogenous osteomyelitis of shoulder
+- 295301000119108 Acute hematogenous osteomyelitis of tibia
+- 295831000119109 Chronic osteomyelitis of ankle with draining sinus
+- 295841000119100 Chronic osteomyelitis of foot with draining sinus
+- 295851000119103 Chronic osteomyelitis of femur with draining sinus
+- 295861000119101 Chronic osteomyelitis of forearm with draining sinus
+- 295871000119107 Chronic osteomyelitis of humerus with draining sinus
+- 295881000119105 Chronic osteomyelitis of lower leg with draining sinus
+- 295891000119108 Chronic osteomyelitis of shoulder with draining sinus
+- 300071000119101 Subacute osteomyelitis of ankle
+- 300081000119103 Subacute osteomyelitis of femur
+- 300091000119100 Subacute osteomyelitis of hand
+- 300151000119109 Subacute osteomyelitis of tibia
+- 300929003 Tonsillar adenitis
+- 301731000119109 Acute hematogenous osteomyelitis of left ankle
+- 301741000119100 Acute hematogenous osteomyelitis of left femur
+- 301761000119101 Acute hematogenous osteomyelitis of left foot
+- 301771000119107 Acute hematogenous osteomyelitis of left hand
+- 301771001 Cervical lymph node abscess
+- 301781000119105 Acute hematogenous osteomyelitis of left humerus
+- 301801000119109 Acute hematogenous osteomyelitis of left shoulder
+- 301811000119107 Acute hematogenous osteomyelitis of left tibia
+- 301831000119102 Acute hematogenous osteomyelitis of right ankle
+- 301841000119106 Acute hematogenous osteomyelitis of right femur

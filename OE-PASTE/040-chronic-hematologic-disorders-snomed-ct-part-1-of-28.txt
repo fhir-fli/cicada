@@ -1,0 +1,73 @@
+Chronic hematologic disorders (SNOMED CT, part 1 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; an immunodeficiency, not a blood disorder
+- 1003473002 B cell lymphocyte aplasia caused by drug
+- 68712004 Lymphocytic hypoplasia
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; a thymic disorder with immunodeficiency, not a blood disorder
+- 1003550007 Agenesis of thymus
+- 14266003 Atrophy of thymus gland
+- 17422006 Ectopic thymic tissue
+- 190995003 Thymic aplasia or dysplasia with immunodeficiency
+- 20673009 Disorder of thymus gland
+- 210089008 Closed injury of thymus
+- 210095009 Open injury of thymus
+- 24181002 Aplasia of thymus gland with immunodeficiency
+- 24358005 Accessory thymic tissue
+- 262779007 Hematoma of thymus
+- 262780005 Laceration of thymus
+- 27158007 Injury of thymus gland
+- 30635002 Abscess of thymus
+- 35082008 Cervical thymic remnant
+- 361201009 Persistent hyperplasia of thymus
+- 361202002 Hypertrophy of thymus
+- 38824008 Congenital anomaly of the thymus
+- 40478000 Cyst of thymus gland
+- 48119005 Dysplasia of thymus gland with immunodeficiency
+- 702623002 Aplasia of thymus
+- 723555007 Thymic, renal, anal, lung dysplasia syndrome
+- 91918005 Congenital absence of thymus
+- 92501000 Congenital cleft of thymus
+- 92953001 Congenital abnormal shape of thymus
+- 93297002 Congenital hypoplasia of thymus
+- 93361008 Congenital malposition of thymus
+- 93477005 Hemorrhage of thymus
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; lymph node, spleen, tonsil, thymus or bone, an infection, an injury or a finding
+- 1003551006 Agenesis of spleen
+- 1010208004 Hematoma of spleen with open wound into abdominal cavity
+- 10138007 Bone marrow hyperplasia
+- 10188004 Acute osteomyelitis of hand
+- 10345003 Primary syphilis of tonsils
+- 10351008 Suppurative tonsillitis
+- 10362008 Accessory spleen
+- 10628951000119102 Acute lymphadenitis of face
+- 10628991000119107 Acute lymphadenitis of head
+- 10629071000119102 Acute lymphadenitis of axilla
+- 10629111000119109 Acute lymphadenitis of inguinal lymph nodes
+- 10629231000119109 Recurrent acute streptococcal tonsillitis
+- 1077181000119109 Acute hematogenous osteomyelitis of left ulna
+- 1077351000119104 Acute osteomyelitis of right foot
+- 1077371000119108 Acute osteomyelitis of left foot
+- 1077551000119106 Chronic osteomyelitis of right femur
+- 1077561000119108 Chronic osteomyelitis of left femur
+- 1077571000119102 Chronic osteomyelitis of right tibia
+- 1077591000119101 Chronic osteomyelitis of left tibia
+- 1077611000119106 Chronic osteomyelitis of right ankle
+- 1077621000119104 Chronic osteomyelitis of right foot
+- 1077631000119101 Chronic osteomyelitis of left ankle
+- 1077641000119105 Chronic osteomyelitis of left foot
+- 1077651000119107 Osteomyelitis of right shoulder
+- 1077661000119109 Osteomyelitis of left shoulder
+- 1077671000119103 Osteomyelitis of right radius
+- 1077681000119100 Osteomyelitis of left radius
+- 1077691000119102 Osteomyelitis of right ulna
+- 1077701000119102 Osteomyelitis of left ulna
+- 1077711000119104 Osteomyelitis of right hand
+- 1077721000119106 Osteomyelitis of left hand
+- 1077731000119109 Osteomyelitis of right femur
+- 1077741000119100 Osteomyelitis of left femur
+- 1077751000119103 Osteomyelitis of right tibia
+- 1077761000119101 Osteomyelitis of left tibia

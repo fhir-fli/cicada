@@ -1,0 +1,57 @@
+Chronic hematologic disorders (SNOMED CT, part 17 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: hematologic and other malignancy, and myeloproliferative, myelodysplastic and lymphoproliferative neoplasms, are immunocompromising conditions, not this one
+- 188567005 Hodgkin's disease, nodular sclerosis of intra-abdominal lymph nodes
+- 188570009 Hodgkin's disease, nodular sclerosis of intrapelvic lymph nodes
+- 188572001 Hodgkin's disease, nodular sclerosis of lymph nodes of multiple sites
+- 188576003 Hodgkin's disease, mixed cellularity of intrathoracic lymph nodes
+- 188577007 Hodgkin's disease, mixed cellularity of intra-abdominal lymph nodes
+- 188580008 Hodgkin's disease, mixed cellularity of intrapelvic lymph nodes
+- 188582000 Hodgkin's disease, mixed cellularity of lymph nodes of multiple sites
+- 188586002 Hodgkin's disease, lymphocytic depletion of intrathoracic lymph nodes
+- 188587006 Hodgkin's disease, lymphocytic depletion of intra-abdominal lymph nodes
+- 188591001 Hodgkin's disease, lymphocytic depletion of intrapelvic lymph nodes
+- 188592008 Hodgkin's disease, lymphocytic depletion of spleen
+- 188593003 Hodgkin's disease, lymphocytic depletion of lymph nodes of multiple sites
+- 188609000 Nodular lymphoma of lymph nodes of head, face and neck
+- 188612002 Nodular lymphoma of lymph nodes of axilla and upper limb
+- 188613007 Nodular lymphoma of lymph nodes of inguinal region and lower limb
+- 188627002 Mycosis fungoides of lymph nodes of multiple sites
+- 188631008 Sézary's disease of intrathoracic lymph nodes
+- 188632001 Sézary's disease of intra-abdominal lymph nodes
+- 188633006 Sezary's disease of lymph nodes of axilla and upper limb
+- 188634000 Sézary's disease of lymph nodes of inguinal region and lower limb
+- 188635004 Sézary's disease of intrapelvic lymph nodes
+- 188637007 Sézary's disease of lymph nodes of multiple sites
+- 188641006 Malignant histiocytosis of lymph nodes of axilla and upper limb
+- 188645002 Leukemic reticuloendotheliosis of lymph nodes of head, face and neck
+- 188648000 Leukemic reticuloendotheliosis of lymph nodes of axilla and upper limb
+- 188649008 Leukemic reticuloendotheliosis of lymph nodes of inguinal region and lower limb
+- 188662007 Mast cell sarcoma of lymph nodes of head and neck
+- 188668006 Malignant mast cell sarcoma of spleen
+- 188669003 Mast cell sarcoma of lymph nodes of multiple sites
+- 188725004 Lymphoid leukemia
+- 188726003 Subacute lymphoid leukemia
+- 188728002 Aleukemic lymphoid leukemia
+- 188732008 Myeloid leukemia
+- 188733003 Chronic eosinophilic leukemia
+- 188734009 Chronic neutrophilic leukemia
+- 188737002 Chloroma
+- 188744006 Monocytic leukemia
+- 188768003 Myelomonocytic leukemia
+- 188770007 Subacute myelomonocytic leukemia
+- 190030009 Compound leukemias
+- 19750001 Pseudolymphoma
+- 207036003 Castleman disease
+- 240794006 Splenic schistosomal giant cell lymphoma
+- 254423005 Carcinoma of lingual tonsil
+- 274085008 Tonsil carcinoma
+- 275392002 Fungating neoplasm of lymph node
+- 277474005 B-cell chronic lymphocytic leukemia variant
+- 277549009 Chronic lymphocytic prolymphocytic leukemia syndrome
+- 277550009 Richter's syndrome
+- 277551008 Splenic lymphoma with villous lymphocytes
+- 277567002 T-cell prolymphocytic leukemia
+- 277568007 Hairy cell leukemia variant

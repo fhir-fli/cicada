@@ -1,0 +1,56 @@
+Radiation therapy (SNOMED CT, part 5 of 6)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Radiation therapy" (CDSi observation 159) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: radiotherapy; OpenEvidence 2026-11-29: counts while current or within about 3 months, as ACIP's radiation rules require
+- 721061000124106 External beam radiotherapy with respiratory gating
+- 721071000124104 External beam radiotherapy with free breathing
+- 721081000124101 External beam radiotherapy with abdominal compression
+- 74023000 External beam radiation therapy of 1 to 25 MEV (mega electronvolt) protons
+- 764677008 Selective internal radiotherapy of liver using yttrium (90-Y) labeled microspheres
+- 765813009 Intracavitary brachytherapy of mouth
+- 773335005 Epiretinal brachytherapy with vitrectomy
+- 77613002 External beam radiation therapy with iodine-125
+- 78110003 Destruction of lesion of choroid by implantation of radiation source
+- 782204001 Superficial radiation therapy
+- 785706005 Hypofractionated radiation therapy of prostate
+- 785707001 Hypofractionated whole breast radiation therapy
+- 80347004 External beam radiation therapy neutrons
+- 836429007 Injection of radioactive implant into malignant neoplasm for brachytherapy
+- 85257004 Destruction of chorioretinal lesion by radiation therapy
+- 870385001 Hypofractionated radiation therapy
+- 879915007 Radiotherapy to bone
+- 89971000146104 Insertion of brachytherapy device into uterus
+
+Tentative no; doubt: local radiation for a non-malignant condition, or a surgical technique; not the immunosuppressive radiotherapy ACIP means
+- 1156383000 Intravascular brachytherapy
+- 1343420003 Beta radiation brachytherapy using surface mold applicator
+- 1351500002 Transconjunctival application of beta radiation to eye
+- 1351521002 Transconjunctival application of beta radiation to left eye
+- 1351522009 Transconjunctival application of beta radiation to right eye
+- 1351523004 Bilateral transconjunctival application of beta radiation to eyes
+- 1354571003 Trabeculectomy of left eye with intraoperative beta radiation
+- 1354572005 Trabeculectomy of right eye with intraoperative beta radiation
+- 1354573000 Bilateral trabeculectomy with intraoperative beta radiation
+- 168526005 Radiotherapy for analgesia
+- 168527001 Radiotherapy for inflammation
+- 172408001 Radiotherapy of corneal lesion
+- 230912001 Stereotactic radiosurgery of intracranial arteriovenous malformation
+- 230913006 Stereotactic radiosurgery of intracranial venous malformation
+- 230914000 Stereotactic radiosurgery of intracranial cavernous angioma
+- 373838008 Ovarian ablation by internal radioisotope source
+- 416831007 Trabeculectomy with intraoperative beta radiation
+- 431429001 Radionuclide destruction of synovium
+- 431667009 Intracoronary brachytherapy using fluoroscopic guidance with contrast
+- 439244000 Transcatheter insertion of radiation delivery device for intravascular coronary brachytherapy
+- 473237008 Stereotactic radiosurgery for acoustic neuroma
+- 65381004 Intra-articular radionuclide therapy
+- 726549007 Radioimmunoguided surgery
+
+Tentative no; doubt: radioactive iodine, usually for hyperthyroidism; not the immunosuppressive radiotherapy ACIP means
+- 228698009 Iodine 131 therapy
+- 38915000 Radionuclide therapy for gland ablation
+- 431200001 Radionuclide iodine 131 therapy to thyroid
+- 431588009 Radionuclide iodine 131 therapy for thyrotoxicosis
+- 448137007 Brachytherapy using radioiodine
+- 64291000052106 Radioactive iodine therapy

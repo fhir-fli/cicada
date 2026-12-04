@@ -1,0 +1,74 @@
+Radiation therapy (SNOMED CT, part 3 of 6)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Radiation therapy" (CDSi observation 159) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: radiotherapy; OpenEvidence 2026-11-29: counts while current or within about 3 months, as ACIP's radiation rules require
+- 228675001 Deuterium on tritium neutron external beam radiation therapy
+- 228677009 Cesium 137 brachytherapy
+- 228681009 Cobalt 60 brachytherapy
+- 228682002 Cobalt 60 brachytherapy manual loading
+- 228684001 Iridium 192 brachytherapy
+- 228685000 Gammamed brachytherapy
+- 228688003 Californium 252 brachytherapy
+- 228689006 Gold 198 brachytherapy
+- 228690002 Iodine 125 brachytherapy
+- 228691003 Phosphorus 32 brachytherapy
+- 228692005 Radon 222 brachytherapy
+- 228693000 Ruthenium 106 brachytherapy
+- 228694006 Strontium 90 brachytherapy
+- 228695007 Tantalum 182 brachytherapy
+- 228696008 Yttrium 90 brachytherapy
+- 228697004 Yttrium 90 therapy
+- 228699001 Phosphorus 32 therapy
+- 228700000 Iodine 131 meta-iodobenzylguanidine therapy
+- 228701001 Strontium 89 therapy
+- 228702008 Gold 198 therapy
+- 230911008 Stereotactic radiosurgery of lesion of intracranial vasculature
+- 231544004 Radiotherapy to orbital lesion
+- 231568007 Radiotherapy to lesion of medial canthus
+- 231585009 Radiotherapy to lesion of lateral canthus
+- 231596001 Radiotherapy to lesion of eyelid
+- 231737005 Radiotherapy to ciliary body
+- 231764006 Radiotherapy to retina
+- 24242005 Cobalt-60 therapy
+- 271291003 Temporary implant radiotherapy
+- 300976007 Radiotherapy to lesion of canthus
+- 311887001 Insertion of vaginal cesium applicators
+- 311888006 Insertion of uterine cesium applicators
+- 312243002 Cesium 137 brachytherapy remote afterloading
+- 312244008 Cobalt 60 brachytherapy remote afterloading
+- 312248006 Heavy ion external beam radiation therapy
+- 314604005 Palliative course of deep X-ray therapy
+- 314605006 Preoperative course of deep X-ray therapy
+- 314606007 Postoperative course of deep X-ray therapy
+- 31632008 Stereotactic focused proton beam on cerebrum
+- 33195004 External beam radiation therapy procedure
+- 33356009 Betatron external beam radiation therapy
+- 36679009 Vaginal cone irradiation
+- 38104006 External beam radiation therapy by linear accelerator
+- 384691004 Intraluminal brachytherapy
+- 384692006 Intracavitary brachytherapy
+- 394902000 High dose rate brachytherapy
+- 394918006 Iodine seed radiotherapy
+- 395074007 Selectron therapy
+- 395096001 Stereotactic radiotherapy
+- 39646005 Hemibody radiotherapy
+- 399180008 Interstitial radioactive colloid therapy
+- 399315003 Radionuclide therapy
+- 420529003 Radiation plaque therapy
+- 425767004 Implantation of radioactive seed into prostate
+- 426332009 External beam radiation therapy to lesion of retina
+- 427541000119103 Intravenous radionuclide therapy
+- 427561000119104 Intravenous radionuclide therapy using samarium Sm 153 lexidronam
+- 428412000 Radiotherapy to head
+- 428416002 Radiotherapy to neck
+- 428624002 Radiotherapy to chest wall
+- 428829005 Radiotherapy to pelvis
+- 428831001 Radiotherapy to perineum
+- 428923005 Radiotherapy to breast
+- 429057009 Plaque radiotherapy of lesion of retina
+- 429579007 Radiotherapy to axilla
+- 429584001 Stereotactic radiosurgery of cerebrum
+- 429774000 Radiotherapy to abdomen
+- 43111005 Destruction of lesion of retina by implantation of radiation source
+- 431399005 Brachytherapy using iodine (131-I) ethiodized oil

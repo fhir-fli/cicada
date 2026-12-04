@@ -1,0 +1,77 @@
+Chronic hematologic disorders (SNOMED CT, part 6 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; lymph node, spleen, tonsil, thymus or bone, an infection, an injury or a finding
+- 181225007 Bilateral hilar adenopathy syndrome
+- 186225008 Tuberculosis of intestines, peritoneum and mesenteric glands
+- 186259007 Scrofulous tuberculous abscess
+- 186326007 Pasteurella mesenteric adenitis
+- 186792002 Plasmodium vivax malaria with rupture of spleen
+- 187084006 Tonsillar aspergillosis
+- 19058002 Congestive splenomegaly
+- 191377002 Chronic mesenteric lymphadenitis
+- 191382009 Chronic congestive splenomegaly
+- 191384005 Wandering spleen
+- 191394000 Calcified lymph nodes
+- 19471005 Lymphadenitis
+- 195498006 Lymph node fistula
+- 195500007 Lymph node infarction
+- 195502004 Lymph node rupture
+- 195666007 Acute erythematous tonsillitis
+- 195667003 Acute follicular tonsillitis
+- 195668008 Acute ulcerative tonsillitis
+- 195669000 Acute catarrhal tonsillitis
+- 195670004 Acute gangrenous tonsillitis
+- 195671000 Acute bacterial tonsillitis
+- 195672007 Acute pneumococcal tonsillitis
+- 195673002 Acute staphylococcal tonsillitis
+- 195676005 Acute viral tonsillitis
+- 195677001 Recurrent acute tonsillitis
+- 195797002 Adenoid vegetations
+- 195798007 Chronic adenotonsillitis
+- 195803003 Caseous tonsillitis
+- 195804009 Lingular tonsillitis
+- 19956000 Acute osteomyelitis of forearm
+- 200697006 Acute lymphadenitis of trunk
+- 200698001 Acute lymphadenitis of upper limb
+- 200699009 Acute lymphadenitis of lower limb
+- 200700005 Acute lymphadenitis of face, head and neck
+- 20213006 Injury of spleen without open wound into abdominal cavity
+- 203153007 Acute osteomyelitis of lower leg
+- 203157008 Acute osteomyelitis of cervical spine
+- 203158003 Acute osteomyelitis of thoracic spine
+- 203159006 Acute osteomyelitis of lumbar spine
+- 203160001 Acute osteomyelitis of sacrum
+- 203161002 Acute osteomyelitis of coccyx
+- 203162009 Acute osteomyelitis of clavicle
+- 203163004 Acute osteomyelitis of scapula
+- 203164005 Acute osteomyelitis of humerus
+- 203165006 Acute osteomyelitis of radius
+- 203166007 Acute osteomyelitis of ulna
+- 203167003 Acute osteomyelitis of carpal bone
+- 203168008 Acute osteomyelitis of metacarpal
+- 203169000 Acute osteomyelitis of phalanx of hand
+- 203170004 Acute osteomyelitis of femur
+- 203171000 Acute osteomyelitis of patella
+- 203172007 Acute osteomyelitis of tibia
+- 203173002 Acute osteomyelitis of fibula
+- 203174008 Acute osteomyelitis of calcaneum
+- 203175009 Acute osteomyelitis of talus
+- 203177001 Acute osteomyelitis of metatarsal
+- 203178006 Acute osteomyelitis of phalanx of toe
+- 203179003 Acute hematogenous osteomyelitis
+- 203184009 Chronic osteomyelitis of shoulder
+- 203185005 Chronic osteomyelitis of upper arm
+- 203186006 Chronic osteomyelitis of forearm
+- 203189004 Chronic osteomyelitis of lower leg
+- 203193005 Chronic osteomyelitis of cervical spine
+- 203194004 Chronic osteomyelitis of thoracic spine
+- 203195003 Chronic osteomyelitis of lumbar spine
+- 203196002 Chronic osteomyelitis of sacrum
+- 203197006 Chronic osteomyelitis of coccyx
+- 203198001 Brodie's abscess of cervical spine
+- 203199009 Brodie's abscess of thoracic spine
+- 203200007 Brodie's abscess of lumbar spine
+- 203201006 Brodie's abscess of sacrum
+- 203202004 Brodie's abscess of coccyx

@@ -1,0 +1,65 @@
+Chronic cardiovascular disease (SNOMED CT, part 1 of 8)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: OpenEvidence 2026-10-21 on this condition; hypertension or tachycardia in pregnancy
+- 102882451000119106 Persistent tachycardia during pregnancy
+- 104758671000119101 Chronic deep vein thrombosis during pregnancy
+- 10757401000119104 Pre-existing hypertensive heart and chronic kidney disease in mother complicating childbirth
+- 10757481000119107 Pre-existing hypertensive heart and chronic kidney disease in mother complicating pregnancy
+- 118781000119108 Pre-existing hypertensive chronic kidney disease in mother complicating pregnancy
+- 37618003 Chronic hypertension complicating AND/OR reason for care during pregnancy
+- 8218002 Chronic hypertension complicating AND/OR reason for care during childbirth
+- 8762007 Chronic hypertension in obstetric context
+
+Tentative yes; reason: OpenEvidence 2026-10-21 on this condition; heart disease
+- 10335000 Chronic right-sided heart failure
+- 111283005 Chronic left-sided heart failure
+- 1148765006 Chronic rheumatic carditis
+- 1149066008 Chronic rheumatic pancarditis
+- 1155719000 Rheumatic mitral valve obstruction
+- 1155721005 Rheumatic aortic valve obstruction
+- 117051000119103 Chronic total occlusion of coronary artery
+- 12023003 Rheumatic disease of aortic valve
+- 1204127004 Chronic dissection of coronary artery
+- 128238001 Chronic heart disease
+- 1296659009 Acute exacerbation of chronic heart failure
+- 153941000119100 Chronic combined systolic and diastolic heart failure
+- 153951000119103 Acute on chronic combined systolic and diastolic heart failure
+- 16063004 Rheumatic disease of heart valve
+- 16440002 Rheumatic disease of mitral AND aortic valves
+- 16754391000119100 Stable angina due to coronary arteriosclerosis
+- 16838951000119100 Acute on chronic right-sided congestive heart failure
+- 16855001 Rheumatic tricuspid valve failure
+- 17759006 Rheumatic aortic stenosis with regurgitation
+- 18687009 Rheumatic disease of pulmonary valve
+- 19036004 Rheumatic heart valve stenosis
+- 194741006 Rheumatic tricuspid stenosis and insufficiency
+- 22462001 Chronic bacterial endocarditis
+- 233819005 Stable angina
+- 233880002 Chronic myocardial disorder caused by chemical or external agent
+- 23685000 Rheumatic heart disease
+- 240077004 Severe scapuloperoneal muscular dystrophy with cardiomyopathy
+- 250999000 Rheumatic mitral valve leaflet changes
+- 28284007 Rheumatic heart valve stenosis with insufficiency
+- 286011000119101 Rheumatic mitral valve annular calcification
+- 286031000119106 Rheumatic mitral valve prolapse
+- 286947004 Chronic rheumatic mitral valvulitis
+- 31085000 Rheumatic mitral regurgitation
+- 34126003 Rheumatic pulmonary valve insufficiency
+- 370141003 Rheumatic mitral AND aortic valve obstruction
+- 371806006 Progressive angina
+- 40023000 Rheumatic mitral valve failure
+- 40964007 Chronic valvulitis
+- 413838009 Chronic ischemic heart disease
+- 413844008 Chronic myocardial ischemia
+- 424404003 Decompensated chronic heart failure
+- 425615007 Chronic atrial flutter
+- 426749004 Chronic atrial fibrillation
+- 429347004 Rheumatic aortic valve sclerosis
+- 430396006 Chronic systolic dysfunction of left ventricle
+- 43121002 Rheumatic heart valve regurgitation
+- 431896008 Chronic rejection of cardiac transplant
+- 43736008 Rheumatic left ventricular failure
+- 441481004 Chronic systolic heart failure
+- 441530006 Chronic diastolic heart failure

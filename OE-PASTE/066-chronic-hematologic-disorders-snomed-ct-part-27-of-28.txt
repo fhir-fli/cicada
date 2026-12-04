@@ -1,0 +1,73 @@
+Chronic hematologic disorders (SNOMED CT, part 27 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: OpenEvidence 2026-10-21 on this condition; marrow failure or a chronic cytopenia
+- 1177173001 Congenital progressive bone marrow failure, B-cell immunodeficiency, skeletal dysplasia syndrome
+- 1285021005 Fanconi anemia of complementation group C
+- 129642004 Chronic idiopathic immunoneutropenia in adult
+- 129643009 Chronic hypoplastic neutropenia
+- 1332385000 AMeD syndrome
+- 14024008 Humoral immunologic aplastic anemia
+- 191244003 Aplastic anemia due to chronic disease
+- 191256002 Idiopathic aplastic anemia
+- 234376007 Acquired red cell aplasia
+- 267524009 Constitutional aplastic anemia with malformation
+- 28975000 Constitutional aplastic anemia
+- 303266002 Aplastic bone marrow
+- 304132006 Hematopoietic aplasia
+- 30575002 Fanconi's anemia
+- 306058006 Aplastic anemia
+- 307762000 Bone marrow depression
+- 413565006 Aplastic anemia associated with metabolic alteration
+- 413566007 Aplastic anemia associated with pancreatitis
+- 41614006 Hypoplastic anemia
+- 43858000 Secondary aplastic anemia
+- 46760003 Estren-Dameshek anemia
+- 50220002 Cellular immunologic aplastic anemia
+- 50715003 Pure red cell aplasia
+- 55907008 Acquired aplastic anemia
+- 713910008 Antibody mediated acquired pure red cell aplasia caused by erythropoiesis stimulating agent
+- 719019000 WT limb blood syndrome
+- 71988008 Aase syndrome
+- 723512008 Revesz syndrome
+- 723829000 Pulmonary fibrosis, hepatic hyperplasia, bone marrow hypoplasia syndrome
+- 765748009 Adult pure red cell aplasia
+- 77084001 Immunologic aplastic anemia
+- 774071007 Pancytopenia with developmental delay syndrome
+- 88854002 Congenital hypoplastic anemia
+- 90414007 Chronic acquired pure red cell aplasia
+
+Tentative yes; doubt: OpenEvidence 2026-10-21 on this condition; marrow failure, but from a cause that may resolve
+- 118791000119106 Aplastic anemia caused by antineoplastic agent
+- 1339017006 Disorder of bone marrow caused by ionizing radiation
+- 191246001 Aplastic anemia due to infection
+- 191247005 Aplastic anemia caused by ionizing radiation
+- 191248000 Aplastic anemia caused by toxic cause
+- 267527002 Aplastic anemia due to drugs
+- 2694001 Myelophthisic anemia
+- 405544006 Drug-induced hypoplasia of bone marrow
+- 413567003 Aplastic anemia associated with pregnancy
+
+Tentative no; doubt: OpenEvidence 2026-10-21 on this condition; an inherited marrow or immune disorder that is partly neoplastic
+- 1197361002 Autoimmune lymphoproliferative syndrome due to CTLA4 haploinsufficiency
+- 702444009 Autoimmune lymphoproliferative syndrome
+- 771511005 Thrombocythemia with distal limb defect
+- 775909002 Congenital neutropenia, myelofibrosis, nephromegaly syndrome
+- 778006008 Autosomal dominant aplasia and myelodysplasia
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; asplenia has its own CDSi condition
+- 1217373008 Diaphragmatic hernia, short bowel, asplenia syndrome
+- 23761004 Hyposplenism
+- 38096003 Functional asplenia
+- 702624008 Aplasia of spleen
+- 707147002 Asplenia
+- 711407000 Thrombocytopathy, asplenia and miosis
+- 724639003 Asplenia following surgical procedure
+- 726708009 Familial isolated congenital asplenia
+
+Tentative no; reason: OpenEvidence 2026-10-19: transient
+- 1260191006 Acute radiation syndrome
+- 129638002 Hemolytic anemia caused by hyperbaric oxygen
+- 191251007 Transient hypoplastic anemia
+- 191255003 Transient acquired pure red cell aplasia

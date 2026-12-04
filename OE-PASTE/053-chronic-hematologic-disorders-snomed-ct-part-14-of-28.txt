@@ -1,0 +1,52 @@
+Chronic hematologic disorders (SNOMED CT, part 14 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: hematologic and other malignancy, and myeloproliferative, myelodysplastic and lymphoproliferative neoplasms, are immunocompromising conditions, not this one
+- 1255791002 Hodgkin disease, nodular sclerosis of lymph nodes of head and neck
+- 1255792009 Hodgkin disease, nodular sclerosis of lymph nodes of head
+- 1255793004 Hodgkin disease, nodular sclerosis of lymph nodes of neck
+- 1255795006 Malignant histiocytosis of lymph nodes of lower limb
+- 1255796007 Burkitt lymphoma of lymph nodes of lower limb
+- 1255797003 Hodgkin disease, nodular sclerosis of lymph nodes of lower limb
+- 1255798008 Hodgkin granuloma of lymph nodes of upper limb
+- 1255799000 Sézary disease of lymph nodes of head
+- 1255800001 Sézary disease of lymph nodes of neck
+- 1255801002 Sézary disease of lymph nodes of head and neck
+- 1255802009 Hodgkin disease of lymph nodes of head
+- 1255803004 Hodgkin disease of lymph nodes of neck
+- 1255804005 Hodgkin disease of lymph nodes of head and neck
+- 1255805006 Malignant lymphoma of lymph nodes of head
+- 1255806007 Malignant lymphoma of lymph nodes of neck
+- 1255807003 Malignant lymphoma of lymph nodes of head and neck
+- 1255808008 Hodgkin sarcoma of lymph nodes of upper limb
+- 1255809000 Mast cell sarcoma of lymph nodes of upper limb
+- 1255811009 Hodgkin disease, mixed cellularity of lymph nodes of upper limb
+- 1255812002 Hodgkin disease, nodular sclerosis of lymph nodes of upper limb
+- 1255814001 Hodgkin disease, lymphocytic-histiocytic predominance of lymph nodes of upper limb
+- 1255815000 Malignant histiocytosis of lymph nodes of upper limb
+- 1255886009 Mycosis fungoides of lymph nodes of upper limb
+- 1255887000 Hodgkin's paragranuloma of lymph nodes of lower limb
+- 1255888005 Hodgkin paragranuloma of lymph nodes of upper limb
+- 1255890006 Hodgkin disease, lymphocytic depletion of lymph nodes of upper limb
+- 1255892003 Hodgkin disease, lymphocytic depletion of lymph nodes of lower limb
+- 1255894002 Hodgkin granuloma of lymph nodes of lower limb
+- 1255895001 Burkitt lymphoma of lymph nodes of upper limb
+- 1255897009 Hodgkin disease, lymphocytic-histiocytic predominance of lymph nodes of lower limb
+- 1255898004 Hodgkin disease, mixed cellularity of lymph nodes of lower limb
+- 1255899007 Mast cell sarcoma of lymph nodes of lower limb
+- 1255902005 Hodgkin disease of lymph nodes of lower limb
+- 1255905007 Hodgkin disease of lymph nodes of upper limb
+- 1255906008 Malignant lymphoma of lymph nodes of upper limb
+- 1255907004 Malignant lymphoma of lymph nodes of lower limb
+- 1259049004 Castleman disease with immunoglobulin M monoclonal gammopathy of uncertain significance
+- 1259312003 Primary fibrosarcoma of spleen
+- 1259330005 Primary carcinoma of lingual tonsil
+- 1259440007 Primary tonsil carcinoma
+- 1260202003 Monoclonal mast cell activation syndrome
+- 1260217004 Myelodysplastic neoplasm with low blasts and SF3B1 mutation
+- 1260268001 Myelodysplastic syndrome with low blasts
+- 1260270005 Hypoplastic myelodysplastic syndrome
+- 1260406003 Myelodysplastic neoplasm with biallelic TP53 inactivation
+- 1264416003 Unclassifiable myelodysplastic syndrome
+- 1264458000 Acute undifferentiated leukemia

@@ -1,0 +1,54 @@
+Chronic cardiovascular disease (SNOMED CT, part 5 of 8)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: OpenEvidence 2026-10-19: renal or other organ, not cardiac
+- 59356009 Chronic gastrojejunal ulcer with hemorrhage but without perforation
+- 62838000 Chronic gastrojejunal ulcer with hemorrhage
+- 698352000 Chronic antral gastritis with hemorrhage
+- 74341002 Chronic gastric ulcer with hemorrhage AND with perforation but without obstruction
+- 76078009 Chronic gastric ulcer with hemorrhage but without obstruction
+- 76181002 Chronic gastric ulcer with hemorrhage and with perforation
+- 763778003 Larsen-like syndrome B3GAT3 type
+- 85787009 Chronic gastric ulcer with hemorrhage, with perforation and with obstruction
+- 85859006 Chronic gastric ulcer with hemorrhage and with obstruction
+- 90257004 Chronic gastrojejunal ulcer with hemorrhage and obstruction
+
+Tentative yes; reason: OpenEvidence 2026-10-21: atherosclerotic or chronic arterial and aortic disease counts
+- 1204144000 Atherosclerosis of axillary artery
+- 1204145004 Atherosclerosis of brachial artery
+- 1204172007 Atherosclerosis of superficial femoral artery
+- 1204173002 Atherosclerosis of popliteal artery
+- 1204174008 Atherosclerosis of subclavian artery
+- 1204175009 Atherosclerosis of crural artery
+- 1204176005 Atherosclerosis of iliac artery
+- 1204191007 Asymptomatic chronic arterial occlusive disease
+- 12236991000119103 Bilateral lower limb pain at rest due to atherosclerosis
+- 12237111000119107 Pain at rest of left lower limb due to atherosclerosis
+- 12237231000119107 Pain at rest of right lower limb due to atherosclerosis
+- 1237129009 Left lower limb arteriosclerosis
+- 1237130004 Right lower limb atherosclerosis
+- 1258934002 Atherosclerosis of femoral artery
+- 127014009 Peripheral angiopathy due to diabetes mellitus
+- 1285065002 Bilateral atherosclerosis of artery of upper limbs
+- 1365842002 Atherosclerosis of bypass graft of upper limb
+- 1365843007 Atherosclerosis of nonbiological bypass graft of upper limb
+- 1365965008 Atherosclerosis of nonautologous biological bypass graft of upper limb
+- 1388641001 Chronic total occlusion of artery of lower limb
+- 1388642008 Chronic total occlusion of artery of upper limb
+- 153911000119104 Peripheral arterial insufficiency
+- 15648601000119102 Atherosclerosis of artery of right upper limb
+- 15648691000119108 Atherosclerosis of artery of left upper limb
+- 15648731000119101 Atherosclerosis of right renal artery
+- 15648771000119103 Atherosclerosis of bilateral renal arteries
+- 15648821000119105 Atherosclerosis of left renal artery
+- 15649941000119102 Bilateral atherosclerosis of lower limbs with gangrene
+- 15710281000119108 Atherosclerosis of autologous bypass graft of right lower limb
+- 15710321000119103 Bilateral atherosclerosis of nonautologous biological bypass graft of lower limbs
+- 15710521000119107 Atherosclerosis of autologous bypass graft of left lower limb
+- 16005431000119103 Chronic total occlusion of artery of right upper limb
+- 16005511000119109 Chronic total occlusion of artery of left upper limb
+- 16014831000119104 Chronic total occlusion of artery of right lower limb
+- 16014951000119102 Chronic total occlusion of artery of left lower limb
+- 16018831000119106 Atherosclerosis of bilateral iliac arteries
+- 16018871000119109 Atherosclerosis of nonbiological bypass graft of left upper limb

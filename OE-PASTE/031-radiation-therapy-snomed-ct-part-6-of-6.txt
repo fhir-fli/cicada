@@ -1,0 +1,6 @@
+Radiation therapy (SNOMED CT, part 6 of 6)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Radiation therapy" (CDSi observation 159) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: radioactive iodine, usually for hyperthyroidism; not the immunosuppressive radiotherapy ACIP means
+- 64978007 Radionuclide therapy for hyperthyroidism

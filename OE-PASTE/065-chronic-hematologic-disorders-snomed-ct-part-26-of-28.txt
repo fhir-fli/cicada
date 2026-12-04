@@ -1,0 +1,63 @@
+Chronic hematologic disorders (SNOMED CT, part 26 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; a neoplasm of lymph node, spleen, tonsil or thymus
+- 92203003 Benign neoplasm of lymph nodes of upper limb
+- 92213006 Benign neoplasm of mediastinal lymph nodes
+- 92215004 Benign neoplasm of mesenteric lymph nodes
+- 92251006 Benign neoplasm of obturator lymph nodes
+- 92254003 Benign neoplasm of occipital lymph nodes
+- 92263001 Benign neoplasm of tonsil
+- 92268005 Benign neoplasm of paramammary lymph nodes
+- 92269002 Benign neoplasm of parametrial lymph nodes
+- 92271002 Benign neoplasm of pararectal lymph nodes
+- 92274005 Benign neoplasm of paravaginal lymph nodes
+- 92280002 Benign neoplasm of parotid lymph nodes
+- 92282005 Benign neoplasm of pectoral axillary lymph nodes
+- 92299006 Benign neoplasm of popliteal lymph nodes
+- 92306009 Benign neoplasm of preauricular lymph nodes
+- 92324006 Benign neoplasm of retroperitoneal lymph nodes
+- 92325007 Benign neoplasm of retropharyngeal lymph nodes
+- 92333008 Benign neoplasm of scalene lymph nodes
+- 92408009 Benign neoplasm of spleen
+- 92414002 Benign neoplasm of submandibular lymph nodes
+- 92416000 Benign neoplasm of submental lymph nodes
+- 92417009 Benign neoplasm of superficial inguinal lymph nodes
+- 92419007 Benign neoplasm of supraclavicular lymph nodes
+- 92437008 Benign neoplasm of thymus
+- 92441007 Benign neoplasm of tibial lymph nodes
+- 92447006 Benign neoplasm of tracheobronchial lymph nodes
+- 92487001 Benign neoplasm of Waldeyer's ring
+- 94727003 Neoplasm of uncertain behavior of adenoid
+- 94908004 Neoplasm of uncertain behavior of lingual tonsil
+- 94921006 Neoplasm of uncertain behavior of lymph node
+- 94977008 Neoplasm of uncertain behavior of tonsil
+- 95111006 Neoplasm of uncertain behavior of spleen
+- 95136000 Neoplasm of uncertain behavior of thymus
+- 95184009 Neoplasm of uncertain behavior of Waldeyer's ring
+
+Tentative no; doubt: OpenEvidence 2026-10-21 on this condition; a blood finding whose chronicity or severity is not stated
+- 1153349004 Primary familial polycythemia due to erythropoietin receptor mutation
+- 1162362005 Felty syndrome with seronegative erosive rheumatoid arthritis
+- 1162364006 Felty syndrome with seronegative rheumatoid arthritis
+- 127035006 Bone marrow disorder
+- 129654004 Acquired PF-3 disease
+- 1360083000 NOCARH syndrome
+- 366961000119106 Albinism co-occurrent with hematologic disorder
+- 38970002 Doan-Wright syndrome
+- 40888008 Congenital anomaly of the hematopoietic system
+- 57160007 Felty's syndrome
+- 58639003 Doan-Wiseman syndrome
+- 709557000 Periodontitis co-occurrent with hematologic disorder
+
+Tentative no; reason: OpenEvidence 2026-10-19: transient or another CDSi condition
+- 1153417000 Secondary hemophagocytic lymphohistiocytosis
+- 1156801007 Macrophage activation syndrome due to juvenile systemic onset arthritis
+- 1290500002 Infection-associated macrophage activation syndrome
+- 190959006 Hemophagocytic lymphohistiocytosis due to infection
+- 234437005 Hemophagocytic lymphohistiocytosis
+- 398250003 Familial hemophagocytic lymphohistiocytosis
+- 430478003 Macrophage activation syndrome
+- 713444005 Hemophagocytic syndrome with human immunodeficiency virus infection
+- 782915004 Acquired hemophagocytic lymphohistiocytosis associated with malignant disease

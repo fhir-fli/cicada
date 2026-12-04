@@ -1,0 +1,54 @@
+Chronic heart disease (SNOMED CT, part 8 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: OpenEvidence 2026-10-21 on this condition; a myocardial infarction or chronic ischemia shows coronary disease
+- 1371148009 Myocardial infarction following percutaneous coronary intervention
+- 1371149001 Subsequent myocardial infarction following percutaneous coronary intervention
+- 1397187007 Acute non-ST segment elevation myocardial infarction of inferior wall involving right ventricle
+- 15712841000119100 Acute ST segment elevation myocardial infarction of posterolateral wall
+- 15712881000119105 Acute ST segment elevation myocardial infarction of anterolateral wall
+- 15712921000119103 Acute ST segment elevation myocardial infarction of lateral wall
+- 15712961000119108 Acute ST segment elevation myocardial infarction of anteroseptal wall
+- 15713001000119100 Acute ST segment elevation myocardial infarction of atrium
+- 15713041000119103 Acute ST segment elevation myocardial infarction of posterior wall
+- 15713081000119108 Acute ST segment elevation myocardial infarction due to left coronary artery occlusion
+- 15713121000119105 Acute ST segment elevation myocardial infarction due to right coronary artery occlusion
+- 15713161000119100 Acute ST segment elevation myocardial infarction of septum
+- 15713201000119105 Acute ST segment elevation myocardial infarction of posterobasal wall
+- 15961341000119108 Subsequent ST segment elevation myocardial infarction of anteroseptal wall
+- 15990001 Acute myocardial infarction of posterolateral wall
+- 16837721000119105 Myocardial infarction following coronary artery bypass graft
+- 17531000119105 Acute myocardial infarction due to left coronary artery occlusion
+- 1755008 Old myocardial infarction
+- 180541341000119102 Angina pectoris due to microvascular ischemia of myocardium
+- 194802003 True posterior myocardial infarction
+- 194809007 Acute myocardial infarction of atrium
+- 194849004 Generalized ischemic myocardial dysfunction
+- 194856005 Subsequent myocardial infarction
+- 194857001 Subsequent myocardial infarction of anterior wall
+- 194858006 Subsequent myocardial infarction of inferior wall
+- 22298006 Myocardial infarction
+- 23311000119105 Acute myocardial infarction due to right coronary artery occlusion
+- 233823002 Silent myocardial ischemia
+- 233825009 Acute Q wave infarction - anteroseptal
+- 233826005 Acute non-Q wave infarction - anteroseptal
+- 233827001 Acute Q wave infarction - anterolateral
+- 233828006 Acute non-Q wave infarction - anterolateral
+- 233829003 Acute Q wave infarction - inferior
+- 233830008 Acute non-Q wave infarction - inferior
+- 233831007 Acute Q wave infarction - inferolateral
+- 233832000 Acute non-Q wave infarction - inferolateral
+- 233833005 Acute Q wave infarction - lateral
+- 233834004 Acute non-Q wave infarction - lateral
+- 233835003 Acute widespread myocardial infarction
+- 233836002 Acute Q wave infarction - widespread
+- 233837006 Acute non-Q wave infarction - widespread
+- 233838001 Acute posterior myocardial infarction
+- 233839009 Old anterior myocardial infarction
+- 233840006 Old inferior myocardial infarction
+- 233841005 Old lateral myocardial infarction
+- 233842003 Old posterior myocardial infarction
+- 233843008 Silent myocardial infarction
+- 233860003 Post-infarction mitral papillary muscle rupture
+- 281091000 Ischemic myocardial dysfunction

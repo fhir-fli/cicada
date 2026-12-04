@@ -1,0 +1,67 @@
+Radiation therapy (SNOMED CT, part 2 of 6)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Radiation therapy" (CDSi observation 159) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: radiotherapy; OpenEvidence 2026-11-29: counts while current or within about 3 months, as ACIP's radiation rules require
+- 16560241000119104 Oral radionuclide therapy
+- 168520004 Radiotherapy for immunosuppression
+- 168521000 Radiotherapy to hematological system
+- 168522007 Radiotherapy to lymphoreticular system
+- 168523002 Preoperative course of radiotherapy
+- 168524008 Radiotherapy - intraoperative control
+- 168525009 Postoperative course of radiotherapy
+- 168528006 Palliative course of radiotherapy
+- 169291001 X-ray beam therapy
+- 169295005 Deep X-ray therapy 150-400 kV
+- 169296006 Ultrahard X-rays 400-2000 kV
+- 169297002 Short distance X-ray therapy
+- 169301006 High-energy beam therapy
+- 169303009 Betatron photon therapy
+- 169304003 Van der Graaff photon therapy
+- 169307005 Fast-electron therapy
+- 169310003 Betatron electron therapy
+- 169311004 Positron therapy
+- 169315008 Deuteron therapy
+- 169317000 Neutron capture therapy
+- 169318005 Fast neutron therapy
+- 169327006 Radium contact therapy
+- 169328001 Beta source contact therapy
+- 169332007 External beam radiation therapy with internal radiotherapy
+- 169333002 Preoperative external beam radiotherapy
+- 169334008 Postoperative external beam radiotherapy
+- 169343004 Bone marrow suppression using irradiation
+- 169344005 Polycythemia irradiation
+- 169351001 Radiotherapy by infusion of head and/or neck
+- 169352008 Radiotherapy by infusion of pleural cavity
+- 169353003 Radiotherapy by infusion of peritoneal cavity
+- 169354009 Radiotherapy by endolymphatic sac infusion
+- 169355005 Radiotherapy by infusion of urinary bladder
+- 169356006 Radiotherapy by infusion of organ cavity
+- 169357002 Radiotherapy by infiltration of tissue
+- 169359004 Internal radiotherapy - permanent seeds
+- 169360009 Interstitial brachytherapy to hypophysis using seed
+- 169361008 Interstitial brachytherapy to brain using seed
+- 169362001 Intracavitary brachytherapy using seed
+- 169365004 Radiotherapy using temporary brain implant
+- 169366003 Interstitial brachytherapy to head and/or neck using temporary implant
+- 169367007 Interstitial brachytherapy to tongue using temporary implant
+- 169368002 Interstitial brachytherapy to thorax using temporary implant
+- 169369005 Radiotherapy using temporary abdominal implant
+- 169370006 Interstitial brachytherapy to pelvis using temporary implant
+- 169371005 Interstitial brachytherapy to limb using temporary implant
+- 169372003 Interstitial brachytherapy to lymphoreticular system using temporary implant
+- 169394006 Afterload radiotherapy of oropharyngeal cavity
+- 171809001 Radiotherapy to lesion of peripheral nerve
+- 172286002 Radiotherapy to lacrimal gland
+- 21372000 Radium therapy
+- 22741000087109 Accelerated partial breast irradiation
+- 228660009 Contact therapy
+- 228661008 Grenz ray therapy
+- 228662001 Betatron X-ray therapy
+- 228663006 Microtron X-ray therapy
+- 228664000 Van der Graaff X-ray therapy
+- 228666003 External beam radiation therapy with dual headed cobalt unit
+- 228667007 Stereotactic cobalt external beam radiation therapy
+- 228672003 Microtron electron external beam radiation therapy
+- 228673008 Strontium 90 electron external beam radiation therapy
+- 228674002 Cyclotron neutron external beam radiation therapy

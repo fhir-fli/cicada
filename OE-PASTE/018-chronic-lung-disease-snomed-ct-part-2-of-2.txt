@@ -1,0 +1,54 @@
+Chronic lung disease (SNOMED CT, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic lung disease" (CDSi observation 017) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: OpenEvidence 2026-10-21: the lower respiratory tract only; chronic disease of the bronchi or lungs
+- 1287820006 Chronic respiratory disease originating in perinatal period
+- 13645005 Chronic obstructive pulmonary disease
+- 185086009 Emphysematous bronchitis
+- 19325002 Traction bronchiectasis
+- 195953005 Mixed simple and mucopurulent chronic bronchitis
+- 233630006 Obstructive bronchiectasis
+- 233631005 Toxin-induced bronchiectasis
+- 233632003 Bronchiectasis due to aspiration of toxic substance
+- 233633008 Bronchiectasis due to inhalation of toxic substance
+- 293241000119100 Acute exacerbation of chronic obstructive bronchitis
+- 413839001 Chronic lung disease
+- 42402006 Kartagener syndrome
+- 425748003 Acute exacerbation of chronic bronchitis
+- 427896006 Chronic respiratory insufficiency
+- 51068008 Adult bronchiectasis
+- 52571006 Chronic tracheobronchitis
+- 61937009 Simple chronic bronchitis
+- 63480004 Chronic bronchitis
+- 74417001 Mucopurulent chronic bronchitis
+- 785736001 Chronic bronchitis co-occurrent with wheeze
+- 84409004 Fetid chronic bronchitis
+- 89099002 Chronic allergic bronchitis
+
+Tentative no; reason: OpenEvidence 2026-10-21: the lower respiratory tract only; pleural or diaphragmatic
+- 1344643006 Chronic traumatic diaphragmatic hernia
+- 599006 Chronic pneumothorax
+
+Tentative yes; doubt: OpenEvidence 2026-10-21: the lower respiratory tract only; chronic asthmatic bronchitis is chronic bronchitis
+- 195949008 Chronic asthmatic bronchitis
+- 442025000 Acute exacerbation of chronic asthmatic bronchitis
+
+Tentative yes; doubt: OpenEvidence 2026-10-21: the lower respiratory tract only; lower airway, chronic damage not established
+- 266404004 Chronic chemical respiratory disease
+- 49691004 Occupational bronchitis
+- 735465007 Protracted bronchitis caused by bacterium
+- 7457009 Chronic tracheitis
+- 846634000 Chronic respiratory condition caused by fumes
+- 846635004 Chronic respiratory condition caused by vapor
+
+Tentative no; reason: OpenEvidence 2026-10-21: the lower respiratory tract only; acute neonatal
+- 276573008 Chronic partial asphyxia of newborn
+
+Tentative no; reason: not a lung disease
+- 702383005 Distal myopathy 2
+- 720009004 Intractable diarrhea with choanal atresia and eye anomaly syndrome
+- 721076000 Siegler Brewer Carey syndrome
+- 763829004 Oculopharyngodistal myopathy
+- 77097004 Oculopharyngeal muscular dystrophy
+- 771081007 Distal hereditary motor neuropathy type 7

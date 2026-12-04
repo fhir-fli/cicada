@@ -1,0 +1,69 @@
+Chronic heart disease (SNOMED CT, part 6 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-19: myocarditis, infective, isolated or unspecified, is no
+- 78046005 Myocarditis caused by influenza virus
+- 79096004 Myocarditis caused by physical agent
+- 8676001 Myocarditis due to hypersensitivity state
+- 870301007 Myocarditis due to childhood type dermatomyositis
+- 871640001 Myocarditis due to autoimmune disease
+- 880012008 Myocarditis due to Kawasaki disease
+- 88782004 Myocarditis caused by ionizing radiation
+- 89141000 Viral myocarditis
+- 8916007 Protozoan myocarditis
+- 91025000 Idiopathic myocarditis
+- 91468009 Meningococcal myocarditis
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; perioperative, obstetric, fetal or neonatal
+- 10701000087104 Arrhythmia during surgery
+- 10743741000119103 Cardiac arrhythmia in mother complicating childbirth
+- 1142098001 Postoperative junctional ectopic tachycardia
+- 1230406008 Postoperative cardiac arrhythmia
+- 233903004 Postoperative His bundle tachycardia
+- 233914001 Postoperative sinus node dysfunction
+- 233918003 Postoperative complete heart block
+- 284951000119109 Postoperative atrioventricular block
+- 473006003 Vagal autonomic bradycardia of prematurity
+- 72291000119104 Cardiac arrhythmia during pregnancy
+
+Tentative no; reason: OpenEvidence 2026-10-19: cardiac arrest is an event, not chronic heart disease
+- 10745231000119102 Cardiac arrest due to administration of anesthesia in pregnancy
+- 10750641000119101 Cardiac arrest due to failed attempted abortion
+- 10760181000119109 Cardiac arrest due to miscarriage
+- 10811961000119109 Cardiac arrest due to incomplete miscarriage
+- 1149361009 Cardiac arrest due to procedure
+- 1149362002 Cardiac arrest during procedure
+- 1332373008 Agonal rhythm
+- 13395001 Sinoatrial arrest with nodal/ventricular escape
+- 1373599002 Out-of-hospital cardiac arrest
+- 1373600004 In-hospital cardiac arrest
+- 15964501000119104 Cardiac arrest during cardiac surgery
+- 16574001 Cardiac arrest following obstetric procedure
+- 233927002 Cardiac arrest with successful resuscitation
+- 234172002 Pulseless electrical activity
+- 251092003 Sinus arrest with atrial escape
+- 251093008 Sinus arrest with junctional escape
+- 251094002 Sinus arrest with ventricular escape
+- 251163000 AV junctional (nodal) arrest
+- 261195002 Circulatory arrest
+- 309809007 Pulseless electrical activity with successful resuscitation
+- 397829000 Asystole
+- 410429000 Cardiac arrest
+- 410430005 Cardiorespiratory arrest
+- 422970001 Cardiac arrest due to trauma
+- 423168004 Cardiac arrest due to respiratory disorder
+- 423191000 Cardiac arrest due to cardiac disorder
+- 424571008 Cardiac arrest due to drowning
+- 5609005 Sinus arrest
+- 609506003 Induced termination of pregnancy complicated by cardiac arrest
+- 62657007 Cardiac arrest AND/OR failure following anesthesia AND/OR sedation in labor AND/OR delivery
+- 698504006 Postoperative cardiopulmonary failure
+- 699748007 Cardiorespiratory arrest with successful resuscitation
+- 703162001 Bradycardic cardiac arrest
+- 713419002 Intraoperative cardiorespiratory arrest
+- 716050002 Cardiac arrest during surgery
+- 78240009 Cardiac arrest due to pacemaker failure
+
+Tentative no; doubt: OpenEvidence 2026-10-21 on this condition; a structural variant, often of no consequence
+- 109432004 Anomalous cardiac muscle bands

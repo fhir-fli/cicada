@@ -1,0 +1,78 @@
+Chronic hematologic disorders (SNOMED CT, part 4 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; lymph node, spleen, tonsil, thymus or bone, an infection, an injury or a finding
+- 127127005 Gastro-omental lymphadenopathy
+- 127128000 Pyloric lymphadenopathy
+- 127129008 Suprapyloric lymphadenopathy
+- 127130003 Subpyloric lymphadenopathy
+- 127131004 Retropyloric lymphadenopathy
+- 127132006 Pancreaticosplenic lymphadenopathy
+- 127133001 Splenic lymphadenopathy
+- 127134007 Pancreatic lymphadenopathy
+- 127135008 Pancreaticoduodenal lymphadenopathy
+- 127136009 Inferior pancreaticoduodenal lymphadenopathy
+- 127137000 Superior pancreaticoduodenal lymphadenopathy
+- 127138005 Inferior pancreatic lymphadenopathy
+- 127139002 Superior pancreatic lymphadenopathy
+- 127140000 Aortic lymphadenopathy
+- 127141001 Renal hilar lymphadenopathy
+- 127142008 Lumbar lymphadenopathy
+- 127143003 Intestinal lymphadenopathy
+- 127144009 Mesenteric lymphadenopathy
+- 127145005 Inferior mesenteric lymphadenopathy
+- 127146006 Sigmoid lymphadenopathy
+- 127147002 Superior rectal lymphadenopathy
+- 127148007 Ileocolic lymphadenopathy
+- 127149004 Right colic lymphadenopathy
+- 127150004 Midcolic lymphadenopathy
+- 127151000 Left colic lymphadenopathy
+- 127152007 Colic lymphadenopathy
+- 127153002 Common duct lymphadenopathy
+- 127154008 Retroperitoneal lymphadenopathy
+- 127155009 Prececal lymphadenopathy
+- 127156005 Retrocecal lymphadenopathy
+- 127157001 Appendicular lymphadenopathy
+- 127158006 Pelvic lymphadenopathy
+- 127160008 Medial common iliac lymphadenopathy
+- 127161007 Intermediate common iliac lymphadenopathy
+- 127162000 Lateral common iliac lymphadenopathy
+- 127163005 Subaortic common iliac lymphadenopathy
+- 127164004 Promontory lymphadenopathy
+- 127166002 External iliac lymphadenopathy
+- 127167006 Medial external iliac lymphadenopathy
+- 127168001 Intermediate external iliac lymphadenopathy
+- 127169009 Lateral external iliac lymphadenopathy
+- 127170005 Medial lacunar lymphadenopathy
+- 127171009 Interiliac lymphadenopathy
+- 127172002 Obturator lymphadenopathy
+- 127173007 Hypogastric lymphadenopathy
+- 127174001 Gluteal lymphadenopathy
+- 127175000 Inferior gluteal lymphadenopathy
+- 127176004 Superior gluteal lymphadenopathy
+- 127177008 Sacral lymphadenopathy
+- 127178003 Parametrial lymphadenopathy
+- 127179006 Epigastric lymphadenopathy
+- 127180009 Presymphysial lymphadenopathy
+- 127181008 Uterine paracervical lymphadenopathy
+- 127182001 Paravesicular lymphadenopathy
+- 127183006 Prevesicular lymphadenopathy
+- 127184000 Postvesicular lymphadenopathy
+- 127185004 Lateral vesicular lymphadenopathy
+- 127186003 Paravaginal lymphadenopathy
+- 127187007 Pararectal lymphadenopathy
+- 127188002 Upper extremity lymphadenopathy
+- 127189005 Axillary lymphadenopathy
+- 127190001 Lateral axillary lymphadenopathy
+- 127191002 Central axillary lymphadenopathy
+- 127192009 Apical axillary lymphadenopathy
+- 127193004 Pectoral axillary lymphadenopathy
+- 127194005 Subscapular axillary lymphadenopathy
+- 127195006 Paramammary lymphadenopathy
+- 127196007 Cubital lymphadenopathy
+- 127197003 Epitrochlear lymphadenopathy
+- 127198008 Lower extremity lymphadenopathy
+- 127199000 Inguinal lymphadenopathy
+- 127200002 Deep inguinal lymphadenopathy
+- 127202005 Superficial inguinal lymphadenopathy

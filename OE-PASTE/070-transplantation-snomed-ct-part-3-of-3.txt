@@ -1,0 +1,53 @@
+Transplantation (SNOMED CT, part 3 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Transplantation" (CDSi observation 269) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: OpenEvidence 2026-10-21: a named solid-organ or other immunosuppressed transplant
+- 175901007 Live donor renal transplant
+- 175902000 Cadaveric renal transplant
+- 18027006 Transplantation of liver
+- 232657004 Single lung transplant
+- 232658009 Double lung transplant
+- 232659001 Double lung transplant as a block
+- 232660006 Bilateral sequential single lung transplant
+- 232973007 Allotransplant of heart
+- 232974001 Orthotopic allotransplant of heart
+- 236138007 Xenograft renal transplant
+- 27280000 Liver transplant with recipient hepatectomy
+- 277451006 Part organ pancreatic transplant
+- 313030004 Donor renal transplantation
+- 313039003 Solid organ transplant to recipient
+- 32413006 Transplantation of heart
+- 32477003 Heart-lung transplant with recipient cardiectomy-pneumonectomy
+- 425616008 Transplantation of ileum
+- 426356008 Orthotopic transplantation of whole liver
+- 426463009 Allotransplantation of ileum
+- 429332008 Transplantation of single lobe of lung
+- 441751006 Transplantation of intestine
+- 441754003 Percutaneous transhepatic transplantation of pancreatic islet cells using fluoroscopic guidance
+- 447981001 Allotransplantation of islets of Langerhans
+- 47058000 Heart transplant with recipient cardiectomy
+- 56283009 Transplantation of small intestine
+- 62438007 Transplantation of pancreas
+- 6471000179103 Transplantation of kidney and pancreas
+- 67562009 Heterotransplant of pancreas
+- 70536003 Transplant of kidney
+- 711411006 Allotransplantation of kidney from beating heart cadaver
+- 711413009 Allotransplantation of kidney from non-beating heart cadaver
+- 71947008 Homotransplant of pancreas
+- 76077004 Total pancreatectomy with transplantation
+- 765478004 Allotransplantation of left kidney
+- 765479007 Allotransplantation of right kidney
+- 782655004 Laparoscopic transplant of kidney using robotic assistance
+- 816079005 Vascularized composite allotransplantation
+- 8773000 Transplantation of large intestine
+- 88039007 Transplant of lung
+- 90939008 Transplantation of penis
+
+Tentative yes; reason: OpenEvidence 2026-10-21: a hematopoietic transplant is HSCT and Transplantation; revaccination covers autologous
+- 19944001 Autologous bone marrow transplant without purging
+- 425983008 Autologous peripheral blood stem cell transplant
+- 46280001 Autologous bone marrow transplant with purging
+- 58776007 Autologous bone marrow transplant
+- 709115004 Transplantation of autologous hematopoietic stem cell
+- 711429001 Transplantation of autologous progenitor cell

@@ -1,0 +1,80 @@
+Chronic hematologic disorders (SNOMED CT, part 10 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; lymph node, spleen, tonsil, thymus or bone, an infection, an injury or a finding
+- 450878002 Mass of palatine tonsil
+- 46288008 Payr's syndrome
+- 46689006 Hypertrophy of tonsils
+- 49498000 Mesenteric adenitis caused by Pasteurella multocida
+- 49631001 Acute mesenteric adenitis
+- 49885004 Hyperplasia of tonsils
+- 49991000119104 Focal lymphadenopathy
+- 50088001 Hematoma of spleen without rupture of capsule AND without open wound into abdominal cavity
+- 50797007 Bubonic plague
+- 51209006 Viral tonsillitis
+- 51244008 Disorder of spleen
+- 51499002 Disorder of tonsil AND/OR adenoid
+- 51651000087108 Acute lymphadenitis of left axilla
+- 51661000087106 Acute lymphadenitis of right axilla
+- 51671000087102 Lymphadenopathy of left axilla
+- 51681000087100 Lymphadenopathy of right axilla
+- 52324001 Mediastinal lymphadenopathy
+- 5256002 Injury of spleen with open wound into abdominal cavity
+- 52636001 Actinic reticuloid
+- 53453008 Osteomyelitis of shoulder region
+- 54084005 Cervical tuberculous lymphadenitis
+- 55366007 Tonsillar tag
+- 56118002 Congenital syphilitic splenomegaly
+- 56338005 Splenic fibrosis
+- 56517003 Splenic hemorrhage
+- 57375005 Eosinophilic hyperplasia of bone marrow
+- 57497006 Congenital anomaly of spleen
+- 5791006 Cicatrix of adenoid
+- 58381000 Hypersplenism
+- 58764007 Tuberculous osteomyelitis
+- 59867002 Acute osteomyelitis of multiple sites
+- 59934002 Secondary syphilitic adenopathy
+- 60168000 Osteomyelitis
+- 60684003 SAPHO syndrome
+- 61011009 Bacterial osteomyelitis
+- 61014001 Laceration extending into parenchyma of spleen without open wound into abdominal cavity
+- 61585002 Osteomyelitis of hand
+- 62042001 Splenogonadal fusion
+- 63375009 Brodie's abscess
+- 6411000179107 Edema of bone marrow
+- 6461009 Amygdalolith
+- 64757003 Lymph node sarcoidosis
+- 65146007 Ectopic spleen
+- 652005 Gangrenous tonsillitis
+- 65875003 Orbital osteomyelitis
+- 66622006 Hypertrophy of tonsils AND adenoids
+- 66634003 Chronic osteomyelitis of multiple sites
+- 673081000119108 Acute hematogenous osteomyelitis of spine
+- 67322009 Subacute osteomyelitis
+- 673361000119102 Osteomyelitis of radius
+- 67529001 Cicatrix of tonsil
+- 679571000119100 Bilateral orbital osteomyelitis
+- 679581000119102 Osteomyelitis of orbit of left eye
+- 679591000119104 Osteomyelitis of orbit of right eye
+- 6803002 Salmonella osteomyelitis
+- 68164004 Erythroid hyperplasia of bone marrow
+- 700057001 Emberger syndrome
+- 700076004 Osteomyelitis of ankle
+- 70020005 Adenoiditis
+- 700439005 Osteomyelitis of midfoot
+- 700440007 Osteomyelitis of hindfoot
+- 70071000234106 Acute streptococcal tonsillitis
+- 703468005 Bacterial tonsillitis
+- 704281009 Head and neck lymphadenopathy
+- 705059000 Osteomyelitis of forefoot
+- 70529004 Lymphoid hyperplasia of appendix
+- 707149004 Mycobacterial lymphadenitis
+- 708022000 Congenital pulmonary lymphatic dysplasia syndrome
+- 708057002 Sclerosing osteomyelitis
+- 70918005 Myeloid hyperplasia of bone marrow
+- 710231001 Chronic osteomyelitis of ankle and/or foot with draining sinus
+- 711366008 Injury of spleen during surgery
+- 712861006 Osteomyelitis of sacrum
+- 712867005 Chronic osteomyelitis of facial bone
+- 714985003 Chronic osteomyelitis of carpal bone

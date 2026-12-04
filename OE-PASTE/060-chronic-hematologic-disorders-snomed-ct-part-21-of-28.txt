@@ -1,0 +1,54 @@
+Chronic hematologic disorders (SNOMED CT, part 21 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: hematologic and other malignancy, and myeloproliferative, myelodysplastic and lymphoproliferative neoplasms, are immunocompromising conditions, not this one
+- 685331000119102 Hodgkin disease, mixed cellularity of lymph nodes of axilla
+- 685381000119101 Hodgkin paragranuloma of lymph nodes of axilla
+- 685401000119101 Hodgkin paragranuloma of lymph nodes of inguinal region
+- 685441000119104 Hodgkin disease, nodular sclerosis of lymph nodes of axilla
+- 685471000119106 Hodgkin disease, nodular sclerosis of lymph nodes of inguinal region
+- 686961000119104 Mycosis fungoides of axillary lymph nodes
+- 686981000119108 Mycosis fungoides of inguinal lymph node
+- 686991000119106 Mycosis fungoides of lower limb lymph node
+- 687211000119107 Nodular lymphoma of lymph nodes of axilla
+- 687231000119102 Nodular lymphoma of lymph nodes of inguinal region
+- 687261000119105 Non-Hodgkin lymphoma of lymph nodes of upper limb
+- 687651000119106 Prolymphocytic leukemia in remission
+- 687731000119108 Reticulosarcoma of lymph nodes of head
+- 687761000119100 Reticulosarcoma of lymph nodes of neck
+- 688231000119103 Sézary syndrome of lymph nodes of upper limb
+- 688241000119107 Sézary syndrome of lymph nodes of axilla
+- 688271000119100 Sézary syndrome of inguinal lymph nodes
+- 688471000119101 Small lymphocytic B-cell lymphoma of lymph nodes of upper limb
+- 689531000119105 T-cell lymphoma of lymph nodes of axilla
+- 689551000119104 T-cell lymphoma of lymph nodes of head
+- 689561000119102 T-cell lymphoma of lymph nodes of inguinal region
+- 689571000119108 T-cell lymphoma of lymph nodes of abdomen
+- 689591000119109 T-cell lymphoma of lymph nodes of thorax
+- 689601000119102 T-cell lymphoma of lymph nodes of lower limb
+- 689621000119106 T-cell lymphoma of lymph nodes of neck
+- 689631000119109 T-cell lymphoma of spleen
+- 699293000 Ischemic myelofibrosis
+- 699818003 T-cell large granular lymphocytic leukemia
+- 702446006 Core binding factor acute myeloid leukemia
+- 702476004 Therapy-related myelodysplastic syndrome
+- 703387000 Cytogenetically normal acute myeloid leukemia
+- 705061009 Childhood myelodysplastic syndrome
+- 709471005 Periodontitis co-occurrent with leukemia
+- 714251006 Philadelphia chromosome-negative precursor B-cell acute lymphoblastic leukemia
+- 714460000 Castleman disease co-occurrent with infection caused by Human herpesvirus 8
+- 718373005 Cutaneous B-cell pseudolymphoma caused by Borreliella
+- 721304007 Refractory thrombocytopenia
+- 721306009 Therapy related acute myeloid leukemia and myelodysplastic syndrome
+- 721307000 Transient abnormal myelopoiesis
+- 721308005 Acute leukemia of ambiguous lineage
+- 721310007 Aggressive natural killer-cell leukemia
+- 722530005 Primary squamous cell carcinoma of pharyngeal tonsil
+- 722670005 Primary thymic carcinoma
+- 722673007 Primary squamous cell carcinoma of lingual tonsil
+- 72272002 Non malignant mast cell disease
+- 722795004 Meningeal leukemia
+- 723889003 B lymphoblastic leukemia lymphoma with t(9:22) (q34;q11.2); BCR-ABL 1
+- 724643004 Transient abnormal myelopoiesis co-occurrent with Down syndrome
+- 724644005 Myeloid leukemia associated with Down syndrome

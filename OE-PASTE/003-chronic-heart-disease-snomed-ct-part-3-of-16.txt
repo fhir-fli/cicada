@@ -1,0 +1,65 @@
+Chronic heart disease (SNOMED CT, part 3 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: OpenEvidence 2026-10-21 on this condition; a cardiomyopathy
+- 195029002 Cardiomyopathy associated with another disorder
+- 195030007 Cardiomyopathy in Friedreich's ataxia
+- 195031006 Cardiomyopathy in myotonic dystrophy
+- 195032004 Dystrophic cardiomyopathy
+- 195033009 Sarcoid heart muscle disease
+- 204981000119101 Cardiomyopathy due to viral infection
+- 20529002 Secondary dilated cardiomyopathy
+- 21430002 Dilated cardiomyopathy due to rheumatoid arthritis
+- 233871002 Congestive obstructive cardiomyopathy
+- 233873004 Hypertrophic cardiomyopathy
+- 233875006 Post-myocarditic cardiomyopathy
+- 233877003 Restrictive cardiomyopathy without endomyocardial fibrosis
+- 233878008 Familial restrictive cardiomyopathy
+- 24584003 Restrictive cardiomyopathy secondary to malignancy
+- 253528005 Arrhythmogenic right ventricular dysplasia
+- 27097002 Danish type familial amyloid cardiomyopathy
+- 2816000 Dilated cardiomyopathy due to myotonic dystrophy
+- 2829000 Uhl's disease
+- 28869005 Dilated cardiomyopathy due to muscular dystrophy
+- 30884007 Restrictive cardiomyopathy secondary to familial storage disease
+- 315608004 Cardiomyopathy in Duchenne muscular dystrophy
+- 33006007 Restrictive cardiomyopathy secondary to endocardial fibroelastosis
+- 33258008 Primary eosinophilic endomyocardial restrictive cardiomyopathy
+- 35719004 Dilated cardiomyopathy due to systemic sclerosis
+- 35728003 Familial cardiomyopathy
+- 358501000112100 PRKAG2 syndrome
+- 36471000 Dilated cardiomyopathy due to systemic lupus erythematosus
+- 39041004 Restrictive cardiomyopathy secondary to sarcoidosis
+- 39693003 Dilated cardiomyopathy due to granuloma
+- 398716006 Endomyocardial fibrosis
+- 398754006 Restrictive cardiomyopathy with endomyocardial fibrosis
+- 399020009 Dilated cardiomyopathy
+- 413994008 Dilated cardiomyopathy with connective tissue disorder
+- 413995009 Dilated cardiomyopathy due to taurine deficiency
+- 415295002 Restrictive cardiomyopathy
+- 415509000 Secondary restrictive cardiomyopathy
+- 419097006 Danon disease
+- 42099002 Primary endomyocardial fibrosis restrictive cardiomyopathy
+- 426300009 Tachycardia-induced cardiomyopathy
+- 447934002 Right ventricular myocardial noncompaction cardiomyopathy
+- 447935001 Left ventricular myocardial noncompaction cardiomyopathy
+- 45227007 Hypertrophic obstructive cardiomyopathy
+- 460500001 Histiocytoid mitochondrial cardiomyopathy due to cytochrome aa3 deficiency
+- 46696008 Dilated cardiomyopathy due to dermatomyositis
+- 46939000 Keshan disease
+- 471841009 Inflammatory cardiomyopathy
+- 471846004 Cardiomyopathy due to neuromuscular disorder
+- 471858004 Valvular cardiomyopathy
+- 471870000 Pacing-induced cardiomyopathy
+- 471875005 Ventricular myocardial noncompaction cardiomyopathy
+- 471885006 Hypertrophic cardiomyopathy with genetic marker
+- 471890009 Dilated cardiomyopathy with genetic marker
+- 472315005 Mitochondrial cardiomyopathy
+- 472316006 Hypertrophic mitochondrial cardiomyopathy
+- 472317002 Histiocytoid mitochondrial cardiomyopathy
+- 472318007 Hypertrophic mitochondrial cardiomyopathy associated with cataracts and lactic acidosis
+- 472319004 Fatal infantile mitochondrial cardiomyopathy
+- 472320005 Maternally inherited mitochondrial cardiomyopathy and myopathy
+- 50270004 Dilated cardiomyopathy due to Friedreich's ataxia
+- 50275009 Cobalt cardiomyopathy

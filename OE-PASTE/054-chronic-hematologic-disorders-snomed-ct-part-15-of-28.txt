@@ -1,0 +1,66 @@
+Chronic hematologic disorders (SNOMED CT, part 15 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: hematologic and other malignancy, and myeloproliferative, myelodysplastic and lymphoproliferative neoplasms, are immunocompromising conditions, not this one
+- 127066000 Familial polycythemia vera
+- 127220001 Malignant lymphoma of lymph nodes
+- 127225006 Chronic myelomonocytic leukemia
+- 127226007 Neoplasm of Waldeyer's ring
+- 127227003 Neoplasm of tonsil
+- 127228008 Neoplasm of adenoid
+- 127229000 Neoplasm of lingual tonsil
+- 127230005 Neoplasm of spleen
+- 127231009 Neoplasm of thymus
+- 127232002 Neoplasm of lymph node
+- 127233007 Neoplasm of lymph node of head
+- 127234001 Neoplasm of lymph node of face
+- 127235000 Neoplasm of lymph node of neck
+- 127236004 Neoplasm of occipital lymph nodes
+- 127237008 Neoplasm of parotid lymph nodes
+- 127238003 Neoplasm of preauricular lymph nodes
+- 127239006 Neoplasm of submandibular lymph nodes
+- 127240008 Neoplasm of submental lymph nodes
+- 127241007 Neoplasm of supraclavicular lymph nodes
+- 127242000 Neoplasm of retropharyngeal lymph nodes
+- 127243005 Neoplasm of infraclavicular lymph nodes
+- 127244004 Neoplasm of scalene lymph nodes
+- 127245003 Neoplasm of intrathoracic lymph nodes
+- 127246002 Neoplasm of bronchopulmonary lymph nodes
+- 127247006 Neoplasm of tracheobronchial lymph nodes
+- 127248001 Neoplasm of mediastinal lymph nodes
+- 127249009 Neoplasm of intercostal lymph nodes
+- 127250009 Neoplasm of intra-abdominal lymph nodes
+- 127251008 Neoplasm of intestinal lymph nodes
+- 127252001 Neoplasm of mesenteric lymph nodes
+- 127253006 Neoplasm of retroperitoneal lymph nodes
+- 127254000 Neoplasm of lymph nodes of upper limb
+- 127255004 Neoplasm of axillary lymph nodes
+- 127256003 Neoplasm of lateral axillary lymph nodes
+- 127257007 Neoplasm of pectoral axillary lymph nodes
+- 127258002 Neoplasm of paramammary lymph nodes
+- 127259005 Neoplasm of cubital lymph nodes
+- 127260000 Neoplasm of epitrochlear lymph nodes
+- 127261001 Neoplasm of lymph node of lower limb
+- 127262008 Neoplasm of inguinal lymph nodes
+- 127263003 Neoplasm of superficial inguinal lymph nodes
+- 127264009 Neoplasm of femoral lymph nodes
+- 127265005 Neoplasm of popliteal lymph nodes
+- 127266006 Neoplasm of tibial lymph nodes
+- 127267002 Neoplasm of intrapelvic lymph node
+- 127268007 Neoplasm of iliac lymph nodes
+- 127269004 Neoplasm of obturator lymph nodes
+- 127270003 Neoplasm of hypogastric lymph nodes
+- 127271004 Neoplasm of parametrial lymph nodes
+- 127272006 Neoplasm of paravaginal lymph nodes
+- 127273001 Neoplasm of pararectal lymph nodes
+- 127274007 Neoplasm of lymph nodes of multiple sites
+- 128862000 Cutaneous pseudolymphoma
+- 128864004 Cutaneous T-cell pseudolymphoma
+- 128865003 Cutaneous B-cell pseudolymphoma
+- 1332134000 Maculopapular cutaneous mastocytosis
+- 1332422001 Disseminated Langerhans cell histiocytosis of lymph nodes of lower limb
+- 1332423006 Disseminated Langerhans cell histiocytosis of lymph nodes of upper limb
+- 1332425004 Disseminated Langerhans cell histiocytosis of lymph nodes of head
+- 1332426003 Disseminated Langerhans cell histiocytosis of cervical lymph nodes
+- 1332427007 Disseminated Langerhans cell histiocytosis of spleen
