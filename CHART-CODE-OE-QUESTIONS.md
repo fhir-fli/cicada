@@ -1,6 +1,6 @@
 # 70 QUESTIONS OPEN (0 ICD-10-CM codes in 0 pastes, 3600 SNOMED CT codes in 70 pastes, plus 0 policy questions)
 
-Each question is one file in OE-PASTE/, at most 4000 characters: open it, select all, paste it into OpenEvidence. Delete the file once its answers are applied. This list is rebuilt by write_oe_code_questions.py.
+Each question is one file in OE-PASTE/, at most 4000 characters: open it, select all, paste it into OpenEvidence. Delete the file once its answers are applied.
 
 - [001-chronic-heart-disease-snomed-ct-part-1-of-16.txt](OE-PASTE/001-chronic-heart-disease-snomed-ct-part-1-of-16.txt) Chronic heart disease (SNOMED CT, part 1 of 16), 3927 characters
 - [002-chronic-heart-disease-snomed-ct-part-2-of-16.txt](OE-PASTE/002-chronic-heart-disease-snomed-ct-part-2-of-16.txt) Chronic heart disease (SNOMED CT, part 2 of 16), 3903 characters
