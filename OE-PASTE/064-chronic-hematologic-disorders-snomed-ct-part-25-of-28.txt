@@ -1,0 +1,65 @@
+Chronic hematologic disorders (SNOMED CT, part 25 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: hematologic and other malignancy, and myeloproliferative, myelodysplastic and lymphoproliferative neoplasms, are immunocompromising conditions, not this one
+- 94690004 Mixed cell type lymphosarcoma of lymph nodes of head, face, and neck
+- 94707004 Mycosis fungoides of intra-abdominal lymph nodes
+- 94708009 Mycosis fungoides of intrapelvic lymph nodes
+- 94709001 Mycosis fungoides of intrathoracic lymph nodes
+- 94714002 Mycosis fungoides of spleen
+- 94716000 Myeloid leukemia in remission
+- 95186006 Nodular lymphoma of intra-abdominal lymph nodes
+- 95187002 Nodular lymphoma of intrapelvic lymph nodes
+- 95188007 Nodular lymphoma of intrathoracic lymph nodes
+- 95192000 Nodular lymphoma of lymph nodes of multiple sites
+- 95193005 Nodular lymphoma of spleen
+- 95209008 Plasma cell leukemia in remission
+- 95210003 Plasma cell leukemia
+- 95224004 Reticulosarcoma of intra-abdominal lymph nodes
+- 95225003 Reticulosarcoma of intrapelvic lymph nodes
+- 95226002 Reticulosarcoma of intrathoracic lymph nodes
+- 95230004 Reticulosarcoma of lymph nodes of multiple sites
+- 95231000 Reticulosarcoma of spleen
+- 95263006 Sézary's disease of spleen
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; a neoplasm of lymph node, spleen, tonsil or thymus
+- 1144922006 Thymoma type AB
+- 1144924007 Thymoma type B
+- 1144928005 Thymoma type A
+- 1268718007 Primary malignant thymoma
+- 1287197000 Primary well-differentiated neuroendocrine tumor of thymus
+- 1287564005 Well-differentiated neuroendocrine tumor of thymus
+- 129640007 Benign granulocytopenia in childhood
+- 129641006 Chronic benign neutropenia of childhood
+- 130201000119104 Benign neuroendocrine neoplasm of thymus
+- 140633841000119106 Metastatic well-differentiated neuroendocrine tumor to regional lymph node
+- 19719003 Benign lymphocytic infiltration of Jessner
+- 440525003 Primary small cell neuroendocrine carcinoma of thymus
+- 444374006 Type C thymoma
+- 444596001 Malignant thymoma
+- 716653001 Neuroendocrine carcinoma of thymus
+- 784307009 Benign thymoma
+- 91964000 Benign neoplasm of adenoid
+- 91987008 Benign neoplasm of axillary lymph nodes
+- 92028001 Benign neoplasm of lateral axillary lymph nodes
+- 92032007 Benign neoplasm of bronchopulmonary lymph nodes
+- 92073008 Benign neoplasm of cubital lymph nodes
+- 92090002 Benign neoplasm of epitrochlear lymph nodes
+- 92104000 Benign neoplasm of femoral lymph nodes
+- 92135006 Benign neoplasm of hypogastric lymph nodes
+- 92141004 Benign neoplasm of iliac lymph nodes
+- 92143001 Benign neoplasm of infraclavicular lymph nodes
+- 92144007 Benign neoplasm of inguinal lymph nodes
+- 92149002 Benign neoplasm of intercostal lymph nodes
+- 92150002 Benign neoplasm of intestinal lymph nodes
+- 92152005 Benign neoplasm of intra-abdominal lymph nodes
+- 92155007 Benign neoplasm of intrapelvic lymph nodes
+- 92156008 Benign neoplasm of intrathoracic lymph nodes
+- 92184003 Benign neoplasm of lingual tonsil
+- 92197001 Benign neoplasm of lymph node
+- 92198006 Benign neoplasm of lymph nodes of face
+- 92199003 Benign neoplasm of lymph nodes of head
+- 92200000 Benign neoplasm of lymph nodes of lower limb
+- 92201001 Benign neoplasm of lymph nodes of multiple sites
+- 92202008 Benign neoplasm of lymph nodes of neck

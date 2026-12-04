@@ -1,0 +1,80 @@
+Chronic lung disease (SNOMED CT, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic lung disease" (CDSi observation 017) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: the lower respiratory tract only; nose, sinuses, pharynx, larynx, tonsils or adenoids
+- 100171000119109 Eosinophilic mucin rhinosinusitis
+- 1285576009 Chronic rhinosinusitis with multiple nasal polyps
+- 133171000119105 Chronic pharyngolaryngitis
+- 140004 Chronic pharyngitis
+- 16358007 Chronic disease of tonsils AND/OR adenoids
+- 195765002 Chronic simple rhinitis
+- 195768000 Chronic hypertrophic rhinitis
+- 195770009 Chronic infective rhinitis
+- 195771008 Chronic ulcerative rhinitis
+- 195772001 Chronic membranous rhinitis
+- 195773006 Chronic fibrinous rhinitis
+- 195779005 Pharyngitis keratosa
+- 195780008 Pharyngitis sicca
+- 195782000 Chronic follicular pharyngitis
+- 195798007 Chronic adenotonsillitis
+- 195810009 Chronic laryngitis and laryngotracheitis
+- 195811008 Chronic simple laryngitis
+- 195812001 Chronic catarrhal laryngitis
+- 195813006 Chronic hyperplastic laryngitis
+- 195866009 Laryngeal pachydermia
+- 232344001 Rhinitis caseosa
+- 232393006 Chronic anterior ethmoidal sinusitis
+- 232394000 Chronic posterior ethmoidal sinusitis
+- 232395004 Chronic panethmoidal sinusitis
+- 232396003 Chronic osteomeatal disease
+- 232397007 Chronic frontoethmoidal sinusitis
+- 232405008 Chronic ulcerative pharyngitis
+- 232406009 Chronic pharyngeal candidiasis
+- 232420002 Chronic adenoiditis
+- 232434002 Chronic fungal laryngitis
+- 2365002 Chronic granular pharyngitis
+- 24078009 Gangosa of yaws
+- 266342009 Chronic catarrhal rhinitis
+- 275376007 Congenital syphilitic chronic coryza
+- 275486007 Chronic disease of tonsil
+- 275487003 Chronic adenoid disease
+- 28111002 Atrophic rhinitis
+- 29951006 Chronic laryngitis
+- 35923002 Chronic maxillary sinusitis
+- 38961000 Chronic sphenoidal sinusitis
+- 40055000 Chronic sinusitis
+- 47841006 Chronic nasopharyngitis
+- 54287007 Ozena laryngis
+- 568721071000119105 Empty nose syndrome
+- 59454008 Laryngitis sicca
+- 60130002 Chronic frontal sinusitis
+- 63866002 Atrophic pharyngitis
+- 69646003 Ozena
+- 73237007 Chronic ethmoidal sinusitis
+- 733170007 Chronic aspergillosis of paranasal sinus
+- 83271005 Chronic laryngotracheitis
+- 86094006 Chronic rhinitis
+- 88850006 Chronic pansinusitis
+- 897657000 Chronic rhinosinusitis
+- 90979004 Chronic tonsillitis
+- 93447004 Eosinophilic nonallergic rhinitis
+- 95239003 Rhinitis medicamentosa
+- 95240001 Rhinitis sicca
+
+Tentative no; reason: OpenEvidence 2026-10-19: asthma has its own CDSi condition; CDC lists it for pneumococcal only from age 19
+- 10675671000119107 Severe persistent allergic asthma uncontrolled
+- 10675711000119106 Severe persistent asthma uncontrolled co-occurrent with allergic rhinitis
+- 10675751000119107 Severe uncontrolled persistent asthma
+- 10676231000119102 Mild persistent asthma uncontrolled co-occurrent with allergic rhinitis
+- 10676671000119102 Moderate persistent asthma uncontrolled co-occurrent with allergic rhinitis
+- 10692721000119102 Chronic obstructive asthma co-occurrent with acute exacerbation of asthma
+- 1388496004 Difficult-to-treat asthma
+
+Tentative no; reason: OpenEvidence 2026-10-21: the lower respiratory tract only; a symptom, not a lung disease
+- 1204369007 Unexplained chronic cough
+- 2561000112106 Chronic refractory cough
+- 716771000 Chronic hiccup
+
+Tentative yes; reason: OpenEvidence 2026-10-21: the lower respiratory tract only; chronic disease of the bronchi or lungs
+- 12310001 Childhood bronchiectasis

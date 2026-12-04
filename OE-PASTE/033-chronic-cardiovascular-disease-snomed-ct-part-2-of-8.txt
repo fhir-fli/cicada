@@ -1,0 +1,64 @@
+Chronic cardiovascular disease (SNOMED CT, part 2 of 8)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: OpenEvidence 2026-10-21 on this condition; heart disease
+- 443253003 Acute on chronic systolic heart failure
+- 443344007 Acute on chronic diastolic heart failure
+- 44993000 Rheumatic mitral valve and aortic valve stenosis
+- 45093008 Chronic interstitial myocarditis
+- 46165000 Chronic rheumatic endocarditis
+- 48447003 Chronic heart failure
+- 4851007 Chronic endocarditis
+- 49699002 Rheumatic disease of tricuspid valve
+- 52048004 Rheumatic pulmonary valve failure
+- 5375005 Chronic left-sided congestive heart failure
+- 59464004 Rheumatic mitral AND aortic valve regurgitation
+- 61012002 Chronic rheumatic myocarditis
+- 66989003 Chronic right-sided congestive heart failure
+- 67696008 Rheumatic tricuspid valve regurgitation
+- 679363171000119109 Chronic microvascular ischemia of myocardium
+- 698296002 Acute exacerbation of chronic congestive heart failure
+- 71799002 Rheumatic mitral valve stenosis AND aortic valve insufficiency
+- 72011007 Rheumatic aortic stenosis
+- 722890004 Chronic Chagas disease with heart involvement
+- 725416005 Cirrhotic cardiomyopathy
+- 78031003 Rheumatic aortic regurgitation
+- 787001 Rheumatic mitral stenosis with regurgitation
+- 788887009 Chronic viral carditis
+- 79955004 Chronic cor pulmonale
+- 81552002 Rheumatic mitral valve insufficiency and aortic valve stenosis
+- 82523003 Congestive rheumatic heart failure
+- 83014000 MacCallum's patch
+- 83898004 Rheumatic disease of mitral valve
+- 85971001 Rheumatic pulmonary valve stenosis with insufficiency
+- 86466006 Rheumatic mitral stenosis
+- 871587002 Myocarditis due to Chaga disease
+- 88318005 Rheumatic tricuspid valve stenosis
+- 88805009 Chronic congestive heart failure
+- 89456004 Chronic rheumatic valvulitis
+- 91442002 Rheumatic pulmonary valve stenosis
+- 91529004 Rheumatic heart valve failure
+- 92808004 Chronic degenerative aortic valve disease
+
+Tentative yes; doubt: OpenEvidence 2026-10-21: chronic structural arterial disease, usually atherosclerotic, counts; this code does not say the narrowing is chronic or structural
+- 10749961000119104 Occlusion of aortoiliac artery
+- 111354009 Chronic vascular insufficiency of intestine
+- 1208875000 Renal artery stenosis due to fibromuscular hyperplasia
+- 1303878002 Right external iliac artery stenosis
+- 1303879005 Left external iliac artery stenosis
+- 1344623000 Peripheral circulatory disorder due to malnutrition-related diabetes mellitus
+- 15966341000119102 Congenital stenosis of right renal artery
+- 15966381000119107 Congenital stenosis of left renal artery
+- 15966421000119103 Bilateral congenital stenosis of renal arteries
+- 15967301000119102 Bilateral subclavian artery stenosis
+- 15967341000119100 Stenosis of right subclavian artery
+- 16004911000119101 Stenosis of artery of right upper limb
+- 16004951000119100 Bilateral upper limb arterial stenosis
+- 16004991000119105 Stenosis of artery of left upper limb
+- 16005391000119108 Occlusion of distal artery of right upper limb
+- 16005471000119100 Occlusion of distal artery of left upper limb
+- 16011391000119108 Stenosis of artery of left lower limb
+- 16011431000119103 Stenosis of artery of right lower limb
+- 16014671000119100 Occlusion of left femoral artery
+- 16014711000119101 Occlusion of right popliteal artery

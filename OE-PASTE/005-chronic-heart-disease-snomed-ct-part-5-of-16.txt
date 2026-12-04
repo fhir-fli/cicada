@@ -1,0 +1,71 @@
+Chronic heart disease (SNOMED CT, part 5 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: OpenEvidence 2026-10-21 on this condition; a cardiomyopathy
+- 860839005 Cardiomyopathy due to storage disease
+- 86194008 Dilated cardiomyopathy due to infectious disease
+- 86995005 Dilated cardiomyopathy due to mucopolysaccharidosis
+- 871638006 Hypertrophic cardiomyopathy due to glycogen storage disease
+- 871639003 Dilated cardiomyopathy due to mitochondrial disease
+- 871646007 Infiltrative cardiomyopathy
+- 871649000 Hypertrophic cardiomyopathy due to lysosomal disease
+- 880014009 Dilated cardiomyopathy due to carnitine deficiency
+- 880038008 Dilated cardiomyopathy due to lysosomal storage disease
+- 880040003 Arrhythmogenic left ventricular cardiomyopathy
+- 880042006 Dilated cardiomyopathy caused by anthracycline
+- 890119003 Hypertrophic cardiomyopathy due to Friedreich ataxia
+- 890120009 Hypertrophic cardiomyopathy due to neuromuscular disorder
+- 890121008 Hypertrophic cardiomyopathy due to hyperthyroidism
+- 890122001 Hypertrophic cardiomyopathy due to disorder
+- 89461002 Primary cardiomyopathy
+- 90828009 Primary restrictive cardiomyopathy
+- 91604001 Dilated cardiomyopathy due to polyarteritis nodosa
+
+Tentative no; reason: OpenEvidence 2026-10-19: myocarditis, infective, isolated or unspecified, is no
+- 1052287002 Gonococcal myocarditis
+- 10629351000119108 Myocarditis caused by Influenza A virus
+- 1089931000119105 Myocarditis due to scarlet fever
+- 1153452008 Dilated cardiomyopathy due to parasitic myocarditis
+- 1208897003 Myocarditis due to idiopathic hypereosinophilic syndrome
+- 1240531000000103 Myocarditis due to COVID-19
+- 142951000119106 Myocarditis caused by Influenza A virus subtype H1N1
+- 187195003 Toxoplasma myocarditis
+- 194956009 Septic myocarditis - pneumococcal
+- 194957000 Septic myocarditis - staphylococcal
+- 194958005 Septic myocarditis - streptococcal
+- 22653005 Myocarditis due to infectious agent
+- 233867000 Q fever myocarditis
+- 233868005 Fungal myocarditis
+- 233869002 Parasitic myocarditis
+- 26117009 Diphtheritic myocarditis
+- 266238009 Isolated (Fiedler's) myocarditis
+- 30496006 Dilated cardiomyopathy due to viral myocarditis
+- 31993003 Toxic myocarditis
+- 37217002 Coxsackie myocarditis
+- 37925008 Interstitial myocarditis
+- 40532006 Dilated cardiomyopathy due to protozoan myocarditis
+- 4082005 Syphilitic myocarditis
+- 421929001 Myocarditis with AIDS (acquired immunodeficiency syndrome)
+- 427372006 Eosinophilic myocarditis
+- 427443009 Lymphocytic myocarditis
+- 44630002 Dilated cardiomyopathy due to fungal myocarditis
+- 460317007 Myocarditis caused by Rickettsia
+- 460329003 Myocarditis caused by Candida
+- 460338001 Myocarditis caused by Aspergillus
+- 460345001 Myocarditis caused by echovirus
+- 460352004 Myocarditis caused by Spirochaetales
+- 460620006 Myocarditis caused by Borrelia
+- 50920009 Myocarditis
+- 54830008 Dilated cardiomyopathy due to bacterial myocarditis
+- 55087008 Myocarditis due to chemical agent
+- 55482007 Isolated diffuse granulomatous myocarditis
+- 60812006 Giant cell myocarditis
+- 63462008 Mumps myocarditis
+- 64043005 Bacterial myocarditis
+- 64190005 Rubella myocarditis
+- 65718001 Adenoviral myocarditis
+- 713318009 Myocarditis co-occurrent with human immunodeficiency virus infection
+- 72527006 Myocarditis caused by drug
+- 74918002 Measles myocarditis
+- 76534005 Myocarditis due to acquired toxoplasmosis

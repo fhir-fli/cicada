@@ -1,0 +1,71 @@
+Chronic hematologic disorders (SNOMED CT, part 5 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; lymph node, spleen, tonsil, thymus or bone, an infection, an injury or a finding
+- 127203000 Superior medial inguinal lymphadenopathy
+- 127204006 Superior lateral inguinal lymphadenopathy
+- 127205007 Inferior inguinal lymphadenopathy
+- 127206008 Popliteal lymphadenopathy
+- 127207004 Deep popliteal lymphadenopathy
+- 127208009 Superficial popliteal lymphadenopathy
+- 127209001 Tibial lymphadenopathy
+- 127210006 Posterior tibial lymphadenopathy
+- 127211005 Anterior tibial lymphadenopathy
+- 127212003 Fibular lymphadenopathy
+- 127213008 Angiofollicular lymph node hyperplasia, hyaline-vascular type
+- 127214002 Angiofollicular lymph node hyperplasia, plasma cell type
+- 127215001 Progressively transformed germinal centers
+- 127217009 Histiocytic necrotizing lymphadenitis
+- 127218004 Reactive follicular hyperplasia in the elderly
+- 128235003 Disorder of intra-abdominal lymph nodes
+- 128873007 Post-scabetic nodules
+- 1290179007 Osteomyelitis of ulna
+- 1303694006 Chronic metatarsal osteomyelitis
+- 1303703003 Chronic left metatarsal osteomyelitis
+- 1303705005 Chronic right metatarsal osteomyelitis
+- 13272007 Masshoff's syndrome
+- 13325005 Chronic osteomyelitis of hand
+- 1344626008 Osteomyelitis of elbow
+- 1344627004 Osteomyelitis of hip region
+- 1344628009 Osteomyelitis of knee
+- 1344629001 Osteomyelitis of carpal bone
+- 1366434002 Persistent generalized lymphadenopathy
+- 1373663000 Acute osteomyelitis of left tibia
+- 1373664006 Acute osteomyelitis of right tibia
+- 1382152001 Suppurative axilla lymphadenitis
+- 1382153006 Suppurative cervical lymphadenitis
+- 1382154000 Suppurative lymphadenitis
+- 1386246008 Enlargement of left supraclavicular lymph node
+- 141701000119101 Lesion of spleen
+- 14465002 Ulcerative tonsillitis
+- 15170009 Submandibular lymphadenitis
+- 1518005 Splenitis
+- 1551001 Osteomyelitis of femur
+- 15694481000119107 Osteomyelitis of bilateral hands
+- 15695161000119106 Osteomyelitis of bilateral femurs
+- 15696801000119109 Osteomyelitis of bilateral feet
+- 15696841000119106 Osteomyelitis of bilateral ankles
+- 15696881000119101 Osteomyelitis of bilateral tibias
+- 16007951000119107 Osteomyelitis of bilateral radii
+- 16007991000119102 Osteomyelitis of bilateral ulnas
+- 16029991000119101 Subacute osteomyelitis of bilateral tibias
+- 16030071000119107 Subacute osteomyelitis of bilateral femurs
+- 16030111000119100 Subacute osteomyelitis of right femur
+- 16030231000119100 Subacute osteomyelitis of right tibia
+- 16030311000119102 Subacute osteomyelitis of right foot
+- 16030471000119103 Subacute osteomyelitis of bilateral ankles
+- 16030511000119107 Subacute osteomyelitis of left foot
+- 16030551000119108 Subacute osteomyelitis of left tibia
+- 16030671000119100 Subacute osteomyelitis of right ankle
+- 16030871000119101 Subacute osteomyelitis of left ankle
+- 16030911000119103 Subacute osteomyelitis of bilateral hands
+- 16077331000119106 Lymphadenitis caused by Neisseria gonorrhoeae
+- 16294009 Splenomegaly
+- 16358007 Chronic disease of tonsils AND/OR adenoids
+- 16409009 Tuberculosis of retroperitoneal lymph nodes
+- 16485001 Ulcer of tonsil
+- 1671000 Sago spleen
+- 17028003 Osteomyelitis of forearm
+- 17363001 Splenic sarcoidosis
+- 17741008 Acute tonsillitis

@@ -1,0 +1,77 @@
+Chronic hematologic disorders (SNOMED CT, part 9 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; lymph node, spleen, tonsil, thymus or bone, an infection, an injury or a finding
+- 301861000119105 Acute hematogenous osteomyelitis of right foot
+- 301871000119104 Acute hematogenous osteomyelitis of right hand
+- 301881000119101 Acute hematogenous osteomyelitis of right humerus
+- 301901000119104 Acute hematogenous osteomyelitis of right shoulder
+- 301911000119101 Acute hematogenous osteomyelitis of right tibia
+- 301921000119108 Acute hematogenous osteomyelitis of right ulna
+- 302061009 Brachial lymphadenopathy
+- 302089007 Ulceration of cervical lymph node
+- 302090003 Ulcer of axillary lymph node
+- 302091004 Ulcer of inguinal lymph node
+- 302092006 Ulcer of epitrochlear lymph node
+- 302093001 Ulcer of popliteal lymph node
+- 302911003 Acute lingual tonsillitis
+- 304521000119101 Chronic osteomyelitis of hand with draining sinus
+- 309734000 Cyst of tonsil
+- 314213003 Brodie's abscess of tibia
+- 314214009 Chronic osteomyelitis of tibia
+- 315681000119104 Osteomyelitis of cervical vertebra
+- 32035007 Chronic lymphadenitis
+- 321971000119104 Subacute osteomyelitis of left femur
+- 321981000119101 Subacute osteomyelitis of left hand
+- 322061000119100 Subacute osteomyelitis of right hand
+- 32392003 Acute osteomyelitis of jaw
+- 33261009 Abscess of tonsil
+- 333291000119106 Right Parinaud oculoglandular syndrome
+- 338901000119101 Left Parinaud oculoglandular syndrome
+- 3502005 Cervical lymphadenitis
+- 3542000 Laceration extending into parenchyma of spleen with open wound into abdominal cavity
+- 36585007 Dermatopathic lymphadenitis
+- 36752001 Congenital splenomegaly
+- 36760000 Hepatosplenomegaly
+- 371551001 Osteomyelitis of upper limb
+- 37722001 Ulceroglandular tularemia
+- 38297003 Chronic osteomyelitis of jaw
+- 38831007 Splenosis
+- 39323002 Hyperplasia of adenoids
+- 399894006 Kimura's disease
+- 400131007 Epithelioid hemangioma of skin
+- 400146000 Splenic hamartoma
+- 40453004 Hyperplasia of tonsils AND adenoids
+- 409557008 Q fever osteomyelitis
+- 409648008 Hemorrhagic thoracic lymphadenitis
+- 40970001 Chronic osteomyelitis
+- 409780002 Acute osteomyelitis
+- 41174002 Acute lymphadenitis
+- 414028007 Neonatal disorder of hematopoietic system
+- 415724006 Tonsillitis caused by Gram negative bacteria
+- 41582007 Streptococcal tonsillitis
+- 418040002 Littoral cell angioma
+- 418103007 Hypertrophy of lingual tonsil
+- 418973007 Disorder of lingual tonsil
+- 424327005 Tonsillar actinomycosis
+- 425061006 Lymphadenopathy of head AND/OR neck
+- 426121003 Granulomatous lymphadenitis
+- 426874006 Adenolymphangitis
+- 42780004 Congenital lobulation of spleen
+- 428783003 Osteomyelitis caused by Staphylococcus aureus
+- 43325004 Nontraumatic splenic rupture
+- 43756009 Traumatic rupture of spleen
+- 43766001 Fibrotic lymphadenopathy
+- 442360003 Calcification of spleen
+- 44298000 Lymph node abscess
+- 444760002 Acute osteomyelitis of vertebra
+- 445063003 Chronic osteomyelitis of vertebra
+- 445130008 Acute infective adenoiditis
+- 445408000 Osteomyelitis of tibia
+- 445554007 Congenital asymmetry of tonsils
+- 446019002 Laceration of parenchyma of spleen
+- 446121009 Traction injury of spleen
+- 446292002 Necrotizing lymphadenitis
+- 448602005 Spleen in right sided position
+- 44897000 Mesenteric lymphadenitis

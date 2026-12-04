@@ -1,0 +1,58 @@
+Radiation therapy (SNOMED CT, part 4 of 6)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Radiation therapy" (CDSi observation 159) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: radiotherapy; OpenEvidence 2026-11-29: counts while current or within about 3 months, as ACIP's radiation rules require
+- 431530008 Percutaneous brachytherapy of hepatic artery using fluoroscopic guidance with contrast
+- 431743005 Yttrium 90 somatostatin analog therapy
+- 431778005 Brachytherapy of prostate using fluoroscopic guidance
+- 432094005 Radiolabeled Iodine 131 antibody therapy
+- 432510007 Insertion of iridium wire via T-tube into biliary tract using fluoroscopic guidance
+- 433150007 Radiolabeled indium 111 antibody therapy
+- 433224001 Radionuclide rhenium 186 hydroxyethylidene diphosphonate therapy
+- 438619009 Insertion of afterloading balloon catheter for radiotherapy into breast using imaging guidance
+- 438629002 High dose rate electronic brachytherapy
+- 438816004 Radiolabeled technetium 99m antibody therapy
+- 440094000 Insertion of radioactive implant into interstitial tissue of prostate with transperineal insertion of catheter
+- 441783000 Conformal radiotherapy
+- 441799006 Intensity modulated radiation therapy
+- 443888005 Insertion of balloon catheter into breast for radiotherapy
+- 445232009 Boost radiation therapy
+- 446504008 Stereotactic destruction of lesion using gamma radiation
+- 447704003 Single dose stereotactic radiosurgery using linear accelerator system
+- 447759004 Brachytherapy of breast
+- 447912004 Fractionated dose stereotactic radiosurgery using linear accelerator system
+- 448167001 Intraluminal brachytherapy of rectum
+- 448168006 Intracavitary brachytherapy of nasopharynx
+- 448288001 Targeted radionuclide therapy
+- 448294009 External radiation therapy using superficial radiation
+- 448461009 Stereotactic radiation therapy using megavoltage radiation
+- 448467008 Interstitial brachytherapy using cesium needle
+- 448552007 Interstitial brachytherapy using gold grain
+- 448987004 Intraluminal brachytherapy of biliary tract
+- 449155008 Intraluminal brachytherapy of esophagus
+- 449157000 Interstitial brachytherapy using iridium wire
+- 449255003 Intraluminal brachytherapy of tracheobronchial tree
+- 449290006 Megavoltage radiation therapy using photons and electrons
+- 45643008 External beam radiation therapy using electrons
+- 46044009 Megavoltage radiation therapy
+- 47479005 Total body irradiation
+- 47668009 Intracavitary radium application
+- 50080181000188101 Brachytherapy of bone
+- 50080191000188103 External beam radiation therapy of bone
+- 50080231000188105 Radiotherapy to face
+- 50632006 Cyclotron external beam radiation therapy
+- 5304008 Deep radiation therapy, 200-300 KVP
+- 589631000119102 Intravenous radioimmunotherapy using monoclonal antibodies
+- 62867004 External beam radiation therapy with radioactive cesium
+- 63506005 Destruction of lesion of choroid by radiation therapy
+- 64134004 Stereotactic focused gamma radiosurgery of cerebrum
+- 64522003 Destruction of chorioretinal lesion by implantation of radiation source
+- 65952009 Gamma ray therapy
+- 700356003 Radium 226 brachytherapy
+- 700357007 Radium 223 brachytherapy
+- 711299007 Radiotherapy to thorax
+- 712746000 Total body electron beam therapy
+- 714029009 Preoperative high dose brachytherapy
+- 721031000124102 External beam radiotherapy without respiratory motion management
+- 721051000124109 External beam radiotherapy with breath hold

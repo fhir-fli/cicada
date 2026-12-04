@@ -1,0 +1,68 @@
+Chronic hematologic disorders (SNOMED CT, part 2 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; lymph node, spleen, tonsil, thymus or bone, an infection, an injury or a finding
+- 1077791000119108 Osteomyelitis of left ankle
+- 1077801000119109 Osteomyelitis of right ankle
+- 1077811000119107 Osteomyelitis of left foot
+- 1077821000119100 Osteomyelitis of right foot
+- 1087051000119109 Gonococcal osteomyelitis
+- 10893003 Tuberculous adenitis
+- 109302008 Diffuse sclerosing osteomyelitis
+- 109303003 Osteomyelitis of facial bone
+- 109304009 Osteomyelitis of frontal bone
+- 109305005 Osteomyelitis of zygomatic bone
+- 109306006 Osteomyelitis of sphenoid bone
+- 109307002 Osteomyelitis of temporal bone
+- 109308007 Osteomyelitis of nasal-orbit complex
+- 109309004 Acute osteomyelitis of facial bone
+- 109310009 Acute osteomyelitis of frontal bone
+- 109311008 Acute osteomyelitis of zygomatic bone
+- 109312001 Acute osteomyelitis of sphenoid bone
+- 109313006 Acute osteomyelitis of temporal bone
+- 109314000 Acute osteomyelitis of nasal-orbit complex
+- 109316003 Chronic osteomyelitis of frontal bone
+- 109317007 Chronic osteomyelitis of zygomatic bone
+- 109318002 Chronic osteomyelitis of sphenoid bone
+- 109319005 Chronic osteomyelitis of temporal bone
+- 109320004 Chronic osteomyelitis of nasal-orbit complex
+- 109321000 Chronic sclerosing nonsuppurative osteomyelitis of facial bone
+- 109322007 Chronic sclerosing nonsuppurative osteomyelitis of frontal bone
+- 109323002 Chronic sclerosing nonsuppurative osteomyelitis of zygomatic bone
+- 109324008 Chronic sclerosing nonsuppurative osteomyelitis of sphenoid bone
+- 109325009 Chronic sclerosing nonsuppurative osteomyelitis of temporal bone
+- 109326005 Chronic sclerosing nonsuppurative osteomyelitis of nasal-orbit complex
+- 109346000 Osteoporotic bone marrow defect
+- 109690000 Chronic sclerosing nonsuppurative osteomyelitis of maxilla
+- 109691001 Chronic sclerosing nonsuppurative osteomyelitis of mandible
+- 109692008 Osteomyelitis of maxilla
+- 109693003 Acute osteomyelitis of maxilla
+- 109694009 Chronic osteomyelitis of maxilla
+- 109695005 Osteomyelitis of mandible
+- 109696006 Acute osteomyelitis of mandible
+- 109697002 Chronic osteomyelitis of mandible
+- 110134008 Simple laceration of tonsil
+- 110135009 Contaminated simple laceration of tonsil
+- 110136005 Complex laceration of tonsil
+- 110137001 Contaminated complex laceration of tonsil
+- 110138006 Avulsion of tonsil
+- 110161008 Abrasion of tonsil
+- 110230006 Burn of tonsillar area
+- 110231005 Burn erythema of tonsillar area
+- 110232003 Second degree burn of tonsillar area
+- 110233008 Third degree burn of tonsillar area
+- 110260001 Contusion of tonsil
+- 111002006 Proteinaceous lymphadenopathy
+- 111590001 Disorder of lymphoid system
+- 111591002 Hypertrophy of adenoids
+- 111684008 Capsular tear without major disruption of parenchyma of spleen AND with open wound in abdominal cavity
+- 111816002 Pneumococcal tonsillitis
+- 1137694009 Peliosis of spleen
+- 1142192003 Dysplasia of megakaryocyte cell
+- 1142288001 Lymphedema of intestine
+- 1144500005 Chronic osteomyelitis of pelvis and femur
+- 1144501009 Acute osteomyelitis of pelvis and femur
+- 11461005 Staphylococcal tonsillitis
+- 1153359003 Lymphoid hyperplasia of spleen
+- 1153418005 Sclerosing angiomatoid nodular transformation of spleen

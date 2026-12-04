@@ -1,0 +1,50 @@
+Chronic cardiovascular disease (SNOMED CT, part 7 of 8)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-19: venous disease is not the chronic cardiovascular disease ACIP lists
+- 132141000119106 Chronic deep venous thrombosis of lower extremity
+- 132151000119108 Chronic deep venous thrombosis of popliteal vein
+- 132161000119105 Chronic deep venous thrombosis of tibial vein
+- 132171000119104 Chronic deep venous thrombosis of thigh
+- 132191000119103 Chronic deep venous thrombosis of femoral vein
+- 132201000119100 Chronic deep venous thrombosis of iliofemoral vein
+- 132221000119109 Chronic deep venous thrombosis of upper extremity
+- 132531000119105 Chronic thrombosis of superficial vein of upper extremity
+- 132551000119104 Chronic thrombosis of subclavian vein
+- 133411000119108 Chronic thrombosis of mesenteric vein
+- 135011000119102 Chronic deep venous thrombosis of internal jugular vein
+- 135061000119104 Chronic thrombosis of superior vena cava
+- 1365964007 Chronic deep vein thrombosis of upper limb following coronary artery bypass graft
+- 136751000119108 Chronic deep venous thrombosis of upper extremity as complication of procedure
+- 143551000119106 Chronic thrombosis of splenic vein
+- 15708561000119103 Bilateral chronic deep vein thrombosis of upper limbs following procedure
+- 15712321000119104 Chronic deep vein thrombosis of right upper limb following coronary artery bypass graft
+- 15712401000119100 Chronic deep vein thrombosis of left upper limb following coronary artery bypass graft
+- 15712441000119103 Chronic thrombosis of inferior vena cava
+- 15760351000119105 Chronic deep venous thrombosis
+- 16018991000119103 Atherosclerosis of autologous vein bypass graft of left upper limb
+- 16019031000119105 Atherosclerosis of autologous vein bypass graft of right upper limb
+- 16026431000119101 Chronic venous thrombosis
+- 172734791000119103 Postpartum chronic deep vein thrombosis
+- 293451000119102 Chronic deep vein thrombosis of right iliac vein
+- 293461000119100 Chronic deep vein thrombosis of left iliac vein
+- 34736002 Chronic passive congestion of liver
+- 39402007 Pelvic congestion syndrome
+- 442693003 Atherosclerosis of autologous vein bypass graft of limb
+- 58341661000119101 Bilateral chronic deep venous thrombosis of peroneal veins
+- 709602009 Chronic thrombosis of superficial vein of lower limb
+- 709687000 Chronic deep vein thrombosis of pelvic vein
+- 722986000 Chronic venous infarction of spinal cord
+- 856856651000119109 Left peroneal vein chronic deep venous thrombosis
+- 98067641000119101 Right peroneal vein chronic deep venous thrombosis
+
+Tentative no; reason: OpenEvidence 2026-10-19: isolated hypertension is excluded
+- 1332436006 Hypertension in chronic kidney disease stage 3B due to type 1 diabetes mellitus
+- 1332441003 Hypertension in chronic kidney disease stage 3A due to type 1 diabetes mellitus
+- 1332442005 Hypertension in chronic kidney disease stage 3 due to type 1 diabetes mellitus
+- 1332464001 Hypertension in chronic kidney disease stage 2 due to type 1 diabetes mellitus
+- 1332465000 Hypertension in chronic kidney disease stage 3B due to type 2 diabetes mellitus
+- 1332466004 Hypertension in chronic kidney disease stage 3A due to type 2 diabetes mellitus
+- 1332467008 Hypertension in chronic kidney disease stage 5 due to type 1 diabetes mellitus
+- 1332468003 Hypertension in chronic kidney disease stage 4 due to type 1 diabetes mellitus

@@ -1,0 +1,57 @@
+Chronic hematologic disorders (SNOMED CT, part 18 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: hematologic and other malignancy, and myeloproliferative, myelodysplastic and lymphoproliferative neoplasms, are immunocompromising conditions, not this one
+- 277569004 Large granular lymphocytic leukemia
+- 277570003 Lymphoma with spill
+- 277571004 B-cell acute lymphoblastic leukemia
+- 277572006 Precursor B-cell acute lymphoblastic leukemia
+- 277573001 Common acute lymphoblastic leukemia
+- 277574007 Null cell acute lymphoblastic leukemia
+- 277575008 T-lymphoblastic leukemia
+- 277587001 Juvenile chronic myeloid leukemia
+- 277589003 Myelodysplastic/myeloproliferative neoplasm with neutrophilia
+- 277597005 Myelodysplastic syndrome with isolated del(5q)
+- 277602003 Acute megakaryoblastic leukemia
+- 277604002 Malignant myeloid/lymphoid neoplasm
+- 277619001 B-cell prolymphocytic leukemia
+- 278189009 Hypergranular promyelocytic leukemia
+- 278453007 Acute biphenotypic leukemia
+- 285769009 Acute promyelocytic leukemia - hypogranular variant
+- 302855005 Subacute leukemia
+- 302856006 Aleukemic leukemia
+- 303194003 Metastasis to head and neck lymph node
+- 303201005 Metastatic malignant neoplasm to multiple lymph nodes
+- 307340003 Monosomy 7 syndrome
+- 307341004 Atypical hairy cell leukemia
+- 307592006 Basophilic leukemia
+- 307617006 Neutrophilic leukemia
+- 307651005 Primary myelofibrosis
+- 34287003 Rosai-Dorfman disease
+- 34739009 Cutaneous mastocytosis, adult form
+- 350721000119107 ALK-positive anaplastic large cell lymphoma of intraabdominal lymph nodes
+- 350951000119101 B-cell lymphoma of intra-abdominal lymph nodes
+- 350991000119106 B-cell lymphoma of axillary lymph nodes
+- 351011000119105 B-cell lymphoma of lymph nodes of pelvis
+- 351081000119104 ALK-positive anaplastic large cell lymphoma of lymph nodes of head
+- 351091000119101 ALK-positive anaplastic large cell lymphoma of inguinal lymph nodes
+- 351121000119102 ALK-positive anaplastic large cell lymphoma of intrapelvic lymph nodes
+- 351131000119104 ALK-positive anaplastic large cell lymphoma of spleen
+- 351141000119108 ALK-positive anaplastic large cell lymphoma of intrathoracic lymph nodes
+- 351211000119104 B-cell lymphoma of lymph nodes of multiple sites
+- 352251000119109 Small lymphocytic B-cell lymphoma of lymph nodes of multiple sites
+- 352261000119106 Small lymphocytic B-cell lymphoma of lymph nodes of pelvis
+- 352371000119108 Small lymphocytic B-cell lymphoma of spleen
+- 352411000119109 Small lymphocytic B-cell lymphoma of intra-abdominal lymph nodes
+- 352791000119108 Non-Hodgkin's lymphoma of lymph nodes of multiple sites
+- 352821000119100 Non-Hodgkin lymphoma of lymph nodes of axilla
+- 352851000119108 Non-Hodgkin lymphoma of lymph nodes of inguinal region
+- 352881000119101 Non-Hodgkins lymphoma of spleen
+- 352931000119106 Non-Hodgkins lymphoma of lymph nodes of pelvis
+- 353041000119108 B-cell prolymphocytic leukemia in relapse
+- 354851000119101 Follicular non-Hodgkin's lymphoma of lymph nodes of multiple sites
+- 355001000119105 Follicular non-Hodgkin lymphoma of spleen
+- 359631009 Acute myeloid leukemia, minimal differentiation, FAB M0
+- 359640008 Acute myeloid leukemia without maturation, FAB M1
+- 359648001 Acute myeloid leukemia with maturation, FAB M2

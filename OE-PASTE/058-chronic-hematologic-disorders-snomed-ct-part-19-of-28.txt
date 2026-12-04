@@ -1,0 +1,60 @@
+Chronic hematologic disorders (SNOMED CT, part 19 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: hematologic and other malignancy, and myeloproliferative, myelodysplastic and lymphoproliferative neoplasms, are immunocompromising conditions, not this one
+- 359780007 Metastatic malignant neoplasm to lateral axillary lymph nodes
+- 363377003 Malignant neoplasm of lingual tonsil
+- 363393007 Malignant neoplasm of tonsil
+- 363434003 Malignant neoplasm of thymus gland
+- 363499005 Malignant neoplasm of spleen
+- 371012000 Acute lymphoblastic leukemia, transitional pre-B-cell
+- 372020000 Primary malignant neoplasm of tonsil
+- 379266961000119107 Lymphomatoid papulosis in remission
+- 397007003 Mast cell disorder
+- 397008008 Aggressive lymphadenopathic mastocytosis with eosinophilia
+- 397011009 Mast cell sarcoma of lymph nodes
+- 397012002 Cutaneous mastocytosis
+- 397013007 Solitary cutaneous mastocytoma
+- 397014001 Diffuse erythrodermic mastocytosis
+- 397015000 Systemic mastocytosis with associated clonal hematological non-mast cell lineage disease
+- 398623004 Myelodysplastic syndrome with excess blasts
+- 399945005 Castleman's superficial pseudotumor, involving skin
+- 402748000 Pseudolymphomatous eruption caused by drug
+- 403622009 B-cell pseudolymphoma caused by drug
+- 403623004 T-cell pseudolymphoma caused by drug
+- 404101009 Solitary T-cell pseudolymphoma
+- 404136008 Aggressive NK-cell leukemia involving skin
+- 404139001 Leukemic infiltration of skin in hairy-cell leukemia
+- 404151004 Leukemic infiltration of skin in myeloid leukemia
+- 404152006 Leukemic infiltration of skin in acute myeloid leukemia
+- 404153001 Leukemic infiltration of skin in chronic myeloid leukemia
+- 404154007 Leukemic infiltration of skin in monocytic leukemia
+- 404169008 Malignant histiocytosis involving skin
+- 404170009 Bullous cutaneous mastocytosis
+- 404172001 Mast cell leukemia affecting skin
+- 404173006 Familial mastocytosis
+- 413389003 Accelerated phase chronic myeloid leukemia
+- 413441006 Acute monocytic leukemia
+- 413656006 Blastic phase chronic myeloid leukemia
+- 413842007 Chronic myeloid leukemia in lymphoid blast crisis
+- 413843002 Chronic myeloid leukemia in myeloid blast crisis
+- 413847001 Chronic phase chronic myeloid leukemia
+- 414823004 Neoplasm affecting hematopoietic structure
+- 414824005 Neoplasm of bone marrow
+- 415283002 Myelodysplastic syndrome with excess blasts-1
+- 415284008 Myelodysplastic syndrome with excess blasts-2
+- 415287001 Relapsing chronic myeloid leukemia
+- 425333006 Myeloproliferative disorder
+- 425688002 Philadelphia chromosome-positive acute lymphoblastic leukemia
+- 425869007 Acute promyelocytic leukemia, FAB M3, in remission
+- 425941003 Precursor B-cell acute lymphoblastic leukemia in remission
+- 426124006 Acute myeloid leukemia with maturation, FAB M2, in remission
+- 426217000 Aleukemic leukemia in remission
+- 426248008 Aleukemic lymphoid leukemia in remission
+- 426370008 Subacute lymphoid leukemia in remission
+- 426642002 Erythroleukemia, FAB M6 in remission
+- 426885008 Hodgkin's disease, lymphocytic depletion of lymph nodes of head
+- 427056005 Subacute leukemia in remission
+- 427642009 T-lymphoblastic leukemia in remission
+- 427658007 Acute myelomonocytic leukemia, FAB M4, in remission

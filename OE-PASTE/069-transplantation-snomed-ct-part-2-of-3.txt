@@ -1,0 +1,70 @@
+Transplantation (SNOMED CT, part 2 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Transplantation" (CDSi observation 269) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-19: corneal or tissue graft; no systemic immunosuppression
+- 50119002 Penetrating keratoplasty in aphakia
+- 53000009 Transplantation of superior rectus tendon for blepharoptosis
+- 6005008 Transplantation of vitreous by anterior approach
+- 60656008 Corneal transplant
+- 70796002 Closure of fistula of cornea with lamellar homograft
+- 709082007 Endothelial keratoplasty
+- 70969005 Penetrating keratoplasty with autograft
+- 711189009 Allotransplantation of meniscus
+- 721036005 Fecal microbiota transplantation
+- 75792002 Transplantation of vitreous
+- 785830001 Transplant of cornea of right eye
+- 785831002 Transplant of cornea of left eye
+- 789778002 Colonoscopy and fecal microbiota transplantation
+- 789779005 Sigmoidoscopy and fecal microbiota transplantation
+- 827087002 Esophagogastroduodenoscopy and fecal microbiota transplant
+
+Tentative yes; doubt: OpenEvidence 2026-10-21 on this condition; an allograft of this tissue, whose immunosuppression is not established
+- 119943006 Endocrine gland transplantation
+- 13392003 Transplantation of larynx
+- 1344857005 Transplantation of urinary bladder
+- 1354748002 Transplantation of thyroid gland
+- 171995003 Total parathyroidectomy and parathyroid tissue transplantation
+- 19811006 Transplantation of testis to thigh
+- 269701007 Transplantation of testis to scrotum
+- 287239002 Thymus transplantation
+- 33850009 Transplantation of carotid body
+- 34815006 Transplantation of adrenal gland tissue to cerebral ventricle
+- 34905004 Transplant of ovary
+- 38805005 Transplantation of pituitary gland
+- 426984008 Allotransplantation of thymus gland
+- 428198008 Transplantation of hepatocytes
+- 438611007 Transplantation of fetal cells
+- 61535006 Transplantation of spleen
+- 671007 Transplantation of testis
+- 68316003 Transplantation of pineal gland
+- 70353009 Transplantation of ureter
+- 78546002 Transplantation of parathyroid
+- 7937001 Transplantation of adrenal gland
+
+Tentative no; doubt: OpenEvidence 2026-10-21 on this condition; a graft from an identical twin needs little or no immunosuppression
+- 12152003 Immediate isogeneic transplantation, living donor
+- 12931005 Bypass transplantation with isogeneic transplant
+- 234331007 Syngeneic bone marrow transplant
+- 24322003 Immediate isogeneic transplantation, cadaver donor
+- 27782009 Syngeneic transplantation
+- 29273006 Delayed isogeneic transplantation, living donor
+- 41357006 Delayed isogeneic transplantation, cadaver donor
+- 698075004 Syngeneic peripheral blood stem cell transplantation
+
+Tentative yes; reason: OpenEvidence 2026-10-21: a named solid-organ or other immunosuppressed transplant
+- 128531006 Transplantation of pancreatic islet cells
+- 1332281007 Piggy-back liver transplant
+- 1344850007 Transplantation of uterus
+- 1399120004 Multivisceral transplantation
+- 1399121000 Modified multivisceral transplantation
+- 174425003 Orthotopic liver transplant
+- 174426002 Heterotopic liver transplant
+- 174427006 Replacement of previous liver transplant
+- 174691005 Transplantation of pancreas and duodenum
+- 174692003 Whole organ pancreatic transplant
+- 174693008 Transplantation of tail of pancreas
+- 174694002 Renewal of transplanted pancreatic tissue
+- 174802006 Allotransplant of heart and lung
+- 174808005 Xenotransplant of heart
+- 174809002 Heterotopic allotransplant of heart

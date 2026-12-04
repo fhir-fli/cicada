@@ -1,0 +1,48 @@
+Chronic hematologic disorders (SNOMED CT, part 20 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: hematologic and other malignancy, and myeloproliferative, myelodysplastic and lymphoproliferative neoplasms, are immunocompromising conditions, not this one
+- 430338009 Smoldering chronic lymphocytic leukemia
+- 441559006 Mantle cell lymphoma of spleen
+- 441962003 Large cell lymphoma of intrapelvic lymph nodes
+- 443230004 Myeloid metaplasia
+- 443495005 Neoplasm of lymphoid system structure
+- 444911000 Acute myeloid leukemia with t(9:11)(p22;q23); MLLT3-MLL
+- 445227008 Juvenile myelomonocytic leukemia
+- 445448008 Acute myeloid leukemia with myelodysplasia-related changes
+- 445738007 Myelodysplastic/myeloproliferative disease
+- 447596005 Myelodysplastic/myeloproliferative neoplasm, unclassifiable
+- 44833003 Pseudolymphoma of lung in Sjögren's disease
+- 449058008 Follicular non-Hodgkin's lymphoma of tonsil
+- 449173006 Diffuse non-Hodgkin's lymphoma of tonsil
+- 449292003 Non-Hodgkin's lymphoma of tonsil
+- 519495561000119103 Mycosis fungoides in remission
+- 52967002 Myelofibrosis
+- 61291000119103 Disorder of central nervous system co-occurrent and due to acute lymphoid leukemia in remission
+- 61301000119102 Disorder of central nervous system co-occurrent and due to acute lymphoid leukemia
+- 63175003 Localized extracutaneous mastocytosis
+- 681461000119102 Relapsing acute basophilic leukemia
+- 681471000119108 Acute basophilic leukemia in remission
+- 682051000119103 ALK-negative anaplastic large cell lymphoma of lymph nodes of upper limb
+- 682081000119105 ALK-negative anaplastic large cell lymphoma of lymph nodes of head
+- 682101000119103 ALK-negative anaplastic large cell lymphoma of intra-abdominal lymph nodes
+- 682111000119100 ALK-negative anaplastic large cell lymphoma of intrapelvic lymph nodes
+- 682121000119107 ALK-negative anaplastic large cell lymphoma of intrathoracic lymph nodes
+- 682131000119105 ALK-negative anaplastic large cell lymphoma of lymph nodes of lower limb
+- 682151000119104 ALK-negative anaplastic large cell lymphoma of lymph nodes of neck
+- 682161000119102 ALK-negative anaplastic large cell lymphoma of spleen
+- 682171000119108 ALK-positive anaplastic large cell lymphoma of lymph nodes of upper limb
+- 682181000119106 ALK-positive anaplastic large cell lymphoma of lymph nodes of lower limb
+- 682571000119104 B-cell lymphoma of lymph nodes of upper limb
+- 682581000119101 B-cell lymphoma of lymph nodes of lower limb
+- 682941000119104 Burkitt lymphoma of lymph nodes of axilla
+- 682971000119106 Burkitt lymphoma of lymph nodes of inguinal region
+- 683161000119108 Chronic myelomonocytic leukemia in remission
+- 684791000119103 Follicular non-Hodgkin lymphoma of lymph nodes of upper limb
+- 684821000119106 Follicular non-Hodgkin lymphoma of lymph nodes of head
+- 684851000119103 Follicular non-Hodgkin lymphoma of lymph nodes of pelvis
+- 684871000119107 Follicular non-Hodgkin lymphoma of lymph nodes of lower limb
+- 685231000119109 Hodgkin disease, lymphocytic depletion of lymph nodes of axilla
+- 685251000119103 Hodgkin disease, lymphocytic depletion of lymph nodes of inguinal region
+- 685291000119108 Hodgkin disease of lymph nodes of inguinal region

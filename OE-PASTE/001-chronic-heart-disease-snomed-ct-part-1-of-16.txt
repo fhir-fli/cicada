@@ -1,0 +1,65 @@
+Chronic heart disease (SNOMED CT, part 1 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: OpenEvidence 2026-10-21: atrial fibrillation, atrial flutter and sick sinus syndrome are chronic arrhythmia
+- 1010405004 Paroxysmal atrial fibrillation with rapid ventricular response
+- 1142040009 Right atrial non-cavotricuspid isthmus dependent macro re-entrant atrial tachycardia
+- 1142041008 Non-scar mediated right atrial non-cavotricuspid isthmus dependent macro re-entrant atrial tachycardia
+- 1142057008 Anticlockwise cavotricuspid isthmus dependent macroreentry tachycardia
+- 1142067003 Non scar mediated left atrial non-cavotricuspid isthmus dependent macro re-entrant atrial tachycardia
+- 1142069000 Scar mediated left atrial non-cavotricuspid isthmus dependent macro re-entrant atrial tachycardia
+- 1142090008 Clockwise cavotricuspid isthmus dependent macroreentry tachycardia
+- 1142093005 Left atrial non-cavotricuspid isthmus dependent macro re-entrant atrial tachycardia
+- 1142114001 Scar mediated right atrial non-cavotricuspid isthmus dependent macro re-entrant atrial tachycardia
+- 1156821008 Autosomal recessive sick sinus syndrome
+- 120041000119109 Atrial fibrillation with rapid ventricular response
+- 1389267007 Atrial fibrillation with slow ventricular response
+- 15964901000119107 Atypical atrial flutter
+- 233910005 Lone atrial fibrillation
+- 233911009 Non-rheumatic atrial fibrillation
+- 233913007 Familial sick sinus syndrome
+- 280797561000119107 Permanent atrial fibrillation due to heart valve disorder
+- 282825002 Paroxysmal atrial fibrillation
+- 300996004 Controlled atrial fibrillation
+- 313377641000119105 Atrial fibrillation due to heart valve disorder
+- 314208002 Rapid atrial fibrillation
+- 36083008 Sick sinus syndrome
+- 427665004 Paroxysmal atrial flutter
+- 440028005 Permanent atrial fibrillation
+- 440059007 Persistent atrial fibrillation
+- 467643831000119105 Paroxysmal atrial fibrillation due to heart valve disorder
+- 489609371000119104 Persistent atrial fibrillation due to heart valve disorder
+- 49436004 Atrial fibrillation
+- 5370000 Atrial flutter
+- 60423000 Sinus node dysfunction
+- 706923002 Longstanding persistent atrial fibrillation
+- 715395008 Familial atrial fibrillation
+- 720448006 Typical atrial flutter
+- 735682000 Macro re-entrant atrial tachycardia
+- 735683005 Cavotricuspid isthmus dependent macroreentry tachycardia
+- 735684004 Non-cavotricuspid isthmus dependent atrial tachycardia
+- 74615001 Tachycardia-bradycardia
+- 762247006 Preexcited atrial fibrillation
+- 789039008 Scar mediated macro re-entrant atrial tachycardia
+
+Tentative no; reason: OpenEvidence 2026-10-19: benign ectopy
+- 10164001 Parasystole
+- 10626002 Multifocal premature ventricular complexes
+- 11157007 Ventricular bigeminy
+- 1222539006 Three consecutive ventricular premature complexes
+- 13640000 Fusion beats
+- 1389265004 Multifocal ectopic Purkinje-related premature contraction
+- 251161003 Slow ventricular response
+- 251164006 Junctional premature complex
+- 251167004 Aberrant premature complexes
+- 251168009 Supraventricular bigeminy
+- 251171001 Multiple atrial premature complexes
+- 251172008 Run of atrial premature complexes
+- 251173003 Atrial bigeminy
+- 251174009 Atrial trigeminy
+- 251175005 Ventricular premature complex
+- 251176006 Multiple premature ventricular complexes
+- 251177002 Run of ventricular premature complexes
+- 251179004 Multiple ventricular interpolated complexes
+- 251180001 Ventricular trigeminy

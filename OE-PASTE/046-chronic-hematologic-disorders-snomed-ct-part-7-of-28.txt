@@ -1,0 +1,82 @@
+Chronic hematologic disorders (SNOMED CT, part 7 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; lymph node, spleen, tonsil, thymus or bone, an infection, an injury or a finding
+- 203221007 Osteomyelitis of coccyx
+- 203222000 Osteomyelitis of clavicle
+- 203241002 Osteomyelitis of vertebra
+- 203296008 Subacute osteomyelitis of cervical spine
+- 203297004 Subacute osteomyelitis of thoracic spine
+- 203298009 Subacute osteomyelitis of lumbar spine
+- 203299001 Subacute osteomyelitis of sacrum
+- 203300009 Subacute osteomyelitis of coccyx
+- 205735005 Hypoplasia of spleen
+- 205736006 Mis-shapen spleen
+- 20888002 Neutrophilic hyperplasia of bone marrow
+- 210180009 Closed injury of spleen
+- 210188002 Open injury of spleen
+- 210190001 Spleen injury with hematoma without rupture of capsule, with open wound into cavity
+- 21120002 Osteomyelitis of lower leg
+- 2128005 Disorder of adenoid
+- 21857006 Glandular tularemia
+- 22996003 Splenic infarction
+- 23023009 Disorder of tonsil (palatine tonsil)
+- 232371001 Hemorrhage from adenoid bed
+- 232389000 Acute frontal sinusitis with osteomyelitis of frontal bone
+- 232417005 Vincent's tonsillitis
+- 232418000 Acute infection of tonsillar remnant
+- 232419008 Enlargement of tonsil or adenoid
+- 232420002 Chronic adenoiditis
+- 232422005 Cryptic tonsil
+- 232423000 Tonsillar retention cyst
+- 232424006 Foreign body in tonsil
+- 232425007 Tonsillar hemorrhage
+- 233743002 Mediastinal lymph node sarcoidosis
+- 233744008 Hilar lymph node sarcoidosis
+- 234088000 Hyperplastic lymph node
+- 234089008 Hypoplastic lymph node
+- 234090004 Tuberculous mesenteric adenitis
+- 234091000 Atypical mycobacterial lymphadenitis
+- 234092007 Chronic bancroftian lymphadenitis
+- 234093002 Chronic Malayan filarial lymphadenitis
+- 234094008 Chronic Timorian filarial lymphadenitis
+- 234110002 Lymph cyst
+- 234501002 Epidermoid cyst of spleen
+- 234503004 Hydatid cyst of spleen
+- 234504005 Polycystic spleen
+- 234505006 Splenic pseudocyst
+- 234506007 Rupture of spleen
+- 234507003 Subcapsular hematoma of spleen
+- 234508008 Delayed rupture of spleen
+- 234509000 Torsion of spleen
+- 234510005 Amyloidosis of spleen
+- 23589004 Injury of spleen
+- 236854007 Septic splenitis
+- 23794001 Paratracheal lymphadenopathy
+- 238405002 Acute cervical lymphadenitis
+- 238676008 Lofgrens syndrome
+- 238806009 Infantile acute hemorrhagic edema
+- 23914009 Ectopic splenic tissue
+- 240142002 Acute osteomyelitis of foot
+- 240143007 Acute osteomyelitis of ankle
+- 240147008 Chronic osteomyelitis of foot
+- 240148003 Chronic osteomyelitis of ankle
+- 240149006 Chronic osteomyelitis of femur
+- 240150006 Chronic osteomyelitis of pelvis
+- 240152003 Chronic osteomyelitis with draining sinus
+- 240414006 Cervical atypical mycobacterial lymphadenitis
+- 240444009 Fusobacterial necrotizing tonsillitis
+- 240630008 Hyperreactive malarial splenomegaly syndrome
+- 240789006 Hepatosplenic schistosomiasis
+- 240793000 Schistosomal splenomegaly
+- 240844004 Loa loa lymphadenopathy
+- 241954008 Idiopathic anaphylaxis
+- 241989005 Lymphatic decompression injury
+- 24738006 Osteomyelitis of petrous bone
+- 248488001 Ulcer of lymph node
+- 249423002 Bleeding from tonsillar bed
+- 262818004 Splenic hematoma
+- 262819007 Intraparenchymal hematoma of spleen
+- 262820001 Contusion of spleen
+- 262821002 Avulsion of spleen

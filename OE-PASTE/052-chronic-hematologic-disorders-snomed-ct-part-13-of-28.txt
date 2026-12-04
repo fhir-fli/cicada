@@ -1,0 +1,53 @@
+Chronic hematologic disorders (SNOMED CT, part 13 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: hematologic and other malignancy, and myeloproliferative, myelodysplastic and lymphoproliferative neoplasms, are immunocompromising conditions, not this one
+- 1197310007 Metastatic adenocarcinoma to lymph node of lower limb
+- 1197311006 Metastatic adenocarcinoma to lymph node of upper limb
+- 1197312004 Metastatic adenocarcinoma to abdominal lymph node
+- 1197313009 Metastatic adenocarcinoma to lymph node of head and/or neck
+- 1197322005 Metastatic squamous cell carcinoma to abdominal lymph node
+- 1197323000 Metastatic carcinoma to lymph node of thorax
+- 1197325007 Metastatic carcinoma of pelvic lymph node
+- 1197326008 Metastatic carcinoma to lymph node of head and neck
+- 1197327004 Metastatic carcinoma to lymph node of lower limb
+- 1197328009 Metastatic adenocarcinoma to thoracic lymph node
+- 1197329001 Metastatic carcinoma of abdominal lymph node
+- 1197330006 Metastatic adenocarcinoma of lymph nodes of multiple sites
+- 1197331005 Metastatic adenocarcinoma to pelvic lymph node
+- 12281000132104 Relapsing acute myeloid leukemia
+- 12291000132102 Refractory acute myeloid leukemia
+- 12301000132103 Acute lymphoid leukemia relapse
+- 12311000132101 Refractory acute lymphoid leukemia
+- 1231735008 Isolated bone marrow mastocytosis
+- 1236960004 Metastatic carcinoma to lingual tonsil
+- 1237368006 Acute myeloid leukemia with BCR-ABL1
+- 1237489001 Metastatic carcinoma to tonsil
+- 1255666008 Hodgkin lymphoma, lymphocyte depletion of lymph nodes of neck
+- 1255687003 Hodgkin lymphoma, lymphocyte depletion of lymph nodes of head and neck
+- 1255726001 Hodgkin granuloma of lymph nodes of head
+- 1255727005 Hodgkin granuloma of lymph nodes of neck
+- 1255728000 Hodgkin granuloma of lymph nodes of head and neck
+- 1255729008 Mast cell sarcoma of lymph nodes of head
+- 1255730003 Mast cell sarcoma of lymph nodes of neck
+- 1255737000 Hodgkin disease, lymphocytic-histiocytic predominance of lymph nodes of head
+- 1255738005 Hodgkin disease, lymphocytic-histiocytic predominance of lymph nodes of neck
+- 1255739002 Hodgkin disease, lymphocytic-histiocytic predominance of lymph nodes of head and neck
+- 1255743003 Hodgkin sarcoma of lymph nodes of head
+- 1255744009 Hodgkin sarcoma of lymph nodes of neck
+- 1255745005 Hodgkin sarcoma of lymph nodes of head and neck
+- 1255746006 Malignant histiocytosis of lymph nodes of head
+- 1255747002 Malignant histiocytosis of lymph nodes of neck
+- 1255748007 Malignant histiocytosis of lymph nodes of head and neck
+- 1255749004 Burkitt lymphoma of lymph node of head
+- 1255750004 Burkitt lymphoma of lymph node of neck
+- 1255751000 Burkitt lymphoma of lymph node of head and neck
+- 1255752007 Mycosis fungoides of lymph nodes of head
+- 1255753002 Mycosis fungoides of lymph nodes of neck
+- 1255754008 Mycosis fungoides of lymph nodes of head and neck
+- 1255784000 Hodgkin paragranuloma of lymph nodes of head
+- 1255785004 Hodgkin paragranuloma of lymph nodes of neck
+- 1255786003 Hodgkin paragranuloma of lymph nodes of head and neck
+- 1255789005 Hodgkin disease, mixed cellularity of lymph nodes of neck
+- 1255790001 Hodgkin disease, mixed cellularity of lymph nodes of head and neck

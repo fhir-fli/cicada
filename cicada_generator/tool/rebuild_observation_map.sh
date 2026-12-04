@@ -39,7 +39,8 @@ python3 -I cicada_generator/tool/write_snomed_closure.py \
   cicada_generator/lib/generated_files/schedule_supporting_data.json \
   SNOMED-SUBTYPE-REVIEW.tsv cicada/lib/generated_files/snomed_closure.dart
 
-# The unsure rows of both sheets go to OpenEvidence; the question file is rebuilt with them.
+# The unsure rows of both sheets go to OpenEvidence: one paste file each in OE-PASTE/,
+# at most 4,000 characters, indexed by CHART-CODE-OE-QUESTIONS.md; all rebuilt here.
 python3 -I cicada_generator/tool/write_oe_code_questions.py CROSSWALK-REVIEW.tsv \
   CHART-CODE-OE-QUESTIONS.md cicada_generator/lib/crosswalk/oe_policy_questions.md \
   SNOMED-SUBTYPE-REVIEW.tsv

@@ -1,0 +1,61 @@
+Chronic heart disease (SNOMED CT, part 16 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: OpenEvidence 2026-10-21: congenital heart block is yes
+- 204384007 Congenital incomplete atrioventricular heart block
+- 315027009 Congenital conduction defect
+- 46619002 Congenital heart block
+- 698249005 Progressive familial heart block
+- 698250005 Progressive familial heart block, type IB
+- 698251009 Progressive familial heart block, type II
+
+Tentative yes; reason: OpenEvidence 2026-10-21: papillary muscle rupture leaves chronic structural valve disease
+- 266250003 Mitral papillary muscle rupture
+- 457622003 Rupture of tricuspid valve papillary muscle
+
+Tentative yes; doubt: OpenEvidence 2026-10-21 on this condition; a chronic myocarditis
+- 279001 Senile myocarditis
+- 488007 Fibroid myocarditis
+
+Tentative no; doubt: OpenEvidence 2026-10-21 on this condition; asymptomatic, isolated finding
+- 300997008 Asymptomatic sinoatrial node dysfunction
+
+Tentative yes; doubt: OpenEvidence 2026-10-21 on this condition; ischemia, chronic or acute not stated
+- 35461000087105 Anterior myocardial ischemia
+- 35471000087101 Anteroapical myocardial ischemia
+- 35481000087104 Myocardial ischemia of ventricular septum
+- 35491000087102 Lateral myocardial ischemia
+- 35501000087105 Anterolateral myocardial ischemia
+- 35511000087107 Anteroseptal myocardial ischemia
+- 35521000087104 Apical myocardial ischemia
+- 35541000087108 Inferior myocardial ischemia
+- 35551000087106 Inferolateral myocardial ischemia
+- 35561000087109 Inferolateral myocardial ischemia with posterior extension
+- 35571000087100 Posterolateral myocardial ischemia
+- 35581000087103 Posterior myocardial ischemia
+- 413444003 Acute myocardial ischemia
+- 414795007 Myocardial ischemia
+- 46109009 Subendocardial ischemia
+
+Tentative no; reason: a malignant neoplasm, which belongs to Cancer
+- 363437005 Malignant neoplasm of myocardium
+- 93914000 Primary malignant neoplasm of myocardium
+- 94433008 Metastatic malignant neoplasm to myocardium
+
+Tentative yes; reason: OpenEvidence 2026-10-19: a heart transplant or implanted cardiac device implies underlying heart disease
+- 370513009 Fibrosis of cardiac pacemaker electrode
+- 471851005 Disorder of myocardium associated with rejection of cardiac transplant
+
+Tentative no; reason: OpenEvidence 2026-10-19: Takotsubo syndrome is not chronic heart disease
+- 441541008 Takotsubo cardiomyopathy
+
+Tentative yes; doubt: OpenEvidence 2026-10-21: chronic coronary microvascular dysfunction is yes, acute is no; this code does not say
+- 466635291000119109 Myocardial infarction due to coronary microvascular dysfunction
+- 697976003 Coronary microvascular dysfunction
+
+Tentative no; reason: OpenEvidence 2026-10-19: an infection of the heart
+- 47292005 Tuberculosis of myocardium
+
+Tentative no; reason: OpenEvidence 2026-10-21: acute coronary microvascular dysfunction is no
+- 927568011000119108 Acute microvascular ischemia of myocardium

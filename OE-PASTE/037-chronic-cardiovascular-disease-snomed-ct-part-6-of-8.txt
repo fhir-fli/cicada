@@ -1,0 +1,51 @@
+Chronic cardiovascular disease (SNOMED CT, part 6 of 8)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: OpenEvidence 2026-10-21: atherosclerotic or chronic arterial and aortic disease counts
+- 16018911000119107 Bilateral lower limb atherosclerosis of non-biological bypass graft
+- 16018951000119108 Atherosclerosis of nonbiological bypass graft of bilateral upper limbs
+- 16019111000119101 Atherosclerosis of nonautologous biological bypass graft of right upper limb
+- 16019151000119100 Atherosclerosis of nonautologous biological bypass graft of bilateral upper limbs
+- 16019191000119105 Atherosclerosis of nonautologous biological bypass graft of left upper limb
+- 16019271000119103 Atherosclerosis of nonbiological bypass graft of right upper limb
+- 16019311000119103 Left lower limb atherosclerosis of nonbiological bypass graft
+- 16019351000119102 Atherosclerosis of bypass graft of left upper limb
+- 16019391000119107 Right lower limb atherosclerosis of nonbiological bypass graft
+- 16019431000119102 Atherosclerosis of bypass graft of right upper limb
+- 16019471000119104 Atherosclerosis of left iliac artery
+- 16019511000119108 Atherosclerosis of right iliac artery
+- 16066331000119101 Pain at rest of left upper limb due to atherosclerosis
+- 16066531000119106 Pain at rest of right upper limb due to atherosclerosis
+- 16066851000119103 Bilateral upper limb pain at rest due to atherosclerosis
+- 16899261000119106 Atherosclerosis of superior mesenteric artery
+- 302910002 Atherosclerotic renal artery stenosis
+- 31211000119101 Peripheral angiopathy due to type 1 diabetes mellitus
+- 314902007 Type 2 diabetes mellitus with peripheral angiopathy
+- 399957001 Peripheral arterial occlusive disease
+- 425453009 Chronic nontraumatic dissection of thoracic aorta
+- 428171009 Peripheral vascular disease with rest pain
+- 442439008 Atherosclerosis of bypass graft of limb
+- 442701004 Atherosclerosis of nonautologous biological bypass graft of limb
+- 442735001 Atherosclerosis of nonautologous bypass graft of limb
+- 443971004 Arteriosclerosis of artery of extremity
+- 45281005 Atherosclerosis of renal artery
+- 51274000 Atherosclerosis of arteries of the extremities
+- 698816006 Chronic occlusion of artery of extremity
+- 709584004 Atherosclerosis of bypass graft of lower limb
+- 709585003 Atherosclerosis of nonautologous biological bypass graft of lower limb
+- 709587006 Atherosclerosis of autologous bypass graft of lower limb
+- 713030005 Chronic dissection of thoracic aorta
+- 724440007 Atherosclerosis of artery of lower limb
+- 724441006 Non-atherosclerotic chronic arterial occlusive disease
+- 789703007 Arteriosclerosis of artery of lower limb
+- 789704001 Arteriosclerosis of artery of upper extremity
+- 792844003 Limb pain at rest due to atherosclerosis of artery of lower limb
+- 8001000119106 Atherosclerosis of aortoiliac bypass graft
+- 840580004 Peripheral arterial disease
+
+Tentative no; reason: OpenEvidence 2026-10-19: venous disease is not the chronic cardiovascular disease ACIP lists
+- 1287895005 Chronic deep vein thrombosis of left upper limb following procedure
+- 1287896006 Chronic deep vein thrombosis of right upper limb following procedure
+- 132091000119104 Chronic deep venous thrombosis of lower limb due to and following coronary artery bypass grafting
+- 132131000119102 Chronic deep venous thrombosis of calf

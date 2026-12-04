@@ -7,23 +7,32 @@ should review them AND open evidence should review them").
 A row whose 'decided by' starts with HELD is waiting on a hand-written policy
 question in the extra-questions file and is not asked again code by code.
 
-Grey pastes each section into OpenEvidence as it stands (2026-10-18: "put them
-all in a single file and I'll ask open evidence"), so nothing in a section
-may point into this repository. One section per CDSi observation, split so
-none holds more than MAX_CODES lines; the 7th-character variants of one code
-(A, D, S ...) that share a proposal are folded into one line. The first line
-gives the open count. Rebuild after every change to the sheet; delete a
-section once its answers are copied into the decision column.
+Grey pastes each question into OpenEvidence as it stands, so nothing in a
+question may point into this repository. Each question is its own file in
+OE-PASTE/ at the repository root, so Grey opens one file, selects all and
+pastes it (2026-12-04: "OpenEvidence can't take that large chunk of text all
+at once ... I don't want to [work out how big a chunk it can manage]").
+No file is longer than MAX_CHARS. OpenEvidence publishes no input limit
+(searched 2026-12-04); the largest question it answered from this tool was
+5,415 characters (the file as of 1bde908f^), so MAX_CHARS stays under it.
+Questions are per CDSi observation; within one, codes sharing a tentative
+answer and reason are listed under that answer once, and the 7th-character
+variants of one ICD-10-CM code (A, D, S ...) that share a proposal are folded
+into one line. CHART-CODE-OE-QUESTIONS.md is the index: its first line gives
+the open count. Rebuild after every change to the sheet (OE-PASTE/ is derived
+and rewritten whole); delete a file once its answers are copied into the
+decision column.
 
 The SNOMED CT subtype sheet (SNOMED-SUBTYPE-REVIEW.tsv, written by
 write_snomed_closure.py; added 2026-11-29) is asked the same way: every row
 is a subtype reached only through a broad CDC code, so every row goes until
 OpenEvidence has answered it. Its sections follow the ICD-10-CM ones.
 
-Usage: write_oe_code_questions.py <CROSSWALK-REVIEW.tsv> <out.md> <extra-questions.md>
+Usage: write_oe_code_questions.py <CROSSWALK-REVIEW.tsv> <index.md> <extra-questions.md>
        [SNOMED-SUBTYPE-REVIEW.tsv]
-The extra-questions file holds hand-written sections (policy questions) that
-are appended as they are.
+The paste files are written to OE-PASTE/ beside <index.md>. The
+extra-questions file holds hand-written sections (policy questions, each
+starting "## "); each becomes one paste file as it stands.
 """
 import csv
 import re
@@ -35,7 +44,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from write_review_sheet import BROAD  # noqa: E402
 from write_snomed_closure import BROAD as SNOMED_BROAD  # noqa: E402
 
-MAX_CODES = 40
+MAX_CHARS = 4000
+PASTE_DIR = 'OE-PASTE'
 HELD = 'held for policy question'
 
 
@@ -90,17 +100,68 @@ def asked(every, broad):
                      and not r['decided by'].startswith('OpenEvidence')))]
 
 
-def sectioned(rows, lines_of, system):
+def preamble(title, obs, system):
+    return (f'CDC\'s immunization decision-support logic (CDSi) has a patient condition '
+            f'"{title}" (CDSi observation {obs}) that changes vaccine recommendations. '
+            f'A clinic system has only the {system} code on the problem list. For each code '
+            'below, does a patient carrying that code meet this condition for the purpose of '
+            'the ACIP recommendations that use it? Answer yes or no for every code, with the '
+            'reason and a source. The codes are grouped under a tentative answer and its '
+            'reason (or the doubt).\n')
+
+
+def group_header(proposal, label, reason):
+    return f'\nTentative {proposal}; {label}: {reason}\n'
+
+
+def packed(title, obs, system, lines):
+    """Split one observation's lines into pastes of at most MAX_CHARS.
+
+    Lines sharing (proposal, label, reason) are listed under one header; a
+    group cut by a paste boundary repeats its header in the next paste.
+    """
+    groups = defaultdict(list)
+    for code, name, proposal, label, reason in lines:
+        groups[(proposal, label, reason)].append(f'- {code} {name}\n')
+    # Room for the heading line, whose part counter is not known yet.
+    head_room = len(f'{title} ({system}, part 999 of 999)\n\n') + len(preamble(title, obs, system))
+    chunks, body, size, open_key = [], [], head_room, None
+    for key, items in groups.items():
+        for item in items:
+            header = group_header(*key) if open_key != key else ''
+            if body and size + len(header or group_header(*key)) + len(item) > MAX_CHARS:
+                chunks.append(''.join(body))
+                body, size, open_key = [], head_room, None
+                header = group_header(*key)
+            if head_room + len(group_header(*key)) + len(item) > MAX_CHARS:
+                raise SystemExit(f'one code does not fit in {MAX_CHARS} characters: {item}')
+            body += [header, item]
+            size += len(header) + len(item)
+            open_key = key
+    if body:
+        chunks.append(''.join(body))
+    out = []
+    for n, chunk in enumerate(chunks, 1):
+        part = f', part {n} of {len(chunks)}' if len(chunks) > 1 else ''
+        heading = f'{title} ({system}{part})'
+        text = f'{heading}\n\n{preamble(title, obs, system)}{chunk}'
+        assert len(text) <= MAX_CHARS, (heading, len(text))
+        out.append((heading, text))
+    return out
+
+
+def sectioned(rows, lines_of, system, titles):
     by_obs = defaultdict(list)
     for r in rows:
         by_obs[r['observation']].append(r)
     out = []
     for obs in sorted(by_obs):
-        lines = lines_of(by_obs[obs])
-        parts = [lines[i:i + MAX_CODES] for i in range(0, len(lines), MAX_CODES)]
-        for n, part in enumerate(parts, 1):
-            out.append((obs, n, len(parts), part, system))
+        out += packed(titles[obs], obs, system, lines_of(by_obs[obs]))
     return out
+
+
+def slug(text):
+    return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')
 
 
 def snomed_lines(rows):
@@ -117,36 +178,40 @@ def main(sheet, out_path, extra_path, snomed_sheet=None):
     snomed_rows = asked(snomed_every, SNOMED_BROAD)
     for r in rows + snomed_rows:
         r['why proposed'] = self_contained(r['why proposed'], all_titles)
-    titles = all_titles
-    sections = (sectioned(rows, fold, 'ICD-10-CM')
-                + sectioned(snomed_rows, snomed_lines, 'SNOMED CT'))
+    pastes = (sectioned(rows, fold, 'ICD-10-CM', all_titles)
+              + sectioned(snomed_rows, snomed_lines, 'SNOMED CT', all_titles))
+    n_code_pastes = len(pastes)
     extra = open(extra_path, encoding='utf-8').read().strip()
-    n_extra = extra.count('\n## ') + (1 if extra.startswith('## ') else 0)
+    for section in re.split(r'^(?=## )', extra, flags=re.M):
+        if section.strip():
+            heading, _, rest = section.partition('\n')
+            text = f'{heading.removeprefix("## ").strip()}\n{rest}'.rstrip() + '\n'
+            if len(text) > MAX_CHARS:
+                raise SystemExit(f'policy question over {MAX_CHARS} characters: {heading}')
+            pastes.append((heading.removeprefix('## ').strip(), text))
+    paste_dir = Path(out_path).resolve().parent / PASTE_DIR
+    paste_dir.mkdir(exist_ok=True)
+    for old in paste_dir.glob('*.txt'):
+        old.unlink()
+    width = max(3, len(str(len(pastes))))
+    names = []
+    for i, (heading, text) in enumerate(pastes, 1):
+        name = f'{i:0{width}d}-{slug(heading)}.txt'
+        (paste_dir / name).write_text(text, encoding='utf-8')
+        names.append((name, heading, len(text)))
+        print(f'{name} {len(text)}', flush=True)
+    n_icd = sum(1 for h, _ in pastes[:n_code_pastes] if '(ICD-10-CM' in h)
     with open(out_path, 'w', encoding='utf-8') as f:
-        n_icd = sum(1 for s in sections if s[4] == 'ICD-10-CM')
-        f.write(f'# {len(sections) + n_extra} QUESTIONS OPEN ({len(rows)} ICD-10-CM codes in '
-                f'{n_icd} sections, {len(snomed_rows)} SNOMED CT codes in {len(sections) - n_icd} '
-                f'sections, plus {n_extra} policy questions)\n\n')
-        f.write('Each section below is pasted into OpenEvidence as it stands. Delete a section once '
-                'its answers are applied.\n\n')
-        for obs, n, total, part, system in sections:
-            label = ([system] if system != 'ICD-10-CM' else []) + ([f'part {n} of {total}'] if total > 1 else [])
-            part_label = f' ({", ".join(label)})' if label else ''
-            f.write(f'## {titles[obs]}{part_label}\n\n')
-            f.write(f'CDC\'s immunization decision-support logic (CDSi) has a patient condition '
-                    f'"{titles[obs]}" (CDSi observation {obs}) that changes vaccine recommendations. '
-                    f'A clinic system has only the {system} code on the problem list. For each code '
-                    'below, does a patient carrying that code meet this condition for the purpose of '
-                    'the ACIP recommendations that use it? Answer yes or no for every code, with the '
-                    'reason and a source. The tentative answer and its reason (or the doubt) are given '
-                    'after each code.\n\n')
-            for code, name, proposal, label, reason in part:
-                f.write(f'- {code} {name}: tentative {proposal}; {label}: {reason}\n')
-            f.write('\n')
-            f.flush()
-        f.write(extra + '\n')
-    print(f'{len(sections)} sections, {len(rows)} ICD-10-CM and {len(snomed_rows)} SNOMED CT codes, '
-          f'{n_extra} extra -> {out_path}', flush=True)
+        f.write(f'# {len(pastes)} QUESTIONS OPEN ({len(rows)} ICD-10-CM codes in {n_icd} pastes, '
+                f'{len(snomed_rows)} SNOMED CT codes in {n_code_pastes - n_icd} pastes, plus '
+                f'{len(pastes) - n_code_pastes} policy questions)\n\n')
+        f.write(f'Each question is one file in {PASTE_DIR}/, at most {MAX_CHARS} characters: open '
+                'it, select all, paste it into OpenEvidence. Delete the file once its answers are '
+                'applied. This list is rebuilt by write_oe_code_questions.py.\n\n')
+        for name, heading, size in names:
+            f.write(f'- [{name}]({PASTE_DIR}/{name}) {heading}, {size} characters\n')
+    print(f'{len(pastes)} pastes, {len(rows)} ICD-10-CM and {len(snomed_rows)} SNOMED CT codes, '
+          f'{len(pastes) - n_code_pastes} extra -> {paste_dir}', flush=True)
 
 
 if __name__ == '__main__':

@@ -4,7 +4,8 @@
 re-answered a settled question because it was still sitting in the queue.
 
 Open questions are written in `cicada_generator/lib/crosswalk/oe_policy_questions.md`
-and pasted from `CHART-CODE-OE-QUESTIONS.md`, the one paste file. This file holds
+and pasted one file at a time from `OE-PASTE/` (listed in `CHART-CODE-OE-QUESTIONS.md`,
+whose first line gives the open count). This file holds
 only what was decided and where it was applied; the question write-ups were
 deleted on 2026-09-04 and remain in git history (`CDSI-OE-QUERIES.md`).
 

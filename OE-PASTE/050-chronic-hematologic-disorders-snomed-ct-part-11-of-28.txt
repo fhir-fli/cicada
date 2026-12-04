@@ -1,0 +1,72 @@
+Chronic hematologic disorders (SNOMED CT, part 11 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; lymph node, spleen, tonsil, thymus or bone, an infection, an injury or a finding
+- 717156002 Biliary atresia with splenic malformation syndrome
+- 717231003 PFAPA syndrome
+- 719376008 Chronic hematogenous osteomyelitis
+- 72041000119103 Osteomyelitis due to type 1 diabetes mellitus
+- 72061000119104 Osteomyelitis due to type 2 diabetes mellitus
+- 721102001 Pasteurella multocida osteomyelitis
+- 721239009 Infection of spleen
+- 721298003 Minor laceration of spleen
+- 721299006 Moderate laceration of spleen
+- 721300003 Major laceration of spleen
+- 721586007 Pharyngotonsillitis caused by Human herpes simplex virus
+- 722453009 Hennekam Beemer syndrome
+- 722921008 Neonatal hemorrhage of spleen
+- 72425000 Bilateral left-sidedness sequence
+- 726724005 Splenogonadal fusion, limb defect, micrognathia syndrome
+- 73363000 Oculoglandular tularemia
+- 74387008 Tuberculosis of hilar lymph nodes
+- 75053002 Acute febrile mucocutaneous lymph node syndrome
+- 75286007 Osteomyelitis of upper arm
+- 7587000 Acute osteomyelitis of shoulder region
+- 75886002 Chronic sclerosing nonsuppurative osteomyelitis
+- 76616003 Disorder of lymph node
+- 76691000119101 Ulcer of tonsil due to amygdalolith
+- 77038006 Tuberculosis of peripheral lymph nodes
+- 771471002 Optic nerve edema, splenomegaly syndrome
+- 78436002 Tuberculosis of intrathoracic lymph nodes
+- 788888004 Chronic axillary lymphadenitis
+- 788889007 Chronic cervical lymphadenitis
+- 788890003 Chronic inguinal lymphadenitis
+- 79040006 Splenic cyst
+- 80192004 Massive parenchymal disruption of spleen with open wound into abdominal cavity
+- 80378000 Neonatal hepatosplenomegaly
+- 80507005 Acute osteomyelitis of pelvic region
+- 81339006 Secondary syphilis of tonsil
+- 816203001 Melanocytic nevus of lymph node
+- 82053000 Splenic abscess
+- 8214000 Telangiectasia macularis eruptiva perstans
+- 82495004 Tuberculosis of mediastinal lymph nodes
+- 82893001 Splenic atrophy
+- 83525004 Megakaryocytic hyperplasia of bone marrow
+- 83707009 Neonatal osteomyelitis of jaw
+- 84224006 Suppurative osteomyelitis of jaw
+- 846604005 Sternal osteomyelitis
+- 85692003 Tuberculosis of tracheobronchial lymph nodes
+- 86006001 Massive parenchymal disruption of spleen without open wound into abdominal cavity
+- 860856002 Hepatosplenic schistosomiasis caused by Schistosoma haematobium
+- 860861000 Infection of liver and spleen caused by Schistosoma mansoni
+- 870348009 Regional lymphadenopathy caused by Bacillus of Calmette-Guérin
+- 87117006 HIV infection with acute lymphadenitis
+- 87415007 Osteomyelitis of jaw
+- 87500009 Hilar lymphadenopathy
+- 878818001 Pharyngotonsillitis
+- 88171000119100 Acute adenoiditis
+- 8872002 Osteomyelitis of pelvic region
+- 90176007 Tonsillitis
+- 90979004 Chronic tonsillitis
+- 91538002 Osteomyelitis of multiple sites
+- 92946005 Congenital abnormal shape of spleen
+- 93030006 Congenital absence of spleen
+- 93049005 Congenital cyst of spleen
+- 93292008 Congenital hypoplasia of spleen
+- 93351001 Congenital malposition of spleen
+- 93472004 Hemangioma of spleen
+- 95423008 Osteomyelitis of cranium
+- 95424002 Acute osteomyelitis of cranium
+- 95425001 Chronic osteomyelitis of cranium
+- 95846001 Red blood cell sequestration in spleen

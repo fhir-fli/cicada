@@ -1,0 +1,78 @@
+Illicit drug use (SNOMED CT, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Illicit drug use" (CDSi observation 040) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: OpenEvidence 2026-10-19: illicit drug use as CDC defines it (2012); the drug is not named, so an illegal drug is not established
+- 105546006 Occasional drug abuser
+- 228371004 Long-term drug misuser
+- 228372006 Poly-drug misuser
+- 228373001 Drug addict
+- 228374007 Notified addict
+- 228375008 Misuses drugs orally
+- 228376009 Inhales drugs
+- 228377000 Smokes drugs
+- 228378005 Smokes drugs in cigarette form
+- 228379002 Smokes drugs through a pipe
+- 228381000 Sniffs drugs
+- 228382007 Misuses drugs vaginally
+- 228383002 Misuses drugs rectally
+- 228384008 Misuses drugs sublingually
+- 228417008 Undue priority given to drug-related activities
+- 228418003 Drug habit takes priority over social obligations
+- 228419006 Drug habit takes priority over family obligations
+- 228420000 Drug habit takes priority over financial obligations
+- 228427002 Has a routine of drug-related activities
+- 228428007 Follows same drug-related routine every day
+- 228430009 Follows drug-related rituals
+- 228438002 Craves for drugs
+- 361049005 Habitual drug user
+- 361055000 Misuses drugs
+- 413295004 Concerned about own drug use
+- 413329000 Treated for drug use in last 12 months
+- 417284009 Current drug user
+- 417298001 Abnormal craving for drugs
+- 417531009 Excessive craving for drugs
+- 417697003 Irresistible craving for drugs
+- 428659002 Amphetamine misuse
+- 428819003 Opiate misuse
+- 428823006 Cannabis misuse
+- 70545002 Narcotic drug user
+
+Tentative no; reason: OpenEvidence 2026-10-19: not current use (in remission or past)
+- 105550004 Misused volatile solvents in past
+- 1367892000 Ex-cannabis user
+- 413096007 Never injecting drug user
+- 416479009 Previously injecting drug user
+- 416751004 Reduced drugs misuse
+- 44870007 Misused drugs in past
+- 707848009 Patient denies drug use
+- 712542001 Abstinent from drug misuse
+- 712543006 Abstinent from drug misuse in normal environment
+- 712544000 Abstinent from drug misuse in protected environment
+- 712545004 Abstinent from drug misuse on maintenance replacement
+- 712546003 Abstinent from drug misuse when receiving blocking therapy
+- 840320000 Evidence of cessation of drug use
+
+Tentative no; reason: OpenEvidence 2026-10-19: opioid use with withdrawal could be prescribed therapy
+- 1264554000 Signs of opioid withdrawal on naloxone challenge test
+- 840321001 Signs of drug withdrawal
+
+Tentative no; reason: OpenEvidence 2026-10-21: medication or other psychoactive substance misuse does not establish an illegal drug
+- 1290541007 Intentional misuse of medication
+- 1290542000 Unintentional misuse of medication
+- 1303576005 Forgets to take medication
+- 191939002 Misuse of prescription only drugs
+- 307052004 Illicit medication use
+- 428406005 Benzodiazepine misuse
+- 428495004 Solvent misuse
+- 428623008 Barbiturate misuse
+- 429179002 Antidepressant misuse
+- 429512006 Methadone misuse
+- 703885002 Misuse of analgesic
+- 788165003 Misuse of medication
+
+Tentative yes; reason: OpenEvidence 2026-10-19: illicit drug use as CDC defines it (2012); injection drug use, or heroin or cocaine
+- 1304040007 Harmful pattern of use of intravenous heroin
+- 1336059008 Episode of harmful use of intravenous cocaine
+- 1336060003 Episode of harmful use of intravenous heroin
+- 145121000119106 Intravenous nondependent harmful pattern of use of opioid

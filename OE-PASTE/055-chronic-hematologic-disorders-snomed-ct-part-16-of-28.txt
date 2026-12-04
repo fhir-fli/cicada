@@ -1,0 +1,52 @@
+Chronic hematologic disorders (SNOMED CT, part 16 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: hematologic and other malignancy, and myeloproliferative, myelodysplastic and lymphoproliferative neoplasms, are immunocompromising conditions, not this one
+- 1332428002 Disseminated Langerhans cell histiocytosis of lymph nodes of multiple sites
+- 1332429005 Disseminated Langerhans cell histiocytosis of lymph nodes of thorax
+- 1332430000 Disseminated Langerhans cell histiocytosis of pelvic lymph nodes
+- 1332431001 Disseminated Langerhans cell histiocytosis of abdominal lymph nodes
+- 1380425008 B-cell lymphoma of lymph nodes of thorax
+- 153421000119100 Polycythemia vera in remission
+- 16697831000119103 Idiopathic mast cell activation syndrome
+- 16697871000119100 Mast cell activation syndrome
+- 1671000119100 Metastatic squamous cell carcinoma to lymph node
+- 16775311000119107 Mycosis fungoides of facial lymph node
+- 1681000119102 Metastasis to lymph node from adenocarcinoma
+- 16818901000119105 Classical Hodgkin lymphoma of lymph nodes of pelvis
+- 16819021000119108 Classical Hodgkin lymphoma of spleen
+- 16819141000119103 Classical Hodgkin lymphoma of lymph nodes of head
+- 16819901000119103 Classical Hodgkin lymphoma of lymph nodes of face
+- 16819941000119101 Classical Hodgkin lymphoma of lymph nodes of lower limb
+- 16819981000119106 Classical Hodgkin lymphoma of lymph nodes of inguinal region
+- 16833831000119106 Congenital cutaneous mastocytosis
+- 18121000119104 Primary squamous cell carcinoma of palatine tonsil
+- 187694000 Malignant neoplasm of adenoid
+- 187716008 Malignant neoplasm of pharyngeal lymphoid ring
+- 187821001 Angiosarcoma of spleen
+- 187822008 Fibrosarcoma of spleen
+- 188489006 Reticulosarcoma of lymph nodes of head, face and neck
+- 188492005 Reticulosarcoma of lymph nodes of axilla and upper limb
+- 188493000 Reticulosarcoma of lymph nodes of inguinal region and lower limb
+- 188500005 Lymphosarcoma of lymph nodes of head, face and neck
+- 188501009 Lymphosarcoma of intrathoracic lymph nodes
+- 188502002 Lymphosarcoma of intra-abdominal lymph nodes
+- 188503007 Lymphosarcoma of lymph nodes of axilla and upper limb
+- 188504001 Lymphosarcoma of lymph nodes of inguinal region and lower limb
+- 188505000 Lymphosarcoma of intrapelvic lymph nodes
+- 188506004 Lymphosarcoma of spleen
+- 188507008 Lymphosarcoma of lymph nodes of multiple sites
+- 188511002 Burkitt's lymphoma of intrathoracic lymph nodes
+- 188512009 Burkitt's lymphoma of intra-abdominal lymph nodes
+- 188515006 Burkitt's lymphoma of intrapelvic lymph nodes
+- 188516007 Burkitt's lymphoma of spleen
+- 188517003 Burkitt's lymphoma of lymph nodes of multiple sites
+- 188524002 Hodgkin's paragranuloma of intrathoracic lymph nodes
+- 188529007 Hodgkin's paragranuloma of intrapelvic lymph nodes
+- 188531003 Hodgkin's paragranuloma of lymph nodes of multiple sites
+- 188536008 Hodgkin's granuloma of intra-abdominal lymph nodes
+- 188541000 Hodgkin's granuloma of lymph nodes of multiple sites
+- 188551004 Hodgkin's sarcoma of lymph nodes of multiple sites
+- 188562004 Hodgkin's disease, lymphocytic-histiocytic predominance of lymph nodes of multiple sites
+- 188566001 Hodgkin's disease, nodular sclerosis of intrathoracic lymph nodes

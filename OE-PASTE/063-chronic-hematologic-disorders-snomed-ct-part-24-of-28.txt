@@ -1,0 +1,50 @@
+Chronic hematologic disorders (SNOMED CT, part 24 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21: hematologic and other malignancy, and myeloproliferative, myelodysplastic and lymphoproliferative neoplasms, are immunocompromising conditions, not this one
+- 94330007 Metastatic malignant neoplasm to hypogastric lymph nodes
+- 94336001 Metastatic malignant neoplasm to iliac lymph nodes
+- 94338000 Metastatic malignant neoplasm to infraclavicular lymph nodes
+- 94339008 Metastatic malignant neoplasm to inguinal lymph nodes
+- 94344001 Metastatic malignant neoplasm to intercostal lymph nodes
+- 94345000 Metastatic malignant neoplasm to intestinal lymph nodes
+- 94347008 Metastatic malignant neoplasm to intra-abdominal lymph nodes
+- 94350006 Metastatic malignant neoplasm to intrapelvic lymph nodes
+- 94351005 Metastatic malignant neoplasm to intrathoracic lymph nodes
+- 94379004 Metastatic malignant neoplasm to lingual tonsil
+- 94392001 Metastatic malignant neoplasm to lymph node
+- 94393006 Metastatic malignant neoplasm to lymph nodes of face
+- 94394000 Metastatic malignant neoplasm to lymph nodes of head
+- 94395004 Metastatic malignant neoplasm to lymph nodes of lower limb
+- 94396003 Metastatic malignant neoplasm to lymph nodes of multiple sites
+- 94397007 Metastatic malignant neoplasm to lymph nodes of neck
+- 94398002 Metastatic malignant neoplasm to lymph nodes of upper limb
+- 94408005 Metastatic malignant neoplasm to mediastinal lymph nodes
+- 94410007 Metastatic malignant neoplasm to mesenteric lymph nodes
+- 94446003 Metastatic malignant neoplasm to obturator lymph nodes
+- 94449005 Metastatic malignant neoplasm to occipital lymph nodes
+- 94458003 Metastatic malignant neoplasm to tonsil
+- 94463004 Metastatic malignant neoplasm to paramammary lymph nodes
+- 94464005 Metastatic malignant neoplasm to parametrial lymph nodes
+- 94466007 Metastatic malignant neoplasm to pararectal lymph nodes
+- 94469000 Metastatic malignant neoplasm to paravaginal lymph nodes
+- 94475009 Metastatic malignant neoplasm to parotid lymph nodes
+- 94477001 Metastatic malignant neoplasm to pectoral axillary lymph nodes
+- 94494004 Metastatic malignant neoplasm to popliteal lymph nodes
+- 94501001 Metastatic malignant neoplasm to preauricular lymph nodes
+- 94519005 Metastatic malignant neoplasm to retroperitoneal lymph nodes
+- 94520004 Metastatic malignant neoplasm to retropharyngeal lymph nodes
+- 94528006 Metastatic malignant neoplasm to scalene lymph nodes
+- 94603006 Metastatic malignant neoplasm to spleen
+- 94609005 Metastatic malignant neoplasm to submandibular lymph nodes
+- 94611001 Metastatic malignant neoplasm to submental lymph nodes
+- 94612008 Metastatic malignant neoplasm to superficial inguinal lymph nodes
+- 94614009 Metastatic malignant neoplasm to supraclavicular lymph nodes
+- 94632009 Metastatic malignant neoplasm to thymus
+- 94636007 Metastatic malignant neoplasm to tibial lymph nodes
+- 94642006 Metastatic malignant neoplasm to tracheobronchial lymph nodes
+- 94682004 Metastatic malignant neoplasm to Waldeyer's ring
+- 94686001 Mixed cell type lymphosarcoma of intra-abdominal lymph nodes
+- 94687005 Mixed cell type lymphosarcoma of intrapelvic lymph nodes
+- 94688000 Mixed cell type lymphosarcoma of intrathoracic lymph nodes

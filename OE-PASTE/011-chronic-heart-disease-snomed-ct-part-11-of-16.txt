@@ -1,0 +1,55 @@
+Chronic heart disease (SNOMED CT, part 11 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-21 on this condition; acute carditis
+- 194950003 Acute myocarditis - meningococcal
+- 30328003 Acute myoendocarditis
+- 421272004 Subacute myocarditis with AIDS (acquired immunodeficiency syndrome)
+- 46701001 Acute myocarditis
+- 69589006 Subacute myoendocarditis
+- 723863003 Myopericarditis
+- 723865005 Infection causing myoendocarditis
+
+Tentative no; reason: OpenEvidence 2026-10-19: an isolated conduction finding
+- 1142064005 Antidromic atrioventricular reciprocating tachycardia utilizing atrio-ventricular accessory pathway with antegrade unidirectional conduction
+- 1142066007 Antidromic atrioventricular reciprocating tachycardia utilizing atrio-fascicular accessory pathway with antegrade unidirectional conduction
+- 1142068008 Antidromic atrioventricular reciprocating tachycardia utilizing accessory pathway with antegrade unidirectional conduction
+- 1142103004 Antidromic atrioventricular reciprocating tachycardia utilizing nodo-fascicular accessory pathway with antegrade unidirectional conduction
+- 1142122008 Antidromic atrioventricular reciprocating tachycardia utilizing accessory pathway with bidirectional conduction
+- 1142123003 Atrial premature depolarization with aberrant ventricular conduction
+- 1142124009 Atrial premature depolarization with normal conduction
+- 1197418004 Familial atrial tachyarrhythmia, infra-Hisian cardiac conduction disease
+- 14718009 Right bundle branch block, posterior fascicular block AND incomplete left bundle branch block
+- 16797001 Accelerated atrioventricular conduction
+- 195039008 Partial atrioventricular block
+- 195042002 Second degree atrioventricular block
+- 195046004 Left main stem bundle branch block
+- 20143001 Bilateral bundle branch block
+- 233900001 Supraventricular tachycardia with functional bundle branch block
+- 233916004 Heart block
+- 233917008 Atrioventricular block
+- 233919006 Familial isolated complete right bundle branch block
+- 2374000 Monofascicular block
+- 251114004 Intermittent second degree atrioventricular block
+- 251120003 Incomplete left bundle branch block
+- 251123001 Complete right bundle branch block
+- 251124007 Incomplete right bundle branch block
+- 251125008 Minor intraventricular conduction defect
+- 251170000 Blocked premature atrial contraction
+- 270492004 First degree atrioventricular block
+- 28189009 Mobitz type II atrioventricular block
+- 284941000119107 High degree second degree atrioventricular block
+- 30667004 Right bundle branch block AND left anterior fascicular block
+- 32425009 Right bundle branch block, anterior fascicular block AND posterior fascicular block
+- 32758004 Right bundle branch block with left bundle branch block
+- 37760005 Left anterior fascicular block
+- 38566003 Right bundle branch block, anterior fascicular block AND incomplete left bundle branch block
+- 39357005 Paroxysmal atrial tachycardia with block
+- 418341009 Atrioventricular conduction disorder
+- 41863008 Right bundle branch block, anterior fascicular block AND incomplete posterior fascicular block
+- 43906007 Right bundle branch block AND incomplete left bundle branch block
+- 44808001 Conduction disorder of the heart
+- 4554005 Intraventricular conduction defect
+- 46319007 Right bundle branch block AND left posterior fascicular block
+- 472809000 Atrioventricular block due to endocarditis

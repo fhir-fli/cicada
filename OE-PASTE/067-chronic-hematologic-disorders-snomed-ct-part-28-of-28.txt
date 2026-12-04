@@ -1,0 +1,33 @@
+Chronic hematologic disorders (SNOMED CT, part 28 of 28)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the SNOMED CT code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: OpenEvidence 2026-10-19: transient
+- 234375006 Transient erythroblastopenia of childhood
+- 240486003 Parvoviral aplastic crisis
+- 36568005 Hemolytic uremic syndrome of childhood
+- 373422007 Diarrhea-negative hemolytic uremic syndrome
+- 57192008 Acute pure red cell aplasia
+- 723489005 Hematopoietic subsyndrome of acute radiation syndrome
+- 78209002 Hemolytic uremic syndrome, adult type
+
+Tentative no; reason: OpenEvidence 2026-10-19: secondary or correctable
+- 191373003 Polycythemia due to cyanotic respiratory disease
+- 78578005 Erythrocytosis due to pulmonary disease
+
+Tentative no; doubt: OpenEvidence 2026-10-21 on this condition; a marrow transplant complication, which belongs to transplantation
+- 234519006 Bone marrow transplant rejection
+- 234520000 Bone marrow transplant failure
+- 234522008 Disease relapse in transplant marrow
+- 428103008 Disorder of transplanted bone marrow
+- 431456004 Accelerated rejection of bone marrow transplant
+- 431862001 Acute rejection of bone marrow transplant
+- 431953002 Chronic rejection of bone marrow transplant
+- 432782005 Hyperacute rejection of bone marrow transplant
+
+Tentative no; doubt: OpenEvidence 2026-10-21 on this condition; with HIV, which has its own CDSi condition
+- 420384005 Hematopoietic system disease with AIDS (acquired immunodeficiency syndrome)
+- 421102007 Aplastic anemia with AIDS (acquired immunodeficiency syndrome)
+- 713275003 Splenomegaly co-occurrent with human immunodeficiency virus infection
+- 713508003 Aplastic anemia co-occurrent with human immunodeficiency virus infection
+- 95892003 Persistent generalized lymphadenopathy caused by human immunodeficiency virus
