@@ -14,7 +14,7 @@ dependencies:
   dart_literal:
     git: https://github.com/fhir-fli/dart_literal.git
   excel: ^4.0.6
-  fhir_r4: ^0.14.0
+  fhir_r4: ^0.15.0
   xml2json: ^6.2.7
 
 dependency_overrides:

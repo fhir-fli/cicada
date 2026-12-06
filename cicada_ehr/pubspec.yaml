@@ -12,7 +12,7 @@ dependencies:
   cicada:
     path: ../cicada
   fhir_auth_core: ^0.15.0
-  fhir_r4: ^0.14.0
+  fhir_r4: ^0.15.0
   http: ^1.6.0
   intl: ^0.20.0
   web: ^1.1.1
