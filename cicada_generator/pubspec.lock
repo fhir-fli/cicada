@@ -132,18 +132,18 @@ packages:
     dependency: transitive
     description:
       name: fhir_node
-      sha256: "3fec7f3d5dcc0e699b42b9f64c292acc794f27caf729811e0f984abd26ca4f95"
+      sha256: bd5995322cec96a7048e90389c0c1505b734e1016d36e24cb60b658a75fd8a2f
       url: "https://pub.dev"
     source: hosted
-    version: "0.6.1"
+    version: "0.6.2"
   fhir_r4:
     dependency: "direct main"
     description:
       name: fhir_r4
-      sha256: "654b4cf3648415028e416df9d1ec21fd0cad147790a304ac1c1559966cd994da"
+      sha256: c1a05bf1ad3bac4f2110c8c9a856b1087fa92524f6f1f19f12575f016d1eec8c
       url: "https://pub.dev"
     source: hosted
-    version: "0.14.0"
+    version: "0.15.0"
   file:
     dependency: transitive
     description:
