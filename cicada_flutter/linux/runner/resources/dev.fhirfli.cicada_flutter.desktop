@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Cicada
+Exec=cicada_flutter
+Icon=dev.fhirfli.cicada_flutter
+StartupWMClass=dev.fhirfli.cicada_flutter
+Terminal=false
+Categories=Utility;
