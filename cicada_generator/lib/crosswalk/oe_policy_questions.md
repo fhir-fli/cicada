@@ -26,7 +26,7 @@ Tentative: yes for 1340018008, because its meaning is the condition itself; unsu
 
 ## Myelodysplastic syndromes and myeloproliferative neoplasms, and the RSV and influenza "chronic hematologic" condition
 
-CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258). For RSV it is ACIP's "chronic hematologic conditions (e.g., sickle cell disease or thalassemia)", listed separately from "moderate or severe immune compromise". Two earlier answers disagreed. One said myelodysplastic syndrome, polycythemia vera and chronic myeloproliferative disorder meet the condition, because they are chronic clonal disorders of blood-cell production that CDC does not name as immunocompromising. The other said myelodysplastic neoplasms do not, because they are hematologic neoplasms that belong with immune compromise.
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258). For RSV it is ACIP's "chronic hematologic conditions (e.g., sickle cell disease or thalassemia)", listed separately from "moderate or severe immune compromise". Earlier answers disagreed. One said myelodysplastic syndrome, polycythemia vera and chronic myeloproliferative disorder meet the condition, because they are chronic clonal disorders of blood-cell production that CDC does not name as immunocompromising. Eight others said polycythemia vera, myelodysplastic and myeloproliferative neoplasms and primary or post-polycythemia myelofibrosis do not, because they are hematologic neoplasms that belong with immune compromise; most called polycythemia vera and myelofibrosis the most arguable no. Two said non-neoplastic secondary marrow fibrosis (drug-induced, ischemic) does meet the condition.
 
 A clinic system has only the code on the problem list. For each code below, does a patient carrying that code meet "Chronic hematologic disorders"? Answer yes or no for every code, with the reason and a source.
 
@@ -42,6 +42,25 @@ A clinic system has only the code on the problem list. For each code below, does
 - SNOMED CT 1260270005 Hypoplastic myelodysplastic syndrome
 - SNOMED CT 1260406003 Myelodysplastic neoplasm with biallelic TP53 inactivation
 - SNOMED CT 1264416003 Unclassifiable myelodysplastic syndrome
+- SNOMED CT 127066000 Familial polycythemia vera
+- SNOMED CT 153421000119100 Polycythemia vera in remission
+- SNOMED CT 277589003 Myelodysplastic/myeloproliferative neoplasm with neutrophilia
+- SNOMED CT 277597005 Myelodysplastic syndrome with isolated del(5q)
+- SNOMED CT 307340003 Monosomy 7 syndrome
+- SNOMED CT 307651005 Primary myelofibrosis
+- SNOMED CT 398623004 Myelodysplastic syndrome with excess blasts
+- SNOMED CT 415283002 Myelodysplastic syndrome with excess blasts-1
+- SNOMED CT 415284008 Myelodysplastic syndrome with excess blasts-2
+- SNOMED CT 425333006 Myeloproliferative disorder
+- SNOMED CT 445738007 Myelodysplastic/myeloproliferative disease
+- SNOMED CT 447596005 Myelodysplastic/myeloproliferative neoplasm, unclassifiable
+- SNOMED CT 52967002 Myelofibrosis
+- SNOMED CT 702476004 Therapy-related myelodysplastic syndrome
+- SNOMED CT 705061009 Childhood myelodysplastic syndrome
+- SNOMED CT 721304007 Refractory thrombocytopenia
+- SNOMED CT 780817000 Undifferentiated myeloproliferative disease
+- SNOMED CT 871540009 Post-polycythemia vera myelofibrosis
+- SNOMED CT 871541008 Post-essential thrombocythemia myelofibrosis
 - ICD-10-CM D45 Polycythemia vera
 - ICD-10-CM D46.1, D46.20, D46.21, D46.22, D46.A, D46.C, D46.Z (specific myelodysplastic syndromes)
 - ICD-10-CM D46.9 Myelodysplastic syndrome, unspecified
