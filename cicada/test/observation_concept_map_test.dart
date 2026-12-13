@@ -475,10 +475,16 @@ void main() {
       expect(_codes(_icd10, 'D46.20'), contains('258'));
     });
 
-    // Chronic myeloid leukemia was answered no code by code and is asked
-    // again as a follow-up; until then it stays no.
-    test('chronic myeloid leukemia is not yet 258', () {
-      expect(_codes(_snomed, '92818009'), isNot(contains('258')));
+    // OpenEvidence 2026-12-12 follow-up: the chronic myeloid leukemias are
+    // myeloproliferative or overlap neoplasms (WHO 5th ed.) and CDC does not
+    // name them as immunocompromising regardless of treatment.
+    test('chronic myeloid leukemia is a chronic hematologic disorder', () {
+      expect(_codes(_snomed, '92818009'), contains('258'));
+      expect(_codes(_icd10, 'C92.10'), contains('258'));
+    });
+
+    test('primary myelofibrosis (D47.4) is 258', () {
+      expect(_codes(_icd10, 'D47.4'), contains('258'));
     });
 
     // OpenEvidence 2026-12-12: CDC names amyotrophic lateral sclerosis and
