@@ -21,8 +21,12 @@ assert the observation, 'narrower' and 'relatedto' do not). Rows come from:
   * NLM's SNOMED CT to ICD-10-CM map, derived per observation
     (derive_icd10_observation_rows.py), with Grey's yes/no from
     CROSSWALK-REVIEW.tsv for the rows the derivation cannot grade;
-  * the policy file's LOINC (positive result required, as dependsOn), RxNorm
-    and CPT rows.
+  * the policy file's LOINC (positive result required, as dependsOn), RxNorm,
+    CPT and SNOMED rows;
+  * the policy file's CDC Race and Ethnicity (CDCREC) rows, each with every
+    code under it in UMLS's CDCREC hierarchy: US Core race (us-core-race)
+    sends an OMB category, detailed codes, or both, and no US Core constraint
+    requires the category when a detailed code is sent.
 Observations in the policy's not_from_a_code list are never asserted from a
 code: their rows are kept as 'relatedto'. A 'wider' row reached only through a
 CDC code the policy lists as broad (broad_codes), or listed in review_rows, is
@@ -52,6 +56,7 @@ SYSTEMS = {
     'LOINC': 'http://loinc.org',
     'RXNORM': 'http://www.nlm.nih.gov/research/umls/rxnorm',
     'CPT': 'http://www.ama-assn.org/go/cpt',
+    'CDCREC': 'urn:oid:2.16.840.1.113883.6.238',
 }
 INTERPRETATION = 'http://hl7.org/fhir/StructureDefinition/Observation#Observation.interpretation'
 VALUE = 'http://hl7.org/fhir/StructureDefinition/Observation#Observation.value[x]'
@@ -105,6 +110,37 @@ def review_decisions(path):
                 who = (row.get('decided by') or '').strip() or 'Grey'
                 out[(row['observation'], row['icd10cm'])] = (answer, row['icd10cm name'], who)
     return out
+
+
+def cdcrec_descendants(meta, roots):
+    """root code -> ({descendant code: display}, root display), from UMLS MRCONSO and MRHIER (SAB CDCREC)."""
+    aui_code, names = {}, {}
+    with open(Path(meta) / 'MRCONSO.RRF', encoding='utf-8') as f:
+        for line in f:
+            if '|CDCREC|' not in line:
+                continue
+            c = line.split('|')
+            if c[11] != 'CDCREC':
+                continue
+            aui_code[c[7]] = c[13]
+            if c[12] == 'PT':
+                names[c[13]] = c[14]
+    root_auis = {r: {a for a, code in aui_code.items() if code == r} for r in roots}
+    for r, auis in root_auis.items():
+        if not auis:
+            raise SystemExit(f'CDCREC {r}: not in UMLS {meta}')
+    out = {r: {} for r in roots}
+    with open(Path(meta) / 'MRHIER.RRF', encoding='utf-8') as f:
+        for line in f:
+            if '|CDCREC|' not in line:
+                continue
+            c = line.split('|')
+            path = set(c[6].split('.'))
+            code = aui_code.get(c[1])
+            for r, auis in root_auis.items():
+                if code and code != r and auis & path:
+                    out[r][code] = names.get(code, '')
+    return {r: (out[r], names.get(r, '')) for r in roots}
 
 
 def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
@@ -239,6 +275,18 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
                 code, display = row[0], row[1]
                 equivalence = row[2] if len(row) > 2 else 'equivalent'
                 add(key.upper(), code, display, obs, equivalence, 'Cicada policy', '')
+
+    # 5. CDC Race and Ethnicity: each policy row, then every code under it,
+    # graded 'wider' (the category is wider than the tribe or village).
+    race = {obs: rows for obs, rows in policy.get('cdcrec', {}).items() if not obs.startswith('_')}
+    under = cdcrec_descendants(meta, {row[0] for rows in race.values() for row in rows})
+    for obs, rows in sorted(race.items()):
+        for code, display, equivalence in rows:
+            add('CDCREC', code, display, obs, equivalence, 'Cicada policy', '')
+            for child, name in sorted(under[code][0].items()):
+                add('CDCREC', child, name, obs, 'wider', 'Cicada policy',
+                    f'under {code} in the CDCREC hierarchy (UMLS)')
+                counts['CDCREC under a policy row'] += 1
     log.close()
 
     # A target may repeat (code, observation, equivalence) only as an
@@ -279,7 +327,7 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
     total = sum(len(e['target']) for els in groups.values() for e in els)
     print(f'{total} targets on {sum(len(v) for v in groups.values())} source codes -> {out_map}', flush=True)
     for k, v in sorted(counts.items()):
-        print(f'  {"" if k.startswith("SNOMED") else "ICD-10-CM "}{k}: {v}', flush=True)
+        print(f'  {"" if k.startswith(("SNOMED", "CDCREC")) else "ICD-10-CM "}{k}: {v}', flush=True)
 
 
 if __name__ == '__main__':

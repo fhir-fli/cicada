@@ -265,5 +265,9 @@
       ["702383005", "Distal myopathy 2", "wider"],
       ["771081007", "Distal hereditary motor neuropathy type 7", "wider"]
     ]
+  },
+  "cdcrec": {
+    "_comment": "CDC Race and Ethnicity (CDCREC, urn:oid:2.16.840.1.113883.6.238) codes, read from the Patient's US Core race extension (ombCategory and detailed). The builder adds every code under each row from UMLS's CDCREC hierarchy as 'wider'. CDC's only code for 245, SNOMED 413490006, is retired with no successor, and charts carry race on the Patient, not as a coded condition. 245 is used once, the RSV risk under-20-months series (nirsevimab in the second season). Grey, 2026-12-13: race is acceptable here only because it adds a dose; any other race-based rule goes to him first.",
+    "245": [["1002-5", "American Indian or Alaska Native", "equivalent"]]
   }
 }

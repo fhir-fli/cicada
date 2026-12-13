@@ -106,6 +106,33 @@ List<VaxObservation> observationsFromAllergies(
   return observations;
 }
 
+/// The race codings on a Patient's US Core race extension
+/// (http://hl7.org/fhir/us/core/StructureDefinition/us-core-race), as one
+/// CodeableConcept for the map.
+///
+/// Both the OMB category codings (ombCategory, 0..6) and the detailed CDC
+/// race codings (detailed, 0..*) are read: US Core 9.0.0 sets no constraint
+/// requiring an OMB category when a detailed code is sent (its one
+/// constraint, us-core-23, concerns ASKU and UNK). Read from
+/// StructureDefinition-us-core-race.json and Patient-example.json in the
+/// US Core 9.0.0 package, 2026-12-13. The map asserts CDSi 245 (American
+/// Indian or Alaska Native) for 1002-5 and every code under it; CDC's own
+/// code for 245, SNOMED 413490006, is retired with no successor.
+CodeableConcept? raceOfPatient(Patient? patient) {
+  const raceUrl =
+      'http://hl7.org/fhir/us/core/StructureDefinition/us-core-race';
+  final codings = <Coding>[
+    for (final race in patient?.extension_ ?? const <FhirExtension>[])
+      if (race.url.toString() == raceUrl)
+        for (final part in race.extension_ ?? const <FhirExtension>[])
+          if ((part.url.toString() == 'ombCategory' ||
+                  part.url.toString() == 'detailed') &&
+              part.valueX is Coding)
+            part.valueX! as Coding,
+  ];
+  return codings.isEmpty ? null : CodeableConcept(coding: codings);
+}
+
 /// Extracts CDSi observations from a [CodeableConcept] (used for
 /// Observation, Procedure, MedicationStatement, etc.).
 ///
