@@ -15419,6 +15419,12 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is"
+      },
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-12 (policy follow-up): chronic myeloid, chronic neutrophilic, chronic eosinophilic and juvenile myelomonocytic leukemias are myeloproliferative neoplasms and chronic myelomonocytic leukemia an overlap neoplasm (WHO 5th ed., ICC); CDC names none as immunocompromising regardless of treatment, so they meet 258 like the other clonal myeloid neoplasms; immune compromise comes from treatment. Weakest: acuity not stated (188768003, 307617006) and in remission (92817004, 788972003))"
       }
      ]
     },
@@ -15437,6 +15443,12 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      },
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-12 (policy follow-up): chronic myeloid, chronic neutrophilic, chronic eosinophilic and juvenile myelomonocytic leukemias are myeloproliferative neoplasms and chronic myelomonocytic leukemia an overlap neoplasm (WHO 5th ed., ICC); CDC names none as immunocompromising regardless of treatment, so they meet 258 like the other clonal myeloid neoplasms; immune compromise comes from treatment. Weakest: acuity not stated (188768003, 307617006) and in remission (92817004, 788972003))"
       }
      ]
     },
@@ -15743,6 +15755,12 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      },
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-12 (policy follow-up): chronic myeloid, chronic neutrophilic, chronic eosinophilic and juvenile myelomonocytic leukemias are myeloproliferative neoplasms and chronic myelomonocytic leukemia an overlap neoplasm (WHO 5th ed., ICC); CDC names none as immunocompromising regardless of treatment, so they meet 258 like the other clonal myeloid neoplasms; immune compromise comes from treatment. Weakest: acuity not stated (188768003, 307617006) and in remission (92817004, 788972003))"
       }
      ]
     },
@@ -15941,6 +15959,12 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 4 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: C-coded malignant neoplasm)"
+      },
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-12 (policy follow-up): chronic myeloid, chronic neutrophilic, chronic eosinophilic and juvenile myelomonocytic leukemias are myeloproliferative neoplasms and chronic myelomonocytic leukemia an overlap neoplasm (WHO 5th ed., ICC); CDC names none as immunocompromising regardless of treatment, so they meet 258 like the other clonal myeloid neoplasms; immune compromise comes from treatment. Weakest: acuity not stated (188768003, 307617006) and in remission (92817004, 788972003))"
       }
      ]
     },
@@ -16919,6 +16943,12 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      },
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-12 (policy follow-up): chronic myeloid, chronic neutrophilic, chronic eosinophilic and juvenile myelomonocytic leukemias are myeloproliferative neoplasms and chronic myelomonocytic leukemia an overlap neoplasm (WHO 5th ed., ICC); CDC names none as immunocompromising regardless of treatment, so they meet 258 like the other clonal myeloid neoplasms; immune compromise comes from treatment. Weakest: acuity not stated (188768003, 307617006) and in remission (92817004, 788972003))"
       }
      ]
     },

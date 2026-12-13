@@ -3753,10 +3753,12 @@ observationConceptMap = {
     'C92.10': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('258', 'wider'),
     ],
     'C92.20': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('258', 'wider'),
     ],
     'C92.30': [
       ObservationMapTarget('178', 'wider'),
@@ -3825,6 +3827,7 @@ observationConceptMap = {
     'C93.10': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('258', 'wider'),
     ],
     'C93.30': [
       ObservationMapTarget('178', 'wider'),
@@ -3869,6 +3872,7 @@ observationConceptMap = {
     ],
     'C94.6': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('258', 'wider'),
     ],
     'C94.80': [
       ObservationMapTarget('178', 'wider'),
@@ -4105,6 +4109,7 @@ observationConceptMap = {
     ],
     'D47.4': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('258', 'wider'),
     ],
     'D47.9': [
       ObservationMapTarget('258', 'wider'),

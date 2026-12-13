@@ -235,7 +235,9 @@ test cases send CDSi observation codes directly and never reach this path**;
     neoplasms (polycythemia vera D45, myelodysplastic D46.x, myeloproliferative D47.1,
     myelofibrosis D75.81, and their SNOMED codes) are 258; CDC does not name them as
     immunocompromising regardless of treatment, so a no left untreated patients under no
-    risk condition. Chronic myeloid leukemias, C94.6 and D47.4 stay no pending a follow-up.
+    risk condition. The follow-up the same day added the chronic myeloid, neutrophilic,
+    eosinophilic, myelomonocytic and juvenile myelomonocytic leukemias, C92.10, C92.20,
+    C93.10, C94.6 and D47.4. Lymphoid and acute leukemias stay no.
   - 102 chronic arterial and aortic rows under 254 were answered yes in one section and no
     in another (that one used the pneumococcal "chronic heart disease" wording; 254 is RSV
     50-74 only). The policy answer, same day: 254 is cardiac plus chronic arterial and
