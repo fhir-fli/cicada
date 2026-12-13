@@ -1,0 +1,55 @@
+observation	snomed	decision	decided by
+016	1142110005	no	OpenEvidence 2026-12-12: drug-induced or acquired, reversible rhythm or QT change; acquired Brugada flagged as it may unmask a genetic substrate (AHA 2020 drug-induced arrhythmia statement)
+016	1142111009	no	OpenEvidence 2026-12-12: bradycardia or sinus rhythm variant: often physiologic or extrinsic and reversible; symptomatic bradycardia and atrial standstill flagged (Hawks 2021 AFP)
+016	1172698005	no	OpenEvidence 2026-12-12: syndrome with variable, electrical or episodic cardiac features; a septal defect or cardiomyopathy carries its own code; flagged for review
+016	1172839002	yes	OpenEvidence 2026-12-12: the term names a cardiomyopathy or heart failure, both named by ACIP (MMWR 2024;73(36); RSV guidance 2024)
+016	1173036000	yes	OpenEvidence 2026-12-12: mitochondrial or glycogen-metabolism disorder in which cardiomyopathy is the hallmark in most reported patients (Kopajtich 2014; Nilsson 2013; Nat Rev Cardiol 2026)
+016	11849007	no	OpenEvidence 2026-12-12: ECG rhythm finding, often a transient escape or reperfusion rhythm; atrioventricular dissociation flagged
+016	1186711002	no	OpenEvidence 2026-12-12: heritable sinus node disease or nonspecific nodal arrhythmia without structural disease; flagged for review (GNB5 GeneReviews 2021)
+016	1186718008	yes	OpenEvidence 2026-12-12: the term names a cardiomyopathy or heart failure, both named by ACIP (MMWR 2024;73(36); RSV guidance 2024)
+016	1186844002	no	OpenEvidence 2026-12-12: juvenile hemochromatosis: cardiomyopathy is common but not universal and preventable by phlebotomy; the cardiomyopathy code qualifies; flagged for review (HAMP/HJV GeneReviews 2025)
+016	1186849007	no	OpenEvidence 2026-12-12: juvenile hemochromatosis: cardiomyopathy is common but not universal and preventable by phlebotomy; the cardiomyopathy code qualifies; flagged for review (HAMP/HJV GeneReviews 2025)
+016	1197430005	yes	OpenEvidence 2026-12-12: mitochondrial or glycogen-metabolism disorder in which cardiomyopathy is the hallmark in most reported patients (Kopajtich 2014; Nilsson 2013; Nat Rev Cardiol 2026)
+016	1264229001	no	OpenEvidence 2026-12-12: fetal or neonatal event or acute neonatal myocarditis, which usually resolves
+016	1296782003	no	OpenEvidence 2026-12-12: bradycardia or sinus rhythm variant: often physiologic or extrinsic and reversible; symptomatic bradycardia and atrial standstill flagged (Hawks 2021 AFP)
+016	180906006	no	OpenEvidence 2026-12-12: fetal or neonatal event or acute neonatal myocarditis, which usually resolves
+016	181869007	no	OpenEvidence 2026-12-12: fetal or neonatal event or acute neonatal myocarditis, which usually resolves
+016	184004	no	OpenEvidence 2026-12-12: drug-induced or acquired, reversible rhythm or QT change; acquired Brugada flagged as it may unmask a genetic substrate (AHA 2020 drug-induced arrhythmia statement)
+016	19092004	no	OpenEvidence 2026-12-12: syndrome with variable, electrical or episodic cardiac features; a septal defect or cardiomyopathy carries its own code; flagged for review
+016	194943002	no	OpenEvidence 2026-12-12: fetal or neonatal event or acute neonatal myocarditis, which usually resolves
+016	251152003	no	OpenEvidence 2026-12-12: bradycardia or sinus rhythm variant: often physiologic or extrinsic and reversible; symptomatic bradycardia and atrial standstill flagged (Hawks 2021 AFP)
+016	251162005	no	OpenEvidence 2026-12-12: bradycardia or sinus rhythm variant: often physiologic or extrinsic and reversible; symptomatic bradycardia and atrial standstill flagged (Hawks 2021 AFP)
+016	27277001	yes	OpenEvidence 2026-12-12: myocardial disease of a chronic systemic disorder (sickle cell cardiomyopathy, gouty tophus of heart, LMNA heart-hand syndrome); cardiac beriberi only while active, as thiamine reverses it (Niss 2017 Blood; Sliwa 2022 JACC)
+016	29320008	no	OpenEvidence 2026-12-12: ECG rhythm finding, often a transient escape or reperfusion rhythm; atrioventricular dissociation flagged
+016	29894000	no	OpenEvidence 2026-12-12: bradycardia or sinus rhythm variant: often physiologic or extrinsic and reversible; symptomatic bradycardia and atrial standstill flagged (Hawks 2021 AFP)
+016	301122000	no	OpenEvidence 2026-12-12: myocardial lesion is a finding with no stated cause or chronicity
+016	421869004	no	OpenEvidence 2026-12-12: bradycardia or sinus rhythm variant: often physiologic or extrinsic and reversible; symptomatic bradycardia and atrial standstill flagged (Hawks 2021 AFP)
+016	442946007	no	OpenEvidence 2026-12-12: drug-induced or acquired, reversible rhythm or QT change; acquired Brugada flagged as it may unmask a genetic substrate (AHA 2020 drug-induced arrhythmia statement)
+016	443478002	no	OpenEvidence 2026-12-12: drug-induced or acquired, reversible rhythm or QT change; acquired Brugada flagged as it may unmask a genetic substrate (AHA 2020 drug-induced arrhythmia statement)
+016	444605001	no	OpenEvidence 2026-12-12: bradycardia or sinus rhythm variant: often physiologic or extrinsic and reversible; symptomatic bradycardia and atrial standstill flagged (Hawks 2021 AFP)
+016	44602002	no	OpenEvidence 2026-12-12: bradycardia or sinus rhythm variant: often physiologic or extrinsic and reversible; symptomatic bradycardia and atrial standstill flagged (Hawks 2021 AFP)
+016	450919004	no	OpenEvidence 2026-12-12: bradycardia or sinus rhythm variant: often physiologic or extrinsic and reversible; symptomatic bradycardia and atrial standstill flagged (Hawks 2021 AFP)
+016	471863000	yes	OpenEvidence 2026-12-12: myocardial disease of a chronic systemic disorder (sickle cell cardiomyopathy, gouty tophus of heart, LMNA heart-hand syndrome); cardiac beriberi only while active, as thiamine reverses it (Niss 2017 Blood; Sliwa 2022 JACC)
+016	49044005	no	OpenEvidence 2026-12-12: bradycardia or sinus rhythm variant: often physiologic or extrinsic and reversible; symptomatic bradycardia and atrial standstill flagged (Hawks 2021 AFP)
+016	49260003	no	OpenEvidence 2026-12-12: ECG rhythm finding, often a transient escape or reperfusion rhythm; atrioventricular dissociation flagged
+016	49710005	no	OpenEvidence 2026-12-12: bradycardia or sinus rhythm variant: often physiologic or extrinsic and reversible; symptomatic bradycardia and atrial standstill flagged (Hawks 2021 AFP)
+016	50799005	no	OpenEvidence 2026-12-12: ECG rhythm finding, often a transient escape or reperfusion rhythm; atrioventricular dissociation flagged
+016	50855007	no	OpenEvidence 2026-12-12: juvenile hemochromatosis: cardiomyopathy is common but not universal and preventable by phlebotomy; the cardiomyopathy code qualifies; flagged for review (HAMP/HJV GeneReviews 2025)
+016	55475008	no	OpenEvidence 2026-12-12: syndrome with variable, electrical or episodic cardiac features; a septal defect or cardiomyopathy carries its own code; flagged for review
+016	61179004	yes	OpenEvidence 2026-12-12: myocardial disease of a chronic systemic disorder (sickle cell cardiomyopathy, gouty tophus of heart, LMNA heart-hand syndrome); cardiac beriberi only while active, as thiamine reverses it (Niss 2017 Blood; Sliwa 2022 JACC)
+016	61277005	no	OpenEvidence 2026-12-12: ECG rhythm finding, often a transient escape or reperfusion rhythm; atrioventricular dissociation flagged
+016	698270004	no	OpenEvidence 2026-12-12: syndrome with variable, electrical or episodic cardiac features; a septal defect or cardiomyopathy carries its own code; flagged for review
+016	715971003	no	OpenEvidence 2026-12-12: drug-induced or acquired, reversible rhythm or QT change; acquired Brugada flagged as it may unmask a genetic substrate (AHA 2020 drug-induced arrhythmia statement)
+016	71792006	no	OpenEvidence 2026-12-12: ECG rhythm finding, often a transient escape or reperfusion rhythm; atrioventricular dissociation flagged
+016	721010003	no	OpenEvidence 2026-12-12: syndrome with variable, electrical or episodic cardiac features; a septal defect or cardiomyopathy carries its own code; flagged for review
+016	721013001	no	OpenEvidence 2026-12-12: syndrome with variable, electrical or episodic cardiac features; a septal defect or cardiomyopathy carries its own code; flagged for review
+016	721014007	yes	OpenEvidence 2026-12-12: myocardial disease of a chronic systemic disorder (sickle cell cardiomyopathy, gouty tophus of heart, LMNA heart-hand syndrome); cardiac beriberi only while active, as thiamine reverses it (Niss 2017 Blood; Sliwa 2022 JACC)
+016	725027004	yes	OpenEvidence 2026-12-12: mitochondrial or glycogen-metabolism disorder in which cardiomyopathy is the hallmark in most reported patients (Kopajtich 2014; Nilsson 2013; Nat Rev Cardiol 2026)
+016	733454004	no	OpenEvidence 2026-12-12: syndrome with variable, electrical or episodic cardiac features; a septal defect or cardiomyopathy carries its own code; flagged for review
+016	762534000	no	OpenEvidence 2026-12-12: bradycardia or sinus rhythm variant: often physiologic or extrinsic and reversible; symptomatic bradycardia and atrial standstill flagged (Hawks 2021 AFP)
+016	770784003	no	OpenEvidence 2026-12-12: heritable sinus node disease or nonspecific nodal arrhythmia without structural disease; flagged for review (GNB5 GeneReviews 2021)
+016	773587008	yes	OpenEvidence 2026-12-12: the term names a cardiomyopathy or heart failure, both named by ACIP (MMWR 2024;73(36); RSV guidance 2024)
+016	774148007	yes	OpenEvidence 2026-12-12: mitochondrial or glycogen-metabolism disorder in which cardiomyopathy is the hallmark in most reported patients (Kopajtich 2014; Nilsson 2013; Nat Rev Cardiol 2026)
+016	775908005	yes	OpenEvidence 2026-12-12: mitochondrial or glycogen-metabolism disorder in which cardiomyopathy is the hallmark in most reported patients (Kopajtich 2014; Nilsson 2013; Nat Rev Cardiol 2026)
+016	789693005	no	OpenEvidence 2026-12-12: drug-induced or acquired, reversible rhythm or QT change; acquired Brugada flagged as it may unmask a genetic substrate (AHA 2020 drug-induced arrhythmia statement)
+016	88412007	no	OpenEvidence 2026-12-12: heritable sinus node disease or nonspecific nodal arrhythmia without structural disease; flagged for review (GNB5 GeneReviews 2021)
