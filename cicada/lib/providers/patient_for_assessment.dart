@@ -363,6 +363,11 @@ class PatientForAssessment extends _$PatientForAssessment {
       }
     }
 
+    // Race from the Patient's US Core race extension (CDSi 245, see
+    // raceOfPatient), asserted for the whole record: race has no period.
+    final race = raceOfPatient(patient);
+    observations.addAll(observationsFromCodeableConcept(race));
+
     // Which resource asserted each CDSi observation, so a risk-driven
     // recommendation can point at it via supportingPatientInformation.
     // A resource with no id cannot be referenced and is left out.
@@ -405,6 +410,7 @@ class PatientForAssessment extends _$PatientForAssessment {
     for (final pair in otherResourceCodes) {
       index(pair.reference, pair.code, results: pair.results);
     }
+    index(patient.id == null ? null : 'Patient/${patient.id}', race);
     // A planned procedure asserts its own observation, never the one the
     // completed procedure would; it is added and indexed here.
     for (final planned in plannedProcedures) {
