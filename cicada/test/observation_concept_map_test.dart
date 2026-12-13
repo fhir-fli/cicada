@@ -463,17 +463,53 @@ void main() {
       expect(_codes(_snomed, '431667009'), isNot(contains('159')));
     });
 
-    // Held for a policy question (OpenEvidence 2026-12-12 answered clonal
-    // myeloid neoplasms yes in one part and no in others): a held row has
-    // no decision, so it asserts nothing.
-    test('polycythemia vera, held, is not 258', () {
-      expect(_codes(_snomed, '109992005'), isNot(contains('258')));
+    // OpenEvidence 2026-12-12, policy question: clonal myeloid neoplasms
+    // are chronic disorders of blood-cell production, and CDC does not name
+    // them as immunocompromising regardless of treatment, so they are 258.
+    test('polycythemia vera is a chronic hematologic disorder', () {
+      expect(_codes(_snomed, '109992005'), contains('258'));
+      expect(_codes(_icd10, 'D45'), contains('258'));
+    });
+
+    test('myelodysplastic syndrome with excess blasts is 258', () {
+      expect(_codes(_icd10, 'D46.20'), contains('258'));
+    });
+
+    // Chronic myeloid leukemia was answered no code by code and is asked
+    // again as a follow-up; until then it stays no.
+    test('chronic myeloid leukemia is not yet 258', () {
+      expect(_codes(_snomed, '92818009'), isNot(contains('258')));
+    });
+
+    // OpenEvidence 2026-12-12: CDC names amyotrophic lateral sclerosis and
+    // muscular dystrophy as examples of 260 with no qualifier, and lists
+    // only the respiratory consequence codes; the diagnosis counts alone.
+    test('amyotrophic lateral sclerosis is 260', () {
+      expect(_codes(_snomed, '86044005'), contains('260'));
+      expect(_codes(_icd10, 'G12.21'), contains('260'));
+    });
+
+    test('Duchenne muscular dystrophy is 260', () {
+      expect(_codes(_icd10, 'G71.01'), contains('260'));
+    });
+
+    test('oculopharyngeal muscular dystrophy is 260', () {
+      expect(_codes(_snomed, '77097004'), contains('260'));
+    });
+
+    // OpenEvidence 2026-12-12: CDC lists no SNOMED code for 209.
+    test('TTS after an adenovirus-vector COVID-19 vaccine is 209', () {
+      expect(_codes(_snomed, '1340018008'), contains('209'));
+    });
+
+    test('VITT is 209', () {
+      expect(_codes(_snomed, '1156746003'), contains('209'));
     });
 
     // A subtype reached only through a broad CDC code asserts nothing until
     // SNOMED-SUBTYPE-REVIEW.tsv decides it yes (write_snomed_closure.py), as
-    // for the ICD-10-CM rows. OpenEvidence 2026-10-21 ruled malignancy is
-    // not 258 and venous disease is not 254.
+    // for the ICD-10-CM rows. OpenEvidence 2026-10-21 ruled lymphoid and
+    // acute malignancy is not 258 and venous disease is not 254.
     test("Hodgkin's disease is not a chronic hematologic disorder", () {
       expect(_codes(_snomed, '93493001'), isNot(contains('258')));
     });

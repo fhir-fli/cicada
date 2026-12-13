@@ -16715,6 +16715,24 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is"
+      },
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-12 (policy question): clonal myeloid neoplasms meet chronic hematologic conditions; D75.81 qualifies whether neoplastic or reactive; the earlier split (D45 and specific D46 no, D46.9 yes) had no principled basis)"
+      }
+     ]
+    },
+    {
+     "code": "D46.1",
+     "display": "Refractory anemia with ring sideroblasts",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-12 (policy question): clonal myeloid neoplasms meet chronic hematologic conditions; D75.81 qualifies whether neoplastic or reactive; the earlier split (D45 and specific D46 no, D46.9 yes) had no principled basis)"
       }
      ]
     },
@@ -16727,6 +16745,12 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      },
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-12 (policy question): clonal myeloid neoplasms meet chronic hematologic conditions; D75.81 qualifies whether neoplastic or reactive; the earlier split (D45 and specific D46 no, D46.9 yes) had no principled basis)"
       }
      ]
     },
@@ -16739,6 +16763,12 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      },
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-12 (policy question): clonal myeloid neoplasms meet chronic hematologic conditions; D75.81 qualifies whether neoplastic or reactive; the earlier split (D45 and specific D46 no, D46.9 yes) had no principled basis)"
       }
      ]
     },
@@ -16751,6 +16781,12 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      },
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-12 (policy question): clonal myeloid neoplasms meet chronic hematologic conditions; D75.81 qualifies whether neoplastic or reactive; the earlier split (D45 and specific D46 no, D46.9 yes) had no principled basis)"
       }
      ]
     },
@@ -16762,7 +16798,7 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 7 of 8 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 7 of 8 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-12 (policy question): clonal myeloid neoplasms meet chronic hematologic conditions; D75.81 qualifies whether neoplastic or reactive; the earlier split (D45 and specific D46 no, D46.9 yes) had no principled basis)"
       }
      ]
     },
@@ -16775,6 +16811,12 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      },
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-12 (policy question): clonal myeloid neoplasms meet chronic hematologic conditions; D75.81 qualifies whether neoplastic or reactive; the earlier split (D45 and specific D46 no, D46.9 yes) had no principled basis)"
       }
      ]
     },
@@ -16787,6 +16829,24 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      },
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-12 (policy question): clonal myeloid neoplasms meet chronic hematologic conditions; D75.81 qualifies whether neoplastic or reactive; the earlier split (D45 and specific D46 no, D46.9 yes) had no principled basis)"
+      }
+     ]
+    },
+    {
+     "code": "D46.Z",
+     "display": "Other myelodysplastic syndromes",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 7 of 7 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-12 (policy question): clonal myeloid neoplasms meet chronic hematologic conditions; D75.81 qualifies whether neoplastic or reactive; the earlier split (D45 and specific D46 no, D46.9 yes) had no principled basis)"
       }
      ]
     },
@@ -16822,7 +16882,7 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 7 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 7 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-12 (policy question): clonal myeloid neoplasms meet chronic hematologic conditions; D75.81 qualifies whether neoplastic or reactive; the earlier split (D45 and specific D46 no, D46.9 yes) had no principled basis)"
       }
      ]
     },
@@ -18112,7 +18172,7 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 7 of 8 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 7 of 8 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-12 (policy question): clonal myeloid neoplasms meet chronic hematologic conditions; D75.81 qualifies whether neoplastic or reactive; the earlier split (D45 and specific D46 no, D46.9 yes) had no principled basis)"
       }
      ]
     },
@@ -21681,6 +21741,18 @@
      ]
     },
     {
+     "code": "G12.21",
+     "display": "Amyotrophic lateral sclerosis",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself)"
+      }
+     ]
+    },
+    {
      "code": "G12.9",
      "display": "Spinal muscular atrophy, unspecified",
      "target": [
@@ -22325,6 +22397,168 @@
        "display": "Neuromuscular disorders",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 8 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-11-21)"
+      },
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself)"
+      }
+     ]
+    },
+    {
+     "code": "G71.01",
+     "display": "Duchenne or Becker muscular dystrophy",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself)"
+      }
+     ]
+    },
+    {
+     "code": "G71.02",
+     "display": "Facioscapulohumeral muscular dystrophy",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself)"
+      }
+     ]
+    },
+    {
+     "code": "G71.031",
+     "display": "Autosomal dominant limb girdle muscular dystrophy",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself)"
+      }
+     ]
+    },
+    {
+     "code": "G71.032",
+     "display": "Autosomal recessive limb girdle muscular dystrophy due to calpain-3 dysfunction",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself)"
+      }
+     ]
+    },
+    {
+     "code": "G71.033",
+     "display": "Limb girdle muscular dystrophy due to dysferlin dysfunction",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself)"
+      }
+     ]
+    },
+    {
+     "code": "G71.0340",
+     "display": "Limb girdle muscular dystrophy due to sarcoglycan dysfunction, unspecified",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself)"
+      }
+     ]
+    },
+    {
+     "code": "G71.0341",
+     "display": "Limb girdle muscular dystrophy due to alpha sarcoglycan dysfunction",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself)"
+      }
+     ]
+    },
+    {
+     "code": "G71.0342",
+     "display": "Limb girdle muscular dystrophy due to beta sarcoglycan dysfunction",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself)"
+      }
+     ]
+    },
+    {
+     "code": "G71.0349",
+     "display": "Limb girdle muscular dystrophy due to other sarcoglycan dysfunction",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself)"
+      }
+     ]
+    },
+    {
+     "code": "G71.035",
+     "display": "Limb girdle muscular dystrophy due to anoctamin-5 dysfunction",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself)"
+      }
+     ]
+    },
+    {
+     "code": "G71.036",
+     "display": "Limb girdle muscular dystrophy due to fukutin related protein dysfunction",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself)"
+      }
+     ]
+    },
+    {
+     "code": "G71.038",
+     "display": "Other limb girdle muscular dystrophy",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself)"
+      }
+     ]
+    },
+    {
+     "code": "G71.039",
+     "display": "Limb girdle muscular dystrophy, unspecified",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself)"
       }
      ]
     },
@@ -22343,6 +22577,12 @@
        "display": "Neuromuscular disorders",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 73 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-11-21)"
+      },
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself)"
       }
      ]
     },
@@ -44169,6 +44409,18 @@
      ]
     },
     {
+     "code": "1156746003",
+     "display": "VITT - vaccine-induced immune thrombotic thrombocytopenia",
+     "target": [
+      {
+       "code": "209",
+       "display": "History of thrombosis with thrombocytopenia following the Janssen COVID-19 Vaccine or any other adenovirus-vectored COVID-19 vaccines",
+       "equivalence": "wider",
+       "comment": "Cicada policy."
+      }
+     ]
+    },
+    {
      "code": "1156961008",
      "display": "Chimeric antigen receptor T-cell immunotherapy [procedure]",
      "target": [
@@ -44447,6 +44699,18 @@
        "display": "Transgender person",
        "equivalence": "equivalent",
        "comment": "Replaces CDC code 12271241000119109, retired in SNOMED CT (policy: Transgender identify (finding). SNOMED's only associations are POSSIBLY EQUIVALENT TO 'Identifies as female/male/nonbinary gender' and 'Gender dysphoria', none of which means transgender. Taken instead: the current concepts 'Identifies as transgender', 'Transgender female', 'Transgender male', found by text search 'transgender' on Ontoserver 2026-11-29. Claude, confident.)."
+      }
+     ]
+    },
+    {
+     "code": "1340018008",
+     "display": "TTS (thrombosis with thrombocytopenia syndrome) following non-replicating adenovirus vector COVID-19 vaccination",
+     "target": [
+      {
+       "code": "209",
+       "display": "History of thrombosis with thrombocytopenia following the Janssen COVID-19 Vaccine or any other adenovirus-vectored COVID-19 vaccines",
+       "equivalence": "equivalent",
+       "comment": "Cicada policy."
       }
      ]
     },
@@ -47061,6 +47325,18 @@
      ]
     },
     {
+     "code": "702383005",
+     "display": "Distal myopathy 2",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy."
+      }
+     ]
+    },
+    {
      "code": "703936006",
      "display": "Allergy to yeast [disorder]",
      "target": [
@@ -47151,6 +47427,18 @@
      ]
     },
     {
+     "code": "73297009",
+     "display": "Muscular dystrophy",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy."
+      }
+     ]
+    },
+    {
      "code": "73851001",
      "display": "Plumber [general] [occupation]",
      "target": [
@@ -47175,6 +47463,18 @@
      ]
     },
     {
+     "code": "763829004",
+     "display": "Oculopharyngodistal myopathy",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy."
+      }
+     ]
+    },
+    {
      "code": "767263007",
      "display": "22q11.2 deletion syndrome",
      "target": [
@@ -47189,6 +47489,30 @@
        "display": "T-lymphocyte [cell-mediated and humoral] - Partial defects",
        "equivalence": "equivalent",
        "comment": "Replaces CDC code 77128003, retired in SNOMED CT (SNOMED CT historical association replaced_by)."
+      }
+     ]
+    },
+    {
+     "code": "77097004",
+     "display": "Oculopharyngeal muscular dystrophy",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy."
+      }
+     ]
+    },
+    {
+     "code": "771081007",
+     "display": "Distal hereditary motor neuropathy type 7",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy."
       }
      ]
     },
@@ -47357,6 +47681,18 @@
        "display": "Progressive neurologic disorder",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "86044005",
+     "display": "Amyotrophic lateral sclerosis",
+     "target": [
+      {
+       "code": "260",
+       "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
+       "equivalence": "wider",
+       "comment": "Cicada policy."
       }
      ]
     },
