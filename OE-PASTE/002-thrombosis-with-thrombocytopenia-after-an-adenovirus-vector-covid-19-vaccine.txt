@@ -1,0 +1,10 @@
+Thrombosis with thrombocytopenia after an adenovirus-vector COVID-19 vaccine
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "History of thrombosis with thrombocytopenia following the Janssen COVID-19 Vaccine or any other adenovirus-vectored COVID-19 vaccines" (CDSi observation 209). CDC lists no SNOMED CT code for it, so a clinic system that records the event only as a SNOMED CT code on the problem list never reaches it.
+
+For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source.
+
+- 1340018008 TTS (thrombosis with thrombocytopenia syndrome) following non-replicating adenovirus vector COVID-19 vaccination
+- 1156746003 VITT - vaccine-induced immune thrombotic thrombocytopenia
+
+Tentative: yes for 1340018008, because its meaning is the condition itself; unsure for 1156746003, because the code does not name the vaccine, and anti-platelet factor 4 thrombosis has been reported after vaccines other than adenovirus-vector COVID-19 vaccines.

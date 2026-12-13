@@ -30,42 +30,45 @@ CDC's immunization decision-support logic (CDSi) has a patient condition "Chroni
 
 A clinic system has only the code on the problem list. For each code below, does a patient carrying that code meet "Chronic hematologic disorders"? Answer yes or no for every code, with the reason and a source.
 
-- SNOMED CT 109992005 Polycythemia vera
-- SNOMED CT 109993000 Chronic myeloproliferative disorder
-- SNOMED CT 1153341001 Myeloproliferative hypereosinophilic syndrome
-- SNOMED CT 109995007 Myelodysplastic syndrome
-- SNOMED CT 109998009 Myelodysplastic syndrome with ring sideroblasts and single lineage dysplasia
-- SNOMED CT 1142195001 Myelodysplasia of single lineage
-- SNOMED CT 1142186009 Myelodysplasia of bilineage
-- SNOMED CT 1260217004 Myelodysplastic neoplasm with low blasts and SF3B1 mutation
-- SNOMED CT 1260268001 Myelodysplastic syndrome with low blasts
-- SNOMED CT 1260270005 Hypoplastic myelodysplastic syndrome
-- SNOMED CT 1260406003 Myelodysplastic neoplasm with biallelic TP53 inactivation
-- SNOMED CT 1264416003 Unclassifiable myelodysplastic syndrome
-- SNOMED CT 127066000 Familial polycythemia vera
-- SNOMED CT 153421000119100 Polycythemia vera in remission
-- SNOMED CT 277589003 Myelodysplastic/myeloproliferative neoplasm with neutrophilia
-- SNOMED CT 277597005 Myelodysplastic syndrome with isolated del(5q)
-- SNOMED CT 307340003 Monosomy 7 syndrome
-- SNOMED CT 307651005 Primary myelofibrosis
-- SNOMED CT 398623004 Myelodysplastic syndrome with excess blasts
-- SNOMED CT 415283002 Myelodysplastic syndrome with excess blasts-1
-- SNOMED CT 415284008 Myelodysplastic syndrome with excess blasts-2
-- SNOMED CT 425333006 Myeloproliferative disorder
-- SNOMED CT 445738007 Myelodysplastic/myeloproliferative disease
-- SNOMED CT 447596005 Myelodysplastic/myeloproliferative neoplasm, unclassifiable
-- SNOMED CT 52967002 Myelofibrosis
-- SNOMED CT 702476004 Therapy-related myelodysplastic syndrome
-- SNOMED CT 705061009 Childhood myelodysplastic syndrome
-- SNOMED CT 721304007 Refractory thrombocytopenia
-- SNOMED CT 780817000 Undifferentiated myeloproliferative disease
-- SNOMED CT 871540009 Post-polycythemia vera myelofibrosis
-- SNOMED CT 871541008 Post-essential thrombocythemia myelofibrosis
-- ICD-10-CM D45 Polycythemia vera
-- ICD-10-CM D46.1, D46.20, D46.21, D46.22, D46.A, D46.C, D46.Z (specific myelodysplastic syndromes)
-- ICD-10-CM D46.9 Myelodysplastic syndrome, unspecified
-- ICD-10-CM D47.1 Chronic myeloproliferative disease
-- ICD-10-CM D75.81 Myelofibrosis
+SNOMED CT:
+- 109992005 Polycythemia vera
+- 109993000 Chronic myeloproliferative disorder
+- 1153341001 Myeloproliferative hypereosinophilic syndrome
+- 109995007 Myelodysplastic syndrome
+- 109998009 Myelodysplastic syndrome with ring sideroblasts and single lineage dysplasia
+- 1142195001 Myelodysplasia of single lineage
+- 1142186009 Myelodysplasia of bilineage
+- 1260217004 Myelodysplastic neoplasm with low blasts and SF3B1 mutation
+- 1260268001 Myelodysplastic syndrome with low blasts
+- 1260270005 Hypoplastic myelodysplastic syndrome
+- 1260406003 Myelodysplastic neoplasm with biallelic TP53 inactivation
+- 1264416003 Unclassifiable myelodysplastic syndrome
+- 127066000 Familial polycythemia vera
+- 153421000119100 Polycythemia vera in remission
+- 277589003 Myelodysplastic/myeloproliferative neoplasm with neutrophilia
+- 277597005 Myelodysplastic syndrome with isolated del(5q)
+- 307340003 Monosomy 7 syndrome
+- 307651005 Primary myelofibrosis
+- 398623004 Myelodysplastic syndrome with excess blasts
+- 415283002 Myelodysplastic syndrome with excess blasts-1
+- 415284008 Myelodysplastic syndrome with excess blasts-2
+- 425333006 Myeloproliferative disorder
+- 445738007 Myelodysplastic/myeloproliferative disease
+- 447596005 Myelodysplastic/myeloproliferative neoplasm, unclassifiable
+- 52967002 Myelofibrosis
+- 702476004 Therapy-related myelodysplastic syndrome
+- 705061009 Childhood myelodysplastic syndrome
+- 721304007 Refractory thrombocytopenia
+- 780817000 Undifferentiated myeloproliferative disease
+- 871540009 Post-polycythemia vera myelofibrosis
+- 871541008 Post-essential thrombocythemia myelofibrosis
+
+ICD-10-CM:
+- D45 Polycythemia vera
+- D46.1, D46.20, D46.21, D46.22, D46.A, D46.C, D46.Z (specific myelodysplastic syndromes)
+- D46.9 Myelodysplastic syndrome, unspecified
+- D47.1 Chronic myeloproliferative disease
+- D75.81 Myelofibrosis
 
 The ICD-10-CM codes were answered earlier, also inconsistently: D45 and the specific D46 codes no, but D46.9, D47.1 and D75.81 yes.
 

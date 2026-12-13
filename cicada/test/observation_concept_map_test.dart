@@ -451,10 +451,23 @@ void main() {
     });
 
     // Under 1287742003 Radiotherapy, which replaces CDC's retired 53438000
-    // and is a broad code for 159, so its subtypes wait on
-    // SNOMED-SUBTYPE-REVIEW.tsv (proposed yes, not yet decided).
-    test('brachytherapy waits for its review decision', () {
-      expect(_codes(_snomed, '152198000'), isNot(contains('159')));
+    // and is a broad code for 159, so its subtypes count only as
+    // SNOMED-SUBTYPE-REVIEW.tsv decides them. OpenEvidence 2026-12-12:
+    // brachytherapy yes; intracoronary brachytherapy (in-stent restenosis,
+    // not neoplasm) no.
+    test('brachytherapy is 159 once decided yes', () {
+      expect(_codes(_snomed, '152198000'), contains('159'));
+    });
+
+    test('intracoronary brachytherapy, decided no, is not 159', () {
+      expect(_codes(_snomed, '431667009'), isNot(contains('159')));
+    });
+
+    // Held for a policy question (OpenEvidence 2026-12-12 answered clonal
+    // myeloid neoplasms yes in one part and no in others): a held row has
+    // no decision, so it asserts nothing.
+    test('polycythemia vera, held, is not 258', () {
+      expect(_codes(_snomed, '109992005'), isNot(contains('258')));
     });
 
     // A subtype reached only through a broad CDC code asserts nothing until

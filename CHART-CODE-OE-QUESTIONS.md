@@ -1,74 +1,7 @@
-# 70 QUESTIONS OPEN (0 ICD-10-CM codes in 0 pastes, 3600 SNOMED CT codes in 70 pastes, plus 0 policy questions)
+# 3 QUESTIONS OPEN (0 ICD-10-CM codes in 0 pastes, 0 SNOMED CT codes in 0 pastes, plus 3 policy questions)
 
 Each question is one file in OE-PASTE/, at most 4000 characters: open it, select all, paste it into OpenEvidence. Delete the file once its answers are applied.
 
-- [001-chronic-heart-disease-snomed-ct-part-1-of-16.txt](OE-PASTE/001-chronic-heart-disease-snomed-ct-part-1-of-16.txt) Chronic heart disease (SNOMED CT, part 1 of 16), 3927 characters
-- [002-chronic-heart-disease-snomed-ct-part-2-of-16.txt](OE-PASTE/002-chronic-heart-disease-snomed-ct-part-2-of-16.txt) Chronic heart disease (SNOMED CT, part 2 of 16), 3903 characters
-- [003-chronic-heart-disease-snomed-ct-part-3-of-16.txt](OE-PASTE/003-chronic-heart-disease-snomed-ct-part-3-of-16.txt) Chronic heart disease (SNOMED CT, part 3 of 16), 3883 characters
-- [004-chronic-heart-disease-snomed-ct-part-4-of-16.txt](OE-PASTE/004-chronic-heart-disease-snomed-ct-part-4-of-16.txt) Chronic heart disease (SNOMED CT, part 4 of 16), 3884 characters
-- [005-chronic-heart-disease-snomed-ct-part-5-of-16.txt](OE-PASTE/005-chronic-heart-disease-snomed-ct-part-5-of-16.txt) Chronic heart disease (SNOMED CT, part 5 of 16), 3868 characters
-- [006-chronic-heart-disease-snomed-ct-part-6-of-16.txt](OE-PASTE/006-chronic-heart-disease-snomed-ct-part-6-of-16.txt) Chronic heart disease (SNOMED CT, part 6 of 16), 3841 characters
-- [007-chronic-heart-disease-snomed-ct-part-7-of-16.txt](OE-PASTE/007-chronic-heart-disease-snomed-ct-part-7-of-16.txt) Chronic heart disease (SNOMED CT, part 7 of 16), 3808 characters
-- [008-chronic-heart-disease-snomed-ct-part-8-of-16.txt](OE-PASTE/008-chronic-heart-disease-snomed-ct-part-8-of-16.txt) Chronic heart disease (SNOMED CT, part 8 of 16), 3837 characters
-- [009-chronic-heart-disease-snomed-ct-part-9-of-16.txt](OE-PASTE/009-chronic-heart-disease-snomed-ct-part-9-of-16.txt) Chronic heart disease (SNOMED CT, part 9 of 16), 3857 characters
-- [010-chronic-heart-disease-snomed-ct-part-10-of-16.txt](OE-PASTE/010-chronic-heart-disease-snomed-ct-part-10-of-16.txt) Chronic heart disease (SNOMED CT, part 10 of 16), 3907 characters
-- [011-chronic-heart-disease-snomed-ct-part-11-of-16.txt](OE-PASTE/011-chronic-heart-disease-snomed-ct-part-11-of-16.txt) Chronic heart disease (SNOMED CT, part 11 of 16), 3881 characters
-- [012-chronic-heart-disease-snomed-ct-part-12-of-16.txt](OE-PASTE/012-chronic-heart-disease-snomed-ct-part-12-of-16.txt) Chronic heart disease (SNOMED CT, part 12 of 16), 3826 characters
-- [013-chronic-heart-disease-snomed-ct-part-13-of-16.txt](OE-PASTE/013-chronic-heart-disease-snomed-ct-part-13-of-16.txt) Chronic heart disease (SNOMED CT, part 13 of 16), 3901 characters
-- [014-chronic-heart-disease-snomed-ct-part-14-of-16.txt](OE-PASTE/014-chronic-heart-disease-snomed-ct-part-14-of-16.txt) Chronic heart disease (SNOMED CT, part 14 of 16), 3859 characters
-- [015-chronic-heart-disease-snomed-ct-part-15-of-16.txt](OE-PASTE/015-chronic-heart-disease-snomed-ct-part-15-of-16.txt) Chronic heart disease (SNOMED CT, part 15 of 16), 3953 characters
-- [016-chronic-heart-disease-snomed-ct-part-16-of-16.txt](OE-PASTE/016-chronic-heart-disease-snomed-ct-part-16-of-16.txt) Chronic heart disease (SNOMED CT, part 16 of 16), 3405 characters
-- [017-chronic-lung-disease-snomed-ct-part-1-of-2.txt](OE-PASTE/017-chronic-lung-disease-snomed-ct-part-1-of-2.txt) Chronic lung disease (SNOMED CT, part 1 of 2), 3940 characters
-- [018-chronic-lung-disease-snomed-ct-part-2-of-2.txt](OE-PASTE/018-chronic-lung-disease-snomed-ct-part-2-of-2.txt) Chronic lung disease (SNOMED CT, part 2 of 2), 2987 characters
-- [019-illicit-drug-use-snomed-ct-part-1-of-2.txt](OE-PASTE/019-illicit-drug-use-snomed-ct-part-1-of-2.txt) Illicit drug use (SNOMED CT, part 1 of 2), 3836 characters
-- [020-illicit-drug-use-snomed-ct-part-2-of-2.txt](OE-PASTE/020-illicit-drug-use-snomed-ct-part-2-of-2.txt) Illicit drug use (SNOMED CT, part 2 of 2), 1940 characters
-- [021-adverse-reaction-to-vaccine-component-snomed-ct-part-1-of-2.txt](OE-PASTE/021-adverse-reaction-to-vaccine-component-snomed-ct-part-1-of-2.txt) Adverse reaction to vaccine component (SNOMED CT, part 1 of 2), 3802 characters
-- [022-adverse-reaction-to-vaccine-component-snomed-ct-part-2-of-2.txt](OE-PASTE/022-adverse-reaction-to-vaccine-component-snomed-ct-part-2-of-2.txt) Adverse reaction to vaccine component (SNOMED CT, part 2 of 2), 3142 characters
-- [023-severe-allergic-reaction-after-previous-dose-of-pertussis-snomed-ct.txt](OE-PASTE/023-severe-allergic-reaction-after-previous-dose-of-pertussis-snomed-ct.txt) Severe allergic reaction after previous dose of Pertussis (SNOMED CT), 1399 characters
-- [024-severe-allergic-reaction-after-previous-dose-of-diphtheria-snomed-ct.txt](OE-PASTE/024-severe-allergic-reaction-after-previous-dose-of-diphtheria-snomed-ct.txt) Severe allergic reaction after previous dose of Diphtheria (SNOMED CT), 1466 characters
-- [025-severe-allergic-reaction-after-previous-dose-of-tetanus-snomed-ct.txt](OE-PASTE/025-severe-allergic-reaction-after-previous-dose-of-tetanus-snomed-ct.txt) Severe allergic reaction after previous dose of Tetanus (SNOMED CT), 1454 characters
-- [026-radiation-therapy-snomed-ct-part-1-of-6.txt](OE-PASTE/026-radiation-therapy-snomed-ct-part-1-of-6.txt) Radiation therapy (SNOMED CT, part 1 of 6), 3835 characters
-- [027-radiation-therapy-snomed-ct-part-2-of-6.txt](OE-PASTE/027-radiation-therapy-snomed-ct-part-2-of-6.txt) Radiation therapy (SNOMED CT, part 2 of 6), 3801 characters
-- [028-radiation-therapy-snomed-ct-part-3-of-6.txt](OE-PASTE/028-radiation-therapy-snomed-ct-part-3-of-6.txt) Radiation therapy (SNOMED CT, part 3 of 6), 3802 characters
-- [029-radiation-therapy-snomed-ct-part-4-of-6.txt](OE-PASTE/029-radiation-therapy-snomed-ct-part-4-of-6.txt) Radiation therapy (SNOMED CT, part 4 of 6), 3832 characters
-- [030-radiation-therapy-snomed-ct-part-5-of-6.txt](OE-PASTE/030-radiation-therapy-snomed-ct-part-5-of-6.txt) Radiation therapy (SNOMED CT, part 5 of 6), 3859 characters
-- [031-radiation-therapy-snomed-ct-part-6-of-6.txt](OE-PASTE/031-radiation-therapy-snomed-ct-part-6-of-6.txt) Radiation therapy (SNOMED CT, part 6 of 6), 709 characters
-- [032-chronic-cardiovascular-disease-snomed-ct-part-1-of-8.txt](OE-PASTE/032-chronic-cardiovascular-disease-snomed-ct-part-1-of-8.txt) Chronic cardiovascular disease (SNOMED CT, part 1 of 8), 3909 characters
-- [033-chronic-cardiovascular-disease-snomed-ct-part-2-of-8.txt](OE-PASTE/033-chronic-cardiovascular-disease-snomed-ct-part-2-of-8.txt) Chronic cardiovascular disease (SNOMED CT, part 2 of 8), 3810 characters
-- [034-chronic-cardiovascular-disease-snomed-ct-part-3-of-8.txt](OE-PASTE/034-chronic-cardiovascular-disease-snomed-ct-part-3-of-8.txt) Chronic cardiovascular disease (SNOMED CT, part 3 of 8), 3848 characters
-- [035-chronic-cardiovascular-disease-snomed-ct-part-4-of-8.txt](OE-PASTE/035-chronic-cardiovascular-disease-snomed-ct-part-4-of-8.txt) Chronic cardiovascular disease (SNOMED CT, part 4 of 8), 3874 characters
-- [036-chronic-cardiovascular-disease-snomed-ct-part-5-of-8.txt](OE-PASTE/036-chronic-cardiovascular-disease-snomed-ct-part-5-of-8.txt) Chronic cardiovascular disease (SNOMED CT, part 5 of 8), 3833 characters
-- [037-chronic-cardiovascular-disease-snomed-ct-part-6-of-8.txt](OE-PASTE/037-chronic-cardiovascular-disease-snomed-ct-part-6-of-8.txt) Chronic cardiovascular disease (SNOMED CT, part 6 of 8), 3820 characters
-- [038-chronic-cardiovascular-disease-snomed-ct-part-7-of-8.txt](OE-PASTE/038-chronic-cardiovascular-disease-snomed-ct-part-7-of-8.txt) Chronic cardiovascular disease (SNOMED CT, part 7 of 8), 3909 characters
-- [039-chronic-cardiovascular-disease-snomed-ct-part-8-of-8.txt](OE-PASTE/039-chronic-cardiovascular-disease-snomed-ct-part-8-of-8.txt) Chronic cardiovascular disease (SNOMED CT, part 8 of 8), 3865 characters
-- [040-chronic-hematologic-disorders-snomed-ct-part-1-of-28.txt](OE-PASTE/040-chronic-hematologic-disorders-snomed-ct-part-1-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 1 of 28), 3835 characters
-- [041-chronic-hematologic-disorders-snomed-ct-part-2-of-28.txt](OE-PASTE/041-chronic-hematologic-disorders-snomed-ct-part-2-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 2 of 28), 3845 characters
-- [042-chronic-hematologic-disorders-snomed-ct-part-3-of-28.txt](OE-PASTE/042-chronic-hematologic-disorders-snomed-ct-part-3-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 3 of 28), 3842 characters
-- [043-chronic-hematologic-disorders-snomed-ct-part-4-of-28.txt](OE-PASTE/043-chronic-hematologic-disorders-snomed-ct-part-4-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 4 of 28), 3809 characters
-- [044-chronic-hematologic-disorders-snomed-ct-part-5-of-28.txt](OE-PASTE/044-chronic-hematologic-disorders-snomed-ct-part-5-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 5 of 28), 3825 characters
-- [045-chronic-hematologic-disorders-snomed-ct-part-6-of-28.txt](OE-PASTE/045-chronic-hematologic-disorders-snomed-ct-part-6-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 6 of 28), 3834 characters
-- [046-chronic-hematologic-disorders-snomed-ct-part-7-of-28.txt](OE-PASTE/046-chronic-hematologic-disorders-snomed-ct-part-7-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 7 of 28), 3827 characters
-- [047-chronic-hematologic-disorders-snomed-ct-part-8-of-28.txt](OE-PASTE/047-chronic-hematologic-disorders-snomed-ct-part-8-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 8 of 28), 3800 characters
-- [048-chronic-hematologic-disorders-snomed-ct-part-9-of-28.txt](OE-PASTE/048-chronic-hematologic-disorders-snomed-ct-part-9-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 9 of 28), 3843 characters
-- [049-chronic-hematologic-disorders-snomed-ct-part-10-of-28.txt](OE-PASTE/049-chronic-hematologic-disorders-snomed-ct-part-10-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 10 of 28), 3816 characters
-- [050-chronic-hematologic-disorders-snomed-ct-part-11-of-28.txt](OE-PASTE/050-chronic-hematologic-disorders-snomed-ct-part-11-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 11 of 28), 3814 characters
-- [051-chronic-hematologic-disorders-snomed-ct-part-12-of-28.txt](OE-PASTE/051-chronic-hematologic-disorders-snomed-ct-part-12-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 12 of 28), 3779 characters
-- [052-chronic-hematologic-disorders-snomed-ct-part-13-of-28.txt](OE-PASTE/052-chronic-hematologic-disorders-snomed-ct-part-13-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 13 of 28), 3737 characters
-- [053-chronic-hematologic-disorders-snomed-ct-part-14-of-28.txt](OE-PASTE/053-chronic-hematologic-disorders-snomed-ct-part-14-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 14 of 28), 3760 characters
-- [054-chronic-hematologic-disorders-snomed-ct-part-15-of-28.txt](OE-PASTE/054-chronic-hematologic-disorders-snomed-ct-part-15-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 15 of 28), 3726 characters
-- [055-chronic-hematologic-disorders-snomed-ct-part-16-of-28.txt](OE-PASTE/055-chronic-hematologic-disorders-snomed-ct-part-16-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 16 of 28), 3742 characters
-- [056-chronic-hematologic-disorders-snomed-ct-part-17-of-28.txt](OE-PASTE/056-chronic-hematologic-disorders-snomed-ct-part-17-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 17 of 28), 3781 characters
-- [057-chronic-hematologic-disorders-snomed-ct-part-18-of-28.txt](OE-PASTE/057-chronic-hematologic-disorders-snomed-ct-part-18-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 18 of 28), 3777 characters
-- [058-chronic-hematologic-disorders-snomed-ct-part-19-of-28.txt](OE-PASTE/058-chronic-hematologic-disorders-snomed-ct-part-19-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 19 of 28), 3761 characters
-- [059-chronic-hematologic-disorders-snomed-ct-part-20-of-28.txt](OE-PASTE/059-chronic-hematologic-disorders-snomed-ct-part-20-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 20 of 28), 3716 characters
-- [060-chronic-hematologic-disorders-snomed-ct-part-21-of-28.txt](OE-PASTE/060-chronic-hematologic-disorders-snomed-ct-part-21-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 21 of 28), 3743 characters
-- [061-chronic-hematologic-disorders-snomed-ct-part-22-of-28.txt](OE-PASTE/061-chronic-hematologic-disorders-snomed-ct-part-22-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 22 of 28), 3772 characters
-- [062-chronic-hematologic-disorders-snomed-ct-part-23-of-28.txt](OE-PASTE/062-chronic-hematologic-disorders-snomed-ct-part-23-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 23 of 28), 3789 characters
-- [063-chronic-hematologic-disorders-snomed-ct-part-24-of-28.txt](OE-PASTE/063-chronic-hematologic-disorders-snomed-ct-part-24-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 24 of 28), 3762 characters
-- [064-chronic-hematologic-disorders-snomed-ct-part-25-of-28.txt](OE-PASTE/064-chronic-hematologic-disorders-snomed-ct-part-25-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 25 of 28), 3835 characters
-- [065-chronic-hematologic-disorders-snomed-ct-part-26-of-28.txt](OE-PASTE/065-chronic-hematologic-disorders-snomed-ct-part-26-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 26 of 28), 3823 characters
-- [066-chronic-hematologic-disorders-snomed-ct-part-27-of-28.txt](OE-PASTE/066-chronic-hematologic-disorders-snomed-ct-part-27-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 27 of 28), 3940 characters
-- [067-chronic-hematologic-disorders-snomed-ct-part-28-of-28.txt](OE-PASTE/067-chronic-hematologic-disorders-snomed-ct-part-28-of-28.txt) Chronic hematologic disorders (SNOMED CT, part 28 of 28), 2232 characters
-- [068-transplantation-snomed-ct-part-1-of-3.txt](OE-PASTE/068-transplantation-snomed-ct-part-1-of-3.txt) Transplantation (SNOMED CT, part 1 of 3), 3857 characters
-- [069-transplantation-snomed-ct-part-2-of-3.txt](OE-PASTE/069-transplantation-snomed-ct-part-2-of-3.txt) Transplantation (SNOMED CT, part 2 of 3), 3872 characters
-- [070-transplantation-snomed-ct-part-3-of-3.txt](OE-PASTE/070-transplantation-snomed-ct-part-3-of-3.txt) Transplantation (SNOMED CT, part 3 of 3), 3051 characters
+- [001-muscle-and-nerve-diseases-that-weaken-the-throat-or-breathing-muscles-and-the-rsv-risk-condition-for-them.txt](OE-PASTE/001-muscle-and-nerve-diseases-that-weaken-the-throat-or-breathing-muscles-and-the-rsv-risk-condition-for-them.txt) Muscle and nerve diseases that weaken the throat or breathing muscles, and the RSV risk condition for them, 1830 characters
+- [002-thrombosis-with-thrombocytopenia-after-an-adenovirus-vector-covid-19-vaccine.txt](OE-PASTE/002-thrombosis-with-thrombocytopenia-after-an-adenovirus-vector-covid-19-vaccine.txt) Thrombosis with thrombocytopenia after an adenovirus-vector COVID-19 vaccine, 1109 characters
+- [003-myelodysplastic-syndromes-and-myeloproliferative-neoplasms-and-the-rsv-and-influenza-chronic-hematologic-condition.txt](OE-PASTE/003-myelodysplastic-syndromes-and-myeloproliferative-neoplasms-and-the-rsv-and-influenza-chronic-hematologic-condition.txt) Myelodysplastic syndromes and myeloproliferative neoplasms, and the RSV and influenza "chronic hematologic" condition, 3743 characters
