@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Write OpenEvidence answers into SNOMED-SUBTYPE-REVIEW.tsv.
+
+WHY. The review sheet's 'decision (yes/no)' and 'decided by' columns are the
+ruling record: write_snomed_closure.py keeps a broad-code route only when the
+decision is 'yes', and write_oe_code_questions.py stops asking once 'decided
+by' starts with 'OpenEvidence'. Answers come back from OpenEvidence one paste
+at a time; each batch is transcribed into a TSV under
+cicada_generator/lib/crosswalk/oe_answers/ (columns: observation, snomed,
+decision, decided by) and applied here, so the sheet can be rebuilt from the
+committed inputs.
+
+Checks, each of which stops before anything is written:
+- every answer's (observation, snomed) is a row on the sheet;
+- no key is answered twice in the inputs;
+- decision is 'yes' or 'no' and 'decided by' starts with 'OpenEvidence ';
+- a row already decided is left alone only if it carries the same decision
+  and 'decided by'; a different earlier decision stops the run.
+
+After applying, rerun cicada_generator/tool/rebuild_observation_map.sh. That
+also rebuilds OE-PASTE/, renumbering the files still open, so run it only
+when no paste batch is in progress.
+
+Usage: apply_oe_answers.py <SNOMED-SUBTYPE-REVIEW.tsv> <answers.tsv>...
+"""
+import csv
+import sys
+
+DECISION = 'decision (yes/no)'
+DECIDED_BY = 'decided by'
+
+
+def main(sheet_path, answer_paths):
+    with open(sheet_path, encoding='utf-8', newline='') as f:
+        reader = csv.DictReader(f, delimiter='\t')
+        header = reader.fieldnames
+        rows = list(reader)
+    by_key = {(r['observation'], r['snomed']): r for r in rows}
+    if len(by_key) != len(rows):
+        raise SystemExit('sheet has duplicate (observation, snomed) keys')
+
+    answers = {}
+    for path in answer_paths:
+        with open(path, encoding='utf-8', newline='') as f:
+            for a in csv.DictReader(f, delimiter='\t'):
+                key = (a['observation'].strip(), a['snomed'].strip())
+                decision = a['decision'].strip()
+                decided_by = a['decided by'].strip()
+                if key in answers:
+                    raise SystemExit(f'{path}: {key} answered twice')
+                if key not in by_key:
+                    raise SystemExit(f'{path}: {key} is not on the sheet')
+                if decision not in ('yes', 'no'):
+                    raise SystemExit(f'{path}: {key} decision {decision!r}')
+                if not decided_by.startswith('OpenEvidence '):
+                    raise SystemExit(f'{path}: {key} decided by {decided_by!r}')
+                answers[key] = (decision, decided_by)
+
+    changed = same = 0
+    for key, (decision, decided_by) in answers.items():
+        r = by_key[key]
+        old = (r[DECISION].strip(), r[DECIDED_BY].strip())
+        if old == (decision, decided_by):
+            same += 1
+            continue
+        if old[0]:
+            raise SystemExit(f'{key} already decided {old}; answer says {decision}')
+        r[DECISION], r[DECIDED_BY] = decision, decided_by
+        changed += 1
+
+    with open(sheet_path, 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=header, delimiter='\t')
+        w.writeheader()
+        w.writerows(rows)
+    yes = sum(1 for d, _ in answers.values() if d == 'yes')
+    print(f'{len(answers)} answers ({yes} yes, {len(answers) - yes} no): '
+          f'{changed} written, {same} already there', flush=True)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) < 3:
+        raise SystemExit(__doc__)
+    main(sys.argv[1], sys.argv[2:])
