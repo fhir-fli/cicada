@@ -1,0 +1,56 @@
+observation	snomed	decision	decided by
+269	11173001	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	28372008	yes	OpenEvidence 2026-12-12: allogeneic transplant of unspecified organ or cells; missing an immunosuppressed recipient is the costlier error
+269	50053001	yes	OpenEvidence 2026-12-12: allogeneic transplant of unspecified organ or cells; missing an immunosuppressed recipient is the costlier error
+269	50223000	yes	OpenEvidence 2026-12-12: allogeneic transplant of unspecified organ or cells; missing an immunosuppressed recipient is the costlier error
+269	53959004	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	58844008	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	86403000	yes	OpenEvidence 2026-12-12: allogeneic transplant of unspecified organ or cells; missing an immunosuppressed recipient is the costlier error
+269	91321000	yes	OpenEvidence 2026-12-12: allogeneic transplant of unspecified organ or cells; missing an immunosuppressed recipient is the costlier error
+269	112891005	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	175899003	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	180000003	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	345797001	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	405768001	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	53088000	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	62399001	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	62511003	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	1172516002	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	1269349006	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	174241000112100	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	234332000	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	234334004	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	234335003	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	234336002	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	23719005	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	278257006	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	425563003	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	425843001	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	426425001	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	427423003	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	427615008	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	442557006	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	445757003	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	446253009	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	58390007	yes	OpenEvidence 2026-12-12: hematopoietic stem cell transplant from any source, autologous included
+269	119911006	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	120065003	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	120094005	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	120095006	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	120110004	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	120127007	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	120131001	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	1222623009	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	1230281003	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	1304064008	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	1413003	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	145131000146103	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	173278008	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	173279000	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	24670001	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	38487005	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	38948000	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	40073002	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	40464001	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	42101009	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression
+269	426926007	no	OpenEvidence 2026-12-12: bypass conduit, processed xenograft, autograft of organ or tissue, or corneal, ocular or other tissue graft; no immunosuppression

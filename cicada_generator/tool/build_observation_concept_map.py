@@ -229,9 +229,10 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
                     {'property': prop, 'system': result_system, 'value': result_code,
                      'display': result_display})
 
-    # 4. RxNorm and CPT.
-    for key in ('rxnorm', 'cpt'):
-        for obs, rows in policy[key].items():
+    # 4. RxNorm, CPT, and SNOMED codes a ruling adds to an observation CDC
+    # gives no code that reaches them (policy 'snomed').
+    for key in ('rxnorm', 'cpt', 'snomed'):
+        for obs, rows in policy.get(key, {}).items():
             if obs.startswith('_'):
                 continue
             for row in rows:

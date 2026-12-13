@@ -161,7 +161,23 @@
     "269|Z94.82": "OpenEvidence 2026-10-21: a named solid-organ transplant code is solid organ transplantation and Transplantation; islet recipients coded Z94.83 count (CDC immunocompromised guidance)",
     "269|Z94.83": "OpenEvidence 2026-10-21: a named solid-organ transplant code is solid organ transplantation and Transplantation; islet recipients coded Z94.83 count (CDC immunocompromised guidance)",
     "269|Z94.84": "OpenEvidence 2026-10-21: a hematopoietic (bone marrow or stem cell) transplant code is HSCT and Transplantation; HSCT revaccination covers autologous and allogeneic",
-    "148|D82.1": "OpenEvidence 2026-10-21: CDC names most DiGeorge syndrome as a partial T-lymphocyte defect; a complete defect needs immunologic evidence the code does not carry"
+    "148|D82.1": "OpenEvidence 2026-10-21: CDC names most DiGeorge syndrome as a partial T-lymphocyte defect; a complete defect needs immunologic evidence the code does not carry",
+    "260|G12.21": "OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself",
+    "260|G71.00": "OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself",
+    "260|G71.01": "OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself",
+    "260|G71.02": "OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself",
+    "260|G71.031": "OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself",
+    "260|G71.032": "OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself",
+    "260|G71.033": "OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself",
+    "260|G71.0340": "OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself",
+    "260|G71.0341": "OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself",
+    "260|G71.0342": "OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself",
+    "260|G71.0349": "OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself",
+    "260|G71.035": "OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself",
+    "260|G71.036": "OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself",
+    "260|G71.038": "OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself",
+    "260|G71.039": "OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself",
+    "260|G71.09": "OpenEvidence 2026-12-12 (policy question): CDC defines 260 by what the disease does and names amyotrophic lateral sclerosis and muscular dystrophy as examples with no qualifier (only stroke needs impaired airway clearance shown), so either diagnosis counts by itself"
   },
   "retired_snomed": {
     "_comment": "Decisions for CDC SNOMED codes SNOMED CT has retired (cicada_generator/results/inactive_snomed.tsv), read by tool/snomed_history.py. A REPLACED BY or SAME AS association to an active concept is used without an entry here; every other retired code must be decided here or the build stops. 'use' lists the current codes that take the retired code's place (each graded as the code it replaces); [] means nothing replaces it. Key 'code' or 'code|observation'. Candidates are SNOMED's own historical associations (results/snomed_history.tsv, Ontoserver 2026-11-30 release; UMLS 2025AB MRREL). Proposed by Claude 2026-11-29; the unsure one is an OpenEvidence question in oe_policy_questions.md.",
@@ -233,6 +249,21 @@
       ["38100", "Splenectomy; total (separate procedure)", "wider"],
       ["38102", "Splenectomy; total, en bloc for extensive disease, in conjunction with other procedure (List in addition to code for primary procedure)", "wider"],
       ["38120", "Laparoscopy, surgical, splenectomy", "wider"]
+    ]
+  },
+  "snomed": {
+    "_comment": "SNOMED CT codes a ruling adds to an observation no CDC code reaches; rows are [code, display, equivalence], and subtypes follow through the SNOMED closure. 260 (OpenEvidence 2026-12-12): CDC lists only the consequence codes 350586651000119105 and 67750007; amyotrophic lateral sclerosis and muscular dystrophy count by themselves, and four bulbar or respiratory neuromuscular diseases were ruled yes code by code (distal hereditary motor neuropathy type 7 the least certain). 209 (OpenEvidence 2026-12-12): CDC lists no SNOMED code; TTS after an adenovirus-vector COVID-19 vaccine is the condition itself, and VITT counts as one unconditional rule: it names no vaccine, but nearly always follows Ad26.COV2.S or ChAdOx1, and the only recommendation affected is avoiding an adenovirus-vector COVID-19 vaccine.",
+    "209": [
+      ["1340018008", "TTS (thrombosis with thrombocytopenia syndrome) following non-replicating adenovirus vector COVID-19 vaccination", "equivalent"],
+      ["1156746003", "VITT - vaccine-induced immune thrombotic thrombocytopenia", "wider"]
+    ],
+    "260": [
+      ["86044005", "Amyotrophic lateral sclerosis", "wider"],
+      ["73297009", "Muscular dystrophy", "wider"],
+      ["77097004", "Oculopharyngeal muscular dystrophy", "wider"],
+      ["763829004", "Oculopharyngodistal myopathy", "wider"],
+      ["702383005", "Distal myopathy 2", "wider"],
+      ["771081007", "Distal hereditary motor neuropathy type 7", "wider"]
     ]
   }
 }

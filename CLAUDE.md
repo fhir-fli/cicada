@@ -231,12 +231,22 @@ test cases send CDSi observation codes directly and never reach this path**;
     Q93.82 Williams are no.
   - 258 is non-malignant chronic blood disease only. Every C code, D45, D46.x, D47.4,
     D47.Z1/Z2/Z9 (neoplasms; they still reach 178/180/181/198) and D50.1 are no.
+    **Reversed in part 2026-12-12** (OpenEvidence policy question): clonal myeloid
+    neoplasms (polycythemia vera D45, myelodysplastic D46.x, myeloproliferative D47.1,
+    myelofibrosis D75.81, and their SNOMED codes) are 258; CDC does not name them as
+    immunocompromising regardless of treatment, so a no left untreated patients under no
+    risk condition. Chronic myeloid leukemias, C94.6 and D47.4 stay no pending a follow-up.
   - 102 chronic arterial and aortic rows under 254 were answered yes in one section and no
     in another (that one used the pneumococcal "chronic heart disease" wording; 254 is RSV
     50-74 only). The policy answer, same day: 254 is cardiac plus chronic arterial and
     aortic disease (ACIP adult schedule addendum 2025-07-02 excludes only isolated
     hypertension), so 101 are yes; I77.4 celiac artery compression is no. 016 stays
     heart-only.
+- OpenEvidence 2026-12-12: 260 counts amyotrophic lateral sclerosis and muscular
+  dystrophy by themselves (CDC names both with no qualifier) plus four bulbar
+  neuromuscular diseases; 209 counts TTS after adenovirus-vector COVID-19 vaccine and
+  VITT. CDC lists no code reaching these, so they live in the policy's `snomed` section
+  and, for ICD-10-CM, `added_icd10cm`.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,
