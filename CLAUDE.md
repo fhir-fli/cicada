@@ -200,6 +200,11 @@ test cases send CDSi observation codes directly and never reach this path**;
 - Unconfirmed, provisional and differential Conditions count (Grey, 2026-10-18); only
   refuted and entered-in-error are dropped. Only completed Immunizations and Procedures count.
 - A completed total splenectomy (CPT 38100, 38102, 38120) asserts 160 (Grey, 2026-10-18).
+- Race (2026-12-13): the Patient's US Core race extension (ombCategory and detailed) goes
+  through the map. CDCREC 1002-5 and the 1,174 codes under it (UMLS CDCREC hierarchy) assert
+  245, used only by the RSV risk under-20-months series. CDC's SNOMED 413490006 is retired with
+  no successor. Grey: race is acceptable only because this adds a dose; any other race rule
+  goes to him first.
 - Cicada handles PHI and **stores none** (Grey, 2026-10-18).
 - The review sheet's unsure rows were answered by OpenEvidence on 2026-10-19 ("decided by"
   says so on each row). Rulings from that pass:

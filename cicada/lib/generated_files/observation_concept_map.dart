@@ -51,6 +51,3533 @@ observationConceptMap = {
       ObservationMapTarget('003', 'equivalent'),
     ],
   },
+  'urn:oid:2.16.840.1.113883.6.238': {
+    '1002-5': [
+      ObservationMapTarget('245', 'equivalent'),
+    ],
+    '1004-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1006-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1008-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1010-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1013-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1014-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1015-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1016-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1017-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1018-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1019-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1021-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1022-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1023-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1024-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1026-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1028-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1033-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1035-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1037-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1041-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1042-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1044-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1045-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1046-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1047-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1048-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1049-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1050-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1051-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1054-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1055-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1056-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1057-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1060-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1061-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1062-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1063-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1064-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1065-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1066-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1069-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1070-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1071-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1072-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1073-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1074-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1076-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1078-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1080-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1082-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1083-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1084-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1086-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1088-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1089-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1090-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1092-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1093-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1095-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1096-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1097-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1100-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1102-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1103-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1104-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1106-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1109-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1112-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1114-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1115-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1116-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1117-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1118-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1119-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1120-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1121-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1123-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1124-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1125-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1126-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1128-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1129-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1130-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1132-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1133-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1134-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1135-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1136-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1137-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1138-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1139-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1141-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1142-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1143-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1144-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1145-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1146-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1147-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1148-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1153-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1155-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1156-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1157-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1158-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1159-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1160-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1162-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1163-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1165-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1167-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1169-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1171-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1173-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1178-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1180-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1182-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1184-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1186-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1187-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1189-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1191-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1193-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1194-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1196-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1197-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1198-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1199-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1200-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1201-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1202-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1203-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1204-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1205-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1207-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1209-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1211-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1212-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1217-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1219-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1220-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1222-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1223-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1224-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1225-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1226-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1227-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1228-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1229-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1230-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1231-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1234-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1236-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1237-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1238-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1239-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1240-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1241-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1242-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1243-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1244-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1245-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1246-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1247-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1248-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1250-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1252-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1254-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1256-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1258-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1260-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1262-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1264-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1267-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1269-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1271-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1272-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1273-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1275-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1277-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1279-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1281-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1282-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1283-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1285-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1286-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1287-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1288-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1289-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1292-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1293-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1294-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1295-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1297-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1299-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1301-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1303-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1305-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1306-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1307-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1309-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1310-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1312-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1313-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1314-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1315-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1319-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1321-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1323-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1326-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1327-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1328-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1329-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1331-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1332-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1333-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1334-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1335-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1336-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1337-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1338-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1340-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1342-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1344-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1345-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1346-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1348-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1350-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1352-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1354-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1356-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1358-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1359-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1360-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1361-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1363-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1365-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1366-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1368-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1370-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1372-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1374-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1376-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1378-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1380-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1387-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1389-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1392-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1393-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1394-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1395-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1396-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1397-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1398-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1399-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1400-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1403-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1405-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1407-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1409-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1411-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1414-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1416-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1417-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1418-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1419-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1420-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1421-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1422-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1423-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1424-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1425-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1426-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1427-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1428-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1429-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1430-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1431-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1432-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1433-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1434-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1435-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1436-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1437-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1439-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1441-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1442-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1443-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1445-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1446-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1448-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1453-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1454-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1456-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1458-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1460-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1462-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1464-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1465-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1466-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1467-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1468-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1469-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1470-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1471-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1472-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1474-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1475-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1476-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1478-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1479-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1481-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1482-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1483-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1484-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1487-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1489-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1490-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1492-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1494-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1495-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1497-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1498-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1499-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1500-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1501-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1502-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1503-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1506-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1507-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1508-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1509-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1510-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1511-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1512-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1514-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1515-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1516-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1518-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1519-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1520-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1521-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1522-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1523-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1524-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1526-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1527-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1528-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1529-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1530-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1531-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1532-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1533-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1534-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1535-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1537-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1538-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1539-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1541-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1543-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1545-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1547-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1549-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1551-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1552-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1553-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1554-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1556-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1558-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1560-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1562-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1566-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1571-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1573-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1574-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1576-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1578-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1579-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1580-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1582-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1584-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1586-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1588-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1590-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1594-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1598-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1599-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1600-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1602-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1603-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1604-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1605-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1607-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1609-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1611-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1613-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1615-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1618-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1619-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1620-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1624-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1625-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1626-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1627-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1629-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1632-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1633-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1634-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1636-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1637-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1639-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1640-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1641-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1643-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1645-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1649-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1651-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1654-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1659-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1661-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1663-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1665-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1667-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1668-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1670-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1672-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1675-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1677-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1679-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1680-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1681-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1683-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1685-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1692-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1694-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1696-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1697-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1698-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1700-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1702-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1707-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1709-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1711-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1715-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1717-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1718-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1719-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1720-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1722-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1726-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1727-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1728-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1729-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1731-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1732-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1733-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1735-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1737-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1739-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1740-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1741-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1742-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1743-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1744-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1745-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1747-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1748-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1749-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1750-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1751-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1752-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1753-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1754-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1755-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1757-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1758-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1759-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1760-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1761-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1762-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1763-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1764-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1765-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1766-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1767-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1768-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1769-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1770-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1771-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1772-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1773-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1774-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1775-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1776-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1777-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1778-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1779-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1780-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1781-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1782-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1783-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1784-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1785-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1786-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1787-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1788-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1789-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1790-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1791-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1792-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1793-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1794-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1795-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1796-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1797-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1798-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1799-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1801-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1802-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1803-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1804-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1805-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1806-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1807-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1808-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1809-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1811-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1814-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1816-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1817-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1818-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1819-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1820-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1821-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1822-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1823-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1824-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1825-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1826-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1827-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1828-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1829-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1830-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1831-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1832-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1833-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1834-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1835-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1837-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1838-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1840-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1842-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1845-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1848-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1849-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1850-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1851-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1852-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1853-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1854-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1856-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1857-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1858-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1860-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1862-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1863-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1864-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1865-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1866-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1867-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1868-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1871-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1872-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1873-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1874-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1875-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1876-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1877-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1878-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1879-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1880-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1881-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1882-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1883-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1884-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1885-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1886-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1889-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1892-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1893-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1894-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1896-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1897-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1898-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1899-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1900-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1901-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1902-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1903-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1904-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1905-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1906-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1907-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1908-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1909-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1910-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1911-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1912-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1913-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1914-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1915-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1916-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1918-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1919-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1920-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1921-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1922-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1923-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1924-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1925-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1926-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1927-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1928-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1929-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1930-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1931-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1932-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1933-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1934-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1935-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1936-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1937-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1938-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1939-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1940-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1941-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1942-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1943-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1944-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1945-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1946-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1947-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1948-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1949-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1950-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1951-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1952-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1953-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1954-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1955-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1956-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1957-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1958-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1959-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1960-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1961-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1962-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1963-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1964-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1966-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1969-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1970-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1972-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1973-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1974-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1975-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1976-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1977-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1978-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1979-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1980-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1981-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1982-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1984-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1985-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1986-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1987-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1988-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1990-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1992-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1993-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1994-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1995-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1996-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1997-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1998-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '1999-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2000-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2002-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2007-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2008-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2011-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2012-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2013-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2014-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2015-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2016-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2017-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2018-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2020-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2021-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2022-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2024-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '2026-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3012-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3015-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3024-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3025-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3034-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3035-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3036-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3038-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3039-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3041-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3044-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3049-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3051-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3053-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3055-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3059-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3060-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3069-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3070-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3071-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3074-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3075-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3076-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3079-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3080-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3081-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3085-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3086-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3088-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3092-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3095-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3101-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3109-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3124-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3127-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3132-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3134-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3135-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3136-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3141-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3145-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3152-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3155-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3159-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3162-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3169-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3170-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3173-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3174-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3177-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3179-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3180-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3182-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3183-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3184-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3187-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3189-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3195-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3196-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3197-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3204-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3209-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3211-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3222-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3224-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3228-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3234-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3235-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3236-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3237-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3250-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3252-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3254-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3257-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3267-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3273-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3277-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3280-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3284-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3285-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3289-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3294-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3305-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3309-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3317-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3319-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3321-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3329-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3337-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3338-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3339-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3340-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3341-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3344-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3345-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3356-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3357-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3359-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3360-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3365-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3366-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3368-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3371-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3373-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3375-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3378-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3379-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3383-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3385-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3387-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3392-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3396-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3422-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3423-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3427-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3432-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3433-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3436-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3437-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3444-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3446-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3454-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3460-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3461-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3463-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3464-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3469-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3471-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3472-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3479-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3481-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3482-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3490-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3499-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3503-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3516-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3519-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3523-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3525-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3530-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3535-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3536-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3540-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3541-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3543-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3553-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3560-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3561-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3565-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3570-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3572-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3583-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3584-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3590-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3594-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3601-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3611-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3628-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3704-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3710-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3711-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3720-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3735-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3741-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3743-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3745-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3746-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3751-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3753-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3757-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3785-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3788-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3809-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3823-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3826-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3838-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3861-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3885-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3889-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3891-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3892-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3893-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3894-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3895-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3896-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3897-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3898-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3899-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3900-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3901-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3902-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3903-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3904-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3905-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3906-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3907-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3908-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3909-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3910-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3911-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3912-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3913-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3914-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3915-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3916-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3917-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3918-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3919-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3920-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3921-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3922-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3923-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3924-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3925-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3926-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3927-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3928-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3929-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3930-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3931-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3932-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3933-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3934-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3935-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3936-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3937-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3938-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3939-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3940-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3941-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3942-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3943-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3944-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3945-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3946-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3947-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3948-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3949-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3951-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3952-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3953-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3954-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3955-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3956-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3957-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3958-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3959-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3960-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3961-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3962-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3963-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3964-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3965-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3966-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3967-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3968-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3969-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3970-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3971-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3972-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3973-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3974-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3975-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3976-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3977-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3978-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3979-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3980-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3981-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3982-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3983-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3984-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3985-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3986-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3987-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3988-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3989-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3990-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3991-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3992-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3993-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3994-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3995-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3996-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3997-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3998-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '3999-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4000-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4001-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4002-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4003-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4004-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4005-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4006-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4007-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4008-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4009-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4010-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4011-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4012-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4013-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4014-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4015-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4016-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4017-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4018-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4019-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4020-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4021-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4022-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4023-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4024-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4025-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4026-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4027-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4028-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4029-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4030-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4031-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4032-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4033-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4034-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4035-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4036-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4037-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4038-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4039-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4040-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4041-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4042-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4043-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4044-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4045-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4046-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4047-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4048-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4049-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4050-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4051-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4052-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4053-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4054-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4055-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4056-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4057-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4058-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4059-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4060-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4061-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4062-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4063-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4064-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4065-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4066-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4067-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4068-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4069-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4070-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4071-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4072-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4073-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4074-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4075-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4076-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4077-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4078-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4079-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4080-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4081-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4082-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4083-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4084-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4085-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4087-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4088-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4089-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4090-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4091-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4092-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4093-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4094-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4095-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4096-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4097-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4098-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4099-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4100-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4101-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4102-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4103-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4104-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4105-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4106-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4107-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4108-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4109-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4110-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4111-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4112-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4113-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4114-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4115-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4116-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4117-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4118-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4119-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4120-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4121-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4122-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4123-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4124-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4125-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4126-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4127-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4128-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4129-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4130-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4131-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4132-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4133-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4134-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4135-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4136-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4137-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4138-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4139-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4140-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4141-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4142-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4143-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4144-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4145-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4146-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4148-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4150-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4151-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4152-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4153-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4154-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4155-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4156-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4157-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4158-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4159-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4160-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4161-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4162-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4163-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4164-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4165-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4166-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4167-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4168-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4169-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4170-7': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4171-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4172-3': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4173-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4174-9': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4175-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4176-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4177-2': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4178-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4179-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4180-6': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4181-4': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4183-0': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4184-8': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4185-5': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+    '4187-1': [
+      ObservationMapTarget('245', 'wider'),
+    ],
+  },
   'http://www.ama-assn.org/go/cpt': {
     '38100': [
       ObservationMapTarget('160', 'wider'),
