@@ -59,11 +59,12 @@ Map<String, Map<String, List<ObservationMapTarget>>> get _activeMap =>
 typedef ObservationVerdict =
     ({VaxObservation observation, AllergyAssertion assertion});
 
-/// Whether [concept] carries a CDSi observation code directly. CDC's test
-/// cases do, and a direct code asserts its observation as stated: the
-/// allergy severity rules apply to chart codes the map reaches, not to a
-/// record that names the CDSi observation itself.
-bool _isDirectCdsiCode(CodeableConcept? concept) =>
+/// Whether [concept] carries a CDSi observation code directly. A direct code
+/// asserts its observation as stated: the allergy severity rules apply to
+/// chart codes the map reaches, not to a record that names the CDSi
+/// observation itself (some of CDC's test cases send one, for observations
+/// CDC lists no code for).
+bool isDirectCdsiCode(CodeableConcept? concept) =>
     (concept?.coding ?? const <Coding>[]).any(
       (c) => _cdsiSystemUris.contains(c.system?.toString()) && c.code != null,
     );
@@ -77,7 +78,7 @@ List<ObservationVerdict> conditionObservationVerdicts(
   VaxDate birthdate,
 ) {
   final period = periodOfCondition(condition, birthdate);
-  final direct = _isDirectCdsiCode(condition.code);
+  final direct = isDirectCdsiCode(condition.code);
   return [
     for (final obs in _matchCodingsToObservations(condition.code?.coding))
       (
@@ -136,7 +137,7 @@ List<ObservationVerdict> allergyObservationVerdicts(
   }
 
   for (final concept in recordCodes) {
-    final direct = _isDirectCdsiCode(concept);
+    final direct = isDirectCdsiCode(concept);
     for (final obs in _matchCodingsToObservations(concept.coding)) {
       record(
         obs,

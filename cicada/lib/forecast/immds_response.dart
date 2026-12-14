@@ -273,8 +273,9 @@ List<OperationOutcomeIssue> _allergyToVerifyIssues(ForecastResult result) {
       if (o.observationCode != null)
         o.observationCode!: o.observationTitle ?? '',
   };
-  final entries = result.patient.observationsToVerify.entries.toList()
-    ..sort((a, b) => a.key.compareTo(b.key));
+  final entries =
+      result.patient.observationsToVerify.entries.toList()
+        ..sort((a, b) => a.key.compareTo(b.key));
   return <OperationOutcomeIssue>[
     for (final entry in entries)
       for (final source in entry.value)
@@ -323,8 +324,7 @@ List<SupportingResource> _allergiesToVerify(
     }
   }
   final refs = <SupportingResource>{
-    for (final code in codes)
-      ...?patient.observationsToVerify[code],
+    for (final code in codes) ...?patient.observationsToVerify[code],
   };
   return refs.toList()..sort(
     (a, b) =>

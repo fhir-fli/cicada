@@ -9631,6 +9631,9 @@ const Set<String> nonSevereAllergyObservations = <String>{
 /// only with a severe reaction; otherwise nothing.
 const Set<String> aminoglycosideClassCodes = <String>{
   'http://snomed.info/sct|14443002',
+  'http://snomed.info/sct|292921008',
+  'http://snomed.info/sct|294462007',
+  'http://snomed.info/sct|324116004',
   'http://snomed.info/sct|763805006',
   'http://snomed.info/sct|770387008',
 };

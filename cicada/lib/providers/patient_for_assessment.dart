@@ -421,14 +421,26 @@ class PatientForAssessment extends _$PatientForAssessment {
           (
             observation:
                 pair.period == null ? obs : obs.copyWith(period: pair.period),
-            assertion: codedRecordAssertion(
-              pair.code,
-              obs.observationCode ?? '',
-            ),
+            // A CDSi observation code sent directly is met as stated.
+            assertion:
+                isDirectCdsiCode(pair.code)
+                    ? AllergyAssertion.met
+                    : codedRecordAssertion(
+                      pair.code,
+                      obs.observationCode ?? '',
+                    ),
           ),
           pair.reference,
           pair.code,
         );
+      }
+    }
+
+    // A record left to verify is not reported once another record met the
+    // same observation: the observation holds either way.
+    for (final code in observationsToVerify.keys.toList()) {
+      if (observations.any((o) => o.observationCode == code)) {
+        observationsToVerify.remove(code);
       }
     }
 

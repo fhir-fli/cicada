@@ -73,16 +73,15 @@ class _Reactions {
 
   /// Every recorded reaction is one of [set]; false when none is recorded.
   bool allIn(Set<String> set) =>
-      manifestations.isNotEmpty &&
-      manifestations.every((m) => _anyIn(m, set));
+      manifestations.isNotEmpty && manifestations.every((m) => _anyIn(m, set));
 
   /// Every recorded reaction is delayed-type, immune-complex, dose toxicity,
   /// vasovagal or otherwise non-allergic: these override criticality high and
   /// severity severe.
-  bool get allOverride => manifestations.isNotEmpty &&
+  bool get allOverride =>
+      manifestations.isNotEmpty &&
       manifestations.every(
-        (m) =>
-            _anyIn(m, overrideReactions) || _anyIn(m, nonAllergicReactions),
+        (m) => _anyIn(m, overrideReactions) || _anyIn(m, nonAllergicReactions),
       );
 }
 
@@ -122,7 +121,10 @@ AllergyAssertion allergyRecordAssertion(
       observationCode == '101' ? eggNonAllergicReactions : nonAllergicReactions;
   if (reactions.allIn(nonAllergic)) {
     // The recorder asserted allergy, and manifestation fields are often
-    // incomplete, so an allergy-typed record goes to verification.
+    // incomplete, so an allergy-typed record goes to verification
+    // (OpenEvidence 2026-12-13, second answer, section 4). A record with no
+    // type is treated the same until OpenEvidence answers the open question
+    // in oe_policy_questions.md.
     return reactions.intolerance
         ? AllergyAssertion.notMet
         : AllergyAssertion.verify;
@@ -158,7 +160,13 @@ Map<String, AllergyAssertion> aminoglycosideAssertions(
   );
   final reactions = _Reactions(allergy);
   final codeSevere = recordCodes.any((c) => _anyIn(c, severeAloneReactions));
-  if (_severeAssertion(reactions, codeSevere) != AllergyAssertion.met) {
+  // "Only with anaphylaxis or a severe reaction": a reaction, not
+  // criticality, which is a forward-looking estimate (OpenEvidence
+  // 2026-12-13, first answer, section 4).
+  final severeReaction =
+      codeSevere || reactions.severeAllergic || reactions.anySevere;
+  if (!severeReaction ||
+      _severeAssertion(reactions, codeSevere) != AllergyAssertion.met) {
     return const <String, AllergyAssertion>{};
   }
   return <String, AllergyAssertion>{

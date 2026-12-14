@@ -586,7 +586,10 @@
       "snomed": [
         ["14443002", "Substance with aminoglycoside structure and antibacterial mechanism of action"],
         ["763805006", "Aminoglycoside"],
-        ["770387008", "Medicinal product containing aminoglycoside and acting as antibacterial agent"]
+        ["770387008", "Medicinal product containing aminoglycoside and acting as antibacterial agent"],
+        ["324116004", "Product containing aminoglycoside"],
+        ["294462007", "Allergy to aminoglycoside"],
+        ["292921008", "Aminoglycosides adverse reaction"]
       ]
     },
     "other_aminoglycosides": {

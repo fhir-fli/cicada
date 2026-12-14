@@ -221,6 +221,20 @@ void main() {
         expect(_verdict(a, obs), isNull, reason: obs);
       }
     });
+    test('Allergy to aminoglycoside (finding) with anaphylaxis meets 106, '
+        '107 and 108', () {
+      final a = _allergy(_sct, '294462007', reactions: [_anaphylaxis]);
+      for (final obs in ['106', '107', '108']) {
+        expect(_verdict(a, obs), AllergyAssertion.met, reason: obs);
+      }
+    });
+    test('a class record with only criticality high reaches nothing: the '
+        'ruling asks for a reaction', () {
+      final a = _allergy(_sct, '14443002', criticality: 'high');
+      for (final obs in ['106', '107', '108']) {
+        expect(_verdict(a, obs), isNull, reason: obs);
+      }
+    });
     test('tobramycin with anaphylaxis flags 106 and 107, not 108', () {
       final a = _allergy(_rx, '10627', reactions: [_anaphylaxis]);
       expect(_verdict(a, '106'), AllergyAssertion.verify);
@@ -317,6 +331,53 @@ void main() {
       final json = buildImmdsResponse(result).toJson().toString();
       expect(json, contains('allergy-to-verify'));
       expect(json, contains('AllergyIntolerance/neo'));
+    });
+
+    test('an Observation carrying CDSi 107 directly contraindicates MMR', () {
+      final params = request(neomycin(anaphylaxis: true)).toJson();
+      (params['parameter'] as List).removeLast();
+      (params['parameter'] as List).add({
+        'name': 'observation',
+        'resource': {
+          'resourceType': 'Observation',
+          'id': 'o1',
+          'status': 'final',
+          'code': {
+            'coding': [
+              {
+                'system':
+                    'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes',
+                'code': '107',
+              },
+            ],
+          },
+          'subject': {'reference': 'Patient/p1'},
+        },
+      });
+      final result = evaluateForForecast(Parameters.fromJson(params));
+      expect(
+        mmr(result).every((f) => f.status == SeriesStatus.contraindicated),
+        isTrue,
+      );
+      final json = buildImmdsResponse(result).toJson().toString();
+      expect(json, isNot(contains('allergy-to-verify')));
+    });
+
+    test('an unqualified neomycin allergy is not reported when another '
+        'record already meets 107', () {
+      final params = request(neomycin(anaphylaxis: true)).toJson();
+      (params['parameter'] as List).add({
+        'name': 'allergy',
+        'resource': _allergy(_rx, '7299', id: 'neo2').toJson(),
+      });
+      final result = evaluateForForecast(Parameters.fromJson(params));
+      expect(
+        mmr(result).every((f) => f.status == SeriesStatus.contraindicated),
+        isTrue,
+      );
+      final json = buildImmdsResponse(result).toJson().toString();
+      expect(json, isNot(contains('allergy-to-verify')));
+      expect(json, isNot(contains('AllergyIntolerance/neo2')));
     });
 
     test('a neomycin allergy with anaphylaxis contraindicates MMR', () {
