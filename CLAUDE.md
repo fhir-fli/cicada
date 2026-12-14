@@ -299,6 +299,12 @@ test cases send CDSi observation codes directly and never reach this path**;
   own codes, not CDSi codes, so `test_case_generator.dart` gives a severe-tier case's
   AllergyIntolerance the reaction the case asserts (anaphylaxis, severity severe); without
   it 23 condition cases fell to "verify".
+- 2026-12-14 (Grey "yes"): every ICD-10-CM row not yet answered by OpenEvidence goes to it,
+  including the 5,104 Claude decided alone (4,845 confident proposals of 2026-10-18 and the
+  later rebuilds; 569 yes). `write_oe_code_questions.py` now asks every row whose "decided
+  by" does not start with OpenEvidence, and packs short questions into one paste (114 files,
+  each question keeping its heading). `apply_oe_answers.py` takes either sheet and overwrites
+  a Claude-only decision, never an OpenEvidence one.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,

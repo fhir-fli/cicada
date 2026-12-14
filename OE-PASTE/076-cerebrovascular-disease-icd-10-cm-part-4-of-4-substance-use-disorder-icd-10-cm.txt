@@ -1,0 +1,62 @@
+Cerebrovascular disease (ICD-10-CM, part 4 of 4)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cerebrovascular disease" (CDSi observation 206) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: idiopathic intracranial hypertension
+- G93.2 Benign intracranial hypertension
+
+Tentative no; reason: retinal vein occlusion
+- H34.8132 Central retinal vein occlusion, bilateral, stable
+- H34.8192 Central retinal vein occlusion, unspecified eye, stable
+
+Tentative yes; reason: cerebrovascular disease
+- I60.8 Other nontraumatic subarachnoid hemorrhage
+- I63.89 Other cerebral infarction
+- I63.9 Cerebral infarction, unspecified
+- I65.09 Occlusion and stenosis of unspecified vertebral artery
+- I65.8 Occlusion and stenosis of other precerebral arteries
+- I67.1 Cerebral aneurysm, nonruptured
+- I67.7 Cerebral arteritis, not elsewhere classified
+- I67.81 Acute cerebrovascular insufficiency
+- I67.82 Cerebral ischemia
+- I67.858 Other hereditary cerebrovascular disease
+- I67.89 Other cerebrovascular disease
+- I68.0 Cerebral amyloid angiopathy
+- I69.30 Unspecified sequelae of cerebral infarction
+- I69.359 Hemiplegia and hemiparesis following cerebral infarction affecting unspecified side
+- I69.398 Other sequelae of cerebral infarction
+- I69.998 Other sequelae following unspecified cerebrovascular disease
+- I97.820 Postprocedural cerebrovascular infarction following cardiac surgery
+- P91.829 Neonatal cerebral infarction, unspecified side
+
+Tentative no; reason: aortic
+- I74.19 Embolism and thrombosis of other parts of aorta
+
+Tentative no; reason: septic embolism, site not stated
+- I76 Septic arterial embolism
+
+Tentative no; reason: puerperal circulatory disease
+- O99.43 Diseases of the circulatory system complicating the puerperium
+
+Tentative no; reason: the code's meaning is not this condition
+- S06.2X9A/D/S Diffuse traumatic brain injury with loss of consciousness of unspecified duration
+- S06.38AA/D/S Contusion, laceration, and hemorrhage of brainstem with loss of consciousness status unknown
+- S06.890A/D/S Other specified intracranial injury without loss of consciousness
+- S06.89AA/D/S Other specified intracranial injury with loss of consciousness status unknown
+- S06.9XAA/D Unspecified intracranial injury with loss of consciousness status unknown
+- S14.139A/D/S Anterior cord syndrome at unspecified level of cervical spinal cord
+- S24.132A/D/S Anterior cord syndrome at T2-T6 level of thoracic spinal cord
+- S24.139A/D/S Anterior cord syndrome at unspecified level of thoracic spinal cord
+
+
+========
+
+Substance use disorder (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Substance use disorder" (CDSi observation 207) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: substance abuse
+- F19.10 Other psychoactive substance abuse, uncomplicated
+
+Tentative yes; reason: substance dependence
+- F19.20 Other psychoactive substance dependence, uncomplicated

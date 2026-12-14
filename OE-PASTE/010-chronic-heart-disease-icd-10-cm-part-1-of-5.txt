@@ -1,0 +1,73 @@
+Chronic heart disease (ICD-10-CM, part 1 of 5)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- A01.02 Typhoid fever with heart involvement
+- A18.84 Tuberculosis of heart
+- A19.9 Miliary tuberculosis, unspecified
+- A41.2 Sepsis due to unspecified staphylococcus
+- A41.9 Sepsis, unspecified organism
+- A54.83 Gonococcal heart infection
+- A69.29 Other conditions associated with Lyme disease
+- A69.8 Other specified spirochetal infections
+- A78 Q fever
+- A79.9 Rickettsiosis, unspecified
+- B05.89 Other measles complications
+- B06.89 Other rubella complications
+- B20 Human immunodeficiency virus [HIV] disease
+- B37.89 Other sites of candidiasis
+- B44.89 Other forms of aspergillosis
+- B49 Unspecified mycosis
+- B64 Unspecified protozoal disease
+- B89 Unspecified parasitic disease
+- B95.3 Streptococcus pneumoniae as the cause of diseases classified elsewhere
+- B95.5 Unspecified streptococcus as the cause of diseases classified elsewhere
+- B95.8 Unspecified staphylococcus as the cause of diseases classified elsewhere
+- B97.0 Adenovirus as the cause of diseases classified elsewhere
+- B97.11 Coxsackievirus as the cause of diseases classified elsewhere
+- B97.12 Echovirus as the cause of diseases classified elsewhere
+- B97.89 Other viral agents as the cause of diseases classified elsewhere
+- B99.9 Unspecified infectious disease
+- C38.0 Malignant neoplasm of heart
+- C79.89 Secondary malignant neoplasm of other specified sites
+- C80.1 Malignant (primary) neoplasm, unspecified
+- D15.1 Benign neoplasm of heart
+- D36.9 Benign neoplasm, unspecified site
+- D48.7 Neoplasm of uncertain behavior of other specified sites
+- D49.89 Neoplasm of unspecified behavior of other specified sites
+- D49.9 Neoplasm of unspecified behavior of unspecified site
+- D57.1 Sickle-cell disease without crisis
+- D68.69 Other thrombophilia
+- D75.1 Secondary polycythemia
+- D86.9 Sarcoidosis, unspecified
+- E03.9 Hypothyroidism, unspecified
+- E05.90 Thyrotoxicosis, unspecified without thyrotoxic crisis or storm
+- E11.69 Type 2 diabetes mellitus with other specified complication
+- E22.0 Acromegaly and pituitary gigantism
+- E23.0 Hypopituitarism
+- E51.12 Wet beriberi
+- E59 Dietary selenium deficiency
+- E63.9 Nutritional deficiency, unspecified
+- E74.02 Pompe disease
+- E74.09 Other glycogen storage disease
+- E75.5 Other lipid storage disorders
+- E83.110 Hereditary hemochromatosis
+- E83.118 Other hemochromatosis
+- E83.119 Hemochromatosis, unspecified
+- E85.4 Organ-limited amyloidosis
+- E85.9 Amyloidosis, unspecified
+- E87.20 Acidosis, unspecified
+- E87.8 Other disorders of electrolyte and fluid balance, not elsewhere classified
+- E88.40 Mitochondrial metabolism disorder, unspecified
+- E88.49 Other mitochondrial metabolism disorders
+- E88.89 Other specified metabolic disorders
+- E88.9 Metabolic disorder, unspecified
+- F10.988 Alcohol use, unspecified with other alcohol-induced disorder
+- F19.239 Other psychoactive substance dependence with withdrawal, unspecified
+- F78.A9 Other genetic related intellectual disability
+- F89 Unspecified disorder of psychological development
+- G45.9 Transient cerebral ischemic attack, unspecified
+- G60.1 Refsum's disease
+- G70.9 Myoneural disorder, unspecified
+- G71.00 Muscular dystrophy, unspecified

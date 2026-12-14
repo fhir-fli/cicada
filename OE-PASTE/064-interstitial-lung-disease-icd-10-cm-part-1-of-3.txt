@@ -1,0 +1,69 @@
+Interstitial lung disease (ICD-10-CM, part 1 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Interstitial lung disease" (CDSi observation 199) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- A15.0 Tuberculosis of lung
+- A24.0 Glanders
+- A24.2 Subacute and chronic melioidosis
+- A28.8 Other specified zoonotic bacterial diseases, not elsewhere classified
+- A31.0 Pulmonary mycobacterial infection
+- A39.89 Other meningococcal infections
+- A78 Q fever
+- A79.9 Rickettsiosis, unspecified
+- B20 Human immunodeficiency virus [HIV] disease
+- B44.1 Other pulmonary aspergillosis
+- B50.8 Other severe and complicated Plasmodium falciparum malaria
+- B55.9 Leishmaniasis, unspecified
+- B59 Pneumocystosis
+- B65.0 Schistosomiasis due to Schistosoma haematobium [urinary schistosomiasis]
+- B65.2 Schistosomiasis due to Schistosoma japonicum
+- B65.9 Schistosomiasis, unspecified
+- B83.8 Other specified helminthiases
+- B89 Unspecified parasitic disease
+- B95.0 Streptococcus, group A, as the cause of diseases classified elsewhere
+- B95.2 Enterococcus as the cause of diseases classified elsewhere
+- B96.4 Proteus (mirabilis) (morganii) as the cause of diseases classified elsewhere
+- B97.89 Other viral agents as the cause of diseases classified elsewhere
+- C96.6 Unifocal Langerhans-cell histiocytosis
+- D38.1 Neoplasm of uncertain behavior of trachea, bronchus and lung
+- D61.9 Aplastic anemia, unspecified
+- D71.8 Other functional disorders of polymorphonuclear neutrophils
+- D80.0 Hereditary hypogammaglobulinemia
+- D81.89 Other combined immunodeficiencies
+- D84.9 Immunodeficiency, unspecified
+- E75.5 Other lipid storage disorders
+- E77.8 Other disorders of glycoprotein metabolism
+- E83.19 Other disorders of iron metabolism
+- E85.4 Organ-limited amyloidosis
+- E87.70 Fluid overload, unspecified
+- E88.9 Metabolic disorder, unspecified
+- G31.9 Degenerative disease of nervous system, unspecified
+- G71.9 Primary disorder of muscle, unspecified
+- I00 Rheumatic fever without heart involvement
+- I27.23 Pulmonary hypertension due to lung diseases and hypoxia
+- I50.9 Heart failure, unspecified
+- J18.0 Bronchopneumonia, unspecified organism
+- J18.8 Other pneumonia, unspecified organism
+- J18.9 Pneumonia, unspecified organism
+- J43.9 Emphysema, unspecified
+- J45.998 Other asthma
+- J68.0 Bronchitis and pneumonitis due to chemicals, gases, fumes and vapors
+- J69.0 Pneumonitis due to inhalation of food and vomit
+- J70.9 Respiratory conditions due to unspecified external agent
+- J82.89 Other pulmonary eosinophilia, not elsewhere classified
+- J95.821 Acute postprocedural respiratory failure
+- J95.89 Other postprocedural complications and disorders of respiratory system, not elsewhere classified
+- J98.09 Other diseases of bronchus, not elsewhere classified
+- J98.11 Atelectasis
+- J98.2 Interstitial emphysema
+- J98.4 Other disorders of lung
+- J98.51 Mediastinitis
+- J98.59 Other diseases of mediastinum, not elsewhere classified
+- J98.8 Other specified respiratory disorders
+- J99 Respiratory disorders in diseases classified elsewhere
+- K71.0 Toxic liver disease with cholestasis
+- K76.89 Other specified diseases of liver
+- L81.6 Other disorders of diminished melanin formation
+- M31.30 Wegener's granulomatosis without renal involvement
+- M31.8 Other specified necrotizing vasculopathies

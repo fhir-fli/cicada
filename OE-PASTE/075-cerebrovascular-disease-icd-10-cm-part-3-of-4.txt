@@ -1,0 +1,52 @@
+Cerebrovascular disease (ICD-10-CM, part 3 of 4)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cerebrovascular disease" (CDSi observation 206) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- S06.2XAA/D/S Diffuse traumatic brain injury with loss of consciousness status unknown
+- S06.30AA/D/S Unspecified focal traumatic brain injury with loss of consciousness status unknown
+- S06.339A/D/S Contusion and laceration of cerebrum, unspecified, with loss of consciousness of unspecified duration
+- S06.37AA/D/S Contusion, laceration, and hemorrhage of cerebellum with loss of consciousness status unknown
+- S06.9XAS Unspecified intracranial injury with loss of consciousness status unknown, sequela
+- S09.8XXA/D/S Other specified injuries of head
+- S11.90XA/D/S Unspecified open wound of unspecified part of neck
+- S12.9XXA/D/S Fracture of neck, unspecified
+- S13.100A/D/S Subluxation of unspecified cervical vertebrae
+- S13.101A/D/S Dislocation of unspecified cervical vertebrae
+- S21.209A/D/S Unspecified open wound of unspecified back wall of thorax without penetration into thoracic cavity
+- S21.90XA/D/S Unspecified open wound of unspecified part of thorax
+- S22.009A/B/D/G/K/S Unspecified fracture of unspecified thoracic vertebra
+- S31.000A/D/S Unspecified open wound of lower back and pelvis without penetration into retroperitoneum
+- S31.001A/D/S Unspecified open wound of lower back and pelvis with penetration into retroperitoneum
+- S32.009A/B/D/G/K/S Unspecified fracture of unspecified lumbar vertebra
+- S33.100A/D/S Subluxation of unspecified lumbar vertebra
+- S33.101A/D/S Dislocation of unspecified lumbar vertebra
+- S34.122A/D/S Incomplete lesion of L2 level of lumbar spinal cord
+- S34.123A/D/S Incomplete lesion of L3 level of lumbar spinal cord
+- S34.124A/D/S Incomplete lesion of L4 level of lumbar spinal cord
+- S34.125A/D/S Incomplete lesion of L5 level of lumbar spinal cord
+- S34.129A/D/S Incomplete lesion of unspecified level of lumbar spinal cord
+- T14.8XXA/D/S Other injury of unspecified body region
+- T14.90XA/D/S Injury, unspecified
+- T45.615A/D/S Adverse effect of thrombolytic drugs
+- T50.905A/D/S Adverse effect of unspecified drugs, medicaments and biological substances
+- T81.718A/D/S Complication of other artery following a procedure, not elsewhere classified
+- T81.72XA/D/S Complication of vein following a procedure, not elsewhere classified
+- T88.8XXA/D/S Other specified complications of surgical and medical care, not elsewhere classified
+- W88.8XXA/D/S Exposure to other ionizing radiation
+- Y84.2 Radiological procedure and radiotherapy as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure
+- Z37.9 Outcome of delivery, unspecified
+- Z86.73 Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits
+
+Tentative no; reason: listeriosis
+- A32.89 Other forms of listeriosis
+
+Tentative no; reason: Fabry disease; stroke only sometimes
+- E75.21 Fabry (-Anderson) disease
+
+Tentative yes; reason: vascular dementia is cerebrovascular
+- F01.50 Vascular dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety
+
+Tentative yes; reason: transient ischemic attack or stroke
+- G45.8 Other transient cerebral ischemic attacks and related syndromes
+- G45.9 Transient cerebral ischemic attack, unspecified

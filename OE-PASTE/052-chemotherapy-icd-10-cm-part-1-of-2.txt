@@ -1,0 +1,57 @@
+Chemotherapy (ICD-10-CM, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chemotherapy" (CDSi observation 168) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- A18.4 Tuberculosis of skin and subcutaneous tissue
+- C43.9 Malignant melanoma of skin, unspecified
+- C44.90 Unspecified malignant neoplasm of skin, unspecified
+- C44.91 Basal cell carcinoma of skin, unspecified
+- C44.92 Squamous cell carcinoma of skin, unspecified
+- C92.00 Acute myeloblastic leukemia, not having achieved remission
+- C92.40 Acute promyelocytic leukemia, not having achieved remission
+- C92.90 Myeloid leukemia, unspecified, not having achieved remission
+- D46.9 Myelodysplastic syndrome, unspecified
+- D68.69 Other thrombophilia
+- D75.89 Other specified diseases of blood and blood-forming organs
+- D89.89 Other specified disorders involving the immune mechanism, not elsewhere classified
+- E80.29 Other porphyria
+- E89.5 Postprocedural testicular hypofunction
+- G04.02 Postimmunization acute disseminated encephalitis, myelitis and encephalomyelitis
+- G95.9 Disease of spinal cord, unspecified
+- L27.0 Generalized skin eruption due to drugs and medicaments taken internally
+- L29.9 Pruritus, unspecified
+- L53.0 Toxic erythema
+- L57.0 Actinic keratosis
+- L60.3 Nail dystrophy
+- L70.9 Acne, unspecified
+- L73.2 Hidradenitis suppurativa
+- L81.4 Other melanin hyperpigmentation
+- L90.5 Scar conditions and fibrosis of skin
+- L90.9 Atrophic disorder of skin, unspecified
+- L98.499 Non-pressure chronic ulcer of skin of other sites with unspecified severity
+- L98.8 Other specified disorders of the skin and subcutaneous tissue
+- L98.9 Disorder of the skin and subcutaneous tissue, unspecified
+- R53.83 Other fatigue
+- T30.0 Burn of unspecified body region, unspecified degree
+- T38.0X1A/D/S Poisoning by glucocorticoids and synthetic analogues, accidental (unintentional)
+- T45.2X1A/D/S Poisoning by vitamins, accidental (unintentional)
+- T45.2X2A/D/S Poisoning by vitamins, intentional self-harm
+- T45.2X5A/D/S Adverse effect of vitamins
+- T49.0X1A/D/S Poisoning by local antifungal, anti-infective and anti-inflammatory drugs, accidental (unintentional)
+- T50.905A/D/S Adverse effect of unspecified drugs, medicaments and biological substances
+- T50.991A/D/S Poisoning by other drugs, medicaments and biological substances, accidental (unintentional)
+- T50.992A/D/S Poisoning by other drugs, medicaments and biological substances, intentional self-harm
+- T50.A95A/D/S Adverse effect of other bacterial vaccines
+- T65.891A/D/S Toxic effect of other specified substances, accidental (unintentional)
+- T80.89XA/D/S Other complications following infusion, transfusion and therapeutic injection
+- T88.8XXA/D/S Other specified complications of surgical and medical care, not elsewhere classified
+- W89.9XXA/D/S Exposure to unspecified man-made visible and ultraviolet light
+- Y84.2 Radiological procedure and radiotherapy as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure
+
+Tentative no; reason: drug neuropathy, drug not stated
+- G62.0 Drug-induced polyneuropathy
+
+Tentative no; reason: the code's meaning is not this condition
+- T38.0X2A/D/S Poisoning by glucocorticoids and synthetic analogues, intentional self-harm
+- T45.1X1A/D/S Poisoning by antineoplastic and immunosuppressive drugs, accidental (unintentional)

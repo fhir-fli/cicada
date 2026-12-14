@@ -1,0 +1,74 @@
+Chronic cardiovascular disease (ICD-10-CM, part 12 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: purpura
+- D69.2 Other nonthrombocytopenic purpura
+
+Tentative no; reason: the code's meaning is not this condition
+- D69.3 Immune thrombocytopenic purpura
+- G11.3 Cerebellar ataxia with defective DNA repair
+- K64.4 Residual hemorrhoidal skin tags
+- P22.8 Other respiratory distress of newborn
+- S14.139A/D/S Anterior cord syndrome at unspecified level of cervical spinal cord
+- S24.132A/D/S Anterior cord syndrome at T2-T6 level of thoracic spinal cord
+- S24.139A/D/S Anterior cord syndrome at unspecified level of thoracic spinal cord
+- S25.20XA/D/S Unspecified injury of superior vena cava
+- S25.301A/D/S Unspecified injury of right innominate or subclavian vein
+- S25.302A/D/S Unspecified injury of left innominate or subclavian vein
+- S25.309A/D/S Unspecified injury of unspecified innominate or subclavian vein
+- S25.509A/D/S Unspecified injury of intercostal blood vessels, unspecified side
+- T75.29XA/D/S Other effects of vibration
+- T79.1XXA/D/S Fat embolism (traumatic)
+- T81.718A/D/S Complication of other artery following a procedure, not elsewhere classified
+- T81.72XA/D/S Complication of vein following a procedure, not elsewhere classified
+
+Tentative no; reason: sarcoidosis
+- D86.2 Sarcoidosis of lung with sarcoidosis of lymph nodes
+
+Tentative yes; reason: diabetic peripheral angiopathy is peripheral vascular disease
+- E10.51 Type 1 diabetes mellitus with diabetic peripheral angiopathy without gangrene
+- E11.51 Type 2 diabetes mellitus with diabetic peripheral angiopathy without gangrene
+
+Tentative no; reason: Chediak-Higashi
+- E70.330 Chediak-Higashi syndrome
+
+Tentative no; reason: Fabry disease
+- E75.21 Fabry (-Anderson) disease
+
+Tentative no; reason: headache
+- G44.039 Episodic paroxysmal hemicrania, not intractable
+
+Tentative no; reason: eye
+- H16.209 Unspecified keratoconjunctivitis, unspecified eye
+- H16.329 Diffuse interstitial keratitis, unspecified eye
+
+Tentative no; reason: retinal vascular disease
+- H34.8112 Central retinal vein occlusion, right eye, stable
+- H34.8122 Central retinal vein occlusion, left eye, stable
+- H34.8192 Central retinal vein occlusion, unspecified eye, stable
+- H34.8330 Tributary (branch) retinal vein occlusion, bilateral, with macular edema
+- H35.029 Exudative retinopathy, unspecified eye
+
+Tentative yes; reason: rheumatic heart disease
+- I05.0 Rheumatic mitral stenosis
+- I05.2 Rheumatic mitral stenosis with insufficiency
+- I05.8 Other rheumatic mitral valve diseases
+- I07.9 Rheumatic tricuspid valve disease, unspecified
+- I08.0 Rheumatic disorders of both mitral and aortic valves
+- I09.9 Rheumatic heart disease, unspecified
+
+Tentative yes; reason: rheumatic valve disease
+- I05.9 Rheumatic mitral valve disease, unspecified
+
+Tentative no; reason: CDC excludes hypertension alone
+- I10 Essential (primary) hypertension
+
+Tentative yes; reason: hypertensive heart and kidney disease
+- I13.10 Hypertensive heart and chronic kidney disease without heart failure, with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease
+- I13.11 Hypertensive heart and chronic kidney disease without heart failure, with stage 5 chronic kidney disease, or end stage renal disease
+
+Tentative yes; reason: coronary disease
+- I20.0 Unstable angina
+- I20.89 Other forms of angina pectoris
+- I20.9 Angina pectoris, unspecified

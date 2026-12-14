@@ -1,0 +1,81 @@
+Chronic cardiovascular disease (ICD-10-CM, part 15 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: postoperative hypertension
+- I97.3 Postprocedural hypertension
+
+Tentative no; reason: pneumonia
+- J12.89 Other viral pneumonia
+
+Tentative no; reason: gastrointestinal
+- K28.4 Chronic or unspecified gastrojejunal ulcer with hemorrhage
+- K28.6 Chronic or unspecified gastrojejunal ulcer with both hemorrhage and perforation
+- K31.82 Dieulafoy lesion (hemorrhagic) of stomach and duodenum
+
+Tentative yes; reason: chronic intestinal vascular insufficiency is a CDC code for "Chronic cardiovascular disease"
+- K55.1 Chronic vascular disorders of intestine
+
+Tentative no; reason: skin
+- L10.89 Other pemphigus
+- L30.4 Erythema intertrigo
+- L51.9 Erythema multiforme, unspecified
+- L52 Erythema nodosum
+- L53.0 Toxic erythema
+- L53.8 Other specified erythematous conditions
+- L97.219 Non-pressure chronic ulcer of right calf with unspecified severity
+- L97.229 Non-pressure chronic ulcer of left calf with unspecified severity
+- L97.319 Non-pressure chronic ulcer of right ankle with unspecified severity
+- L97.329 Non-pressure chronic ulcer of left ankle with unspecified severity
+- L97.919 Non-pressure chronic ulcer of unspecified part of right lower leg with unspecified severity
+- L97.929 Non-pressure chronic ulcer of unspecified part of left lower leg with unspecified severity
+
+Tentative no; reason: arthritis
+- M02.88 Other reactive arthropathies, vertebrae
+
+Tentative no; reason: dermatomyositis
+- M33.09 Juvenile dermatomyositis with other organ involvement
+
+Tentative no; reason: Behcet disease
+- M35.2 Behçet's disease
+
+Tentative no; reason: kidney
+- N01.7 Rapidly progressive nephritic syndrome with diffuse crescentic glomerulonephritis
+- N05.6 Unspecified nephritic syndrome with dense deposit disease
+
+Tentative no; reason: pregnancy
+- O22.00 Varicose veins of lower extremity in pregnancy, unspecified trimester
+- O22.20 Superficial thrombophlebitis in pregnancy, unspecified trimester
+- O24.919 Unspecified diabetes mellitus in pregnancy, unspecified trimester
+
+Tentative no; reason: puerperium
+- O87.4 Varicose veins of lower extremity in the puerperium
+
+Tentative no; reason: newborn
+- P12.2 Epicranial subaponeurotic hemorrhage due to birth injury
+- P15.4 Birth injury to face
+- P35.2 Congenital herpesviral [herpes simplex] infection
+- P60 Disseminated intravascular coagulation of newborn
+- P83.1 Neonatal erythema toxicum
+
+Tentative yes; reason: congenital heart disease
+- Q20.8 Other congenital malformations of cardiac chambers and connections
+- Q21.0 Ventricular septal defect
+- Q21.10 Atrial septal defect, unspecified
+- Q21.20 Atrioventricular septal defect, unspecified as to partial or complete
+- Q22.0 Pulmonary valve atresia
+- Q22.2 Congenital pulmonary valve insufficiency
+- Q22.3 Other congenital malformations of pulmonary valve
+- Q23.1 Congenital insufficiency of aortic valve
+
+Tentative yes; reason: congenital heart or great vessel disease
+- Q23.88 Other congenital malformations of aortic and mitral valves
+- Q23.9 Congenital malformation of aortic and mitral valves, unspecified
+- Q24.0 Dextrocardia
+- Q24.5 Malformation of coronary vessels
+- Q24.8 Other specified congenital malformations of heart
+- Q24.9 Congenital malformation of heart, unspecified
+- Q25.0 Patent ductus arteriosus
+- Q25.1 Coarctation of aorta
+- Q25.49 Other congenital malformations of aorta
+- Q25.6 Stenosis of pulmonary artery

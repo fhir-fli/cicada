@@ -1,0 +1,53 @@
+Chronic cardiovascular disease (ICD-10-CM, part 7 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- N18.32 Chronic kidney disease, stage 3b
+- N18.4 Chronic kidney disease, stage 4 (severe)
+- N18.5 Chronic kidney disease, stage 5
+- N18.6 End stage renal disease
+- N18.9 Chronic kidney disease, unspecified
+- N19 Unspecified kidney failure
+- N25.9 Disorder resulting from impaired renal tubular function, unspecified
+- N28.0 Ischemia and infarction of kidney
+- N28.89 Other specified disorders of kidney and ureter
+- N39.0 Urinary tract infection, site not specified
+- N44.00 Torsion of testis, unspecified
+- N48.39 Other priapism
+- N48.5 Ulcer of penis
+- N48.81 Thrombosis of superficial vein of penis
+- N48.89 Other specified disorders of penis
+- N50.89 Other specified disorders of the male genital organs
+- N77.0 Ulceration of vulva in diseases classified elsewhere
+- N94.89 Other specified conditions associated with female genital organs and menstrual cycle
+- N95.1 Menopausal and female climacteric states
+- O03.7 Embolism following complete or unspecified spontaneous abortion
+- O04.7 Embolism following (induced) termination of pregnancy
+- O07.2 Embolism following failed attempted termination of pregnancy
+- O08.2 Embolism following ectopic and molar pregnancy
+- O10.219 Pre-existing hypertensive chronic kidney disease complicating pregnancy, unspecified trimester
+- O16.4 Unspecified maternal hypertension, complicating childbirth
+- O16.9 Unspecified maternal hypertension, unspecified trimester
+- O26.899 Other specified pregnancy related conditions, unspecified trimester
+- O35.3XX0 Maternal care for (suspected) damage to fetus from viral disease in mother, not applicable or unspecified
+- O36.8990 Maternal care for other specified fetal problems, unspecified trimester, not applicable or unspecified
+- O43.029 Fetus-to-fetus placental transfusion syndrome, unspecified trimester
+- O87.0 Superficial thrombophlebitis in the puerperium
+- O98.319 Other infections with a predominantly sexual mode of transmission complicating pregnancy, unspecified trimester
+- O98.32 Other infections with a predominantly sexual mode of transmission complicating childbirth
+- O98.519 Other viral diseases complicating pregnancy, unspecified trimester
+- O98.52 Other viral diseases complicating childbirth
+- O99.419 Diseases of the circulatory system complicating pregnancy, unspecified trimester
+- O99.42 Diseases of the circulatory system complicating childbirth
+- O99.719 Diseases of the skin and subcutaneous tissue complicating pregnancy, unspecified trimester
+- O99.891 Other specified diseases and conditions complicating pregnancy
+- O99.892 Other specified diseases and conditions complicating childbirth
+- O99.893 Other specified diseases and conditions complicating puerperium
+- P05.9 Newborn affected by slow intrauterine growth, unspecified
+- P28.2 Cyanotic attacks of newborn
+- P29.89 Other cardiovascular disorders originating in the perinatal period
+- P35.8 Other congenital viral diseases
+- P39.1 Neonatal conjunctivitis and dacryocystitis
+- P52.4 Intracerebral (nontraumatic) hemorrhage of newborn
+- P83.88 Other specified conditions of integument specific to newborn

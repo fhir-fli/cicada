@@ -1,0 +1,39 @@
+Hodgkin's disease (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Hodgkin's disease" (CDSi observation 180) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: Hodgkin lymphoma
+- C81.90 Hodgkin lymphoma, unspecified, unspecified site
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- C86.60 Primary cutaneous CD30-positive T-cell proliferations not having achieved remission
+- L81.4 Other melanin hyperpigmentation
+- L99 Other disorders of skin and subcutaneous tissue in diseases classified elsewhere
+
+
+========
+
+Multiple myeloma (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Multiple myeloma" (CDSi observation 181) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- D80.1 Nonfamilial hypogammaglobulinemia
+- D80.3 Selective deficiency of immunoglobulin G [IgG] subclasses
+- D89.1 Cryoglobulinemia
+- E85.89 Other amyloidosis
+- G13.0 Paraneoplastic neuromyopathy and neuropathy
+- M81.8 Other osteoporosis without current pathological fracture
+- N08 Glomerular disorders in diseases classified elsewhere
+- N29 Other disorders of kidney and ureter in diseases classified elsewhere
+
+
+========
+
+Health care personnel at federally designated Ebola treatment center in U.S. (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Health care personnel at federally designated Ebola treatment center in U.S." (CDSi observation 183) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: HIV is not Ebola work
+- B20 Human immunodeficiency virus [HIV] disease
+- Z21 Asymptomatic human immunodeficiency virus [HIV] infection status

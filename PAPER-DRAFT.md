@@ -144,8 +144,9 @@ evidence review. Of the 7,748 ICD-10-CM pairs, 5,101 were decided on the
 first-pass proposal alone, often on how many of NLM's concepts behind the
 code belong to the condition rather than on ACIP's wording; 569 of the 1,157
 accepted ICD-10-CM pairs rest on that alone. [src: CROSSWALK-REVIEW.tsv
-"decided by"; SNOMED-SUBTYPE-REVIEW.tsv] [TO DO: either put those rows to
-review or report them as single-reviewer.] Allergy records are read for
+"decided by"; SNOMED-SUBTYPE-REVIEW.tsv] [TO DO: Grey 2026-12-14: those rows
+are going to the evidence review (114 questions); update these numbers once
+the answers are applied.] Allergy records are read for
 severity: a condition that ACIP limits to a severe allergic reaction is met
 by a record showing anaphylaxis or an equivalent reaction, a reaction marked
 severe, or criticality high (not enough for an aminoglycoside class record). [src: CLAUDE.md allergy ruling; PRs #39, #40]

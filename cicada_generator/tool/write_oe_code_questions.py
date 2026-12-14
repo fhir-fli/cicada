@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Write the unsure rows of CROSSWALK-REVIEW.tsv as OpenEvidence questions.
+"""Write every row of the review sheets that OpenEvidence has not answered as
+OpenEvidence questions.
 
 Rows reached only through a broad CDC code go to OpenEvidence whether or not
 Claude was sure, until OpenEvidence has answered them (Grey, 2026-10-21: "You
@@ -41,8 +42,6 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from write_review_sheet import BROAD  # noqa: E402
-from write_snomed_closure import BROAD as SNOMED_BROAD  # noqa: E402
 
 MAX_CHARS = 4000
 PASTE_DIR = 'OE-PASTE'
@@ -86,18 +85,43 @@ def self_contained(reason, titles):
     reason = reason.replace('is its own observation', 'has its own CDSi condition')
     reason = reason.replace('is also its own observation', 'also has its own CDSi condition')
     reason = reason.replace('under 039', 'under this condition')
+    reason = reason.replace(' (hand-typed error)', '')
+    # Plain words for OpenEvidence: what the count means, and no CDC value-set ids.
+    reason = reason.replace(
+        "under half of NLM's concepts here are this observation, and the code means something else",
+        'most SNOMED CT concepts that the National Library of Medicine maps to this '
+        'ICD-10-CM code are something other than this condition')
+    reason = reason.replace('concepts NLM maps here', 'concepts the National Library of Medicine maps here')
+    reason = re.sub(r', like VXC\d+', '', reason)
+    reason = re.sub(r'^Grey \d{4}-\d{2}-\d{2}: ', '', reason)
+    reason = reason.replace("the code's meaning is not this observation",
+                            "the code's meaning is not this condition")
+
+    # The other phrasings that name an observation, each matched in its own
+    # words: a bare three-digit number may be a count or a CD4 threshold.
+    def title(m):
+        return ' / '.join(f'"{titles[n]}"' for n in m.group(2).split('/'))
+    for pattern in (r'(a CDC code for )(\d{3})\b', r"(CDC's )(\d{3})\b",
+                    r'(\bis )(\d{3}(?:/\d{3})?)\b', r'(reaches )(\d{3})\b',
+                    r'(^)(\d{3})(?= is never taken from a code)'):
+        reason = re.sub(pattern, lambda m: m.group(1) + title(m), reason)
     # A count ("213 of the 230") is not an observation number.
     if re.search(r'(?<!of the )(?<!\.)\b\d{3}\b(?! of)', reason):
         raise SystemExit(f'reason still names an observation number: {reason}')
     return reason
 
 
-def asked(every, broad):
+def asked(every):
+    """Every row OpenEvidence has not answered, unless held for a policy question.
+
+    Until 2026-12-14 only unsure rows and broad-code rows were asked; the
+    ICD-10-CM rows Claude proposed with confidence were decided on that
+    proposal alone (5,101 of 7,748). Grey, 2026-12-14: they go to
+    OpenEvidence too, so that every chart-code decision has had two reviewers.
+    """
     return [r for r in every
             if not r['decided by'].startswith(HELD)
-            and ((r['unsure'].strip() == 'unsure' and not r['decision (yes/no)'].strip())
-                 or (r['why it is here'].startswith(broad)
-                     and not r['decided by'].startswith('OpenEvidence')))]
+            and not r['decided by'].startswith('OpenEvidence')]
 
 
 def preamble(title, obs, system):
@@ -160,8 +184,37 @@ def sectioned(rows, lines_of, system, titles):
     return out
 
 
+SEPARATOR = '\n\n========\n\n'
+
+
+def combined(pastes):
+    """Put consecutive short questions into one paste, up to MAX_CHARS.
+
+    Each question keeps its own heading and preamble, so the answer can be
+    matched to its condition. 2026-12-14: the 5,104 single-reviewer ICD-10-CM
+    rows made 198 pastes with a median of 1,202 characters; packed, Grey
+    pastes far fewer files.
+    """
+    out, heads, texts, size = [], [], [], 0
+    for heading, text in pastes:
+        extra = len(text) + (len(SEPARATOR) if texts else 0)
+        if texts and size + extra > MAX_CHARS:
+            out.append((' + '.join(heads), SEPARATOR.join(texts)))
+            heads, texts, size = [], [], 0
+            extra = len(text)
+        heads.append(heading)
+        texts.append(text)
+        size += extra
+    if texts:
+        out.append((' + '.join(heads), SEPARATOR.join(texts)))
+    for heading, text in out:
+        assert len(text) <= MAX_CHARS, (heading, len(text))
+    return out
+
+
 def slug(text):
-    return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')
+    # Capped: one CDSi title runs to 400 characters, past the file system's limit.
+    return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')[:80].rstrip('-')
 
 
 def snomed_lines(rows):
@@ -174,12 +227,12 @@ def main(sheet, out_path, extra_path, snomed_sheet=None):
     snomed_every = (list(csv.DictReader(open(snomed_sheet, encoding='utf-8'), delimiter='\t'))
                     if snomed_sheet else [])
     all_titles = {r['observation']: r['observation title'] for r in every + snomed_every}
-    rows = asked(every, BROAD)
-    snomed_rows = asked(snomed_every, SNOMED_BROAD)
+    rows = asked(every)
+    snomed_rows = asked(snomed_every)
     for r in rows + snomed_rows:
         r['why proposed'] = self_contained(r['why proposed'], all_titles)
-    pastes = (sectioned(rows, fold, 'ICD-10-CM', all_titles)
-              + sectioned(snomed_rows, snomed_lines, 'SNOMED CT', all_titles))
+    pastes = (combined(sectioned(rows, fold, 'ICD-10-CM', all_titles))
+              + combined(sectioned(snomed_rows, snomed_lines, 'SNOMED CT', all_titles)))
     n_code_pastes = len(pastes)
     extra = open(extra_path, encoding='utf-8').read().strip()
     for section in re.split(r'^(?=## )', extra, flags=re.M):

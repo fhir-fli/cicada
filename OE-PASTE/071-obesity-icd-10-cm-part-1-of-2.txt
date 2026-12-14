@@ -1,0 +1,73 @@
+Obesity (ICD-10-CM, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Obesity" (CDSi observation 204) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- E03.1 Congenital hypothyroidism without goiter
+- E03.9 Hypothyroidism, unspecified
+- E20.1 Pseudohypoparathyroidism
+- E23.0 Hypopituitarism
+- E23.3 Hypothalamic dysfunction, not elsewhere classified
+- E23.6 Other disorders of pituitary gland
+- E34.9 Endocrine disorder, unspecified
+- E65 Localized adiposity
+- E88.818 Other insulin resistance
+- F78.A9 Other genetic related intellectual disability
+- F79 Unspecified intellectual disabilities
+- F88 Other disorders of psychological development
+- F91.9 Conduct disorder, unspecified
+- G11.4 Hereditary spastic paraplegia
+- G40.909 Epilepsy, unspecified, not intractable, without status epilepticus
+- G63 Polyneuropathy in diseases classified elsewhere
+- G90.9 Disorder of the autonomic nervous system, unspecified
+- G93.2 Benign intracranial hypertension
+- G99.2 Myelopathy in diseases classified elsewhere
+- H31.21 Choroideremia
+- H35.50 Unspecified hereditary retinal dystrophy
+- H55.01 Congenital nystagmus
+- H91.90 Unspecified hearing loss, unspecified ear
+- I27.29 Other secondary pulmonary hypertension
+- K52.9 Noninfective gastroenteritis and colitis, unspecified
+- L90.6 Striae atrophicae
+- M26.19 Other specified anomalies of jaw-cranial base relationship
+- O36.90X0 Maternal care for fetal problem, unspecified, unspecified trimester, not applicable or unspecified
+- Q02 Microcephaly
+- Q03.9 Congenital hydrocephalus, unspecified
+- Q04.9 Congenital malformation of brain, unspecified
+- Q11.2 Microphthalmos
+- Q13.0 Coloboma of iris
+- Q15.9 Congenital malformation of eye, unspecified
+- Q18.8 Other specified congenital malformations of face and neck
+- Q18.9 Congenital malformation of face and neck, unspecified
+- Q24.8 Other specified congenital malformations of heart
+- Q24.9 Congenital malformation of heart, unspecified
+- Q33.9 Congenital malformation of lung, unspecified
+- Q55.62 Hypoplasia of penis
+- Q75.3 Macrocephaly
+- Q78.9 Osteochondrodysplasia, unspecified
+- Q82.9 Congenital malformation of skin, unspecified
+- Q87.0 Congenital malformation syndromes predominantly affecting facial appearance
+- Q87.19 Other congenital malformation syndromes predominantly associated with short stature
+- Q87.2 Congenital malformation syndromes predominantly involving limbs
+- Q87.89 Other specified congenital malformation syndromes, not elsewhere classified
+- Q93.88 Other microdeletions
+- Q99.89 Other specified chromosome abnormalities
+- R06.89 Other abnormalities of breathing
+- R16.0 Hepatomegaly, not elsewhere classified
+- R22.2 Localized swelling, mass and lump, trunk
+- R29.818 Other symptoms and signs involving the nervous system
+- R41.89 Other symptoms and signs involving cognitive functions and awareness
+- R46.89 Other symptoms and signs involving appearance and behavior
+- R56.9 Unspecified convulsions
+- R62.50 Unspecified lack of expected normal physiological development in childhood
+- R62.52 Short stature (child)
+- R63.2 Polyphagia
+- T50.905A/D/S Adverse effect of unspecified drugs, medicaments and biological substances
+- Z3A.00 Weeks of gestation of pregnancy not specified
+
+Tentative no; reason: overweight is not obesity
+- E66.3 Overweight
+
+Tentative yes; reason: obesity
+- E66.89 Other obesity not elsewhere classified
+- E66.9 Obesity, unspecified

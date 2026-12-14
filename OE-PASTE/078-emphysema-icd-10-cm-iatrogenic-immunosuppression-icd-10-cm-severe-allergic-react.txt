@@ -1,0 +1,53 @@
+Emphysema (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Emphysema" (CDSi observation 215) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- D58.9 Hereditary hemolytic anemia, unspecified
+- E88.01 Alpha-1-antitrypsin deficiency
+- J68.4 Chronic respiratory conditions due to chemicals, gases, fumes and vapors
+- J84.10 Pulmonary fibrosis, unspecified
+- J98.2 Interstitial emphysema
+- J98.4 Other disorders of lung
+- Q32.4 Other congenital malformations of bronchus
+- Q82.8 Other specified congenital malformations of skin
+- T59.91XA/D/S Toxic effect of unspecified gases, fumes and vapors, accidental (unintentional)
+- T65.91XA/D/S Toxic effect of unspecified substance, accidental (unintentional)
+
+Tentative yes; reason: emphysema
+- J43.9 Emphysema, unspecified
+
+Tentative no; reason: perinatal interstitial emphysema is not emphysema of the adult kind
+- P25.0 Interstitial emphysema originating in the perinatal period
+
+
+========
+
+Iatrogenic Immunosuppression (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Iatrogenic Immunosuppression" (CDSi observation 216) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: drug-induced immunodeficiency
+- D84.821 Immunodeficiency due to drugs
+
+
+========
+
+Severe allergic reaction after previous dose of orthopoxvirus vaccine (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Severe allergic reaction after previous dose of orthopoxvirus vaccine" (CDSi observation 223) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: atopic dermatitis is not orthopoxvirus vaccine allergy
+- L20.89 Other atopic dermatitis
+- L20.9 Atopic dermatitis, unspecified
+
+
+========
+
+Household contact with history or presence of atopic dermatitis (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Household contact with history or presence of atopic dermatitis" (CDSi observation 225) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: the patient's own skin disease, not a household contact
+- L10.9 Pemphigus, unspecified
+- L26 Exfoliative dermatitis

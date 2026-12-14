@@ -1,0 +1,31 @@
+Obesity (ICD-10-CM, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Obesity" (CDSi observation 204) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: the code's meaning is not this condition
+- F69 Unspecified disorder of adult personality and behavior
+
+
+========
+
+Thalassemia (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Thalassemia" (CDSi observation 205) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: HPFH is not thalassemia
+- D56.4 Hereditary persistence of fetal hemoglobin [HPFH]
+
+Tentative yes; reason: thalassemia
+- D56.8 Other thalassemias
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- D57.1 Sickle-cell disease without crisis
+- D57.3 Sickle-cell trait
+- D69.42 Congenital and hereditary thrombocytopenia purpura
+- F78.A9 Other genetic related intellectual disability
+- O99.019 Anemia complicating pregnancy, unspecified trimester
+- O99.02 Anemia complicating childbirth
+- Q99.9 Chromosomal abnormality, unspecified
+
+Tentative yes; reason: sickle-thalassemia
+- D57.40 Sickle-cell thalassemia without crisis

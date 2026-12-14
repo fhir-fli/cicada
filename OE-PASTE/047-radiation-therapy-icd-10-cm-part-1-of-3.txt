@@ -1,0 +1,69 @@
+Radiation therapy (ICD-10-CM, part 1 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Radiation therapy" (CDSi observation 159) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: not radiotherapy: ultraviolet or sun exposure, a drug or toxic effect, a burn, or a disorder with many causes, reached through UMLS links from disorders due to radiation
+- C43.9 Malignant melanoma of skin, unspecified
+- C44.90 Unspecified malignant neoplasm of skin, unspecified
+- C44.91 Basal cell carcinoma of skin, unspecified
+- C44.92 Squamous cell carcinoma of skin, unspecified
+- C92.00 Acute myeloblastic leukemia, not having achieved remission
+- D03.9 Melanoma in situ, unspecified
+- D04.9 Carcinoma in situ of skin, unspecified
+- D23.10 Other benign neoplasm of skin of unspecified eyelid, including canthus
+- D46.9 Myelodysplastic syndrome, unspecified
+- E06.4 Drug-induced thyroiditis
+- E52 Niacin deficiency [pellagra]
+- E80.20 Unspecified porphyria
+- E80.29 Other porphyria
+- E89.0 Postprocedural hypothyroidism
+- E89.3 Postprocedural hypopituitarism
+- E89.41 Symptomatic postprocedural ovarian failure
+- E89.5 Postprocedural testicular hypofunction
+- F78.A9 Other genetic related intellectual disability
+- G04.89 Other myelitis
+- G11.8 Other hereditary ataxias
+- G12.20 Motor neuron disease, unspecified
+- G54.1 Lumbosacral plexus disorders
+- G54.9 Nerve root and plexus disorder, unspecified
+- G91.0 Communicating hydrocephalus
+- G92.8 Other toxic encephalopathy
+- G93.89 Other specified disorders of brain
+- G93.9 Disorder of brain, unspecified
+- G95.9 Disease of spinal cord, unspecified
+- G97.82 Other postprocedural complications and disorders of nervous system
+- H05.30 Unspecified deformity of orbit
+- H26.8 Other specified cataract
+- H35.9 Unspecified retinal disorder
+- H46.8 Other optic neuritis
+- H59.89 Other postprocedural complications and disorders of eye and adnexa, not elsewhere classified
+- H60.599 Other noninfective acute otitis externa, unspecified ear
+- H60.60 Unspecified chronic otitis externa, unspecified ear
+- H95.819 Postprocedural stenosis of unspecified external ear canal
+- I31.9 Disease of pericardium, unspecified
+- I67.89 Other cerebrovascular disease
+- I67.9 Cerebrovascular disease, unspecified
+- I78.1 Nevus, non-neoplastic
+- I89.0 Lymphedema, not elsewhere classified
+- I96 Gangrene, not elsewhere classified
+- I97.89 Other postprocedural complications and disorders of the circulatory system, not elsewhere classified
+- J84.9 Interstitial pulmonary disease, unspecified
+- J95.89 Other postprocedural complications and disorders of respiratory system, not elsewhere classified
+- K00.4 Disturbances in tooth formation
+- K11.7 Disturbances of salivary secretion
+- K12.1 Other forms of stomatitis
+- K52.89 Other specified noninfective gastroenteritis and colitis
+- K91.89 Other postprocedural complications and disorders of digestive system
+- L20.89 Other atopic dermatitis
+- L23.2 Allergic contact dermatitis due to cosmetics
+- L23.3 Allergic contact dermatitis due to drugs in contact with skin
+- L23.5 Allergic contact dermatitis due to other chemical products
+- L23.7 Allergic contact dermatitis due to plants, except food
+- L28.2 Other prurigo
+- L29.89 Other pruritus
+- L29.9 Pruritus, unspecified
+- L40.8 Other psoriasis
+- L43.8 Other lichen planus
+- L51.1 Stevens-Johnson syndrome
+- L51.9 Erythema multiforme, unspecified
+- L56.0 Drug phototoxic response

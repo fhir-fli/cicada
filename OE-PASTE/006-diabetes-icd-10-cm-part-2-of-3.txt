@@ -1,0 +1,61 @@
+Diabetes (ICD-10-CM, part 2 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Diabetes" (CDSi observation 014) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- L97.409 Non-pressure chronic ulcer of unspecified heel and midfoot with unspecified severity
+- L97.519 Non-pressure chronic ulcer of other part of right foot with unspecified severity
+- L97.529 Non-pressure chronic ulcer of other part of left foot with unspecified severity
+- L97.909 Non-pressure chronic ulcer of unspecified part of unspecified lower leg with unspecified severity
+- L98.499 Non-pressure chronic ulcer of skin of other sites with unspecified severity
+- M54.12 Radiculopathy, cervical region
+- M62.50 Muscle wasting and atrophy, not elsewhere classified, unspecified site
+- M79.9 Soft tissue disorder, unspecified
+- M86.8X9 Other osteomyelitis, unspecified sites
+- M86.9 Osteomyelitis, unspecified
+- N17.2 Acute kidney failure with medullary necrosis
+- N18.1 Chronic kidney disease, stage 1
+- N18.2 Chronic kidney disease, stage 2 (mild)
+- N18.30 Chronic kidney disease, stage 3 unspecified
+- N18.4 Chronic kidney disease, stage 4 (severe)
+- N18.5 Chronic kidney disease, stage 5
+- N18.6 End stage renal disease
+- N18.9 Chronic kidney disease, unspecified
+- N28.9 Disorder of kidney and ureter, unspecified
+- N52.1 Erectile dysfunction due to diseases classified elsewhere
+- N64.89 Other specified disorders of breast
+- O36.8990 Maternal care for other specified fetal problems, unspecified trimester, not applicable or unspecified
+- P05.9 Newborn affected by slow intrauterine growth, unspecified
+- P90 Convulsions of newborn
+- Q02 Microcephaly
+- Q04.3 Other reduction deformities of brain
+- Q24.9 Congenital malformation of heart, unspecified
+- Q45.0 Agenesis, aplasia and hypoplasia of pancreas
+- Q87.0 Congenital malformation syndromes predominantly affecting facial appearance
+- Q87.89 Other specified congenital malformation syndromes, not elsewhere classified
+- R19.7 Diarrhea, unspecified
+- R27.0 Ataxia, unspecified
+- R40.20 Unspecified coma
+- R44.8 Other symptoms and signs involving general sensations and perceptions
+- R62.50 Unspecified lack of expected normal physiological development in childhood
+- R73.02 Impaired glucose tolerance (oral)
+- R73.9 Hyperglycemia, unspecified
+- R80.9 Proteinuria, unspecified
+- R89.1 Abnormal level of hormones in specimens from other organs, systems and tissues
+- S36.209A/D/S Unspecified injury of unspecified part of pancreas
+- T38.0X5A/D/S Adverse effect of glucocorticoids and synthetic analogues
+- T50.905A/D/S Adverse effect of unspecified drugs, medicaments and biological substances
+- T86.99 Other complications of unspecified transplanted organ and tissue
+- Z89.9 Acquired absence of limb, unspecified
+- Z98.890 Other specified postprocedural states
+- Z99.2 Dependence on renal dialysis
+
+Tentative yes; reason: type 2 diabetes
+- E11.21 Type 2 diabetes mellitus with diabetic nephropathy
+- E11.311 Type 2 diabetes mellitus with unspecified diabetic retinopathy with macular edema
+- E11.319 Type 2 diabetes mellitus with unspecified diabetic retinopathy without macular edema
+- E11.649 Type 2 diabetes mellitus with hypoglycemia without coma
+- E11.65 Type 2 diabetes mellitus with hyperglycemia
+- E11.69 Type 2 diabetes mellitus with other specified complication
+- E11.8 Type 2 diabetes mellitus with unspecified complications
+- E11.9 Type 2 diabetes mellitus without complications

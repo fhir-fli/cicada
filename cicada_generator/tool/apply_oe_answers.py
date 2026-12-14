@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Write OpenEvidence answers into SNOMED-SUBTYPE-REVIEW.tsv.
+"""Write OpenEvidence answers into SNOMED-SUBTYPE-REVIEW.tsv or CROSSWALK-REVIEW.tsv.
+
+The sheet's code column (snomed or icd10cm) names the answers' code column.
 
 WHY. The review sheet's 'decision (yes/no)' and 'decided by' columns are the
 ruling record: write_snomed_closure.py keeps a broad-code route only when the
@@ -14,14 +16,16 @@ Checks, each of which stops before anything is written:
 - every answer's (observation, snomed) is a row on the sheet;
 - no key is answered twice in the inputs;
 - decision is 'yes' or 'no' and 'decided by' starts with 'OpenEvidence ';
-- a row already decided is left alone only if it carries the same decision
-  and 'decided by'; a different earlier decision stops the run.
+- a row already decided by OpenEvidence is left alone only if it carries the
+  same decision and 'decided by'; a different earlier decision stops the run.
+  A row decided by Claude alone is overwritten (Grey, 2026-12-14: those rows
+  go to OpenEvidence too).
 
 After applying, rerun cicada_generator/tool/rebuild_observation_map.sh. That
 also rebuilds OE-PASTE/, renumbering the files still open, so run it only
 when no paste batch is in progress.
 
-Usage: apply_oe_answers.py <SNOMED-SUBTYPE-REVIEW.tsv> <answers.tsv>...
+Usage: apply_oe_answers.py <SNOMED-SUBTYPE-REVIEW.tsv | CROSSWALK-REVIEW.tsv> <answers.tsv>...
 """
 import csv
 import sys
@@ -35,15 +39,16 @@ def main(sheet_path, answer_paths):
         reader = csv.DictReader(f, delimiter='\t')
         header = reader.fieldnames
         rows = list(reader)
-    by_key = {(r['observation'], r['snomed']): r for r in rows}
+    code_col = 'snomed' if 'snomed' in header else 'icd10cm'
+    by_key = {(r['observation'], r[code_col]): r for r in rows}
     if len(by_key) != len(rows):
-        raise SystemExit('sheet has duplicate (observation, snomed) keys')
+        raise SystemExit(f'sheet has duplicate (observation, {code_col}) keys')
 
     answers = {}
     for path in answer_paths:
         with open(path, encoding='utf-8', newline='') as f:
             for a in csv.DictReader(f, delimiter='\t'):
-                key = (a['observation'].strip(), a['snomed'].strip())
+                key = (a['observation'].strip(), a[code_col].strip())
                 decision = a['decision'].strip()
                 decided_by = a['decided by'].strip()
                 if key in answers:
@@ -63,7 +68,9 @@ def main(sheet_path, answer_paths):
         if old == (decision, decided_by):
             same += 1
             continue
-        if old[0]:
+        if old[1].startswith('held'):
+            raise SystemExit(f'{key} is held for a policy question; answer it there')
+        if old[0] and old[1].startswith('OpenEvidence'):
             raise SystemExit(f'{key} already decided {old}; answer says {decision}')
         r[DECISION], r[DECIDED_BY] = decision, decided_by
         changed += 1

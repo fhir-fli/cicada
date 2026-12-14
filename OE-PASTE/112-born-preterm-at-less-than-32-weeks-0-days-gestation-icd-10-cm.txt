@@ -1,0 +1,6 @@
+Born preterm, at less than 32 weeks, 0 days gestation (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Born preterm, at less than 32 weeks, 0 days gestation" (CDSi observation 281) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: extreme immaturity is under 28 completed weeks in ICD-10-CM, so under 32 weeks
+- P07.20 Extreme immaturity of newborn, unspecified weeks of gestation

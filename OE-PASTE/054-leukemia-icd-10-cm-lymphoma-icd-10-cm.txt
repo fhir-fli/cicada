@@ -1,0 +1,44 @@
+Leukemia (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Leukemia" (CDSi observation 178) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- C79.2 Secondary malignant neoplasm of skin
+- C88.20 Heavy chain disease not having achieved remission
+- D47.1 Chronic myeloproliferative disease
+- G03.8 Meningitis due to other specified causes
+- G96.9 Disorder of central nervous system, unspecified
+- K05.11 Chronic gingivitis, non-plaque induced
+- K05.30 Chronic periodontitis, unspecified
+- Q90.9 Down syndrome, unspecified
+- Q99.89 Other specified chromosome abnormalities
+- T45.1X5A/D/S Adverse effect of antineoplastic and immunosuppressive drugs
+- T81.89XA/D/S Other complications of procedures, not elsewhere classified
+- Y84.2 Radiological procedure and radiotherapy as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure
+- Y84.9 Medical procedure, unspecified as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure
+
+Tentative yes; reason: adult T-cell leukemia/lymphoma
+- C91.50 Adult T-cell lymphoma/leukemia (HTLV-1-associated) not having achieved remission
+
+Tentative yes; reason: leukemia
+- C93.30 Juvenile myelomonocytic leukemia, not having achieved remission
+- C95.90 Leukemia, unspecified not having achieved remission
+
+
+========
+
+Lymphoma (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Lymphoma" (CDSi observation 179) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- C78.7 Secondary malignant neoplasm of liver and intrahepatic bile duct
+- C78.89 Secondary malignant neoplasm of other digestive organs
+- C79.89 Secondary malignant neoplasm of other specified sites
+
+Tentative yes; reason: lymphoma
+- C84.40 Peripheral T-cell lymphoma, not elsewhere classified, unspecified site
+- C85.90 Non-Hodgkin lymphoma, unspecified, unspecified site
+- C85.93 Non-Hodgkin lymphoma, unspecified, intra-abdominal lymph nodes
+- C85.98 Non-Hodgkin lymphoma, unspecified, lymph nodes of multiple sites
+- C85.99 Non-Hodgkin lymphoma, unspecified, extranodal and solid organ sites

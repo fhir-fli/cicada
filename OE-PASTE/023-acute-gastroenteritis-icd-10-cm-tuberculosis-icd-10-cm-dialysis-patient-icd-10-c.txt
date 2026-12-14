@@ -1,0 +1,67 @@
+Acute gastroenteritis (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Acute gastroenteritis" (CDSi observation 029) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: rotavirus enteritis
+- A08.0 Rotaviral enteritis
+
+Tentative yes; reason: viral enteritis
+- A08.39 Other viral enteritis
+
+Tentative yes; reason: infectious gastroenteritis
+- A09 Infectious gastroenteritis and colitis, unspecified
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- G40.909 Epilepsy, unspecified, not intractable, without status epilepticus
+- J18.9 Pneumonia, unspecified organism
+
+
+========
+
+Tuberculosis (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Tuberculosis" (CDSi observation 031) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: tuberculosis
+- A18.89 Tuberculosis of other sites
+- A19.9 Miliary tuberculosis, unspecified
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- A31.0 Pulmonary mycobacterial infection
+- A31.8 Other mycobacterial infections
+- B20 Human immunodeficiency virus [HIV] disease
+- D89.89 Other specified disorders involving the immune mechanism, not elsewhere classified
+- E83.52 Hypercalcemia
+- G91.4 Hydrocephalus in diseases classified elsewhere
+- G95.29 Other cord compression
+- H04.009 Unspecified dacryoadenitis, unspecified lacrimal gland
+- H44.119 Panuveitis, unspecified eye
+- J47.9 Bronchiectasis, uncomplicated
+- J85.2 Abscess of lung without pneumonia
+- J94.0 Chylous effusion
+- J94.1 Fibrothorax
+- K83.09 Other cholangitis
+- L98.499 Non-pressure chronic ulcer of skin of other sites with unspecified severity
+- M02.80 Other reactive arthropathies, unspecified site
+- T50.A95A/D/S Adverse effect of other bacterial vaccines
+- Z16.20 Resistance to unspecified antibiotic
+- Z16.30 Resistance to unspecified antimicrobial drugs
+
+Tentative no; reason: positive skin test without active tuberculosis
+- R76.11 Nonspecific reaction to tuberculin skin test without active tuberculosis
+
+Tentative no; reason: antibiotic resistance, not tuberculosis
+- Z16.29 Resistance to other single specified antibiotic
+
+Tentative no; reason: history of tuberculosis, not active
+- Z86.11 Personal history of tuberculosis
+
+
+========
+
+Dialysis patient (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Dialysis patient" (CDSi observation 032) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: dialysis
+- Z99.2 Dependence on renal dialysis

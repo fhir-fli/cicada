@@ -1,0 +1,72 @@
+Chronic hematologic disorders (ICD-10-CM, part 3 of 9)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- D75.1 Secondary polycythemia
+- D80.1 Nonfamilial hypogammaglobulinemia
+- D80.3 Selective deficiency of immunoglobulin G [IgG] subclasses
+- D80.8 Other immunodeficiencies with predominantly antibody defects
+- D81.89 Other combined immunodeficiencies
+- D84.1 Defects in the complement system
+- D84.89 Other immunodeficiencies
+- D84.9 Immunodeficiency, unspecified
+- D86.89 Sarcoidosis of other sites
+- D89.0 Polyclonal hypergammaglobulinemia
+- D89.1 Cryoglobulinemia
+- D89.2 Hypergammaglobulinemia, unspecified
+- E10.69 Type 1 diabetes mellitus with other specified complication
+- E11.69 Type 2 diabetes mellitus with other specified complication
+- E11.9 Type 2 diabetes mellitus without complications
+- E20.89 Other specified hypoparathyroidism
+- E34.328 Other genetic causes of short stature
+- E34.9 Endocrine disorder, unspecified
+- E71.121 Propionic acidemia
+- E78.6 Lipoprotein deficiency
+- E79.89 Other specified disorders of purine and pyrimidine metabolism
+- E80.0 Hereditary erythropoietic porphyria
+- E80.3 Defects of catalase and peroxidase
+- E83.40 Disorders of magnesium metabolism, unspecified
+- E85.4 Organ-limited amyloidosis
+- E85.89 Other amyloidosis
+- E88.09 Other disorders of plasma-protein metabolism, not elsewhere classified
+- E88.49 Other mitochondrial metabolism disorders
+- E88.9 Metabolic disorder, unspecified
+- F78.A9 Other genetic related intellectual disability
+- F88 Other disorders of psychological development
+- F89 Unspecified disorder of psychological development
+- G03.8 Meningitis due to other specified causes
+- G11.19 Other early-onset cerebellar ataxia
+- G12.20 Motor neuron disease, unspecified
+- G13.0 Paraneoplastic neuromyopathy and neuropathy
+- G25.5 Other chorea
+- G31.89 Other specified degenerative diseases of nervous system
+- G63 Polyneuropathy in diseases classified elsewhere
+- G93.49 Other encephalopathy
+- G96.08 Other cranial cerebrospinal fluid leak
+- G96.9 Disorder of central nervous system, unspecified
+- H04.19 Other specified disorders of lacrimal gland
+- H04.69 Other changes of lacrimal passages
+- H10.89 Other conjunctivitis
+- H11.89 Other specified disorders of conjunctiva
+- H35.079 Retinal telangiectasis, unspecified eye
+- H35.20 Other non-diabetic proliferative retinopathy, unspecified eye
+- H36.89 Other retinal disorders in diseases classified elsewhere
+- H47.10 Unspecified papilledema
+- H47.20 Unspecified optic atrophy
+- H57.03 Miosis
+- H60.20 Malignant otitis externa, unspecified ear
+- H70.009 Acute mastoiditis without complications, unspecified ear
+- H70.209 Unspecified petrositis, unspecified ear
+- H90.2 Conductive hearing loss, unspecified
+- H90.5 Unspecified sensorineural hearing loss
+- I25.41 Coronary artery aneurysm
+- I27.23 Pulmonary hypertension due to lung diseases and hypoxia
+- I27.29 Other secondary pulmonary hypertension
+- I28.0 Arteriovenous fistula of pulmonary vessels
+- I41 Myocarditis in diseases classified elsewhere
+- I42.8 Other cardiomyopathies
+- I49.8 Other specified cardiac arrhythmias
+- I77.6 Arteritis, unspecified
+- I78.0 Hereditary hemorrhagic telangiectasia
+- I78.1 Nevus, non-neoplastic

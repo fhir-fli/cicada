@@ -1,0 +1,65 @@
+Interstitial lung disease (ICD-10-CM, part 3 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Interstitial lung disease" (CDSi observation 199) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: hypersensitivity pneumonitis
+- J67.8 Hypersensitivity pneumonitis due to other organic dusts
+- J67.9 Hypersensitivity pneumonitis due to unspecified organic dust
+
+Tentative no; reason: aspiration pneumonitis
+- J69.8 Pneumonitis due to inhalation of other solids and liquids
+
+Tentative yes; reason: chronic radiation lung disease
+- J70.1 Chronic and other pulmonary manifestations due to radiation
+
+Tentative yes; reason: drug-induced interstitial lung disease
+- J70.4 Drug-induced interstitial lung disorders, unspecified
+
+Tentative no; reason: pulmonary edema
+- J81.1 Chronic pulmonary edema
+
+Tentative yes; reason: interstitial lung disease
+- J84.10 Pulmonary fibrosis, unspecified
+- J84.115 Respiratory bronchiolitis interstitial lung disease
+- J84.89 Other specified interstitial pulmonary diseases
+
+Tentative yes; reason: rheumatoid lung disease
+- M05.10 Rheumatoid lung disease with rheumatoid arthritis of unspecified site
+
+Tentative no; reason: acute newborn condition
+- P22.0 Respiratory distress syndrome of newborn
+- P24.01 Meconium aspiration with respiratory symptoms
+
+Tentative no; reason: ectopic tissue
+- Q33.5 Ectopic tissue in lung
+
+
+========
+
+Cystic fibrosis (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cystic fibrosis" (CDSi observation 200) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- D53.1 Other megaloblastic anemias, not elsewhere classified
+- E08.9 Diabetes mellitus due to underlying condition without complications
+- G63 Polyneuropathy in diseases classified elsewhere
+- K29.70 Gastritis, unspecified, without bleeding
+- K63.1 Perforation of intestine (nontraumatic)
+- K74.60 Unspecified cirrhosis of liver
+- K76.6 Portal hypertension
+- K76.9 Liver disease, unspecified
+- K86.89 Other specified diseases of pancreas
+- K86.9 Disease of pancreas, unspecified
+- L65.9 Nonscarring hair loss, unspecified
+- L73.8 Other specified follicular disorders
+- M81.8 Other osteoporosis without current pathological fracture
+- N46.9 Male infertility, unspecified
+- N97.8 Female infertility of other origin
+- O36.8990 Maternal care for other specified fetal problems, unspecified trimester, not applicable or unspecified
+- Q99.89 Other specified chromosome abnormalities
+- R74.8 Abnormal levels of other serum enzymes
+
+Tentative yes; reason: cystic fibrosis
+- E84.19 Cystic fibrosis with other intestinal manifestations
+- E84.8 Cystic fibrosis with other manifestations

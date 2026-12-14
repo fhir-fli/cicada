@@ -1,0 +1,55 @@
+Hemoglobinopathy disorder (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Hemoglobinopathy disorder" (CDSi observation 279) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- D59.8 Other acquired hemolytic anemias
+- D64.89 Other specified anemias
+- D69.42 Congenital and hereditary thrombocytopenia purpura
+- D75.1 Secondary polycythemia
+- F03.90 Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety
+- F78.A9 Other genetic related intellectual disability
+- H35.20 Other non-diabetic proliferative retinopathy, unspecified eye
+- H36.89 Other retinal disorders in diseases classified elsewhere
+- I42.8 Other cardiomyopathies
+- K77 Liver disorders in diseases classified elsewhere
+- L98.8 Other specified disorders of the skin and subcutaneous tissue
+- M10.40 Other secondary gout, unspecified site
+- M14.80 Arthropathies in other specified diseases classified elsewhere, unspecified site
+- M36.3 Arthropathy in other blood disorders
+- N08 Glomerular disorders in diseases classified elsewhere
+- N17.2 Acute kidney failure with medullary necrosis
+- N26.9 Renal sclerosis, unspecified
+- O36.8990 Maternal care for other specified fetal problems, unspecified trimester, not applicable or unspecified
+- O99.019 Anemia complicating pregnancy, unspecified trimester
+- Q99.89 Other specified chromosome abnormalities
+- Q99.9 Chromosomal abnormality, unspecified
+- R23.0 Cyanosis
+- R52 Pain, unspecified
+- R82.3 Hemoglobinuria
+- T41.0X1A/D/S Poisoning by inhaled anesthetics, accidental (unintentional)
+- T46.3X1A/D/S Poisoning by coronary vasodilators, accidental (unintentional)
+- T50.905A/D/S Adverse effect of unspecified drugs, medicaments and biological substances
+- T59.0X1A/D/S Toxic effect of nitrogen oxides, accidental (unintentional)
+- T59.1X1A/D/S Toxic effect of sulfur dioxide, accidental (unintentional)
+- T59.3X1A/D/S Toxic effect of lacrimogenic gas, accidental (unintentional)
+- T59.4X1A/D/S Toxic effect of chlorine gas, accidental (unintentional)
+- T65.0X1A/D/S Toxic effect of cyanides, accidental (unintentional)
+- X08.8XXA/D/S Exposure to other specified smoke, fire and flames
+- X83.8XXA/D/S Intentional self-harm by other specified means
+- Z3A.00 Weeks of gestation of pregnancy not specified
+- Z77.128 Contact with and (suspected) exposure to other hazards in the physical environment
+- Z77.29 Contact with and (suspected) exposure to other hazardous substances
+
+Tentative no; reason: osteonecrosis
+- M90.50 Osteonecrosis in diseases classified elsewhere, unspecified site
+
+Tentative no; reason: anemia in childbirth
+- O99.02 Anemia complicating childbirth
+
+Tentative no; reason: the code's meaning is not this condition
+- T53.5X1A/D/S Toxic effect of chlorofluorocarbons, accidental (unintentional)
+- T58.11XA/D/S Toxic effect of carbon monoxide from utility gas, accidental (unintentional)
+- T58.91XA/D/S Toxic effect of carbon monoxide from unspecified source, accidental (unintentional)
+- T58.92XA/D/S Toxic effect of carbon monoxide from unspecified source, intentional self-harm
+- T58.94XA/D/S Toxic effect of carbon monoxide from unspecified source, undetermined

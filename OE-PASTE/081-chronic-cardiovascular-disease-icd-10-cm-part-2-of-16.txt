@@ -1,0 +1,66 @@
+Chronic cardiovascular disease (ICD-10-CM, part 2 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- D29.0 Benign neoplasm of penis
+- D29.4 Benign neoplasm of scrotum
+- D35.6 Benign neoplasm of aortic body and other paraganglia
+- D36.9 Benign neoplasm, unspecified site
+- D37.8 Neoplasm of uncertain behavior of other specified digestive organs
+- D44.7 Neoplasm of uncertain behavior of aortic body and other paraganglia
+- D47.1 Chronic myeloproliferative disease
+- D47.2 Monoclonal gammopathy
+- D49.1 Neoplasm of unspecified behavior of respiratory system
+- D49.2 Neoplasm of unspecified behavior of bone, soft tissue, and skin
+- D49.7 Neoplasm of unspecified behavior of endocrine glands and other parts of nervous system
+- D49.9 Neoplasm of unspecified behavior of unspecified site
+- D58.8 Other specified hereditary hemolytic anemias
+- D58.9 Hereditary hemolytic anemia, unspecified
+- D59.5 Paroxysmal nocturnal hemoglobinuria [Marchiafava-Micheli]
+- D61.2 Aplastic anemia due to other external agents
+- D64.9 Anemia, unspecified
+- D65 Disseminated intravascular coagulation [defibrination syndrome]
+- D68.9 Coagulation defect, unspecified
+- D69.42 Congenital and hereditary thrombocytopenia purpura
+- D69.49 Other primary thrombocytopenia
+- D69.59 Other secondary thrombocytopenia
+- D69.6 Thrombocytopenia, unspecified
+- D69.8 Other specified hemorrhagic conditions
+- D75.1 Secondary polycythemia
+- D75.9 Disease of blood and blood-forming organs, unspecified
+- D84.1 Defects in the complement system
+- D84.89 Other immunodeficiencies
+- D84.9 Immunodeficiency, unspecified
+- D86.9 Sarcoidosis, unspecified
+- D89.0 Polyclonal hypergammaglobulinemia
+- D89.1 Cryoglobulinemia
+- D89.813 Graft-versus-host disease, unspecified
+- D89.84 IgG4-related disease
+- E03.1 Congenital hypothyroidism without goiter
+- E03.9 Hypothyroidism, unspecified
+- E05.90 Thyrotoxicosis, unspecified without thyrotoxic crisis or storm
+- E10.22 Type 1 diabetes mellitus with diabetic chronic kidney disease
+- E11.22 Type 2 diabetes mellitus with diabetic chronic kidney disease
+- E11.319 Type 2 diabetes mellitus with unspecified diabetic retinopathy without macular edema
+- E11.3499 Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, unspecified eye
+- E11.621 Type 2 diabetes mellitus with foot ulcer
+- E11.622 Type 2 diabetes mellitus with other skin ulcer
+- E11.628 Type 2 diabetes mellitus with other skin complications
+- E13.9 Other specified diabetes mellitus without complications
+- E23.0 Hypopituitarism
+- E27.8 Other specified disorders of adrenal gland
+- E34.328 Other genetic causes of short stature
+- E46 Unspecified protein-calorie malnutrition
+- E66.89 Other obesity not elsewhere classified
+- E70.29 Other disorders of tyrosine metabolism
+- E74.00 Glycogen storage disease, unspecified
+- E74.02 Pompe disease
+- E74.09 Other glycogen storage disease
+- E75.29 Other sphingolipidosis
+- E78.89 Other lipoprotein metabolism disorders
+- E79.0 Hyperuricemia without signs of inflammatory arthritis and tophaceous disease
+- E80.29 Other porphyria
+- E83.19 Other disorders of iron metabolism
+- E83.59 Other disorders of calcium metabolism
+- E85.1 Neuropathic heredofamilial amyloidosis

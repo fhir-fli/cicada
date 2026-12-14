@@ -1,0 +1,69 @@
+Immunocompromised (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Immunocompromised" (CDSi observation 003) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- B34.0 Adenovirus infection, unspecified
+
+Tentative yes; reason: antibody-deficiency immunodeficiency is immunocompromise
+- D80.9 Immunodeficiency with predominantly antibody defects, unspecified
+
+Tentative yes; reason: CVID is immunocompromise
+- D83.9 Common variable immunodeficiency, unspecified
+
+Tentative yes; reason: specified immunodeficiency
+- D84.8 Other specified immunodeficiencies
+
+Tentative yes; reason: immunodeficiency
+- D84.9 Immunodeficiency, unspecified
+
+
+========
+
+Recipient of a hematopoietic stem cell transplant (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Recipient of a hematopoietic stem cell transplant" (CDSi observation 004) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: chronic GVHD means a stem cell transplant
+- D89.811 Chronic graft-versus-host disease
+
+Tentative yes; reason: complication of a marrow transplant implies a recipient
+- T86.00 Unspecified complication of bone marrow transplant
+- T86.09 Other complications of bone marrow transplant
+
+Tentative yes; reason: stem cell transplant status
+- Z94.84 Stem cells transplant status
+
+
+========
+
+Hepatitis C virus infection (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Hepatitis C virus infection" (CDSi observation 005) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- B18.1 Chronic viral hepatitis B without delta-agent
+- B19.10 Unspecified viral hepatitis B without hepatic coma
+- B19.9 Unspecified viral hepatitis without hepatic coma
+- B20 Human immunodeficiency virus [HIV] disease
+- D89.1 Cryoglobulinemia
+- K74.60 Unspecified cirrhosis of liver
+- N08 Glomerular disorders in diseases classified elsewhere
+- O98.419 Viral hepatitis complicating pregnancy, unspecified trimester
+- P35.3 Congenital viral hepatitis
+- T80.29XA/D/S Infection following other infusion, transfusion and therapeutic injection
+
+Tentative yes; reason: chronic HCV is HCV infection
+- B18.2 Chronic viral hepatitis C
+
+Tentative no; reason: other chronic viral hepatitis, not stated as C
+- B18.8 Other chronic viral hepatitis
+
+Tentative no; reason: hepatic failure has causes other than HCV
+- K72.91 Hepatic failure, unspecified with coma
+
+Tentative no; reason: fibrosis has causes other than HCV
+- K74.02 Hepatic fibrosis, advanced fibrosis
+
+Tentative no; reason: liver transplant infection is not HCV
+- T86.43 Liver transplant infection

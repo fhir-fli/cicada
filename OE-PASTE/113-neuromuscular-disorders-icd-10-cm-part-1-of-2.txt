@@ -1,0 +1,68 @@
+Neuromuscular disorders (ICD-10-CM, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Neuromuscular disorders" (CDSi observation 285) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+- A48.0 Gas gangrene
+- T36.95XA/D/S Adverse effect of unspecified systemic antibiotic
+- T50.6X5A/D/S Adverse effect of antidotes and chelating agents
+- T50.905A/D/S Adverse effect of unspecified drugs, medicaments and biological substances
+- T57.1X1A/D/S Toxic effect of phosphorus and its compounds, accidental (unintentional)
+- T61.774A/D/S Other fish poisoning, undetermined
+- T61.781A/D/S Other shellfish poisoning, accidental (unintentional)
+- T65.94XA/D/S Toxic effect of unspecified substance, undetermined
+- T79.6XXA/D/S Traumatic ischemia of muscle
+- T79.A19A/D/S Traumatic compartment syndrome of unspecified upper extremity
+- T79.A21A/D/S Traumatic compartment syndrome of right lower extremity
+- T79.A22A/D/S Traumatic compartment syndrome of left lower extremity
+- T79.A29A/D/S Traumatic compartment syndrome of unspecified lower extremity
+- T88.8XXA/D/S Other specified complications of surgical and medical care, not elsewhere classified
+
+Tentative no; reason: the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+- A48.8 Other specified bacterial diseases
+- A49.8 Other bacterial infections of unspecified site
+- C80.1 Malignant (primary) neoplasm, unspecified
+- D15.0 Benign neoplasm of thymus
+- D51.0 Vitamin B12 deficiency anemia due to intrinsic factor deficiency
+- E03.9 Hypothyroidism, unspecified
+- E05.90 Thyrotoxicosis, unspecified without thyrotoxic crisis or storm
+- E66.9 Obesity, unspecified
+- E74.89 Other specified disorders of carbohydrate metabolism
+- F02.818 Dementia in other diseases classified elsewhere, unspecified severity, with other behavioral disturbance
+- G24.5 Blepharospasm
+- G24.8 Other dystonia
+- G31.89 Other specified degenerative diseases of nervous system
+- G50.9 Disorder of trigeminal nerve, unspecified
+- G51.39 Clonic hemifacial spasm, unspecified
+- G51.4 Facial myokymia
+- G90.9 Disorder of the autonomic nervous system, unspecified
+- H02.439 Paralytic ptosis unspecified eyelid
+- H35.52 Pigmentary retinal dystrophy
+- H49.889 Other paralytic strabismus, unspecified eye
+- H49.9 Unspecified paralytic strabismus
+- H90.5 Unspecified sensorineural hearing loss
+- H91.90 Unspecified hearing loss, unspecified ear
+- I42.0 Dilated cardiomyopathy
+- I42.2 Other hypertrophic cardiomyopathy
+- I42.9 Cardiomyopathy, unspecified
+- M62.81 Muscle weakness (generalized)
+- M62.89 Other specified disorders of muscle
+- Q04.3 Other reduction deformities of brain
+- Q07.8 Other specified congenital malformations of nervous system
+- Q24.8 Other specified congenital malformations of heart
+- Q68.1 Congenital deformity of finger(s) and hand
+- Q99.89 Other specified chromosome abnormalities
+- R06.89 Other abnormalities of breathing
+- R27.0 Ataxia, unspecified
+- R47.1 Dysarthria and anarthria
+- R49.0 Dysphonia
+- R49.8 Other voice and resonance disorders
+
+Tentative yes; reason: hereditary motor and sensory neuropathy (Charcot-Marie-Tooth) is a peripheral nerve disorder
+- G60.0 Hereditary motor and sensory neuropathy
+
+Tentative yes; reason: myoneural (neuromuscular junction) disorder
+- G70.9 Myoneural disorder, unspecified
+
+Tentative yes; reason: muscular dystrophy
+- G71.00 Muscular dystrophy, unspecified

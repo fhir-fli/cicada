@@ -1,0 +1,38 @@
+Allergic reaction to polysorbate 80 (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Allergic reaction to polysorbate 80" (CDSi observation 187) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: names no substance
+- T78.49XA Other allergy, initial encounter
+- Z88.8 Allergy status to other drugs, medicaments and biological substances
+
+
+========
+
+Known allergy to Polyethylene glycol [PEG] (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Known allergy to Polyethylene glycol [PEG]" (CDSi observation 188) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: names no substance
+- T78.49XA Other allergy, initial encounter
+- Z88.8 Allergy status to other drugs, medicaments and biological substances
+
+
+========
+
+Receipt of CAR-T-cell therapy (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Receipt of CAR-T-cell therapy" (CDSi observation 191) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: stem cell transplant is not CAR-T
+- Z94.84 Stem cells transplant status
+
+
+========
+
+Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine" (CDSi observation 192) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: institution residence is not egg-vaccine allergy
+- Z59.3 Problems related to living in residential institution
