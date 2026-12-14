@@ -254,7 +254,7 @@ test cases send CDSi observation codes directly and never reach this path**;
   neuromuscular diseases; 209 counts TTS after adenovirus-vector COVID-19 vaccine and
   VITT. CDC lists no code reaching these, so they live in the policy's `snomed` section
   and, for ICD-10-CM, `added_icd10cm`.
-- OpenEvidence 2026-12-13, allergy records naming only a substance (not yet built):
+- OpenEvidence 2026-12-13, allergy records naming only a substance (not yet built; plan waits on Grey):
   "Severe allergic reaction to" conditions need anaphylaxis or an equivalent manifestation,
   reaction severity severe, or criticality high (a delayed-type or non-allergic manifestation
   overrides); type intolerance neither qualifies nor disqualifies. "Allergic reaction to",
@@ -262,9 +262,19 @@ test cases send CDSi observation codes directly and never reach this path**;
   except intolerance with a clearly non-allergic manifestation (PEG laxative diarrhea). Egg
   (101) matters for yellow fever, not influenza. An aminoglycoside class record counts for
   neomycin, gentamicin and streptomycin only with anaphylaxis or a severe reaction;
-  polymyxin B only by name. Conflict sent back to OpenEvidence the same day: CDC's own codes
-  for the severe conditions (294468006 Allergy to neomycin, 292927007 Neomycin adverse
-  reaction, 294847001 Allergy to gelatin, ...) carry no severity.
+  polymyxin B only by name. Follow-up the same day (CDC's own codes for the severe
+  conditions, such as 294468006 Allergy to neomycin, carry no severity): apply the severity
+  rule to every record, CDC's codes included; an unqualified record is "possible, verify",
+  counted only where a clinician sees and can override, never in unattended forecasting.
+  A CVX alone never meets an "after previous dose of" condition; an unqualified "adverse
+  reaction to vaccine" is not met. Severe alone: anaphylaxis (39579001), laryngeal edema
+  (51599000), airway angioedema, stridor (70407001; OpenEvidence gave 70076002, which is
+  rhinitis), bronchospasm, wheezing, hypotension, shock, respiratory or cardiac arrest.
+  Severe in combination: skin (urticaria, angioedema, itching, flushing) plus dyspnea,
+  syncope, vomiting or abdominal pain. Override only when every manifestation is delayed
+  (contact dermatitis, injection-site reaction), immune-complex, dose toxicity, vasovagal or
+  non-allergic; SJS/TEN/DRESS go to verify. Non-allergic: GI and constitutional symptoms
+  (egg vomiting stays allergic). Intolerance with no manifestation counts presumptively.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,
