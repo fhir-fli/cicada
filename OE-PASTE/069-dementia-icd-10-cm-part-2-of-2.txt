@@ -1,0 +1,47 @@
+Dementia (ICD-10-CM, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Dementia" (CDSi observation 202) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- Q99.9 Chromosomal abnormality, unspecified
+- R41.0 Disorientation, unspecified
+- R41.9 Unspecified symptoms and signs involving cognitive functions and awareness
+- R44.3 Hallucinations, unspecified
+- R47.02 Dysphasia
+- S09.90XS Unspecified injury of head, sequela
+- T14.90XS Injury, unspecified, sequela
+- T38.815A/D/S Adverse effect of anterior pituitary [adenohypophyseal] hormones
+- T50.905A/D/S Adverse effect of unspecified drugs, medicaments and biological substances
+- T56.91XA/D/S Toxic effect of unspecified metal, accidental (unintentional)
+- T57.2X1A/D/S Toxic effect of manganese and its compounds, accidental (unintentional)
+- T58.91XA/D/S Toxic effect of carbon monoxide from unspecified source, accidental (unintentional)
+- T65.91XA/D/S Toxic effect of unspecified substance, accidental (unintentional)
+- T79.8XXA/D/S Other early complications of trauma
+- T80.89XA/D/S Other complications following infusion, transfusion and therapeutic injection
+- T86.99 Other complications of unspecified transplanted organ and tissue
+- W88.8XXA/D/S Exposure to other ionizing radiation
+- Y84.1 Kidney dialysis as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure
+- Z91.83 Wandering in diseases classified elsewhere
+
+Tentative no; reason: CNS infection
+- A81.9 Atypical virus infection of central nervous system, unspecified
+
+Tentative no; reason: the code's meaning is not this observation
+- E51.8 Other manifestations of thiamine deficiency
+
+Tentative yes; reason: dementia
+- F01.50 Vascular dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety
+- F02.80 Dementia in other diseases classified elsewhere, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety
+- F03.90 Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety
+- F03.918 Unspecified dementia, unspecified severity, with other behavioral disturbance
+- G31.01 Pick's disease
+- G31.09 Other frontotemporal neurocognitive disorder
+
+Tentative no; reason: postconcussional syndrome
+- F07.81 Postconcussional syndrome
+
+Tentative no; reason: hypertensive encephalopathy, acute
+- I67.4 Hypertensive encephalopathy
+
+Tentative no; reason: cerebrovascular
+- I67.858 Other hereditary cerebrovascular disease

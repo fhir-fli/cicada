@@ -1,0 +1,89 @@
+Chronic cardiovascular disease (ICD-10-CM, part 13 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: coronary disease
+- I25.10 Atherosclerotic heart disease of native coronary artery without angina pectoris
+- I25.118 Atherosclerotic heart disease of native coronary artery with other forms of angina pectoris
+- I25.41 Coronary artery aneurysm
+- I25.709 Atherosclerosis of coronary artery bypass graft(s), unspecified, with unspecified angina pectoris
+- I25.810 Atherosclerosis of coronary artery bypass graft(s) without angina pectoris
+- I25.85 Chronic coronary microvascular dysfunction
+
+Tentative yes; reason: myocardial infarction
+- I21.29 ST elevation (STEMI) myocardial infarction involving other sites
+- I21.3 ST elevation (STEMI) myocardial infarction of unspecified site
+- I21.4 Non-ST elevation (NSTEMI) myocardial infarction
+- I21.9 Acute myocardial infarction, unspecified
+- I21.A9 Other myocardial infarction type
+- I22.2 Subsequent non-ST elevation (NSTEMI) myocardial infarction
+- I23.4 Rupture of chordae tendineae as current complication following acute myocardial infarction
+- I23.6 Thrombosis of atrium, auricular appendage, and ventricle as current complications following acute myocardial infarction
+
+Tentative yes; reason: coronary thrombosis
+- I24.0 Acute coronary thrombosis not resulting in myocardial infarction
+
+Tentative yes; reason: ischemic heart disease
+- I24.89 Other forms of acute ischemic heart disease
+
+Tentative yes; reason: old myocardial infarction is coronary disease
+- I25.2 Old myocardial infarction
+
+Tentative yes; reason: aneurysm of heart
+- I25.3 Aneurysm of heart
+
+Tentative yes; reason: coronary dissection
+- I25.42 Coronary artery dissection
+
+Tentative yes; reason: ischemic cardiomyopathy
+- I25.5 Ischemic cardiomyopathy
+
+Tentative yes; reason: chronic ischemic heart disease
+- I25.89 Other forms of chronic ischemic heart disease
+- I25.9 Chronic ischemic heart disease, unspecified
+
+Tentative yes; reason: pulmonary embolism is a CDC code for "Chronic cardiovascular disease"
+- I26.99 Other pulmonary embolism without acute cor pulmonale
+
+Tentative yes; reason: pulmonary hypertension is a CDC code for "Chronic cardiovascular disease"
+- I27.0 Primary pulmonary hypertension
+
+Tentative no; reason: acute pericarditis
+- I30.0 Acute nonspecific idiopathic pericarditis
+
+Tentative yes; reason: chronic pericarditis
+- I31.0 Chronic adhesive pericarditis
+
+Tentative yes; reason: chronic constrictive pericarditis
+- I31.1 Chronic constrictive pericarditis
+
+Tentative yes; reason: chronic mitral valve disease
+- I34.0 Nonrheumatic mitral (valve) insufficiency
+
+Tentative yes; reason: aortic stenosis
+- I35.0 Nonrheumatic aortic (valve) stenosis
+
+Tentative yes; reason: aortic insufficiency
+- I35.1 Nonrheumatic aortic (valve) insufficiency
+
+Tentative yes; reason: aortic valve disease
+- I35.8 Other nonrheumatic aortic valve disorders
+
+Tentative yes; reason: cardiomyopathy
+- I42.0 Dilated cardiomyopathy
+- I42.4 Endocardial fibroelastosis
+- I42.5 Other restrictive cardiomyopathy
+- I42.7 Cardiomyopathy due to drug and external agent
+- I42.8 Other cardiomyopathies
+- I42.9 Cardiomyopathy, unspecified
+- I43 Cardiomyopathy in diseases classified elsewhere
+
+Tentative yes; reason: heart block
+- I44.1 Atrioventricular block, second degree
+- I45.5 Other specified heart block
+
+Tentative yes; reason: long QT
+- I45.81 Long QT syndrome
+
+Tentative yes; reason: conduction disorder
+- I45.89 Other specified conduction disorders

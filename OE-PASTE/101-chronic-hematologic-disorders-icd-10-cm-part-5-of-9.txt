@@ -1,0 +1,61 @@
+Chronic hematologic disorders (ICD-10-CM, part 5 of 9)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- M27.2 Inflammatory conditions of jaws
+- M36.1 Arthropathy in neoplastic disease
+- M46.50 Other infective spondylopathies, site unspecified
+- M53.84 Other specified dorsopathies, thoracic region
+- M53.86 Other specified dorsopathies, lumbar region
+- M65.90 Unspecified synovitis and tenosynovitis, unspecified site
+- M79.89 Other specified soft tissue disorders
+- M81.0 Age-related osteoporosis without current pathological fracture
+- M81.8 Other osteoporosis without current pathological fracture
+- M86.8X1 Other osteomyelitis, shoulder
+- M86.8X5 Other osteomyelitis, thigh
+- M86.8X7 Other osteomyelitis, ankle and foot
+- M87.30 Other secondary osteonecrosis, unspecified bone
+- M90.80 Osteopathy in diseases classified elsewhere, unspecified site
+- N05.8 Unspecified nephritic syndrome with other morphologic changes
+- N05.9 Unspecified nephritic syndrome with unspecified morphologic changes
+- N08 Glomerular disorders in diseases classified elsewhere
+- N17.2 Acute kidney failure with medullary necrosis
+- N26.9 Renal sclerosis, unspecified
+- N28.89 Other specified disorders of kidney and ureter
+- N28.9 Disorder of kidney and ureter, unspecified
+- N29 Other disorders of kidney and ureter in diseases classified elsewhere
+- N34.0 Urethral abscess
+- N34.2 Other urethritis
+- N48.29 Other inflammatory disorders of penis
+- N51 Disorders of male genital organs in diseases classified elsewhere
+- N76.3 Subacute and chronic vulvitis
+- O36.20X0 Maternal care for hydrops fetalis, unspecified trimester, not applicable or unspecified
+- O36.8990 Maternal care for other specified fetal problems, unspecified trimester, not applicable or unspecified
+- O99.019 Anemia complicating pregnancy, unspecified trimester
+- O99.02 Anemia complicating childbirth
+- O99.892 Other specified diseases and conditions complicating childbirth
+- P37.1 Congenital toxoplasmosis
+- P54.8 Other specified neonatal hemorrhages
+- Q18.8 Other specified congenital malformations of face and neck
+- Q18.9 Congenital malformation of face and neck, unspecified
+- Q21.10 Atrial septal defect, unspecified
+- Q24.9 Congenital malformation of heart, unspecified
+- Q27.39 Arteriovenous malformation, other site
+- Q27.8 Other specified congenital malformations of peripheral vascular system
+- Q27.9 Congenital malformation of peripheral vascular system, unspecified
+- Q28.2 Arteriovenous malformation of cerebral vessels
+- Q28.8 Other specified congenital malformations of circulatory system
+- Q30.0 Choanal atresia
+- Q33.6 Congenital hypoplasia and dysplasia of lung
+- Q33.8 Other congenital malformations of lung
+- Q40.8 Other specified congenital malformations of upper alimentary tract
+- Q43.8 Other specified congenital malformations of intestine
+- Q43.9 Congenital malformation of intestine, unspecified
+- Q44.2 Atresia of bile ducts
+- Q45.8 Other specified congenital malformations of digestive system
+- Q61.4 Renal dysplasia
+- Q63.3 Hyperplastic and giant kidney
+- Q63.9 Congenital malformation of kidney, unspecified
+- Q67.0 Congenital facial asymmetry
+- Q69.9 Polydactyly, unspecified

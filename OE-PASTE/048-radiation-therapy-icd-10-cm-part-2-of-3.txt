@@ -1,0 +1,54 @@
+Radiation therapy (ICD-10-CM, part 2 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Radiation therapy" (CDSi observation 159) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: not radiotherapy: ultraviolet or sun exposure, a drug or toxic effect, a burn, or a disorder with many causes, reached through UMLS links from disorders due to radiation
+- L56.2 Photocontact dermatitis [berloque dermatitis]
+- L56.8 Other specified acute skin changes due to ultraviolet radiation
+- L57.0 Actinic keratosis
+- L57.8 Other skin changes due to chronic exposure to nonionizing radiation
+- L59.8 Other specified disorders of the skin and subcutaneous tissue related to radiation
+- L59.9 Disorder of the skin and subcutaneous tissue related to radiation, unspecified
+- L60.1 Onycholysis
+- L66.9 Cicatricial alopecia, unspecified
+- L70.8 Other acne
+- L70.9 Acne, unspecified
+- L71.9 Rosacea, unspecified
+- L73.8 Other specified follicular disorders
+- L76.82 Other postprocedural complications of skin and subcutaneous tissue
+- L81.4 Other melanin hyperpigmentation
+- L81.6 Other disorders of diminished melanin formation
+- L81.9 Disorder of pigmentation, unspecified
+- L98.499 Non-pressure chronic ulcer of skin of other sites with unspecified severity
+- M35.9 Systemic involvement of connective tissue, unspecified
+- M81.8 Other osteoporosis without current pathological fracture
+- M87.88 Other osteonecrosis, other site
+- N46.124 Oligospermia due to radiation
+- N76.89 Other specified inflammation of vagina and vulva
+- N99.89 Other postprocedural complications and disorders of genitourinary system
+- Q84.2 Other congenital malformations of hair
+- Q87.19 Other congenital malformation syndromes predominantly associated with short stature
+- R21 Rash and other nonspecific skin eruption
+- R41.89 Other symptoms and signs involving cognitive functions and awareness
+- R53.83 Other fatigue
+- R62.52 Short stature (child)
+- T30.0 Burn of unspecified body region, unspecified degree
+- T38.2X5A/D/S Adverse effect of antithyroid drugs
+- T39.395A/D/S Adverse effect of other nonsteroidal anti-inflammatory drugs [NSAID]
+- T42.0X5A/D/S Adverse effect of hydantoin derivatives
+- T49.8X1A/D/S Poisoning by other topical agents, accidental (unintentional)
+- T49.8X5A/D/S Adverse effect of other topical agents
+- T49.95XA/D/S Adverse effect of unspecified topical agent
+- T50.905A/D/S Adverse effect of unspecified drugs, medicaments and biological substances
+- T53.7X1A/D/S Toxic effect of other halogen derivatives of aromatic hydrocarbons, accidental (unintentional)
+- T60.3X1A/D/S Toxic effect of herbicides and fungicides, accidental (unintentional)
+- T65.6X1A/D/S Toxic effect of paints and dyes, not elsewhere classified, accidental (unintentional)
+- T65.891A/D/S Toxic effect of other specified substances, accidental (unintentional)
+- T65.91XA/D/S Toxic effect of unspecified substance, accidental (unintentional)
+- T66.XXXD/S Radiation sickness, unspecified
+- T80.89XA/D/S Other complications following infusion, transfusion and therapeutic injection
+- T81.89XA/D/S Other complications of procedures, not elsewhere classified
+- T88.8XXA/D/S Other specified complications of surgical and medical care, not elsewhere classified
+- W88.8XXA/D/S Exposure to other ionizing radiation
+- W89.8XXS Exposure to other man-made visible and ultraviolet light, sequela
+- W89.9XXA/D/S Exposure to unspecified man-made visible and ultraviolet light

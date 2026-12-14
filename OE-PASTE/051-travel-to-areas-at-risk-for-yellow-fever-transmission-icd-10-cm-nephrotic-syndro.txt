@@ -1,0 +1,38 @@
+Travel to areas at risk for Yellow Fever transmission (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Travel to areas at risk for Yellow Fever transmission" (CDSi observation 162) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: nephrotic syndrome is not yellow fever travel
+- N04.9 Nephrotic syndrome with unspecified morphologic changes
+
+
+========
+
+Nephrotic Syndrome (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Nephrotic Syndrome" (CDSi observation 167) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- B20 Human immunodeficiency virus [HIV] disease
+- B54 Unspecified malaria
+- B99.9 Unspecified infectious disease
+- E27.1 Primary adrenocortical insufficiency
+- E85.9 Amyloidosis, unspecified
+- H90.5 Unspecified sensorineural hearing loss
+- J84.9 Interstitial pulmonary disease, unspecified
+- M30.0 Polyarteritis nodosa
+- N05.9 Unspecified nephritic syndrome with unspecified morphologic changes
+- N08 Glomerular disorders in diseases classified elsewhere
+- N17.0 Acute kidney failure with tubular necrosis
+- N26.9 Renal sclerosis, unspecified
+- Q02 Microcephaly
+- Q15.9 Congenital malformation of eye, unspecified
+- Q25.6 Stenosis of pulmonary artery
+- Q81.9 Epidermolysis bullosa, unspecified
+
+Tentative yes; reason: nephrotic syndrome
+- N04.1 Nephrotic syndrome with focal and segmental glomerular lesions
+- N04.9 Nephrotic syndrome with unspecified morphologic changes
+
+Tentative no; reason: hiatus hernia
+- Q40.1 Congenital hiatus hernia

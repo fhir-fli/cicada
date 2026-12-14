@@ -1,0 +1,83 @@
+Chronic heart disease (ICD-10-CM, part 4 of 5)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: circulatory, not heart
+- E11.59 Type 2 diabetes mellitus with other circulatory complications
+
+Tentative no; reason: the code's meaning is not this observation
+- E63.8 Other specified nutritional deficiencies
+- P22.8 Other respiratory distress of newborn
+
+Tentative no; reason: metabolic; heart only sometimes
+- E71.40 Disorder of carnitine metabolism, unspecified
+- E74.00 Glycogen storage disease, unspecified
+- E76.3 Mucopolysaccharidosis, unspecified
+
+Tentative no; reason: cardiomyopathy common but not coded
+- G11.11 Friedreich ataxia
+
+Tentative yes; reason: mitral stenosis is a CDC code for "Chronic heart disease"
+- I05.0 Rheumatic mitral stenosis
+- I34.2 Nonrheumatic mitral (valve) stenosis
+
+Tentative yes; reason: rheumatic valve disease
+- I05.8 Other rheumatic mitral valve diseases
+- I05.9 Rheumatic mitral valve disease, unspecified
+- I07.0 Rheumatic tricuspid stenosis
+- I07.1 Rheumatic tricuspid insufficiency
+- I07.9 Rheumatic tricuspid valve disease, unspecified
+
+Tentative yes; reason: chronic rheumatic valve disease
+- I07.2 Rheumatic tricuspid stenosis and insufficiency
+- I08.0 Rheumatic disorders of both mitral and aortic valves
+
+Tentative yes; reason: rheumatic heart disease
+- I09.9 Rheumatic heart disease, unspecified
+
+Tentative yes; reason: heart failure
+- I13.0 Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease
+
+Tentative yes; reason: coronary disease
+- I20.0 Unstable angina
+- I20.1 Angina pectoris with documented spasm
+- I20.81 Angina pectoris with coronary microvascular dysfunction
+- I25.810 Atherosclerosis of coronary artery bypass graft(s) without angina pectoris
+- I25.84 Coronary atherosclerosis due to calcified coronary lesion
+
+Tentative yes; reason: angina is coronary disease
+- I20.89 Other forms of angina pectoris
+- I20.9 Angina pectoris, unspecified
+
+Tentative yes; reason: myocardial infarction is coronary disease
+- I21.4 Non-ST elevation (NSTEMI) myocardial infarction
+- I21.9 Acute myocardial infarction, unspecified
+
+Tentative yes; reason: complication of myocardial infarction
+- I23.0 Hemopericardium as current complication following acute myocardial infarction
+- I23.3 Rupture of cardiac wall without hemopericardium as current complication following acute myocardial infarction
+- I23.6 Thrombosis of atrium, auricular appendage, and ventricle as current complications following acute myocardial infarction
+
+Tentative yes; reason: ischemic heart disease
+- I24.89 Other forms of acute ischemic heart disease
+- I24.9 Acute ischemic heart disease, unspecified
+- I25.6 Silent myocardial ischemia
+
+Tentative yes; reason: coronary arteriosclerosis is a CDC code for "Chronic heart disease"
+- I25.10 Atherosclerotic heart disease of native coronary artery without angina pectoris
+
+Tentative yes; reason: old myocardial infarction is coronary disease
+- I25.2 Old myocardial infarction
+
+Tentative yes; reason: aneurysm of heart
+- I25.3 Aneurysm of heart
+
+Tentative yes; reason: coronary dissection
+- I25.42 Coronary artery dissection
+
+Tentative yes; reason: chronic ischemic heart disease
+- I25.89 Other forms of chronic ischemic heart disease
+- I25.9 Chronic ischemic heart disease, unspecified
+
+Tentative yes; reason: Eisenmenger syndrome is cyanotic congenital heart disease
+- I27.83 Eisenmenger's syndrome

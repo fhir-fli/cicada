@@ -1,0 +1,71 @@
+Diabetes (ICD-10-CM, part 1 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Diabetes" (CDSi observation 014) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- D53.1 Other megaloblastic anemias, not elsewhere classified
+- D57.1 Sickle-cell disease without crisis
+- D63.8 Anemia in other chronic diseases classified elsewhere
+- E16.1 Other hypoglycemia
+- E16.2 Hypoglycemia, unspecified
+- E23.2 Diabetes insipidus
+- E31.0 Autoimmune polyglandular failure
+- E34.328 Other genetic causes of short stature
+- E34.8 Other specified endocrine disorders
+- E43 Unspecified severe protein-calorie malnutrition
+- E46 Unspecified protein-calorie malnutrition
+- E66.9 Obesity, unspecified
+- E78.2 Mixed hyperlipidemia
+- E78.5 Hyperlipidemia, unspecified
+- E78.89 Other lipoprotein metabolism disorders
+- E84.9 Cystic fibrosis, unspecified
+- E87.0 Hyperosmolality and hypernatremia
+- E87.20 Acidosis, unspecified
+- E88.10 Lipodystrophy, unspecified
+- E88.818 Other insulin resistance
+- E88.9 Metabolic disorder, unspecified
+- F70 Mild intellectual disabilities
+- F78.A9 Other genetic related intellectual disability
+- F79 Unspecified intellectual disabilities
+- G25.3 Myoclonus
+- G31.89 Other specified degenerative diseases of nervous system
+- G40.909 Epilepsy, unspecified, not intractable, without status epilepticus
+- G52.9 Cranial nerve disorder, unspecified
+- G53 Cranial nerve disorders in diseases classified elsewhere
+- G54.0 Brachial plexus disorders
+- G58.7 Mononeuritis multiplex
+- G71.3 Mitochondrial myopathy, not elsewhere classified
+- G93.89 Other specified disorders of brain
+- H16.239 Neurotrophic keratoconjunctivitis, unspecified eye
+- H20.9 Unspecified iridocyclitis
+- H21.1X9 Other vascular disorders of iris and ciliary body, unspecified eye
+- H33.40 Traction detachment of retina, unspecified eye
+- H34.9 Unspecified retinal vascular occlusion
+- H35.041 Retinal micro-aneurysms, unspecified, right eye
+- H35.042 Retinal micro-aneurysms, unspecified, left eye
+- H35.52 Pigmentary retinal dystrophy
+- H40.009 Preglaucoma, unspecified, unspecified eye
+- H40.9 Unspecified glaucoma
+- H42 Glaucoma in diseases classified elsewhere
+- H43.10 Vitreous hemorrhage, unspecified eye
+- H43.11 Vitreous hemorrhage, right eye
+- H43.12 Vitreous hemorrhage, left eye
+- H47.22 Hereditary optic atrophy
+- H53.30 Unspecified disorder of binocular vision
+- H54.3 Unqualified visual loss, both eyes
+- H90.5 Unspecified sensorineural hearing loss
+- H91.90 Unspecified hearing loss, unspecified ear
+- I12.0 Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease
+- I20.9 Angina pectoris, unspecified
+- I25.10 Atherosclerotic heart disease of native coronary artery without angina pectoris
+- I43 Cardiomyopathy in diseases classified elsewhere
+- I70.90 Unspecified atherosclerosis
+- K05.10 Chronic gingivitis, plaque induced
+- K06.9 Disorder of gingiva and edentulous alveolar ridge, unspecified
+- K86.89 Other specified diseases of pancreas
+- K86.9 Disease of pancreas, unspecified
+- L03.119 Cellulitis of unspecified part of limb
+- L08.9 Local infection of the skin and subcutaneous tissue, unspecified
+- L68.0 Hirsutism
+- L83 Acanthosis nigricans
+- L97.309 Non-pressure chronic ulcer of unspecified ankle with unspecified severity

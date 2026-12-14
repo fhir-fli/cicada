@@ -1,0 +1,54 @@
+Chronic cardiovascular disease (ICD-10-CM, part 6 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- L97.209 Non-pressure chronic ulcer of unspecified calf with unspecified severity
+- L97.309 Non-pressure chronic ulcer of unspecified ankle with unspecified severity
+- L97.409 Non-pressure chronic ulcer of unspecified heel and midfoot with unspecified severity
+- L97.419 Non-pressure chronic ulcer of right heel and midfoot with unspecified severity
+- L97.429 Non-pressure chronic ulcer of left heel and midfoot with unspecified severity
+- L97.509 Non-pressure chronic ulcer of other part of unspecified foot with unspecified severity
+- L97.519 Non-pressure chronic ulcer of other part of right foot with unspecified severity
+- L97.529 Non-pressure chronic ulcer of other part of left foot with unspecified severity
+- L97.809 Non-pressure chronic ulcer of other part of unspecified lower leg with unspecified severity
+- L97.909 Non-pressure chronic ulcer of unspecified part of unspecified lower leg with unspecified severity
+- L98.0 Pyogenic granuloma
+- L98.499 Non-pressure chronic ulcer of skin of other sites with unspecified severity
+- L98.8 Other specified disorders of the skin and subcutaneous tissue
+- L98.9 Disorder of the skin and subcutaneous tissue, unspecified
+- L99 Other disorders of skin and subcutaneous tissue in diseases classified elsewhere
+- M02.819 Other reactive arthropathies, unspecified shoulder
+- M02.849 Other reactive arthropathies, unspecified hand
+- M02.859 Other reactive arthropathies, unspecified hip
+- M02.879 Other reactive arthropathies, unspecified ankle and foot
+- M02.89 Other reactive arthropathies, multiple sites
+- M05.20 Rheumatoid vasculitis with rheumatoid arthritis of unspecified site
+- M14.80 Arthropathies in other specified diseases classified elsewhere, unspecified site
+- M19.90 Unspecified osteoarthritis, unspecified site
+- M1A.9XX1 Chronic gout, unspecified, with tophus (tophi)
+- M21.6X9 Other acquired deformities of unspecified foot
+- M25.50 Pain in unspecified joint
+- M25.80 Other specified joint disorders, unspecified joint
+- M26.659 Arthropathy of unspecified temporomandibular joint
+- M31.0 Hypersensitivity angiitis
+- M31.30 Wegener's granulomatosis without renal involvement
+- M32.19 Other organ or system involvement in systemic lupus erythematosus
+- M34.9 Systemic sclerosis, unspecified
+- M35.9 Systemic involvement of connective tissue, unspecified
+- M53.80 Other specified dorsopathies, site unspecified
+- M62.82 Rhabdomyolysis
+- M62.89 Other specified disorders of muscle
+- M79.5 Residual foreign body in soft tissue
+- M79.601 Pain in right arm
+- M79.602 Pain in left arm
+- M79.673 Pain in unspecified foot
+- M81.8 Other osteoporosis without current pathological fracture
+- N04.9 Nephrotic syndrome with unspecified morphologic changes
+- N05.4 Unspecified nephritic syndrome with diffuse endocapillary proliferative glomerulonephritis
+- N05.9 Unspecified nephritic syndrome with unspecified morphologic changes
+- N08 Glomerular disorders in diseases classified elsewhere
+- N18.1 Chronic kidney disease, stage 1
+- N18.2 Chronic kidney disease, stage 2 (mild)
+- N18.30 Chronic kidney disease, stage 3 unspecified
+- N18.31 Chronic kidney disease, stage 3a

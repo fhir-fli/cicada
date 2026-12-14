@@ -1,0 +1,12 @@
+Chronic liver disease (ICD-10-CM, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic liver disease" (CDSi observation 015) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: autoimmune hepatitis (ACIP lists it)
+- K75.4 Autoimmune hepatitis
+
+Tentative yes; reason: ACIP lists fatty liver disease
+- K76.0 Fatty (change of) liver, not elsewhere classified
+
+Tentative yes; reason: primary sclerosing cholangitis
+- K83.01 Primary sclerosing cholangitis

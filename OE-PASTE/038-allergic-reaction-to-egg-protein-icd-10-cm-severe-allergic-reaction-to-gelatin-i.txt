@@ -1,0 +1,60 @@
+Allergic reaction to egg protein (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Allergic reaction to egg protein" (CDSi observation 101) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: anaphylaxis to egg
+- T78.089A/D/S Anaphylactic reaction due to eggs, unspecified
+
+Tentative no; reason: names no food
+- T78.1 Other adverse food reactions, not elsewhere classified
+
+Tentative yes; reason: egg allergy
+- Z91.012 Allergy to eggs
+
+
+========
+
+Severe allergic reaction to gelatin (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Severe allergic reaction to gelatin" (CDSi observation 102) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- T45.8X5A/D/S Adverse effect of other primarily systemic and hematological agents
+
+Tentative no; reason: names no food
+- T78.1 Other adverse food reactions, not elsewhere classified
+- Z91.018 Allergy to other foods
+
+
+========
+
+Severe allergic reaction to arginine (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Severe allergic reaction to arginine" (CDSi observation 103) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: names no substance
+- T78.40XA Allergy, unspecified, initial encounter
+
+
+========
+
+Allergic reaction to latex (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Allergic reaction to latex" (CDSi observation 104) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: a toxic effect of latex, not an allergy
+- T65.811A/D/S Toxic effect of latex, accidental (unintentional)
+
+Tentative no; reason: anaphylactic shock of unstated cause
+- T78.2XXA/D/S Anaphylactic shock, unspecified
+
+
+========
+
+Severe allergic reaction to chicken protein (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Severe allergic reaction to chicken protein" (CDSi observation 105) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: names no food
+- T78.1 Other adverse food reactions, not elsewhere classified
+- Z91.018 Allergy to other foods

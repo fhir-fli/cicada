@@ -1,0 +1,22 @@
+Neuromuscular disorders (ICD-10-CM, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Neuromuscular disorders" (CDSi observation 285) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: muscular dystrophy
+- G71.09 Other specified muscular dystrophies
+
+Tentative yes; reason: myotonic dystrophy
+- G71.11 Myotonic muscular dystrophy
+
+Tentative yes; reason: myotonic disorder of muscle
+- G71.19 Other specified myotonic disorders
+
+Tentative yes; reason: congenital myopathy
+- G71.29 Other congenital myopathy
+
+Tentative yes; reason: primary muscle disorder
+- G71.8 Other primary disorders of muscles
+- G71.9 Primary disorder of muscle, unspecified
+
+Tentative yes; reason: periodic paralysis, a channelopathy of muscle
+- G72.3 Periodic paralysis

@@ -1,0 +1,67 @@
+Chronic lung disease (ICD-10-CM, part 2 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic lung disease" (CDSi observation 017) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- K05.312 Chronic periodontitis, localized, moderate
+- K05.313 Chronic periodontitis, localized, severe
+- K05.321 Chronic periodontitis, generalized, slight
+- K05.322 Chronic periodontitis, generalized, moderate
+- K05.323 Chronic periodontitis, generalized, severe
+- K06.8 Other specified disorders of gingiva and edentulous alveolar ridge
+- K06.9 Disorder of gingiva and edentulous alveolar ridge, unspecified
+- K08.9 Disorder of teeth and supporting structures, unspecified
+- K12.0 Recurrent oral aphthae
+- K14.0 Glossitis
+- K44.9 Diaphragmatic hernia without obstruction or gangrene
+- K50.918 Crohn's disease, unspecified, with other complication
+- K52.9 Noninfective gastroenteritis and colitis, unspecified
+- K71.0 Toxic liver disease with cholestasis
+- K76.89 Other specified diseases of liver
+- L71.0 Perioral dermatitis
+- L81.6 Other disorders of diminished melanin formation
+- M04.1 Periodic fever syndromes
+- M27.2 Inflammatory conditions of jaws
+- M31.30 Wegener's granulomatosis without renal involvement
+- M62.40 Contracture of muscle, unspecified site
+- M62.89 Other specified disorders of muscle
+- M86.68 Other chronic osteomyelitis, other site
+- N19 Unspecified kidney failure
+- P07.30 Preterm newborn, unspecified weeks of gestation
+- P29.89 Other cardiovascular disorders originating in the perinatal period
+- P84 Other problems with newborn
+- Q03.9 Congenital hydrocephalus, unspecified
+- Q04.3 Other reduction deformities of brain
+- Q11.2 Microphthalmos
+- Q15.9 Congenital malformation of eye, unspecified
+- Q25.8 Other congenital malformations of other great arteries
+- Q26.4 Anomalous pulmonary venous connection, unspecified
+- Q26.8 Other congenital malformations of great veins
+- Q30.0 Choanal atresia
+- Q32.4 Other congenital malformations of bronchus
+- Q74.8 Other specified congenital malformations of limb(s)
+- Q74.9 Unspecified congenital malformation of limb(s)
+- Q75.9 Congenital malformation of skull and face bones, unspecified
+- Q78.2 Osteopetrosis
+- Q79.0 Congenital diaphragmatic hernia
+- Q79.1 Other congenital malformations of diaphragm
+- Q82.8 Other specified congenital malformations of skin
+- Q87.0 Congenital malformation syndromes predominantly affecting facial appearance
+- Q87.89 Other specified congenital malformation syndromes, not elsewhere classified
+- Q89.3 Situs inversus
+- Q99.89 Other specified chromosome abnormalities
+- R04.0 Epistaxis
+- R05.3 Chronic cough
+- R06.00 Dyspnea, unspecified
+- R06.09 Other forms of dyspnea
+- R06.2 Wheezing
+- R06.6 Hiccough
+- R06.89 Other abnormalities of breathing
+- R62.50 Unspecified lack of expected normal physiological development in childhood
+- S27.809A/D/S Unspecified injury of diaphragm
+- T50.905A/D/S Adverse effect of unspecified drugs, medicaments and biological substances
+- T59.91XA/D/S Toxic effect of unspecified gases, fumes and vapors, accidental (unintentional)
+- T59.94XA/D/S Toxic effect of unspecified gases, fumes and vapors, undetermined
+- T65.91XA/D/S Toxic effect of unspecified substance, accidental (unintentional)
+- T78.40XA/D/S Allergy, unspecified
+- T79.8XXA/D/S Other early complications of trauma

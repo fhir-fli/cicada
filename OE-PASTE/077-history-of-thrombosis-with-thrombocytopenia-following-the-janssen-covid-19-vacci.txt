@@ -1,0 +1,41 @@
+History of thrombosis with thrombocytopenia following the Janssen COVID-19 Vaccine or any other adenovirus-vectored COVID-19 vaccines (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "History of thrombosis with thrombocytopenia following the Janssen COVID-19 Vaccine or any other adenovirus-vectored COVID-19 vaccines" (CDSi observation 209) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: COPD is not thrombosis after Janssen vaccine
+- J44.1 Chronic obstructive pulmonary disease with (acute) exacerbation
+- J44.9 Chronic obstructive pulmonary disease, unspecified
+
+
+========
+
+Chronic obstructive pulmonary disease (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic obstructive pulmonary disease" (CDSi observation 214) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- D58.9 Hereditary hemolytic anemia, unspecified
+- E88.01 Alpha-1-antitrypsin deficiency
+- I27.23 Pulmonary hypertension due to lung diseases and hypoxia
+- J21.9 Acute bronchiolitis, unspecified
+- J42 Unspecified chronic bronchitis
+- J44.1 Chronic obstructive pulmonary disease with (acute) exacerbation
+- J84.10 Pulmonary fibrosis, unspecified
+- J98.2 Interstitial emphysema
+- J98.4 Other disorders of lung
+- K71.0 Toxic liver disease with cholestasis
+- Q32.4 Other congenital malformations of bronchus
+- Q82.8 Other specified congenital malformations of skin
+- T50.905A/D/S Adverse effect of unspecified drugs, medicaments and biological substances
+- T59.91XA/D/S Toxic effect of unspecified gases, fumes and vapors, accidental (unintentional)
+- T59.94XA/D/S Toxic effect of unspecified gases, fumes and vapors, undetermined
+- T65.91XA/D/S Toxic effect of unspecified substance, accidental (unintentional)
+- T86.5 Complications of stem cell transplant
+- T86.818 Other complications of lung transplant
+
+Tentative yes; reason: COPD (emphysema is COPD)
+- J43.9 Emphysema, unspecified
+- J44.9 Chronic obstructive pulmonary disease, unspecified
+
+Tentative no; reason: perinatal interstitial emphysema is not COPD
+- P25.0 Interstitial emphysema originating in the perinatal period

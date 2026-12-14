@@ -1,0 +1,65 @@
+Chronic kidney disease (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic kidney disease" (CDSi observation 161) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- A41.9 Sepsis, unspecified organism
+- D64.9 Anemia, unspecified
+- E21.3 Hyperparathyroidism, unspecified
+- E55.9 Vitamin D deficiency, unspecified
+- E79.0 Hyperuricemia without signs of inflammatory arthritis and tophaceous disease
+- E83.39 Other disorders of phosphorus metabolism
+- E83.51 Hypocalcemia
+- E83.52 Hypercalcemia
+- E83.59 Other disorders of calcium metabolism
+- E83.9 Disorder of mineral metabolism, unspecified
+- E87.3 Alkalosis
+- H32 Chorioretinal disorders in diseases classified elsewhere
+- H35.00 Unspecified background retinopathy
+- I27.20 Pulmonary hypertension, unspecified
+- M81.8 Other osteoporosis without current pathological fracture
+- M89.8X9 Other specified disorders of bone, unspecified site
+- N14.2 Nephropathy induced by unspecified drug, medicament or biological substance
+- N14.3 Nephropathy induced by heavy metals
+- N17.9 Acute kidney failure, unspecified
+- N28.9 Disorder of kidney and ureter, unspecified
+- R74.8 Abnormal levels of other serum enzymes
+- T39.95XA/D/S Adverse effect of unspecified nonopioid analgesic, antipyretic and antirheumatic
+- T43.595A/D/S Adverse effect of other antipsychotics and neuroleptics
+- T45.1X5A/D/S Adverse effect of antineoplastic and immunosuppressive drugs
+- T50.6X5A/D/S Adverse effect of antidotes and chelating agents
+- T50.905A/D/S Adverse effect of unspecified drugs, medicaments and biological substances
+- T50.995A/D/S Adverse effect of other drugs, medicaments and biological substances
+- T80.89XA/D/S Other complications following infusion, transfusion and therapeutic injection
+- Z98.890 Other specified postprocedural states
+
+Tentative yes; reason: anemia in CKD
+- D63.1 Anemia in chronic kidney disease
+
+Tentative yes; reason: hypertensive CKD
+- I12.0 Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease
+- I12.9 Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease
+- I13.10 Hypertensive heart and chronic kidney disease without heart failure, with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease
+- I13.11 Hypertensive heart and chronic kidney disease without heart failure, with stage 5 chronic kidney disease, or end stage renal disease
+
+Tentative yes; reason: CKD stage 3
+- N18.3 Chronic kidney disease, stage 3 (moderate)
+
+Tentative yes; reason: ESRD
+- N18.6 End stage renal disease
+
+Tentative yes; reason: CKD
+- N18.9 Chronic kidney disease, unspecified
+
+Tentative yes; reason: renal osteodystrophy is CKD
+- N25.0 Renal osteodystrophy
+
+Tentative yes; reason: pre-existing hypertensive CKD
+- O10.219 Pre-existing hypertensive chronic kidney disease complicating pregnancy, unspecified trimester
+
+Tentative yes; reason: pre-existing hypertensive heart and CKD
+- O10.319 Pre-existing hypertensive heart and chronic kidney disease complicating pregnancy, unspecified trimester
+- O10.32 Pre-existing hypertensive heart and chronic kidney disease complicating childbirth
+
+Tentative yes; reason: dialysis means CKD
+- Z99.2 Dependence on renal dialysis

@@ -1,0 +1,42 @@
+Immunoglobulin deficiency (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Immunoglobulin deficiency" (CDSi observation 273) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- B99.9 Unspecified infectious disease
+- D47.2 Monoclonal gammopathy
+- D89.89 Other specified disorders involving the immune mechanism, not elsewhere classified
+
+Tentative yes; reason: IgA deficiency is an immunoglobulin deficiency
+- D80.2 Selective deficiency of immunoglobulin A [IgA]
+
+Tentative yes; reason: IgG subclass deficiency
+- D80.3 Selective deficiency of immunoglobulin G [IgG] subclasses
+
+Tentative yes; reason: antibody deficiency
+- D80.9 Immunodeficiency with predominantly antibody defects, unspecified
+
+
+========
+
+Early component complement inhibitor use (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Early component complement inhibitor use" (CDSi observation 274) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: complement deficiency is not complement-inhibitor use
+- D84.1 Defects in the complement system
+
+Tentative no; reason: drug not named
+- Z79.899 Other long term (current) drug therapy
+
+
+========
+
+Laboratory worker with potential for exposure to chikungunya virus (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Laboratory worker with potential for exposure to chikungunya virus" (CDSi observation 277) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: a hemoglobin disorder is not lab work with chikungunya
+- D56.9 Thalassemia, unspecified
+- D57.3 Sickle-cell trait
+- D58.2 Other hemoglobinopathies

@@ -1,0 +1,76 @@
+Chronic lung disease (ICD-10-CM, part 1 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic lung disease" (CDSi observation 017) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- A15.0 Tuberculosis of lung
+- B00.2 Herpesviral gingivostomatitis and pharyngotonsillitis
+- B20 Human immunodeficiency virus [HIV] disease
+- B37.89 Other sites of candidiasis
+- B37.9 Candidiasis, unspecified
+- B39.5 Histoplasmosis duboisii
+- B44.89 Other forms of aspergillosis
+- B49 Unspecified mycosis
+- B88.09 Other acariasis
+- B96.89 Other specified bacterial agents as the cause of diseases classified elsewhere
+- C34.90 Malignant neoplasm of unspecified part of unspecified bronchus or lung
+- D14.1 Benign neoplasm of larynx
+- D14.2 Benign neoplasm of trachea
+- D14.4 Benign neoplasm of respiratory system, unspecified
+- D58.9 Hereditary hemolytic anemia, unspecified
+- D61.9 Aplastic anemia, unspecified
+- D80.0 Hereditary hypogammaglobulinemia
+- D81.89 Other combined immunodeficiencies
+- E75.29 Other sphingolipidosis
+- E79.0 Hyperuricemia without signs of inflammatory arthritis and tophaceous disease
+- E87.3 Alkalosis
+- G12.1 Other inherited spinal muscular atrophy
+- G31.9 Degenerative disease of nervous system, unspecified
+- G47.33 Obstructive sleep apnea (adult) (pediatric)
+- G60.0 Hereditary motor and sensory neuropathy
+- G70.9 Myoneural disorder, unspecified
+- G71.09 Other specified muscular dystrophies
+- G71.9 Primary disorder of muscle, unspecified
+- G93.1 Anoxic brain damage, not elsewhere classified
+- I26.99 Other pulmonary embolism without acute cor pulmonale
+- I27.20 Pulmonary hypertension, unspecified
+- I88.9 Nonspecific lymphadenitis, unspecified
+- I95.89 Other hypotension
+- J02.9 Acute pharyngitis, unspecified
+- J03.90 Acute tonsillitis, unspecified
+- J05.0 Acute obstructive laryngitis [croup]
+- J06.9 Acute upper respiratory infection, unspecified
+- J15.9 Unspecified bacterial pneumonia
+- J18.9 Pneumonia, unspecified organism
+- J21.9 Acute bronchiolitis, unspecified
+- J30.1 Allergic rhinitis due to pollen
+- J30.9 Allergic rhinitis, unspecified
+- J32.0 Chronic maxillary sinusitis
+- J32.9 Chronic sinusitis, unspecified
+- J33.9 Nasal polyp, unspecified
+- J35.1 Hypertrophy of tonsils
+- J35.2 Hypertrophy of adenoids
+- J35.9 Chronic disease of tonsils and adenoids, unspecified
+- J36 Peritonsillar abscess
+- J38.5 Laryngeal spasm
+- J38.7 Other diseases of larynx
+- J40 Bronchitis, not specified as acute or chronic
+- J69.0 Pneumonitis due to inhalation of food and vomit
+- J69.1 Pneumonitis due to inhalation of oils and essences
+- J81.1 Chronic pulmonary edema
+- J95.89 Other postprocedural complications and disorders of respiratory system, not elsewhere classified
+- J98.11 Atelectasis
+- J98.8 Other specified respiratory disorders
+- J98.9 Respiratory disorder, unspecified
+- J99 Respiratory disorders in diseases classified elsewhere
+- K00.0 Anodontia
+- K00.5 Hereditary disturbances in tooth structure, not elsewhere classified
+- K02.9 Dental caries, unspecified
+- K03.3 Pathological resorption of teeth
+- K04.01 Reversible pulpitis
+- K04.5 Chronic apical periodontitis
+- K04.7 Periapical abscess without sinus
+- K05.10 Chronic gingivitis, plaque induced
+- K05.11 Chronic gingivitis, non-plaque induced
+- K05.30 Chronic periodontitis, unspecified
+- K05.311 Chronic periodontitis, localized, slight

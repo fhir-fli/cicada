@@ -1,0 +1,87 @@
+Chronic lung disease (ICD-10-CM, part 3 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic lung disease" (CDSi observation 017) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- T86.5 Complications of stem cell transplant
+- W88.8XXA/D/S Exposure to other ionizing radiation
+- Z57.9 Occupational exposure to unspecified risk factor
+- Z77.120 Contact with and (suspected) exposure to mold (toxic)
+
+Tentative no; reason: congenital syphilis, nasal
+- A50.05 Early congenital syphilitic rhinitis
+
+Tentative no; reason: ear, not lung
+- H72.10 Attic perforation of tympanic membrane, unspecified ear
+
+Tentative yes; reason: pulmonary hypertension due to lung disease implies chronic lung disease
+- I27.23 Pulmonary hypertension due to lung diseases and hypoxia
+
+Tentative no; reason: heart, not lung
+- I27.83 Eisenmenger's syndrome
+
+Tentative no; reason: cerebrovascular, not lung
+- I67.858 Other hereditary cerebrovascular disease
+
+Tentative no; reason: upper airway; reaches "Chronic lung disease" only through CDC's broad "chronic disease of respiratory system"
+- J30.2 Other seasonal allergic rhinitis
+- J30.81 Allergic rhinitis due to animal (cat) (dog) hair and dander
+- J30.89 Other allergic rhinitis
+- J31.0 Chronic rhinitis
+- J31.2 Chronic pharyngitis
+- J32.1 Chronic frontal sinusitis
+- J32.2 Chronic ethmoidal sinusitis
+- J32.3 Chronic sphenoidal sinusitis
+- J32.4 Chronic pansinusitis
+- J35.01 Chronic tonsillitis
+- J35.02 Chronic adenoiditis
+- J35.3 Hypertrophy of tonsils with hypertrophy of adenoids
+- J37.0 Chronic laryngitis
+
+Tentative yes; reason: chronic bronchitis is COPD
+- J41.0 Simple chronic bronchitis
+- J41.1 Mucopurulent chronic bronchitis
+
+Tentative yes; reason: emphysema is a CDC code for "Chronic lung disease"
+- J43.9 Emphysema, unspecified
+
+Tentative yes; reason: COPD is a CDC code for "Chronic lung disease"
+- J44.1 Chronic obstructive pulmonary disease with (acute) exacerbation
+- J44.9 Chronic obstructive pulmonary disease, unspecified
+
+Tentative yes; reason: bronchiectasis is chronic lung disease
+- J47.9 Bronchiectasis, uncomplicated
+
+Tentative yes; reason: pneumoconiosis
+- J62.8 Pneumoconiosis due to other dust containing silica
+
+Tentative yes; reason: berylliosis
+- J63.2 Berylliosis
+
+Tentative yes; reason: occupational chronic lung disease
+- J66.0 Byssinosis
+
+Tentative yes; reason: chronic radiation lung disease
+- J70.1 Chronic and other pulmonary manifestations due to radiation
+
+Tentative yes; reason: chronic eosinophilic pneumonia
+- J82.81 Chronic eosinophilic pneumonia
+
+Tentative yes; reason: alveolar proteinosis
+- J84.01 Alveolar proteinosis
+
+Tentative yes; reason: pulmonary fibrosis
+- J84.10 Pulmonary fibrosis, unspecified
+- J84.112 Idiopathic pulmonary fibrosis
+
+Tentative yes; reason: interstitial lung disease
+- J84.111 Idiopathic interstitial pneumonia, not otherwise specified
+- J84.89 Other specified interstitial pulmonary diseases
+- J84.9 Interstitial pulmonary disease, unspecified
+
+Tentative no; reason: dental
+- K05.319 Chronic periodontitis, localized, unspecified severity
+- K05.329 Chronic periodontitis, generalized, unspecified severity
+
+Tentative no; reason: newborn cardiac arrest
+- P29.81 Cardiac arrest of newborn

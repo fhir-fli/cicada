@@ -1,0 +1,76 @@
+Receives treatment for STD (ICD-10-CM, part 1 of 4)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Receives treatment for STD" (CDSi observation 039) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- A02.1 Salmonella sepsis
+- A02.9 Salmonella infection, unspecified
+- A04.8 Other specified bacterial intestinal infections
+- A07.2 Cryptosporidiosis
+- A07.3 Isosporiasis
+- A08.39 Other viral enteritis
+- A09 Infectious gastroenteritis and colitis, unspecified
+- A15.9 Respiratory tuberculosis unspecified
+- A18.89 Tuberculosis of other sites
+- A31.9 Mycobacterial infection, unspecified
+- A41.9 Sepsis, unspecified organism
+- A43.9 Nocardiosis, unspecified
+- A49.9 Bacterial infection, unspecified
+- A81.2 Progressive multifocal leukoencephalopathy
+- A85.1 Adenoviral encephalitis
+- A85.8 Other specified viral encephalitis
+- B00.9 Herpesviral infection, unspecified
+- B02.7 Disseminated zoster
+- B02.9 Zoster without complications
+- B07.9 Viral wart, unspecified
+- B08.1 Molluscum contagiosum
+- B18.2 Chronic viral hepatitis C
+- B19.9 Unspecified viral hepatitis without hepatic coma
+- B25.9 Cytomegaloviral disease, unspecified
+- B35.9 Dermatophytosis, unspecified
+- B36.9 Superficial mycosis, unspecified
+- B37.0 Candidal stomatitis
+- B37.1 Pulmonary candidiasis
+- B37.7 Candidal sepsis
+- B37.81 Candidal esophagitis
+- B37.89 Other sites of candidiasis
+- B38.9 Coccidioidomycosis, unspecified
+- B39.9 Histoplasmosis, unspecified
+- B44.9 Aspergillosis, unspecified
+- B45.9 Cryptococcosis, unspecified
+- B49 Unspecified mycosis
+- B54 Unspecified malaria
+- B58.9 Toxoplasmosis, unspecified
+- B59 Pneumocystosis
+- B60.8 Other specified protozoal diseases
+- B65.0 Schistosomiasis due to Schistosoma haematobium [urinary schistosomiasis]
+- B65.9 Schistosomiasis, unspecified
+- B78.9 Strongyloidiasis, unspecified
+- B85.1 Pediculosis due to Pediculus humanus corporis
+- B89 Unspecified parasitic disease
+- B96.89 Other specified bacterial agents as the cause of diseases classified elsewhere
+- B99.9 Unspecified infectious disease
+- C46.9 Kaposi's sarcoma, unspecified
+- C51.9 Malignant neoplasm of vulva, unspecified
+- C53.9 Malignant neoplasm of cervix uteri, unspecified
+- C60.9 Malignant neoplasm of penis, unspecified
+- C80.1 Malignant (primary) neoplasm, unspecified
+- C83.70 Burkitt lymphoma, unspecified site
+- C83.80 Other non-follicular lymphoma, unspecified site
+- C84.40 Peripheral T-cell lymphoma, not elsewhere classified, unspecified site
+- C85.80 Other specified types of non-Hodgkin lymphoma, unspecified site
+- C85.99 Non-Hodgkin lymphoma, unspecified, extranodal and solid organ sites
+- D07.1 Carcinoma in situ of vulva
+- D07.4 Carcinoma in situ of penis
+- D59.8 Other acquired hemolytic anemias
+- D59.9 Acquired hemolytic anemia, unspecified
+- D61.9 Aplastic anemia, unspecified
+- D63.8 Anemia in other chronic diseases classified elsewhere
+- D64.9 Anemia, unspecified
+- D69.59 Other secondary thrombocytopenia
+- D70.3 Neutropenia due to infection
+- D70.9 Neutropenia, unspecified
+- D75.9 Disease of blood and blood-forming organs, unspecified
+- D76.2 Hemophagocytic syndrome, infection-associated
+- E63.9 Nutritional deficiency, unspecified
+- F02.80 Dementia in other diseases classified elsewhere, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety

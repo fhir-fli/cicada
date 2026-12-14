@@ -1,0 +1,64 @@
+Chronic cardiovascular disease (ICD-10-CM, part 1 of 16)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- A01.02 Typhoid fever with heart involvement
+- A08.39 Other viral enteritis
+- A09 Infectious gastroenteritis and colitis, unspecified
+- A18.4 Tuberculosis of skin and subcutaneous tissue
+- A18.84 Tuberculosis of heart
+- A18.89 Tuberculosis of other sites
+- A19.9 Miliary tuberculosis, unspecified
+- A28.2 Extraintestinal yersiniosis
+- A41.9 Sepsis, unspecified organism
+- A49.9 Bacterial infection, unspecified
+- A52.03 Syphilitic endocarditis
+- A54.89 Other gonococcal infections
+- A67.1 Intermediate lesions of pinta
+- A69.20 Lyme disease, unspecified
+- A88.8 Other specified viral infections of central nervous system
+- B02.23 Postherpetic polyneuropathy
+- B04 Monkeypox
+- B08.8 Other specified viral infections characterized by skin and mucous membrane lesions
+- B10.89 Other human herpesvirus infection
+- B20 Human immunodeficiency virus [HIV] disease
+- B27.00 Gammaherpesviral mononucleosis without complication
+- B33.20 Viral carditis, unspecified
+- B34.3 Parvovirus infection, unspecified
+- B37.2 Candidiasis of skin and nail
+- B38.3 Cutaneous coccidioidomycosis
+- B38.9 Coccidioidomycosis, unspecified
+- B44.89 Other forms of aspergillosis
+- B49 Unspecified mycosis
+- B65.9 Schistosomiasis, unspecified
+- B94.8 Sequelae of other specified infectious and parasitic diseases
+- B94.9 Sequelae of unspecified infectious and parasitic disease
+- B95.5 Unspecified streptococcus as the cause of diseases classified elsewhere
+- B95.8 Unspecified staphylococcus as the cause of diseases classified elsewhere
+- B96.0 Mycoplasma pneumoniae [M. pneumoniae] as the cause of diseases classified elsewhere
+- B96.89 Other specified bacterial agents as the cause of diseases classified elsewhere
+- B97.89 Other viral agents as the cause of diseases classified elsewhere
+- B99.9 Unspecified infectious disease
+- C44.309 Unspecified malignant neoplasm of skin of other parts of face
+- C44.99 Other specified malignant neoplasm of skin, unspecified
+- C46.7 Kaposi's sarcoma of other sites
+- C49.10 Malignant neoplasm of connective and soft tissue of unspecified upper limb, including shoulder
+- C49.20 Malignant neoplasm of connective and soft tissue of unspecified lower limb, including hip
+- C75.5 Malignant neoplasm of aortic body and other paraganglia
+- C79.89 Secondary malignant neoplasm of other specified sites
+- C7A.00 Malignant carcinoid tumor of unspecified site
+- C80.1 Malignant (primary) neoplasm, unspecified
+- C94.6 Myelodysplastic disease, not elsewhere classified
+- C96.6 Unifocal Langerhans-cell histiocytosis
+- D15.1 Benign neoplasm of heart
+- D18.00 Hemangioma unspecified site
+- D18.02 Hemangioma of intracranial structures
+- D18.09 Hemangioma of other sites
+- D21.10 Benign neoplasm of connective and other soft tissue of unspecified upper limb, including shoulder
+- D21.20 Benign neoplasm of connective and other soft tissue of unspecified lower limb, including hip
+- D22.39 Melanocytic nevi of other parts of face
+- D22.9 Melanocytic nevi, unspecified
+- D23.30 Other benign neoplasm of skin of unspecified part of face
+- D23.9 Other benign neoplasm of skin, unspecified
+- D28.0 Benign neoplasm of vulva

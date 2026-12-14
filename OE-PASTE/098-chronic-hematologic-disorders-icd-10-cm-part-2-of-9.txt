@@ -1,0 +1,59 @@
+Chronic hematologic disorders (ICD-10-CM, part 2 of 9)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- C18.9 Malignant neoplasm of colon, unspecified
+- C21.0 Malignant neoplasm of anus, unspecified
+- C22.9 Malignant neoplasm of liver, not specified as primary or secondary
+- C26.0 Malignant neoplasm of intestinal tract, part unspecified
+- C34.90 Malignant neoplasm of unspecified part of unspecified bronchus or lung
+- C41.9 Malignant neoplasm of bone and articular cartilage, unspecified
+- C44.99 Other specified malignant neoplasm of skin, unspecified
+- C49.10 Malignant neoplasm of connective and soft tissue of unspecified upper limb, including shoulder
+- C49.4 Malignant neoplasm of connective and soft tissue of abdomen
+- C49.9 Malignant neoplasm of connective and soft tissue, unspecified
+- C70.1 Malignant neoplasm of spinal meninges
+- C77.9 Secondary and unspecified malignant neoplasm of lymph node, unspecified
+- C78.89 Secondary malignant neoplasm of other digestive organs
+- C79.00 Secondary malignant neoplasm of unspecified kidney and renal pelvis
+- C79.2 Secondary malignant neoplasm of skin
+- C79.82 Secondary malignant neoplasm of genital organs
+- C79.89 Secondary malignant neoplasm of other specified sites
+- C7A.00 Malignant carcinoid tumor of unspecified site
+- C7A.8 Other malignant neuroendocrine tumors
+- C80.1 Malignant (primary) neoplasm, unspecified
+- D00.08 Carcinoma in situ of pharynx
+- D01.7 Carcinoma in situ of other specified digestive organs
+- D09.3 Carcinoma in situ of thyroid and other endocrine glands
+- D10.1 Benign neoplasm of tongue
+- D10.5 Benign neoplasm of other parts of oropharynx
+- D10.6 Benign neoplasm of nasopharynx
+- D10.9 Benign neoplasm of pharynx, unspecified
+- D13.99 Benign neoplasm of ill-defined sites within the digestive system
+- D18.01 Hemangioma of skin and subcutaneous tissue
+- D18.03 Hemangioma of intra-abdominal structures
+- D21.9 Benign neoplasm of connective and other soft tissue, unspecified
+- D23.9 Other benign neoplasm of skin, unspecified
+- D37.02 Neoplasm of uncertain behavior of tongue
+- D37.05 Neoplasm of uncertain behavior of pharynx
+- D37.8 Neoplasm of uncertain behavior of other specified digestive organs
+- D48.19 Other specified neoplasm of uncertain behavior of connective and other soft tissue
+- D48.5 Neoplasm of uncertain behavior of skin
+- D48.7 Neoplasm of uncertain behavior of other specified sites
+- D49.0 Neoplasm of unspecified behavior of digestive system
+- D49.1 Neoplasm of unspecified behavior of respiratory system
+- D49.2 Neoplasm of unspecified behavior of bone, soft tissue, and skin
+- D49.89 Neoplasm of unspecified behavior of other specified sites
+- D49.9 Neoplasm of unspecified behavior of unspecified site
+- D50.8 Other iron deficiency anemias
+- D52.8 Other folate deficiency anemias
+- D53.1 Other megaloblastic anemias, not elsewhere classified
+- D68.69 Other thrombophilia
+- D69.2 Other nonthrombocytopenic purpura
+- D69.59 Other secondary thrombocytopenia
+- D70.2 Other drug-induced agranulocytosis
+- D72.18 Eosinophilia in diseases classified elsewhere
+- D72.818 Other decreased white blood cell count
+- D72.820 Lymphocytosis (symptomatic)
+- D72.89 Other specified disorders of white blood cells

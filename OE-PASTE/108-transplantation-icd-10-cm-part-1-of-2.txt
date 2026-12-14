@@ -1,0 +1,52 @@
+Transplantation (ICD-10-CM, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Transplantation" (CDSi observation 269) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+- B99.9 Unspecified infectious disease
+- D59.4 Other nonautoimmune hemolytic anemias
+- G58.8 Other specified mononeuropathies
+- H16.149 Punctate keratitis, unspecified eye
+- H52.209 Unspecified astigmatism, unspecified eye
+- H59.89 Other postprocedural complications and disorders of eye and adnexa, not elsewhere classified
+- I70.1 Atherosclerosis of renal artery
+- I73.9 Peripheral vascular disease, unspecified
+- I74.9 Embolism and thrombosis of unspecified artery
+- I82.90 Acute embolism and thrombosis of unspecified vein
+- I87.2 Venous insufficiency (chronic) (peripheral)
+- I89.8 Other specified noninfective disorders of lymphatic vessels and lymph nodes
+- I96 Gangrene, not elsewhere classified
+- I99.8 Other disorder of circulatory system
+- J42 Unspecified chronic bronchitis
+- L08.9 Local infection of the skin and subcutaneous tissue, unspecified
+- L76.82 Other postprocedural complications of skin and subcutaneous tissue
+- L81.4 Other melanin hyperpigmentation
+- L91.0 Hypertrophic scar
+- L98.8 Other specified disorders of the skin and subcutaneous tissue
+- N05.9 Unspecified nephritic syndrome with unspecified morphologic changes
+- N11.9 Chronic tubulo-interstitial nephritis, unspecified
+- N13.70 Vesicoureteral-reflux, unspecified
+- N18.9 Chronic kidney disease, unspecified
+- R23.8 Other skin changes
+- T81.89XA/D/S Other complications of procedures, not elsewhere classified
+- T82.868A/D/S Thrombosis due to vascular prosthetic devices, implants and grafts
+- T82.897A/D/S Other specified complication of cardiac prosthetic devices, implants and grafts
+- T84.7XXA/D/S Infection and inflammatory reaction due to other internal orthopedic prosthetic devices, implants and grafts
+- T85.618A/D/S Breakdown (mechanical) of other specified internal prosthetic devices, implants and grafts
+- T85.698A/D/S Other mechanical complication of other specified internal prosthetic devices, implants and grafts
+- T85.79XA/D/S Infection and inflammatory reaction due to other internal prosthetic devices, implants and grafts
+- T85.848A/D/S Pain due to other internal prosthetic devices, implants and grafts
+- T85.898A/D/S Other specified complication of other internal prosthetic devices, implants and grafts
+- T85.9XXA/D/S Unspecified complication of internal prosthetic device, implant and graft
+- Y65.8 Other specified misadventures during surgical and medical care
+- Y71.2 Prosthetic and other implants, materials and accessory cardiovascular devices associated with adverse incidents
+- Y77.2 Prosthetic and other implants, materials and accessory ophthalmic devices associated with adverse incidents
+- Y79.2 Prosthetic and other implants, materials and accessory orthopedic devices associated with adverse incidents
+- Y82.8 Other medical devices associated with adverse incidents
+- Y83.2 Surgical operation with anastomosis, bypass or graft as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure
+- Z52.9 Donor of unspecified organ or tissue
+- Z95.0 Presence of cardiac pacemaker
+- Z98.890 Other specified postprocedural states
+
+Tentative yes; reason: GVHD means a stem cell transplant
+- D89.810 Acute graft-versus-host disease
