@@ -1,0 +1,27 @@
+observation	icd10cm	decision	decided by
+003	B34.0	no	OpenEvidence 2026-12-14: names an infection, not an immune state; adenovirus is common in immunocompetent hosts
+003	D80.9	yes	OpenEvidence 2026-12-14: ACIP classifies humoral antibody deficiencies as primary immunodeficiency; severity unknown, apply severe-deficiency rules until clarified
+003	D83.9	yes	OpenEvidence 2026-12-14: ACIP names common variable immunodeficiency as a severe antibody deficiency
+003	D84.8	yes	OpenEvidence 2026-12-14: every child code is an immunodeficiency; severity unknown
+003	D84.9	yes	OpenEvidence 2026-12-14: the code asserts immunodeficiency, type unknown
+004	D89.811	yes	OpenEvidence 2026-12-14: by inference: chronic GVHD is in practice a complication of allogeneic HSCT; solid-organ and transfusion GVHD are rare, acute and mostly fatal; keep GVHD as its own flag
+004	T86.00	yes	OpenEvidence 2026-12-14: a complication of bone marrow transplant requires a recipient; no transplant date on the code
+004	T86.09	yes	OpenEvidence 2026-12-14: a complication of bone marrow transplant requires a recipient; no transplant date on the code
+004	Z94.84	yes	OpenEvidence 2026-12-14: direct status code; ACIP revaccination applies whatever the stem cell source, autologous included
+005	B18.1	no	OpenEvidence 2026-12-14: hepatitis B (meets chronic liver disease instead)
+005	B19.10	no	OpenEvidence 2026-12-14: hepatitis B
+005	B19.9	no	OpenEvidence 2026-12-14: virus not identified
+005	B18.8	no	OpenEvidence 2026-12-14: excludes hepatitis C by construction (meets chronic liver disease instead)
+005	B20	no	OpenEvidence 2026-12-14: HIV disease; coinfection needs its own HCV code
+005	D89.1	no	OpenEvidence 2026-12-14: cryoglobulinemia has other causes (autoimmune, lymphoproliferative, hepatitis B); hepatitis virus in about half of cases
+005	K74.60	no	OpenEvidence 2026-12-14: cirrhosis of unspecified cause (meets chronic liver disease instead)
+005	K74.02	no	OpenEvidence 2026-12-14: fibrosis stage without etiology (meets chronic liver disease instead)
+005	K72.91	no	OpenEvidence 2026-12-14: hepatic failure without etiology
+005	N08	no	OpenEvidence 2026-12-14: manifestation code; underlying disease coded separately and not limited to HCV
+005	O98.419	no	OpenEvidence 2026-12-14: viral hepatitis in pregnancy, virus not specified
+005	P35.3	no	OpenEvidence 2026-12-14: congenital viral hepatitis, virus not specified
+005	T80.29XA	no	OpenEvidence 2026-12-14: infection after infusion or injection, organism not specified
+005	T80.29XD	no	OpenEvidence 2026-12-14: infection after infusion or injection, organism not specified
+005	T80.29XS	no	OpenEvidence 2026-12-14: infection after infusion or injection, organism not specified
+005	T86.43	no	OpenEvidence 2026-12-14: any infection of a liver graft; recurrent HCV would carry its own code
+005	B18.2	yes	OpenEvidence 2026-12-14: chronic hepatitis C is HCV infection; may persist on the problem list after cure
