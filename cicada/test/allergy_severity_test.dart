@@ -176,6 +176,41 @@ void main() {
     });
   });
 
+  group('no type (OpenEvidence 2026-12-13, third answer)', () {
+    test('PEG with only diarrhea is not met', () {
+      expect(
+        _verdict(_allergy(_rx, '221147', reactions: [_diarrhea]), '188'),
+        AllergyAssertion.notMet,
+      );
+    });
+    test('PEG with urticaria is met, as type allergy', () {
+      expect(
+        _verdict(_allergy(_rx, '221147', reactions: [_urticaria]), '188'),
+        AllergyAssertion.met,
+      );
+    });
+    test('PEG with an unrecognised manifestation is verify', () {
+      // 271737000 Anemia: neither allergic nor in the non-allergic list.
+      expect(
+        _verdict(_allergy(_rx, '221147', reactions: ['271737000']), '188'),
+        AllergyAssertion.verify,
+      );
+    });
+    test('PEG with no manifestation is met on the substance', () {
+      expect(_verdict(_allergy(_rx, '221147'), '188'), AllergyAssertion.met);
+    });
+    test('egg with vomiting is verify; with only bloating, not met', () {
+      expect(
+        _verdict(_allergy(_sct, '102263004', reactions: [_vomiting]), '101'),
+        AllergyAssertion.verify,
+      );
+      expect(
+        _verdict(_allergy(_sct, '102263004', reactions: [_bloating]), '101'),
+        AllergyAssertion.notMet,
+      );
+    });
+  });
+
   group('egg (101)', () {
     test('intolerance with vomiting is met: vomiting after egg can be '
         'allergic', () {
