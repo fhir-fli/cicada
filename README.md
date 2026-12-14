@@ -13,7 +13,7 @@ Cicada implements the CDC's [Clinical Decision Support for Immunization (CDSi)](
 - Multi-antigen vaccine group aggregation (DTaP/Tdap/Td, MMR, DTP, MR)
 - FHIR R4 `Parameters` in, FHIR R4 `Parameters` out
 - Built-in HTTP server with `$immds-forecast` (CDC) and `$immds-forecast-who` (WHO) endpoints (JSON and XML)
-- 1063/1064 on the CDC healthy suite and 312/337 on the conditions suite; NIST FITS forecasts pass, FITS evaluations do not match (see Test Results)
+- 1087/1088 on the CDC healthy suite and 312/337 on the conditions suite; NIST FITS forecasts pass, FITS evaluations do not match (see Test Results)
 
 Cicada is for developers and informaticists who need an immunization
 forecast from FHIR data: an EHR integration, a registry, or an offline app
