@@ -27,22 +27,23 @@ specification (version 4.6). Every decision-making function names the
 specification rule it implements, checked automatically on every change. We
 ran CDC's healthy childhood and adult test cases (version 4.47, 1,088 cases)
 and underlying-conditions test cases (version 4.6, 337 cases). Each
-disagreement was written up with CDC's row and the engine's answer and put to
-an evidence review against current ACIP recommendations. To read real charts,
-we mapped SNOMED CT and ICD-10-CM codes to CDSi's patient conditions; each
-mapping not already given by CDC was reviewed the same way.
+disagreement was written up with CDC's row and the engine's answer; 21 of the
+26 were put to an evidence review against current ACIP recommendations. To
+read real charts, we mapped SNOMED CT and ICD-10-CM codes to CDSi's patient
+conditions. [TO DO: say which mappings had evidence review and which had one
+reviewer only.]
 
 **Results.** The engine agreed with CDC on 1,087 of 1,088 healthy cases and
 312 of 337 condition cases. [TO DO: the split of the 26 disagreements by
 ruling.] The work found nine problems in CDC's supporting data and test
-cases. The chart-code review covered 3,600 SNOMED CT codes (1,281 accepted)
+cases. The chart-code review covered 3,600 SNOMED CT code–condition pairs (1,281 accepted)
 and 7,748 ICD-10-CM code–condition pairs (1,157 accepted). [TO DO: NIST FITS
 result once the evaluation matching question is settled.]
 
 **Discussion.** Published forecasting engines describe their design but not
 their agreement with CDC's test cases. Reporting each disagreement, with its
-ruling, is possible, and it shows that the test cases lag the
-recommendations.
+ruling, is possible. In the underlying-conditions suite it shows test cases
+written against older supporting data.
 
 **Conclusion.** [TO DO after results are final.]
 
@@ -51,9 +52,9 @@ recommendations.
 Immunization forecasting turns a patient's vaccine history into a list of
 doses that count and doses that are due. In the United States the reference
 logic is CDC's CDSi project: a logic specification, machine-readable
-supporting data, and test cases. [cite CDSi 2016, PMID 27789956] Use of CDSi
-resources rose from 47% to 78% of surveyed immunization programmes between
-2015 and 2019. [cite Shrader 2020, PMID 32908644]
+supporting data, and test cases. [cite CDSi 2016, PMID 27789956] Among surveyed
+registry programmes, registry vendors and health record vendors, use of at
+least one CDSi resource rose from 47% to 78% between 2015 and 2019. [cite Shrader 2020, PMID 32908644]
 
 Several forecasters have been described. ICE, an open-source engine, was
 published as a software description without accuracy figures; its authors
@@ -65,21 +66,27 @@ is announced, not published as a paper. [cite HLN announcement; AIRA M&I]
 Other forecasters built into health records or registries — Texas Children's
 Hospital [PMID 25320898], Regenstrief [PMID 20351952], Minnesota's registry
 forecast shown in Epic [PMID 27252795, 28050128] — report use, not agreement
-with test cases. Two groups wrote the 2022 CDC schedule as Clinical Quality
-Language rules and tested them for syntax and logic on invented records, not
-against CDC's cases. [PMID 40432049, 40502239] Generating test cases for
+with test cases. One group wrote the 2022 CDC schedule as Clinical Quality
+Language rules and tested them for syntax and logic on hypothetical FHIR
+records, not against CDC's cases [PMID 40432049]; the same group reported
+deploying a module in OpenMRS and OpenEMR [PMID 40502239]. Generating test cases for
 forecasters is itself old work. [Miller 1998, PMID 9628750]
 
-AIRA's validation is run on state immunization registries, over HL7 version 2
-messages, with 12 measures: evaluation status, earliest date and recommended
-date, each for return at all and for agreement at child, adolescent and adult
-ages, on routine age-based schedules only. [src: AIRA, "Clinical Decision
-Support Validation Results – Complete Level, Q3 2026", Appendix B] Patients
-with conditions, contraindications or evidence of immunity are outside it.
+AIRA's validation is run on immunization information systems (states,
+territories and some cities), through the registry's HL7 interface, with 12
+measures: evaluation status, earliest date and recommended date, each for
+being returned at all and for agreement with CDC's expected value at child,
+adolescent and adult ages, for routine age-based recommendations. [src: AIRA,
+"Clinical Decision Support Validation Results – Complete Level, Q3 2026",
+footnote 2 and Appendix B] [TO DO: cite AIRA's measures document for the HL7
+version (2.5.1 VXU/QBP per AIRA's measurable-areas page) and confirm whether
+risk-based recommendations are excluded; the report says only "routine
+age-based".]
 
 No published engine reports its agreement with CDC's test cases, explains each
 disagreement, or covers the WHO schedule in the same engine. [search:
-PubMed 2026-11-23 (11 queries) and 2026-12-14 (7 queries, 114 records)]
+PubMed 2026-11-23 (11 queries; no record on disk) and 2026-12-14 (6 topic
+queries plus 2 known-positive probes, 114 records)]
 
 ## Objective
 
@@ -94,15 +101,19 @@ hand, and the WHO schedule is generated from workbooks in the same layout.
 Bundle) holding the patient, immunizations, conditions, allergies,
 observations and procedures; output is FHIR R4 `Parameters` with one
 `ImmunizationEvaluation` per dose and antigen and one
-`ImmunizationRecommendation` per vaccine group, following the HL7
+`ImmunizationRecommendation` per patient, holding one recommendation entry per
+vaccine-group forecast, following the HL7
 Immunization Decision Support Forecast guide (ImmDS). [src: README]
 
 **Tying code to specification.** Each function that makes a clinical decision
 names the CDSi rule it implements (for example `CONDSKIP-1`). A check on
-every change refuses a decision-making function with no rule named. Where no
-rule supported a behaviour, the behaviour was removed even when a test case
-then failed. [src: `tool_check_spec_citations.py`; spec audit, 62 of 62
-functions] One case, 2016-UC-0198, fails for this reason.
+every change refuses a decision-making function with no rule named. Three
+behaviours with no supporting rule were found; two were removed even though a
+test case then failed, and one (a dose recorded before birth is withheld) was
+kept as a labelled deviation. [src: `tool_check_spec_citations.py`; spec
+audit, 62 of 62 functions; CDSI-OE-ADJUDICATED.md §17] [TO DO: confirm the
+three-removed / one-restored count against the audit record.] One case,
+2016-UC-0198, fails for this reason.
 
 **Test cases.** CDC healthy childhood and adult cases, version 4.47 (1,088
 cases); CDC underlying-conditions cases, version 4.6 (337 cases). The
@@ -114,20 +125,30 @@ evaluation and forecast field, or which fields.]
 **Disagreements.** Each disagreeing case was printed with every populated
 column of CDC's row and the engine's answer [src: CDSI-DISPUTED-CASES.md] and
 put to an evidence review (OpenEvidence) against current ACIP
-recommendations. Where the review ruled against the engine, the engine was
-changed. Where it ruled for the engine, the test suite asserts the ruled
-answer. [src: CDSI-OE-ADJUDICATED.md; test/rulings.dart, 26 cases] [TO DO:
+recommendations. 21 of the 26 rulings cite that review; 2016-UC-0060 rests
+on our own classification, and four RSV cases (2023-UC-0047, -0048, -0050,
+-0051) on the season mismatch in CDC-REPORT.md finding 5. Where the review
+ruled against the engine, the engine was changed, except in two cases:
+2016-UC-0153, where the engine stays with the CDSi specification, and
+2016-UC-0198, where the change had no specification rule and was removed. In
+every case the test suite asserts the ruled answer. [src:
+CDSI-OE-ADJUDICATED.md §§6, 11; test/rulings.dart, 26 cases] [TO DO:
 name the review tool's limits and say who checked the rulings.]
 
 **Reading charts.** CDSi describes patient conditions (for example
 "chronic heart disease") as its own observation codes. CDC supplies SNOMED CT
 and other codes for some. We built a map from chart codes to these
 conditions: ICD-10-CM codes through NLM's SNOMED CT to ICD-10-CM map, and
-SNOMED CT subtypes of CDC's codes. Every derived pair was reviewed against
-ACIP's wording for that condition and accepted or rejected. [src:
-CROSSWALK-REVIEW.tsv, SNOMED-SUBTYPE-REVIEW.tsv] Allergy records are read for
+SNOMED CT subtypes of CDC's codes. All 3,600 SNOMED CT pairs had the
+evidence review. Of the 7,748 ICD-10-CM pairs, 5,101 were decided on the
+first-pass proposal alone, often on how many of NLM's concepts behind the
+code belong to the condition rather than on ACIP's wording; 569 of the 1,157
+accepted ICD-10-CM pairs rest on that alone. [src: CROSSWALK-REVIEW.tsv
+"decided by"; SNOMED-SUBTYPE-REVIEW.tsv] [TO DO: either put those rows to
+review or report them as single-reviewer.] Allergy records are read for
 severity: a condition that ACIP limits to a severe allergic reaction is met
-only by a record showing one. [src: CLAUDE.md allergy ruling; PRs #39, #40]
+by a record showing anaphylaxis or an equivalent reaction, a reaction marked
+severe, or criticality high (not enough for an aminoglycoside class record). [src: CLAUDE.md allergy ruling; PRs #39, #40]
 
 **External test.** NIST's Forecasting for Immunization Test Suite (FITS) was
 run against the engine's FHIR endpoint. [TO DO]
@@ -169,8 +190,9 @@ Reading the field removed those forecasts (fixed 2026-08-18). [src:
 cicada-rsv-forecast-bug record; PUBLICATION-CANDIDATES.md] [TO DO: how many
 cases it affected.]
 
-**Speed.** Median 5 ms per patient. [src: tool/bench_forecast.dart,
-2026-12-12] [TO DO: name the machine.]
+**Speed.** Median 5.1 ms per CDC healthy test case, JSON in to JSON out.
+[src: tool/bench_forecast.dart, 2026-12-12] [TO DO: re-run, keep the raw
+output in the repository, name the machine.]
 
 **FITS.** [TO DO]
 
@@ -180,12 +202,14 @@ against. [TO DO: say how WHO logic was checked.]
 ## Discussion
 
 [TO DO. Points to make:
-- Reporting agreement case by case is cheap once the cases are machine-read.
-- The test cases lag the recommendations (seasons, versions). A forecaster
+- Reporting agreement case by case is possible once the cases are machine-read.
+- The underlying-conditions cases (v4.6) predate the supporting data (4.66)
+  (seasons, versions); the healthy cases match the data version. A forecaster
   tuned to pass every case would be tuned to old guidance.
-- The RSV error: forecasting errors made by software are silent and invisible
-  to reporting systems built for human vaccination errors (VAERS
-  "inappropriate schedule", Hibbs 2015; Morse-Brady 2020; Rees 2015).
+- The RSV error raised no warning. The vaccination-error literature concerns
+  human administration and scheduling errors (Hibbs 2015, PMID 25980429;
+  Morse-Brady 2020, PMID 31862198; Rees 2015, PMID 26122580). [TO DO: evidence
+  for, or soften, any claim that reporting systems would miss software errors.]
 - Real charts don't carry CDSi's condition codes; the chart-code map is a
   large part of using any CDSi engine on real records, and CDC's own codes
   are both incomplete and, for allergy, broader than ACIP's wording.

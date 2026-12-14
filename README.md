@@ -98,7 +98,7 @@ the same resources (the Swiss `ch-vacd` request shape) is accepted too.
 
 The output `Parameters` resource contains:
 - `ImmunizationEvaluation` resources (one per evaluated dose per antigen)
-- `ImmunizationRecommendation` resources (one per vaccine group with forecast dates and status)
+- `ImmunizationRecommendation` resources (one per patient, with one recommendation entry per vaccine-group forecast)
 
 ## ImmDS Server
 
@@ -137,7 +137,7 @@ Cicada supports two forecasting modes:
 | Vaccines | DTaP, IPV, MMR, etc. | DTP, OPV+IPV, MR, pentavalent, etc. |
 | Dose timing | 2/4/6 months | 6/10/14 weeks |
 | Spec version | CDSi v4.66-508 | WHO position papers (2025) |
-| Tested against | CDC's 1,401 published cases; NIST FITS forecasts | No external test cases |
+| Tested against | CDC's 1,425 published cases (1,088 healthy, 337 conditions); NIST FITS forecasts | No external test cases |
 
 **WHO mode is unvalidated.** CDC publishes test cases. We found no WHO
 equivalent (the WHO SMART immunization guide, draft v0.2.0, carries logic but

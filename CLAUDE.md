@@ -79,7 +79,7 @@ cd cicada_generator && dart pub get
 
 # Run tests
 cd cicada && dart test                             # the whole suite — run this, not files by name
-cd cicada && dart run test/healthy_test.dart       # 1064 healthy CDC test cases
+cd cicada && dart run test/healthy_test.dart       # 1,088 healthy CDC test cases
 cd cicada && dart run test/condition_test.dart     # 337 condition CDC test cases
 
 # Run ImmDS server
@@ -371,7 +371,7 @@ and after any engine change — from `cicada/`, with absolute paths:
 
 ```bash
 dart test                            # every case passes — run THIS
-dart run test/healthy_test.dart      # 1064 cases (1 ruled)
+dart run test/healthy_test.dart      # 1,088 cases (1 ruled)
 dart run test/condition_test.dart    #  337 cases (25 ruled)
 ```
 
@@ -405,7 +405,7 @@ non-zero if one does not. It runs by itself after every edit to an engine file
 Two more project hooks (2026-09-19): every edited `.dart` file is analyzed on the
 spot (`analyze_edited.py`, ~0.5 s), and when Dart under `cicada/lib` or `cicada/test`
 changed since the last pass, the reply cannot end until 56 fast tests pass
-(`fast_tests_on_stop.py`, ~27 s). The 1,441-case CDC suites stay in `tool_check_all.sh`.
+(`fast_tests_on_stop.py`, ~27 s). The 1,425-case CDC suites stay in `tool_check_all.sh`.
 
 - **Condition (v4.6 cases, Sept 2025).** Version-mismatched by construction:
   several failures are cases written against supporting data CDC has since
