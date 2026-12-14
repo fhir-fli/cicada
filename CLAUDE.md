@@ -282,8 +282,11 @@ test cases send CDSi observation codes directly and never reach this path**;
   verdict in `cicada/lib/utils/allergy_assertion.dart`. A verify record is forecast as not
   met, listed in the `outcome` parameter (clinical-check#allergy-to-verify) and on every
   recommendation it would contraindicate (supportingPatientInformation). No UNII: no US Core
-  binding of AllergyIntolerance.code includes it. A direct CDSi code is met as stated (CDC's
-  test cases), and WHO mode's own observation numbers are untouched.
+  binding of AllergyIntolerance.code includes it. A direct CDSi observation code is met as
+  stated, and WHO mode's own observation numbers are untouched. CDC's test cases send CDC's
+  own codes, not CDSi codes, so `test_case_generator.dart` gives a severe-tier case's
+  AllergyIntolerance the reaction the case asserts (anaphylaxis, severity severe); without
+  it 23 condition cases fell to "verify".
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,

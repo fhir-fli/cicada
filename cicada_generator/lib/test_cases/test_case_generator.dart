@@ -422,6 +422,12 @@ CodeableConcept _hl7Concept(String system, String code) => CodeableConcept(
 /// 2026-11-09, CDSI-OE-ADJUDICATED.md section 18). The observation date is
 /// the onset, the effective, performed or occurrence date, as the resource
 /// names it.
+///
+/// A case naming a severe-tier allergy observation asserts the severe
+/// reaction itself, so its AllergyIntolerance carries one: anaphylaxis,
+/// severity severe, ACIP's own example of "severe allergic reaction (e.g.,
+/// anaphylaxis)". CDC's code alone carries no severity, and a chart record
+/// without one is only "verify" (OpenEvidence 2026-12-13, cicada/CLAUDE.md).
 Resource _buildHistoryResource(
   String rawCode,
   String? date,
@@ -472,6 +478,17 @@ Resource _buildHistoryResource(
         code: code,
         patient: patient.thisReference,
         onsetX: when,
+        reaction:
+            severeAllergyObservations.contains(obsCode)
+                ? [
+                  AllergyIntoleranceReaction(
+                    manifestation: [
+                      _hl7Concept('http://snomed.info/sct', '39579001'),
+                    ],
+                    severity: AllergyIntoleranceSeverity.severe,
+                  ),
+                ]
+                : null,
       );
     case 'Procedure':
       return Procedure(

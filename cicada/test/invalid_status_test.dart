@@ -71,6 +71,20 @@ Map<String, dynamic> _mmrAllergy(String verification) => {
     ],
   },
   'patient': {'reference': 'Patient/p1'},
+  // Anaphylaxis, so the record meets 091 by severity and only the status
+  // decides (OpenEvidence 2026-12-13: without a severe reaction it is only
+  // "verify", which allergy_severity_test.dart covers).
+  'reaction': [
+    {
+      'manifestation': [
+        {
+          'coding': [
+            {'system': 'http://snomed.info/sct', 'code': '39579001'},
+          ],
+        },
+      ],
+    },
+  ],
 };
 
 Map<String, dynamic> _splenectomy(String status, String cpt) => {
