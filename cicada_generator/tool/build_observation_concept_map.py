@@ -360,7 +360,7 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
     total = sum(len(e['target']) for els in groups.values() for e in els)
     print(f'{total} targets on {sum(len(v) for v in groups.values())} source codes -> {out_map}', flush=True)
     for k, v in sorted(counts.items()):
-        print(f'  {"" if k.startswith(("SNOMED", "CDCREC")) else "ICD-10-CM "}{k}: {v}', flush=True)
+        print(f'  {"" if k.startswith(("SNOMED", "CDCREC", "RxNorm")) else "ICD-10-CM "}{k}: {v}', flush=True)
 
 
 if __name__ == '__main__':
