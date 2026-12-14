@@ -281,9 +281,12 @@ test cases send CDSi observation codes directly and never reach this path**;
   with only injection-site nodules do not count. A named non-vaccine aminoglycoside
   (tobramycin, amikacin, ...) with anaphylaxis is verify for neomycin and gentamicin. The
   class record (substance, product, 294462007 Allergy to aminoglycoside, 292921008 adverse
-  reaction) needs a severe reaction; criticality high alone is not one. Open with
-  OpenEvidence: a record with no type and only non-allergic manifestations (treated as type
-  allergy until answered).
+  reaction) needs a severe reaction; criticality high alone is not one. Third answer, same
+  day, a record with no type (AAAAI 2022 EHR work group: a missing type is "unspecified"):
+  the manifestations decide. Only non-allergic: not met, for contraindications and the latex
+  precaution alike; any allergic one, however mild (skin, or a severe-alone reaction): met,
+  as type allergy; unrecognised or free text: verify; egg with vomiting: verify; none:
+  met on the substance.
   Built as: substance codes in the policy's `allergy_substances` (SNOMED substance and
   product roots; RxNorm IN, with PIN/MIN/BN added from UMLS by `tool/umls_rxnorm.py`), all
   'wider'; reaction tiers and aminoglycoside lists in `allergy_rules`, written to

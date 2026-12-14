@@ -51,12 +51,24 @@ class _Reactions {
       anySevere = (allergy.reaction ?? const <AllergyIntoleranceReaction>[])
           .any((r) => r.severity?.toString() == 'severe'),
       criticalityHigh = allergy.criticality?.toString() == 'high',
-      intolerance = allergy.type?.toString() == 'intolerance';
+      intolerance = allergy.type?.toString() == 'intolerance',
+      untyped = allergy.type == null;
 
   final List<CodeableConcept> manifestations;
   final bool anySevere;
   final bool criticalityHigh;
   final bool intolerance;
+
+  /// AllergyIntolerance.type is absent: "unspecified", not "allergy".
+  final bool untyped;
+
+  /// Any recorded manifestation is allergic on its own, however mild: skin
+  /// or mucosa (urticaria, itching) or a severe-alone reaction. Dyspnea,
+  /// syncope, vomiting and abdominal pain are allergic only together with
+  /// skin, so alone they are not.
+  bool get anyAllergic => manifestations.any(
+    (m) => _anyIn(m, severeAloneReactions) || _anyIn(m, skinReactions),
+  );
 
   /// Anaphylaxis or a reaction as serious on its own (airway, bronchospasm,
   /// hypotension, shock, arrest), or skin or mucosa together with a second
@@ -119,12 +131,20 @@ AllergyAssertion allergyRecordAssertion(
   // Vomiting after egg can be allergic; only non-specific complaints clear it.
   final nonAllergic =
       observationCode == '101' ? eggNonAllergicReactions : nonAllergicReactions;
+  if (reactions.untyped && reactions.manifestations.isNotEmpty) {
+    // No type: the manifestations decide (OpenEvidence 2026-12-13, third
+    // answer). Only clearly non-allergic ones: not met; egg with vomiting
+    // or another symptom that can be allergic after egg: verify; any
+    // allergic one, however mild: as type allergy, met; an unrecognised
+    // or free-text one: verify.
+    if (reactions.allIn(nonAllergic)) return AllergyAssertion.notMet;
+    if (reactions.anyAllergic) return AllergyAssertion.met;
+    return AllergyAssertion.verify;
+  }
   if (reactions.allIn(nonAllergic)) {
     // The recorder asserted allergy, and manifestation fields are often
     // incomplete, so an allergy-typed record goes to verification
-    // (OpenEvidence 2026-12-13, second answer, section 4). A record with no
-    // type is treated the same until OpenEvidence answers the open question
-    // in oe_policy_questions.md.
+    // (OpenEvidence 2026-12-13, second answer, section 4).
     return reactions.intolerance
         ? AllergyAssertion.notMet
         : AllergyAssertion.verify;
