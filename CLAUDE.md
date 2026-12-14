@@ -254,7 +254,7 @@ test cases send CDSi observation codes directly and never reach this path**;
   neuromuscular diseases; 209 counts TTS after adenovirus-vector COVID-19 vaccine and
   VITT. CDC lists no code reaching these, so they live in the policy's `snomed` section
   and, for ICD-10-CM, `added_icd10cm`.
-- OpenEvidence 2026-12-13, allergy records naming only a substance (not yet built; plan waits on Grey):
+- OpenEvidence 2026-12-13, allergy records naming only a substance (built 2026-12-13, Grey approved):
   "Severe allergic reaction to" conditions need anaphylaxis or an equivalent manifestation,
   reaction severity severe, or criticality high (a delayed-type or non-allergic manifestation
   overrides); type intolerance neither qualifies nor disqualifies. "Allergic reaction to",
@@ -275,6 +275,27 @@ test cases send CDSi observation codes directly and never reach this path**;
   (contact dermatitis, injection-site reaction), immune-complex, dose toxicity, vasovagal or
   non-allergic; SJS/TEN/DRESS go to verify. Non-allergic: GI and constitutional symptoms
   (egg vomiting stays allergic). Intolerance with no manifestation counts presumptively.
+  For the non-severe conditions: intolerance with only non-allergic manifestations does not
+  count; type allergy with only non-allergic manifestations is verify; egg is cleared only by
+  non-specific complaints (bloating, aversion); latex with only contact dermatitis and alum
+  with only injection-site nodules do not count. A named non-vaccine aminoglycoside
+  (tobramycin, amikacin, ...) with anaphylaxis is verify for neomycin and gentamicin. The
+  class record (substance, product, 294462007 Allergy to aminoglycoside, 292921008 adverse
+  reaction) needs a severe reaction; criticality high alone is not one. Open with
+  OpenEvidence: a record with no type and only non-allergic manifestations (treated as type
+  allergy until answered).
+  Built as: substance codes in the policy's `allergy_substances` (SNOMED substance and
+  product roots; RxNorm IN, with PIN/MIN/BN added from UMLS by `tool/umls_rxnorm.py`), all
+  'wider'; reaction tiers and aminoglycoside lists in `allergy_rules`, written to
+  `cicada/lib/generated_files/allergy_rules.dart` by `tool/build_allergy_rules.py`; the
+  verdict in `cicada/lib/utils/allergy_assertion.dart`. A verify record is forecast as not
+  met, listed in the `outcome` parameter (clinical-check#allergy-to-verify) and on every
+  recommendation it would contraindicate (supportingPatientInformation). No UNII: no US Core
+  binding of AllergyIntolerance.code includes it. A direct CDSi observation code is met as
+  stated, and WHO mode's own observation numbers are untouched. CDC's test cases send CDC's
+  own codes, not CDSi codes, so `test_case_generator.dart` gives a severe-tier case's
+  AllergyIntolerance the reaction the case asserts (anaphylaxis, severity severe); without
+  it 23 condition cases fell to "verify".
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,

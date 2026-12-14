@@ -204,6 +204,7 @@ OperationOutcome? _implausibleDoseOutcome(ForecastResult result) {
   final issues = <OperationOutcomeIssue>[
     ..._sameDayIssues(result),
     ..._afterAssessmentIssues(result),
+    ..._allergyToVerifyIssues(result),
   ];
   if (bad.isEmpty && issues.isEmpty) return null;
 
@@ -254,6 +255,81 @@ OperationOutcome? _implausibleDoseOutcome(ForecastResult result) {
   );
 
   return OperationOutcome(issue: issues);
+}
+
+/// Notes each allergy record that is a candidate for a CDSi allergy
+/// observation but records no severe allergic reaction.
+///
+/// OpenEvidence 2026-12-13 (cicada/CLAUDE.md): such a record is "possible,
+/// verify", counted only where a clinician sees it and can override, never in
+/// unattended forecasting. The forecast treats it as not met; this warning,
+/// and the record's reference on each recommendation it bears on
+/// ([_allergiesToVerify]), are how a clinician sees it.
+List<OperationOutcomeIssue> _allergyToVerifyIssues(ForecastResult result) {
+  final titles = <String, String>{
+    for (final o
+        in activeScheduleData.observations?.observation ??
+            const <VaxObservation>[])
+      if (o.observationCode != null)
+        o.observationCode!: o.observationTitle ?? '',
+  };
+  final entries =
+      result.patient.observationsToVerify.entries.toList()
+        ..sort((a, b) => a.key.compareTo(b.key));
+  return <OperationOutcomeIssue>[
+    for (final entry in entries)
+      for (final source in entry.value)
+        OperationOutcomeIssue(
+          severity: IssueSeverity.warning,
+          code: IssueType.informational,
+          details: CodeableConcept(
+            coding: <Coding>[
+              Coding(
+                system: '$_cicadaCs/clinical-check'.toFhirUri,
+                code: 'allergy-to-verify'.toFhirCode,
+              ),
+            ],
+            text:
+                '${source.reference ?? source.display} may meet CDSi '
+                        'observation ${entry.key} "${titles[entry.key]}", but '
+                        'records no severe allergic reaction (anaphylaxis or '
+                        'an equivalent reaction, severity severe, or '
+                        'criticality high). It was treated as not met. Check '
+                        'it before giving a vaccine it would contraindicate.'
+                    .toFhirString,
+          ),
+        ),
+  ];
+}
+
+/// The allergy records to verify ([_allergyToVerifyIssues]) whose
+/// observation is a contraindication of a vaccine group or vaccine in
+/// [vgf]'s series.
+List<SupportingResource> _allergiesToVerify(
+  VaccineGroupForecast vgf,
+  VaxPatient patient,
+) {
+  if (patient.observationsToVerify.isEmpty) return const <SupportingResource>[];
+  final codes = <String>{};
+  for (final s in vgf.contributingSeries) {
+    final ci = activeAntigenMap[s.targetDisease]?.contraindications;
+    for (final c
+        in ci?.vaccineGroup?.contraindication ??
+            const <GroupContraindication>[]) {
+      if (c.observationCode != null) codes.add(c.observationCode!);
+    }
+    for (final c
+        in ci?.vaccine?.contraindication ?? const <VaccineContraindication>[]) {
+      if (c.observationCode != null) codes.add(c.observationCode!);
+    }
+  }
+  final refs = <SupportingResource>{
+    for (final code in codes) ...?patient.observationsToVerify[code],
+  };
+  return refs.toList()..sort(
+    (a, b) =>
+        '${a.reference}|${a.display}'.compareTo('${b.reference}|${b.display}'),
+  );
 }
 
 /// Notes each dose dated after the assessment date.
@@ -863,17 +939,26 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
         // The patient information that made this series apply: the Condition or
         // Observation carrying the risk indication (CDSi Table 5-4). "Patient
         // Information that supports the status and recommendation."
-        supportingPatientInformation:
-            vgf.supportingReferences.isEmpty
-                ? null
-                : vgf.supportingReferences
-                    .map(
-                      (r) => Reference(
-                        reference: r.reference?.toFhirString,
-                        display: r.display?.toFhirString,
-                      ),
-                    )
-                    .toList(),
+        //
+        // An allergy record to verify (OpenEvidence 2026-12-13) follows: it
+        // bears on this recommendation, since met it would contraindicate a
+        // vaccine here, and the outcome parameter says why it is listed.
+        supportingPatientInformation: () {
+          final refs = <SupportingResource>[
+            ...vgf.supportingReferences,
+            ..._allergiesToVerify(vgf, result.patient),
+          ];
+          return refs.isEmpty
+              ? null
+              : refs
+                  .map(
+                    (r) => Reference(
+                      reference: r.reference?.toFhirString,
+                      display: r.display?.toFhirString,
+                    ),
+                  )
+                  .toList();
+        }(),
         // Which pathway this recommendation describes. A vaccine group can
         // yield both a standard and a risk recommendation for the same target
         // disease,

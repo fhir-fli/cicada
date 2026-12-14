@@ -54,53 +54,136 @@ final Map<String, Map<String, List<ObservationMapTarget>>> _whoMap = () {
 Map<String, Map<String, List<ObservationMapTarget>>> get _activeMap =>
     currentForecastMode == ForecastMode.who ? _whoMap : observationConceptMap;
 
-/// Extracts CDSi observations from a list of FHIR Conditions.
-///
-/// Every observation a Condition's code is filed under is returned, each
-/// carrying the Condition's period. See [observationsFromCodeableConcept].
+/// A CDSi observation a record asserted, with the record's verdict on it
+/// (see [AllergyAssertion]); only allergy observations can be other than met.
+typedef ObservationVerdict =
+    ({VaxObservation observation, AllergyAssertion assertion});
+
+/// Whether [concept] carries a CDSi observation code directly. A direct code
+/// asserts its observation as stated: the allergy severity rules apply to
+/// chart codes the map reaches, not to a record that names the CDSi
+/// observation itself (some of CDC's test cases send one, for observations
+/// CDC lists no code for).
+bool isDirectCdsiCode(CodeableConcept? concept) =>
+    (concept?.coding ?? const <Coding>[]).any(
+      (c) => _cdsiSystemUris.contains(c.system?.toString()) && c.code != null,
+    );
+
+/// The observations one Condition asserts, each with its verdict and
+/// carrying the Condition's period. A severe-tier allergy observation from a
+/// Condition is met only when the code is itself a severe reaction or the
+/// severity is severe ([codedRecordAssertion], OpenEvidence 2026-12-13).
+List<ObservationVerdict> conditionObservationVerdicts(
+  Condition condition,
+  VaxDate birthdate,
+) {
+  final period = periodOfCondition(condition, birthdate);
+  final direct = isDirectCdsiCode(condition.code);
+  return [
+    for (final obs in _matchCodingsToObservations(condition.code?.coding))
+      (
+        observation: obs.copyWith(period: period),
+        assertion:
+            direct
+                ? AllergyAssertion.met
+                : codedRecordAssertion(
+                  condition.code,
+                  obs.observationCode ?? '',
+                  severity: condition.severity,
+                ),
+      ),
+  ];
+}
+
+/// Extracts the CDSi observations a list of FHIR Conditions meets, each
+/// carrying the Condition's period. See [conditionObservationVerdicts].
 List<VaxObservation> observationsFromConditions(
   List<Condition> conditions,
   VaxDate birthdate,
-) {
-  final observations = <VaxObservation>[];
-  for (final condition in conditions) {
-    final period = periodOfCondition(condition, birthdate);
-    for (final obs in _matchCodingsToObservations(condition.code?.coding)) {
-      observations.add(obs.copyWith(period: period));
-    }
-  }
-  return observations;
-}
+) => [
+  for (final condition in conditions)
+    for (final v in conditionObservationVerdicts(condition, birthdate))
+      if (v.assertion == AllergyAssertion.met) v.observation,
+];
 
-/// Extracts CDSi observations from a list of FHIR AllergyIntolerance resources.
+/// The observations one AllergyIntolerance asserts, each once, with the
+/// record's verdict ([allergyRecordAssertion], [aminoglycosideAssertions]).
 ///
 /// Checks both [AllergyIntolerance.code] and each
-/// [AllergyIntolerance.reaction.substance] for matching coded values. Each
-/// observation is returned once, however many allergies assert it.
+/// [AllergyIntolerance.reaction.substance]. The allergy's onset, when it
+/// gives a dateTime, dates the observation as a Condition's onset does.
+List<ObservationVerdict> allergyObservationVerdicts(
+  AllergyIntolerance allergy,
+) {
+  final onset =
+      allergy.onsetX is FhirDateTime
+          ? Period(start: allergy.onsetX! as FhirDateTime)
+          : null;
+  final recordCodes = <CodeableConcept>[
+    if (allergy.code != null) allergy.code!,
+    for (final reaction
+        in allergy.reaction ?? const <AllergyIntoleranceReaction>[])
+      if (reaction.substance != null) reaction.substance!,
+  ];
+  final verdicts = <String, AllergyAssertion>{};
+  final found = <String, VaxObservation>{};
+  void record(VaxObservation obs, AllergyAssertion assertion) {
+    final code = obs.observationCode;
+    if (code == null) return;
+    found.putIfAbsent(code, () => obs);
+    final before = verdicts[code];
+    verdicts[code] =
+        before == null ? assertion : strongerAssertion(before, assertion);
+  }
+
+  for (final concept in recordCodes) {
+    final direct = isDirectCdsiCode(concept);
+    for (final obs in _matchCodingsToObservations(concept.coding)) {
+      record(
+        obs,
+        direct
+            ? AllergyAssertion.met
+            : allergyRecordAssertion(
+              allergy,
+              obs.observationCode ?? '',
+              recordCodes,
+            ),
+      );
+    }
+  }
+  final extra = aminoglycosideAssertions(allergy, recordCodes);
+  if (extra.isNotEmpty) {
+    for (final obs
+        in activeScheduleData.observations?.observation ??
+            const <VaxObservation>[]) {
+      final assertion = extra[obs.observationCode];
+      if (assertion != null) record(obs, assertion);
+    }
+  }
+  return [
+    for (final entry in found.entries)
+      (
+        observation:
+            onset == null ? entry.value : entry.value.copyWith(period: onset),
+        assertion: verdicts[entry.key]!,
+      ),
+  ];
+}
+
+/// Extracts the CDSi observations a list of FHIR AllergyIntolerance resources
+/// meets, each returned once, however many allergies assert it. See
+/// [allergyObservationVerdicts].
 List<VaxObservation> observationsFromAllergies(
   List<AllergyIntolerance> allergies,
 ) {
   final observations = <VaxObservation>[];
   final seen = <String>{};
-  void addAll(List<Coding>? codings, Period? onset) {
-    for (final obs in _matchCodingsToObservations(codings)) {
-      if (seen.add(obs.observationCode ?? '')) {
-        observations.add(onset == null ? obs : obs.copyWith(period: onset));
-      }
-    }
-  }
-
   for (final allergy in allergies) {
-    // The allergy's onset, when it gives a dateTime, dates the observation
-    // as a Condition's onset does.
-    final onset =
-        allergy.onsetX is FhirDateTime
-            ? Period(start: allergy.onsetX! as FhirDateTime)
-            : null;
-    addAll(allergy.code?.coding, onset);
-    for (final reaction
-        in allergy.reaction ?? const <AllergyIntoleranceReaction>[]) {
-      addAll(reaction.substance?.coding, null);
+    for (final v in allergyObservationVerdicts(allergy)) {
+      if (v.assertion != AllergyAssertion.met) continue;
+      if (seen.add(v.observation.observationCode ?? '')) {
+        observations.add(v.observation);
+      }
     }
   }
   return observations;

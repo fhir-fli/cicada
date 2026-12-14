@@ -269,5 +269,349 @@
   "cdcrec": {
     "_comment": "CDC Race and Ethnicity (CDCREC, urn:oid:2.16.840.1.113883.6.238) codes, read from the Patient's US Core race extension (ombCategory and detailed). The builder adds every code under each row from UMLS's CDCREC hierarchy as 'wider'. CDC's only code for 245, SNOMED 413490006, is retired with no successor, and charts carry race on the Patient, not as a coded condition. 245 is used once, the RSV risk under-20-months series (nirsevimab in the second season). Grey, 2026-12-13: race is acceptable here only because it adds a dose; any other race-based rule goes to him first.",
     "245": [["1002-5", "American Indian or Alaska Native", "equivalent"]]
+  },
+  "allergy_substances": {
+    "_comment": "Substance codes an allergy record names, per CDC vaccine-component allergy observation (OpenEvidence 2026-12-13, two answers, recorded in cicada/CLAUDE.md). The codes US Core binds AllergyIntolerance.code to: RxNorm ingredients (IN; the builder adds each one's precise ingredients, multiple-ingredient concepts and brand names from UMLS) and SNOMED CT substances and 'Product containing' concepts (subtypes follow through the SNOMED closure). Each row is graded 'wider': it makes the record a candidate, and the engine decides from the record's reactions, severity and criticality whether the 'Severe allergic reaction to' observations are met (tool/build_allergy_rules.py). No UNII: no US Core binding of AllergyIntolerance.code includes it (VSAC 2.16.840.1.113762.1.4.1267.43 and the 1186.x sets read 2026-12-13).",
+    "101": {
+      "snomed": [
+        ["102263004", "Eggs (edible)"]
+      ],
+      "rxnorm": [
+        ["904507", "egg (chicken) allergenic extract"],
+        ["892616", "egg white (chicken) allergenic extract"],
+        ["892620", "egg yolk (chicken) allergenic extract"]
+      ]
+    },
+    "102": {
+      "snomed": [
+        ["373531009", "Gelatin"],
+        ["79138004", "Product containing gelatin"],
+        ["420778005", "Product containing polygeline"]
+      ],
+      "rxnorm": [
+        ["4716", "gelatin"],
+        ["56790", "succinylated gelatin"],
+        ["32699", "oxypolygelatine"],
+        ["52853", "modified fluid gelatins"],
+        ["1366990", "gelatin hydrolysate (porcine skin, MW 3000)"],
+        ["1800668", "gelatin type B bovine (160 bloom)"],
+        ["1866344", "gelatin type B bovine (200 bloom)"],
+        ["1998844", "gelatin type B bovine (230 bloom)"],
+        ["2463112", "gelatin type B bovine (150 bloom)"],
+        ["2380371", "gelatin type a porcine (160 bloom)"],
+        ["2679778", "gelatin type A porcine (195 bloom)"]
+      ]
+    },
+    "103": {
+      "snomed": [
+        ["52625008", "Arginine"]
+      ],
+      "rxnorm": [
+        ["1091", "arginine"]
+      ]
+    },
+    "104": {
+      "snomed": [
+        ["111088007", "Latex"]
+      ],
+      "rxnorm": [
+        ["1314891", "latex"]
+      ]
+    },
+    "105": {
+      "snomed": [
+        ["226955001", "Chicken - meat"],
+        ["711072004", "Chicken serum protein"]
+      ],
+      "rxnorm": [
+        ["892653", "chicken allergenic extract"]
+      ]
+    },
+    "106": {
+      "snomed": [
+        ["387321007", "Gentamicin"],
+        ["57752001", "Product containing gentamicin"]
+      ],
+      "rxnorm": [
+        ["1596450", "gentamicin"]
+      ]
+    },
+    "107": {
+      "snomed": [
+        ["373528008", "Neomycin"],
+        ["73093001", "Product containing neomycin"]
+      ],
+      "rxnorm": [
+        ["7299", "neomycin"]
+      ]
+    },
+    "108": {
+      "snomed": [
+        ["387223008", "Streptomycin"],
+        ["40877002", "Product containing streptomycin"]
+      ],
+      "rxnorm": [
+        ["10109", "streptomycin"]
+      ]
+    },
+    "109": {
+      "snomed": [
+        ["372824005", "Polymyxin B"],
+        ["6960003", "Product containing polymyxin B"]
+      ],
+      "rxnorm": [
+        ["8536", "polymyxin B"]
+      ]
+    },
+    "110": {
+      "snomed": [
+        ["412534006", "Yeast"],
+        ["765320007", "Saccharomyces cerevisiae"]
+      ],
+      "rxnorm": [
+        ["9511", "Saccharomyces cerevisiae"],
+        ["350141", "saccharomyces cerevisiae allergenic extract"]
+      ]
+    },
+    "111": {
+      "snomed": [
+        ["84103009", "Phenoxyethanol"],
+        ["424614001", "Product containing phenoxyethanol"]
+      ],
+      "rxnorm": [
+        ["89552", "phenoxyethanol"]
+      ]
+    },
+    "112": {
+      "snomed": [
+        ["11036001", "Alum"],
+        ["273944007", "Aluminium hydroxide"],
+        ["14461006", "Aluminium phosphate"],
+        ["430364003", "Aluminum potassium sulfate"],
+        ["420871005", "Product containing alum"],
+        ["80399002", "Product containing aluminium hydroxide"]
+      ],
+      "rxnorm": [
+        ["221456", "alum, potassium"],
+        ["54989", "aluminum potassium sulfate"],
+        ["612", "aluminum hydroxide"],
+        ["17618", "aluminum phosphate"],
+        ["1423457", "aluminum hydroxyphosphate"]
+      ]
+    },
+    "115": {
+      "snomed": [
+        ["372630008", "Protamine"],
+        ["350083007", "Product containing protamine"]
+      ],
+      "rxnorm": [
+        ["8826", "protamines"],
+        ["8825", "protamine sulfate (USP)"]
+      ]
+    },
+    "117": {
+      "snomed": [
+        ["161000221102", "Antigen of Corynebacterium diphtheriae toxoid"]
+      ],
+      "rxnorm": [
+        ["798304", "diphtheria toxoid vaccine, inactivated"]
+      ]
+    },
+    "118": {
+      "snomed": [
+        ["551000221106", "Antigen of Clostridium tetani toxoid"]
+      ],
+      "rxnorm": [
+        ["798306", "tetanus toxoid vaccine, inactivated"]
+      ]
+    },
+    "124": {
+      "snomed": [
+        ["67324005", "Rice"]
+      ],
+      "rxnorm": [
+        ["901337", "rice allergenic extract"],
+        ["892661", "rice (whole grain) allergenic extract"]
+      ]
+    },
+    "187": {
+      "snomed": [
+        ["255899003", "Polysorbate-80"]
+      ],
+      "rxnorm": [
+        ["8560", "polysorbate 80"]
+      ]
+    },
+    "188": {
+      "snomed": [
+        ["8030004", "Macrogol"],
+        ["356076006", "Product containing macrogol"]
+      ],
+      "rxnorm": [
+        ["8516", "polyethylene glycols"],
+        ["1368863", "polyethylene glycol 1000"],
+        ["1314384", "polyethylene glycol 6000"],
+        ["1307312", "polyethylene glycol 8000"],
+        ["1364383", "polyethylene glycol 2000"],
+        ["8513", "polyethylene glycol 300"],
+        ["8514", "polyethylene glycol 400"],
+        ["1310594", "polyethylene glycol 4000"],
+        ["221147", "polyethylene glycol 3350"],
+        ["1367110", "polyethylene glycol 1450"],
+        ["1368864", "polyethylene glycol 200"],
+        ["1747569", "polyethylene glycol 20000"],
+        ["1310598", "polyethylene glycol 600"],
+        ["1314382", "polyethylene glycol 1500"],
+        ["1358490", "polyethylene glycol 4500"],
+        ["1312707", "polyethylene glycol 3500"],
+        ["1307313", "polyethylene glycol 800"],
+        ["1314204", "polyethylene glycol 900"],
+        ["1314202", "polyethylene glycol 1000000"],
+        ["1368893", "polyethylene glycol 14000"],
+        ["1368866", "polyethylene glycol 3000"],
+        ["1368165", "polyethylene glycol 350"],
+        ["1368894", "polyethylene glycol 35000"],
+        ["1313266", "polyethylene glycol 500"],
+        ["1314203", "polyethylene glycol 600000"],
+        ["1312731", "polyethylene glycol 7000000"],
+        ["1312738", "polyethylene glycol 400000"],
+        ["1426702", "polyethylene glycol 300000"],
+        ["1312721", "polyethylene glycol 700"],
+        ["1314585", "polyethylene glycol 11000"],
+        ["1363441", "polyethylene glycol 450"],
+        ["1370827", "polyethylene glycol 8000000"],
+        ["1370192", "polyethylene glycol 4000000"],
+        ["1438115", "polyethylene glycol 2000000"],
+        ["1441534", "polyethylene glycol 900000"],
+        ["1606853", "polyethylene glycol 9000"],
+        ["1735332", "polyethylene glycol 100000"],
+        ["1872039", "polyethylene glycol 250"],
+        ["1989912", "polyethylene glycol 12000"],
+        ["2119177", "polyethylene glycol 2500"],
+        ["2200636", "polyethylene glycol 10000"]
+      ]
+    }
+  },
+  "allergy_rules": {
+    "_comment": "How an allergy record's reactions decide a 'Severe allergic reaction to' or 'after previous dose of' observation, and the exceptions for the other allergy observations (OpenEvidence 2026-12-13). Each list is SNOMED CT roots; tool/build_allergy_rules.py adds every subtype from UMLS. OpenEvidence gave 70076002 for stridor; that code is rhinitis, and 70407001 is stridor. Vasovagal syncope is removed from the other-system tier: it is a mimic, not an allergic sign.",
+    "severe_alone": [
+      ["39579001", "Anaphylaxis"],
+      ["51599000", "Laryngeal edema"],
+      ["402407004", "Angioedema of tongue"],
+      ["2129002", "Edema of pharynx"],
+      ["232411006", "Edema of uvula"],
+      ["70407001", "Stridor"],
+      ["4386001", "Bronchospasm"],
+      ["56018004", "Wheezing"],
+      ["45007003", "Hypotension"],
+      ["27942005", "Shock"],
+      ["87317003", "Respiratory arrest"],
+      ["410429000", "Cardiac arrest"]
+    ],
+    "skin": [
+      ["126485001", "Urticaria"],
+      ["247472004", "Wheal"],
+      ["41291007", "Angioedema"],
+      ["238810007", "Flushing"],
+      ["418290006", "Itching"]
+    ],
+    "other_system": [
+      ["267036007", "Dyspnea"],
+      ["271594007", "Syncope"],
+      ["271787007", "Collapse"],
+      ["422400008", "Vomiting"],
+      ["21522001", "Abdominal pain"]
+    ],
+    "other_system_except": [
+      ["398665005", "Vasovagal syncope"]
+    ],
+    "override": [
+      ["40275004", "Contact dermatitis"],
+      ["43116000", "Eczema"],
+      ["95376002", "Injection site disorder"],
+      ["247471006", "Maculopapular eruption"],
+      ["73692007", "Fixed drug eruption"],
+      ["402413008", "Arthus type urticaria"],
+      ["403608009", "Serum sickness caused by drug"],
+      ["402658008", "Serum sickness type vasculitis"],
+      ["9062008", "Ototoxicity"],
+      ["236514003", "Toxic nephropathy"],
+      ["250830004", "Neuromuscular blockade finding"],
+      ["67725009", "Antibiotic-induced neuromuscular blocking"]
+    ],
+    "non_allergic": [
+      ["422587007", "Nausea"],
+      ["422400008", "Vomiting"],
+      ["62315008", "Diarrhea"],
+      ["21522001", "Abdominal pain"],
+      ["116289008", "Abdominal bloating"],
+      ["162031009", "Indigestion"],
+      ["25064002", "Headache"],
+      ["68962001", "Myalgia"],
+      ["57676002", "Pain of joint"],
+      ["84229001", "Fatigue"],
+      ["386661006", "Fever"],
+      ["43724002", "Chill"],
+      ["367391008", "Malaise"],
+      ["404640003", "Dizziness"],
+      ["95388000", "Injection site pain"],
+      ["110979008", "Irritant contact dermatitis"],
+      ["398665005", "Vasovagal syncope"],
+      ["48694002", "Anxiety"],
+      ["68978004", "Hyperventilation"],
+      ["91019004", "Paresthesia"]
+    ],
+    "severe_delayed": [
+      ["73442001", "Stevens-Johnson syndrome"],
+      ["768962006", "Lyell syndrome"],
+      ["702809001", "Drug reaction with eosinophilia and systemic symptoms"],
+      ["702617007", "Acute generalized exanthematous pustulosis"],
+      ["31996006", "Vasculitis"]
+    ],
+    "egg_non_allergic": [
+      ["116289008", "Abdominal bloating"],
+      ["248134002", "Aversion to food or drink"]
+    ],
+    "latex_not_counted": [
+      ["40275004", "Contact dermatitis"]
+    ],
+    "alum_not_counted": [
+      ["95376002", "Injection site disorder"]
+    ],
+    "non_severe_observations": ["101", "104", "110", "111", "112", "187", "188"],
+    "_severe_comment": "Severe-tier observations are every CDC observation whose title starts 'Severe allergic reaction', plus 080 Adverse reaction to vaccine component, which OpenEvidence ruled on 2026-10-19 is a severe allergy to a vaccine component, not any adverse effect.",
+    "extra_severe_observations": ["080"],
+    "aminoglycoside_class": {
+      "observations": ["106", "107", "108"],
+      "snomed": [
+        ["14443002", "Substance with aminoglycoside structure and antibacterial mechanism of action"],
+        ["763805006", "Aminoglycoside"],
+        ["770387008", "Medicinal product containing aminoglycoside and acting as antibacterial agent"],
+        ["324116004", "Product containing aminoglycoside"],
+        ["294462007", "Allergy to aminoglycoside"],
+        ["292921008", "Aminoglycosides adverse reaction"]
+      ]
+    },
+    "other_aminoglycosides": {
+      "observations": ["106", "107"],
+      "snomed": [
+        ["373548001", "Tobramycin"],
+        ["387266001", "Amikacin"],
+        ["387396008", "Kanamycin"],
+        ["38044001", "Paromomycin"],
+        ["387110005", "Netilmicin"],
+        ["96031003", "Sisomicin"],
+        ["725719004", "Plazomicin"]
+      ],
+      "rxnorm": [
+        ["10627", "tobramycin"],
+        ["641", "amikacin"],
+        ["6099", "kanamycin"],
+        ["7934", "paromomycin"],
+        ["7337", "netilmicin"],
+        ["9806", "sisomicin"],
+        ["2049549", "plazomicin"]
+      ]
+    }
   }
 }

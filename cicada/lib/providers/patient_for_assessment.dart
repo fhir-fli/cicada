@@ -348,18 +348,99 @@ class PatientForAssessment extends _$PatientForAssessment {
     List<VaxDose> dosesAfterAssessment,
   ) {
     final bd = birthdate ?? VaxDate(1900, 01, 01);
+    // Which resource asserted each CDSi observation, so a risk-driven
+    // recommendation can point at it via supportingPatientInformation.
+    // A resource with no id cannot be referenced and is left out.
+    final observationSources = <String, Set<SupportingResource>>{};
+    // Allergy records that are candidates for an observation but carry no
+    // severe reaction (OpenEvidence 2026-12-13): forecast as not met, and
+    // reported so a clinician can check them.
+    final observationsToVerify = <String, Set<SupportingResource>>{};
+    final observations = <VaxObservation>[];
+    final metAllergyCodes = <String>{};
+    void apply(
+      ObservationVerdict verdict,
+      String? reference,
+      CodeableConcept? code, {
+      bool once = false,
+    }) {
+      final observationCode = verdict.observation.observationCode;
+      if (observationCode == null) return;
+      final display = _displayOf(code);
+      final source = (reference: reference, display: display);
+      final known = reference != null || display != null;
+      switch (verdict.assertion) {
+        case AllergyAssertion.met:
+          // An observation is listed once however many allergies assert it.
+          if (!once || metAllergyCodes.add(observationCode)) {
+            observations.add(verdict.observation);
+          }
+          if (known) {
+            (observationSources[observationCode] ??= <SupportingResource>{})
+                .add(source);
+          }
+        case AllergyAssertion.verify:
+          if (known) {
+            (observationsToVerify[observationCode] ??= <SupportingResource>{})
+                .add(source);
+          }
+        case AllergyAssertion.notMet:
+          break;
+      }
+    }
+
     // Observations from Condition resources, then AllergyIntolerance.
-    final observations = observationsFromConditions(conditions, bd)
-      ..addAll(observationsFromAllergies(allergies));
-    // Add observations from Observation, Procedure, Medication* resources
+    for (final condition in conditions) {
+      for (final v in conditionObservationVerdicts(condition, bd)) {
+        apply(
+          v,
+          condition.id == null ? null : 'Condition/${condition.id}',
+          condition.code,
+        );
+      }
+    }
+    for (final allergy in allergies) {
+      for (final v in allergyObservationVerdicts(allergy)) {
+        apply(
+          v,
+          allergy.id == null ? null : 'AllergyIntolerance/${allergy.id}',
+          allergy.code ?? allergy.reaction?.firstOrNull?.substance,
+          once: true,
+        );
+      }
+    }
+    // Observations from Observation, Procedure, Medication* resources. Such
+    // a record has no reaction or severity, so a severe-tier allergy
+    // observation it reaches needs its code to be a severe reaction.
     for (final pair in otherResourceCodes) {
       for (final obs in observationsFromCodeableConcept(
         pair.code,
         results: pair.results,
       )) {
-        observations.add(
-          pair.period == null ? obs : obs.copyWith(period: pair.period),
+        apply(
+          (
+            observation:
+                pair.period == null ? obs : obs.copyWith(period: pair.period),
+            // A CDSi observation code sent directly is met as stated.
+            assertion:
+                isDirectCdsiCode(pair.code)
+                    ? AllergyAssertion.met
+                    : codedRecordAssertion(
+                      pair.code,
+                      obs.observationCode ?? '',
+                    ),
+          ),
+          pair.reference,
+          pair.code,
         );
+      }
+    }
+
+    // A record left to verify is not reported once another record met the
+    // same observation: the observation holds either way.
+    for (final code in observationsToVerify.keys.toList()) {
+      if (observations.any((o) => o.observationCode == code)) {
+        observationsToVerify.remove(code);
       }
     }
 
@@ -368,10 +449,6 @@ class PatientForAssessment extends _$PatientForAssessment {
     final race = raceOfPatient(patient);
     observations.addAll(observationsFromCodeableConcept(race));
 
-    // Which resource asserted each CDSi observation, so a risk-driven
-    // recommendation can point at it via supportingPatientInformation.
-    // A resource with no id cannot be referenced and is left out.
-    final observationSources = <String, Set<SupportingResource>>{};
     void index(
       String? reference,
       CodeableConcept? code, {
@@ -392,24 +469,6 @@ class PatientForAssessment extends _$PatientForAssessment {
       }
     }
 
-    for (final condition in conditions) {
-      index(
-        condition.id == null ? null : 'Condition/${condition.id}',
-        condition.code,
-      );
-    }
-    for (final allergy in allergies) {
-      final ref =
-          allergy.id == null ? null : 'AllergyIntolerance/${allergy.id}';
-      index(ref, allergy.code);
-      for (final reaction
-          in allergy.reaction ?? const <AllergyIntoleranceReaction>[]) {
-        index(ref, reaction.substance);
-      }
-    }
-    for (final pair in otherResourceCodes) {
-      index(pair.reference, pair.code, results: pair.results);
-    }
     index(patient.id == null ? null : 'Patient/${patient.id}', race);
     // A planned procedure asserts its own observation, never the one the
     // completed procedure would; it is added and indexed here.
@@ -442,6 +501,7 @@ class PatientForAssessment extends _$PatientForAssessment {
       allergies: allergies,
       pastDoses: pastDoses,
       observationSources: observationSources,
+      observationsToVerify: observationsToVerify,
       implausibleDoses: implausibleDoses,
       dosesAfterAssessment: dosesAfterAssessment,
     );
