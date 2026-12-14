@@ -39,6 +39,7 @@ class VaxPatient {
     required this.allergies,
     required this.pastDoses,
     this.observationSources = const <String, Set<SupportingResource>>{},
+    this.observationsToVerify = const <String, Set<SupportingResource>>{},
     this.implausibleDoses = const <ImplausibleDose>[],
     this.dosesAfterAssessment = const <VaxDose>[],
   });
@@ -54,6 +55,7 @@ class VaxPatient {
     List<AllergyIntolerance>? allergies,
     List<VaxDose>? pastDoses,
     Map<String, Set<SupportingResource>>? observationSources,
+    Map<String, Set<SupportingResource>>? observationsToVerify,
     List<ImplausibleDose>? implausibleDoses,
     List<VaxDose>? dosesAfterAssessment,
   }) => VaxPatient(
@@ -67,6 +69,7 @@ class VaxPatient {
     allergies: allergies ?? this.allergies,
     pastDoses: pastDoses ?? this.pastDoses,
     observationSources: observationSources ?? this.observationSources,
+    observationsToVerify: observationsToVerify ?? this.observationsToVerify,
     implausibleDoses: implausibleDoses ?? this.implausibleDoses,
     dosesAfterAssessment: dosesAfterAssessment ?? this.dosesAfterAssessment,
   );
@@ -87,6 +90,13 @@ class VaxPatient {
   /// carry `display` alone, and a request whose resources have no ids can still
   /// say which condition drove a risk series.
   final Map<String, Set<SupportingResource>> observationSources;
+
+  /// CDSi observation code to the allergy records that are candidates for it
+  /// but record no severe reaction (OpenEvidence 2026-12-13, see
+  /// [AllergyAssertion.verify]). The observation is not in [observations]:
+  /// the forecast treats it as not met, and the response points at these
+  /// records so a clinician can check them before vaccinating.
+  final Map<String, Set<SupportingResource>> observationsToVerify;
 
   /// Doses excluded from evaluation because their dates are impossible.
   final List<ImplausibleDose> implausibleDoses;

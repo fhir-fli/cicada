@@ -27,6 +27,13 @@ python3 -I cicada_generator/tool/build_observation_concept_map.py \
   cicada_generator/lib/crosswalk/observation_map_policy.json CROSSWALK-REVIEW.tsv \
   cicada_generator/lib/crosswalk/ConceptMap-cdsi-observations.json "$OUT/map_decisions.tsv"
 
+# The code sets the engine uses to decide an allergy record (OpenEvidence
+# 2026-12-13): reaction tiers, severe-tier observations, aminoglycosides.
+python3 -I cicada_generator/tool/build_allergy_rules.py "$META" \
+  cicada_generator/lib/crosswalk/observation_map_policy.json \
+  cicada_generator/lib/generated_files/schedule_supporting_data.json \
+  cicada/lib/generated_files/allergy_rules.dart
+
 # Network: tx.fhir.org, one paged expansion per asserting SNOMED code.
 python3 -I cicada_generator/tool/build_snomed_closure.py \
   cicada_generator/lib/crosswalk/ConceptMap-cdsi-observations.json "$OUT/snomed_closure.tsv" "$META"

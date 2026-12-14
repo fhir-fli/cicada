@@ -45,6 +45,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import derive_icd10_observation_rows as derive_icd  # noqa: E402
+import umls_rxnorm  # noqa: E402
 
 CDSI_CS = 'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes'
 CDSI_VS = 'http://fhirfli.dev/fhir/ig/cicada/ValueSet/cdsi-observation-codes-vs'
@@ -287,6 +288,38 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
                 add('CDCREC', child, name, obs, 'wider', 'Cicada policy',
                     f'under {code} in the CDCREC hierarchy (UMLS)')
                 counts['CDCREC under a policy row'] += 1
+
+    # 6. Allergy substances (OpenEvidence 2026-12-13): SNOMED CT substance and
+    # product roots, and RxNorm ingredients with the PIN, MIN and BN concepts
+    # that name them. Each is 'wider': it makes an allergy record a candidate;
+    # the engine decides severity (cicada/lib/utils/allergy_assertion.dart).
+    allergy = {obs: v for obs, v in policy.get('allergy_substances', {}).items()
+               if not obs.startswith('_')}
+    if allergy:
+        snomed_fn = derive_icd.umls_snomed.snomed_atoms(meta)[1]
+        naming, rx_names = umls_rxnorm.naming_concepts(meta)
+        for obs, systems in sorted(allergy.items()):
+            seen = {(s, c) for (s, c), el in elements.items()
+                    for t in el['targets'] if t['code'] == obs}
+            for code, display in systems.get('snomed', []):
+                if code not in snomed_fn:
+                    raise SystemExit(f'allergy_substances {obs}: SNOMED {code} not in UMLS')
+                if ('SNOMED', code) not in seen:
+                    seen.add(('SNOMED', code))
+                    add('SNOMED', code, display, obs, 'wider', 'Cicada policy',
+                        'allergy record naming the substance; severity decided by the engine')
+                    counts['SNOMED allergy substance'] += 1
+            for code, display in systems.get('rxnorm', []):
+                if 'IN' not in rx_names.get(code, {}):
+                    raise SystemExit(f'allergy_substances {obs}: RxNorm {code} is not an IN in UMLS')
+                for rxcui, tty in [(code, 'IN'), *sorted(naming.get(code, ()))]:
+                    if ('RXNORM', rxcui) in seen:
+                        continue
+                    seen.add(('RXNORM', rxcui))
+                    add('RXNORM', rxcui, rx_names[rxcui][tty], obs, 'wider', 'Cicada policy',
+                        'allergy record naming the substance; severity decided by the engine'
+                        + ('' if tty == 'IN' else f' ({tty} naming RxNorm {code})'))
+                    counts[f'RxNorm {tty} allergy substance'] += 1
     log.close()
 
     # A target may repeat (code, observation, equivalence) only as an

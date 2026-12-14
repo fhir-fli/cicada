@@ -1,3 +1,4 @@
+export 'allergy_assertion.dart';
 export 'antigen_map.dart';
 export 'antigens_from_cvx.dart';
 export 'codes_from_immunization.dart';

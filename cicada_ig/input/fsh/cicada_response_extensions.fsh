@@ -92,6 +92,26 @@ Description: "Notes about dose records returned in the outcome parameter."
 * include codes from system DataIntegrityCS
 
 // ---------------------------------------------------------------------------
+// Clinical checks
+// ---------------------------------------------------------------------------
+
+CodeSystem: ClinicalCheckCS
+Id: clinical-check
+Title: "Cicada Clinical Check Code System"
+Description: "Records a clinician should check, reported as warnings in the outcome parameter."
+* ^experimental = false
+* ^caseSensitive = true
+* ^content = #complete
+* #allergy-to-verify "Allergy record to verify" "An allergy record names a vaccine component or vaccine, but records no severe allergic reaction: no anaphylaxis or equivalent reaction, no severe reaction severity, no high criticality. CDC's 'Severe allergic reaction' contraindications need one (OpenEvidence 2026-12-13), so the engine treats the record as not met and lists it on each recommendation it would contraindicate. Check it before vaccinating."
+
+ValueSet: ClinicalCheckVS
+Id: clinical-check-vs
+Title: "Cicada Clinical Check Value Set"
+Description: "Clinical checks returned in the outcome parameter."
+* ^experimental = false
+* include codes from system ClinicalCheckCS
+
+// ---------------------------------------------------------------------------
 // Provenance of the answer
 // ---------------------------------------------------------------------------
 

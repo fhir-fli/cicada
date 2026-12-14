@@ -1,0 +1,332 @@
+import 'package:cicada/cicada.dart';
+import 'package:fhir_r4/fhir_r4.dart';
+import 'package:test/test.dart';
+
+/// Allergy records against CDC's vaccine-component allergy observations,
+/// as OpenEvidence ruled on 2026-12-13 (two answers, cicada/CLAUDE.md).
+///
+/// "Severe allergic reaction to" and "after previous dose of" observations
+/// need a severe allergic reaction, CDC's own unqualified codes included; a
+/// record without one is "verify": forecast as not met, and reported. The
+/// other allergy observations count on the substance alone, except an
+/// intolerance whose every reaction is non-allergic.
+const _sct = 'http://snomed.info/sct';
+const _rx = 'http://www.nlm.nih.gov/research/umls/rxnorm';
+
+AllergyIntolerance _allergy(
+  String system,
+  String code, {
+  String? type,
+  String? criticality,
+  List<String> reactions = const <String>[],
+  String? severity,
+  String id = 'a1',
+}) => AllergyIntolerance.fromJson(<String, dynamic>{
+  'resourceType': 'AllergyIntolerance',
+  'id': id,
+  'patient': {'reference': 'Patient/p1'},
+  'code': {
+    'coding': [
+      {'system': system, 'code': code},
+    ],
+  },
+  if (type != null) 'type': type,
+  if (criticality != null) 'criticality': criticality,
+  if (reactions.isNotEmpty || severity != null)
+    'reaction': [
+      {
+        'manifestation': [
+          for (final r in reactions)
+            {
+              'coding': [
+                {'system': _sct, 'code': r},
+              ],
+            },
+        ],
+        if (severity != null) 'severity': severity,
+      },
+    ],
+});
+
+/// The verdict the record gives [observation], or null if it reaches none.
+AllergyAssertion? _verdict(AllergyIntolerance a, String observation) {
+  for (final v in allergyObservationVerdicts(a)) {
+    if (v.observation.observationCode == observation) return v.assertion;
+  }
+  return null;
+}
+
+const _anaphylaxis = '39579001';
+const _urticaria = '126485001';
+const _dyspnea = '267036007';
+const _contactDermatitis = '40275004';
+const _sjs = '73442001';
+const _diarrhea = '62315008';
+const _vomiting = '422400008';
+const _bloating = '116289008';
+
+void main() {
+  group('severe-tier: CDC code 294468006 Allergy to neomycin (107)', () {
+    AllergyIntolerance neo({
+      String? criticality,
+      List<String> reactions = const <String>[],
+      String? severity,
+    }) => _allergy(
+      _sct,
+      '294468006',
+      criticality: criticality,
+      reactions: reactions,
+      severity: severity,
+    );
+
+    test('with no reaction, severity or criticality is verify', () {
+      expect(_verdict(neo(), '107'), AllergyAssertion.verify);
+      expect(observationsFromAllergies([neo()]), isEmpty);
+    });
+    test('anaphylaxis is met', () {
+      expect(
+        _verdict(neo(reactions: [_anaphylaxis]), '107'),
+        AllergyAssertion.met,
+      );
+    });
+    test('reaction severity severe is met', () {
+      expect(_verdict(neo(severity: 'severe'), '107'), AllergyAssertion.met);
+    });
+    test('criticality high is met', () {
+      expect(_verdict(neo(criticality: 'high'), '107'), AllergyAssertion.met);
+    });
+    test('criticality high with only contact dermatitis is not met', () {
+      expect(
+        _verdict(
+          neo(criticality: 'high', reactions: [_contactDermatitis]),
+          '107',
+        ),
+        AllergyAssertion.notMet,
+      );
+    });
+    test('urticaria alone is verify; with dyspnea it is met', () {
+      expect(
+        _verdict(neo(reactions: [_urticaria]), '107'),
+        AllergyAssertion.verify,
+      );
+      expect(
+        _verdict(neo(reactions: [_urticaria, _dyspnea]), '107'),
+        AllergyAssertion.met,
+      );
+    });
+    test('Stevens-Johnson syndrome goes to verify even when severe', () {
+      expect(
+        _verdict(neo(reactions: [_sjs], severity: 'severe'), '107'),
+        AllergyAssertion.verify,
+      );
+    });
+  });
+
+  group('substance codes the map now carries', () {
+    test('RxNorm 7299 neomycin, unqualified, is a 107 candidate', () {
+      expect(_verdict(_allergy(_rx, '7299'), '107'), AllergyAssertion.verify);
+    });
+    test('RxNorm MIN bacitracin / neomycin / polymyxin B reaches 107 and '
+        '109', () {
+      final a = _allergy(_rx, '477619', reactions: [_anaphylaxis]);
+      expect(_verdict(a, '107'), AllergyAssertion.met);
+      expect(_verdict(a, '109'), AllergyAssertion.met);
+    });
+    test('SNOMED 111088007 Latex alone meets 104', () {
+      expect(
+        _verdict(_allergy(_sct, '111088007'), '104'),
+        AllergyAssertion.met,
+      );
+    });
+    test('latex with only contact dermatitis does not meet 104', () {
+      expect(
+        _verdict(
+          _allergy(_sct, '111088007', reactions: [_contactDermatitis]),
+          '104',
+        ),
+        AllergyAssertion.notMet,
+      );
+    });
+  });
+
+  group('PEG 3350 (188, met by the substance alone)', () {
+    test('intolerance with only diarrhea is not met', () {
+      expect(
+        _verdict(
+          _allergy(_rx, '221147', type: 'intolerance', reactions: [_diarrhea]),
+          '188',
+        ),
+        AllergyAssertion.notMet,
+      );
+    });
+    test('allergy with only diarrhea is verify', () {
+      expect(
+        _verdict(
+          _allergy(_rx, '221147', type: 'allergy', reactions: [_diarrhea]),
+          '188',
+        ),
+        AllergyAssertion.verify,
+      );
+    });
+    test('intolerance with no reaction is met', () {
+      expect(
+        _verdict(_allergy(_rx, '221147', type: 'intolerance'), '188'),
+        AllergyAssertion.met,
+      );
+    });
+  });
+
+  group('egg (101)', () {
+    test('intolerance with vomiting is met: vomiting after egg can be '
+        'allergic', () {
+      expect(
+        _verdict(
+          _allergy(
+            _sct,
+            '102263004',
+            type: 'intolerance',
+            reactions: [_vomiting],
+          ),
+          '101',
+        ),
+        AllergyAssertion.met,
+      );
+    });
+    test('intolerance with only bloating is not met', () {
+      expect(
+        _verdict(
+          _allergy(
+            _sct,
+            '102263004',
+            type: 'intolerance',
+            reactions: [_bloating],
+          ),
+          '101',
+        ),
+        AllergyAssertion.notMet,
+      );
+    });
+  });
+
+  group('aminoglycosides', () {
+    test('a class record with anaphylaxis meets 106, 107 and 108', () {
+      final a = _allergy(_sct, '14443002', reactions: [_anaphylaxis]);
+      for (final obs in ['106', '107', '108']) {
+        expect(_verdict(a, obs), AllergyAssertion.met, reason: obs);
+      }
+    });
+    test('a class record without a severe reaction reaches nothing', () {
+      final a = _allergy(_sct, '14443002');
+      for (final obs in ['106', '107', '108']) {
+        expect(_verdict(a, obs), isNull, reason: obs);
+      }
+    });
+    test('tobramycin with anaphylaxis flags 106 and 107, not 108', () {
+      final a = _allergy(_rx, '10627', reactions: [_anaphylaxis]);
+      expect(_verdict(a, '106'), AllergyAssertion.verify);
+      expect(_verdict(a, '107'), AllergyAssertion.verify);
+      expect(_verdict(a, '108'), isNull);
+    });
+  });
+
+  group('Conditions', () {
+    final birth = VaxDate(2020, 1, 1);
+    Condition condition(String system, String code, {String? severity}) =>
+        Condition.fromJson(<String, dynamic>{
+          'resourceType': 'Condition',
+          'subject': {'reference': 'Patient/p1'},
+          'code': {
+            'coding': [
+              {'system': system, 'code': code},
+            ],
+          },
+          if (severity != null)
+            'severity': {
+              'coding': [
+                {'system': _sct, 'code': severity},
+              ],
+            },
+        });
+    String? verdict(Condition c, String obs) {
+      for (final v in conditionObservationVerdicts(c, birth)) {
+        if (v.observation.observationCode == obs) return v.assertion.name;
+      }
+      return null;
+    }
+
+    test('Allergy to neomycin with no severity is verify', () {
+      expect(verdict(condition(_sct, '294468006'), '107'), 'verify');
+    });
+    test('with severity severe it is met', () {
+      expect(
+        verdict(condition(_sct, '294468006', severity: '24484000'), '107'),
+        'met',
+      );
+    });
+    test('a direct CDSi observation code is met as stated', () {
+      expect(
+        verdict(
+          condition(
+            'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes',
+            '107',
+          ),
+          '107',
+        ),
+        'met',
+      );
+    });
+  });
+
+  group('forecast and response', () {
+    Parameters request(Map<String, dynamic> allergy) =>
+        Parameters.fromJson(<String, dynamic>{
+          'resourceType': 'Parameters',
+          'parameter': [
+            {'name': 'assessmentDate', 'valueDate': '2026-10-15'},
+            {
+              'name': 'patient',
+              'resource': {
+                'resourceType': 'Patient',
+                'id': 'p1',
+                'birthDate': '2024-10-01',
+              },
+            },
+            {'name': 'allergy', 'resource': allergy},
+          ],
+        });
+
+    Map<String, dynamic> neomycin({bool anaphylaxis = false}) =>
+        _allergy(
+          _rx,
+          '7299',
+          id: 'neo',
+          reactions: anaphylaxis ? [_anaphylaxis] : const <String>[],
+        ).toJson();
+
+    List<VaccineGroupForecast> mmr(ForecastResult r) =>
+        r.vaccineGroupForecasts['MMR'] ?? const <VaccineGroupForecast>[];
+
+    test('an unqualified neomycin allergy does not contraindicate MMR, and '
+        'is reported for checking', () {
+      final result = evaluateForForecast(request(neomycin()));
+      expect(mmr(result), isNotEmpty);
+      expect(
+        mmr(result).any((f) => f.status == SeriesStatus.contraindicated),
+        isFalse,
+      );
+      final json = buildImmdsResponse(result).toJson().toString();
+      expect(json, contains('allergy-to-verify'));
+      expect(json, contains('AllergyIntolerance/neo'));
+    });
+
+    test('a neomycin allergy with anaphylaxis contraindicates MMR', () {
+      final result = evaluateForForecast(request(neomycin(anaphylaxis: true)));
+      expect(
+        mmr(result).every((f) => f.status == SeriesStatus.contraindicated),
+        isTrue,
+      );
+      final json = buildImmdsResponse(result).toJson().toString();
+      expect(json, isNot(contains('allergy-to-verify')));
+    });
+  });
+}
