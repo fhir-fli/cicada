@@ -1,19 +1,22 @@
-## Allergy records that name only the substance, and CDC's vaccine-component allergy conditions
+## CDC's own codes for its "severe allergic reaction" conditions carry no severity
 
-CDC's immunization decision-support logic (CDSi) has patient conditions for allergy to a vaccine component. Their titles differ in severity:
+You advised that an allergy record naming only a substance should not meet CDC's "Severe allergic reaction to" conditions unless it records anaphylaxis (or an equivalent manifestation), a reaction severity of severe, or high criticality, with a delayed-type or non-allergic manifestation overriding these. You also advised that a substance-only record does meet the "Allergic reaction to", "Hypersensitivity to" and "Known allergy to" conditions, except a record typed intolerance with a clearly non-allergic manifestation.
 
-- "Severe allergic reaction to" gelatin, arginine, chicken protein, gentamicin, neomycin, streptomycin, polymyxin B, protamine sulfate, diphtheria toxoid, tetanus toxoid, rice protein.
-- "Allergic reaction to" egg protein, latex, polysorbate 80.
-- "Hypersensitivity to" yeast, the preservative 2-phenoxyethanol, alum.
-- "Known allergy to" polyethylene glycol (PEG).
+CDC's published CDSi value sets code the severe conditions with concepts that state no severity:
 
-CDC codes most of these with SNOMED CT disorder codes such as "allergy to neomycin" or "anaphylaxis caused by gelatin". An electronic health record (for example Epic) usually records an allergy as a FHIR AllergyIntolerance whose code is the substance itself (SNOMED CT substance, RxNorm ingredient or UNII), for example SNOMED CT 111088007 Latex or RxNorm 7299 Neomycin. The record may also carry criticality (low, high, unable-to-assess), type (allergy or intolerance), a reaction manifestation (for example anaphylaxis, hives) and a reaction severity (mild, moderate, severe).
+- Severe allergic reaction to neomycin: SNOMED CT 294468006 Allergy to neomycin; 292927007 Neomycin adverse reaction.
+- Gentamicin: 294469003 Allergy to gentamicin; 419522004 Gentamycin sensitivity; 420094007 Gentamicin adverse reaction.
+- Streptomycin: 294466005 Allergy to streptomycin; 292925004 Streptomycin adverse reaction.
+- Polymyxin B: 294530006 Allergy to polymyxin B; 292992006 Polymyxin B adverse reaction.
+- Gelatin: 294847001 Allergy to gelatin; 293309006 Gelatin adverse reaction.
+- Protamine sulfate: 294278007 Allergy to protamine; 64520006 Protamine sulfate (the substance itself).
+- "Severe allergic reaction after previous dose of" a vaccine: for example 293117006 Adverse reaction to poliomyelitis vaccine, 293110008 Adverse reaction to hepatitis B vaccine, and the vaccine's CVX codes.
 
-For the purpose of the ACIP contraindications and precautions these conditions drive, answer for each group:
+So under CDC's own logic, a record coded "Allergy to neomycin", or even "Neomycin adverse reaction", with no severity, already meets "Severe allergic reaction to neomycin".
 
-1. For the "Severe allergic reaction to" conditions: does an allergy record naming only the substance meet the condition by itself? If not, which of these is enough: criticality high; reaction severity severe; a manifestation of anaphylaxis; any of them? Should a record with type "intolerance" ever count?
-2. For the "Allergic reaction to", "Hypersensitivity to" and "Known allergy to" conditions: does an allergy record naming only the substance meet the condition by itself, whatever its criticality and severity?
-3. Egg: ACIP says people with egg allergy can receive any influenza vaccine appropriate for their age and health. Does an egg allergy record still matter for any vaccine (for example yellow fever), and should it need a severe reaction to count there?
-4. Gentamicin, neomycin, streptomycin and polymyxin B are trace antibiotics in some vaccines. Does an allergy record for the antibiotic class (aminoglycosides) count for neomycin, gentamicin and streptomycin, or only the named drug?
+1. Should a decision-support system follow CDC's value sets here, so that a substance-only record counts just as CDC's "Allergy to X" code does? Or should it apply your severity rule to every record, including records coded exactly as CDC lists them, which changes the result of CDC's own logic? If the answer differs between the component conditions and the "after previous dose of" vaccine conditions, say so.
+2. If the severity rule applies: which reaction manifestations count as a severe allergic reaction? Name them as SNOMED CT clinical findings (for example anaphylaxis, anaphylactic shock, angioedema, laryngeal edema, bronchospasm, hypotension, generalized urticaria?). Should generalized urticaria or angioedema alone count?
+3. Which manifestations mark a reaction as delayed-type or non-allergic, so that they override criticality high or severity severe (for example contact dermatitis)?
+4. For the non-severe conditions: which manifestations are "clearly non-allergic", so that an intolerance record listing only those does not count (for example nausea, vomiting, diarrhea, headache, myalgia)? What if an intolerance record has no manifestation at all?
 
 Give the reason and a source for each answer.
