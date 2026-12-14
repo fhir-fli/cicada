@@ -65,14 +65,14 @@ Tentative no; reason: most SNOMED CT concepts that the National Library of Medic
 - R62.51 Failure to thrive (child)
 - R64 Cachexia
 
-Tentative yes; reason: Grey 2026-10-18: B20 is HIV infection
+Tentative yes; reason: B20 is HIV infection
 - B20 Human immunodeficiency virus [HIV] disease
 
 Tentative no; reason: mononucleosis
 - B27.80 Other infectious mononucleosis without complication
 - B27.89 Other infectious mononucleosis with other complication
 
-Tentative no; reason: the code's meaning is not this observation
+Tentative no; reason: the code's meaning is not this condition
 - B78.7 Disseminated strongyloidiasis
 
 Tentative yes; reason: asymptomatic HIV infection is HIV infection

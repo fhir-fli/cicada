@@ -47,7 +47,7 @@ Tentative no; reason: osteonecrosis
 Tentative no; reason: anemia in childbirth
 - O99.02 Anemia complicating childbirth
 
-Tentative no; reason: the code's meaning is not this observation
+Tentative no; reason: the code's meaning is not this condition
 - T53.5X1A/D/S Toxic effect of chlorofluorocarbons, accidental (unintentional)
 - T58.11XA/D/S Toxic effect of carbon monoxide from utility gas, accidental (unintentional)
 - T58.91XA/D/S Toxic effect of carbon monoxide from unspecified source, accidental (unintentional)

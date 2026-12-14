@@ -68,6 +68,8 @@ def main(sheet_path, answer_paths):
         if old == (decision, decided_by):
             same += 1
             continue
+        if old[1].startswith('held'):
+            raise SystemExit(f'{key} is held for a policy question; answer it there')
         if old[0] and old[1].startswith('OpenEvidence'):
             raise SystemExit(f'{key} already decided {old}; answer says {decision}')
         r[DECISION], r[DECIDED_BY] = decision, decided_by

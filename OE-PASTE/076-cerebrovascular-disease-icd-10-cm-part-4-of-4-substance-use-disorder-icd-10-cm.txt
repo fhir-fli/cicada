@@ -38,7 +38,7 @@ Tentative no; reason: septic embolism, site not stated
 Tentative no; reason: puerperal circulatory disease
 - O99.43 Diseases of the circulatory system complicating the puerperium
 
-Tentative no; reason: the code's meaning is not this observation
+Tentative no; reason: the code's meaning is not this condition
 - S06.2X9A/D/S Diffuse traumatic brain injury with loss of consciousness of unspecified duration
 - S06.38AA/D/S Contusion, laceration, and hemorrhage of brainstem with loss of consciousness status unknown
 - S06.890A/D/S Other specified intracranial injury without loss of consciousness

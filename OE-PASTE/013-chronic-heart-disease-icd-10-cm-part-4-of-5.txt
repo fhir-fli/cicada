@@ -5,7 +5,7 @@ CDC's immunization decision-support logic (CDSi) has a patient condition "Chroni
 Tentative no; reason: circulatory, not heart
 - E11.59 Type 2 diabetes mellitus with other circulatory complications
 
-Tentative no; reason: the code's meaning is not this observation
+Tentative no; reason: the code's meaning is not this condition
 - E63.8 Other specified nutritional deficiencies
 - P22.8 Other respiratory distress of newborn
 

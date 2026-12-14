@@ -7,7 +7,7 @@ Tentative yes; reason: GVHD means a stem cell transplant
 - D89.812 Acute on chronic graft-versus-host disease
 - D89.813 Graft-versus-host disease, unspecified
 
-Tentative no; reason: the code's meaning is not this observation
+Tentative no; reason: the code's meaning is not this condition
 - L91.9 Hypertrophic disorder of the skin, unspecified
 - T84.418A/D/S Breakdown (mechanical) of other internal orthopedic devices, implants and grafts
 - T84.9XXA/D/S Unspecified complication of internal orthopedic prosthetic device, implant and graft

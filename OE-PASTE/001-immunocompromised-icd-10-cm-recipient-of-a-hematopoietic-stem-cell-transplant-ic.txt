@@ -59,7 +59,7 @@ Tentative yes; reason: chronic HCV is HCV infection
 Tentative no; reason: other chronic viral hepatitis, not stated as C
 - B18.8 Other chronic viral hepatitis
 
-Tentative no; reason: Grey 2026-10-18: hepatic failure has causes other than HCV
+Tentative no; reason: hepatic failure has causes other than HCV
 - K72.91 Hepatic failure, unspecified with coma
 
 Tentative no; reason: fibrosis has causes other than HCV

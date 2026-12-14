@@ -52,6 +52,6 @@ Tentative no; reason: most SNOMED CT concepts that the National Library of Medic
 Tentative no; reason: drug neuropathy, drug not stated
 - G62.0 Drug-induced polyneuropathy
 
-Tentative no; reason: the code's meaning is not this observation
+Tentative no; reason: the code's meaning is not this condition
 - T38.0X2A/D/S Poisoning by glucocorticoids and synthetic analogues, intentional self-harm
 - T45.1X1A/D/S Poisoning by antineoplastic and immunosuppressive drugs, accidental (unintentional)

@@ -35,7 +35,7 @@ Tentative no; reason: benign thymic neoplasm
 Tentative no; reason: lymphangioma
 - D18.1 Lymphangioma, any site
 
-Tentative no; reason: the code's meaning is not this observation
+Tentative no; reason: the code's meaning is not this condition
 - D38.1 Neoplasm of uncertain behavior of trachea, bronchus and lung
 - D83.0 Common variable immunodeficiency with predominant abnormalities of B-cell numbers and function
 - P55.9 Hemolytic disease of newborn, unspecified

@@ -93,10 +93,18 @@ def self_contained(reason, titles):
         'ICD-10-CM code are something other than this condition')
     reason = reason.replace('concepts NLM maps here', 'concepts the National Library of Medicine maps here')
     reason = re.sub(r', like VXC\d+', '', reason)
-    # Any other observation number, in any phrasing, becomes its title.
-    reason = re.sub(r'(?<!of the )(?<!\.)\b(\d{3})\b(?! of)(?:/(\d{3})\b)?',
-                    lambda m: ' / '.join(f'"{titles[n]}"' for n in m.groups() if n)
-                    if all(n in titles for n in m.groups() if n) else m.group(0), reason)
+    reason = re.sub(r'^Grey \d{4}-\d{2}-\d{2}: ', '', reason)
+    reason = reason.replace("the code's meaning is not this observation",
+                            "the code's meaning is not this condition")
+
+    # The other phrasings that name an observation, each matched in its own
+    # words: a bare three-digit number may be a count or a CD4 threshold.
+    def title(m):
+        return ' / '.join(f'"{titles[n]}"' for n in m.group(2).split('/'))
+    for pattern in (r'(a CDC code for )(\d{3})\b', r"(CDC's )(\d{3})\b",
+                    r'(\bis )(\d{3}(?:/\d{3})?)\b', r'(reaches )(\d{3})\b',
+                    r'(^)(\d{3})(?= is never taken from a code)'):
+        reason = re.sub(pattern, lambda m: m.group(1) + title(m), reason)
     # A count ("213 of the 230") is not an observation number.
     if re.search(r'(?<!of the )(?<!\.)\b\d{3}\b(?! of)', reason):
         raise SystemExit(f'reason still names an observation number: {reason}')

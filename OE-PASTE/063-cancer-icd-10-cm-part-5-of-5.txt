@@ -48,7 +48,7 @@ Tentative no; reason: benign neoplasm
 - D16.7 Benign neoplasm of ribs, sternum and clavicle
 - D3A.8 Other benign neuroendocrine tumors
 
-Tentative no; reason: the code's meaning is not this observation
+Tentative no; reason: the code's meaning is not this condition
 - D38.1 Neoplasm of uncertain behavior of trachea, bronchus and lung
 
 Tentative no; reason: MGUS is not cancer

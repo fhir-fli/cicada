@@ -5,7 +5,7 @@ CDC's immunization decision-support logic (CDSi) has a patient condition "Chroni
 Tentative no; reason: purpura
 - D69.2 Other nonthrombocytopenic purpura
 
-Tentative no; reason: the code's meaning is not this observation
+Tentative no; reason: the code's meaning is not this condition
 - D69.3 Immune thrombocytopenic purpura
 - G11.3 Cerebellar ataxia with defective DNA repair
 - K64.4 Residual hemorrhoidal skin tags

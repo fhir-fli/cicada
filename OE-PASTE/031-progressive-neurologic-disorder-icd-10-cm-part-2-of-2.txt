@@ -58,5 +58,5 @@ Tentative yes; reason: intractable epilepsy
 Tentative no; reason: brain disorder in other diseases, not progressive as stated
 - G94 Other disorders of brain in diseases classified elsewhere
 
-Tentative no; reason: the code's meaning is not this observation
+Tentative no; reason: the code's meaning is not this condition
 - P37.9 Congenital infectious or parasitic disease, unspecified
