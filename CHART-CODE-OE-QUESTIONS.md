@@ -2,4 +2,4 @@
 
 Each question is one file in OE-PASTE/, at most 4000 characters: open it, select all, paste it into OpenEvidence. Delete the file once its answers are applied.
 
-- [001-allergy-records-that-name-only-the-substance-and-cdc-s-vaccine-component-allergy-conditions.txt](OE-PASTE/001-allergy-records-that-name-only-the-substance-and-cdc-s-vaccine-component-allergy-conditions.txt) Allergy records that name only the substance, and CDC's vaccine-component allergy conditions, 2341 characters
+- [001-cdc-s-own-codes-for-its-severe-allergic-reaction-conditions-carry-no-severity.txt](OE-PASTE/001-cdc-s-own-codes-for-its-severe-allergic-reaction-conditions-carry-no-severity.txt) CDC's own codes for its "severe allergic reaction" conditions carry no severity, 2902 characters

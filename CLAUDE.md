@@ -254,6 +254,17 @@ test cases send CDSi observation codes directly and never reach this path**;
   neuromuscular diseases; 209 counts TTS after adenovirus-vector COVID-19 vaccine and
   VITT. CDC lists no code reaching these, so they live in the policy's `snomed` section
   and, for ICD-10-CM, `added_icd10cm`.
+- OpenEvidence 2026-12-13, allergy records naming only a substance (not yet built):
+  "Severe allergic reaction to" conditions need anaphylaxis or an equivalent manifestation,
+  reaction severity severe, or criticality high (a delayed-type or non-allergic manifestation
+  overrides); type intolerance neither qualifies nor disqualifies. "Allergic reaction to",
+  "Hypersensitivity to" and "Known allergy to" conditions count on the substance alone,
+  except intolerance with a clearly non-allergic manifestation (PEG laxative diarrhea). Egg
+  (101) matters for yellow fever, not influenza. An aminoglycoside class record counts for
+  neomycin, gentamicin and streptomycin only with anaphylaxis or a severe reaction;
+  polymyxin B only by name. Conflict sent back to OpenEvidence the same day: CDC's own codes
+  for the severe conditions (294468006 Allergy to neomycin, 292927007 Neomycin adverse
+  reaction, 294847001 Allergy to gelatin, ...) carry no severity.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,
