@@ -195,10 +195,10 @@ packages:
     dependency: "direct main"
     description:
       name: fhir_r4
-      sha256: c1a05bf1ad3bac4f2110c8c9a856b1087fa92524f6f1f19f12575f016d1eec8c
+      sha256: "93ea2a191f0350ec7b14a49af939c95e4394a06c57627e5912a650bf93d94cae"
       url: "https://pub.dev"
     source: hosted
-    version: "0.15.0"
+    version: "0.16.0"
   file:
     dependency: transitive
     description:
