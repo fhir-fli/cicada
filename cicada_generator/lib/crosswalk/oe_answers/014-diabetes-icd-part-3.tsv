@@ -1,0 +1,10 @@
+observation	icd10cm	decision	decided by
+014	E13.9	yes	OpenEvidence 2026-12-14: other specified diabetes mellitus is diabetes mellitus; ACIP does not restrict by type
+014	O24.119	yes	OpenEvidence 2026-12-14: pre-existing type 2 diabetes in pregnancy; the diabetes continues after delivery
+014	O24.319	yes	OpenEvidence 2026-12-14: pre-existing diabetes of unspecified type in pregnancy
+014	H35.20	no	OpenEvidence 2026-12-14: code title says non-diabetic retinopathy
+014	I15.1	no	OpenEvidence 2026-12-14: hypertension secondary to a renal disorder of any cause
+014	L97.509	no	OpenEvidence 2026-12-14: foot ulcer of any cause; diabetic foot ulcer is coded E11.621 and equivalents
+014	N18.31	no	OpenEvidence 2026-12-14: chronic kidney disease stage 3 of any cause; diabetic kidney disease is coded E11.22 and equivalents
+014	N18.32	no	OpenEvidence 2026-12-14: chronic kidney disease stage 3 of any cause; diabetic kidney disease is coded E11.22 and equivalents
+014	R80.1	no	OpenEvidence 2026-12-14: persistent proteinuria is a kidney damage marker with many causes

@@ -1,0 +1,61 @@
+observation	icd10cm	decision	decided by
+014	E11.21	yes	OpenEvidence 2026-12-14: type 2 diabetes mellitus; ACIP names diabetes without restricting by type or complication
+014	E11.311	yes	OpenEvidence 2026-12-14: type 2 diabetes mellitus; ACIP names diabetes without restricting by type or complication
+014	E11.319	yes	OpenEvidence 2026-12-14: type 2 diabetes mellitus; ACIP names diabetes without restricting by type or complication
+014	E11.649	yes	OpenEvidence 2026-12-14: type 2 diabetes mellitus; ACIP names diabetes without restricting by type or complication
+014	E11.65	yes	OpenEvidence 2026-12-14: type 2 diabetes mellitus; ACIP names diabetes without restricting by type or complication
+014	E11.69	yes	OpenEvidence 2026-12-14: type 2 diabetes mellitus; ACIP names diabetes without restricting by type or complication
+014	E11.8	yes	OpenEvidence 2026-12-14: type 2 diabetes mellitus; ACIP names diabetes without restricting by type or complication
+014	E11.9	yes	OpenEvidence 2026-12-14: type 2 diabetes mellitus; ACIP names diabetes without restricting by type or complication
+014	R73.02	no	OpenEvidence 2026-12-14: impaired glucose tolerance is prediabetes, below the diabetes threshold
+014	R73.9	no	OpenEvidence 2026-12-14: glucose finding without a diagnosis; diabetes with hyperglycemia is coded E11.65 and equivalents
+014	T38.0X5A	no	OpenEvidence 2026-12-14: glucocorticoid hyperglycemia is often transient; drug-induced diabetes is coded in E09
+014	T38.0X5D	no	OpenEvidence 2026-12-14: glucocorticoid hyperglycemia is often transient; drug-induced diabetes is coded in E09
+014	T38.0X5S	no	OpenEvidence 2026-12-14: glucocorticoid hyperglycemia is often transient; drug-induced diabetes is coded in E09
+014	T50.905A	no	OpenEvidence 2026-12-14: adverse effect of an unspecified drug
+014	T50.905D	no	OpenEvidence 2026-12-14: adverse effect of an unspecified drug
+014	T50.905S	no	OpenEvidence 2026-12-14: adverse effect of an unspecified drug
+014	T86.99	no	OpenEvidence 2026-12-14: early post-transplant hyperglycemia mostly resolves; post-transplant diabetes is coded separately
+014	Q45.0	no	OpenEvidence 2026-12-14: pancreatic hypoplasia ranges from asymptomatic to endocrine insufficiency; does not establish diabetes
+014	S36.209A	no	OpenEvidence 2026-12-14: pancreatic injury; any resulting diabetes is coded separately
+014	S36.209D	no	OpenEvidence 2026-12-14: pancreatic injury; any resulting diabetes is coded separately
+014	S36.209S	no	OpenEvidence 2026-12-14: pancreatic injury; any resulting diabetes is coded separately
+014	Z98.890	no	OpenEvidence 2026-12-14: residual postprocedural status; post-pancreatectomy diabetes is coded E89.1 with E13
+014	N18.1	no	OpenEvidence 2026-12-14: chronic kidney disease of any cause; diabetic kidney disease is coded E11.22 and equivalents
+014	N18.2	no	OpenEvidence 2026-12-14: chronic kidney disease of any cause; diabetic kidney disease is coded E11.22 and equivalents
+014	N18.30	no	OpenEvidence 2026-12-14: chronic kidney disease of any cause; diabetic kidney disease is coded E11.22 and equivalents
+014	N18.4	no	OpenEvidence 2026-12-14: chronic kidney disease of any cause; diabetic kidney disease is coded E11.22 and equivalents
+014	N18.5	no	OpenEvidence 2026-12-14: chronic kidney disease of any cause; diabetic kidney disease is coded E11.22 and equivalents
+014	N18.6	no	OpenEvidence 2026-12-14: chronic kidney disease of any cause; diabetic kidney disease is coded E11.22 and equivalents
+014	N18.9	no	OpenEvidence 2026-12-14: chronic kidney disease of any cause; diabetic kidney disease is coded E11.22 and equivalents
+014	Z99.2	no	OpenEvidence 2026-12-14: dialysis dependence of any cause
+014	N17.2	no	OpenEvidence 2026-12-14: kidney finding without a stated cause
+014	N28.9	no	OpenEvidence 2026-12-14: kidney finding without a stated cause
+014	R80.9	no	OpenEvidence 2026-12-14: kidney finding without a stated cause
+014	L97.409	no	OpenEvidence 2026-12-14: ulcer of any cause; diabetic ulcers are coded E11.621/E11.622 and equivalents
+014	L97.519	no	OpenEvidence 2026-12-14: ulcer of any cause; diabetic ulcers are coded E11.621/E11.622 and equivalents
+014	L97.529	no	OpenEvidence 2026-12-14: ulcer of any cause; diabetic ulcers are coded E11.621/E11.622 and equivalents
+014	L97.909	no	OpenEvidence 2026-12-14: ulcer of any cause; diabetic ulcers are coded E11.621/E11.622 and equivalents
+014	L98.499	no	OpenEvidence 2026-12-14: ulcer of any cause; diabetic ulcers are coded E11.621/E11.622 and equivalents
+014	M86.8X9	no	OpenEvidence 2026-12-14: osteomyelitis or limb loss of any cause
+014	M86.9	no	OpenEvidence 2026-12-14: osteomyelitis or limb loss of any cause
+014	Z89.9	no	OpenEvidence 2026-12-14: osteomyelitis or limb loss of any cause
+014	M54.12	no	OpenEvidence 2026-12-14: nonspecific musculoskeletal code; diabetic amyotrophy is coded E11.44 and equivalents
+014	M62.50	no	OpenEvidence 2026-12-14: nonspecific musculoskeletal code; diabetic amyotrophy is coded E11.44 and equivalents
+014	M79.9	no	OpenEvidence 2026-12-14: nonspecific musculoskeletal code; diabetic amyotrophy is coded E11.44 and equivalents
+014	N52.1	no	OpenEvidence 2026-12-14: manifestation code; underlying disease is coded first and is not limited to diabetes
+014	N64.89	no	OpenEvidence 2026-12-14: residual breast category
+014	O36.8990	no	OpenEvidence 2026-12-14: fetal problem; diabetes in pregnancy is coded in O24
+014	P05.9	no	OpenEvidence 2026-12-14: newborn growth restriction or seizures; neither asserts diabetes
+014	P90	no	OpenEvidence 2026-12-14: newborn growth restriction or seizures; neither asserts diabetes
+014	Q02	no	OpenEvidence 2026-12-14: feature of some syndromic diabetes, but nonspecific
+014	Q04.3	no	OpenEvidence 2026-12-14: feature of some syndromic diabetes, but nonspecific
+014	Q24.9	no	OpenEvidence 2026-12-14: feature of some syndromic diabetes, but nonspecific
+014	Q87.0	no	OpenEvidence 2026-12-14: feature of some syndromic diabetes, but nonspecific
+014	Q87.89	no	OpenEvidence 2026-12-14: feature of some syndromic diabetes, but nonspecific
+014	R62.50	no	OpenEvidence 2026-12-14: feature of some syndromic diabetes, but nonspecific
+014	R27.0	no	OpenEvidence 2026-12-14: feature of some syndromic diabetes, but nonspecific
+014	R19.7	no	OpenEvidence 2026-12-14: symptom or laboratory code; diabetic coma is coded within E08-E13
+014	R40.20	no	OpenEvidence 2026-12-14: symptom or laboratory code; diabetic coma is coded within E08-E13
+014	R44.8	no	OpenEvidence 2026-12-14: symptom or laboratory code; diabetic coma is coded within E08-E13
+014	R89.1	no	OpenEvidence 2026-12-14: symptom or laboratory code; diabetic coma is coded within E08-E13
