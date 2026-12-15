@@ -1,0 +1,59 @@
+observation	icd10cm	decision	decided by
+016	O10.319	yes	OpenEvidence 2026-12-14: pre-existing hypertensive heart disease, obstetric counterpart of I13; heart disease, not isolated hypertension
+016	O10.32	yes	OpenEvidence 2026-12-14: pre-existing hypertensive heart disease, obstetric counterpart of I13; heart disease, not isolated hypertension
+016	K76.1	yes	OpenEvidence 2026-12-14: chronic passive congestion of liver results from chronic right-sided heart failure; cardiac diagnosis inferred
+016	I27.29	no	OpenEvidence 2026-12-14: pulmonary vascular disease, not cardiac; right heart involvement needs its own code
+016	I28.8	no	OpenEvidence 2026-12-14: pulmonary vascular disease, not cardiac; right heart involvement needs its own code
+016	I33.0	no	OpenEvidence 2026-12-14: acute cardiac or pulmonary vascular illness; chronic disease qualifies only under its own code
+016	I33.9	no	OpenEvidence 2026-12-14: acute cardiac or pulmonary vascular illness; chronic disease qualifies only under its own code
+016	I30.1	no	OpenEvidence 2026-12-14: acute cardiac or pulmonary vascular illness; chronic disease qualifies only under its own code
+016	I30.9	no	OpenEvidence 2026-12-14: acute cardiac or pulmonary vascular illness; chronic disease qualifies only under its own code
+016	I32	no	OpenEvidence 2026-12-14: acute cardiac or pulmonary vascular illness; chronic disease qualifies only under its own code
+016	I26.99	no	OpenEvidence 2026-12-14: acute cardiac or pulmonary vascular illness; chronic disease qualifies only under its own code
+016	I97.0	no	OpenEvidence 2026-12-14: procedure-related event; underlying heart disease is coded separately
+016	I97.88	no	OpenEvidence 2026-12-14: procedure-related event; underlying heart disease is coded separately
+016	I97.89	no	OpenEvidence 2026-12-14: procedure-related event; underlying heart disease is coded separately
+016	I95.89	no	OpenEvidence 2026-12-14: hemodynamic finding or too nonspecific
+016	I99.9	no	OpenEvidence 2026-12-14: hemodynamic finding or too nonspecific
+016	G71.01	no	OpenEvidence 2026-12-14: skeletal muscle disease; cardiomyopathy needs I43 or a heart failure code
+016	G71.038	no	OpenEvidence 2026-12-14: skeletal muscle disease; cardiomyopathy needs I43 or a heart failure code
+016	G71.09	no	OpenEvidence 2026-12-14: skeletal muscle disease; cardiomyopathy needs I43 or a heart failure code
+016	G71.11	no	OpenEvidence 2026-12-14: skeletal muscle disease; cardiomyopathy needs I43 or a heart failure code
+016	G71.3	no	OpenEvidence 2026-12-14: skeletal muscle disease; cardiomyopathy needs I43 or a heart failure code
+016	G73.7	no	OpenEvidence 2026-12-14: skeletal muscle disease; cardiomyopathy needs I43 or a heart failure code
+016	G93.1	no	OpenEvidence 2026-12-14: no cardiac content
+016	G93.41	no	OpenEvidence 2026-12-14: no cardiac content
+016	H26.9	no	OpenEvidence 2026-12-14: no cardiac content
+016	H90.5	no	OpenEvidence 2026-12-14: no cardiac content
+016	J91.8	no	OpenEvidence 2026-12-14: no cardiac content or heart failure only one of many causes
+016	J98.4	no	OpenEvidence 2026-12-14: no cardiac content or heart failure only one of many causes
+016	J98.9	no	OpenEvidence 2026-12-14: no cardiac content or heart failure only one of many causes
+016	K59.89	no	OpenEvidence 2026-12-14: no cardiac content or heart failure only one of many causes
+016	L81.9	no	OpenEvidence 2026-12-14: no cardiac content or heart failure only one of many causes
+016	L92.9	no	OpenEvidence 2026-12-14: no cardiac content or heart failure only one of many causes
+016	K74.60	no	OpenEvidence 2026-12-14: liver disease; meets chronic liver disease instead
+016	K74.69	no	OpenEvidence 2026-12-14: liver disease; meets chronic liver disease instead
+016	M06.9	no	OpenEvidence 2026-12-14: rheumatologic disease; cardiac involvement possible but not coded
+016	M32.9	no	OpenEvidence 2026-12-14: rheumatologic disease; cardiac involvement possible but not coded
+016	M34.9	no	OpenEvidence 2026-12-14: rheumatologic disease; cardiac involvement possible but not coded
+016	M33.09	no	OpenEvidence 2026-12-14: rheumatologic disease; cardiac involvement possible but not coded
+016	M35.9	no	OpenEvidence 2026-12-14: rheumatologic disease; cardiac involvement possible but not coded
+016	M13.0	no	OpenEvidence 2026-12-14: joint or skeletal muscle code
+016	M1A.9XX1	no	OpenEvidence 2026-12-14: joint or skeletal muscle code
+016	M25.9	no	OpenEvidence 2026-12-14: joint or skeletal muscle code
+016	M62.82	no	OpenEvidence 2026-12-14: joint or skeletal muscle code
+016	M62.89	no	OpenEvidence 2026-12-14: joint or skeletal muscle code
+016	N18.1	no	OpenEvidence 2026-12-14: kidney disease; evaluate under chronic renal failure
+016	N18.2	no	OpenEvidence 2026-12-14: kidney disease; evaluate under chronic renal failure
+016	N18.30	no	OpenEvidence 2026-12-14: kidney disease; evaluate under chronic renal failure
+016	N18.4	no	OpenEvidence 2026-12-14: kidney disease; evaluate under chronic renal failure
+016	N18.5	no	OpenEvidence 2026-12-14: kidney disease; evaluate under chronic renal failure
+016	N18.6	no	OpenEvidence 2026-12-14: kidney disease; evaluate under chronic renal failure
+016	N18.9	no	OpenEvidence 2026-12-14: kidney disease; evaluate under chronic renal failure
+016	N15.9	no	OpenEvidence 2026-12-14: kidney disease; evaluate under chronic renal failure
+016	N25.9	no	OpenEvidence 2026-12-14: kidney disease; evaluate under chronic renal failure
+016	N28.89	no	OpenEvidence 2026-12-14: kidney disease; evaluate under chronic renal failure
+016	O04.89	no	OpenEvidence 2026-12-14: obstetric, fetal or placental condition
+016	O36.8390	no	OpenEvidence 2026-12-14: obstetric, fetal or placental condition
+016	O36.8990	no	OpenEvidence 2026-12-14: obstetric, fetal or placental condition
+016	O43.029	no	OpenEvidence 2026-12-14: obstetric, fetal or placental condition

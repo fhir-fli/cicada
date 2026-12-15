@@ -1,0 +1,69 @@
+observation	icd10cm	decision	decided by
+016	A01.02	no	OpenEvidence 2026-12-14: acute, curable cardiac infection; residual damage is coded separately
+016	A54.83	no	OpenEvidence 2026-12-14: acute, curable cardiac infection; residual damage is coded separately
+016	A18.84	no	OpenEvidence 2026-12-14: curable infection, mostly pericardial; residual constriction or heart failure qualifies only under its own code
+016	C38.0	no	OpenEvidence 2026-12-14: tumor of the heart, not heart failure, cardiomyopathy or valve disease; evaluate under malignancy
+016	D15.1	no	OpenEvidence 2026-12-14: benign cardiac tumor, often resectable; no chronic cardiac dysfunction established
+016	E51.12	no	OpenEvidence 2026-12-14: wet beriberi is acute and reversible with thiamine; closest call
+016	A19.9	no	OpenEvidence 2026-12-14: infection with no cardiac site, or acute and treatable cardiac involvement coded separately
+016	A41.2	no	OpenEvidence 2026-12-14: infection with no cardiac site, or acute and treatable cardiac involvement coded separately
+016	A41.9	no	OpenEvidence 2026-12-14: infection with no cardiac site, or acute and treatable cardiac involvement coded separately
+016	A69.29	no	OpenEvidence 2026-12-14: infection with no cardiac site, or acute and treatable cardiac involvement coded separately
+016	A69.8	no	OpenEvidence 2026-12-14: infection with no cardiac site, or acute and treatable cardiac involvement coded separately
+016	A78	no	OpenEvidence 2026-12-14: infection with no cardiac site, or acute and treatable cardiac involvement coded separately
+016	A79.9	no	OpenEvidence 2026-12-14: infection with no cardiac site, or acute and treatable cardiac involvement coded separately
+016	B05.89	no	OpenEvidence 2026-12-14: infection with no cardiac site, or acute and treatable cardiac involvement coded separately
+016	B06.89	no	OpenEvidence 2026-12-14: infection with no cardiac site, or acute and treatable cardiac involvement coded separately
+016	B37.89	no	OpenEvidence 2026-12-14: infection with no cardiac site, or acute and treatable cardiac involvement coded separately
+016	B44.89	no	OpenEvidence 2026-12-14: infection with no cardiac site, or acute and treatable cardiac involvement coded separately
+016	B49	no	OpenEvidence 2026-12-14: infection with no cardiac site, or acute and treatable cardiac involvement coded separately
+016	B64	no	OpenEvidence 2026-12-14: infection with no cardiac site, or acute and treatable cardiac involvement coded separately
+016	B89	no	OpenEvidence 2026-12-14: infection with no cardiac site, or acute and treatable cardiac involvement coded separately
+016	B99.9	no	OpenEvidence 2026-12-14: infection with no cardiac site, or acute and treatable cardiac involvement coded separately
+016	B95.3	no	OpenEvidence 2026-12-14: organism code carrying no site or disease information
+016	B95.5	no	OpenEvidence 2026-12-14: organism code carrying no site or disease information
+016	B95.8	no	OpenEvidence 2026-12-14: organism code carrying no site or disease information
+016	B97.0	no	OpenEvidence 2026-12-14: organism code carrying no site or disease information
+016	B97.11	no	OpenEvidence 2026-12-14: organism code carrying no site or disease information
+016	B97.12	no	OpenEvidence 2026-12-14: organism code carrying no site or disease information
+016	B97.89	no	OpenEvidence 2026-12-14: organism code carrying no site or disease information
+016	B20	no	OpenEvidence 2026-12-14: cause of cardiomyopathy, not heart disease itself; meets the separate HIV condition
+016	C79.89	no	OpenEvidence 2026-12-14: neoplasm with no cardiac site
+016	C80.1	no	OpenEvidence 2026-12-14: neoplasm with no cardiac site
+016	D36.9	no	OpenEvidence 2026-12-14: neoplasm with no cardiac site
+016	D48.7	no	OpenEvidence 2026-12-14: neoplasm with no cardiac site
+016	D49.89	no	OpenEvidence 2026-12-14: neoplasm with no cardiac site
+016	D49.9	no	OpenEvidence 2026-12-14: neoplasm with no cardiac site
+016	D57.1	no	OpenEvidence 2026-12-14: not heart disease; meets the separate hemoglobinopathy condition
+016	D68.69	no	OpenEvidence 2026-12-14: hematologic state; does not prove heart disease
+016	D75.1	no	OpenEvidence 2026-12-14: hematologic state; does not prove heart disease
+016	D86.9	no	OpenEvidence 2026-12-14: organ unspecified; cardiac sarcoidosis has its own code
+016	E03.9	no	OpenEvidence 2026-12-14: endocrine or nutritional cause of cardiomyopathy, not heart disease
+016	E05.90	no	OpenEvidence 2026-12-14: endocrine or nutritional cause of cardiomyopathy, not heart disease
+016	E22.0	no	OpenEvidence 2026-12-14: endocrine or nutritional cause of cardiomyopathy, not heart disease
+016	E23.0	no	OpenEvidence 2026-12-14: endocrine or nutritional cause of cardiomyopathy, not heart disease
+016	E59	no	OpenEvidence 2026-12-14: endocrine or nutritional cause of cardiomyopathy, not heart disease
+016	E63.9	no	OpenEvidence 2026-12-14: endocrine or nutritional cause of cardiomyopathy, not heart disease
+016	E11.69	no	OpenEvidence 2026-12-14: complication unspecified; meets the separate diabetes condition
+016	E74.02	no	OpenEvidence 2026-12-14: metabolic or storage disorder; cardiac involvement varies and needs I43 or a heart failure code
+016	E74.09	no	OpenEvidence 2026-12-14: metabolic or storage disorder; cardiac involvement varies and needs I43 or a heart failure code
+016	E75.5	no	OpenEvidence 2026-12-14: metabolic or storage disorder; cardiac involvement varies and needs I43 or a heart failure code
+016	E83.110	no	OpenEvidence 2026-12-14: metabolic or storage disorder; cardiac involvement varies and needs I43 or a heart failure code
+016	E83.118	no	OpenEvidence 2026-12-14: metabolic or storage disorder; cardiac involvement varies and needs I43 or a heart failure code
+016	E83.119	no	OpenEvidence 2026-12-14: metabolic or storage disorder; cardiac involvement varies and needs I43 or a heart failure code
+016	E85.4	no	OpenEvidence 2026-12-14: metabolic or storage disorder; cardiac involvement varies and needs I43 or a heart failure code
+016	E85.9	no	OpenEvidence 2026-12-14: metabolic or storage disorder; cardiac involvement varies and needs I43 or a heart failure code
+016	E88.40	no	OpenEvidence 2026-12-14: metabolic or storage disorder; cardiac involvement varies and needs I43 or a heart failure code
+016	E88.49	no	OpenEvidence 2026-12-14: metabolic or storage disorder; cardiac involvement varies and needs I43 or a heart failure code
+016	E88.89	no	OpenEvidence 2026-12-14: metabolic or storage disorder; cardiac involvement varies and needs I43 or a heart failure code
+016	E88.9	no	OpenEvidence 2026-12-14: metabolic or storage disorder; cardiac involvement varies and needs I43 or a heart failure code
+016	E87.20	no	OpenEvidence 2026-12-14: metabolic finding with no cardiac content
+016	E87.8	no	OpenEvidence 2026-12-14: metabolic finding with no cardiac content
+016	F10.988	no	OpenEvidence 2026-12-14: no cardiac content; specific cardiomyopathy or congenital heart disease has its own code
+016	F19.239	no	OpenEvidence 2026-12-14: no cardiac content; specific cardiomyopathy or congenital heart disease has its own code
+016	F78.A9	no	OpenEvidence 2026-12-14: no cardiac content; specific cardiomyopathy or congenital heart disease has its own code
+016	F89	no	OpenEvidence 2026-12-14: no cardiac content; specific cardiomyopathy or congenital heart disease has its own code
+016	G45.9	no	OpenEvidence 2026-12-14: cerebrovascular, not cardiac
+016	G60.1	no	OpenEvidence 2026-12-14: neuromuscular code; cardiomyopathy must be coded itself
+016	G70.9	no	OpenEvidence 2026-12-14: neuromuscular code; cardiomyopathy must be coded itself
+016	G71.00	no	OpenEvidence 2026-12-14: neuromuscular code; cardiomyopathy must be coded itself

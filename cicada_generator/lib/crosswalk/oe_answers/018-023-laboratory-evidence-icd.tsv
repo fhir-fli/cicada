@@ -1,0 +1,19 @@
+observation	icd10cm	decision	decided by
+018	D73.0	no	OpenEvidence 2026-12-14: asplenia is a risk condition, not hepatitis A immunity; no ICD-10-CM code documents a serologic result or laboratory-confirmed infection, which ACIP requires
+018	Q89.01	no	OpenEvidence 2026-12-14: asplenia is a risk condition, not hepatitis A immunity; no ICD-10-CM code documents a serologic result or laboratory-confirmed infection, which ACIP requires
+018	Z90.81	no	OpenEvidence 2026-12-14: asplenia is a risk condition, not hepatitis A immunity; no ICD-10-CM code documents a serologic result or laboratory-confirmed infection, which ACIP requires
+018	D73.89	no	OpenEvidence 2026-12-14: no ICD-10-CM code documents a serologic result or laboratory-confirmed infection, which ACIP requires
+018	Z78.9	no	OpenEvidence 2026-12-14: no ICD-10-CM code documents a serologic result or laboratory-confirmed infection, which ACIP requires
+019	N18.1	no	OpenEvidence 2026-12-14: kidney disease or dialysis is an indication to vaccinate and test, not evidence of hepatitis B immunity
+019	N18.2	no	OpenEvidence 2026-12-14: kidney disease or dialysis is an indication to vaccinate and test, not evidence of hepatitis B immunity
+019	N18.30	no	OpenEvidence 2026-12-14: kidney disease or dialysis is an indication to vaccinate and test, not evidence of hepatitis B immunity
+019	N18.4	no	OpenEvidence 2026-12-14: kidney disease or dialysis is an indication to vaccinate and test, not evidence of hepatitis B immunity
+019	N18.5	no	OpenEvidence 2026-12-14: kidney disease or dialysis is an indication to vaccinate and test, not evidence of hepatitis B immunity
+019	N18.9	no	OpenEvidence 2026-12-14: kidney disease or dialysis is an indication to vaccinate and test, not evidence of hepatitis B immunity
+019	N18.6	no	OpenEvidence 2026-12-14: kidney disease or dialysis is an indication to vaccinate and test, not evidence of hepatitis B immunity
+019	Z99.2	no	OpenEvidence 2026-12-14: kidney disease or dialysis is an indication to vaccinate and test, not evidence of hepatitis B immunity
+019	Z78.9	no	OpenEvidence 2026-12-14: no ICD-10-CM code documents a serologic result or laboratory-confirmed infection, which ACIP requires
+020	Z78.9	no	OpenEvidence 2026-12-14: no ICD-10-CM code documents a serologic result or laboratory-confirmed infection, which ACIP requires
+021	Z78.9	no	OpenEvidence 2026-12-14: no ICD-10-CM code documents a serologic result or laboratory-confirmed infection, which ACIP requires
+022	Z78.9	no	OpenEvidence 2026-12-14: no ICD-10-CM code documents a serologic result or laboratory-confirmed infection, which ACIP requires
+023	Z78.9	no	OpenEvidence 2026-12-14: no ICD-10-CM code documents a serologic result or laboratory-confirmed infection, which ACIP requires
