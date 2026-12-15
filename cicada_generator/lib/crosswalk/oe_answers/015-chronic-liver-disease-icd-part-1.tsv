@@ -1,0 +1,68 @@
+observation	icd10cm	decision	decided by
+015	B15.9	no	OpenEvidence 2026-12-14: acute liver condition; hepatitis A does not become chronic
+015	K72.00	no	OpenEvidence 2026-12-14: acute liver condition; hepatitis A does not become chronic
+015	B19.9	no	OpenEvidence 2026-12-14: neither virus nor chronicity specified; a chronic infection carries its own B18 code
+015	O98.419	no	OpenEvidence 2026-12-14: neither virus nor chronicity specified; a chronic infection carries its own B18 code
+015	K75.3	no	OpenEvidence 2026-12-14: histologic pattern often reflecting systemic disease, infection or drugs; chronic parenchymal disease not established
+015	I85.11	no	OpenEvidence 2026-12-14: vascular complication with prehepatic causes possible; the underlying liver code should carry the determination
+015	C22.9	no	OpenEvidence 2026-12-14: neoplasm code not distinguishing primary from metastatic; underlying cirrhosis is coded separately
+015	R16.0	no	OpenEvidence 2026-12-14: physical sign with many non-hepatic and acute causes
+015	A50.9	no	OpenEvidence 2026-12-14: infection that may or may not involve the liver
+015	A52.74	no	OpenEvidence 2026-12-14: infection that may or may not involve the liver
+015	B65.8	no	OpenEvidence 2026-12-14: infection that may or may not involve the liver
+015	B65.9	no	OpenEvidence 2026-12-14: infection that may or may not involve the liver
+015	B66.1	no	OpenEvidence 2026-12-14: infection that may or may not involve the liver
+015	B89	no	OpenEvidence 2026-12-14: infection that may or may not involve the liver
+015	B96.89	no	OpenEvidence 2026-12-14: infection that may or may not involve the liver
+015	B99.9	no	OpenEvidence 2026-12-14: infection that may or may not involve the liver
+015	K83.09	no	OpenEvidence 2026-12-14: biliary, postprocedural or perinatal digestive disorder, not liver parenchymal disease
+015	K83.1	no	OpenEvidence 2026-12-14: biliary, postprocedural or perinatal digestive disorder, not liver parenchymal disease
+015	K83.8	no	OpenEvidence 2026-12-14: biliary, postprocedural or perinatal digestive disorder, not liver parenchymal disease
+015	Q44.5	no	OpenEvidence 2026-12-14: biliary, postprocedural or perinatal digestive disorder, not liver parenchymal disease
+015	K91.89	no	OpenEvidence 2026-12-14: biliary, postprocedural or perinatal digestive disorder, not liver parenchymal disease
+015	P78.89	no	OpenEvidence 2026-12-14: biliary, postprocedural or perinatal digestive disorder, not liver parenchymal disease
+015	B20	no	OpenEvidence 2026-12-14: systemic or other-organ disease; hepatic involvement not stated by the code
+015	D61.9	no	OpenEvidence 2026-12-14: systemic or other-organ disease; hepatic involvement not stated by the code
+015	D89.1	no	OpenEvidence 2026-12-14: systemic or other-organ disease; hepatic involvement not stated by the code
+015	E84.8	no	OpenEvidence 2026-12-14: systemic or other-organ disease; hepatic involvement not stated by the code
+015	M34.9	no	OpenEvidence 2026-12-14: systemic or other-organ disease; hepatic involvement not stated by the code
+015	I42.9	no	OpenEvidence 2026-12-14: systemic or other-organ disease; hepatic involvement not stated by the code
+015	I51.9	no	OpenEvidence 2026-12-14: systemic or other-organ disease; hepatic involvement not stated by the code
+015	I87.8	no	OpenEvidence 2026-12-14: systemic or other-organ disease; hepatic involvement not stated by the code
+015	J84.10	no	OpenEvidence 2026-12-14: systemic or other-organ disease; hepatic involvement not stated by the code
+015	Q61.00	no	OpenEvidence 2026-12-14: renal, neurologic, developmental or alcohol-use code; F10.988 is not alcoholic liver disease
+015	Q61.3	no	OpenEvidence 2026-12-14: renal, neurologic, developmental or alcohol-use code; F10.988 is not alcoholic liver disease
+015	Q61.5	no	OpenEvidence 2026-12-14: renal, neurologic, developmental or alcohol-use code; F10.988 is not alcoholic liver disease
+015	Q04.3	no	OpenEvidence 2026-12-14: renal, neurologic, developmental or alcohol-use code; F10.988 is not alcoholic liver disease
+015	Q07.9	no	OpenEvidence 2026-12-14: renal, neurologic, developmental or alcohol-use code; F10.988 is not alcoholic liver disease
+015	F79	no	OpenEvidence 2026-12-14: renal, neurologic, developmental or alcohol-use code; F10.988 is not alcoholic liver disease
+015	F88	no	OpenEvidence 2026-12-14: renal, neurologic, developmental or alcohol-use code; F10.988 is not alcoholic liver disease
+015	F10.988	no	OpenEvidence 2026-12-14: renal, neurologic, developmental or alcohol-use code; F10.988 is not alcoholic liver disease
+015	R09.02	no	OpenEvidence 2026-12-14: nonspecific symptom or finding
+015	R50.81	no	OpenEvidence 2026-12-14: nonspecific symptom or finding
+015	R62.50	no	OpenEvidence 2026-12-14: nonspecific symptom or finding
+015	T37.5X5A	no	OpenEvidence 2026-12-14: identifies the drug, not the injury; resulting liver disease carries its own code
+015	T37.5X5D	no	OpenEvidence 2026-12-14: identifies the drug, not the injury; resulting liver disease carries its own code
+015	T37.5X5S	no	OpenEvidence 2026-12-14: identifies the drug, not the injury; resulting liver disease carries its own code
+015	T45.1X5A	no	OpenEvidence 2026-12-14: identifies the drug, not the injury; resulting liver disease carries its own code
+015	T45.1X5D	no	OpenEvidence 2026-12-14: identifies the drug, not the injury; resulting liver disease carries its own code
+015	T45.1X5S	no	OpenEvidence 2026-12-14: identifies the drug, not the injury; resulting liver disease carries its own code
+015	T46.2X5A	no	OpenEvidence 2026-12-14: identifies the drug, not the injury; resulting liver disease carries its own code
+015	T46.2X5D	no	OpenEvidence 2026-12-14: identifies the drug, not the injury; resulting liver disease carries its own code
+015	T46.2X5S	no	OpenEvidence 2026-12-14: identifies the drug, not the injury; resulting liver disease carries its own code
+015	T46.5X5A	no	OpenEvidence 2026-12-14: identifies the drug, not the injury; resulting liver disease carries its own code
+015	T46.5X5D	no	OpenEvidence 2026-12-14: identifies the drug, not the injury; resulting liver disease carries its own code
+015	T46.5X5S	no	OpenEvidence 2026-12-14: identifies the drug, not the injury; resulting liver disease carries its own code
+015	T50.905A	no	OpenEvidence 2026-12-14: identifies the drug, not the injury; resulting liver disease carries its own code
+015	T50.905D	no	OpenEvidence 2026-12-14: identifies the drug, not the injury; resulting liver disease carries its own code
+015	T50.905S	no	OpenEvidence 2026-12-14: identifies the drug, not the injury; resulting liver disease carries its own code
+015	B18.1	yes	OpenEvidence 2026-12-14: chronic HBV infection is named in ACIP chronic liver disease definition (hepatitis A)
+015	B18.2	yes	OpenEvidence 2026-12-14: chronic HCV infection is named in ACIP hepatitis A and hepatitis B definitions
+015	B19.20	yes	OpenEvidence 2026-12-14: ACIP wording is HCV infection with no chronicity requirement
+015	K70.10	yes	OpenEvidence 2026-12-14: alcoholic liver disease, named by ACIP
+015	K70.11	yes	OpenEvidence 2026-12-14: alcoholic liver disease, named by ACIP
+015	K70.9	yes	OpenEvidence 2026-12-14: alcoholic liver disease, named by ACIP
+015	K72.10	yes	OpenEvidence 2026-12-14: chronic hepatic failure is end-stage chronic liver disease, within ACIP non-exhaustive definition
+015	K74.0	yes	OpenEvidence 2026-12-14: hepatic fibrosis is the structural result of chronic liver injury
+015	K74.00	yes	OpenEvidence 2026-12-14: hepatic fibrosis is the structural result of chronic liver injury
+015	K74.60	yes	OpenEvidence 2026-12-14: cirrhosis, named by ACIP

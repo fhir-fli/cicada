@@ -1,0 +1,67 @@
+observation	icd10cm	decision	decided by
+014	E23.2	no	OpenEvidence 2026-12-14: diabetes insipidus shares only the name; it is a disorder of vasopressin and water balance, not glucose
+014	E84.9	no	OpenEvidence 2026-12-14: cystic fibrosis-related diabetes occurs in only part of patients (about 20% of adolescents, 50% of adults), so the code alone does not establish diabetes; it does meet chronic lung disease
+014	K86.89	no	OpenEvidence 2026-12-14: pancreatic disease can cause diabetes, but that diabetes is then coded in E08 or E13
+014	K86.9	no	OpenEvidence 2026-12-14: pancreatic disease can cause diabetes, but that diabetes is then coded in E08 or E13
+014	E31.0	no	OpenEvidence 2026-12-14: type 1 diabetes is a component in some patients only and carries its own code
+014	E88.10	no	OpenEvidence 2026-12-14: lipodystrophy predisposes to diabetes without implying it
+014	E88.818	no	OpenEvidence 2026-12-14: insulin resistance, its markers or risk factors, not diabetes
+014	L83	no	OpenEvidence 2026-12-14: insulin resistance, its markers or risk factors, not diabetes
+014	L68.0	no	OpenEvidence 2026-12-14: insulin resistance, its markers or risk factors, not diabetes
+014	E66.9	no	OpenEvidence 2026-12-14: insulin resistance, its markers or risk factors, not diabetes
+014	E78.2	no	OpenEvidence 2026-12-14: lipid or unspecified metabolic disorder, not diabetes
+014	E78.5	no	OpenEvidence 2026-12-14: lipid or unspecified metabolic disorder, not diabetes
+014	E78.89	no	OpenEvidence 2026-12-14: lipid or unspecified metabolic disorder, not diabetes
+014	E88.9	no	OpenEvidence 2026-12-14: lipid or unspecified metabolic disorder, not diabetes
+014	E16.1	no	OpenEvidence 2026-12-14: hypoglycemia in diabetes is coded within E08-E13
+014	E16.2	no	OpenEvidence 2026-12-14: hypoglycemia in diabetes is coded within E08-E13
+014	E87.0	no	OpenEvidence 2026-12-14: diabetic hyperosmolarity and ketoacidosis are coded within E08-E13
+014	E87.20	no	OpenEvidence 2026-12-14: diabetic hyperosmolarity and ketoacidosis are coded within E08-E13
+014	E43	no	OpenEvidence 2026-12-14: malnutrition, not diabetes
+014	E46	no	OpenEvidence 2026-12-14: malnutrition, not diabetes
+014	E34.328	no	OpenEvidence 2026-12-14: residual endocrine category, not diabetes
+014	E34.8	no	OpenEvidence 2026-12-14: residual endocrine category, not diabetes
+014	D53.1	no	OpenEvidence 2026-12-14: thiamine-responsive megaloblastic anemia is one rare cause within this residual category
+014	D57.1	no	OpenEvidence 2026-12-14: hematologic disorder, not diabetes
+014	D63.8	no	OpenEvidence 2026-12-14: hematologic disorder, not diabetes
+014	G71.3	no	OpenEvidence 2026-12-14: mitochondrial disease can cause diabetes, but the code names the myopathy and covers many disorders
+014	H90.5	no	OpenEvidence 2026-12-14: features of Wolfram syndrome or mitochondrial diabetes, but each is nonspecific
+014	H91.90	no	OpenEvidence 2026-12-14: features of Wolfram syndrome or mitochondrial diabetes, but each is nonspecific
+014	H47.22	no	OpenEvidence 2026-12-14: features of Wolfram syndrome or mitochondrial diabetes, but each is nonspecific
+014	H35.52	no	OpenEvidence 2026-12-14: features of Wolfram syndrome or mitochondrial diabetes, but each is nonspecific
+014	F70	no	OpenEvidence 2026-12-14: neurologic or developmental feature seen in some syndromic diabetes; nonspecific
+014	F78.A9	no	OpenEvidence 2026-12-14: neurologic or developmental feature seen in some syndromic diabetes; nonspecific
+014	F79	no	OpenEvidence 2026-12-14: neurologic or developmental feature seen in some syndromic diabetes; nonspecific
+014	G25.3	no	OpenEvidence 2026-12-14: neurologic or developmental feature seen in some syndromic diabetes; nonspecific
+014	G31.89	no	OpenEvidence 2026-12-14: neurologic or developmental feature seen in some syndromic diabetes; nonspecific
+014	G40.909	no	OpenEvidence 2026-12-14: neurologic or developmental feature seen in some syndromic diabetes; nonspecific
+014	G93.89	no	OpenEvidence 2026-12-14: neurologic or developmental feature seen in some syndromic diabetes; nonspecific
+014	G52.9	no	OpenEvidence 2026-12-14: diabetic neuropathy is coded within E08-E13
+014	G53	no	OpenEvidence 2026-12-14: diabetic neuropathy is coded within E08-E13
+014	G54.0	no	OpenEvidence 2026-12-14: diabetic neuropathy is coded within E08-E13
+014	G58.7	no	OpenEvidence 2026-12-14: diabetic neuropathy is coded within E08-E13
+014	H35.041	no	OpenEvidence 2026-12-14: microaneurysms of unspecified cause; diabetic retinopathy is coded within E08-E13
+014	H35.042	no	OpenEvidence 2026-12-14: microaneurysms of unspecified cause; diabetic retinopathy is coded within E08-E13
+014	H33.40	no	OpenEvidence 2026-12-14: retinal, vitreous or iris vascular disease has many causes; proliferative diabetic retinopathy is coded within E08-E13
+014	H43.10	no	OpenEvidence 2026-12-14: retinal, vitreous or iris vascular disease has many causes; proliferative diabetic retinopathy is coded within E08-E13
+014	H43.11	no	OpenEvidence 2026-12-14: retinal, vitreous or iris vascular disease has many causes; proliferative diabetic retinopathy is coded within E08-E13
+014	H43.12	no	OpenEvidence 2026-12-14: retinal, vitreous or iris vascular disease has many causes; proliferative diabetic retinopathy is coded within E08-E13
+014	H34.9	no	OpenEvidence 2026-12-14: retinal, vitreous or iris vascular disease has many causes; proliferative diabetic retinopathy is coded within E08-E13
+014	H21.1X9	no	OpenEvidence 2026-12-14: retinal, vitreous or iris vascular disease has many causes; proliferative diabetic retinopathy is coded within E08-E13
+014	H40.009	no	OpenEvidence 2026-12-14: glaucoma; glaucoma due to diabetes is coded within E08-E13
+014	H40.9	no	OpenEvidence 2026-12-14: glaucoma; glaucoma due to diabetes is coded within E08-E13
+014	H42	no	OpenEvidence 2026-12-14: glaucoma; glaucoma due to diabetes is coded within E08-E13
+014	H16.239	no	OpenEvidence 2026-12-14: nonspecific eye or vision code
+014	H20.9	no	OpenEvidence 2026-12-14: nonspecific eye or vision code
+014	H53.30	no	OpenEvidence 2026-12-14: nonspecific eye or vision code
+014	H54.3	no	OpenEvidence 2026-12-14: nonspecific eye or vision code
+014	I12.0	no	OpenEvidence 2026-12-14: hypertensive kidney disease; diabetic kidney disease is coded E11.22 and equivalents
+014	I20.9	no	OpenEvidence 2026-12-14: atherosclerosis or cardiomyopathy of any cause
+014	I25.10	no	OpenEvidence 2026-12-14: atherosclerosis or cardiomyopathy of any cause
+014	I70.90	no	OpenEvidence 2026-12-14: atherosclerosis or cardiomyopathy of any cause
+014	I43	no	OpenEvidence 2026-12-14: atherosclerosis or cardiomyopathy of any cause
+014	K05.10	no	OpenEvidence 2026-12-14: gingival disease; diabetic periodontal disease is coded E11.630 and equivalents
+014	K06.9	no	OpenEvidence 2026-12-14: gingival disease; diabetic periodontal disease is coded E11.630 and equivalents
+014	L03.119	no	OpenEvidence 2026-12-14: skin infection or ulcer of any cause; diabetic ulcers are coded within E08-E13
+014	L08.9	no	OpenEvidence 2026-12-14: skin infection or ulcer of any cause; diabetic ulcers are coded within E08-E13
+014	L97.309	no	OpenEvidence 2026-12-14: skin infection or ulcer of any cause; diabetic ulcers are coded within E08-E13
