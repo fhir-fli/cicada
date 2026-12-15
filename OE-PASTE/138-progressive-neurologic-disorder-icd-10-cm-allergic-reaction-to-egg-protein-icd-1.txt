@@ -1,0 +1,52 @@
+Progressive neurologic disorder (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Progressive neurologic disorder" (CDSi observation 076) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under E74.81: E74.810 count
+- E74.819 Disorders of glucose transport, unspecified
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under E88.4: E88.42 count
+- E88.43 Disorders of mitochondrial tRNA synthetases
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under G40.4: G40.42 count
+- G40.411 Other generalized epilepsy and epileptic syndromes, intractable, with status epilepticus
+- G40.419 Other generalized epilepsy and epileptic syndromes, intractable, without status epilepticus
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under G40.80: G40.801 G40.804 count
+- G40.803 Other epilepsy, intractable, with status epilepticus
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under G40.81: G40.812 G40.814 count
+- G40.811 Lennox-Gastaut syndrome, not intractable, with status epilepticus
+- G40.813 Lennox-Gastaut syndrome, intractable, with status epilepticus
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under G40.83: G40.834 count
+- G40.833 Dravet syndrome, intractable, with status epilepticus
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under G40.C0: G40.C09 count
+- G40.C01 Lafora progressive myoclonus epilepsy, not intractable, with status epilepticus
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under O99.35: O99.354 O99.355 count
+- O99.351 Diseases of the nervous system complicating pregnancy, first trimester
+- O99.352 Diseases of the nervous system complicating pregnancy, second trimester
+- O99.353 Diseases of the nervous system complicating pregnancy, third trimester
+
+
+========
+
+Allergic reaction to egg protein (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Allergic reaction to egg protein" (CDSi observation 101) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under Z91.012: Z91.0120 count
+- Z91.0121 Allergy to eggs with tolerance to baked egg
+- Z91.0122 Allergy to eggs with reactivity to baked egg
+
+
+========
+
+Allergic reaction to latex (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Allergic reaction to latex" (CDSi observation 104) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under Z91.04: Z91.040 count
+- Z91.041 Radiographic dye allergy status

@@ -1,0 +1,52 @@
+Dementia (ICD-10-CM, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Dementia" (CDSi observation 202) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under F01.51: F01.518 count
+- F01.511 Vascular dementia, unspecified severity, with agitation
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under F02.8: F02.82 count
+- F02.811 Dementia in other diseases classified elsewhere, unspecified severity, with agitation
+- F02.83 Dementia in other diseases classified elsewhere, unspecified severity, with mood disturbance
+- F02.84 Dementia in other diseases classified elsewhere, unspecified severity, with anxiety
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under F03.A: F03.A0 count
+- F03.A11 Unspecified dementia, mild, with agitation
+- F03.A18 Unspecified dementia, mild, with other behavioral disturbance
+- F03.A2 Unspecified dementia, mild, with psychotic disturbance
+- F03.A3 Unspecified dementia, mild, with mood disturbance
+- F03.A4 Unspecified dementia, mild, with anxiety
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under F03.B: F03.B0 count
+- F03.B11 Unspecified dementia, moderate, with agitation
+- F03.B18 Unspecified dementia, moderate, with other behavioral disturbance
+- F03.B2 Unspecified dementia, moderate, with psychotic disturbance
+- F03.B3 Unspecified dementia, moderate, with mood disturbance
+- F03.B4 Unspecified dementia, moderate, with anxiety
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under F10.2: F10.27 count
+- F10.220 Alcohol dependence with intoxication, uncomplicated
+- F10.221 Alcohol dependence with intoxication delirium
+- F10.229 Alcohol dependence with intoxication, unspecified
+- F10.230 Alcohol dependence with withdrawal, uncomplicated
+- F10.24 Alcohol dependence with alcohol-induced mood disorder
+- F10.250 Alcohol dependence with alcohol-induced psychotic disorder with delusions
+- F10.251 Alcohol dependence with alcohol-induced psychotic disorder with hallucinations
+- F10.259 Alcohol dependence with alcohol-induced psychotic disorder, unspecified
+- F10.26 Alcohol dependence with alcohol-induced persisting amnestic disorder
+- F10.280 Alcohol dependence with alcohol-induced anxiety disorder
+- F10.281 Alcohol dependence with alcohol-induced sexual dysfunction
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under F13.9: F13.97 count
+- F13.91 Sedative, hypnotic or anxiolytic use, unspecified, in remission
+- F13.920 Sedative, hypnotic or anxiolytic use, unspecified with intoxication, uncomplicated
+- F13.929 Sedative, hypnotic or anxiolytic use, unspecified with intoxication, unspecified
+- F13.930 Sedative, hypnotic or anxiolytic use, unspecified with withdrawal, uncomplicated
+- F13.931 Sedative, hypnotic or anxiolytic use, unspecified with withdrawal delirium
+- F13.932 Sedative, hypnotic or anxiolytic use, unspecified with withdrawal with perceptual disturbances
+- F13.939 Sedative, hypnotic or anxiolytic use, unspecified with withdrawal, unspecified
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under F18.9: F18.97 count
+- F18.91 Inhalant use, unspecified, in remission
+- F18.920 Inhalant use, unspecified with intoxication, uncomplicated
+- F18.929 Inhalant use, unspecified with intoxication, unspecified

@@ -1,0 +1,18 @@
+Diabetes mellitus complicated by neuropathy (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Diabetes mellitus complicated by neuropathy" (CDSi observation 263) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under E09.4: E09.42 E09.43 count
+- E09.40 Drug or chemical induced diabetes mellitus with neurological complications with diabetic neuropathy, unspecified
+- E09.41 Drug or chemical induced diabetes mellitus with neurological complications with diabetic mononeuropathy
+- E09.44 Drug or chemical induced diabetes mellitus with neurological complications with diabetic amyotrophy
+- E09.49 Drug or chemical induced diabetes mellitus with neurological complications with other diabetic neurological complication
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under E10.4: E10.41 E10.42 E10.43 count
+- E10.49 Type 1 diabetes mellitus with other diabetic neurological complication
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under E13.4: E13.42 count
+- E13.41 Other specified diabetes mellitus with diabetic mononeuropathy
+- E13.43 Other specified diabetes mellitus with diabetic autonomic (poly)neuropathy
+- E13.44 Other specified diabetes mellitus with diabetic amyotrophy
+- E13.49 Other specified diabetes mellitus with other diabetic neurological complication

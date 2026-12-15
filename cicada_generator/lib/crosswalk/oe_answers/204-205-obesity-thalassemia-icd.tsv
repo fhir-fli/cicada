@@ -1,0 +1,78 @@
+observation	icd10cm	decision	decided by
+204	E03.1	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	E03.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	E20.1	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	E23.0	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	E23.3	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	E23.6	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	E34.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	E65	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	E66.3	no	OpenEvidence 2026-12-14: tentative answer held; overweight is not obesity
+204	E66.89	yes	OpenEvidence 2026-12-14: tentative answer held; obesity
+204	E66.9	yes	OpenEvidence 2026-12-14: tentative answer held; obesity
+204	E88.818	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	F78.A9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	F79	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	F88	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	F91.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	G11.4	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	G40.909	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	G63	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	G90.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	G93.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	G99.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	H31.21	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	H35.50	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	H55.01	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	H91.90	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	I27.29	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	K52.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	L90.6	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	M26.19	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	O36.90X0	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q02	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q03.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q04.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q11.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q13.0	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q15.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q18.8	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q18.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q24.8	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q24.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q33.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q55.62	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q75.3	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q78.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q82.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q87.0	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q87.19	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q87.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q87.89	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q93.88	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Q99.89	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	R06.89	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	R16.0	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	R22.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	R29.818	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	R41.89	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	R46.89	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	R56.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	R62.50	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	R62.52	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	R63.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	T50.905A	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	T50.905D	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	T50.905S	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	Z3A.00	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+204	F69	no	OpenEvidence 2026-12-14: tentative answer held; the code's meaning is not this condition
+205	D56.4	no	OpenEvidence 2026-12-14: tentative answer held; HPFH is not thalassemia
+205	D56.8	yes	OpenEvidence 2026-12-14: tentative answer held; thalassemia
+205	D57.1	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+205	D57.3	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+205	D57.40	yes	OpenEvidence 2026-12-14: tentative answer held; sickle-thalassemia
+205	D69.42	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+205	F78.A9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+205	O99.019	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+205	O99.02	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+205	Q99.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition

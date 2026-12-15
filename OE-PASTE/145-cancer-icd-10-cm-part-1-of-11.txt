@@ -1,0 +1,53 @@
+Cancer (ICD-10-CM, part 1 of 11)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C06: C06.0 C06.1 C06.2 count
+- C06.80 Malignant neoplasm of overlapping sites of unspecified parts of mouth
+- C06.89 Malignant neoplasm of overlapping sites of other parts of mouth
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C34: C34.2 count
+- C34.81 Malignant neoplasm of overlapping sites of right bronchus and lung
+- C34.82 Malignant neoplasm of overlapping sites of left bronchus and lung
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C44.19: C44.191 count
+- C44.1921 Other specified malignant neoplasm of skin of right upper eyelid, including canthus
+- C44.1922 Other specified malignant neoplasm of skin of right lower eyelid, including canthus
+- C44.1991 Other specified malignant neoplasm of skin of left upper eyelid, including canthus
+- C44.1992 Other specified malignant neoplasm of skin of left lower eyelid, including canthus
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C44.29: C44.291 count
+- C44.292 Other specified malignant neoplasm of skin of right ear and external auricular canal
+- C44.299 Other specified malignant neoplasm of skin of left ear and external auricular canal
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C44.39: C44.391 C44.399 count
+- C44.390 Other specified malignant neoplasm of skin of unspecified parts of face
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C44.4: C44.40 C44.41 C44.42 count
+- C44.49 Other specified malignant neoplasm of skin of scalp and neck
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C44.59: C44.590 C44.599 count
+- C44.591 Other specified malignant neoplasm of skin of breast
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C44.69: C44.691 count
+- C44.692 Other specified malignant neoplasm of skin of right upper limb, including shoulder
+- C44.699 Other specified malignant neoplasm of skin of left upper limb, including shoulder
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C44.8: C44.80 C44.82 count
+- C44.81 Basal cell carcinoma of overlapping sites of skin
+- C44.89 Other specified malignant neoplasm of overlapping sites of skin
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C4A: C4A.0 C4A.4 C4A.9 count
+- C4A.51 Merkel cell carcinoma of anal skin
+- C4A.8 Merkel cell carcinoma of overlapping sites
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C50.91: C50.919 count
+- C50.911 Malignant neoplasm of unspecified site of right female breast
+- C50.912 Malignant neoplasm of unspecified site of left female breast
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C57: C57.3 C57.4 C57.8 count
+- C57.7 Malignant neoplasm of other specified female genital organs
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C69.8: C69.80 count
+- C69.81 Malignant neoplasm of overlapping sites of right eye and adnexa
+- C69.82 Malignant neoplasm of overlapping sites of left eye and adnexa

@@ -1,0 +1,49 @@
+Severe obesity (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Severe obesity" (CDSi observation 257) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under Z68.4: Z68.41 count
+- Z68.42 Body mass index [BMI] 45.0-49.9, adult
+- Z68.43 Body mass index [BMI] 50.0-59.9, adult
+- Z68.44 Body mass index [BMI] 60.0-69.9, adult
+- Z68.45 Body mass index [BMI] 70 or greater, adult
+
+
+========
+
+Chronic hematologic disorders (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count
+- D57.03 Hb-SS disease with cerebral vascular involvement
+- D57.04 Hb-SS disease with dactylitis
+- D57.09 Hb-SS disease with crisis with other specified complication
+- D57.213 Sickle-cell/Hb-C disease with cerebral vascular involvement
+- D57.214 Sickle-cell/Hb-C disease with dactylitis
+- D57.218 Sickle-cell/Hb-C disease with crisis with other specified complication
+- D57.413 Sickle-cell thalassemia, unspecified, with cerebral vascular involvement
+- D57.414 Sickle-cell thalassemia, unspecified, with dactylitis
+- D57.418 Sickle-cell thalassemia, unspecified, with crisis with other specified complication
+- D57.42 Sickle-cell thalassemia beta zero without crisis
+- D57.431 Sickle-cell thalassemia beta zero with acute chest syndrome
+- D57.432 Sickle-cell thalassemia beta zero with splenic sequestration
+- D57.433 Sickle-cell thalassemia beta zero with cerebral vascular involvement
+- D57.434 Sickle-cell thalassemia beta zero with dactylitis
+- D57.438 Sickle-cell thalassemia beta zero with crisis with other specified complication
+- D57.439 Sickle-cell thalassemia beta zero with crisis, unspecified
+- D57.44 Sickle-cell thalassemia beta plus without crisis
+- D57.451 Sickle-cell thalassemia beta plus with acute chest syndrome
+- D57.452 Sickle-cell thalassemia beta plus with splenic sequestration
+- D57.453 Sickle-cell thalassemia beta plus with cerebral vascular involvement
+- D57.454 Sickle-cell thalassemia beta plus with dactylitis
+- D57.458 Sickle-cell thalassemia beta plus with crisis with other specified complication
+- D57.459 Sickle-cell thalassemia beta plus with crisis, unspecified
+- D57.811 Other sickle-cell disorders with acute chest syndrome
+- D57.812 Other sickle-cell disorders with splenic sequestration
+- D57.813 Other sickle-cell disorders with cerebral vascular involvement
+- D57.814 Other sickle-cell disorders with dactylitis
+- D57.818 Other sickle-cell disorders with crisis with other specified complication
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under H36.82: H36.821 H36.822 H36.823 count
+- H36.829 Proliferative sickle-cell retinopathy, unspecified eye

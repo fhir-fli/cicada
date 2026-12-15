@@ -1,0 +1,90 @@
+observation	icd10cm	decision	decided by
+269	B99.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	D59.4	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	D89.810	yes	OpenEvidence 2026-12-14: tentative answer held; GVHD means a stem cell transplant
+269	G58.8	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	H16.149	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	H52.209	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	H59.89	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	I70.1	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	I73.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	I74.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	I82.90	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	I87.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	I89.8	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	I96	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	I99.8	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	J42	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	L08.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	L76.82	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	L81.4	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	L91.0	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	L98.8	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	N05.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	N11.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	N13.70	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	N18.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	R23.8	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T81.89XA	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T81.89XD	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T81.89XS	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T82.868A	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T82.868D	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T82.868S	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T82.897A	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T82.897D	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T82.897S	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T84.7XXA	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T84.7XXD	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T84.7XXS	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.618A	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.618D	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.618S	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.698A	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.698D	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.698S	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.79XA	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.79XD	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.79XS	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.848A	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.848D	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.848S	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.898A	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.898D	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.898S	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.9XXA	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.9XXD	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	T85.9XXS	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	Y65.8	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	Y71.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	Y77.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	Y79.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	Y82.8	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	Y83.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	Z52.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	Z95.0	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	Z98.890	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+269	D89.811	yes	OpenEvidence 2026-12-14: tentative answer held; GVHD means a stem cell transplant
+269	D89.812	yes	OpenEvidence 2026-12-14: tentative answer held; GVHD means a stem cell transplant
+269	D89.813	yes	OpenEvidence 2026-12-14: tentative answer held; GVHD means a stem cell transplant
+269	L91.9	no	OpenEvidence 2026-12-14: tentative answer held; the code's meaning is not this condition
+269	T84.418A	no	OpenEvidence 2026-12-14: tentative answer held; the code's meaning is not this condition
+269	T84.418D	no	OpenEvidence 2026-12-14: tentative answer held; the code's meaning is not this condition
+269	T84.418S	no	OpenEvidence 2026-12-14: tentative answer held; the code's meaning is not this condition
+269	T84.9XXA	no	OpenEvidence 2026-12-14: tentative answer held; the code's meaning is not this condition
+269	T84.9XXD	no	OpenEvidence 2026-12-14: tentative answer held; the code's meaning is not this condition
+269	T84.9XXS	no	OpenEvidence 2026-12-14: tentative answer held; the code's meaning is not this condition
+269	T86.09	yes	OpenEvidence 2026-12-14: tentative answer held; marrow transplant
+269	T86.10	yes	OpenEvidence 2026-12-14: tentative answer held; kidney transplant
+269	T86.13	yes	OpenEvidence 2026-12-14: tentative answer held; kidney transplant
+269	T86.19	yes	OpenEvidence 2026-12-14: tentative answer held; kidney transplant
+269	T86.43	yes	OpenEvidence 2026-12-14: tentative answer held; liver transplant
+269	T86.5	yes	OpenEvidence 2026-12-14: tentative answer held; stem cell transplant
+269	T86.818	yes	OpenEvidence 2026-12-14: tentative answer held; lung transplant
+269	T86.829	no	OpenEvidence 2026-12-14: tentative answer held; skin graft
+269	Y81.2	no	OpenEvidence 2026-12-14: tentative answer held; the code's meaning is not this condition
+269	Z52.10	no	OpenEvidence 2026-12-14: tentative answer held; donor, not recipient
+269	Z94.0	yes	OpenEvidence 2026-12-14: tentative answer held; kidney transplant
+270	D80.0	no	OpenEvidence 2026-12-14: tentative answer held; antibody deficiency is not chikungunya vaccine allergy
+270	D80.1	no	OpenEvidence 2026-12-14: tentative answer held; antibody deficiency is not chikungunya vaccine allergy
+270	D80.9	no	OpenEvidence 2026-12-14: tentative answer held; antibody deficiency is not chikungunya vaccine allergy

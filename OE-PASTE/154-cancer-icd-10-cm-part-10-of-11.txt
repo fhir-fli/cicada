@@ -1,0 +1,65 @@
+Cancer (ICD-10-CM, part 10 of 11)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C94.4: C94.40 count
+- C94.42 Acute panmyelosis with myelofibrosis, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C94.8: C94.80 C94.81 count
+- C94.82 Other specified leukemias, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C95.0: C95.00 C95.01 count
+- C95.02 Acute leukemia of unspecified cell type, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C95.9: C95.90 C95.91 count
+- C95.92 Leukemia, unspecified, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C96: C96.0 C96.4 C96.9 count
+- C96.22 Mast cell sarcoma
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under D04: D04.0 count
+- D04.8 Carcinoma in situ of skin of other sites
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under D06: D06.0 D06.1 count
+- D06.7 Carcinoma in situ of other parts of cervix
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under D3A.09: D3A.090 D3A.098 count
+- D3A.091 Benign carcinoid tumor of the thymus
+- D3A.092 Benign carcinoid tumor of the stomach
+- D3A.093 Benign carcinoid tumor of the kidney
+- D3A.094 Benign carcinoid tumor of the foregut, unspecified
+- D3A.095 Benign carcinoid tumor of the midgut, unspecified
+- D3A.096 Benign carcinoid tumor of the hindgut, unspecified
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under D46: D46.A D46.C count
+- D46.0 Refractory anemia without ring sideroblasts, so stated
+- D46.4 Refractory anemia, unspecified
+- D46.B Refractory cytopenia with multilineage dysplasia and ring sideroblasts
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under D89.4: D89.41 count
+- D89.43 Secondary mast cell activation
+- D89.44 Hereditary alpha tryptasemia
+- D89.49 Other mast cell activation disorder
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under D89.8: D89.82 count
+- D89.831 Cytokine release syndrome, grade 1
+- D89.832 Cytokine release syndrome, grade 2
+- D89.833 Cytokine release syndrome, grade 3
+- D89.834 Cytokine release syndrome, grade 4
+- D89.835 Cytokine release syndrome, grade 5
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under G13: G13.0 count
+- G13.2 Systemic atrophy primarily affecting the central nervous system in myxedema
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under J84: J84.2 count
+- J84.113 Idiopathic non-specific interstitial pneumonitis
+- J84.170 Interstitial lung disease with progressive fibrotic phenotype in diseases classified elsewhere
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under M25.72: M25.721 M25.722 count
+- M25.729 Osteophyte, unspecified elbow
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under M25.74: M25.741 M25.742 count
+- M25.749 Osteophyte, unspecified hand
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under O9A.1: O9A.12 count
+- O9A.111 Malignant neoplasm complicating pregnancy, first trimester

@@ -1,0 +1,62 @@
+Leukemia (ICD-10-CM, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Leukemia" (CDSi observation 178) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C83.0: C83.03 count
+- C83.01 Small cell B-cell lymphoma, lymph nodes of head, face, and neck
+- C83.06 Small cell B-cell lymphoma, intrapelvic lymph nodes
+- C83.09 Small cell B-cell lymphoma, extranodal and solid organ sites
+- C83.0A Small cell B-cell lymphoma, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C91.0: C91.00 C91.01 count
+- C91.02 Acute lymphoblastic leukemia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C91.1: C91.10 C91.11 count
+- C91.12 Chronic lymphocytic leukemia of B-cell type in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C91.3: C91.30 C91.31 count
+- C91.32 Prolymphocytic leukemia of B-cell type, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C91.4: C91.40 count
+- C91.41 Hairy cell leukemia, in remission
+- C91.42 Hairy cell leukemia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C91.5: C91.51 count
+- C91.52 Adult T-cell lymphoma/leukemia (HTLV-1-associated), in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C91.6: C91.60 C91.61 count
+- C91.62 Prolymphocytic leukemia of T-cell type, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C91.Z: C91.Z0 C91.Z1 count
+- C91.Z2 Other lymphoid leukemia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C92.0: C92.00 C92.02 count
+- C92.01 Acute myeloblastic leukemia, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C92.1: C92.10 count
+- C92.11 Chronic myeloid leukemia, BCR/ABL-positive, in remission
+- C92.12 Chronic myeloid leukemia, BCR/ABL-positive, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C92.2: C92.20 count
+- C92.21 Atypical chronic myeloid leukemia, BCR/ABL-negative, in remission
+- C92.22 Atypical chronic myeloid leukemia, BCR/ABL-negative, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C92.3: C92.30 C92.31 count
+- C92.32 Myeloid sarcoma, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C92.4: C92.40 C92.41 count
+- C92.42 Acute promyelocytic leukemia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C92.5: C92.50 C92.51 count
+- C92.52 Acute myelomonocytic leukemia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C92.6: C92.60 count
+- C92.61 Acute myeloid leukemia with 11q23-abnormality in remission
+- C92.62 Acute myeloid leukemia with 11q23-abnormality in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C92.A: C92.A0 count
+- C92.A1 Acute myeloid leukemia with multilineage dysplasia, in remission
+- C92.A2 Acute myeloid leukemia with multilineage dysplasia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C93.0: C93.00 C93.01 count
+- C93.02 Acute monoblastic/monocytic leukemia, in relapse

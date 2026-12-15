@@ -1,0 +1,73 @@
+observation	icd10cm	decision	decided by
+007	O00.111	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O00.11: O00.119 count
+007	O00.112	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O00.11: O00.119 count
+007	O00.211	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O00.21: O00.219 count
+007	O00.212	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O00.21: O00.219 count
+007	O09.211	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O09.21: O09.219 count
+007	O09.212	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O09.21: O09.219 count
+007	O09.213	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O09.21: O09.219 count
+007	O11.1	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O11: O11.9 count
+007	O11.2	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O11: O11.9 count
+007	O11.3	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O11: O11.9 count
+007	O11.4	no	OpenEvidence 2026-12-14: "complicating childbirth" documents the delivery episode, so the pregnancy ends at that encounter; no pregnancy-keyed ACIP recommendation is actionable intrapartum, and a Pregnant flag would block MMR and varicella before discharge
+007	O11.5	no	OpenEvidence 2026-12-14: "complicating the puerperium" means after delivery, when ACIP switches to postpartum actions (MMR and varicella if nonimmune, Tdap if never received)
+007	O13.1	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O13: O13.9 count
+007	O13.2	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O13: O13.9 count
+007	O13.3	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O13: O13.9 count
+007	O13.4	no	OpenEvidence 2026-12-14: "complicating childbirth" documents the delivery episode, so the pregnancy ends at that encounter; no pregnancy-keyed ACIP recommendation is actionable intrapartum, and a Pregnant flag would block MMR and varicella before discharge
+007	O13.5	no	OpenEvidence 2026-12-14: "complicating the puerperium" means after delivery, when ACIP switches to postpartum actions (MMR and varicella if nonimmune, Tdap if never received)
+007	O14.02	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O14.0: O14.00 O14.05 count
+007	O14.03	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O14.0: O14.00 O14.05 count
+007	O14.04	no	OpenEvidence 2026-12-14: "complicating childbirth" documents the delivery episode, so the pregnancy ends at that encounter; no pregnancy-keyed ACIP recommendation is actionable intrapartum, and a Pregnant flag would block MMR and varicella before discharge
+007	O14.12	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O14.1: O14.10 count
+007	O14.13	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O14.1: O14.10 count
+007	O14.14	no	OpenEvidence 2026-12-14: "complicating childbirth" documents the delivery episode, so the pregnancy ends at that encounter; no pregnancy-keyed ACIP recommendation is actionable intrapartum, and a Pregnant flag would block MMR and varicella before discharge
+007	O14.15	no	OpenEvidence 2026-12-14: "complicating the puerperium" means after delivery, when ACIP switches to postpartum actions (MMR and varicella if nonimmune, Tdap if never received)
+007	O14.22	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O14.2: O14.20 O14.25 count
+007	O14.23	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O14.2: O14.20 O14.25 count
+007	O14.24	no	OpenEvidence 2026-12-14: "complicating childbirth" documents the delivery episode, so the pregnancy ends at that encounter; no pregnancy-keyed ACIP recommendation is actionable intrapartum, and a Pregnant flag would block MMR and varicella before discharge
+007	O14.92	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O14.9: O14.95 count
+007	O14.93	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O14.9: O14.95 count
+007	O14.94	no	OpenEvidence 2026-12-14: "complicating childbirth" documents the delivery episode, so the pregnancy ends at that encounter; no pregnancy-keyed ACIP recommendation is actionable intrapartum, and a Pregnant flag would block MMR and varicella before discharge
+007	O15.02	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O15: O15.1 count
+007	O15.03	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O15: O15.1 count
+007	O26.21	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O26.2: O26.20 count
+007	O26.22	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O26.2: O26.20 count
+007	O26.23	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O26.2: O26.20 count
+007	O30.101	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O30.10: O30.109 count
+007	O30.102	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O30.10: O30.109 count
+007	O30.103	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O30.10: O30.109 count
+007	O30.201	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O30.20: O30.209 count
+007	O30.202	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O30.20: O30.209 count
+007	O30.203	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O30.20: O30.209 count
+007	O30.801	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O30.80: O30.809 count
+007	O30.802	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O30.80: O30.809 count
+007	O30.803	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O30.80: O30.809 count
+007	O31.10X1	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O31.10X: O31.10X0 count
+007	O31.10X2	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O31.10X: O31.10X0 count
+007	O31.10X3	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O31.10X: O31.10X0 count
+007	O31.10X4	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O31.10X: O31.10X0 count
+007	O31.10X5	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O31.10X: O31.10X0 count
+007	O31.10X9	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O31.10X: O31.10X0 count
+007	O31.20X1	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O31.20X: O31.20X0 count
+007	O31.20X2	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O31.20X: O31.20X0 count
+007	O31.20X3	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O31.20X: O31.20X0 count
+007	O31.20X4	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O31.20X: O31.20X0 count
+007	O31.20X5	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O31.20X: O31.20X0 count
+007	O31.20X9	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O31.20X: O31.20X0 count
+007	O32.9XX1	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O32.9XX: O32.9XX9 count
+007	O32.9XX2	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O32.9XX: O32.9XX9 count
+007	O32.9XX3	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O32.9XX: O32.9XX9 count
+007	O32.9XX4	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O32.9XX: O32.9XX9 count
+007	O32.9XX5	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O32.9XX: O32.9XX9 count
+007	O66.6	no	OpenEvidence 2026-12-14: obstructed labor is an intrapartum diagnosis; same reasoning as the childbirth codes
+007	P01.0	no	OpenEvidence 2026-12-14: a newborn-record code (ICD-10-CM guideline I.C.16.a): the patient carrying it is the infant, not the pregnant person
+007	P01.1	no	OpenEvidence 2026-12-14: a newborn-record code (ICD-10-CM guideline I.C.16.a): the patient carrying it is the infant, not the pregnant person
+007	P01.4	no	OpenEvidence 2026-12-14: a newborn-record code (ICD-10-CM guideline I.C.16.a): the patient carrying it is the infant, not the pregnant person
+007	P01.7	no	OpenEvidence 2026-12-14: a newborn-record code (ICD-10-CM guideline I.C.16.a): the patient carrying it is the infant, not the pregnant person
+007	P01.9	no	OpenEvidence 2026-12-14: a newborn-record code (ICD-10-CM guideline I.C.16.a): the patient carrying it is the infant, not the pregnant person
+007	Z34.81	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z34.8: Z34.80 count
+007	Z34.82	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z34.8: Z34.80 count
+007	Z34.83	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z34.8: Z34.80 count
+007	Z34.91	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z34.9: Z34.92 Z34.93 count
+007	Z3A.49	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z3A.4: Z3A.40 Z3A.41 Z3A.42 count

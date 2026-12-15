@@ -20,14 +20,23 @@ Questions are per CDSi observation; within one, codes sharing a tentative
 answer and reason are listed under that answer once, and the 7th-character
 variants of one ICD-10-CM code (A, D, S ...) that share a proposal are folded
 into one line. CHART-CODE-OE-QUESTIONS.md is the index: its first line gives
-the open count. Rebuild after every change to the sheet (OE-PASTE/ is derived
-and rewritten whole); delete a file once its answers are copied into the
-decision column.
+the open count. Rebuild after every change to the sheet: files already
+written are kept as they are (see below), and only new codes get new files.
+Grey deletes a file once he has pasted it.
 
 The SNOMED CT subtype sheet (SNOMED-SUBTYPE-REVIEW.tsv, written by
 write_snomed_closure.py; added 2026-11-29) is asked the same way: every row
 is a subtype reached only through a broad CDC code, so every row goes until
 OpenEvidence has answered it. Its sections follow the ICD-10-CM ones.
+
+Paste files keep their names (2026-12-14). Grey works several OpenEvidence
+windows at once and deletes a file as he pastes it, so a rebuild must not
+renumber or rewrite a file he may have open. Every code a file from the last
+build asks (the file on disk, or its last committed copy if Grey has deleted
+it) counts as asked and is not asked again; only codes no file has asked go into
+new files, numbered after the highest number used so far. The parts of one
+condition never need the same OpenEvidence conversation: every paste repeats
+the condition's full wording, and answers are matched back by code.
 
 Usage: write_oe_code_questions.py <CROSSWALK-REVIEW.tsv> <index.md> <extra-questions.md>
        [SNOMED-SUBTYPE-REVIEW.tsv]
@@ -37,6 +46,7 @@ starting "## "); each becomes one paste file as it stands.
 """
 import csv
 import re
+import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -222,13 +232,66 @@ def snomed_lines(rows):
              'doubt' if r['unsure'].strip() == 'unsure' else 'reason', r['why proposed']) for r in rows]
 
 
+def pasted_codes(text):
+    """(observation, code) pairs a paste file asks, with folded 7th characters expanded."""
+    pairs = set()
+    for section in text.split(SEPARATOR.strip()):
+        m = re.search(r'\(CDSi observation (\d{3})\)', section)
+        if not m:
+            continue
+        for line in section.splitlines():
+            if not line.startswith('- '):
+                continue
+            token = line[2:].split(' ', 1)[0]
+            first, *more = token.split('/')
+            pairs.add((m.group(1), first))
+            pairs |= {(m.group(1), first[:-1] + x) for x in more}
+    return pairs
+
+
+def committed(repo, path):
+    """The last committed text of path: at HEAD, or just before the commit that deleted it."""
+    for rev in ('HEAD', None):
+        if rev is None:
+            last = subprocess.run(['git', 'log', '-1', '--format=%H', '--', path], capture_output=True,
+                                  text=True, cwd=repo).stdout.strip()
+            if not last:
+                return None
+            rev = f'{last}^'
+        shown = subprocess.run(['git', 'show', f'{rev}:{path}'], capture_output=True, text=True, cwd=repo)
+        if shown.returncode == 0:
+            return shown.stdout
+    return None
+
+
+def last_build(paste_dir, index_path):
+    """Files of the last build: name -> text, from disk or, if deleted, from git."""
+    out = {f.name: f.read_text(encoding='utf-8') for f in paste_dir.glob('*.txt')}
+    if Path(index_path).exists():
+        for name in re.findall(rf'\]\({PASTE_DIR}/([^)]+\.txt)\)', open(index_path, encoding='utf-8').read()):
+            if name not in out:
+                out_text = committed(paste_dir.parent, f'{PASTE_DIR}/{name}')
+                if out_text is None:
+                    # Deleted before it was ever committed: its codes would be
+                    # asked again under a new name. Commit paste files as soon
+                    # as a build writes them.
+                    raise SystemExit(f'{name} is in the index but neither on disk nor in git; '
+                                     'restore it before rebuilding')
+                out[name] = out_text
+    return out
+
+
 def main(sheet, out_path, extra_path, snomed_sheet=None):
     every = list(csv.DictReader(open(sheet, encoding='utf-8'), delimiter='\t'))
     snomed_every = (list(csv.DictReader(open(snomed_sheet, encoding='utf-8'), delimiter='\t'))
                     if snomed_sheet else [])
     all_titles = {r['observation']: r['observation title'] for r in every + snomed_every}
-    rows = asked(every)
-    snomed_rows = asked(snomed_every)
+    paste_dir = Path(out_path).resolve().parent / PASTE_DIR
+    paste_dir.mkdir(exist_ok=True)
+    before = last_build(paste_dir, out_path)
+    already = set().union(*(pasted_codes(t) for t in before.values())) if before else set()
+    rows = [r for r in asked(every) if (r['observation'], r['icd10cm']) not in already]
+    snomed_rows = [r for r in asked(snomed_every) if (r['observation'], r['snomed']) not in already]
     for r in rows + snomed_rows:
         r['why proposed'] = self_contained(r['why proposed'], all_titles)
     pastes = (combined(sectioned(rows, fold, 'ICD-10-CM', all_titles))
@@ -242,20 +305,36 @@ def main(sheet, out_path, extra_path, snomed_sheet=None):
             if len(text) > MAX_CHARS:
                 raise SystemExit(f'policy question over {MAX_CHARS} characters: {heading}')
             pastes.append((heading.removeprefix('## ').strip(), text))
-    paste_dir = Path(out_path).resolve().parent / PASTE_DIR
-    paste_dir.mkdir(exist_ok=True)
-    for old in paste_dir.glob('*.txt'):
-        old.unlink()
-    width = max(3, len(str(len(pastes))))
+    # Code pastes hold only codes no earlier file asked, so all are new; a
+    # policy question is new unless an earlier file holds its exact text.
+    old_texts = set(before.values())
+    policy_texts = {t for _, t in pastes[n_code_pastes:]}
+    pastes = pastes[:n_code_pastes] + [(h, t) for h, t in pastes[n_code_pastes:] if t not in old_texts]
+    used = [int(n.split('-', 1)[0]) for n in before if n.split('-', 1)[0].isdigit()]
+    width = max(3, len(str(max(used, default=0) + len(pastes))))
     names = []
-    for i, (heading, text) in enumerate(pastes, 1):
+    on_disk = {f.name for f in paste_dir.glob('*.txt')}
+    unanswered = {(r['observation'], r['icd10cm']) for r in asked(every)}
+    unanswered |= {(r['observation'], r['snomed']) for r in asked(snomed_every)}
+    for name in sorted(before):
+        text = before[name]
+        if name in on_disk:
+            names.append((name, text.split('\n', 1)[0], len(text)))
+        elif pasted_codes(text) & unanswered or text in policy_texts:
+            # Deleted (pasted) but its answers are not applied yet (a policy
+            # question stays until it is removed from the extra-questions
+            # file). Listed so the next build does not ask it again.
+            names.append((name, text.split('\n', 1)[0] + ' (pasted; answers not yet applied)',
+                          len(text)))
+    for i, (heading, text) in enumerate(pastes, max(used, default=0) + 1):
         name = f'{i:0{width}d}-{slug(heading)}.txt'
         (paste_dir / name).write_text(text, encoding='utf-8')
         names.append((name, heading, len(text)))
         print(f'{name} {len(text)}', flush=True)
     n_icd = sum(1 for h, _ in pastes[:n_code_pastes] if '(ICD-10-CM' in h)
     with open(out_path, 'w', encoding='utf-8') as f:
-        f.write(f'# {len(pastes)} QUESTIONS OPEN ({len(rows)} ICD-10-CM codes in {n_icd} pastes, '
+        f.write(f'# {len(names)} QUESTIONS OPEN ({len(names) - len(pastes)} kept from earlier builds; '
+                f'new in this build: {len(rows)} ICD-10-CM codes in {n_icd} pastes, '
                 f'{len(snomed_rows)} SNOMED CT codes in {n_code_pastes - n_icd} pastes, plus '
                 f'{len(pastes) - n_code_pastes} policy questions)\n\n')
         f.write(f'Each question is one file in {PASTE_DIR}/, at most {MAX_CHARS} characters: open '

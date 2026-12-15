@@ -1,0 +1,62 @@
+Cancer (ICD-10-CM, part 9 of 11)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C92.0: C92.00 C92.02 count
+- C92.01 Acute myeloblastic leukemia, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C92.1: C92.10 count
+- C92.11 Chronic myeloid leukemia, BCR/ABL-positive, in remission
+- C92.12 Chronic myeloid leukemia, BCR/ABL-positive, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C92.2: C92.20 count
+- C92.21 Atypical chronic myeloid leukemia, BCR/ABL-negative, in remission
+- C92.22 Atypical chronic myeloid leukemia, BCR/ABL-negative, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C92.3: C92.30 C92.31 count
+- C92.32 Myeloid sarcoma, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C92.4: C92.40 C92.41 count
+- C92.42 Acute promyelocytic leukemia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C92.5: C92.50 C92.51 count
+- C92.52 Acute myelomonocytic leukemia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C92.6: C92.60 count
+- C92.61 Acute myeloid leukemia with 11q23-abnormality in remission
+- C92.62 Acute myeloid leukemia with 11q23-abnormality in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C92.A: C92.A0 count
+- C92.A1 Acute myeloid leukemia with multilineage dysplasia, in remission
+- C92.A2 Acute myeloid leukemia with multilineage dysplasia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C93.0: C93.00 C93.01 count
+- C93.02 Acute monoblastic/monocytic leukemia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C93.1: C93.10 count
+- C93.11 Chronic myelomonocytic leukemia, in remission
+- C93.12 Chronic myelomonocytic leukemia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C93.3: C93.31 count
+- C93.32 Juvenile myelomonocytic leukemia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C93.9: C93.90 count
+- C93.91 Monocytic leukemia, unspecified in remission
+- C93.92 Monocytic leukemia, unspecified in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C93.Z: C93.Z2 count
+- C93.Z0 Other monocytic leukemia, not having achieved remission
+- C93.Z1 Other monocytic leukemia, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C94.0: C94.00 C94.01 count
+- C94.02 Acute erythroid leukemia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C94.2: C94.20 C94.21 count
+- C94.22 Acute megakaryoblastic leukemia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C94.3: C94.30 count
+- C94.31 Mast cell leukemia, in remission
+- C94.32 Mast cell leukemia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C94.4: C94.40 count
+- C94.41 Acute panmyelosis with myelofibrosis, in remission

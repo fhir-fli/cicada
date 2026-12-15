@@ -1,0 +1,21 @@
+Cancer (ICD-10-CM, part 11 of 11)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under O9A.1: O9A.12 count
+- O9A.112 Malignant neoplasm complicating pregnancy, second trimester
+- O9A.113 Malignant neoplasm complicating pregnancy, third trimester
+- O9A.13 Malignant neoplasm complicating the puerperium
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under T86.29: T86.298 count
+- T86.290 Cardiac allograft vasculopathy
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under Z17: Z17.0 count
+- Z17.21 Progesterone receptor positive status
+- Z17.22 Progesterone receptor negative status
+- Z17.31 Human epidermal growth factor receptor 2 positive status
+- Z17.32 Human epidermal growth factor receptor 2 negative status
+- Z17.410 Hormone receptor positive with human epidermal growth factor receptor 2 positive status
+- Z17.411 Hormone receptor positive with human epidermal growth factor receptor 2 negative status
+- Z17.420 Hormone receptor negative with human epidermal growth factor receptor 2 positive status
+- Z17.421 Hormone receptor negative with human epidermal growth factor receptor 2 negative status

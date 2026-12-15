@@ -1,0 +1,165 @@
+observation	icd10cm	decision	decided by
+016	B57.2	yes	OpenEvidence 2026-12-14: tentative answer held; chronic Chagas heart disease
+016	D72.110	no	OpenEvidence 2026-12-14: tentative answer held; hypereosinophilic syndrome involves the heart only sometimes
+016	D86.85	yes	OpenEvidence 2026-12-14: tentative answer held; sarcoid myocarditis is myocardial disease
+016	O74.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	O75.4	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	O99.419	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	O99.42	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	P29.89	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	P91.60	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	P91.819	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	P94.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q02	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q03.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q04.3	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q07.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q12.0	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q28.8	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q63.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q68.1	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q74.8	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q75.3	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q78.8	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q81.0	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q82.8	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q84.1	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q87.0	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q87.19	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q87.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q87.89	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q89.3	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q89.7	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q99.89	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Q99.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	R09.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	R55	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	R56.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	R57.9	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	R62.50	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	R94.31	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	S26.90XA	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	S26.90XD	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	S26.90XS	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T14.90XA	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T14.90XD	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T14.90XS	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T45.1X5A	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T45.1X5D	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T45.1X5S	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T50.905A	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T50.905D	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T50.905S	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T65.91XA	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T65.91XD	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T65.91XS	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T66.XXXS	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T75.4XXA	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T75.4XXD	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T75.4XXS	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T75.89XA	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T75.89XD	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T75.89XS	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T78.40XA	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T78.40XD	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T78.40XS	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T82.898A	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T82.898D	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	T82.898S	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	U07.1	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	W74.XXXA	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	W74.XXXD	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	W74.XXXS	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	W88.8XXA	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	W88.8XXD	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	W88.8XXS	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Y71.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	Z99.2	no	OpenEvidence 2026-12-14: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+016	E11.59	no	OpenEvidence 2026-12-14: tentative answer held; circulatory, not heart
+016	E63.8	no	OpenEvidence 2026-12-14: tentative answer held; the code's meaning is not this condition
+016	E71.40	no	OpenEvidence 2026-12-14: tentative answer held; metabolic; heart only sometimes
+016	E74.00	no	OpenEvidence 2026-12-14: tentative answer held; metabolic; heart only sometimes
+016	E76.3	no	OpenEvidence 2026-12-14: tentative answer held; metabolic; heart only sometimes
+016	G11.11	no	OpenEvidence 2026-12-14: tentative answer held; cardiomyopathy common but not coded
+016	I05.0	yes	OpenEvidence 2026-12-14: tentative answer held; mitral stenosis is a CDC code for "Chronic heart disease"
+016	I05.8	yes	OpenEvidence 2026-12-14: tentative answer held; rheumatic valve disease
+016	I05.9	yes	OpenEvidence 2026-12-14: tentative answer held; rheumatic valve disease
+016	I07.0	yes	OpenEvidence 2026-12-14: tentative answer held; rheumatic valve disease
+016	I07.1	yes	OpenEvidence 2026-12-14: tentative answer held; rheumatic valve disease
+016	I07.2	yes	OpenEvidence 2026-12-14: tentative answer held; chronic rheumatic valve disease
+016	I07.9	yes	OpenEvidence 2026-12-14: tentative answer held; rheumatic valve disease
+016	I08.0	yes	OpenEvidence 2026-12-14: tentative answer held; chronic rheumatic valve disease
+016	I09.9	yes	OpenEvidence 2026-12-14: tentative answer held; rheumatic heart disease
+016	I13.0	yes	OpenEvidence 2026-12-14: tentative answer held; heart failure
+016	I20.0	yes	OpenEvidence 2026-12-14: tentative answer held; coronary disease
+016	I20.1	yes	OpenEvidence 2026-12-14: tentative answer held; coronary disease
+016	I20.81	yes	OpenEvidence 2026-12-14: tentative answer held; coronary disease
+016	I20.89	yes	OpenEvidence 2026-12-14: tentative answer held; angina is coronary disease
+016	I20.9	yes	OpenEvidence 2026-12-14: tentative answer held; angina is coronary disease
+016	I21.4	yes	OpenEvidence 2026-12-14: tentative answer held; myocardial infarction is coronary disease
+016	I21.9	yes	OpenEvidence 2026-12-14: tentative answer held; myocardial infarction is coronary disease
+016	I23.0	yes	OpenEvidence 2026-12-14: tentative answer held; complication of myocardial infarction
+016	I23.3	yes	OpenEvidence 2026-12-14: tentative answer held; complication of myocardial infarction
+016	I23.6	yes	OpenEvidence 2026-12-14: tentative answer held; complication of myocardial infarction
+016	I24.89	yes	OpenEvidence 2026-12-14: tentative answer held; ischemic heart disease
+016	I24.9	yes	OpenEvidence 2026-12-14: tentative answer held; ischemic heart disease
+016	I25.10	yes	OpenEvidence 2026-12-14: tentative answer held; coronary arteriosclerosis is a CDC code for "Chronic heart disease"
+016	I25.2	yes	OpenEvidence 2026-12-14: tentative answer held; old myocardial infarction is coronary disease
+016	I25.3	yes	OpenEvidence 2026-12-14: tentative answer held; aneurysm of heart
+016	I25.42	yes	OpenEvidence 2026-12-14: tentative answer held; coronary dissection
+016	I25.6	yes	OpenEvidence 2026-12-14: tentative answer held; ischemic heart disease
+016	I25.810	yes	OpenEvidence 2026-12-14: tentative answer held; coronary disease
+016	I25.84	yes	OpenEvidence 2026-12-14: tentative answer held; coronary disease
+016	I25.89	yes	OpenEvidence 2026-12-14: tentative answer held; chronic ischemic heart disease
+016	I25.9	yes	OpenEvidence 2026-12-14: tentative answer held; chronic ischemic heart disease
+016	I27.83	yes	OpenEvidence 2026-12-14: tentative answer held; Eisenmenger syndrome is cyanotic congenital heart disease
+016	I34.2	yes	OpenEvidence 2026-12-14: tentative answer held; mitral stenosis is a CDC code for "Chronic heart disease"
+016	P22.8	no	OpenEvidence 2026-12-14: tentative answer held; the code's meaning is not this condition
+016	I31.0	yes	OpenEvidence 2026-12-14: tentative answer held; chronic pericarditis
+016	I31.1	yes	OpenEvidence 2026-12-14: tentative answer held; chronic constrictive pericarditis
+016	I34.0	yes	OpenEvidence 2026-12-14: tentative answer held; chronic mitral valve disease
+016	I42.5	yes	OpenEvidence 2026-12-14: tentative answer held; cardiomyopathy is myocardial disease
+016	I43	yes	OpenEvidence 2026-12-14: tentative answer held; cardiomyopathy is myocardial disease
+016	I44.1	yes	OpenEvidence 2026-12-14: tentative answer held; CDC's "Chronic heart disease" includes cardiac arrhythmia
+016	I44.2	yes	OpenEvidence 2026-12-14: tentative answer held; CDC's "Chronic heart disease" includes cardiac arrhythmia
+016	I44.30	yes	OpenEvidence 2026-12-14: tentative answer held; CDC's "Chronic heart disease" includes cardiac arrhythmia
+016	I45.2	yes	OpenEvidence 2026-12-14: tentative answer held; CDC's "Chronic heart disease" includes cardiac arrhythmia
+016	I45.3	yes	OpenEvidence 2026-12-14: tentative answer held; CDC's "Chronic heart disease" includes cardiac arrhythmia
+016	I45.5	yes	OpenEvidence 2026-12-14: tentative answer held; CDC's "Chronic heart disease" includes cardiac arrhythmia
+016	I45.6	yes	OpenEvidence 2026-12-14: tentative answer held; CDC's "Chronic heart disease" includes cardiac arrhythmia
+016	I45.81	yes	OpenEvidence 2026-12-14: tentative answer held; CDC's "Chronic heart disease" includes cardiac arrhythmia
+016	I45.89	yes	OpenEvidence 2026-12-14: tentative answer held; CDC's "Chronic heart disease" includes cardiac arrhythmia
+016	I45.9	yes	OpenEvidence 2026-12-14: tentative answer held; CDC's "Chronic heart disease" includes cardiac arrhythmia
+016	I47.10	yes	OpenEvidence 2026-12-14: tentative answer held; CDC's "Chronic heart disease" includes cardiac arrhythmia
+016	I47.19	yes	OpenEvidence 2026-12-14: tentative answer held; CDC's "Chronic heart disease" includes cardiac arrhythmia
+016	I47.20	yes	OpenEvidence 2026-12-14: tentative answer held; CDC's "Chronic heart disease" includes cardiac arrhythmia
+016	I48.92	yes	OpenEvidence 2026-12-14: tentative answer held; CDC's "Chronic heart disease" includes cardiac arrhythmia
+016	I49.8	yes	OpenEvidence 2026-12-14: tentative answer held; CDC's "Chronic heart disease" includes cardiac arrhythmia
+016	I49.9	yes	OpenEvidence 2026-12-14: tentative answer held; CDC's "Chronic heart disease" includes cardiac arrhythmia
+016	I50.1	yes	OpenEvidence 2026-12-14: tentative answer held; heart failure is a CDC code for "Chronic heart disease"
+016	I50.20	yes	OpenEvidence 2026-12-14: tentative answer held; heart failure is a CDC code for "Chronic heart disease"
+016	I50.9	yes	OpenEvidence 2026-12-14: tentative answer held; heart failure is a CDC code for "Chronic heart disease"
+016	I51.0	yes	OpenEvidence 2026-12-14: tentative answer held; structural heart disease
+016	M05.30	yes	OpenEvidence 2026-12-14: tentative answer held; rheumatoid heart disease
+016	M33.92	no	OpenEvidence 2026-12-14: tentative answer held; myopathy, not heart
+016	O03.86	no	OpenEvidence 2026-12-14: tentative answer held; obstetric event
+016	O07.36	no	OpenEvidence 2026-12-14: tentative answer held; obstetric event
+016	O24.919	no	OpenEvidence 2026-12-14: tentative answer held; diabetes in pregnancy, not heart
+016	Q20.4	yes	OpenEvidence 2026-12-14: tentative answer held; congenital heart disease
+016	Q20.8	yes	OpenEvidence 2026-12-14: tentative answer held; congenital heart disease
+016	Q21.10	yes	OpenEvidence 2026-12-14: tentative answer held; congenital heart disease
+016	Q21.19	yes	OpenEvidence 2026-12-14: tentative answer held; congenital heart disease
+016	Q21.20	yes	OpenEvidence 2026-12-14: tentative answer held; congenital heart disease
+016	Q21.23	yes	OpenEvidence 2026-12-14: tentative answer held; congenital heart disease
+016	Q21.3	yes	OpenEvidence 2026-12-14: tentative answer held; tetralogy of Fallot is cyanotic congenital heart disease
+016	Q21.8	yes	OpenEvidence 2026-12-14: tentative answer held; congenital heart disease
+016	Q22.0	yes	OpenEvidence 2026-12-14: tentative answer held; congenital heart disease
+016	Q22.1	yes	OpenEvidence 2026-12-14: tentative answer held; congenital heart disease
+016	Q22.3	yes	OpenEvidence 2026-12-14: tentative answer held; congenital heart disease
+016	Q22.8	yes	OpenEvidence 2026-12-14: tentative answer held; congenital heart disease
+016	Q23.2	yes	OpenEvidence 2026-12-14: tentative answer held; congenital heart disease
+016	Q23.88	yes	OpenEvidence 2026-12-14: tentative answer held; congenital heart disease
+016	Q24.3	yes	OpenEvidence 2026-12-14: tentative answer held; congenital heart disease
+016	Q24.5	yes	OpenEvidence 2026-12-14: tentative answer held; congenital heart disease
+016	Q24.8	yes	OpenEvidence 2026-12-14: tentative answer held; congenital heart disease
+016	Z98.61	yes	OpenEvidence 2026-12-14: tentative answer held; coronary angioplasty means coronary disease

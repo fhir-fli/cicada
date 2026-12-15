@@ -1,0 +1,55 @@
+Pregnant (ICD-10-CM, part 1 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Pregnant" (CDSi observation 007) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under O00.11: O00.119 count
+- O00.111 Right tubal pregnancy with intrauterine pregnancy
+- O00.112 Left tubal pregnancy with intrauterine pregnancy
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under O00.21: O00.219 count
+- O00.211 Right ovarian pregnancy with intrauterine pregnancy
+- O00.212 Left ovarian pregnancy with intrauterine pregnancy
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under O09.21: O09.219 count
+- O09.211 Supervision of pregnancy with history of pre-term labor, first trimester
+- O09.212 Supervision of pregnancy with history of pre-term labor, second trimester
+- O09.213 Supervision of pregnancy with history of pre-term labor, third trimester
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under O11: O11.9 count
+- O11.1 Pre-existing hypertension with pre-eclampsia, first trimester
+- O11.2 Pre-existing hypertension with pre-eclampsia, second trimester
+- O11.3 Pre-existing hypertension with pre-eclampsia, third trimester
+- O11.4 Pre-existing hypertension with pre-eclampsia, complicating childbirth
+- O11.5 Pre-existing hypertension with pre-eclampsia, complicating the puerperium
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under O13: O13.9 count
+- O13.1 Gestational [pregnancy-induced] hypertension without significant proteinuria, first trimester
+- O13.2 Gestational [pregnancy-induced] hypertension without significant proteinuria, second trimester
+- O13.3 Gestational [pregnancy-induced] hypertension without significant proteinuria, third trimester
+- O13.4 Gestational [pregnancy-induced] hypertension without significant proteinuria, complicating childbirth
+- O13.5 Gestational [pregnancy-induced] hypertension without significant proteinuria, complicating the puerperium
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under O14.0: O14.00 O14.05 count
+- O14.02 Mild to moderate pre-eclampsia, second trimester
+- O14.03 Mild to moderate pre-eclampsia, third trimester
+- O14.04 Mild to moderate pre-eclampsia, complicating childbirth
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under O14.1: O14.10 count
+- O14.12 Severe pre-eclampsia, second trimester
+- O14.13 Severe pre-eclampsia, third trimester
+- O14.14 Severe pre-eclampsia complicating childbirth
+- O14.15 Severe pre-eclampsia, complicating the puerperium
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under O14.2: O14.20 O14.25 count
+- O14.22 HELLP syndrome (HELLP), second trimester
+- O14.23 HELLP syndrome (HELLP), third trimester
+- O14.24 HELLP syndrome, complicating childbirth
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under O14.9: O14.95 count
+- O14.92 Unspecified pre-eclampsia, second trimester
+- O14.93 Unspecified pre-eclampsia, third trimester
+- O14.94 Unspecified pre-eclampsia, complicating childbirth
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under O15: O15.1 count
+- O15.02 Eclampsia complicating pregnancy, second trimester
+- O15.03 Eclampsia complicating pregnancy, third trimester

@@ -1,0 +1,20 @@
+Hemoglobinopathy disorder (ICD-10-CM, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Hemoglobinopathy disorder" (CDSi observation 279) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under M90.5: M90.59 count
+- M90.572 Osteonecrosis in diseases classified elsewhere, left ankle and foot
+- M90.58 Osteonecrosis in diseases classified elsewhere, other site
+
+
+========
+
+Neuromuscular disorders (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Neuromuscular disorders" (CDSi observation 285) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under E10.4: E10.44 count
+- E10.49 Type 1 diabetes mellitus with other diabetic neurological complication
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under G70: G70.1 G70.2 count
+- G70.81 Lambert-Eaton syndrome in disease classified elsewhere

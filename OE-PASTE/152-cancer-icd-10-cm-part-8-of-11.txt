@@ -1,0 +1,61 @@
+Cancer (ICD-10-CM, part 8 of 11)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C86.0: C86.00 count
+- C86.01 Extranodal NK/T-cell lymphoma, nasal type, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C86.1: C86.10 count
+- C86.11 Hepatosplenic T-cell lymphoma, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C86.2: C86.20 count
+- C86.21 Enteropathy-type (intestinal) T-cell lymphoma, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C86.3: C86.30 count
+- C86.31 Subcutaneous panniculitis-like T-cell lymphoma, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C86.4: C86.40 count
+- C86.41 Blastic NK-cell lymphoma, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C86.5: C86.50 count
+- C86.51 Angioimmunoblastic T-cell lymphoma, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C86.6: C86.60 count
+- C86.61 Primary cutaneous CD30-positive T-cell proliferations, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C88.2: C88.20 count
+- C88.21 Heavy chain disease, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C88.3: C88.30 count
+- C88.31 Immunoproliferative small intestinal disease, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C88.4: C88.40 count
+- C88.41 Extranodal marginal zone B-cell lymphoma of mucosa-associated lymphoid tissue [MALT-lymphoma], in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C90.2: C90.20 C90.21 count
+- C90.22 Extramedullary plasmacytoma in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C90.3: C90.30 C90.31 count
+- C90.32 Solitary plasmacytoma in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C91.0: C91.00 C91.01 count
+- C91.02 Acute lymphoblastic leukemia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C91.1: C91.10 C91.11 count
+- C91.12 Chronic lymphocytic leukemia of B-cell type in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C91.3: C91.30 C91.31 count
+- C91.32 Prolymphocytic leukemia of B-cell type, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C91.4: C91.40 count
+- C91.41 Hairy cell leukemia, in remission
+- C91.42 Hairy cell leukemia, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C91.5: C91.50 C91.51 count
+- C91.52 Adult T-cell lymphoma/leukemia (HTLV-1-associated), in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C91.6: C91.60 C91.61 count
+- C91.62 Prolymphocytic leukemia of T-cell type, in relapse
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C91.Z: C91.Z0 C91.Z1 count
+- C91.Z2 Other lymphoid leukemia, in relapse

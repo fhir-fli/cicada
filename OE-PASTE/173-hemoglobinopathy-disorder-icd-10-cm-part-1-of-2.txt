@@ -1,0 +1,51 @@
+Hemoglobinopathy disorder (ICD-10-CM, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Hemoglobinopathy disorder" (CDSi observation 279) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count
+- D57.03 Hb-SS disease with cerebral vascular involvement
+- D57.04 Hb-SS disease with dactylitis
+- D57.09 Hb-SS disease with crisis with other specified complication
+- D57.213 Sickle-cell/Hb-C disease with cerebral vascular involvement
+- D57.214 Sickle-cell/Hb-C disease with dactylitis
+- D57.218 Sickle-cell/Hb-C disease with crisis with other specified complication
+- D57.413 Sickle-cell thalassemia, unspecified, with cerebral vascular involvement
+- D57.414 Sickle-cell thalassemia, unspecified, with dactylitis
+- D57.418 Sickle-cell thalassemia, unspecified, with crisis with other specified complication
+- D57.42 Sickle-cell thalassemia beta zero without crisis
+- D57.431 Sickle-cell thalassemia beta zero with acute chest syndrome
+- D57.432 Sickle-cell thalassemia beta zero with splenic sequestration
+- D57.433 Sickle-cell thalassemia beta zero with cerebral vascular involvement
+- D57.434 Sickle-cell thalassemia beta zero with dactylitis
+- D57.438 Sickle-cell thalassemia beta zero with crisis with other specified complication
+- D57.439 Sickle-cell thalassemia beta zero with crisis, unspecified
+- D57.44 Sickle-cell thalassemia beta plus without crisis
+- D57.451 Sickle-cell thalassemia beta plus with acute chest syndrome
+- D57.452 Sickle-cell thalassemia beta plus with splenic sequestration
+- D57.453 Sickle-cell thalassemia beta plus with cerebral vascular involvement
+- D57.454 Sickle-cell thalassemia beta plus with dactylitis
+- D57.458 Sickle-cell thalassemia beta plus with crisis with other specified complication
+- D57.459 Sickle-cell thalassemia beta plus with crisis, unspecified
+- D57.811 Other sickle-cell disorders with acute chest syndrome
+- D57.812 Other sickle-cell disorders with splenic sequestration
+- D57.813 Other sickle-cell disorders with cerebral vascular involvement
+- D57.814 Other sickle-cell disorders with dactylitis
+- D57.818 Other sickle-cell disorders with crisis with other specified complication
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under H36.82: H36.821 H36.822 H36.823 count
+- H36.829 Proliferative sickle-cell retinopathy, unspecified eye
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under M90.5: M90.59 count
+- M90.511 Osteonecrosis in diseases classified elsewhere, right shoulder
+- M90.512 Osteonecrosis in diseases classified elsewhere, left shoulder
+- M90.521 Osteonecrosis in diseases classified elsewhere, right upper arm
+- M90.522 Osteonecrosis in diseases classified elsewhere, left upper arm
+- M90.531 Osteonecrosis in diseases classified elsewhere, right forearm
+- M90.532 Osteonecrosis in diseases classified elsewhere, left forearm
+- M90.541 Osteonecrosis in diseases classified elsewhere, right hand
+- M90.542 Osteonecrosis in diseases classified elsewhere, left hand
+- M90.551 Osteonecrosis in diseases classified elsewhere, right thigh
+- M90.552 Osteonecrosis in diseases classified elsewhere, left thigh
+- M90.561 Osteonecrosis in diseases classified elsewhere, right lower leg
+- M90.562 Osteonecrosis in diseases classified elsewhere, left lower leg
+- M90.571 Osteonecrosis in diseases classified elsewhere, right ankle and foot

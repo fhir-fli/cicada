@@ -187,6 +187,28 @@ void main() {
       });
     });
 
+    // OpenEvidence 2026-12-14, chronic heart disease part 2: three codes it
+    // moved from no to yes.
+    group('OpenEvidence 2026-12-14', () {
+      test('pre-existing hypertensive heart disease in pregnancy is 016', () {
+        expect(_codes(_icd10, 'O10.319'), contains('016'));
+        expect(_codes(_icd10, 'O10.32'), contains('016'));
+      });
+
+      test('chronic passive congestion of liver is 016', () {
+        expect(_codes(_icd10, 'K76.1'), contains('016'));
+      });
+
+      // NLM's SNOMED CT map reaches no concept on E11.3211, so until
+      // 2026-12-14 the derivation never saw it. It is now a candidate on the
+      // review sheet beside E11.329 and counts only once reviewed yes.
+      // When OpenEvidence rules it yes, this becomes contains('014').
+      test('a code outside the NLM map does not count before review', () {
+        expect(_codes(_icd10, 'E11.3211'), isNot(contains('014')));
+        expect(_codes(_icd10, 'E11.9'), contains('014'));
+      });
+    });
+
     // OpenEvidence 2026-10-21 rulings on the broad-code rows that differ
     // from Claude's tentative answers.
     group('OpenEvidence 2026-10-21', () {

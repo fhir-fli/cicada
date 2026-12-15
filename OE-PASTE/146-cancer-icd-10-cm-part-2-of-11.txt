@@ -1,0 +1,58 @@
+Cancer (ICD-10-CM, part 2 of 11)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C72: C72.1 count
+- C72.21 Malignant neoplasm of right olfactory nerve
+- C72.22 Malignant neoplasm of left olfactory nerve
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C75: C75.0 C75.1 C75.2 count
+- C75.8 Malignant neoplasm with pluriglandular involvement, unspecified
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C7A: C7A.8 count
+- C7A.023 Malignant carcinoid tumor of the transverse colon
+- C7A.094 Malignant carcinoid tumor of the foregut, unspecified
+- C7A.095 Malignant carcinoid tumor of the midgut, unspecified
+- C7A.1 Malignant poorly differentiated neuroendocrine tumors
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C7B: C7B.8 count
+- C7B.00 Secondary carcinoid tumors, unspecified site
+- C7B.01 Secondary carcinoid tumors of distant lymph nodes
+- C7B.02 Secondary carcinoid tumors of liver
+- C7B.04 Secondary carcinoid tumors of peritoneum
+- C7B.09 Secondary carcinoid tumors of other sites
+- C7B.1 Secondary Merkel cell carcinoma
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C81.0: C81.00 C81.01 C81.02 count
+- C81.03 Nodular lymphocyte predominant Hodgkin lymphoma, intra-abdominal lymph nodes
+- C81.07 Nodular lymphocyte predominant Hodgkin lymphoma, spleen
+- C81.09 Nodular lymphocyte predominant Hodgkin lymphoma, extranodal and solid organ sites
+- C81.0A Nodular lymphocyte predominant Hodgkin lymphoma, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C81.1: C81.10 C81.11 C81.12 count
+- C81.19 Nodular sclerosis Hodgkin lymphoma, extranodal and solid organ sites
+- C81.1A Nodular sclerosis Hodgkin lymphoma, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C81.2: C81.20 C81.21 C81.22 count
+- C81.29 Mixed cellularity Hodgkin lymphoma, extranodal and solid organ sites
+- C81.2A Mixed cellularity Hodgkin lymphoma, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C81.3: C81.30 C81.31 C81.32 count
+- C81.39 Lymphocyte depleted Hodgkin lymphoma, extranodal and solid organ sites
+- C81.3A Lymphocyte depleted Hodgkin lymphoma, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C81.4: C81.40 C81.41 C81.42 count
+- C81.49 Lymphocyte-rich Hodgkin lymphoma, extranodal and solid organ sites
+- C81.4A Lymphocyte-rich Hodgkin lymphoma, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C81.7: C81.71 C81.72 C81.73 count
+- C81.70 Other Hodgkin lymphoma, unspecified site
+- C81.79 Other Hodgkin lymphoma, extranodal and solid organ sites
+- C81.7A Other Hodgkin lymphoma, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C81.9: C81.90 C81.91 C81.92 count
+- C81.9A Hodgkin lymphoma, unspecified, in remission
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under C82.0: C82.00 count
+- C82.01 Follicular lymphoma grade I, lymph nodes of head, face, and neck
+- C82.02 Follicular lymphoma grade I, intrathoracic lymph nodes

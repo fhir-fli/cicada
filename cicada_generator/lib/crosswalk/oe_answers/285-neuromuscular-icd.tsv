@@ -1,0 +1,89 @@
+observation	icd10cm	decision	decided by
+285	A48.0	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	A48.8	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	A49.8	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	C80.1	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	D15.0	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	D51.0	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	E03.9	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	E05.90	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	E66.9	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	E74.89	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	F02.818	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	G24.5	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	G24.8	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	G31.89	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	G50.9	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	G51.39	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	G51.4	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	G60.0	yes	OpenEvidence 2026-12-14: tentative answer held; hereditary motor and sensory neuropathy (Charcot-Marie-Tooth) is a peripheral nerve disorder
+285	G70.9	yes	OpenEvidence 2026-12-14: tentative answer held; myoneural (neuromuscular junction) disorder
+285	G71.00	yes	OpenEvidence 2026-12-14: tentative answer held; muscular dystrophy
+285	G90.9	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	H02.439	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	H35.52	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	H49.889	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	H49.9	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	H90.5	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	H91.90	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	I42.0	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	I42.2	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	I42.9	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	M62.81	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	M62.89	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	Q04.3	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	Q07.8	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	Q24.8	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	Q68.1	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	Q99.89	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	R06.89	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	R27.0	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	R47.1	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	R49.0	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	R49.8	no	OpenEvidence 2026-12-14: tentative answer held; the code names a disorder outside muscle, neuromuscular junction and peripheral nerve; the few neuromuscular concepts the National Library of Medicine maps here are rare subtypes
+285	T36.95XA	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T36.95XD	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T36.95XS	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T50.6X5A	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T50.6X5D	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T50.6X5S	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T50.905A	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T50.905D	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T50.905S	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T57.1X1A	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T57.1X1D	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T57.1X1S	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T61.774A	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T61.774D	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T61.774S	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T61.781A	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T61.781D	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T61.781S	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T65.94XA	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T65.94XD	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T65.94XS	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T79.6XXA	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T79.6XXD	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T79.6XXS	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T79.A19A	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T79.A19D	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T79.A19S	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T79.A21A	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T79.A21D	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T79.A21S	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T79.A22A	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T79.A22D	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T79.A22S	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T79.A29A	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T79.A29D	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T79.A29S	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T88.8XXA	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T88.8XXD	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	T88.8XXS	no	OpenEvidence 2026-12-14: tentative answer held; an acute poisoning, injury or adverse effect, not a chronic neuromuscular disorder
+285	G71.09	yes	OpenEvidence 2026-12-14: tentative answer held; muscular dystrophy
+285	G71.11	yes	OpenEvidence 2026-12-14: tentative answer held; myotonic dystrophy
+285	G71.19	yes	OpenEvidence 2026-12-14: tentative answer held; myotonic disorder of muscle
+285	G71.29	yes	OpenEvidence 2026-12-14: tentative answer held; congenital myopathy
+285	G71.8	yes	OpenEvidence 2026-12-14: tentative answer held; primary muscle disorder
+285	G71.9	yes	OpenEvidence 2026-12-14: tentative answer held; primary muscle disorder
+285	G72.3	yes	OpenEvidence 2026-12-14: tentative answer held; periodic paralysis, a channelopathy of muscle

@@ -46,6 +46,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import derive_icd10_observation_rows as derive_icd  # noqa: E402
 import umls_rxnorm  # noqa: E402
+from write_review_sheet import UNMAPPED  # noqa: E402
 
 CDSI_CS = 'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes'
 CDSI_VS = 'http://fhirfli.dev/fhir/ig/cicada/ValueSet/cdsi-observation-codes-vs'
@@ -203,12 +204,35 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
     broad, review_rows = derive_icd.policy_review(policy)
 
     # 2. ICD-10-CM, derived from NLM's map.
+    # Sheet rows that are there only as candidates outside NLM's map; a code the
+    # hand-typed file or an added_icd10cm ruling holds keeps that provenance.
+    unmapped_rows = {(r['observation'], r['icd10cm']) for r in csv.DictReader(
+        open(review_path, encoding='utf-8'), delimiter='\t')
+        if r['why it is here'].startswith(UNMAPPED)}
     for row in derive_icd.derive(snomed_only, meta, broad, review_rows):
         obs, icd = row['observation'], row['icd10cm']
         if obs in not_from:
             counts['skipped: observation not from a code'] += 1
             continue
         evidence = f"NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): {row['sources_in_observation']} of {row['nlm_sources']} SNOMED concepts mapped here are this observation"
+        if row['grade'] == 'unmapped':
+            # NLM's map never reaches the code; it sits beside codes that count
+            # (derive_icd10_observation_rows.unmapped_neighbours). Asserted only
+            # on a reviewed yes. A code the policy's added_icd10cm or the
+            # hand-typed file holds is left in `decisions` for the loop below.
+            # UNMAPPED is the sheet's 'why it is here' for these rows.
+            if (obs, icd) in decisions and (obs, icd) in unmapped_rows:
+                answer, _, who = decisions.pop((obs, icd))
+                if answer == 'yes':
+                    add('ICD10CM', icd, row['display'], obs, 'wider',
+                        f"ICD-10-CM hierarchy: under {row['review'].split(':')[0]}, beside codes "
+                        'the NLM map grades as this observation', f'reviewed: yes ({who})')
+                    counts['outside NLM map, reviewed yes'] += 1
+                else:
+                    counts['outside NLM map, reviewed no'] += 1
+            else:
+                counts['outside NLM map, undecided'] += 1
+            continue
         if row['grade'] == 'wider' and row['review']:
             # Reached only through a broad CDC code (policy broad_codes) or
             # listed in review_rows: asserted only on a reviewed yes.

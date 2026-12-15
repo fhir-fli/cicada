@@ -1,0 +1,48 @@
+T-lymphocyte [cell-mediated and humoral] - Complete defects (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "T-lymphocyte [cell-mediated and humoral] - Complete defects" (CDSi observation 147) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under D81: D81.0 D81.1 D81.2 count
+- D81.39 Other adenosine deaminase deficiency
+- D81.82 Activated Phosphoinositide 3-kinase Delta Syndrome [APDS]
+
+
+========
+
+T-lymphocyte [cell-mediated and humoral] - Partial defects (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "T-lymphocyte [cell-mediated and humoral] - Partial defects" (CDSi observation 148) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under D82: D82.0 count
+- D82.2 Immunodeficiency with short-limbed stature
+
+
+========
+
+Chronic kidney disease (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic kidney disease" (CDSi observation 161) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under E09.2: E09.22 count
+- E09.21 Drug or chemical induced diabetes mellitus with diabetic nephropathy
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under N14: N14.0 count
+- N14.11 Contrast-induced nephropathy
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under Z52: Z52.4 count
+- Z52.001 Unspecified donor, stem cells
+- Z52.008 Unspecified donor, other blood
+- Z52.011 Autologous donor, stem cells
+- Z52.018 Autologous donor, other blood
+- Z52.090 Other blood donor, whole blood
+- Z52.091 Other blood donor, stem cells
+- Z52.098 Other blood donor, other blood
+- Z52.19 Skin donor, other
+- Z52.21 Bone donor, autologous
+- Z52.29 Bone donor, other
+- Z52.3 Bone marrow donor
+- Z52.810 Egg (Oocyte) donor under age 35, anonymous recipient
+- Z52.811 Egg (Oocyte) donor under age 35, designated recipient
+- Z52.812 Egg (Oocyte) donor age 35 and over, anonymous recipient
+- Z52.813 Egg (Oocyte) donor age 35 and over, designated recipient
+- Z52.89 Donor of other specified organs or tissues

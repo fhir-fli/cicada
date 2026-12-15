@@ -15,6 +15,9 @@ observation. The rest need a person. Three kinds go on the sheet:
   * 'wider' rows reached only through a CDC code broader than the observation,
     or listed one by one, in observation_map_policy.json (broad_codes,
     review_rows; added 2026-10-21);
+  * billable codes NLM's map never reaches that sit under the parent of a code
+    that counts (derive_icd10_observation_rows.unmapped_neighbours; added
+    2026-12-14), with a tentative yes marked unsure, to go to OpenEvidence;
   * rows NLM's map never reaches, added by a ruling in
     observation_map_policy.json (added_icd10cm), written already decided
     'yes' with the ruling as 'decided by'.
@@ -55,6 +58,7 @@ HAND = 'hand-typed 2026-02-06 file; NLM map does not confirm it'
 ADDED = 'added by a ruling (observation_map_policy.json added_icd10cm); NLM map does not reach it'
 # write_oe_code_questions.py sends every row with this reason to OpenEvidence.
 BROAD = 'NLM map: every SNOMED concept mapped here is this observation, but '
+UNMAPPED = 'NLM map reaches no SNOMED concept here; it sits beside codes that count, under '
 
 
 def main(schedule_path, meta, policy_path, sheet_path):
@@ -72,7 +76,7 @@ def main(schedule_path, meta, policy_path, sheet_path):
             previous[(row['observation'], row['icd10cm'])] = {k: row.get(k, '') or '' for k in CARRIED}
 
     broad, review_rows = derive_icd.policy_review(policy)
-    rows, wider = {}, set()
+    rows, wider, unmapped = {}, set(), {}
     for d in derive_icd.derive(observations, meta, broad, review_rows):
         key = (d['observation'], d['icd10cm'])
         if d['grade'] == 'wider' and d['review'] and d['observation'] not in not_from:
@@ -81,10 +85,17 @@ def main(schedule_path, meta, policy_path, sheet_path):
                          BROAD + d['review']]
         elif d['grade'] == 'wider':
             wider.add(key)
+        elif d['grade'] == 'unmapped':
+            if d['observation'] not in not_from:
+                unmapped[key] = (d['display'], d['review'])
         elif d['observation'] not in not_from:
             why = PARTIAL if d['sources_in_observation'] * 2 >= d['nlm_sources'] else MINORITY
             rows[key] = [d['observation'], titles.get(d['observation'], ''), d['icd10cm'], d['display'],
                          str(d['nlm_sources']), str(d['sources_in_observation']), d['example_outside'], why]
+
+    # A candidate the hand-typed file or a ruling already holds stays that row.
+    for key, (display, beside) in unmapped.items():
+        rows[key] = [key[0], titles.get(key[0], ''), key[1], display, '0', '0', '', UNMAPPED + beside]
 
     cm_codes = umls_snomed.icd10cm_codes(meta)
     old = json.loads(subprocess.run(['git', 'show', OLD_CROSSWALK], capture_output=True, text=True,
@@ -94,8 +105,9 @@ def main(schedule_path, meta, policy_path, sheet_path):
             continue
         for e in systems.get('ICD10CM', []):
             key = (obs, e['code'])
-            if key in wider or key in rows:
+            if key in wider or (key in rows and key not in unmapped):
                 continue
+            unmapped.pop(key, None)
             why = HAND + (' (observation is never taken from a code)' if obs in not_from else '')
             if e['code'] not in cm_codes:
                 why += ' (not an ICD-10-CM code in this release)'
@@ -111,8 +123,9 @@ def main(schedule_path, meta, policy_path, sheet_path):
         key = (obs, icd)
         if icd not in cm_codes:
             raise SystemExit(f'added_icd10cm {k}: not an ICD-10-CM code in this release')
-        if key in wider or key in rows:
+        if key in wider or (key in rows and key not in unmapped):
             raise SystemExit(f'added_icd10cm {k}: already derived; decide it on the sheet instead')
+        unmapped.pop(key, None)
         rows[key] = [obs, titles.get(obs, ''), icd, cm_codes[icd], '', '', '', ADDED]
         added[key] = source
 
@@ -123,6 +136,11 @@ def main(schedule_path, meta, policy_path, sheet_path):
             kept = previous.get(key, {})
             if key in added:
                 kept = {'decision (yes/no)': 'yes', 'decided by': added[key]}
+            elif key in unmapped and not kept.get('proposed (Claude)'):
+                # Claude's tentative answer for OpenEvidence; not a decision.
+                kept = {**kept, 'proposed (Claude)': 'yes', 'unsure': 'unsure',
+                        'why proposed': 'not in the SNOMED CT map, so never reviewed; '
+                                        'codes beside it under ' + unmapped[key][1] + ' count'}
             w.writerow([kept.get('decision (yes/no)', '')] + rows[key] +
                        [kept.get(k, '') for k in CARRIED[1:]])
             f.flush()

@@ -305,6 +305,20 @@ test cases send CDSi observation codes directly and never reach this path**;
   by" does not start with OpenEvidence, and packs short questions into one paste (114 files,
   each question keeping its heading). `apply_oe_answers.py` takes either sheet and overwrites
   a Claude-only decision, never an OpenEvidence one.
+- 2026-12-14 (Grey "your plan sounds ok"): NLM's SNOMED map reaches 38,041 of 74,719 billable
+  ICD-10-CM codes, so 301 of 432 diabetes codes (E11.3211, E13.22, ...) reached nothing.
+  `derive_icd10_observation_rows.unmapped_neighbours` now puts every billable code NLM never
+  reaches that sits under the parent of a code graded 'wider' (not through a broad code) on the
+  sheet as a candidate ("why it is here" starts "NLM map reaches no SNOMED concept here"),
+  tentative yes, unsure; it counts only on a yes. 1,450 rows on 2026-12-14; E11.A is not one
+  (NLM maps it to a non-diabetes concept), asked in the policy question instead.
+- OE-PASTE file names are stable (2026-12-14, Grey keeps several OpenEvidence windows open):
+  `write_oe_code_questions.py` never rewrites or renumbers a file; codes any earlier file asked
+  (on disk, or its last committed copy) are not asked again, and new codes get new numbers.
+  The index keeps a deleted file listed "(pasted; answers not yet applied)" until its rows are
+  answered. When OpenEvidence says every tentative answer in some files held,
+  `tool/oe_held_answers.py` writes the answer file from the sheet (with `--override` for a
+  corrected reason) and prints yes/no counts per file to check against OpenEvidence's counts.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,

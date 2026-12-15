@@ -1,0 +1,47 @@
+Dementia (ICD-10-CM, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Dementia" (CDSi observation 202) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under F18.9: F18.97 count
+- F18.99 Inhalant use, unspecified with unspecified inhalant-induced disorder
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under F19.9: F19.97 count
+- F19.920 Other psychoactive substance use, unspecified with intoxication, uncomplicated
+- F19.922 Other psychoactive substance use, unspecified with intoxication with perceptual disturbance
+- F19.929 Other psychoactive substance use, unspecified with intoxication, unspecified
+- F19.930 Other psychoactive substance use, unspecified with withdrawal, uncomplicated
+- F19.931 Other psychoactive substance use, unspecified with withdrawal delirium
+- F19.932 Other psychoactive substance use, unspecified with withdrawal with perceptual disturbance
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under G31.8: G31.83 count
+- G31.80 Leukodystrophy, unspecified
+- G31.87 Primary progressive apraxia of speech
+
+
+========
+
+Obesity (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Obesity" (CDSi observation 204) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under E66: E66.1 E66.2 count
+- E66.09 Other obesity due to excess calories
+- E66.811 Obesity, class 1
+- E66.812 Obesity, class 2
+- E66.813 Obesity, class 3
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under M79: M79.4 count
+- M79.11 Myalgia of mastication muscle
+- M79.12 Myalgia of auxiliary muscles, head and neck
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under O99.21: O99.210 O99.214 count
+- O99.211 Obesity complicating pregnancy, first trimester
+- O99.212 Obesity complicating pregnancy, second trimester
+- O99.213 Obesity complicating pregnancy, third trimester
+- O99.215 Obesity complicating the puerperium
+
+Tentative yes; doubt: not in the SNOMED CT map, so never reviewed; codes beside it under Z68.4: Z68.41 count
+- Z68.42 Body mass index [BMI] 45.0-49.9, adult
+- Z68.43 Body mass index [BMI] 50.0-59.9, adult
+- Z68.44 Body mass index [BMI] 60.0-69.9, adult
+- Z68.45 Body mass index [BMI] 70 or greater, adult
