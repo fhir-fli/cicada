@@ -17373,6 +17373,18 @@
      ]
     },
     {
+     "code": "A51.44",
+     "display": "Secondary syphilitic nephritis",
+     "target": [
+      {
+       "code": "039",
+       "display": "Receives treatment for STD",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under A51, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under A51: A51.0 A51.1 A51.2 count)"
+      }
+     ]
+    },
+    {
      "code": "A51.45",
      "display": "Secondary syphilitic hepatitis",
      "target": [
@@ -17559,6 +17571,18 @@
      ]
     },
     {
+     "code": "A52.10",
+     "display": "Symptomatic neurosyphilis, unspecified",
+     "target": [
+      {
+       "code": "039",
+       "display": "Receives treatment for STD",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under A52, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under A52: A52.2 A52.3 A52.8 count)"
+      }
+     ]
+    },
+    {
      "code": "A52.11",
      "display": "Tabes dorsalis",
      "target": [
@@ -17567,6 +17591,18 @@
        "display": "Receives treatment for STD",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 4 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-14: tentative answer held; syphilis)"
+      }
+     ]
+    },
+    {
+     "code": "A52.12",
+     "display": "Other cerebrospinal syphilis",
+     "target": [
+      {
+       "code": "039",
+       "display": "Receives treatment for STD",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under A52, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under A52: A52.2 A52.3 A52.8 count)"
       }
      ]
     },
@@ -51285,6 +51321,42 @@
      ]
     },
     {
+     "code": "O98.111",
+     "display": "Syphilis complicating pregnancy, first trimester",
+     "target": [
+      {
+       "code": "039",
+       "display": "Receives treatment for STD",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O98.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.1: O98.12 O98.13 count)"
+      }
+     ]
+    },
+    {
+     "code": "O98.112",
+     "display": "Syphilis complicating pregnancy, second trimester",
+     "target": [
+      {
+       "code": "039",
+       "display": "Receives treatment for STD",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O98.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.1: O98.12 O98.13 count)"
+      }
+     ]
+    },
+    {
+     "code": "O98.113",
+     "display": "Syphilis complicating pregnancy, third trimester",
+     "target": [
+      {
+       "code": "039",
+       "display": "Receives treatment for STD",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O98.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.1: O98.12 O98.13 count)"
+      }
+     ]
+    },
+    {
      "code": "O98.119",
      "display": "Syphilis complicating pregnancy, unspecified trimester",
      "target": [
@@ -51317,6 +51389,42 @@
        "display": "Receives treatment for STD",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "O98.211",
+     "display": "Gonorrhea complicating pregnancy, first trimester",
+     "target": [
+      {
+       "code": "039",
+       "display": "Receives treatment for STD",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O98.2, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.2: O98.22 O98.23 count)"
+      }
+     ]
+    },
+    {
+     "code": "O98.212",
+     "display": "Gonorrhea complicating pregnancy, second trimester",
+     "target": [
+      {
+       "code": "039",
+       "display": "Receives treatment for STD",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O98.2, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.2: O98.22 O98.23 count)"
+      }
+     ]
+    },
+    {
+     "code": "O98.213",
+     "display": "Gonorrhea complicating pregnancy, third trimester",
+     "target": [
+      {
+       "code": "039",
+       "display": "Receives treatment for STD",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O98.2, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.2: O98.22 O98.23 count)"
       }
      ]
     },
@@ -51357,6 +51465,42 @@
      ]
     },
     {
+     "code": "O98.311",
+     "display": "Other infections with a predominantly sexual mode of transmission complicating pregnancy, first trimester",
+     "target": [
+      {
+       "code": "039",
+       "display": "Receives treatment for STD",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O98.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.3: O98.32 O98.33 count)"
+      }
+     ]
+    },
+    {
+     "code": "O98.312",
+     "display": "Other infections with a predominantly sexual mode of transmission complicating pregnancy, second trimester",
+     "target": [
+      {
+       "code": "039",
+       "display": "Receives treatment for STD",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O98.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.3: O98.32 O98.33 count)"
+      }
+     ]
+    },
+    {
+     "code": "O98.313",
+     "display": "Other infections with a predominantly sexual mode of transmission complicating pregnancy, third trimester",
+     "target": [
+      {
+       "code": "039",
+       "display": "Receives treatment for STD",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O98.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.3: O98.32 O98.33 count)"
+      }
+     ]
+    },
+    {
      "code": "O98.319",
      "display": "Other infections with a predominantly sexual mode of transmission complicating pregnancy, unspecified trimester",
      "target": [
@@ -51393,6 +51537,42 @@
      ]
     },
     {
+     "code": "O98.711",
+     "display": "Human immunodeficiency virus [HIV] disease complicating pregnancy, first trimester",
+     "target": [
+      {
+       "code": "039",
+       "display": "Receives treatment for STD",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O98.7, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.7: O98.72 count)"
+      }
+     ]
+    },
+    {
+     "code": "O98.712",
+     "display": "Human immunodeficiency virus [HIV] disease complicating pregnancy, second trimester",
+     "target": [
+      {
+       "code": "039",
+       "display": "Receives treatment for STD",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O98.7, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.7: O98.72 count)"
+      }
+     ]
+    },
+    {
+     "code": "O98.713",
+     "display": "Human immunodeficiency virus [HIV] disease complicating pregnancy, third trimester",
+     "target": [
+      {
+       "code": "039",
+       "display": "Receives treatment for STD",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O98.7, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.7: O98.72 count)"
+      }
+     ]
+    },
+    {
      "code": "O98.719",
      "display": "Human immunodeficiency virus [HIV] disease complicating pregnancy, unspecified trimester",
      "target": [
@@ -51425,6 +51605,18 @@
        "display": "HIV Infection",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "O98.73",
+     "display": "Human immunodeficiency virus [HIV] disease complicating the puerperium",
+     "target": [
+      {
+       "code": "039",
+       "display": "Receives treatment for STD",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O98.7, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.7: O98.72 count)"
       }
      ]
     },

@@ -1,4 +1,4 @@
-# 123 QUESTIONS OPEN (123 kept from earlier builds; new in this build: 0 ICD-10-CM codes in 0 pastes, 0 SNOMED CT codes in 0 pastes, plus 0 policy questions)
+# 116 QUESTIONS OPEN (116 kept from earlier builds; new in this build: 0 ICD-10-CM codes in 0 pastes, 0 SNOMED CT codes in 0 pastes, plus 0 policy questions)
 
 Each question is one file in OE-PASTE/, at most 4000 characters: open it, select all, paste it into OpenEvidence. Delete the file once its answers are applied.
 
@@ -64,9 +64,6 @@ Each question is one file in OE-PASTE/, at most 4000 characters: open it, select
 - [110-immunoglobulin-deficiency-icd-10-cm-early-component-complement-inhibitor-use-icd.txt](OE-PASTE/110-immunoglobulin-deficiency-icd-10-cm-early-component-complement-inhibitor-use-icd.txt) Immunoglobulin deficiency (ICD-10-CM), 2800 characters
 - [111-hemoglobinopathy-disorder-icd-10-cm.txt](OE-PASTE/111-hemoglobinopathy-disorder-icd-10-cm.txt) Hemoglobinopathy disorder (ICD-10-CM), 3682 characters
 - [112-born-preterm-at-less-than-32-weeks-0-days-gestation-icd-10-cm.txt](OE-PASTE/112-born-preterm-at-less-than-32-weeks-0-days-gestation-icd-10-cm.txt) Born preterm, at less than 32 weeks, 0 days gestation (ICD-10-CM), 769 characters
-- [115-pregnant-icd-10-cm-part-1-of-3.txt](OE-PASTE/115-pregnant-icd-10-cm-part-1-of-3.txt) Pregnant (ICD-10-CM, part 1 of 3), 3843 characters
-- [116-pregnant-icd-10-cm-part-2-of-3.txt](OE-PASTE/116-pregnant-icd-10-cm-part-2-of-3.txt) Pregnant (ICD-10-CM, part 2 of 3), 3784 characters
-- [117-pregnant-icd-10-cm-part-3-of-3.txt](OE-PASTE/117-pregnant-icd-10-cm-part-3-of-3.txt) Pregnant (ICD-10-CM, part 3 of 3), 2519 characters
 - [118-cerebrospinal-fluid-leaks-icd-10-cm-severe-combined-immunodeficiency-scid-icd-10.txt](OE-PASTE/118-cerebrospinal-fluid-leaks-icd-10-cm-severe-combined-immunodeficiency-scid-icd-10.txt) Cerebrospinal fluid leaks (ICD-10-CM), 2390 characters
 - [119-diabetes-icd-10-cm-part-1-of-13.txt](OE-PASTE/119-diabetes-icd-10-cm-part-1-of-13.txt) Diabetes (ICD-10-CM, part 1 of 13), 3806 characters
 - [120-diabetes-icd-10-cm-part-2-of-13.txt](OE-PASTE/120-diabetes-icd-10-cm-part-2-of-13.txt) Diabetes (ICD-10-CM, part 2 of 13), 3823 characters
@@ -81,11 +78,7 @@ Each question is one file in OE-PASTE/, at most 4000 characters: open it, select
 - [129-diabetes-icd-10-cm-part-11-of-13.txt](OE-PASTE/129-diabetes-icd-10-cm-part-11-of-13.txt) Diabetes (ICD-10-CM, part 11 of 13), 3872 characters
 - [130-diabetes-icd-10-cm-part-12-of-13.txt](OE-PASTE/130-diabetes-icd-10-cm-part-12-of-13.txt) Diabetes (ICD-10-CM, part 12 of 13), 3844 characters
 - [131-diabetes-icd-10-cm-part-13-of-13-chronic-liver-disease-icd-10-cm.txt](OE-PASTE/131-diabetes-icd-10-cm-part-13-of-13-chronic-liver-disease-icd-10-cm.txt) Diabetes (ICD-10-CM, part 13 of 13), 3286 characters
-- [132-chronic-heart-disease-icd-10-cm-part-1-of-2.txt](OE-PASTE/132-chronic-heart-disease-icd-10-cm-part-1-of-2.txt) Chronic heart disease (ICD-10-CM, part 1 of 2), 3992 characters
-- [133-chronic-heart-disease-icd-10-cm-part-2-of-2-chronic-lung-disease-icd-10-cm-healt.txt](OE-PASTE/133-chronic-heart-disease-icd-10-cm-part-2-of-2-chronic-lung-disease-icd-10-cm-healt.txt) Chronic heart disease (ICD-10-CM, part 2 of 2), 2459 characters
 - [134-asthma-icd-10-cm-tuberculosis-icd-10-cm.txt](OE-PASTE/134-asthma-icd-10-cm-tuberculosis-icd-10-cm.txt) Asthma (ICD-10-CM), 3410 characters
-- [135-receives-treatment-for-std-icd-10-cm-part-1-of-2.txt](OE-PASTE/135-receives-treatment-for-std-icd-10-cm-part-1-of-2.txt) Receives treatment for STD (ICD-10-CM, part 1 of 2), 3879 characters
-- [136-receives-treatment-for-std-icd-10-cm-part-2-of-2.txt](OE-PASTE/136-receives-treatment-for-std-icd-10-cm-part-2-of-2.txt) Receives treatment for STD (ICD-10-CM, part 2 of 2), 2391 characters
 - [137-alcoholism-icd-10-cm-intimate-exposure-to-a-documented-s-typhi-carrier-icd-10-cm.txt](OE-PASTE/137-alcoholism-icd-10-cm-intimate-exposure-to-a-documented-s-typhi-carrier-icd-10-cm.txt) Alcoholism (ICD-10-CM), 3563 characters
 - [138-progressive-neurologic-disorder-icd-10-cm-allergic-reaction-to-egg-protein-icd-1.txt](OE-PASTE/138-progressive-neurologic-disorder-icd-10-cm-allergic-reaction-to-egg-protein-icd-1.txt) Progressive neurologic disorder (ICD-10-CM), 3881 characters
 - [139-t-lymphocyte-cell-mediated-and-humoral-complete-defects-icd-10-cm-t-lymphocyte-c.txt](OE-PASTE/139-t-lymphocyte-cell-mediated-and-humoral-complete-defects-icd-10-cm-t-lymphocyte-c.txt) T-lymphocyte [cell-mediated and humoral] - Complete defects (ICD-10-CM), 3305 characters
