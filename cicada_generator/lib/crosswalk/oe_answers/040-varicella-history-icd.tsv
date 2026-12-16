@@ -1,0 +1,29 @@
+observation	icd10cm	decision	decided by
+024	A49.9	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	B00.2	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	B01.89	yes	OpenEvidence 2026-12-16: tentative answer held; varicella
+024	B01.9	yes	OpenEvidence 2026-12-16: tentative answer held; varicella
+024	B02.21	no	OpenEvidence 2026-12-16: tentative answer held; zoster is "Healthcare provider verified history or diagnosis of Herpes Zoster"; CDC keeps it separate
+024	B02.22	no	OpenEvidence 2026-12-16: tentative answer held; zoster is "Healthcare provider verified history or diagnosis of Herpes Zoster"; CDC keeps it separate
+024	B02.29	no	OpenEvidence 2026-12-16: tentative answer held; zoster is "Healthcare provider verified history or diagnosis of Herpes Zoster"; CDC keeps it separate
+024	B02.32	no	OpenEvidence 2026-12-16: tentative answer held; zoster is "Healthcare provider verified history or diagnosis of Herpes Zoster"; CDC keeps it separate
+024	B02.33	no	OpenEvidence 2026-12-16: tentative answer held; zoster is "Healthcare provider verified history or diagnosis of Herpes Zoster"; CDC keeps it separate
+024	B02.39	no	OpenEvidence 2026-12-16: tentative answer held; zoster is "Healthcare provider verified history or diagnosis of Herpes Zoster"; CDC keeps it separate
+024	B02.8	no	OpenEvidence 2026-12-16: tentative answer held; zoster is "Healthcare provider verified history or diagnosis of Herpes Zoster"; CDC keeps it separate
+024	B08.8	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	B20	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	B94.8	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	G12.20	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	G37.3	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	G52.1	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	G71.8	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	H01.9	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	H04.009	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	H17.9	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	H35.729	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	J12.89	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	L29.9	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	L90.5	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	P35.8	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	R04.89	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+024	R27.0	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
