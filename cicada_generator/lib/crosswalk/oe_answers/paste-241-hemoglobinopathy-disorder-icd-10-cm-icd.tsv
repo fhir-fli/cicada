@@ -1,0 +1,57 @@
+observation	icd10cm	decision	decided by
+279	D56.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D56.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D56.2	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D56.3	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: thalassemia minor is the carrier state, not disease
+279	D56.4	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: hereditary persistence of fetal hemoglobin is a benign variant
+279	D56.5	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D56.8	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D56.9	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D57.00	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D57.01	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D57.02	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D57.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D57.20	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D57.211	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D57.212	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D57.219	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D57.40	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D57.411	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D57.412	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D57.419	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D57.80	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D57.819	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D58.2	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	D74.0	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: methemoglobinemia: mostly acquired; congenital form mixes enzyme defects; no splenic dysfunction
+279	D74.8	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: methemoglobinemia: mostly acquired; congenital form mixes enzyme defects; no splenic dysfunction
+279	D74.9	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: methemoglobinemia: mostly acquired; congenital form mixes enzyme defects; no splenic dysfunction
+279	H36.811	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	H36.812	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	H36.813	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	H36.819	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	H36.821	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	H36.822	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	H36.823	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+279	M90.519	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: osteonecrosis in diseases classified elsewhere is not specific; the underlying code decides
+279	M90.529	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: osteonecrosis in diseases classified elsewhere is not specific; the underlying code decides
+279	M90.539	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: osteonecrosis in diseases classified elsewhere is not specific; the underlying code decides
+279	M90.549	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: osteonecrosis in diseases classified elsewhere is not specific; the underlying code decides
+279	M90.559	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: osteonecrosis in diseases classified elsewhere is not specific; the underlying code decides
+279	M90.569	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: osteonecrosis in diseases classified elsewhere is not specific; the underlying code decides
+279	M90.579	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: osteonecrosis in diseases classified elsewhere is not specific; the underlying code decides
+279	N48.32	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: priapism due to a disease classified elsewhere is not specific; the underlying code decides
+279	T58.01XA	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carbon monoxide poisoning is an event, not a hemoglobin disorder
+279	T58.01XD	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carbon monoxide poisoning is an event, not a hemoglobin disorder
+279	T58.01XS	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carbon monoxide poisoning is an event, not a hemoglobin disorder
+279	T58.02XA	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carbon monoxide poisoning is an event, not a hemoglobin disorder
+279	T58.02XD	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carbon monoxide poisoning is an event, not a hemoglobin disorder
+279	T58.02XS	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carbon monoxide poisoning is an event, not a hemoglobin disorder
+279	T58.2X1A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carbon monoxide poisoning is an event, not a hemoglobin disorder
+279	T58.2X1D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carbon monoxide poisoning is an event, not a hemoglobin disorder
+279	T58.2X1S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carbon monoxide poisoning is an event, not a hemoglobin disorder
+279	T58.2X2A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carbon monoxide poisoning is an event, not a hemoglobin disorder
+279	T58.2X2D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carbon monoxide poisoning is an event, not a hemoglobin disorder
+279	T58.2X2S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carbon monoxide poisoning is an event, not a hemoglobin disorder
+279	T58.8X1A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carbon monoxide poisoning is an event, not a hemoglobin disorder
+279	T58.8X1D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carbon monoxide poisoning is an event, not a hemoglobin disorder
+279	T58.8X1S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carbon monoxide poisoning is an event, not a hemoglobin disorder

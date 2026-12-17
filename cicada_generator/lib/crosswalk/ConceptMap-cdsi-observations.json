@@ -16839,18 +16839,6 @@
      ]
     },
     {
-     "code": "A48.52",
-     "display": "Wound botulism",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
      "code": "A50.45",
      "display": "Juvenile general paresis",
      "target": [
@@ -34036,13 +34024,13 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 15 of 15 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 15 of 15 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 15 of 15 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 15 of 15 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34060,13 +34048,13 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 18 of 18 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 18 of 18 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 18 of 18 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 18 of 18 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34084,43 +34072,13 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 11 of 11 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 11 of 11 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 11 of 11 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "D56.3",
-     "display": "Thalassemia minor",
-     "target": [
-      {
-       "code": "258",
-       "display": "Chronic hematologic disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 7 of 7 SNOMED concepts mapped here are this observation. every one is"
-      },
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 7 of 7 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "D56.4",
-     "display": "Hereditary persistence of fetal hemoglobin [HPFH]",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 12 of 12 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 11 of 11 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34138,13 +34096,13 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34168,7 +34126,7 @@
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 14 of 14 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 14 of 14 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34186,13 +34144,13 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34216,7 +34174,7 @@
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34228,7 +34186,7 @@
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34240,19 +34198,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34336,19 +34294,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 25 of 25 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 25 of 25 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 25 of 25 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 25 of 25 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 25 of 25 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 25 of 25 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34360,19 +34318,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34384,19 +34342,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34408,19 +34366,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34504,19 +34462,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34534,19 +34492,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34564,19 +34522,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34594,19 +34552,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -34714,19 +34672,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -35074,19 +35032,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -35218,19 +35176,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -35272,7 +35230,7 @@
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 34 of 34 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 34 of 34 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -35321,54 +35279,6 @@
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 9 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: persistent primary blood or marrow disorder (Red Book: chronic is 3 months or more))"
-      }
-     ]
-    },
-    {
-     "code": "D59.30",
-     "display": "Hemolytic-uremic syndrome, unspecified",
-     "target": [
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "D59.31",
-     "display": "Infection-associated hemolytic-uremic syndrome",
-     "target": [
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "D59.32",
-     "display": "Hereditary hemolytic-uremic syndrome",
-     "target": [
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "D59.39",
-     "display": "Other hemolytic-uremic syndrome",
-     "target": [
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -35711,36 +35621,6 @@
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 7 of 7 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-10-21: chronic non-malignant blood disorders (hemoglobinopathies, chronic hemolytic anemia, marrow failure, chronic cytopenia) count; infections, lymph node, spleen, tonsil and bone disease do not)"
-      },
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 7 of 7 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "D74.8",
-     "display": "Other methemoglobinemias",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 8 of 8 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "D74.9",
-     "display": "Methemoglobinemia, unspecified",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -37414,7 +37294,7 @@
        "code": "256",
        "display": "Diabetes mellitus complicated by chronic kidney disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -37432,7 +37312,7 @@
        "code": "256",
        "display": "Diabetes mellitus complicated by chronic kidney disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38158,7 +38038,7 @@
        "code": "263",
        "display": "Diabetes mellitus complicated by neuropathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38176,7 +38056,7 @@
        "code": "263",
        "display": "Diabetes mellitus complicated by neuropathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38452,7 +38332,7 @@
        "code": "256",
        "display": "Diabetes mellitus complicated by chronic kidney disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38482,7 +38362,7 @@
        "code": "256",
        "display": "Diabetes mellitus complicated by chronic kidney disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 17 of 17 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 17 of 17 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38500,7 +38380,7 @@
        "code": "256",
        "display": "Diabetes mellitus complicated by chronic kidney disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38518,7 +38398,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38536,7 +38416,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38602,7 +38482,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38620,7 +38500,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38638,7 +38518,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38656,7 +38536,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38722,7 +38602,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38740,7 +38620,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38758,7 +38638,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38776,7 +38656,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38842,7 +38722,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38860,7 +38740,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38878,7 +38758,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -38896,7 +38776,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39154,7 +39034,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39172,7 +39052,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39190,7 +39070,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39208,7 +39088,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39316,7 +39196,7 @@
        "code": "263",
        "display": "Diabetes mellitus complicated by neuropathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39334,7 +39214,7 @@
        "code": "263",
        "display": "Diabetes mellitus complicated by neuropathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39352,7 +39232,7 @@
        "code": "263",
        "display": "Diabetes mellitus complicated by neuropathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39370,13 +39250,7 @@
        "code": "263",
        "display": "Diabetes mellitus complicated by neuropathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      },
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39448,7 +39322,7 @@
        "code": "263",
        "display": "Diabetes mellitus complicated by neuropathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39712,7 +39586,7 @@
        "code": "256",
        "display": "Diabetes mellitus complicated by chronic kidney disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 17 of 17 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 17 of 17 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39730,7 +39604,7 @@
        "code": "256",
        "display": "Diabetes mellitus complicated by chronic kidney disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39832,7 +39706,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39850,7 +39724,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39868,7 +39742,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39886,7 +39760,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39952,7 +39826,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39970,7 +39844,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -39988,7 +39862,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40006,7 +39880,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40078,7 +39952,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40096,7 +39970,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40114,7 +39988,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40132,7 +40006,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40150,7 +40024,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40222,7 +40096,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40294,7 +40168,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40366,7 +40240,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40438,7 +40312,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40492,7 +40366,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40510,7 +40384,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40528,7 +40402,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40546,7 +40420,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40564,7 +40438,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40582,7 +40456,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 16 of 16 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 16 of 16 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40690,7 +40564,7 @@
        "code": "263",
        "display": "Diabetes mellitus complicated by neuropathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40708,7 +40582,7 @@
        "code": "263",
        "display": "Diabetes mellitus complicated by neuropathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 13 of 13 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 13 of 13 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40726,7 +40600,7 @@
        "code": "263",
        "display": "Diabetes mellitus complicated by neuropathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40744,13 +40618,7 @@
        "code": "263",
        "display": "Diabetes mellitus complicated by neuropathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
-      },
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -40828,7 +40696,7 @@
        "code": "263",
        "display": "Diabetes mellitus complicated by neuropathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -41068,7 +40936,7 @@
        "code": "256",
        "display": "Diabetes mellitus complicated by chronic kidney disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -41140,7 +41008,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -41356,7 +41224,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -41866,7 +41734,7 @@
        "code": "263",
        "display": "Diabetes mellitus complicated by neuropathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -44067,54 +43935,6 @@
      ]
     },
     {
-     "code": "G51.31",
-     "display": "Clonic hemifacial spasm, right",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "G51.32",
-     "display": "Clonic hemifacial spasm, left",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "G51.33",
-     "display": "Clonic hemifacial spasm, bilateral",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "G54.5",
-     "display": "Neuralgic amyotrophy",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
      "code": "G60.0",
      "display": "Hereditary motor and sensory neuropathy",
      "target": [
@@ -44158,7 +43978,7 @@
        "code": "285",
        "display": "Neuromuscular disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 19 of 19 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 19 of 19 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -44170,19 +43990,7 @@
        "code": "285",
        "display": "Neuromuscular disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "G70.1",
-     "display": "Toxic myoneural disorders",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -44194,7 +44002,7 @@
        "code": "285",
        "display": "Neuromuscular disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 8 of 8 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 8 of 8 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -44206,7 +44014,7 @@
        "code": "285",
        "display": "Neuromuscular disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -44230,7 +44038,7 @@
        "code": "285",
        "display": "Neuromuscular disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -44464,7 +44272,7 @@
        "code": "285",
        "display": "Neuromuscular disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -44548,7 +44356,7 @@
        "code": "285",
        "display": "Neuromuscular disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -44560,7 +44368,7 @@
        "code": "285",
        "display": "Neuromuscular disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -44745,18 +44553,6 @@
      ]
     },
     {
-     "code": "H35.23",
-     "display": "Other non-diabetic proliferative retinopathy, bilateral",
-     "target": [
-      {
-       "code": "264",
-       "display": "Diabetes mellitus complicated by retinopathy",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
      "code": "H36.811",
      "display": "Nonproliferative sickle-cell retinopathy, right eye",
      "target": [
@@ -44764,19 +44560,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -44788,19 +44584,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -44812,19 +44608,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -44836,19 +44632,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -44860,19 +44656,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -44884,19 +44680,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -44908,19 +44704,19 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "279",
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -44945,78 +44741,6 @@
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under H36.82, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under H36.82: H36.821 H36.822 H36.823 count)"
-      }
-     ]
-    },
-    {
-     "code": "H49.32",
-     "display": "Total (external) ophthalmoplegia, left eye",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "H49.33",
-     "display": "Total (external) ophthalmoplegia, bilateral",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "H49.42",
-     "display": "Progressive external ophthalmoplegia, left eye",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "H49.43",
-     "display": "Progressive external ophthalmoplegia, bilateral",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "H49.882",
-     "display": "Other paralytic strabismus, left eye",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "H49.883",
-     "display": "Other paralytic strabismus, bilateral",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -46786,7 +46510,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -46804,7 +46528,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 10 of 10 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 10 of 10 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -46822,7 +46546,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 13 of 13 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 13 of 13 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -46846,7 +46570,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -46870,7 +46594,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 7 of 7 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 7 of 7 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -46888,7 +46612,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -46906,7 +46630,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 30 of 30 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 30 of 30 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -46930,7 +46654,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -46942,7 +46666,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -48779,12 +48503,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -48797,12 +48515,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -48815,12 +48527,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -48845,12 +48551,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -48863,12 +48563,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -48881,12 +48575,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -48899,12 +48587,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -48929,12 +48611,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -49211,12 +48887,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -49229,12 +48899,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -49247,12 +48911,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -49277,12 +48935,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -49295,12 +48947,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -49313,12 +48959,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -49331,12 +48971,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -49349,12 +48983,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -49367,12 +48995,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -49385,12 +49007,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -49403,12 +49019,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -49433,12 +49043,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -49451,12 +49055,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -49469,12 +49067,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -49943,12 +49535,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -52840,7 +52426,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -52852,7 +52438,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -52864,7 +52450,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -52888,7 +52474,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53236,7 +52822,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53248,7 +52834,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53260,7 +52846,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53572,7 +53158,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53656,7 +53242,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53668,7 +53254,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53680,7 +53266,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53716,7 +53302,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53752,7 +53338,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53764,7 +53350,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53776,7 +53362,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53788,7 +53374,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 10 of 10 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 10 of 10 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53800,7 +53386,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53812,7 +53398,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53824,7 +53410,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53836,7 +53422,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53848,7 +53434,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53860,7 +53446,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53872,7 +53458,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 11 of 11 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 11 of 11 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53884,7 +53470,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53896,7 +53482,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53908,7 +53494,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53920,7 +53506,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53956,7 +53542,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -53968,7 +53554,7 @@
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -54694,13 +54280,13 @@
        "code": "214",
        "display": "Chronic obstructive pulmonary disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "215",
        "display": "Emphysema",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -54718,13 +54304,13 @@
        "code": "214",
        "display": "Chronic obstructive pulmonary disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "215",
        "display": "Emphysema",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -54742,13 +54328,13 @@
        "code": "214",
        "display": "Chronic obstructive pulmonary disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
        "code": "215",
        "display": "Emphysema",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -54790,7 +54376,7 @@
        "code": "214",
        "display": "Chronic obstructive pulmonary disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -54826,7 +54412,7 @@
        "code": "214",
        "display": "Chronic obstructive pulmonary disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -55673,12 +55259,6 @@
        "display": "Interstitial lung disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "214",
-       "display": "Chronic obstructive pulmonary disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -55907,42 +55487,6 @@
        "display": "Chronic lung disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      }
-     ]
-    },
-    {
-     "code": "J98.19",
-     "display": "Other pulmonary collapse",
-     "target": [
-      {
-       "code": "214",
-       "display": "Chronic obstructive pulmonary disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      },
-      {
-       "code": "215",
-       "display": "Emphysema",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "J98.3",
-     "display": "Compensatory emphysema",
-     "target": [
-      {
-       "code": "214",
-       "display": "Chronic obstructive pulmonary disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      },
-      {
-       "code": "215",
-       "display": "Emphysema",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -56481,42 +56025,6 @@
      ]
     },
     {
-     "code": "M31.10",
-     "display": "Thrombotic microangiopathy, unspecified",
-     "target": [
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "M31.11",
-     "display": "Hematopoietic stem cell transplantation-associated thrombotic microangiopathy [HSCT-TMA]",
-     "target": [
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "M31.19",
-     "display": "Other thrombotic microangiopathy",
-     "target": [
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
      "code": "M31.4",
      "display": "Aortic arch syndrome [Takayasu]",
      "target": [
@@ -56573,126 +56081,6 @@
        "display": "Neuromuscular disorders",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 6 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-11-21: by definition secondary to a neuromuscular disorder, and restricts the chest wall; yes only when the code alone establishes a chronic generalized motor-unit disorder (AAP RSV policy statement, Pediatrics 2026;158(5):e2026079047))"
-      }
-     ]
-    },
-    {
-     "code": "M79.A21",
-     "display": "Nontraumatic compartment syndrome of right lower extremity",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "M79.A22",
-     "display": "Nontraumatic compartment syndrome of left lower extremity",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "M79.A29",
-     "display": "Nontraumatic compartment syndrome of unspecified lower extremity",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "M90.519",
-     "display": "Osteonecrosis in diseases classified elsewhere, unspecified shoulder",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "M90.529",
-     "display": "Osteonecrosis in diseases classified elsewhere, unspecified upper arm",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "M90.539",
-     "display": "Osteonecrosis in diseases classified elsewhere, unspecified forearm",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "M90.549",
-     "display": "Osteonecrosis in diseases classified elsewhere, unspecified hand",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "M90.559",
-     "display": "Osteonecrosis in diseases classified elsewhere, unspecified thigh",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "M90.569",
-     "display": "Osteonecrosis in diseases classified elsewhere, unspecified lower leg",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "M90.579",
-     "display": "Osteonecrosis in diseases classified elsewhere, unspecified ankle and foot",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -57095,30 +56483,6 @@
        "display": "Receives treatment for STD",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      }
-     ]
-    },
-    {
-     "code": "N48.32",
-     "display": "Priapism due to disease classified elsewhere",
-     "target": [
-      {
-       "code": "258",
-       "display": "Chronic hematologic disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      },
-      {
-       "code": "259",
-       "display": "Sickle cell disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      },
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -58605,30 +57969,6 @@
      ]
     },
     {
-     "code": "O88.019",
-     "display": "Air embolism in pregnancy, unspecified trimester",
-     "target": [
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "O88.119",
-     "display": "Amniotic fluid embolism in pregnancy, unspecified trimester",
-     "target": [
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
      "code": "O90.3",
      "display": "Peripartum cardiomyopathy",
      "target": [
@@ -59308,7 +58648,7 @@
        "code": "281",
        "display": "Born preterm, at less than 32 weeks, 0 days gestation",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -59320,7 +58660,7 @@
        "code": "281",
        "display": "Born preterm, at less than 32 weeks, 0 days gestation",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -59332,7 +58672,7 @@
        "code": "281",
        "display": "Born preterm, at less than 32 weeks, 0 days gestation",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -59344,7 +58684,7 @@
        "code": "281",
        "display": "Born preterm, at less than 32 weeks, 0 days gestation",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -59356,7 +58696,7 @@
        "code": "281",
        "display": "Born preterm, at less than 32 weeks, 0 days gestation",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -59368,7 +58708,7 @@
        "code": "281",
        "display": "Born preterm, at less than 32 weeks, 0 days gestation",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -59380,7 +58720,7 @@
        "code": "281",
        "display": "Born preterm, at less than 32 weeks, 0 days gestation",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -59392,7 +58732,7 @@
        "code": "281",
        "display": "Born preterm, at less than 32 weeks, 0 days gestation",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -59404,7 +58744,7 @@
        "code": "281",
        "display": "Born preterm, at less than 32 weeks, 0 days gestation",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -59416,7 +58756,7 @@
        "code": "281",
        "display": "Born preterm, at less than 32 weeks, 0 days gestation",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -59446,7 +58786,7 @@
        "code": "280",
        "display": "Chronic lung disease of prematurity",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },
@@ -59687,18 +59027,6 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 4 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-14: tentative answer held; cerebrovascular disease)"
-      }
-     ]
-    },
-    {
-     "code": "P94.0",
-     "display": "Transient neonatal myasthenia gravis",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -60819,510 +60147,6 @@
      ]
     },
     {
-     "code": "S15.012A",
-     "display": "Minor laceration of left carotid artery, initial encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.012D",
-     "display": "Minor laceration of left carotid artery, subsequent encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.012S",
-     "display": "Minor laceration of left carotid artery, sequela",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.019A",
-     "display": "Minor laceration of unspecified carotid artery, initial encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.019D",
-     "display": "Minor laceration of unspecified carotid artery, subsequent encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.019S",
-     "display": "Minor laceration of unspecified carotid artery, sequela",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.021A",
-     "display": "Major laceration of right carotid artery, initial encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.021D",
-     "display": "Major laceration of right carotid artery, subsequent encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.021S",
-     "display": "Major laceration of right carotid artery, sequela",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.022A",
-     "display": "Major laceration of left carotid artery, initial encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.022D",
-     "display": "Major laceration of left carotid artery, subsequent encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.022S",
-     "display": "Major laceration of left carotid artery, sequela",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.029A",
-     "display": "Major laceration of unspecified carotid artery, initial encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.029D",
-     "display": "Major laceration of unspecified carotid artery, subsequent encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.029S",
-     "display": "Major laceration of unspecified carotid artery, sequela",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.101A",
-     "display": "Unspecified injury of right vertebral artery, initial encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.101D",
-     "display": "Unspecified injury of right vertebral artery, subsequent encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.101S",
-     "display": "Unspecified injury of right vertebral artery, sequela",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.102A",
-     "display": "Unspecified injury of left vertebral artery, initial encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.102D",
-     "display": "Unspecified injury of left vertebral artery, subsequent encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.102S",
-     "display": "Unspecified injury of left vertebral artery, sequela",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.109A",
-     "display": "Unspecified injury of unspecified vertebral artery, initial encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.109D",
-     "display": "Unspecified injury of unspecified vertebral artery, subsequent encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.109S",
-     "display": "Unspecified injury of unspecified vertebral artery, sequela",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.119A",
-     "display": "Minor laceration of unspecified vertebral artery, initial encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.119D",
-     "display": "Minor laceration of unspecified vertebral artery, subsequent encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.119S",
-     "display": "Minor laceration of unspecified vertebral artery, sequela",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.129A",
-     "display": "Major laceration of unspecified vertebral artery, initial encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.129D",
-     "display": "Major laceration of unspecified vertebral artery, subsequent encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S15.129S",
-     "display": "Major laceration of unspecified vertebral artery, sequela",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S24.131A",
-     "display": "Anterior cord syndrome at T1 level of thoracic spinal cord, initial encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S24.131D",
-     "display": "Anterior cord syndrome at T1 level of thoracic spinal cord, subsequent encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S24.131S",
-     "display": "Anterior cord syndrome at T1 level of thoracic spinal cord, sequela",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S24.133A",
-     "display": "Anterior cord syndrome at T7-T10 level of thoracic spinal cord, initial encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S24.133D",
-     "display": "Anterior cord syndrome at T7-T10 level of thoracic spinal cord, subsequent encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S24.133S",
-     "display": "Anterior cord syndrome at T7-T10 level of thoracic spinal cord, sequela",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S24.134A",
-     "display": "Anterior cord syndrome at T11-T12 level of thoracic spinal cord, initial encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S24.134D",
-     "display": "Anterior cord syndrome at T11-T12 level of thoracic spinal cord, subsequent encounter",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "S24.134S",
-     "display": "Anterior cord syndrome at T11-T12 level of thoracic spinal cord, sequela",
-     "target": [
-      {
-       "code": "206",
-       "display": "Cerebrovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T44.1X4A",
-     "display": "Poisoning by other parasympathomimetics [cholinergics], undetermined, initial encounter",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T44.1X4D",
-     "display": "Poisoning by other parasympathomimetics [cholinergics], undetermined, subsequent encounter",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T44.1X4S",
-     "display": "Poisoning by other parasympathomimetics [cholinergics], undetermined, sequela",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
      "code": "T45.1X5A",
      "display": "Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter",
      "target": [
@@ -61355,222 +60179,6 @@
        "display": "Chemotherapy",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 18 of 107 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: documents antineoplastic therapy (OpenEvidence: borderline-yes for D64.81, K12.31))"
-      }
-     ]
-    },
-    {
-     "code": "T58.01XA",
-     "display": "Toxic effect of carbon monoxide from motor vehicle exhaust, accidental (unintentional), initial encounter",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 21 of 21 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T58.01XD",
-     "display": "Toxic effect of carbon monoxide from motor vehicle exhaust, accidental (unintentional), subsequent encounter",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 21 of 21 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T58.01XS",
-     "display": "Toxic effect of carbon monoxide from motor vehicle exhaust, accidental (unintentional), sequela",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 21 of 21 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T58.02XA",
-     "display": "Toxic effect of carbon monoxide from motor vehicle exhaust, intentional self-harm, initial encounter",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T58.02XD",
-     "display": "Toxic effect of carbon monoxide from motor vehicle exhaust, intentional self-harm, subsequent encounter",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T58.02XS",
-     "display": "Toxic effect of carbon monoxide from motor vehicle exhaust, intentional self-harm, sequela",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T58.2X1A",
-     "display": "Toxic effect of carbon monoxide from incomplete combustion of other domestic fuels, accidental (unintentional), initial encounter",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T58.2X1D",
-     "display": "Toxic effect of carbon monoxide from incomplete combustion of other domestic fuels, accidental (unintentional), subsequent encounter",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T58.2X1S",
-     "display": "Toxic effect of carbon monoxide from incomplete combustion of other domestic fuels, accidental (unintentional), sequela",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T58.2X2A",
-     "display": "Toxic effect of carbon monoxide from incomplete combustion of other domestic fuels, intentional self-harm, initial encounter",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T58.2X2D",
-     "display": "Toxic effect of carbon monoxide from incomplete combustion of other domestic fuels, intentional self-harm, subsequent encounter",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T58.2X2S",
-     "display": "Toxic effect of carbon monoxide from incomplete combustion of other domestic fuels, intentional self-harm, sequela",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T58.8X1A",
-     "display": "Toxic effect of carbon monoxide from other source, accidental (unintentional), initial encounter",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 8 of 8 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T58.8X1D",
-     "display": "Toxic effect of carbon monoxide from other source, accidental (unintentional), subsequent encounter",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 8 of 8 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T58.8X1S",
-     "display": "Toxic effect of carbon monoxide from other source, accidental (unintentional), sequela",
-     "target": [
-      {
-       "code": "279",
-       "display": "Hemoglobinopathy disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 8 of 8 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T63.484A",
-     "display": "Toxic effect of venom of other arthropod, undetermined, initial encounter",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T63.484D",
-     "display": "Toxic effect of venom of other arthropod, undetermined, subsequent encounter",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T63.484S",
-     "display": "Toxic effect of venom of other arthropod, undetermined, sequela",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -61691,42 +60299,6 @@
        "display": "Allergic reaction to egg protein",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 2 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; anaphylaxis to egg)"
-      }
-     ]
-    },
-    {
-     "code": "T79.A9XA",
-     "display": "Traumatic compartment syndrome of other sites, initial encounter",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T79.A9XD",
-     "display": "Traumatic compartment syndrome of other sites, subsequent encounter",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "T79.A9XS",
-     "display": "Traumatic compartment syndrome of other sites, sequela",
-     "target": [
-      {
-       "code": "285",
-       "display": "Neuromuscular disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
       }
      ]
     },
@@ -63778,7 +62350,7 @@
        "code": "257",
        "display": "Severe obesity",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
      ]
     },

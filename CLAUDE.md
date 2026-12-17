@@ -338,6 +338,13 @@ test cases send CDSi observation codes directly and never reach this path**;
   every traumatic code, birth injury, low-grade germinal matrix hemorrhage, retinal vein
   occlusion, MELAS and giant cell arteritis. Thalassemia minor (D56.3) is not 205; Prader-Willi
   alone is not 204; P29.30 is not 201.
+- OpenEvidence 2026-12-16, pastes 234-243 (336 rows, 135 no; every ICD-10-CM row now answered):
+  254 includes pulmonary hypertension, cor pulmonale, peripheral artery disease and aortic
+  aneurysm or dissection; excludes stroke (I63), HUS, thrombotic microangiopathy and obstetric
+  embolism. 258, 259 and 279 exclude N48.32 priapism NOS, thalassemia minor and (279) HPFH,
+  methemoglobinemia, M90.5- osteonecrosis and carbon monoxide. 285 neuromuscular is chronic
+  junction or muscle disease only (myasthenia, Lambert-Eaton, Schwartz-Jampel); botulism, toxic
+  myoneural disorders, ophthalmoplegia, neuralgic amyotrophy, diabetic amyotrophy and P94.0 no.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,
