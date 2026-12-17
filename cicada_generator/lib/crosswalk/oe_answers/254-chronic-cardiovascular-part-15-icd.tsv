@@ -1,0 +1,51 @@
+observation	icd10cm	decision	decided by
+254	I97.3	no	OpenEvidence 2026-12-16: tentative answer held; postoperative hypertension
+254	J12.89	no	OpenEvidence 2026-12-16: tentative answer held; pneumonia
+254	K28.4	no	OpenEvidence 2026-12-16: tentative answer held; gastrointestinal
+254	K28.6	no	OpenEvidence 2026-12-16: tentative answer held; gastrointestinal
+254	K31.82	no	OpenEvidence 2026-12-16: tentative answer held; gastrointestinal
+254	K55.1	yes	OpenEvidence 2026-12-16: tentative answer held; chronic intestinal vascular insufficiency is a CDC code for "Chronic cardiovascular disease"
+254	L10.89	no	OpenEvidence 2026-12-16: tentative answer held; skin
+254	L30.4	no	OpenEvidence 2026-12-16: tentative answer held; skin
+254	L51.9	no	OpenEvidence 2026-12-16: tentative answer held; skin
+254	L52	no	OpenEvidence 2026-12-16: tentative answer held; skin
+254	L53.0	no	OpenEvidence 2026-12-16: tentative answer held; skin
+254	L53.8	no	OpenEvidence 2026-12-16: tentative answer held; skin
+254	L97.219	no	OpenEvidence 2026-12-16: tentative answer held; skin
+254	L97.229	no	OpenEvidence 2026-12-16: tentative answer held; skin
+254	L97.319	no	OpenEvidence 2026-12-16: tentative answer held; skin
+254	L97.329	no	OpenEvidence 2026-12-16: tentative answer held; skin
+254	L97.919	no	OpenEvidence 2026-12-16: tentative answer held; skin
+254	L97.929	no	OpenEvidence 2026-12-16: tentative answer held; skin
+254	M02.88	no	OpenEvidence 2026-12-16: tentative answer held; arthritis
+254	M33.09	no	OpenEvidence 2026-12-16: tentative answer held; dermatomyositis
+254	M35.2	no	OpenEvidence 2026-12-16: tentative answer held; Behcet disease
+254	N01.7	no	OpenEvidence 2026-12-16: tentative answer held; kidney
+254	N05.6	no	OpenEvidence 2026-12-16: tentative answer held; kidney
+254	O22.00	no	OpenEvidence 2026-12-16: tentative answer held; pregnancy
+254	O22.20	no	OpenEvidence 2026-12-16: tentative answer held; pregnancy
+254	O24.919	no	OpenEvidence 2026-12-16: tentative answer held; pregnancy
+254	O87.4	no	OpenEvidence 2026-12-16: tentative answer held; puerperium
+254	P12.2	no	OpenEvidence 2026-12-16: tentative answer held; newborn
+254	P15.4	no	OpenEvidence 2026-12-16: tentative answer held; newborn
+254	P35.2	no	OpenEvidence 2026-12-16: tentative answer held; newborn
+254	P60	no	OpenEvidence 2026-12-16: tentative answer held; newborn
+254	P83.1	no	OpenEvidence 2026-12-16: tentative answer held; newborn
+254	Q20.8	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart disease
+254	Q21.0	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart disease
+254	Q21.10	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart disease
+254	Q21.20	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart disease
+254	Q22.0	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart disease
+254	Q22.2	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart disease
+254	Q22.3	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart disease
+254	Q23.1	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart disease
+254	Q23.88	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart or great vessel disease
+254	Q23.9	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart or great vessel disease
+254	Q24.0	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart or great vessel disease
+254	Q24.5	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart or great vessel disease
+254	Q24.8	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart or great vessel disease
+254	Q24.9	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart or great vessel disease
+254	Q25.0	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart or great vessel disease
+254	Q25.1	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart or great vessel disease
+254	Q25.49	no	OpenEvidence 2026-12-16: inclusion terms are aortic arch and bovine arch; a bovine arch is found in about 22% of adults and is a normal variant; the significant arch anomalies have their own codes (Q25.45, Q25.47, Q25.48)
+254	Q25.6	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart or great vessel disease

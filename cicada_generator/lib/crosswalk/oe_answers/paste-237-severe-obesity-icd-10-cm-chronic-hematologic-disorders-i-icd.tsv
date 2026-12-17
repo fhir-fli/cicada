@@ -1,0 +1,28 @@
+observation	icd10cm	decision	decided by
+257	Z68.41	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D56.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D56.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D56.2	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D56.3	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: thalassemia minor is the carrier state, not a chronic hematologic disorder
+258	D56.5	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D56.9	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D57.02	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D57.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D57.20	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D57.211	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D57.212	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D57.219	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D57.40	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D57.411	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D57.412	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D57.419	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D57.80	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	D57.819	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	H36.811	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	H36.812	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	H36.813	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	H36.819	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	H36.821	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	H36.822	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	H36.823	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+258	N48.32	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: priapism due to a disease classified elsewhere does not name the disease; the underlying code carries it

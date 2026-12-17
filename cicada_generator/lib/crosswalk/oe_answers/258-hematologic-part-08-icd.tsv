@@ -1,0 +1,50 @@
+observation	icd10cm	decision	decided by
+258	D58.8	yes	OpenEvidence 2026-12-16: tentative answer held; hereditary hemolytic anemia
+258	D58.9	yes	OpenEvidence 2026-12-16: tentative answer held; hereditary hemolytic anemia
+258	D60.9	yes	OpenEvidence 2026-12-16: tentative answer held; marrow failure or hereditary anemia
+258	D61.01	yes	OpenEvidence 2026-12-16: tentative answer held; marrow failure or hereditary anemia
+258	D61.9	yes	OpenEvidence 2026-12-16: tentative answer held; marrow failure or hereditary anemia
+258	D64.0	yes	OpenEvidence 2026-12-16: tentative answer held; marrow failure or hereditary anemia
+258	D64.4	yes	OpenEvidence 2026-12-16: tentative answer held; marrow failure or hereditary anemia
+258	D73.89	no	OpenEvidence 2026-12-16: tentative answer held; spleen disease
+258	D81.31	no	OpenEvidence 2026-12-16: tentative answer held; ADA-SCID is immunodeficiency ("Severe Combined Immunodeficiency [SCID]")
+258	D82.3	no	OpenEvidence 2026-12-16: tentative answer held; immunodeficiency
+258	D86.2	no	OpenEvidence 2026-12-16: tentative answer held; sarcoidosis
+258	H70.91	no	OpenEvidence 2026-12-16: tentative answer held; mastoiditis
+258	H70.92	no	OpenEvidence 2026-12-16: tentative answer held; mastoiditis
+258	I82.891	no	OpenEvidence 2026-12-16: tentative answer held; venous thrombosis
+258	I89.1	no	OpenEvidence 2026-12-16: tentative answer held; lymphatic disorder
+258	I89.8	no	OpenEvidence 2026-12-16: tentative answer held; lymphatic disorder
+258	I89.9	no	OpenEvidence 2026-12-16: tentative answer held; lymphatic disorder
+258	J01.30	no	OpenEvidence 2026-12-16: tentative answer held; upper airway
+258	J03.90	no	OpenEvidence 2026-12-16: tentative answer held; upper airway
+258	J35.2	no	OpenEvidence 2026-12-16: tentative answer held; upper airway
+258	J35.8	no	OpenEvidence 2026-12-16: tentative answer held; upper airway
+258	J36	no	OpenEvidence 2026-12-16: tentative answer held; upper airway
+258	J84.178	no	OpenEvidence 2026-12-16: tentative answer held; lung
+258	K04.7	no	OpenEvidence 2026-12-16: tentative answer held; dental
+258	L13.1	no	OpenEvidence 2026-12-16: tentative answer held; skin
+258	L60.5	no	OpenEvidence 2026-12-16: tentative answer held; nails
+258	L98.6	no	OpenEvidence 2026-12-16: tentative answer held; skin
+258	M08.20	no	OpenEvidence 2026-12-16: tentative answer held; juvenile arthritis
+258	M35.02	no	OpenEvidence 2026-12-16: tentative answer held; Sjogren
+258	M35.09	no	OpenEvidence 2026-12-16: tentative answer held; Sjogren
+258	M46.20	no	OpenEvidence 2026-12-16: tentative answer held; bone infection or inflammation
+258	M46.54	no	OpenEvidence 2026-12-16: tentative answer held; bone infection or inflammation
+258	M49.80	no	OpenEvidence 2026-12-16: tentative answer held; bone infection or inflammation
+258	M85.9	no	OpenEvidence 2026-12-16: tentative answer held; bone infection or inflammation
+258	M86.10	no	OpenEvidence 2026-12-16: tentative answer held; bone infection or inflammation
+258	M86.30	no	OpenEvidence 2026-12-16: tentative answer held; bone infection or inflammation
+258	M86.60	no	OpenEvidence 2026-12-16: tentative answer held; bone infection or inflammation
+258	M86.68	no	OpenEvidence 2026-12-16: tentative answer held; bone infection or inflammation
+258	M86.8X2	no	OpenEvidence 2026-12-16: tentative answer held; bone infection or inflammation
+258	M86.8X3	no	OpenEvidence 2026-12-16: tentative answer held; bone infection or inflammation
+258	M86.8X4	no	OpenEvidence 2026-12-16: tentative answer held; bone infection or inflammation
+258	M86.8X6	no	OpenEvidence 2026-12-16: tentative answer held; bone infection or inflammation
+258	M86.8X8	no	OpenEvidence 2026-12-16: tentative answer held; bone infection or inflammation
+258	M86.8X9	no	OpenEvidence 2026-12-16: tentative answer held; bone infection or inflammation
+258	M86.9	no	OpenEvidence 2026-12-16: tentative answer held; bone infection or inflammation
+258	Q82.0	no	OpenEvidence 2026-12-16: tentative answer held; lymphedema
+258	Q89.01	no	OpenEvidence 2026-12-16: tentative answer held; congenital asplenia is "Anatomical or functional asplenia"
+258	R16.1	no	OpenEvidence 2026-12-16: tentative answer held; splenomegaly finding
+258	R16.2	no	OpenEvidence 2026-12-16: tentative answer held; hepatosplenomegaly finding

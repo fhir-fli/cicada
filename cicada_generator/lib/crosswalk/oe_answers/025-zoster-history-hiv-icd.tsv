@@ -1,0 +1,24 @@
+observation	icd10cm	decision	decided by
+025	A49.9	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+025	B00.2	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+025	B01.89	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+025	B02.21	yes	OpenEvidence 2026-12-16: tentative answer held; postherpetic geniculate ganglionitis is zoster
+025	B02.22	yes	OpenEvidence 2026-12-16: tentative answer held; herpes zoster
+025	B02.29	yes	OpenEvidence 2026-12-16: tentative answer held; herpes zoster
+025	B02.32	yes	OpenEvidence 2026-12-16: tentative answer held; herpes zoster
+025	B02.33	yes	OpenEvidence 2026-12-16: tentative answer held; herpes zoster
+025	B02.39	yes	OpenEvidence 2026-12-16: tentative answer held; herpes zoster
+025	B02.8	yes	OpenEvidence 2026-12-16: tentative answer held; herpes zoster
+025	B08.8	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+025	B20	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+025	B94.8	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+025	G12.20	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+025	H01.9	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+025	H04.009	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+025	H17.9	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+025	H35.729	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+025	J12.89	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+025	L29.9	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+025	L90.5	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+026	B20	no	OpenEvidence 2026-12-16: tentative answer held; "Persons with perinatal HIV infection who do not have evidence of severe immunosuppression and who were vaccinated with MMR before establishment of antiviral therapy [ART]" is never taken from a code (it needs CD4 and MMR timing)
+026	Z21	no	OpenEvidence 2026-12-16: tentative answer held; "Persons with perinatal HIV infection who do not have evidence of severe immunosuppression and who were vaccinated with MMR before establishment of antiviral therapy [ART]" is never taken from a code (it needs CD4 and MMR timing)

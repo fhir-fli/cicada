@@ -1,0 +1,22 @@
+observation	icd10cm	decision	decided by
+147	D81.39	no	OpenEvidence 2026-12-16: inclusion terms are ADA deficiency without SCID and partial ADA deficiency; ADA-SCID is D81.31
+147	D81.82	no	OpenEvidence 2026-12-16: APDS is a combined immunodeficiency of variable severity, not a complete T-cell defect
+148	D82.2	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D82: D82.0 count
+161	E09.21	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09.2: E09.22 count
+161	N14.11	no	OpenEvidence 2026-12-16: contrast-induced acute kidney injury, usually reversible; chronic disease needs its own N18 code
+161	Z52.001	no	OpenEvidence 2026-12-16: donation of blood, stem cells, skin, bone, marrow, oocytes or a non-kidney organ removes no kidney tissue (kidney donation is Z52.4)
+161	Z52.008	no	OpenEvidence 2026-12-16: donation of blood, stem cells, skin, bone, marrow, oocytes or a non-kidney organ removes no kidney tissue (kidney donation is Z52.4)
+161	Z52.011	no	OpenEvidence 2026-12-16: donation of blood, stem cells, skin, bone, marrow, oocytes or a non-kidney organ removes no kidney tissue (kidney donation is Z52.4)
+161	Z52.018	no	OpenEvidence 2026-12-16: donation of blood, stem cells, skin, bone, marrow, oocytes or a non-kidney organ removes no kidney tissue (kidney donation is Z52.4)
+161	Z52.090	no	OpenEvidence 2026-12-16: donation of blood, stem cells, skin, bone, marrow, oocytes or a non-kidney organ removes no kidney tissue (kidney donation is Z52.4)
+161	Z52.091	no	OpenEvidence 2026-12-16: donation of blood, stem cells, skin, bone, marrow, oocytes or a non-kidney organ removes no kidney tissue (kidney donation is Z52.4)
+161	Z52.098	no	OpenEvidence 2026-12-16: donation of blood, stem cells, skin, bone, marrow, oocytes or a non-kidney organ removes no kidney tissue (kidney donation is Z52.4)
+161	Z52.19	no	OpenEvidence 2026-12-16: donation of blood, stem cells, skin, bone, marrow, oocytes or a non-kidney organ removes no kidney tissue (kidney donation is Z52.4)
+161	Z52.21	no	OpenEvidence 2026-12-16: donation of blood, stem cells, skin, bone, marrow, oocytes or a non-kidney organ removes no kidney tissue (kidney donation is Z52.4)
+161	Z52.29	no	OpenEvidence 2026-12-16: donation of blood, stem cells, skin, bone, marrow, oocytes or a non-kidney organ removes no kidney tissue (kidney donation is Z52.4)
+161	Z52.3	no	OpenEvidence 2026-12-16: donation of blood, stem cells, skin, bone, marrow, oocytes or a non-kidney organ removes no kidney tissue (kidney donation is Z52.4)
+161	Z52.810	no	OpenEvidence 2026-12-16: donation of blood, stem cells, skin, bone, marrow, oocytes or a non-kidney organ removes no kidney tissue (kidney donation is Z52.4)
+161	Z52.811	no	OpenEvidence 2026-12-16: donation of blood, stem cells, skin, bone, marrow, oocytes or a non-kidney organ removes no kidney tissue (kidney donation is Z52.4)
+161	Z52.812	no	OpenEvidence 2026-12-16: donation of blood, stem cells, skin, bone, marrow, oocytes or a non-kidney organ removes no kidney tissue (kidney donation is Z52.4)
+161	Z52.813	no	OpenEvidence 2026-12-16: donation of blood, stem cells, skin, bone, marrow, oocytes or a non-kidney organ removes no kidney tissue (kidney donation is Z52.4)
+161	Z52.89	no	OpenEvidence 2026-12-16: donation of blood, stem cells, skin, bone, marrow, oocytes or a non-kidney organ removes no kidney tissue (kidney donation is Z52.4)

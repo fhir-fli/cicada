@@ -1,0 +1,68 @@
+observation	icd10cm	decision	decided by
+254	D69.2	no	OpenEvidence 2026-12-16: tentative answer held; purpura
+254	D69.3	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	D86.2	no	OpenEvidence 2026-12-16: tentative answer held; sarcoidosis
+254	E10.51	yes	OpenEvidence 2026-12-16: tentative answer held; diabetic peripheral angiopathy is peripheral vascular disease
+254	E11.51	yes	OpenEvidence 2026-12-16: tentative answer held; diabetic peripheral angiopathy is peripheral vascular disease
+254	E70.330	no	OpenEvidence 2026-12-16: tentative answer held; Chediak-Higashi
+254	E75.21	no	OpenEvidence 2026-12-16: tentative answer held; Fabry disease
+254	G11.3	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	G44.039	no	OpenEvidence 2026-12-16: tentative answer held; headache
+254	H16.209	no	OpenEvidence 2026-12-16: tentative answer held; eye
+254	H16.329	no	OpenEvidence 2026-12-16: tentative answer held; eye
+254	H34.8112	no	OpenEvidence 2026-12-16: tentative answer held; retinal vascular disease
+254	H34.8122	no	OpenEvidence 2026-12-16: tentative answer held; retinal vascular disease
+254	H34.8192	no	OpenEvidence 2026-12-16: tentative answer held; retinal vascular disease
+254	H34.8330	no	OpenEvidence 2026-12-16: tentative answer held; retinal vascular disease
+254	H35.029	no	OpenEvidence 2026-12-16: tentative answer held; retinal vascular disease
+254	I05.0	yes	OpenEvidence 2026-12-16: tentative answer held; rheumatic heart disease
+254	I05.2	yes	OpenEvidence 2026-12-16: tentative answer held; rheumatic heart disease
+254	I05.8	yes	OpenEvidence 2026-12-16: tentative answer held; rheumatic heart disease
+254	I05.9	yes	OpenEvidence 2026-12-16: tentative answer held; rheumatic valve disease
+254	I07.9	yes	OpenEvidence 2026-12-16: tentative answer held; rheumatic heart disease
+254	I08.0	yes	OpenEvidence 2026-12-16: tentative answer held; rheumatic heart disease
+254	I09.9	yes	OpenEvidence 2026-12-16: tentative answer held; rheumatic heart disease
+254	I10	no	OpenEvidence 2026-12-16: tentative answer held; CDC excludes hypertension alone
+254	I13.10	yes	OpenEvidence 2026-12-16: tentative answer held; hypertensive heart and kidney disease
+254	I13.11	yes	OpenEvidence 2026-12-16: tentative answer held; hypertensive heart and kidney disease
+254	I20.0	yes	OpenEvidence 2026-12-16: tentative answer held; coronary disease
+254	I20.89	yes	OpenEvidence 2026-12-16: tentative answer held; coronary disease
+254	I20.9	yes	OpenEvidence 2026-12-16: tentative answer held; coronary disease
+254	K64.4	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	P22.8	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S14.139A	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S14.139D	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S14.139S	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S24.132A	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S24.132D	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S24.132S	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S24.139A	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S24.139D	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S24.139S	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S25.20XA	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S25.20XD	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S25.20XS	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S25.301A	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S25.301D	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S25.301S	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S25.302A	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S25.302D	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S25.302S	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S25.309A	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S25.309D	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S25.309S	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S25.509A	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S25.509D	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	S25.509S	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	T75.29XA	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	T75.29XD	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	T75.29XS	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	T79.1XXA	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	T79.1XXD	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	T79.1XXS	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	T81.718A	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	T81.718D	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	T81.718S	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	T81.72XA	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	T81.72XD	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+254	T81.72XS	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition

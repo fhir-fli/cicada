@@ -1,0 +1,14 @@
+observation	icd10cm	decision	decided by
+007	O30.90	yes	OpenEvidence 2026-12-14: multiple gestation on a trimester axis is a current gestation; counts only while current
+007	O31.8X90	yes	OpenEvidence 2026-12-14: multiple gestation on a trimester axis is a current gestation; counts only while current
+007	O32.9XX0	yes	OpenEvidence 2026-12-14: maternal care for malpresentation means the fetus is in utero; no trimester axis and also used at delivery, so check for a later delivery code
+007	O36.8990	yes	OpenEvidence 2026-12-14: maternal care for a fetal problem on a trimester axis is antepartum care; counts only while current
+007	O36.90X0	yes	OpenEvidence 2026-12-14: maternal care for a fetal problem on a trimester axis is antepartum care; counts only while current
+007	O41.8X90	yes	OpenEvidence 2026-12-14: amniotic fluid and membrane disorder on a trimester axis requires an ongoing pregnancy
+007	O43.029	yes	OpenEvidence 2026-12-14: fetus-to-fetus transfusion requires an ongoing shared-placenta multiple gestation
+007	O48.0	yes	OpenEvidence 2026-12-14: post-term pregnancy is by definition undelivered; shortest valid lifespan, a stale entry would withhold postpartum MMR and varicella
+007	O99.619	yes	OpenEvidence 2026-12-14: complicating pregnancy, unspecified trimester, is the antepartum code; childbirth and puerperium have their own
+007	Z33.1	yes	OpenEvidence 2026-12-14: title states the pregnant state directly
+007	Z3A.00	yes	OpenEvidence 2026-12-14: Z3A codes go only on the record of a current pregnancy; gives no gestational week and is coded at delivery, so check for a later delivery code
+007	Z64.1	no	OpenEvidence 2026-12-14: psychosocial code about prior births; silent on current pregnancy
+009	Z39.1	yes	OpenEvidence 2026-12-14: title names a lactating mother; encounter code, so it shows lactation only on the encounter date

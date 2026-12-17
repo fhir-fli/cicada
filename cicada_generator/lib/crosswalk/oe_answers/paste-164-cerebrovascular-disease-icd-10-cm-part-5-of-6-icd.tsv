@@ -1,0 +1,30 @@
+observation	icd10cm	decision	decided by
+206	I69.851	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.85: I69.859 count
+206	I69.852	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.85: I69.859 count
+206	I69.853	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.85: I69.859 count
+206	I69.854	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.85: I69.859 count
+206	I69.891	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.89: I69.890 I69.898 count
+206	I69.892	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.89: I69.890 I69.898 count
+206	I69.893	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.89: I69.890 I69.898 count
+206	I69.910	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.912	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.913	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.914	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.915	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.918	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.922	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.928	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.933	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.934	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.951	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.952	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.953	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.954	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.961	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.962	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.963	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.964	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.965	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.969	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	I69.991	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count
+206	M47.011	no	OpenEvidence 2026-12-16: anterior spinal artery compression from spondylosis: spinal cord ischemia, outside cerebrovascular diseases (I60-I69)

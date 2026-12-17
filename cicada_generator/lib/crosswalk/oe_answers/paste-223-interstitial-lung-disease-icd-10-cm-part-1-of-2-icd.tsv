@@ -1,0 +1,74 @@
+observation	icd10cm	decision	decided by
+199	A01.03	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	A02.22	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	A20.2	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	A22.1	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	A37.01	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	A37.11	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	A54.84	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	A70	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	B58.3	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	B77.81	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J12.1	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J12.2	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J13	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J14	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J15.20	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J15.211	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J15.212	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J15.4	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J15.5	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J15.61	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J15.69	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J15.7	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J15.8	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J15.9	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J16.0	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J60	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J61	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J62.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J62.8	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J63.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J63.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J63.2	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J63.3	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J63.4	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J63.5	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J63.6	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J66.0	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J66.1	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J66.2	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J67.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J67.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J67.2	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J67.3	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J67.4	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J67.5	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J67.6	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J67.7	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J68.1	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J70.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J70.2	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J70.3	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J80	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J81.0	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	J84.01	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J84.02	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J84.03	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J84.111	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J84.112	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J84.114	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J84.116	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J84.117	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J84.178	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J84.2	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J84.81	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J84.83	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J84.841	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J84.842	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J84.848	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	J84.9	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+199	P23.3	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	P23.4	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	P23.5	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease
+199	P23.6	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: acute infection, airway disease, pulmonary edema or ARDS; not interstitial lung disease

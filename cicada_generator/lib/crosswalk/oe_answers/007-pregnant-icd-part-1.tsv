@@ -1,0 +1,41 @@
+observation	icd10cm	decision	decided by
+007	I12.9	no	OpenEvidence 2026-12-14: non-obstetric code; the condition occurs in pregnant and non-pregnant patients, so the code cannot establish pregnancy
+007	J81.1	no	OpenEvidence 2026-12-14: non-obstetric code; the condition occurs in pregnant and non-pregnant patients, so the code cannot establish pregnancy
+007	K06.8	no	OpenEvidence 2026-12-14: non-obstetric code; the condition occurs in pregnant and non-pregnant patients, so the code cannot establish pregnancy
+007	L98.0	no	OpenEvidence 2026-12-14: non-obstetric code; the condition occurs in pregnant and non-pregnant patients, so the code cannot establish pregnancy
+007	N18.9	no	OpenEvidence 2026-12-14: non-obstetric code; the condition occurs in pregnant and non-pregnant patients, so the code cannot establish pregnancy
+007	N99.89	no	OpenEvidence 2026-12-14: non-obstetric code; the condition occurs in pregnant and non-pregnant patients, so the code cannot establish pregnancy
+007	T83.89XA	no	OpenEvidence 2026-12-14: non-obstetric code; the condition occurs in pregnant and non-pregnant patients, so the code cannot establish pregnancy
+007	T83.89XD	no	OpenEvidence 2026-12-14: non-obstetric code; the condition occurs in pregnant and non-pregnant patients, so the code cannot establish pregnancy
+007	T83.89XS	no	OpenEvidence 2026-12-14: non-obstetric code; the condition occurs in pregnant and non-pregnant patients, so the code cannot establish pregnancy
+007	Z98.890	no	OpenEvidence 2026-12-14: non-obstetric code; the condition occurs in pregnant and non-pregnant patients, so the code cannot establish pregnancy
+007	Z30.40	no	OpenEvidence 2026-12-14: contraceptive surveillance encounter; neither asserts nor excludes pregnancy
+007	Z30.41	no	OpenEvidence 2026-12-14: contraceptive surveillance encounter; neither asserts nor excludes pregnancy
+007	Z30.431	no	OpenEvidence 2026-12-14: contraceptive surveillance encounter; neither asserts nor excludes pregnancy
+007	Z30.49	no	OpenEvidence 2026-12-14: contraceptive surveillance encounter; neither asserts nor excludes pregnancy
+007	O10.22	no	OpenEvidence 2026-12-14: complicating childbirth: the delivery episode, pregnancy ending or ended; ACIP gives MMR and varicella right after delivery
+007	O10.92	no	OpenEvidence 2026-12-14: complicating childbirth: the delivery episode, pregnancy ending or ended; ACIP gives MMR and varicella right after delivery
+007	O16.4	no	OpenEvidence 2026-12-14: complicating childbirth: the delivery episode, pregnancy ending or ended; ACIP gives MMR and varicella right after delivery
+007	O69.2XX0	no	OpenEvidence 2026-12-14: intrapartum complication; on a problem list it marks a completed pregnancy
+007	O10.23	no	OpenEvidence 2026-12-14: complicating the puerperium: after delivery
+007	O16.5	no	OpenEvidence 2026-12-14: complicating the puerperium: after delivery
+007	O15.2	no	OpenEvidence 2026-12-14: complicating the puerperium: after delivery
+007	Z37.9	no	OpenEvidence 2026-12-14: outcome of delivery; the patient has delivered
+007	O09.40	yes	OpenEvidence 2026-12-14: supervision of high-risk pregnancy is prenatal care of a current pregnancy; counts only while current (no gestational age)
+007	O09.519	yes	OpenEvidence 2026-12-14: supervision of high-risk pregnancy is prenatal care of a current pregnancy; counts only while current (no gestational age)
+007	O09.529	yes	OpenEvidence 2026-12-14: supervision of high-risk pregnancy is prenatal care of a current pregnancy; counts only while current (no gestational age)
+007	O09.819	yes	OpenEvidence 2026-12-14: supervision of high-risk pregnancy is prenatal care of a current pregnancy; counts only while current (no gestational age)
+007	O09.90	yes	OpenEvidence 2026-12-14: supervision of high-risk pregnancy is prenatal care of a current pregnancy; counts only while current (no gestational age)
+007	Z34.00	yes	OpenEvidence 2026-12-14: supervision of normal pregnancy is prenatal care of a current pregnancy; counts only while current
+007	Z34.90	yes	OpenEvidence 2026-12-14: supervision of normal pregnancy is prenatal care of a current pregnancy; counts only while current
+007	O10.219	yes	OpenEvidence 2026-12-14: unspecified-trimester code is the antepartum code; childbirth and puerperium have their own codes; counts only while current
+007	O10.919	yes	OpenEvidence 2026-12-14: unspecified-trimester code is the antepartum code; childbirth and puerperium have their own codes; counts only while current
+007	O14.90	yes	OpenEvidence 2026-12-14: unspecified-trimester code is the antepartum code; childbirth and puerperium have their own codes; counts only while current
+007	O16.9	yes	OpenEvidence 2026-12-14: unspecified-trimester code is the antepartum code; childbirth and puerperium have their own codes; counts only while current
+007	O26.30	yes	OpenEvidence 2026-12-14: maternal care in pregnancy on a trimester axis; counts only while current
+007	O26.90	yes	OpenEvidence 2026-12-14: maternal care in pregnancy on a trimester axis; counts only while current
+007	O30.009	yes	OpenEvidence 2026-12-14: twin pregnancy on a trimester axis is a current gestation; counts only while current
+007	O30.019	yes	OpenEvidence 2026-12-14: twin pregnancy on a trimester axis is a current gestation; counts only while current
+007	O30.029	yes	OpenEvidence 2026-12-14: twin pregnancy on a trimester axis is a current gestation; counts only while current
+007	O30.039	yes	OpenEvidence 2026-12-14: twin pregnancy on a trimester axis is a current gestation; counts only while current
+007	O30.049	yes	OpenEvidence 2026-12-14: twin pregnancy on a trimester axis is a current gestation; counts only while current

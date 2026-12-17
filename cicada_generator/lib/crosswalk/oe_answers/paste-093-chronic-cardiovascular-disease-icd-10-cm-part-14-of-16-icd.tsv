@@ -1,0 +1,44 @@
+observation	icd10cm	decision	decided by
+254	I45.9	yes	OpenEvidence 2026-12-16: tentative answer held; conduction disorder
+254	I47.19	yes	OpenEvidence 2026-12-16: tentative answer held; supraventricular tachycardia
+254	I47.20	yes	OpenEvidence 2026-12-16: tentative answer held; ventricular tachycardia
+254	I48.92	yes	OpenEvidence 2026-12-16: tentative answer held; atrial flutter
+254	I49.8	yes	OpenEvidence 2026-12-16: tentative answer held; arrhythmia
+254	I49.9	yes	OpenEvidence 2026-12-16: tentative answer held; arrhythmia
+254	I50.1	yes	OpenEvidence 2026-12-16: tentative answer held; heart failure
+254	I50.30	yes	OpenEvidence 2026-12-16: tentative answer held; heart failure
+254	I50.810	yes	OpenEvidence 2026-12-16: tentative answer held; heart failure
+254	I50.9	yes	OpenEvidence 2026-12-16: tentative answer held; heart failure
+254	I51.0	yes	OpenEvidence 2026-12-16: tentative answer held; structural heart disease
+254	I51.3	yes	OpenEvidence 2026-12-16: tentative answer held; intracardiac thrombus
+254	I70.269	yes	OpenEvidence 2026-12-16: tentative answer held; peripheral arterial disease
+254	I70.8	yes	OpenEvidence 2026-12-16: tentative answer held; atherosclerosis
+254	I70.90	yes	OpenEvidence 2026-12-16: tentative answer held; atherosclerosis
+254	I70.91	yes	OpenEvidence 2026-12-16: tentative answer held; generalized atherosclerosis
+254	I72.8	yes	OpenEvidence 2026-12-16: tentative answer held; arterial aneurysm
+254	I72.9	yes	OpenEvidence 2026-12-16: tentative answer held; aneurysm
+254	I73.9	yes	OpenEvidence 2026-12-16: tentative answer held; peripheral vascular disease is a CDC code for "Chronic cardiovascular disease"
+254	I74.3	yes	OpenEvidence 2026-12-16: tentative answer held; arterial thrombosis is a CDC code for "Chronic cardiovascular disease"
+254	I74.8	yes	OpenEvidence 2026-12-16: tentative answer held; arterial thrombosis is a CDC code for "Chronic cardiovascular disease"
+254	I74.9	yes	OpenEvidence 2026-12-16: tentative answer held; arterial thrombosis is a CDC code for "Chronic cardiovascular disease"
+254	I75.89	yes	OpenEvidence 2026-12-16: tentative answer held; atheroembolism
+254	I77.1	yes	OpenEvidence 2026-12-16: tentative answer held; arterial stenosis
+254	I77.3	yes	OpenEvidence 2026-12-16: tentative answer held; fibromuscular dysplasia
+254	I78.1	no	OpenEvidence 2026-12-16: tentative answer held; capillary disease
+254	I78.8	no	OpenEvidence 2026-12-16: tentative answer held; capillary disease
+254	I78.9	no	OpenEvidence 2026-12-16: tentative answer held; capillary disease
+254	I81	yes	OpenEvidence 2026-12-16: tentative answer held; portal vein thrombosis is a CDC code for "Chronic cardiovascular disease"
+254	I83.003	no	OpenEvidence 2026-12-16: tentative answer held; varicose veins or venous insufficiency
+254	I83.009	no	OpenEvidence 2026-12-16: tentative answer held; varicose veins or venous insufficiency
+254	I83.011	no	OpenEvidence 2026-12-16: tentative answer held; varicose veins or venous insufficiency
+254	I83.012	no	OpenEvidence 2026-12-16: tentative answer held; varicose veins or venous insufficiency
+254	I83.013	no	OpenEvidence 2026-12-16: tentative answer held; varicose veins or venous insufficiency
+254	I83.015	no	OpenEvidence 2026-12-16: tentative answer held; varicose veins or venous insufficiency
+254	I83.021	no	OpenEvidence 2026-12-16: tentative answer held; varicose veins or venous insufficiency
+254	I83.022	no	OpenEvidence 2026-12-16: tentative answer held; varicose veins or venous insufficiency
+254	I83.023	no	OpenEvidence 2026-12-16: tentative answer held; varicose veins or venous insufficiency
+254	I83.025	no	OpenEvidence 2026-12-16: tentative answer held; varicose veins or venous insufficiency
+254	I83.899	no	OpenEvidence 2026-12-16: tentative answer held; varicose veins or venous insufficiency
+254	I83.90	no	OpenEvidence 2026-12-16: tentative answer held; varicose veins or venous insufficiency
+254	I87.2	no	OpenEvidence 2026-12-16: tentative answer held; varicose veins or venous insufficiency
+254	I95.0	no	OpenEvidence 2026-12-16: tentative answer held; hypotension

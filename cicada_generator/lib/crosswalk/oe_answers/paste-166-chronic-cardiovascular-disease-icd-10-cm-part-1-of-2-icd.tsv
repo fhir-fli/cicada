@@ -1,0 +1,32 @@
+observation	icd10cm	decision	decided by
+254	I26.03	no	OpenEvidence 2026-12-16: acute pulmonary embolism; chronic pulmonary embolism is I27.82 and chronic thromboembolic pulmonary hypertension I27.24
+254	I26.04	no	OpenEvidence 2026-12-16: acute pulmonary embolism; chronic pulmonary embolism is I27.82 and chronic thromboembolic pulmonary hypertension I27.24
+254	I26.93	no	OpenEvidence 2026-12-16: acute pulmonary embolism; chronic pulmonary embolism is I27.82 and chronic thromboembolic pulmonary hypertension I27.24
+254	I26.94	no	OpenEvidence 2026-12-16: acute pulmonary embolism; chronic pulmonary embolism is I27.82 and chronic thromboembolic pulmonary hypertension I27.24
+254	I26.95	no	OpenEvidence 2026-12-16: acute pulmonary embolism; chronic pulmonary embolism is I27.82 and chronic thromboembolic pulmonary hypertension I27.24
+254	I26.96	no	OpenEvidence 2026-12-16: acute pulmonary embolism; chronic pulmonary embolism is I27.82 and chronic thromboembolic pulmonary hypertension I27.24
+254	I27.840	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I27: I27.1 count
+254	I27.841	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I27: I27.1 count
+254	I27.848	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I27: I27.1 count
+254	I27.849	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I27: I27.1 count
+254	I27.9	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I27: I27.1 count
+254	I63.00	no	OpenEvidence 2026-12-16: acute cerebral infarction; ACIP places stroke under the neurologic condition and excludes stroke without impaired airway clearance
+254	I63.019	no	OpenEvidence 2026-12-16: acute cerebral infarction; ACIP places stroke under the neurologic condition and excludes stroke without impaired airway clearance
+254	I63.039	no	OpenEvidence 2026-12-16: acute cerebral infarction; ACIP places stroke under the neurologic condition and excludes stroke without impaired airway clearance
+254	I63.119	no	OpenEvidence 2026-12-16: acute cerebral infarction; ACIP places stroke under the neurologic condition and excludes stroke without impaired airway clearance
+254	I63.139	no	OpenEvidence 2026-12-16: acute cerebral infarction; ACIP places stroke under the neurologic condition and excludes stroke without impaired airway clearance
+254	I63.19	no	OpenEvidence 2026-12-16: acute cerebral infarction; ACIP places stroke under the neurologic condition and excludes stroke without impaired airway clearance
+254	I63.313	no	OpenEvidence 2026-12-16: acute cerebral infarction; ACIP places stroke under the neurologic condition and excludes stroke without impaired airway clearance
+254	I63.339	no	OpenEvidence 2026-12-16: acute cerebral infarction; ACIP places stroke under the neurologic condition and excludes stroke without impaired airway clearance
+254	I63.349	no	OpenEvidence 2026-12-16: acute cerebral infarction; ACIP places stroke under the neurologic condition and excludes stroke without impaired airway clearance
+254	I63.39	no	OpenEvidence 2026-12-16: acute cerebral infarction; ACIP places stroke under the neurologic condition and excludes stroke without impaired airway clearance
+254	I63.429	no	OpenEvidence 2026-12-16: acute cerebral infarction; ACIP places stroke under the neurologic condition and excludes stroke without impaired airway clearance
+254	I63.439	no	OpenEvidence 2026-12-16: acute cerebral infarction; ACIP places stroke under the neurologic condition and excludes stroke without impaired airway clearance
+254	I63.449	no	OpenEvidence 2026-12-16: acute cerebral infarction; ACIP places stroke under the neurologic condition and excludes stroke without impaired airway clearance
+254	I63.49	no	OpenEvidence 2026-12-16: acute cerebral infarction; ACIP places stroke under the neurologic condition and excludes stroke without impaired airway clearance
+254	I70.318	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I70.31: I70.311 I70.312 I70.313 count
+254	I70.319	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I70.31: I70.311 I70.312 I70.313 count
+254	I70.611	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I70.61: I70.613 count
+254	I70.612	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I70.61: I70.613 count
+254	I70.618	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I70.61: I70.613 count
+254	I70.619	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I70.61: I70.613 count

@@ -1,0 +1,5 @@
+observation	icd10cm	decision	decided by
+266	E10.9	yes	OpenEvidence 2026-12-16: tentative answer held; type 1 diabetes is insulin-treated
+266	E11.9	no	OpenEvidence 2026-12-16: tentative answer held; type 2 diabetes does not say insulin
+266	Z79.4	yes	OpenEvidence 2026-12-16: tentative answer held; long-term insulin
+267	Z94.83	no	OpenEvidence 2026-12-16: tentative answer held; pancreas transplant is not SGLT2 therapy

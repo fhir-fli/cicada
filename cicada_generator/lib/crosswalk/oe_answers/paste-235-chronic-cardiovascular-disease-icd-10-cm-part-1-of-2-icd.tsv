@@ -1,0 +1,43 @@
+observation	icd10cm	decision	decided by
+254	D59.30	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: hemolytic-uremic syndrome is a hematologic/renal microangiopathy, not cardiovascular disease
+254	D59.31	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: hemolytic-uremic syndrome is a hematologic/renal microangiopathy, not cardiovascular disease
+254	D59.32	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: hemolytic-uremic syndrome is a hematologic/renal microangiopathy, not cardiovascular disease
+254	D59.39	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: hemolytic-uremic syndrome is a hematologic/renal microangiopathy, not cardiovascular disease
+254	I27.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+254	I27.20	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+254	I27.21	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+254	I27.22	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+254	I27.23	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+254	I27.24	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+254	I27.29	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+254	I27.81	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+254	I27.82	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+254	I63.011	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.012	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.013	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.02	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.031	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.032	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.033	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.09	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.30	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.311	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.312	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.319	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.321	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.322	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.323	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.329	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.331	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.332	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.333	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.341	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.342	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.343	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I63.6	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: ACIP places stroke under neurologic conditions and excludes history of stroke without impaired airway clearance
+254	I70.211	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+254	I70.212	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+254	I70.213	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+254	I70.219	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+254	I70.311	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+254	I70.312	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person

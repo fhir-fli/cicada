@@ -1,0 +1,69 @@
+observation	icd10cm	decision	decided by
+254	A32.89	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	A52.01	yes	OpenEvidence 2026-12-16: tentative answer held; syphilitic aortic aneurysm; aortic aneurysm is a CDC code for "Chronic cardiovascular disease"
+254	A60.04	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B00.1	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B00.2	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B00.4	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B00.51	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B00.52	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B00.59	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B00.81	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B00.89	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B00.9	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B01.89	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B02.21	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B02.22	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B02.29	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B02.39	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B05.0	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B05.1	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B05.2	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B05.9	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B08.010	no	OpenEvidence 2026-12-16: tentative answer held; infection, not cardiovascular disease
+254	B57.2	yes	OpenEvidence 2026-12-16: tentative answer held; chronic Chagas heart disease
+254	D18.01	no	OpenEvidence 2026-12-16: tentative answer held; skin hemangioma
+254	D69.0	no	OpenEvidence 2026-12-16: tentative answer held; allergic purpura
+254	T82.7XXA	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	T82.7XXD	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	T82.7XXS	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	T82.898A	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	T82.898D	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	T82.898S	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	T82.9XXA	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	T82.9XXD	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	T82.9XXS	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	T86.19	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	T86.5	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	T88.1XXA	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	T88.1XXD	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	T88.1XXS	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	T88.8XXA	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	T88.8XXD	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	T88.8XXS	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	W88.8XXA	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	W88.8XXD	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	W88.8XXS	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	W89.9XXA	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	W89.9XXD	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	W89.9XXS	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	W90.8XXA	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	W90.8XXD	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	W90.8XXS	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	X32.XXXA	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	X32.XXXD	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	X32.XXXS	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	Y71.2	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	Y83.9	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	Y84.2	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	Z15.09	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	Z18.9	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	Z37.9	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	Z57.9	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	Z79.01	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	Z86.73	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	Z90.81	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	Z90.89	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	Z95.828	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	Z98.890	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+254	Z99.2	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it

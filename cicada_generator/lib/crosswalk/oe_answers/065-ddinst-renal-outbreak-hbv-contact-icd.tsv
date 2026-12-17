@@ -1,0 +1,21 @@
+observation	icd10cm	decision	decided by
+065	N18.5	no	OpenEvidence 2026-12-16: tentative answer held; CKD is not institution residence
+065	N18.6	no	OpenEvidence 2026-12-16: tentative answer held; CKD is not institution residence
+065	N18.9	no	OpenEvidence 2026-12-16: tentative answer held; CKD is not institution residence
+066	E79.0	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+066	E83.52	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+066	E87.3	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+066	I12.0	yes	OpenEvidence 2026-12-16: tentative answer held; hypertensive CKD stage 5 or ESRD is chronic renal failure
+066	I15.1	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+066	I27.20	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+066	N17.9	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+066	N18.6	yes	OpenEvidence 2026-12-16: tentative answer held; ESRD is chronic renal failure
+066	T50.905A	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+066	T50.905D	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+066	T50.905S	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+066	Z94.0	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+066	Z99.2	yes	OpenEvidence 2026-12-16: tentative answer held; dialysis
+070	X58.XXXA	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+070	X58.XXXD	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+070	X58.XXXS	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+071	Z11.59	no	OpenEvidence 2026-12-16: tentative answer held; "Household contact with hepatitis B surface antigen-positive persons" is never taken from a code

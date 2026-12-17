@@ -1,0 +1,6 @@
+observation	icd10cm	decision	decided by
+153	D72.89	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+153	K05.30	no	OpenEvidence 2026-12-16: tentative answer held; periodontitis has many causes; leukocyte adhesion deficiency is one
+155	B20	no	OpenEvidence 2026-12-16: tentative answer held; "HIV/AIDS - not severely immunocompromised" is never taken from a code (needs CD4)
+155	Z21	no	OpenEvidence 2026-12-16: tentative answer held; "HIV/AIDS - not severely immunocompromised" is never taken from a code (needs CD4)
+156	C80.0	yes	OpenEvidence 2026-12-16: tentative answer held; disseminated malignancy

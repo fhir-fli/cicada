@@ -1,0 +1,22 @@
+observation	icd10cm	decision	decided by
+041	F14.10	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+041	F19.90	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+041	F19.99	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+041	I82.409	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+041	L98.8	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+041	L98.9	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+042	F17.210	yes	OpenEvidence 2026-12-16: tentative answer held; cigarette dependence
+042	Z87.891	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+043	D53.1	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+043	D53.9	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+043	D69.59	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+043	F10.10	yes	OpenEvidence 2026-12-16: tentative answer held; alcohol abuse
+043	F10.188	yes	OpenEvidence 2026-12-16: tentative answer held; alcohol abuse
+043	F10.20	yes	OpenEvidence 2026-12-16: tentative answer held; alcohol dependence
+043	F10.232	yes	OpenEvidence 2026-12-16: tentative answer held; alcohol dependence
+043	F10.239	yes	OpenEvidence 2026-12-16: tentative answer held; alcohol dependence
+043	F19.20	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+043	I85.10	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+043	I85.11	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+043	R56.9	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+043	Z72.89	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition

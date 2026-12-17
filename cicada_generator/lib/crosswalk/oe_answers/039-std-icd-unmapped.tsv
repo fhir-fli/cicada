@@ -1,0 +1,58 @@
+observation	icd10cm	decision	decided by
+039	A50.03	no	OpenEvidence 2026-12-15: congenital syphilis is acquired in utero, not sexually; the ACIP hepatitis B risk group is sexual exposure (Schillie 2018, MMWR RR 67(1))
+039	A50.04	no	OpenEvidence 2026-12-15: congenital syphilis is acquired in utero, not sexually; the ACIP hepatitis B risk group is sexual exposure (Schillie 2018, MMWR RR 67(1))
+039	A50.32	no	OpenEvidence 2026-12-15: congenital syphilis is acquired in utero, not sexually; the ACIP hepatitis B risk group is sexual exposure (Schillie 2018, MMWR RR 67(1))
+039	A50.39	no	OpenEvidence 2026-12-15: congenital syphilis is acquired in utero, not sexually; the ACIP hepatitis B risk group is sexual exposure (Schillie 2018, MMWR RR 67(1))
+039	A50.55	no	OpenEvidence 2026-12-15: congenital syphilis is acquired in utero, not sexually; the ACIP hepatitis B risk group is sexual exposure (Schillie 2018, MMWR RR 67(1))
+039	A51.44	yes	OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under A51: A51.0 A51.1 A51.2 count
+039	A52.10	yes	OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under A52: A52.2 A52.3 A52.8 count
+039	A52.12	yes	OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under A52: A52.2 A52.3 A52.8 count
+039	C44.81	no	OpenEvidence 2026-12-15: skin malignancy, not an infection; nothing in the code indicates STI evaluation or treatment
+039	C44.89	no	OpenEvidence 2026-12-15: skin malignancy, not an infection; nothing in the code indicates STI evaluation or treatment
+039	H54.0X33	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.0X34	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.0X35	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.0X43	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.0X44	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.0X45	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.0X53	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.0X54	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.0X55	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.10	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.1131	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.1132	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.1141	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.1142	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.1151	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.1152	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.1213	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.1214	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.1215	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.1223	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.1224	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.1225	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.2X11	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.2X12	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.2X21	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.2X22	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.413A	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.414A	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.42A3	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.42A4	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.511A	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.512A	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.52A1	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	H54.52A2	no	OpenEvidence 2026-12-15: visual acuity level by eye only; no etiology, cannot identify an STI (CMS H54 code descriptions)
+039	O98.111	yes	OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.1: O98.12 O98.13 count
+039	O98.112	yes	OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.1: O98.12 O98.13 count
+039	O98.113	yes	OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.1: O98.12 O98.13 count
+039	O98.211	yes	OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.2: O98.22 O98.23 count
+039	O98.212	yes	OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.2: O98.22 O98.23 count
+039	O98.213	yes	OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.2: O98.22 O98.23 count
+039	O98.311	yes	OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.3: O98.32 O98.33 count
+039	O98.312	yes	OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.3: O98.32 O98.33 count
+039	O98.313	yes	OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.3: O98.32 O98.33 count
+039	O98.711	yes	OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.7: O98.72 count
+039	O98.712	yes	OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.7: O98.72 count
+039	O98.713	yes	OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.7: O98.72 count
+039	O98.73	yes	OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.7: O98.72 count

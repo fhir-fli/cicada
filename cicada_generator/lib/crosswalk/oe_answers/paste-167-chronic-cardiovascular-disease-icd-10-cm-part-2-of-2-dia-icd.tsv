@@ -1,0 +1,22 @@
+observation	icd10cm	decision	decided by
+254	I71.51	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I71.5: I71.50 count
+254	I71.52	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I71.5: I71.50 count
+254	I71.62	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I71.6: I71.60 I71.61 count
+254	O88.011	no	OpenEvidence 2026-12-16: acute obstetric embolism of one pregnancy or puerperium; chronic sequelae are coded separately
+254	O88.012	no	OpenEvidence 2026-12-16: acute obstetric embolism of one pregnancy or puerperium; chronic sequelae are coded separately
+254	O88.013	no	OpenEvidence 2026-12-16: acute obstetric embolism of one pregnancy or puerperium; chronic sequelae are coded separately
+254	O88.111	no	OpenEvidence 2026-12-16: acute obstetric embolism of one pregnancy or puerperium; chronic sequelae are coded separately
+254	O88.112	no	OpenEvidence 2026-12-16: acute obstetric embolism of one pregnancy or puerperium; chronic sequelae are coded separately
+254	O88.113	no	OpenEvidence 2026-12-16: acute obstetric embolism of one pregnancy or puerperium; chronic sequelae are coded separately
+254	O88.211	no	OpenEvidence 2026-12-16: acute obstetric embolism of one pregnancy or puerperium; chronic sequelae are coded separately
+254	O88.212	no	OpenEvidence 2026-12-16: acute obstetric embolism of one pregnancy or puerperium; chronic sequelae are coded separately
+254	O88.213	no	OpenEvidence 2026-12-16: acute obstetric embolism of one pregnancy or puerperium; chronic sequelae are coded separately
+254	O88.23	no	OpenEvidence 2026-12-16: acute obstetric embolism of one pregnancy or puerperium; chronic sequelae are coded separately
+254	O88.311	no	OpenEvidence 2026-12-16: acute obstetric embolism of one pregnancy or puerperium; chronic sequelae are coded separately
+254	O88.312	no	OpenEvidence 2026-12-16: acute obstetric embolism of one pregnancy or puerperium; chronic sequelae are coded separately
+254	O88.313	no	OpenEvidence 2026-12-16: acute obstetric embolism of one pregnancy or puerperium; chronic sequelae are coded separately
+254	O88.33	no	OpenEvidence 2026-12-16: acute obstetric embolism of one pregnancy or puerperium; chronic sequelae are coded separately
+254	P29.38	no	OpenEvidence 2026-12-16: delayed ductal closure is transitional; a persistent ductus is coded Q25.0
+256	E09.21	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09.2: E09.22 E09.29 count
+256	E13.22	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13.2: E13.21 count
+256	E13.29	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13.2: E13.21 count

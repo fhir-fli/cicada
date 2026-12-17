@@ -1,0 +1,24 @@
+observation	icd10cm	decision	decided by
+202	F18.99	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F19.920	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F19.922	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F19.929	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F19.930	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F19.931	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F19.932	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	G31.80	no	OpenEvidence 2026-12-16: leukodystrophy or primary progressive apraxia of speech; dementia, if present, is coded separately with F02.8-
+202	G31.87	no	OpenEvidence 2026-12-16: leukodystrophy or primary progressive apraxia of speech; dementia, if present, is coded separately with F02.8-
+204	E66.09	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E66: E66.1 E66.2 count
+204	E66.811	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E66: E66.1 E66.2 count
+204	E66.812	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E66: E66.1 E66.2 count
+204	E66.813	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E66: E66.1 E66.2 count
+204	M79.11	no	OpenEvidence 2026-12-16: myalgia of head and neck muscles, unrelated to obesity
+204	M79.12	no	OpenEvidence 2026-12-16: myalgia of head and neck muscles, unrelated to obesity
+204	O99.211	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O99.21: O99.210 O99.214 count
+204	O99.212	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O99.21: O99.210 O99.214 count
+204	O99.213	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O99.21: O99.210 O99.214 count
+204	O99.215	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O99.21: O99.210 O99.214 count
+204	Z68.42	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z68.4: Z68.41 count
+204	Z68.43	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z68.4: Z68.41 count
+204	Z68.44	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z68.4: Z68.41 count
+204	Z68.45	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z68.4: Z68.41 count

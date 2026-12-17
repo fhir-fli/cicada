@@ -1,0 +1,6 @@
+observation	icd10cm	decision	decided by
+257	E34.9	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+257	E66.01	yes	OpenEvidence 2026-12-16: tentative answer held; morbid obesity is severe obesity
+257	E88.818	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+257	F88	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+257	R63.2	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it

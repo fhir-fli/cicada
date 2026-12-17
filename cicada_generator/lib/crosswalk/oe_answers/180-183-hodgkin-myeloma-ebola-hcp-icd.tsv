@@ -1,0 +1,15 @@
+observation	icd10cm	decision	decided by
+180	C81.90	yes	OpenEvidence 2026-12-16: tentative answer held; Hodgkin lymphoma
+180	C86.60	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+180	L81.4	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+180	L99	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+181	D80.1	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+181	D80.3	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+181	D89.1	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+181	E85.89	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+181	G13.0	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+181	M81.8	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+181	N08	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+181	N29	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+183	B20	no	OpenEvidence 2026-12-16: tentative answer held; HIV is not Ebola work
+183	Z21	no	OpenEvidence 2026-12-16: tentative answer held; HIV is not Ebola work

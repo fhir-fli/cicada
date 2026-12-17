@@ -1,0 +1,38 @@
+observation	icd10cm	decision	decided by
+198	C84.A2	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.A: C84.A0 count
+198	C84.A3	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.A: C84.A0 count
+198	C84.A4	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.A: C84.A0 count
+198	C84.A5	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.A: C84.A0 count
+198	C84.A6	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.A: C84.A0 count
+198	C84.A7	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.A: C84.A0 count
+198	C84.A8	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.A: C84.A0 count
+198	C84.A9	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.A: C84.A0 count
+198	C84.AA	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.A: C84.A0 count
+198	C84.Z1	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.Z: C84.Z0 C84.Z9 count
+198	C84.Z2	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.Z: C84.Z0 C84.Z9 count
+198	C84.Z3	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.Z: C84.Z0 C84.Z9 count
+198	C84.Z4	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.Z: C84.Z0 C84.Z9 count
+198	C84.Z5	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.Z: C84.Z0 C84.Z9 count
+198	C84.Z6	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.Z: C84.Z0 C84.Z9 count
+198	C84.Z7	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.Z: C84.Z0 C84.Z9 count
+198	C84.Z8	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.Z: C84.Z0 C84.Z9 count
+198	C84.ZA	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C84.Z: C84.Z0 C84.Z9 count
+198	C85.11	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.1: C85.10 C85.13 C85.18 count
+198	C85.12	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.1: C85.10 C85.13 C85.18 count
+198	C85.14	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.1: C85.10 C85.13 C85.18 count
+198	C85.15	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.1: C85.10 C85.13 C85.18 count
+198	C85.16	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.1: C85.10 C85.13 C85.18 count
+198	C85.17	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.1: C85.10 C85.13 C85.18 count
+198	C85.1A	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.1: C85.10 C85.13 C85.18 count
+198	C85.21	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.2: C85.20 count
+198	C85.22	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.2: C85.20 count
+198	C85.23	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.2: C85.20 count
+198	C85.24	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.2: C85.20 count
+198	C85.25	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.2: C85.20 count
+198	C85.26	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.2: C85.20 count
+198	C85.27	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.2: C85.20 count
+198	C85.28	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.2: C85.20 count
+198	C85.29	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.2: C85.20 count
+198	C85.2A	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.2: C85.20 count
+198	C85.8A	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.8: C85.80 C85.81 C85.82 count
+198	C85.9A	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C85.9: C85.91 C85.92 C85.94 count

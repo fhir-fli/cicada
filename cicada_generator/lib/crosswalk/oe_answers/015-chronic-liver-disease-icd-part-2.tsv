@@ -1,0 +1,4 @@
+observation	icd10cm	decision	decided by
+015	K75.4	yes	OpenEvidence 2026-12-14: autoimmune hepatitis is named in ACIP chronic liver disease definition
+015	K76.0	yes	OpenEvidence 2026-12-14: fatty liver disease is named by ACIP with no severity threshold; MASLD is coded here
+015	K83.01	yes	OpenEvidence 2026-12-14: primary sclerosing cholangitis is a chronic cholestatic liver disease leading to cirrhosis; ACIP list is non-exhaustive

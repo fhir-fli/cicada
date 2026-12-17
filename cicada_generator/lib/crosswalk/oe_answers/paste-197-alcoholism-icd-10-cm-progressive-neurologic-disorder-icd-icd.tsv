@@ -1,0 +1,30 @@
+observation	icd10cm	decision	decided by
+043	F10.11	no	OpenEvidence 2026-12-16: mild alcohol use disorder in remission; F10.1 excludes dependence
+043	F10.231	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+043	F10.282	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+043	F10.288	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+043	F10.29	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+043	K70.0	no	OpenEvidence 2026-12-16: alcoholic liver disease names no use disorder; it meets chronic liver disease instead
+043	K70.11	no	OpenEvidence 2026-12-16: alcoholic liver disease names no use disorder; it meets chronic liver disease instead
+043	K70.2	no	OpenEvidence 2026-12-16: alcoholic liver disease names no use disorder; it meets chronic liver disease instead
+043	K70.30	no	OpenEvidence 2026-12-16: alcoholic liver disease names no use disorder; it meets chronic liver disease instead
+043	K70.31	no	OpenEvidence 2026-12-16: alcoholic liver disease names no use disorder; it meets chronic liver disease instead
+043	K70.40	no	OpenEvidence 2026-12-16: alcoholic liver disease names no use disorder; it meets chronic liver disease instead
+043	K70.41	no	OpenEvidence 2026-12-16: alcoholic liver disease names no use disorder; it meets chronic liver disease instead
+043	K70.9	no	OpenEvidence 2026-12-16: alcoholic liver disease names no use disorder; it meets chronic liver disease instead
+076	E74.810	no	OpenEvidence 2026-12-16: GLUT1 deficiency is a treatable metabolic disorder; the code does not show a progressive or unstabilised disorder
+076	E88.42	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+076	G40.101	no	OpenEvidence 2026-12-16: not intractable epilepsy with one acute status episode; not a progressive disorder (closest call)
+076	G40.301	no	OpenEvidence 2026-12-16: not intractable epilepsy with one acute status episode; not a progressive disorder (closest call)
+076	G40.401	no	OpenEvidence 2026-12-16: not intractable epilepsy with one acute status episode; not a progressive disorder (closest call)
+076	G40.42	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+076	G40.801	no	OpenEvidence 2026-12-16: not intractable epilepsy with one acute status episode; not a progressive disorder (closest call)
+076	G40.804	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+076	G40.812	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+076	G40.814	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+076	G40.834	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+076	G40.901	no	OpenEvidence 2026-12-16: not intractable epilepsy with one acute status episode; not a progressive disorder (closest call)
+076	G40.911	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+076	G40.C09	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+076	P90	no	OpenEvidence 2026-12-16: neonatal symptom code giving no cause or course
+101	Z91.0120	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person

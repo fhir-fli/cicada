@@ -1,0 +1,20 @@
+observation	icd10cm	decision	decided by
+014	O24.313	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O24.3: O24.32 O24.33 count
+014	O24.415	no	OpenEvidence 2026-12-16: gestational diabetes is not a chronic condition: hyperglycemia first found in pregnancy after overt diabetes is excluded, usually resolving postpartum
+014	O24.420	no	OpenEvidence 2026-12-16: gestational diabetes is not a chronic condition: hyperglycemia first found in pregnancy after overt diabetes is excluded, usually resolving postpartum
+014	O24.424	no	OpenEvidence 2026-12-16: gestational diabetes is not a chronic condition: hyperglycemia first found in pregnancy after overt diabetes is excluded, usually resolving postpartum
+014	O24.425	no	OpenEvidence 2026-12-16: gestational diabetes is not a chronic condition: hyperglycemia first found in pregnancy after overt diabetes is excluded, usually resolving postpartum
+014	O24.430	no	OpenEvidence 2026-12-16: gestational diabetes is not a chronic condition: hyperglycemia first found in pregnancy after overt diabetes is excluded, usually resolving postpartum
+014	O24.434	no	OpenEvidence 2026-12-16: gestational diabetes is not a chronic condition: hyperglycemia first found in pregnancy after overt diabetes is excluded, usually resolving postpartum
+014	O24.435	no	OpenEvidence 2026-12-16: gestational diabetes is not a chronic condition: hyperglycemia first found in pregnancy after overt diabetes is excluded, usually resolving postpartum
+014	O24.811	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O24.81: O24.819 count
+014	O24.812	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O24.81: O24.819 count
+014	O24.813	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O24.81: O24.819 count
+014	O24.911	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O24.9: O24.92 O24.93 count
+014	O24.912	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O24.9: O24.92 O24.93 count
+014	O24.913	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O24.9: O24.92 O24.93 count
+015	K71.11	no	OpenEvidence 2026-12-16: chronicity not established; usually acute liver failure (e.g. acetaminophen necrosis); the parent covers acute or chronic failure
+015	K71.3	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under K71: K71.7 count
+015	K71.4	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under K71: K71.7 count
+015	K71.50	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under K71: K71.7 count
+015	K71.8	no	OpenEvidence 2026-12-16: chronicity not established; covers focal nodular hyperplasia, granulomas, peliosis hepatis and veno-occlusive disease

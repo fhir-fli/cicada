@@ -1,0 +1,55 @@
+observation	icd10cm	decision	decided by
+258	A18.39	no	OpenEvidence 2026-12-16: tentative answer held; infection, not a hematologic disorder
+258	A21.8	no	OpenEvidence 2026-12-16: tentative answer held; infection, not a hematologic disorder
+258	A23.0	no	OpenEvidence 2026-12-16: tentative answer held; infection, not a hematologic disorder
+258	A23.2	no	OpenEvidence 2026-12-16: tentative answer held; infection, not a hematologic disorder
+258	A23.3	no	OpenEvidence 2026-12-16: tentative answer held; infection, not a hematologic disorder
+258	A51.46	no	OpenEvidence 2026-12-16: tentative answer held; infection, not a hematologic disorder
+258	A66.6	no	OpenEvidence 2026-12-16: tentative answer held; infection, not a hematologic disorder
+258	D15.0	no	OpenEvidence 2026-12-16: tentative answer held; benign thymic neoplasm
+258	D18.1	no	OpenEvidence 2026-12-16: tentative answer held; lymphangioma
+258	D38.1	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+258	D47.3	yes	OpenEvidence 2026-12-16: tentative answer held; essential thrombocythemia
+258	D51.2	yes	OpenEvidence 2026-12-16: tentative answer held; transcobalamin II deficiency
+258	D55.0	yes	OpenEvidence 2026-12-16: tentative answer held; G6PD deficiency anemia
+258	D55.29	yes	OpenEvidence 2026-12-16: tentative answer held; hereditary enzyme anemia
+258	D56.4	no	OpenEvidence 2026-12-16: tentative answer held; HPFH
+258	D56.8	yes	OpenEvidence 2026-12-16: tentative answer held; thalassemia
+258	D57.00	yes	OpenEvidence 2026-12-16: tentative answer held; sickle cell disease
+258	D58.0	yes	OpenEvidence 2026-12-16: tentative answer held; hereditary spherocytosis
+258	D58.1	yes	OpenEvidence 2026-12-16: tentative answer held; hereditary elliptocytosis
+258	D58.2	yes	OpenEvidence 2026-12-16: tentative answer held; hemoglobinopathy
+258	D83.0	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+258	P55.9	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+258	S27.899A	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+258	S27.899D	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+258	S27.899S	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+258	T78.3XXA	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T78.3XXD	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T78.3XXS	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T81.89XA	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T81.89XD	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T81.89XS	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T84.619A	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T84.619D	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T84.619S	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T84.629A	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+258	T84.629D	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+258	T84.629S	no	OpenEvidence 2026-12-16: tentative answer held; the code's meaning is not this condition
+258	T85.898S	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T86.09	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T86.19	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T86.49	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T86.818	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T86.99	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T88.8XXA	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T88.8XXD	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	T88.8XXS	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	W88.8XXA	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	W88.8XXD	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	W88.8XXS	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	Y79.2	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	Y84.2	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	Y84.9	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	Z15.09	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+258	Z90.81	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition

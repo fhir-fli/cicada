@@ -1,0 +1,17 @@
+observation	icd10cm	decision	decided by
+106	T36.5X5A	no	OpenEvidence 2026-12-16: tentative answer held; aminoglycoside adverse effect, not allergy; drug not named
+106	T36.5X5D	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+106	T36.5X5S	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+106	Z88.1	no	OpenEvidence 2026-12-16: tentative answer held; names no antibiotic
+107	T36.5X5A	no	OpenEvidence 2026-12-16: tentative answer held; aminoglycoside adverse effect, not allergy; drug not named
+107	T36.5X5D	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+107	T36.5X5S	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+107	Z88.1	no	OpenEvidence 2026-12-16: tentative answer held; names no antibiotic
+108	T36.5X5A	no	OpenEvidence 2026-12-16: tentative answer held; aminoglycoside adverse effect, not allergy; drug not named
+108	T36.5X5D	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+108	T36.5X5S	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+108	Z88.1	no	OpenEvidence 2026-12-16: tentative answer held; names no antibiotic
+109	T36.8X5A	no	OpenEvidence 2026-12-16: tentative answer held; names no antibiotic
+109	T36.8X5D	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+109	T36.8X5S	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+109	Z88.1	no	OpenEvidence 2026-12-16: tentative answer held; names no antibiotic

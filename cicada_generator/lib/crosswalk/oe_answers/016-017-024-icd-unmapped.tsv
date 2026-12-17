@@ -1,0 +1,30 @@
+observation	icd10cm	decision	decided by
+016	I06.8	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I06: I06.0 I06.1 I06.2 count
+016	I25.111	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.11: I25.110 I25.119 count
+016	I25.112	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.11: I25.110 I25.119 count
+016	I25.701	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.70: I25.700 I25.709 count
+016	I25.702	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.70: I25.700 I25.709 count
+016	I25.708	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.70: I25.700 I25.709 count
+016	I25.711	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.71: I25.710 I25.719 count
+016	I25.712	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.71: I25.710 I25.719 count
+016	I25.718	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.71: I25.710 I25.719 count
+016	I25.721	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.72: I25.720 I25.729 count
+016	I25.722	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.72: I25.720 I25.729 count
+016	I25.728	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.72: I25.720 I25.729 count
+016	I25.731	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.73: I25.730 I25.739 count
+016	I25.732	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.73: I25.730 I25.739 count
+016	I25.738	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.73: I25.730 I25.739 count
+016	I25.751	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.75: I25.750 I25.759 count
+016	I25.752	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.75: I25.750 I25.759 count
+016	I25.758	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.75: I25.750 I25.759 count
+016	I25.761	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.76: I25.760 I25.769 count
+016	I25.762	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.76: I25.760 I25.769 count
+016	I25.768	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I25.76: I25.760 I25.769 count
+016	I50.812	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I50.8: I50.82 count
+016	I50.814	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I50.8: I50.82 count
+016	I50.84	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I50.8: I50.82 count
+016	I50.89	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I50.8: I50.82 count
+017	J43.0	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J43: J43.1 J43.2 J43.8 count
+017	J84.113	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J84.11: J84.116 count
+024	B01.0	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under B01: B01.2 count
+024	B01.81	yes	OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under B01: B01.2 count

@@ -1,0 +1,35 @@
+observation	icd10cm	decision	decided by
+025	B02.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+025	B02.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+025	B02.30	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+025	B02.31	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+025	B02.34	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+025	B02.7	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+025	B02.9	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+027	J45.20	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+027	J45.21	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+027	J45.30	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+027	J45.31	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+027	J45.40	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+027	J45.41	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+027	J45.50	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+027	J45.51	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+027	J45.901	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+027	J45.991	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+027	J45.998	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+027	J60	no	OpenEvidence 2026-12-16: pneumoconiosis or organic-dust airway disease, classified outside asthma (J45); miner's asthma is coalworker's pneumoconiosis
+027	J61	no	OpenEvidence 2026-12-16: pneumoconiosis or organic-dust airway disease, classified outside asthma (J45); miner's asthma is coalworker's pneumoconiosis
+027	J62.0	no	OpenEvidence 2026-12-16: pneumoconiosis or organic-dust airway disease, classified outside asthma (J45); miner's asthma is coalworker's pneumoconiosis
+027	J62.8	no	OpenEvidence 2026-12-16: pneumoconiosis or organic-dust airway disease, classified outside asthma (J45); miner's asthma is coalworker's pneumoconiosis
+027	J63.0	no	OpenEvidence 2026-12-16: pneumoconiosis or organic-dust airway disease, classified outside asthma (J45); miner's asthma is coalworker's pneumoconiosis
+027	J63.1	no	OpenEvidence 2026-12-16: pneumoconiosis or organic-dust airway disease, classified outside asthma (J45); miner's asthma is coalworker's pneumoconiosis
+027	J63.2	no	OpenEvidence 2026-12-16: pneumoconiosis or organic-dust airway disease, classified outside asthma (J45); miner's asthma is coalworker's pneumoconiosis
+027	J63.3	no	OpenEvidence 2026-12-16: pneumoconiosis or organic-dust airway disease, classified outside asthma (J45); miner's asthma is coalworker's pneumoconiosis
+027	J63.4	no	OpenEvidence 2026-12-16: pneumoconiosis or organic-dust airway disease, classified outside asthma (J45); miner's asthma is coalworker's pneumoconiosis
+027	J63.5	no	OpenEvidence 2026-12-16: pneumoconiosis or organic-dust airway disease, classified outside asthma (J45); miner's asthma is coalworker's pneumoconiosis
+027	J63.6	no	OpenEvidence 2026-12-16: pneumoconiosis or organic-dust airway disease, classified outside asthma (J45); miner's asthma is coalworker's pneumoconiosis
+027	J64	no	OpenEvidence 2026-12-16: pneumoconiosis or organic-dust airway disease, classified outside asthma (J45); miner's asthma is coalworker's pneumoconiosis
+027	J65	no	OpenEvidence 2026-12-16: pneumoconiosis or organic-dust airway disease, classified outside asthma (J45); miner's asthma is coalworker's pneumoconiosis
+027	J66.0	no	OpenEvidence 2026-12-16: pneumoconiosis or organic-dust airway disease, classified outside asthma (J45); miner's asthma is coalworker's pneumoconiosis
+027	J66.1	no	OpenEvidence 2026-12-16: pneumoconiosis or organic-dust airway disease, classified outside asthma (J45); miner's asthma is coalworker's pneumoconiosis
+027	J66.2	no	OpenEvidence 2026-12-16: pneumoconiosis or organic-dust airway disease, classified outside asthma (J45); miner's asthma is coalworker's pneumoconiosis

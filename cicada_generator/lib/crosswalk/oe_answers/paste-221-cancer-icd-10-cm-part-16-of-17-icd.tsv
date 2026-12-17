@@ -1,0 +1,59 @@
+observation	icd10cm	decision	decided by
+198	C96.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	C96.20	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	C96.21	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	C96.29	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	C96.4	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	C96.9	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	C96.A	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	D00.00	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carcinoma in situ of oral cavity is not a malignant neoplasm (ICD-10-CM in situ section)
+198	D00.01	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carcinoma in situ of oral cavity is not a malignant neoplasm (ICD-10-CM in situ section)
+198	D00.02	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carcinoma in situ of oral cavity is not a malignant neoplasm (ICD-10-CM in situ section)
+198	D00.03	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carcinoma in situ of oral cavity is not a malignant neoplasm (ICD-10-CM in situ section)
+198	D00.04	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carcinoma in situ of oral cavity is not a malignant neoplasm (ICD-10-CM in situ section)
+198	D00.05	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carcinoma in situ of oral cavity is not a malignant neoplasm (ICD-10-CM in situ section)
+198	D00.06	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carcinoma in situ of oral cavity is not a malignant neoplasm (ICD-10-CM in situ section)
+198	D00.07	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carcinoma in situ of oral cavity is not a malignant neoplasm (ICD-10-CM in situ section)
+198	D03.0	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.111	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.112	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.121	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.122	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.20	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.21	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.22	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.30	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.39	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.4	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.51	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.52	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.59	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.60	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.61	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.62	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.70	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.71	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D03.72	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: melanoma in situ is stage 0, noninvasive; not cancer
+198	D04.0	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carcinoma in situ of skin; not a malignant neoplasm
+198	D06.0	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: cervical carcinoma in situ / CIN III; not a malignant neoplasm
+198	D06.1	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: cervical carcinoma in situ / CIN III; not a malignant neoplasm
+198	D09.3	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: carcinoma in situ of thyroid; not a malignant neoplasm
+198	D16.10	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: benign neoplasm by title
+198	D16.11	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: benign neoplasm by title
+198	D16.12	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: benign neoplasm by title
+198	D36.0	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: benign neoplasm by title
+198	D38.4	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: uncertain behavior; confirmed malignancy has its own C code
+198	D44.2	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: uncertain behavior; confirmed malignancy has its own C code
+198	D45	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	D46.20	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	D46.21	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	D46.22	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	D46.A	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	D46.C	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	D47.02	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: indolent/smoldering systemic mastocytosis; aggressive disease is excluded to malignant codes
+198	D47.4	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	D47.Z1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	D47.Z2	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: Castleman disease is a nonmalignant lymphoproliferative disorder (WHO tumour-like lesion)
+198	D47.Z9	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: residual uncertain-behavior code
+198	D72.110	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: hypereosinophilic syndrome is a white cell disorder, not a neoplasm; an associated neoplasm is coded separately
+198	D72.111	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: hypereosinophilic syndrome is a white cell disorder, not a neoplasm; an associated neoplasm is coded separately

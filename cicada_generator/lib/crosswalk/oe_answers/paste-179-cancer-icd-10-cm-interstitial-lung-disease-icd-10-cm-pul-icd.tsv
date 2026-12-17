@@ -1,0 +1,21 @@
+observation	icd10cm	decision	decided by
+198	D3A.090	no	OpenEvidence 2026-12-16: tentative answer held; benign carcinoid tumor; malignant carcinoid is C7A
+198	D3A.098	no	OpenEvidence 2026-12-16: tentative answer held; benign carcinoid tumor; malignant carcinoid is C7A
+198	D89.41	no	OpenEvidence 2026-12-16: tentative answer held; mast cell activation syndrome, not a mast cell neoplasm
+198	D89.82	no	OpenEvidence 2026-12-16: tentative answer held; autoimmune lymphoproliferative syndrome, not a malignancy
+198	J84.2	no	OpenEvidence 2026-12-16: tentative answer held; lymphoid interstitial pneumonia, not a neoplasm
+198	M25.721	no	OpenEvidence 2026-12-16: tentative answer held; osteophyte, not a neoplasm
+198	M25.722	no	OpenEvidence 2026-12-16: tentative answer held; osteophyte, not a neoplasm
+199	A21.2	no	OpenEvidence 2026-12-16: tentative answer held; acute pneumonia, not chronic interstitial lung disease
+199	J15.0	no	OpenEvidence 2026-12-16: tentative answer held; acute pneumonia, not chronic interstitial lung disease
+199	J15.1	no	OpenEvidence 2026-12-16: tentative answer held; acute pneumonia, not chronic interstitial lung disease
+199	J15.3	no	OpenEvidence 2026-12-16: tentative answer held; acute pneumonia, not chronic interstitial lung disease
+199	J95.4	no	OpenEvidence 2026-12-16: tentative answer held; chemical pneumonitis due to anesthesia, an acute event
+199	O74.0	no	OpenEvidence 2026-12-16: tentative answer held; aspiration pneumonitis due to anesthesia in labor, an acute event
+199	P23.0	no	OpenEvidence 2026-12-16: tentative answer held; acute pneumonia, not chronic interstitial lung disease
+199	P23.1	no	OpenEvidence 2026-12-16: tentative answer held; acute pneumonia, not chronic interstitial lung disease
+199	P23.2	no	OpenEvidence 2026-12-16: tentative answer held; acute pneumonia, not chronic interstitial lung disease
+201	I26.01	no	OpenEvidence 2026-12-16: tentative answer held; acute pulmonary embolism with acute cor pulmonale, not chronic pulmonary hypertension
+201	I26.02	no	OpenEvidence 2026-12-16: tentative answer held; acute pulmonary embolism with acute cor pulmonale, not chronic pulmonary hypertension
+201	I26.09	no	OpenEvidence 2026-12-16: tentative answer held; acute pulmonary embolism with acute cor pulmonale, not chronic pulmonary hypertension
+201	I27.1	no	OpenEvidence 2026-12-16: tentative answer held; kyphoscoliotic heart disease; does not by itself establish pulmonary hypertension

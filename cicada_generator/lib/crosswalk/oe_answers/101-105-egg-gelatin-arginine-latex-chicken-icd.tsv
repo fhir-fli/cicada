@@ -1,0 +1,20 @@
+observation	icd10cm	decision	decided by
+101	T78.089A	yes	OpenEvidence 2026-12-16: tentative answer held; anaphylaxis to egg
+101	T78.089D	yes	OpenEvidence 2026-12-16: tentative answer held; anaphylaxis to egg
+101	T78.089S	yes	OpenEvidence 2026-12-16: tentative answer held; anaphylaxis to egg
+101	T78.1	no	OpenEvidence 2026-12-16: tentative answer held; names no food
+101	Z91.012	yes	OpenEvidence 2026-12-16: tentative answer held; egg allergy
+102	T45.8X5A	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+102	T45.8X5D	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+102	T45.8X5S	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+102	T78.1	no	OpenEvidence 2026-12-16: tentative answer held; names no food
+102	Z91.018	no	OpenEvidence 2026-12-16: tentative answer held; names no food
+103	T78.40XA	no	OpenEvidence 2026-12-16: tentative answer held; names no substance
+104	T65.811A	no	OpenEvidence 2026-12-16: tentative answer held; a toxic effect of latex, not an allergy
+104	T65.811D	no	OpenEvidence 2026-12-16: tentative answer held; a toxic effect of latex, not an allergy
+104	T65.811S	no	OpenEvidence 2026-12-16: tentative answer held; a toxic effect of latex, not an allergy
+104	T78.2XXA	no	OpenEvidence 2026-12-16: tentative answer held; anaphylactic shock of unstated cause
+104	T78.2XXD	no	OpenEvidence 2026-12-16: tentative answer held; anaphylactic shock of unstated cause
+104	T78.2XXS	no	OpenEvidence 2026-12-16: tentative answer held; anaphylactic shock of unstated cause
+105	T78.1	no	OpenEvidence 2026-12-16: tentative answer held; names no food
+105	Z91.018	no	OpenEvidence 2026-12-16: tentative answer held; names no food

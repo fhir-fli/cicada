@@ -1,0 +1,8 @@
+observation	icd10cm	decision	decided by
+203	C92.90	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+203	D72.823	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+203	D75.89	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+203	F03.90	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+203	O35.13X0	no	OpenEvidence 2026-12-16: tentative answer held; the fetus has trisomy 21; this is the mother's code
+203	P83.88	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+203	Q90.9	yes	OpenEvidence 2026-12-16: tentative answer held; Down syndrome

@@ -1,0 +1,16 @@
+observation	icd10cm	decision	decided by
+167	N00.A	no	OpenEvidence 2026-12-16: acute nephritic syndrome, a different syndrome; the nephrotic presentation has its own N04 codes
+167	N00.B1	no	OpenEvidence 2026-12-16: acute nephritic syndrome, a different syndrome; the nephrotic presentation has its own N04 codes
+167	N00.B2	no	OpenEvidence 2026-12-16: acute nephritic syndrome, a different syndrome; the nephrotic presentation has its own N04 codes
+167	N04.21	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under N04: N04.0 N04.3 N04.4 count
+167	N04.22	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under N04: N04.0 N04.3 N04.4 count
+167	N04.29	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under N04: N04.0 N04.3 N04.4 count
+167	N04.A	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under N04: N04.0 N04.3 N04.4 count
+167	N04.B1	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under N04: N04.0 N04.3 N04.4 count
+167	N04.B2	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under N04: N04.0 N04.3 N04.4 count
+169	O9A.411	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O9A.4: O9A.42 count
+169	O9A.412	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O9A.4: O9A.42 count
+169	O9A.413	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O9A.4: O9A.42 count
+169	O9A.43	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O9A.4: O9A.42 count
+169	Y07.011	no	OpenEvidence 2026-12-16: names the perpetrator, not the abuse; Y07 covers neglect and physical, verbal and emotional abuse too
+169	Y07.021	no	OpenEvidence 2026-12-16: names the perpetrator, not the abuse; Y07 covers neglect and physical, verbal and emotional abuse too

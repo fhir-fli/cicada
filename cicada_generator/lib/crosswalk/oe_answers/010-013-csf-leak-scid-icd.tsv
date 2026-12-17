@@ -1,0 +1,49 @@
+observation	icd10cm	decision	decided by
+010	G96.00	yes	OpenEvidence 2026-12-14: asserts a CSF leak, site unknown; ACIP lists CSF leak for pneumococcal vaccination
+010	G96.02	yes	OpenEvidence 2026-12-14: by ACIP wording: a spinal dural CSF leak, and ACIP does not restrict by site; spinal leaks seldom cause meningitis
+010	G96.09	yes	OpenEvidence 2026-12-14: by ACIP wording: a spinal dural CSF leak, and ACIP does not restrict by site; spinal leaks seldom cause meningitis
+010	D49.2	no	OpenEvidence 2026-12-14: neoplasm code; a leak is coded separately
+010	D49.7	no	OpenEvidence 2026-12-14: neoplasm code; a leak is coded separately
+010	E23.6	no	OpenEvidence 2026-12-14: pituitary disorder, not a leak
+010	G91.9	no	OpenEvidence 2026-12-14: hydrocephalus, not a leak
+010	G94	no	OpenEvidence 2026-12-14: manifestation code for brain disorders in other diseases
+010	G96.198	no	OpenEvidence 2026-12-14: residual meningeal category; CSF leak and dural tear have their own codes
+010	G97.82	no	OpenEvidence 2026-12-14: residual postprocedural category; post-puncture leak has its own code
+010	H66.90	no	OpenEvidence 2026-12-14: otitis media; does not assert a leak
+010	I95.0	no	OpenEvidence 2026-12-14: arterial hypotension, not intracranial
+010	I95.89	no	OpenEvidence 2026-12-14: arterial hypotension, not intracranial
+010	M35.89	no	OpenEvidence 2026-12-14: connective tissue involvement; a predisposition at most
+010	M86.9	no	OpenEvidence 2026-12-14: osteomyelitis, site unspecified
+010	Q01.9	no	OpenEvidence 2026-12-14: encephalocele; many do not leak (12 of 32 in one series)
+010	Q16.5	no	OpenEvidence 2026-12-14: inner ear malformation; a leak is a rare complication coded separately
+010	S09.90XA	no	OpenEvidence 2026-12-14: unspecified head injury; does not assert a leak
+010	S09.90XD	no	OpenEvidence 2026-12-14: unspecified head injury; does not assert a leak
+010	S09.90XS	no	OpenEvidence 2026-12-14: unspecified head injury; does not assert a leak
+010	T79.8XXA	no	OpenEvidence 2026-12-14: nonspecific trauma complication
+010	T79.8XXD	no	OpenEvidence 2026-12-14: nonspecific trauma complication
+010	T79.8XXS	no	OpenEvidence 2026-12-14: nonspecific trauma complication
+010	T81.89XA	no	OpenEvidence 2026-12-14: nonspecific procedural complication
+010	T81.89XD	no	OpenEvidence 2026-12-14: nonspecific procedural complication
+010	T81.89XS	no	OpenEvidence 2026-12-14: nonspecific procedural complication
+010	T85.09XA	no	OpenEvidence 2026-12-14: mechanical shunt complication, not a dural CSF fistula
+010	T85.09XD	no	OpenEvidence 2026-12-14: mechanical shunt complication, not a dural CSF fistula
+010	T85.09XS	no	OpenEvidence 2026-12-14: mechanical shunt complication, not a dural CSF fistula
+010	Y83.9	no	OpenEvidence 2026-12-14: external cause code; describes no condition
+013	D81.32	no	OpenEvidence 2026-12-14: ADA2 deficiency is a monogenic vasculitis with variable immunodeficiency, distinct from ADA-SCID (D81.31); route to immunocompromised
+013	K76.5	no	OpenEvidence 2026-12-14: names the liver lesion only; SP110 syndrome needs its own immunodeficiency code
+013	D84.9	no	OpenEvidence 2026-12-14: immunodeficiency of unknown type; meets Immunocompromised, not SCID
+013	D70.8	no	OpenEvidence 2026-12-14: neutropenia, not a T-cell defect
+013	D72.0	no	OpenEvidence 2026-12-14: leukocyte morphology anomaly
+013	D72.18	no	OpenEvidence 2026-12-14: eosinophilia is nonspecific
+013	J84.10	no	OpenEvidence 2026-12-14: pulmonary fibrosis
+013	P00.89	no	OpenEvidence 2026-12-14: newborn affected by a maternal condition
+013	Q02	no	OpenEvidence 2026-12-14: microcephaly is not an immunodeficiency
+013	Q77.4	no	OpenEvidence 2026-12-14: achondroplasia has no immune defect
+013	Q78.2	no	OpenEvidence 2026-12-14: feature of NEMO syndromes but not itself an immunodeficiency
+013	Q82.0	no	OpenEvidence 2026-12-14: feature of NEMO syndromes but not itself an immunodeficiency
+013	Q82.4	no	OpenEvidence 2026-12-14: ectodermal dysplasia alone carries no significant immunodeficiency
+013	Q84.0	no	OpenEvidence 2026-12-14: alopecia; nonspecific
+013	Q84.6	no	OpenEvidence 2026-12-14: nail dystrophy; nonspecific
+013	Q87.89	no	OpenEvidence 2026-12-14: residual malformation syndrome category
+013	Q99.1	no	OpenEvidence 2026-12-14: sex chromosome disorder
+013	R62.50	no	OpenEvidence 2026-12-14: failure to thrive is a symptom code

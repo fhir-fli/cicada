@@ -1,0 +1,12 @@
+observation	icd10cm	decision	decided by
+010	G97.31	no	OpenEvidence 2026-12-16: records bleeding or a blood collection, not escape of cerebrospinal fluid
+010	G97.32	no	OpenEvidence 2026-12-16: records bleeding or a blood collection, not escape of cerebrospinal fluid
+010	G97.48	no	OpenEvidence 2026-12-16: "other" nervous system structure excludes the dura (durotomy is G97.41, itself not a leak code)
+010	G97.51	no	OpenEvidence 2026-12-16: records bleeding or a blood collection, not escape of cerebrospinal fluid
+010	G97.61	no	OpenEvidence 2026-12-16: records bleeding or a blood collection, not escape of cerebrospinal fluid
+010	G97.63	no	OpenEvidence 2026-12-16: serous collection; a postoperative CSF leak is coded G96.08 or G96.09
+010	G97.64	no	OpenEvidence 2026-12-16: serous collection; a postoperative CSF leak is coded G96.08 or G96.09
+010	G97.83	no	OpenEvidence 2026-12-16: shunt overdrainage into a closed cavity, not a leak; a CSF shunt is not an ACIP pneumococcal risk condition
+010	G97.84	no	OpenEvidence 2026-12-16: a pressure state, not a leak; the Tabular List says to code any leak separately (G97.0, G97.41); chart review
+013	D81.39	no	OpenEvidence 2026-12-16: inclusion terms are ADA deficiency without SCID and partial ADA deficiency; ADA-SCID is D81.31
+013	D81.82	no	OpenEvidence 2026-12-16: APDS is a distinct inborn error with a CVID-like antibody deficiency, not SCID

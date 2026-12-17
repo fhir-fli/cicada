@@ -1,0 +1,121 @@
+observation	icd10cm	decision	decided by
+198	D72.118	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: hypereosinophilic syndrome, mostly reactive; clonal cases carry the neoplasm code
+198	D72.119	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: hypereosinophilic syndrome, mostly reactive; clonal cases carry the neoplasm code
+198	E31.22	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: MEN IIA is a hereditary predisposition; associated malignancy is coded separately
+198	E34.00	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	E34.01	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	E85.81	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: AL amyloidosis is classed as metabolic; associated myeloma carries its own code
+198	G13.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	I31.31	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	J84.81	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: lymphangioleiomyomatosis is classed as interstitial lung disease
+198	M25.741	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: osteophyte is a degenerative bone spur, not a neoplasm
+198	M25.742	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: osteophyte is a degenerative bone spur, not a neoplasm
+198	M31.2	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: lethal midline granuloma is a descriptive term; confirmed NK/T-cell lymphoma is C86.0-
+198	M84.511A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.511D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.511G	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.511K	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.511P	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.511S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.512A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.512D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.512G	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.512K	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.512P	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.512S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.519A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.519D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.519G	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.519K	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.519P	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.519S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.521A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.521D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.521G	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.521K	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.521P	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.521S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.522A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.522D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.522G	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.522K	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.522P	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.522S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.529A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.529D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.529G	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.529K	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.529P	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.529S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.531A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.531D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.531G	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.531K	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.531P	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.531S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.532A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.532D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.532G	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.532K	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.532P	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.532S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.533A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.533D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.533G	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.533K	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.533P	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.533S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.534A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.534D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.534G	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.534K	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.534P	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.534S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.539A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.539D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.539G	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.539K	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.539P	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.539S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.541A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.541D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.541G	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.541K	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.541P	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.541S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.542A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.542D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.542G	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.542K	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.542P	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.542S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.549A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.549D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.549G	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.549K	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.549P	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M84.549S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: pathological fracture in neoplastic disease includes benign tumors (enchondroma); the tumor carries its own code
+198	M85.011	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: monostotic fibrous dysplasia is benign
+198	M85.012	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: monostotic fibrous dysplasia is benign
+198	M85.019	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: monostotic fibrous dysplasia is benign
+198	M85.021	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: monostotic fibrous dysplasia is benign
+198	M85.022	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: monostotic fibrous dysplasia is benign
+198	M85.029	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: monostotic fibrous dysplasia is benign
+198	M85.031	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: monostotic fibrous dysplasia is benign
+198	M85.032	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: monostotic fibrous dysplasia is benign
+198	M85.039	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: monostotic fibrous dysplasia is benign
+198	M85.521	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: aneurysmal bone cyst is benign
+198	M85.522	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: aneurysmal bone cyst is benign
+198	M85.529	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: aneurysmal bone cyst is benign
+198	M85.531	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: aneurysmal bone cyst is benign
+198	M85.532	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: aneurysmal bone cyst is benign
+198	M85.539	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: aneurysmal bone cyst is benign
+198	M85.541	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: aneurysmal bone cyst is benign
+198	M85.542	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: aneurysmal bone cyst is benign
+198	M85.549	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: aneurysmal bone cyst is benign
+198	O9A.119	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	O9A.12	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	T86.298	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: residual heart transplant complication; post-transplant malignancy uses C80.2 plus the malignancy
+198	Z17.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	Z19.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+198	Z19.2	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person

@@ -1,0 +1,16 @@
+observation	icd10cm	decision	decided by
+199	P27.8	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: mixed residual code (congenital fibrosis or ventilator lung); cannot show interstitial disease alone
+199	Y21.8XXA	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: external cause code; describes no lung disease
+199	Y21.8XXD	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: external cause code; describes no lung disease
+199	Y21.8XXS	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: external cause code; describes no lung disease
+200	E84.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+200	E84.11	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+200	E84.9	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+201	I27.20	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+201	I27.21	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+201	I27.22	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+201	I27.23	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+201	I27.24	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+201	I27.29	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+201	I27.81	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+201	P29.30	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: transitional circulation failure at birth, mostly resolves; persisting disease takes I27.- or the lung disease code

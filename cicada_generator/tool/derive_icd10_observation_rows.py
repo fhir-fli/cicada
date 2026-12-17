@@ -18,6 +18,10 @@ category 447637006 "properly classified"). Then
   * F(X) partly inside S(O) -> 'narrower': X also holds concepts that are not
                                O. A record coded X may or may not be an O. Not
                                asserted; clinical judgement.
+  * X billable, not reached by NLM's map at all, and under the parent of a
+    code graded 'wider' for O   -> 'unmapped': a candidate for the review
+                               sheet, never asserted without a yes
+                               (unmapped_neighbours).
 ConceptMap.group.element.target.equivalence is read from target to source
 (R4B StructureDefinition-ConceptMap), which is why 'wider' is the assertable
 grade here.
@@ -31,6 +35,7 @@ Usage: derive_icd10_observation_rows.py <schedule.json> <META dir> <out.tsv>
 import csv
 import json
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -87,6 +92,7 @@ def derive(observations, meta, broad=None, review_rows=None):
     inv = umls_snomed.inverted(graph)
     sources = umls_snomed.nlm_icd10cm_sources(meta)
     icd_names = umls_snomed.icd10cm_names(meta)
+    billable = billable_codes(umls_snomed.icd10cm_codes(meta))
     print(f'{len(sources)} ICD-10-CM codes reached by NLM map', flush=True)
     for obs_code, codes in broad.items():
         not_cdc = set(codes) - observations.get(obs_code, ('', set()))[1]
@@ -103,6 +109,7 @@ def derive(observations, meta, broad=None, review_rows=None):
         wide = broad.get(obs_code, {})
         s_strict = umls_snomed.evidence_closure(listed - set(wide), inv) if wide else s_o
         per_wide = {r: umls_snomed.evidence_closure([r], inv) for r in sorted(wide)}
+        anchors = set()
         for icd in sorted(sources):
             f_x = sources[icd]
             inside = f_x & s_o
@@ -116,6 +123,8 @@ def derive(observations, meta, broad=None, review_rows=None):
                     f'{r} {names.get(r, "?")}: {wide[r]}' for r in used))
             elif grade == 'wider' and f'{obs_code}|{icd}' in review_rows:
                 review = review_rows[f'{obs_code}|{icd}']
+            if grade == 'wider' and not review:
+                anchors.add(icd)
             yield {
                 'observation': obs_code, 'title': title, 'icd10cm': icd,
                 'display': icd_names.get(icd, ''),
@@ -125,6 +134,64 @@ def derive(observations, meta, broad=None, review_rows=None):
                     f'{c} {names.get(c, "?")}' for c in sorted(f_x - s_o)[:3]),
                 'review': review,
             }
+        for icd, parent, beside in unmapped_neighbours(anchors, sources, billable):
+            yield {
+                'observation': obs_code, 'title': title, 'icd10cm': icd,
+                'display': icd_names.get(icd, ''),
+                'grade': 'unmapped',
+                'nlm_sources': 0, 'sources_in_observation': 0, 'example_outside': '',
+                'review': f'{parent}: {" ".join(beside)}',
+            }
+
+
+def billable_codes(cm_codes):
+    """ICD-10-CM codes no longer code in the release extends: the codes a chart carries.
+
+    MRCONSO lists every level (E11, E11.3, E11.32, E11.321, E11.3211) and the
+    chapter blocks (E08-E13); a block or a code with a child is a heading.
+    """
+    by_category = defaultdict(list)
+    for c in cm_codes:
+        if '-' not in c:
+            by_category[c[:3]].append(c)
+    return {c for cs in by_category.values() for c in cs
+            if not any(o != c and o.startswith(c) for o in cs)}
+
+
+def unmapped_neighbours(anchors, sources, billable):
+    """Billable codes NLM's map never reaches that sit beside a code that counts.
+
+    WHY. The derivation sees an ICD-10-CM code only through a SNOMED concept
+    NLM maps to it unconditionally: 38,041 of 74,719 billable codes in UMLS
+    2025AB. A code more specific than any SNOMED concept is invisible, so 301
+    of the 432 billable diabetes codes (E08-E13; E11.3211 type 2 diabetes with
+    retinopathy and macular edema, right eye; E13.22) reached no observation
+    (measured 2026-12-14; NLM has 97 map rows on E11.9, none on E11.3211).
+
+    RULE. For each anchor A (a code graded 'wider' on its own, not through a
+    broad CDC code), its parent P is A without its last character (the
+    category, for a three-character code). Every billable code under P that
+    NLM's map does not reach and is not itself an anchor is a candidate. A
+    candidate never asserts by itself: it goes on the review sheet and counts
+    only on a yes (Grey, 2026-12-14: "yes, I think your plan sounds ok").
+
+    Yields (code, parent, up to three anchors under that parent), sorted.
+    """
+    by_parent = defaultdict(set)
+    for a in anchors:
+        parent = a[:-1].rstrip('.') if len(a) > 4 else a[:3]
+        by_parent[parent].add(a)
+    by_category = defaultdict(list)
+    for code in billable:
+        by_category[code[:3]].append(code)
+    found = {}
+    for parent in sorted(by_parent):
+        for code in sorted(by_category[parent[:3]]):
+            if (code.startswith(parent) and code not in sources and code not in anchors
+                    and code not in found):
+                found[code] = (parent, sorted(by_parent[parent])[:3])
+    for code in sorted(found):
+        yield code, *found[code]
 
 
 def with_successors(observations, meta, policy):
