@@ -51,6 +51,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import derive_icd10_observation_rows as derive_icd  # noqa: E402
 import umls_rxnorm  # noqa: E402
 from write_review_sheet import UNMAPPED  # noqa: E402
+from vsac_picks import WHY as LISTED  # noqa: E402
 
 CDSI_CS = 'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes'
 CDSI_VS = 'http://fhirfli.dev/fhir/ig/cicada/ValueSet/cdsi-observation-codes-vs'
@@ -219,9 +220,9 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
     # 2. ICD-10-CM, derived from NLM's map.
     # Sheet rows that are there only as candidates outside NLM's map; a code the
     # hand-typed file or an added_icd10cm ruling holds keeps that provenance.
-    unmapped_rows = {(r['observation'], r['icd10cm']) for r in csv.DictReader(
-        open(review_path, encoding='utf-8'), delimiter='\t')
-        if r['why it is here'].startswith(UNMAPPED)}
+    sheet_why = {(r['observation'], r['icd10cm']): r['why it is here'] for r in csv.DictReader(
+        open(review_path, encoding='utf-8'), delimiter='\t')}
+    unmapped_rows = {k for k, why in sheet_why.items() if why.startswith(UNMAPPED)}
     for row in derive_icd.derive(snomed_only, meta, broad, review_rows):
         obs, icd = row['observation'], row['icd10cm']
         if obs in not_from:
@@ -289,12 +290,18 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
                 counts['dropped: under half the sources'] += 1
 
     # Reviewed rows the derivation never produced: the hand-typed 2026-02-06
-    # file's rows that NLM's map does not confirm, and the policy's
-    # added_icd10cm rulings. Only a yes adds anything.
+    # file's rows that NLM's map does not confirm, the policy's added_icd10cm
+    # rulings, and codes a published VSAC list adds (vsac_picks.py). Only a
+    # yes adds anything.
     added = {k for k in policy.get('added_icd10cm', {}) if not k.startswith('_')}
     for (obs, icd), (answer, display, who) in sorted(decisions.items()):
         if answer == 'yes':
-            source = 'Cicada policy ruling' if f'{obs}|{icd}' in added else 'Hand-typed 2026-02-06 file'
+            if f'{obs}|{icd}' in added:
+                source = 'Cicada policy ruling'
+            elif sheet_why.get((obs, icd), '').startswith(LISTED):
+                source = 'Published code list, ' + sheet_why[(obs, icd)].removeprefix(LISTED)
+            else:
+                source = 'Hand-typed 2026-02-06 file'
             add('ICD10CM', icd, display, obs, 'wider', source, f'reviewed: yes ({who})')
             counts['reviewed yes (not derived)'] += 1
         else:

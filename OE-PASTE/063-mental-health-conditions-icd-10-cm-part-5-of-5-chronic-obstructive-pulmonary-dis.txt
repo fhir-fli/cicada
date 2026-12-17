@@ -1,0 +1,58 @@
+Mental Health conditions (ICD-10-CM, part 5 of 5)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Mental Health conditions" (CDSi observation 208) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: not a mood or schizophrenia-spectrum disorder; CDC names only those for this condition
+- F95.0 Transient tic disorder
+- F95.1 Chronic motor or vocal tic disorder
+- F95.2 Tourette's disorder
+- F95.8 Other tic disorders
+- F95.9 Tic disorder, unspecified
+- F98.0 Enuresis not due to a substance or known physiological condition
+- F98.1 Encopresis not due to a substance or known physiological condition
+- F98.21 Rumination disorder of infancy and childhood
+- F98.29 Other feeding disorders of infancy and early childhood
+- F98.3 Pica of infancy and childhood
+- F98.4 Stereotyped movement disorders
+- F98.5 Adult onset fluency disorder
+- F98.8 Other specified behavioral and emotional disorders with onset usually occurring in childhood and adolescence
+- F98.9 Unspecified behavioral and emotional disorders with onset usually occurring in childhood and adolescence
+
+
+========
+
+Chronic obstructive pulmonary disease (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic obstructive pulmonary disease" (CDSi observation 214) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "conditions_COPD I10" (Optum Steward); "COPD_Clinical_Grouping_Condition_ICD10" (B.well Connected Health Steward)
+- J41.0 Simple chronic bronchitis
+- J41.1 Mucopurulent chronic bronchitis
+- J41.8 Mixed simple and mucopurulent chronic bronchitis
+
+Tentative yes; reason: a published code list for this condition holds the code: "conditions_COPD I10" (Optum Steward)
+- J44.89 Other specified chronic obstructive pulmonary disease
+
+Tentative no; doubt: bronchiectasis is not chronic obstructive pulmonary disease
+- J47.0 Bronchiectasis with acute lower respiratory infection
+- J47.1 Bronchiectasis with (acute) exacerbation
+- J47.9 Bronchiectasis, uncomplicated
+
+
+========
+
+Emphysema (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Emphysema" (CDSi observation 215) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: chronic bronchitis, bronchiectasis or COPD without emphysema named
+- J41.0 Simple chronic bronchitis
+- J41.1 Mucopurulent chronic bronchitis
+- J41.8 Mixed simple and mucopurulent chronic bronchitis
+- J42 Unspecified chronic bronchitis
+- J44.0 Chronic obstructive pulmonary disease with (acute) lower respiratory infection
+- J44.1 Chronic obstructive pulmonary disease with (acute) exacerbation
+- J44.9 Chronic obstructive pulmonary disease, unspecified
+- J47.0 Bronchiectasis with acute lower respiratory infection
+- J47.1 Bronchiectasis with (acute) exacerbation
+- J47.9 Bronchiectasis, uncomplicated

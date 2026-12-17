@@ -1,0 +1,66 @@
+Neuromuscular disorders (ICD-10-CM, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Neuromuscular disorders" (CDSi observation 285) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+- E74.02 Pompe disease
+- G71.01 Duchenne or Becker muscular dystrophy
+- G71.02 Facioscapulohumeral muscular dystrophy
+- G71.031 Autosomal dominant limb girdle muscular dystrophy
+- G71.032 Autosomal recessive limb girdle muscular dystrophy due to calpain-3 dysfunction
+- G71.033 Limb girdle muscular dystrophy due to dysferlin dysfunction
+- G71.0340 Limb girdle muscular dystrophy due to sarcoglycan dysfunction, unspecified
+- G71.0341 Limb girdle muscular dystrophy due to alpha sarcoglycan dysfunction
+- G71.0342 Limb girdle muscular dystrophy due to beta sarcoglycan dysfunction
+- G71.0349 Limb girdle muscular dystrophy due to other sarcoglycan dysfunction
+- G71.035 Limb girdle muscular dystrophy due to anoctamin-5 dysfunction
+- G71.038 Other limb girdle muscular dystrophy
+- G71.039 Limb girdle muscular dystrophy, unspecified
+- G71.12 Myotonia congenita
+- G71.20 Congenital myopathy, unspecified
+- G71.21 Nemaline myopathy
+- G71.220 X-linked myotubular myopathy
+- G71.228 Other centronuclear myopathy
+- G71.3 Mitochondrial myopathy, not elsewhere classified
+- G72.41 Inclusion body myositis [IBM]
+- G72.49 Other inflammatory and immune myopathies, not elsewhere classified
+- M33.01 Juvenile dermatomyositis with respiratory involvement
+- M33.11 Other dermatomyositis with respiratory involvement
+- M33.21 Polymyositis with respiratory involvement
+- M33.91 Dermatopolymyositis, unspecified with respiratory involvement
+- M41.41 Neuromuscular scoliosis, occipito-atlanto-axial region
+- M41.42 Neuromuscular scoliosis, cervical region
+- M41.43 Neuromuscular scoliosis, cervicothoracic region
+- M41.44 Neuromuscular scoliosis, thoracic region
+- M41.45 Neuromuscular scoliosis, thoracolumbar region
+- M41.46 Neuromuscular scoliosis, lumbar region
+- M41.47 Neuromuscular scoliosis, lumbosacral region
+
+Tentative yes; doubt: motor neuron disease or spinal muscular atrophy; OpenEvidence's earlier answers described this condition as disease of muscle, the neuromuscular junction and peripheral nerve
+- G12.1 Other inherited spinal muscular atrophy
+- G12.20 Motor neuron disease, unspecified
+- G12.21 Amyotrophic lateral sclerosis
+- G12.22 Progressive bulbar palsy
+- G12.23 Primary lateral sclerosis
+- G12.24 Familial motor neuron disease
+- G12.25 Progressive spinal muscle atrophy
+- G12.29 Other motor neuron disease
+- G12.8 Other spinal muscular atrophies and related syndromes
+- G12.9 Spinal muscular atrophy, unspecified
+
+Tentative yes; doubt: a neuromuscular condition; the code does not say whether it is a disorder of nerve or muscle
+- G14 Postpolio syndrome
+- G61.0 Guillain-Barre syndrome
+- G72.9 Myopathy, unspecified
+- G80.0 Spastic quadriplegic cerebral palsy
+- G82.50 Quadriplegia, unspecified
+- G82.51 Quadriplegia, C1-C4 complete
+- G82.52 Quadriplegia, C1-C4 incomplete
+- G82.53 Quadriplegia, C5-C7 complete
+- G82.54 Quadriplegia, C5-C7 incomplete
+- M34.82 Systemic sclerosis with myopathy
+- M35.03 Sjögren syndrome with myopathy
+
+Tentative no; doubt: toxic, drug-induced or acute myopathy is usually reversible; OpenEvidence ruled drug-induced myopathy no on 2026-11-21
+- G72.1 Alcoholic myopathy
+- G72.2 Myopathy due to other toxic agents

@@ -1,0 +1,43 @@
+Illicit drug use (ICD-10-CM, part 2 of 10)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Illicit drug use" (CDSi observation 040) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+- F12.251 Cannabis dependence with psychotic disorder with hallucinations
+- F12.259 Cannabis dependence with psychotic disorder, unspecified
+- F12.280 Cannabis dependence with cannabis-induced anxiety disorder
+- F12.288 Cannabis dependence with other cannabis-induced disorder
+- F12.29 Cannabis dependence with unspecified cannabis-induced disorder
+- F12.90 Cannabis use, unspecified, uncomplicated
+- F12.920 Cannabis use, unspecified with intoxication, uncomplicated
+- F12.921 Cannabis use, unspecified with intoxication delirium
+- F12.922 Cannabis use, unspecified with intoxication with perceptual disturbance
+- F12.929 Cannabis use, unspecified with intoxication, unspecified
+- F12.93 Cannabis use, unspecified with withdrawal
+- F12.950 Cannabis use, unspecified with psychotic disorder with delusions
+- F12.951 Cannabis use, unspecified with psychotic disorder with hallucinations
+- F12.959 Cannabis use, unspecified with psychotic disorder, unspecified
+- F12.980 Cannabis use, unspecified with anxiety disorder
+- F12.988 Cannabis use, unspecified with other cannabis-induced disorder
+- F12.99 Cannabis use, unspecified with unspecified cannabis-induced disorder
+- F13.120 Sedative, hypnotic or anxiolytic abuse with intoxication, uncomplicated
+- F13.121 Sedative, hypnotic or anxiolytic abuse with intoxication delirium
+- F13.129 Sedative, hypnotic or anxiolytic abuse with intoxication, unspecified
+- F13.130 Sedative, hypnotic or anxiolytic abuse with withdrawal, uncomplicated
+- F13.131 Sedative, hypnotic or anxiolytic abuse with withdrawal delirium
+- F13.132 Sedative, hypnotic or anxiolytic abuse with withdrawal with perceptual disturbance
+- F13.139 Sedative, hypnotic or anxiolytic abuse with withdrawal, unspecified
+- F13.14 Sedative, hypnotic or anxiolytic abuse with sedative, hypnotic or anxiolytic-induced mood disorder
+- F13.150 Sedative, hypnotic or anxiolytic abuse with sedative, hypnotic or anxiolytic-induced psychotic disorder with delusions
+- F13.151 Sedative, hypnotic or anxiolytic abuse with sedative, hypnotic or anxiolytic-induced psychotic disorder with hallucinations
+- F13.159 Sedative, hypnotic or anxiolytic abuse with sedative, hypnotic or anxiolytic-induced psychotic disorder, unspecified
+- F13.180 Sedative, hypnotic or anxiolytic abuse with sedative, hypnotic or anxiolytic-induced anxiety disorder
+- F13.181 Sedative, hypnotic or anxiolytic abuse with sedative, hypnotic or anxiolytic-induced sexual dysfunction
+- F13.182 Sedative, hypnotic or anxiolytic abuse with sedative, hypnotic or anxiolytic-induced sleep disorder
+- F13.188 Sedative, hypnotic or anxiolytic abuse with other sedative, hypnotic or anxiolytic-induced disorder
+- F13.19 Sedative, hypnotic or anxiolytic abuse with unspecified sedative, hypnotic or anxiolytic-induced disorder
+- F14.120 Cocaine abuse with intoxication, uncomplicated
+- F14.121 Cocaine abuse with intoxication with delirium
+- F14.122 Cocaine abuse with intoxication with perceptual disturbance
+- F14.129 Cocaine abuse with intoxication, unspecified
+- F14.13 Cocaine abuse, unspecified with withdrawal

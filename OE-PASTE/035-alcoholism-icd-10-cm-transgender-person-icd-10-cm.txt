@@ -1,0 +1,44 @@
+Alcoholism (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Alcoholism" (CDSi observation 043) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "Alcohol Use Disorder ICD10" (HL7 Patient Care WG Steward)
+- F10.121 Alcohol abuse with intoxication delirium
+- F10.129 Alcohol abuse with intoxication, unspecified
+- F10.27 Alcohol dependence with alcohol-induced persisting dementia
+
+Tentative yes; doubt: alcohol use with no abuse or dependence named; ACIP sets no severity threshold
+- F10.90 Alcohol use, unspecified, uncomplicated
+- F10.91 Alcohol use, unspecified, in remission
+- F10.920 Alcohol use, unspecified with intoxication, uncomplicated
+- F10.921 Alcohol use, unspecified with intoxication delirium
+- F10.929 Alcohol use, unspecified with intoxication, unspecified
+- F10.930 Alcohol use, unspecified with withdrawal, uncomplicated
+- F10.931 Alcohol use, unspecified with withdrawal delirium
+- F10.932 Alcohol use, unspecified with withdrawal with perceptual disturbance
+- F10.939 Alcohol use, unspecified with withdrawal, unspecified
+- F10.94 Alcohol use, unspecified with alcohol-induced mood disorder
+- F10.950 Alcohol use, unspecified with alcohol-induced psychotic disorder with delusions
+- F10.951 Alcohol use, unspecified with alcohol-induced psychotic disorder with hallucinations
+- F10.959 Alcohol use, unspecified with alcohol-induced psychotic disorder, unspecified
+- F10.96 Alcohol use, unspecified with alcohol-induced persisting amnestic disorder
+- F10.97 Alcohol use, unspecified with alcohol-induced persisting dementia
+- F10.980 Alcohol use, unspecified with alcohol-induced anxiety disorder
+- F10.981 Alcohol use, unspecified with alcohol-induced sexual dysfunction
+- F10.982 Alcohol use, unspecified with alcohol-induced sleep disorder
+- F10.99 Alcohol use, unspecified with unspecified alcohol-induced disorder
+
+
+========
+
+Transgender person (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Transgender person" (CDSi observation 075) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: dual role transvestism is not a statement of gender identity
+- F64.1 Dual role transvestism
+
+Tentative yes; doubt: gender identity disorder implies a transgender identity, though the code does not say so
+- F64.2 Gender identity disorder of childhood
+- F64.8 Other gender identity disorders
+- F64.9 Gender identity disorder, unspecified

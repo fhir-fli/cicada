@@ -1,0 +1,50 @@
+Illicit drug use (ICD-10-CM, part 3 of 10)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Illicit drug use" (CDSi observation 040) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+- F14.14 Cocaine abuse with cocaine-induced mood disorder
+- F14.150 Cocaine abuse with cocaine-induced psychotic disorder with delusions
+- F14.151 Cocaine abuse with cocaine-induced psychotic disorder with hallucinations
+- F14.159 Cocaine abuse with cocaine-induced psychotic disorder, unspecified
+- F14.180 Cocaine abuse with cocaine-induced anxiety disorder
+- F14.181 Cocaine abuse with cocaine-induced sexual dysfunction
+- F14.182 Cocaine abuse with cocaine-induced sleep disorder
+- F14.188 Cocaine abuse with other cocaine-induced disorder
+- F14.19 Cocaine abuse with unspecified cocaine-induced disorder
+- F14.20 Cocaine dependence, uncomplicated
+- F14.220 Cocaine dependence with intoxication, uncomplicated
+- F14.221 Cocaine dependence with intoxication delirium
+- F14.222 Cocaine dependence with intoxication with perceptual disturbance
+- F14.229 Cocaine dependence with intoxication, unspecified
+- F14.23 Cocaine dependence with withdrawal
+- F14.24 Cocaine dependence with cocaine-induced mood disorder
+- F14.250 Cocaine dependence with cocaine-induced psychotic disorder with delusions
+- F14.251 Cocaine dependence with cocaine-induced psychotic disorder with hallucinations
+- F14.259 Cocaine dependence with cocaine-induced psychotic disorder, unspecified
+- F14.280 Cocaine dependence with cocaine-induced anxiety disorder
+- F14.281 Cocaine dependence with cocaine-induced sexual dysfunction
+- F14.282 Cocaine dependence with cocaine-induced sleep disorder
+- F14.288 Cocaine dependence with other cocaine-induced disorder
+- F14.29 Cocaine dependence with unspecified cocaine-induced disorder
+- F14.920 Cocaine use, unspecified with intoxication, uncomplicated
+- F14.921 Cocaine use, unspecified with intoxication delirium
+- F14.922 Cocaine use, unspecified with intoxication with perceptual disturbance
+- F14.929 Cocaine use, unspecified with intoxication, unspecified
+- F14.93 Cocaine use, unspecified with withdrawal
+- F14.94 Cocaine use, unspecified with cocaine-induced mood disorder
+- F14.950 Cocaine use, unspecified with cocaine-induced psychotic disorder with delusions
+- F14.951 Cocaine use, unspecified with cocaine-induced psychotic disorder with hallucinations
+- F14.959 Cocaine use, unspecified with cocaine-induced psychotic disorder, unspecified
+- F14.980 Cocaine use, unspecified with cocaine-induced anxiety disorder
+- F14.981 Cocaine use, unspecified with cocaine-induced sexual dysfunction
+- F14.982 Cocaine use, unspecified with cocaine-induced sleep disorder
+- F14.988 Cocaine use, unspecified with other cocaine-induced disorder
+- F14.99 Cocaine use, unspecified with unspecified cocaine-induced disorder
+- F15.120 Other stimulant abuse with intoxication, uncomplicated
+- F15.121 Other stimulant abuse with intoxication delirium
+- F15.122 Other stimulant abuse with intoxication with perceptual disturbance
+- F15.129 Other stimulant abuse with intoxication, unspecified
+- F15.13 Other stimulant abuse with withdrawal
+- F15.14 Other stimulant abuse with stimulant-induced mood disorder
+- F15.150 Other stimulant abuse with stimulant-induced psychotic disorder with delusions

@@ -1,0 +1,45 @@
+Illicit drug use (ICD-10-CM, part 4 of 10)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Illicit drug use" (CDSi observation 040) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+- F15.151 Other stimulant abuse with stimulant-induced psychotic disorder with hallucinations
+- F15.159 Other stimulant abuse with stimulant-induced psychotic disorder, unspecified
+- F15.180 Other stimulant abuse with stimulant-induced anxiety disorder
+- F15.181 Other stimulant abuse with stimulant-induced sexual dysfunction
+- F15.182 Other stimulant abuse with stimulant-induced sleep disorder
+- F15.188 Other stimulant abuse with other stimulant-induced disorder
+- F15.19 Other stimulant abuse with unspecified stimulant-induced disorder
+- F15.20 Other stimulant dependence, uncomplicated
+- F15.220 Other stimulant dependence with intoxication, uncomplicated
+- F15.221 Other stimulant dependence with intoxication delirium
+- F15.222 Other stimulant dependence with intoxication with perceptual disturbance
+- F15.229 Other stimulant dependence with intoxication, unspecified
+- F15.23 Other stimulant dependence with withdrawal
+- F15.24 Other stimulant dependence with stimulant-induced mood disorder
+- F15.250 Other stimulant dependence with stimulant-induced psychotic disorder with delusions
+- F15.251 Other stimulant dependence with stimulant-induced psychotic disorder with hallucinations
+- F15.259 Other stimulant dependence with stimulant-induced psychotic disorder, unspecified
+- F15.280 Other stimulant dependence with stimulant-induced anxiety disorder
+- F15.281 Other stimulant dependence with stimulant-induced sexual dysfunction
+- F15.282 Other stimulant dependence with stimulant-induced sleep disorder
+- F15.288 Other stimulant dependence with other stimulant-induced disorder
+- F15.29 Other stimulant dependence with unspecified stimulant-induced disorder
+- F15.90 Other stimulant use, unspecified, uncomplicated
+- F15.920 Other stimulant use, unspecified with intoxication, uncomplicated
+- F15.921 Other stimulant use, unspecified with intoxication delirium
+- F15.922 Other stimulant use, unspecified with intoxication with perceptual disturbance
+- F15.929 Other stimulant use, unspecified with intoxication, unspecified
+- F15.93 Other stimulant use, unspecified with withdrawal
+- F15.94 Other stimulant use, unspecified with stimulant-induced mood disorder
+- F15.950 Other stimulant use, unspecified with stimulant-induced psychotic disorder with delusions
+- F15.951 Other stimulant use, unspecified with stimulant-induced psychotic disorder with hallucinations
+- F15.959 Other stimulant use, unspecified with stimulant-induced psychotic disorder, unspecified
+- F15.980 Other stimulant use, unspecified with stimulant-induced anxiety disorder
+- F15.981 Other stimulant use, unspecified with stimulant-induced sexual dysfunction
+- F15.982 Other stimulant use, unspecified with stimulant-induced sleep disorder
+- F15.988 Other stimulant use, unspecified with other stimulant-induced disorder
+- F15.99 Other stimulant use, unspecified with unspecified stimulant-induced disorder
+- F16.120 Hallucinogen abuse with intoxication, uncomplicated
+- F16.121 Hallucinogen abuse with intoxication with delirium
+- F16.122 Hallucinogen abuse with intoxication with perceptual disturbance

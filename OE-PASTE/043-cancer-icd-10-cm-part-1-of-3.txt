@@ -1,0 +1,46 @@
+Cancer (ICD-10-CM, part 1 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "Malignant Neoplasms" (NCQA PHEMUR); "Cancer" (American Society of Clinical Oncology Steward)
+- C44.791 Other specified malignant neoplasm of skin of unspecified lower limb, including hip
+- C44.792 Other specified malignant neoplasm of skin of right lower limb, including hip
+- C44.799 Other specified malignant neoplasm of skin of left lower limb, including hip
+- C49.A0 Gastrointestinal stromal tumor, unspecified site
+- C49.A1 Gastrointestinal stromal tumor of esophagus
+- C50.01- (3 codes, each side) Malignant neoplasm of nipple and areola, female breast: C50.011/2/9
+- C50.02- (3 codes, each side) Malignant neoplasm of nipple and areola, male breast: C50.021/2/9
+- C50.111 Malignant neoplasm of central portion of right female breast
+- C50.112 Malignant neoplasm of central portion of left female breast
+- C50.119 Malignant neoplasm of central portion of unspecified female breast
+- C50.121 Malignant neoplasm of central portion of right male breast
+- C50.122 Malignant neoplasm of central portion of left male breast
+- C50.129 Malignant neoplasm of central portion of unspecified male breast
+- C50.211 Malignant neoplasm of upper-inner quadrant of right female breast
+- C50.212 Malignant neoplasm of upper-inner quadrant of left female breast
+- C50.219 Malignant neoplasm of upper-inner quadrant of unspecified female breast
+- C50.221 Malignant neoplasm of upper-inner quadrant of right male breast
+- C50.222 Malignant neoplasm of upper-inner quadrant of left male breast
+- C50.229 Malignant neoplasm of upper-inner quadrant of unspecified male breast
+- C50.311 Malignant neoplasm of lower-inner quadrant of right female breast
+- C50.312 Malignant neoplasm of lower-inner quadrant of left female breast
+- C50.319 Malignant neoplasm of lower-inner quadrant of unspecified female breast
+- C50.321 Malignant neoplasm of lower-inner quadrant of right male breast
+- C50.322 Malignant neoplasm of lower-inner quadrant of left male breast
+- C50.329 Malignant neoplasm of lower-inner quadrant of unspecified male breast
+- C50.411 Malignant neoplasm of upper-outer quadrant of right female breast
+- C50.412 Malignant neoplasm of upper-outer quadrant of left female breast
+- C50.419 Malignant neoplasm of upper-outer quadrant of unspecified female breast
+- C50.421 Malignant neoplasm of upper-outer quadrant of right male breast
+- C50.422 Malignant neoplasm of upper-outer quadrant of left male breast
+- C50.429 Malignant neoplasm of upper-outer quadrant of unspecified male breast
+- C50.511 Malignant neoplasm of lower-outer quadrant of right female breast
+- C50.512 Malignant neoplasm of lower-outer quadrant of left female breast
+- C50.519 Malignant neoplasm of lower-outer quadrant of unspecified female breast
+- C50.521 Malignant neoplasm of lower-outer quadrant of right male breast
+- C50.522 Malignant neoplasm of lower-outer quadrant of left male breast
+- C50.529 Malignant neoplasm of lower-outer quadrant of unspecified male breast
+- C50.611 Malignant neoplasm of axillary tail of right female breast
+- C50.612 Malignant neoplasm of axillary tail of left female breast
+- C50.619 Malignant neoplasm of axillary tail of unspecified female breast
+- C50.621 Malignant neoplasm of axillary tail of right male breast

@@ -353,6 +353,17 @@ test cases send CDSi observation codes directly and never reach this path**;
   I26.9- and I74 not 254. All H34.1- -> 206; both I97.13- -> 016; both I85.1- -> 015. Z79.82
   -> 034 (age is checked from birth date; 034 stays not_from_a_code, Z79.82 is the one
   not_from_a_code_except key); F10.26, F10.96, F10.97 -> 202 (DSM-5 major NCD).
+- 2026-12-17, published code lists (Grey approved): NLM's map misses codes (G71.01 Duchenne
+  never reached 285). `crosswalk/vsac_picks.json` names, per observation, the NLM Value Set
+  Authority Center lists whose title is the condition, picked with `tool/vsac_candidates.py`
+  (agreement with reviewed answers), with include/exclude filters and Claude's first-pass
+  proposal rules; a rule with `decided_by` cites an earlier OpenEvidence ruling and writes the
+  row decided. `write_review_sheet.py` adds every listed code not already on the sheet; it
+  counts only on a reviewed yes. Package: us.nlm.vsac 0.24.0 in ~/.fhir/packages (expansions
+  dated 2025-05, so FY2026+ codes are absent). 003 takes the immunocompromising lists because
+  CDSi's Orthopoxvirus guidance names HIV, leukemia, lymphoma, malignancy and transplants.
+  The question writer folds codes differing only by trimester, fetus, side or lymph-node
+  location into one line that names every code, and stops if a paste does not parse back.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,

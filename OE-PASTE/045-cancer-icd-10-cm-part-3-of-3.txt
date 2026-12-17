@@ -1,0 +1,51 @@
+Cancer (ICD-10-CM, part 3 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: a neoplasm of uncertain or unspecified behavior is not a diagnosis of cancer
+- D40.8 Neoplasm of uncertain behavior of other specified male genital organs
+- D40.9 Neoplasm of uncertain behavior of male genital organ, unspecified
+- D41.01 Neoplasm of uncertain behavior of right kidney
+- D41.02 Neoplasm of uncertain behavior of left kidney
+- D41.10 Neoplasm of uncertain behavior of unspecified renal pelvis
+- D41.11 Neoplasm of uncertain behavior of right renal pelvis
+- D41.12 Neoplasm of uncertain behavior of left renal pelvis
+- D41.20 Neoplasm of uncertain behavior of unspecified ureter
+- D41.21 Neoplasm of uncertain behavior of right ureter
+- D41.22 Neoplasm of uncertain behavior of left ureter
+- D41.3 Neoplasm of uncertain behavior of urethra
+- D41.4 Neoplasm of uncertain behavior of bladder
+- D41.8 Neoplasm of uncertain behavior of other specified urinary organs
+- D41.9 Neoplasm of uncertain behavior of unspecified urinary organ
+- D42.0 Neoplasm of uncertain behavior of cerebral meninges
+- D42.1 Neoplasm of uncertain behavior of spinal meninges
+- D42.9 Neoplasm of uncertain behavior of meninges, unspecified
+- D43.0 Neoplasm of uncertain behavior of brain, supratentorial
+- D43.8 Neoplasm of uncertain behavior of other specified parts of central nervous system
+- D43.9 Neoplasm of uncertain behavior of central nervous system, unspecified
+- D44.0 Neoplasm of uncertain behavior of thyroid gland
+- D44.10 Neoplasm of uncertain behavior of unspecified adrenal gland
+- D44.11 Neoplasm of uncertain behavior of right adrenal gland
+- D44.12 Neoplasm of uncertain behavior of left adrenal gland
+- D44.3 Neoplasm of uncertain behavior of pituitary gland
+- D44.4 Neoplasm of uncertain behavior of craniopharyngeal duct
+- D44.5 Neoplasm of uncertain behavior of pineal gland
+- D44.6 Neoplasm of uncertain behavior of carotid body
+- D44.9 Neoplasm of uncertain behavior of unspecified endocrine gland
+- D48.2 Neoplasm of uncertain behavior of peripheral nerves and autonomic nervous system
+- D48.3 Neoplasm of uncertain behavior of retroperitoneum
+- D48.4 Neoplasm of uncertain behavior of peritoneum
+- D48.60 Neoplasm of uncertain behavior of unspecified breast
+- D48.61 Neoplasm of uncertain behavior of right breast
+- D48.62 Neoplasm of uncertain behavior of left breast
+- D49.3 Neoplasm of unspecified behavior of breast
+- D49.4 Neoplasm of unspecified behavior of bladder
+- D49.511 Neoplasm of unspecified behavior of right kidney
+- D49.512 Neoplasm of unspecified behavior of left kidney
+- D49.6 Neoplasm of unspecified behavior of brain
+- D49.7 Neoplasm of unspecified behavior of endocrine glands and other parts of nervous system
+- D49.81 Neoplasm of unspecified behavior of retina and choroid
+
+Tentative no; doubt: mastocytosis or a mast cell neoplasm of uncertain behavior is not a malignant neoplasm
+- D47.01 Cutaneous mastocytosis
+- D47.09 Other mast cell neoplasms of uncertain behavior

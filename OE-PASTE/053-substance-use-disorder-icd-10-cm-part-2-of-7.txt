@@ -1,0 +1,52 @@
+Substance use disorder (ICD-10-CM, part 2 of 7)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Substance use disorder" (CDSi observation 207) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "Substance Use Disorder" (NCQA PHEMUR)
+- F11.220 Opioid dependence with intoxication, uncomplicated
+- F11.221 Opioid dependence with intoxication delirium
+- F11.222 Opioid dependence with intoxication with perceptual disturbance
+- F11.229 Opioid dependence with intoxication, unspecified
+- F11.23 Opioid dependence with withdrawal
+- F11.24 Opioid dependence with opioid-induced mood disorder
+- F11.250 Opioid dependence with opioid-induced psychotic disorder with delusions
+- F11.251 Opioid dependence with opioid-induced psychotic disorder with hallucinations
+- F11.259 Opioid dependence with opioid-induced psychotic disorder, unspecified
+- F11.281 Opioid dependence with opioid-induced sexual dysfunction
+- F11.282 Opioid dependence with opioid-induced sleep disorder
+- F11.288 Opioid dependence with other opioid-induced disorder
+- F11.29 Opioid dependence with unspecified opioid-induced disorder
+- F12.10 Cannabis abuse, uncomplicated
+- F12.120 Cannabis abuse with intoxication, uncomplicated
+- F12.121 Cannabis abuse with intoxication delirium
+- F12.122 Cannabis abuse with intoxication with perceptual disturbance
+- F12.129 Cannabis abuse with intoxication, unspecified
+- F12.13 Cannabis abuse with withdrawal
+- F12.150 Cannabis abuse with psychotic disorder with delusions
+- F12.151 Cannabis abuse with psychotic disorder with hallucinations
+- F12.159 Cannabis abuse with psychotic disorder, unspecified
+- F12.180 Cannabis abuse with cannabis-induced anxiety disorder
+- F12.188 Cannabis abuse with other cannabis-induced disorder
+- F12.19 Cannabis abuse with unspecified cannabis-induced disorder
+- F12.20 Cannabis dependence, uncomplicated
+- F12.220 Cannabis dependence with intoxication, uncomplicated
+- F12.221 Cannabis dependence with intoxication delirium
+- F12.222 Cannabis dependence with intoxication with perceptual disturbance
+- F12.229 Cannabis dependence with intoxication, unspecified
+- F12.23 Cannabis dependence with withdrawal
+- F12.250 Cannabis dependence with psychotic disorder with delusions
+- F12.251 Cannabis dependence with psychotic disorder with hallucinations
+- F12.259 Cannabis dependence with psychotic disorder, unspecified
+- F12.280 Cannabis dependence with cannabis-induced anxiety disorder
+- F12.288 Cannabis dependence with other cannabis-induced disorder
+- F12.29 Cannabis dependence with unspecified cannabis-induced disorder
+- F13.10 Sedative, hypnotic or anxiolytic abuse, uncomplicated
+- F13.120 Sedative, hypnotic or anxiolytic abuse with intoxication, uncomplicated
+- F13.121 Sedative, hypnotic or anxiolytic abuse with intoxication delirium
+- F13.129 Sedative, hypnotic or anxiolytic abuse with intoxication, unspecified
+- F13.130 Sedative, hypnotic or anxiolytic abuse with withdrawal, uncomplicated
+- F13.131 Sedative, hypnotic or anxiolytic abuse with withdrawal delirium
+- F13.132 Sedative, hypnotic or anxiolytic abuse with withdrawal with perceptual disturbance
+- F13.139 Sedative, hypnotic or anxiolytic abuse with withdrawal, unspecified
+- F13.14 Sedative, hypnotic or anxiolytic abuse with sedative, hypnotic or anxiolytic-induced mood disorder
+- F13.150 Sedative, hypnotic or anxiolytic abuse with sedative, hypnotic or anxiolytic-induced psychotic disorder with delusions

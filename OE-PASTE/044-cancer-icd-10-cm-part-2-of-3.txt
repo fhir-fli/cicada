@@ -1,0 +1,53 @@
+Cancer (ICD-10-CM, part 2 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "Malignant Neoplasms" (NCQA PHEMUR); "Cancer" (American Society of Clinical Oncology Steward)
+- C50.622 Malignant neoplasm of axillary tail of left male breast
+- C50.629 Malignant neoplasm of axillary tail of unspecified male breast
+- C50.811 Malignant neoplasm of overlapping sites of right female breast
+- C50.812 Malignant neoplasm of overlapping sites of left female breast
+- C50.819 Malignant neoplasm of overlapping sites of unspecified female breast
+- C50.821 Malignant neoplasm of overlapping sites of right male breast
+- C50.822 Malignant neoplasm of overlapping sites of left male breast
+- C50.829 Malignant neoplasm of overlapping sites of unspecified male breast
+- C50.921 Malignant neoplasm of unspecified site of right male breast
+- C50.922 Malignant neoplasm of unspecified site of left male breast
+- C50.929 Malignant neoplasm of unspecified site of unspecified male breast
+- C56.3 Malignant neoplasm of bilateral ovaries
+- C82.1- (10 codes, each lymph-node location) Follicular lymphoma grade II: C82.10/1/2/3/4/5/6/7/8/9
+- C82.2- (10 codes, each lymph-node location) Follicular lymphoma grade III, unspecified: C82.20/1/2/3/4/5/6/7/8/9
+- C91.A0 Mature B-cell leukemia Burkitt-type not having achieved remission
+- C91.A1 Mature B-cell leukemia Burkitt-type, in remission
+- C91.A2 Mature B-cell leukemia Burkitt-type, in relapse
+
+Tentative yes; doubt: Langerhans-cell histiocytosis is classed with malignant neoplasms of lymphoid and related tissue in ICD-10-CM
+- C96.5 Multifocal and unisystemic Langerhans-cell histiocytosis
+
+Tentative no; reason: a neoplasm of uncertain or unspecified behavior is not a diagnosis of cancer
+- D37.01 Neoplasm of uncertain behavior of lip
+- D37.030 Neoplasm of uncertain behavior of the parotid salivary glands
+- D37.031 Neoplasm of uncertain behavior of the sublingual salivary glands
+- D37.032 Neoplasm of uncertain behavior of the submandibular salivary glands
+- D37.039 Neoplasm of uncertain behavior of the major salivary glands, unspecified
+- D37.04 Neoplasm of uncertain behavior of the minor salivary glands
+- D37.05 Neoplasm of uncertain behavior of pharynx
+- D37.09 Neoplasm of uncertain behavior of other specified sites of the oral cavity
+- D37.1 Neoplasm of uncertain behavior of stomach
+- D37.3 Neoplasm of uncertain behavior of appendix
+- D37.4 Neoplasm of uncertain behavior of colon
+- D37.5 Neoplasm of uncertain behavior of rectum
+- D37.6 Neoplasm of uncertain behavior of liver, gallbladder and bile ducts
+- D38.0 Neoplasm of uncertain behavior of larynx
+- D38.2 Neoplasm of uncertain behavior of pleura
+- D38.3 Neoplasm of uncertain behavior of mediastinum
+- D38.5 Neoplasm of uncertain behavior of other respiratory organs
+- D38.6 Neoplasm of uncertain behavior of respiratory organ, unspecified
+- D39.0 Neoplasm of uncertain behavior of uterus
+- D39.11 Neoplasm of uncertain behavior of right ovary
+- D39.12 Neoplasm of uncertain behavior of left ovary
+- D39.8 Neoplasm of uncertain behavior of other specified female genital organs
+- D39.9 Neoplasm of uncertain behavior of female genital organ, unspecified
+- D40.0 Neoplasm of uncertain behavior of prostate
+- D40.11 Neoplasm of uncertain behavior of right testis
+- D40.12 Neoplasm of uncertain behavior of left testis

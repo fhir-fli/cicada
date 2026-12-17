@@ -1,0 +1,18 @@
+Substance use disorder (ICD-10-CM, part 7 of 7)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Substance use disorder" (CDSi observation 207) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "Substance Use Disorder" (NCQA PHEMUR)
+- F19.232 Other psychoactive substance dependence with withdrawal with perceptual disturbance
+- F19.239 Other psychoactive substance dependence with withdrawal, unspecified
+- F19.24 Other psychoactive substance dependence with psychoactive substance-induced mood disorder
+- F19.250 Other psychoactive substance dependence with psychoactive substance-induced psychotic disorder with delusions
+- F19.251 Other psychoactive substance dependence with psychoactive substance-induced psychotic disorder with hallucinations
+- F19.259 Other psychoactive substance dependence with psychoactive substance-induced psychotic disorder, unspecified
+- F19.26 Other psychoactive substance dependence with psychoactive substance-induced persisting amnestic disorder
+- F19.27 Other psychoactive substance dependence with psychoactive substance-induced persisting dementia
+- F19.280 Other psychoactive substance dependence with psychoactive substance-induced anxiety disorder
+- F19.281 Other psychoactive substance dependence with psychoactive substance-induced sexual dysfunction
+- F19.282 Other psychoactive substance dependence with psychoactive substance-induced sleep disorder
+- F19.288 Other psychoactive substance dependence with other psychoactive substance-induced disorder
+- F19.29 Other psychoactive substance dependence with unspecified psychoactive substance-induced disorder

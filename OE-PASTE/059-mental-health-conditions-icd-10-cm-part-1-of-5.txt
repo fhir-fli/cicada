@@ -1,0 +1,59 @@
+Mental Health conditions (ICD-10-CM, part 1 of 5)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Mental Health conditions" (CDSi observation 208) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a psychotic or mood disorder, which the condition names
+- F06.0 Psychotic disorder with hallucinations due to known physiological condition
+- F06.1 Catatonic disorder due to known physiological condition
+- F06.2 Psychotic disorder with delusions due to known physiological condition
+- F06.30 Mood disorder due to known physiological condition, unspecified
+- F06.34 Mood disorder due to known physiological condition with mixed features
+- F20.0 Paranoid schizophrenia
+- F20.1 Disorganized schizophrenia
+- F20.2 Catatonic schizophrenia
+- F20.3 Undifferentiated schizophrenia
+- F20.5 Residual schizophrenia
+- F20.81 Schizophreniform disorder
+- F20.89 Other schizophrenia
+- F20.9 Schizophrenia, unspecified
+- F21 Schizotypal disorder
+- F22 Delusional disorders
+- F23 Brief psychotic disorder
+- F24 Shared psychotic disorder
+- F25.0 Schizoaffective disorder, bipolar type
+- F25.1 Schizoaffective disorder, depressive type
+- F25.8 Other schizoaffective disorders
+- F25.9 Schizoaffective disorder, unspecified
+- F29 Unspecified psychosis not due to a substance or known physiological condition
+- F30.10 Manic episode without psychotic symptoms, unspecified
+- F30.11 Manic episode without psychotic symptoms, mild
+- F30.12 Manic episode without psychotic symptoms, moderate
+- F30.13 Manic episode, severe, without psychotic symptoms
+- F30.2 Manic episode, severe with psychotic symptoms
+- F30.3 Manic episode in partial remission
+- F30.4 Manic episode in full remission
+- F30.8 Other manic episodes
+- F30.9 Manic episode, unspecified
+- F31.0 Bipolar disorder, current episode hypomanic
+- F31.10 Bipolar disorder, current episode manic without psychotic features, unspecified
+- F31.11 Bipolar disorder, current episode manic without psychotic features, mild
+- F31.12 Bipolar disorder, current episode manic without psychotic features, moderate
+- F31.13 Bipolar disorder, current episode manic without psychotic features, severe
+- F31.2 Bipolar disorder, current episode manic severe with psychotic features
+- F31.30 Bipolar disorder, current episode depressed, mild or moderate severity, unspecified
+- F31.31 Bipolar disorder, current episode depressed, mild
+- F31.32 Bipolar disorder, current episode depressed, moderate
+- F31.4 Bipolar disorder, current episode depressed, severe, without psychotic features
+- F31.5 Bipolar disorder, current episode depressed, severe, with psychotic features
+- F31.60 Bipolar disorder, current episode mixed, unspecified
+- F31.61 Bipolar disorder, current episode mixed, mild
+- F31.62 Bipolar disorder, current episode mixed, moderate
+- F31.63 Bipolar disorder, current episode mixed, severe, without psychotic features
+- F31.64 Bipolar disorder, current episode mixed, severe, with psychotic features
+- F31.70 Bipolar disorder, currently in remission, most recent episode unspecified
+- F31.71 Bipolar disorder, in partial remission, most recent episode hypomanic
+- F31.72 Bipolar disorder, in full remission, most recent episode hypomanic
+- F31.73 Bipolar disorder, in partial remission, most recent episode manic
+- F31.74 Bipolar disorder, in full remission, most recent episode manic
+- F31.75 Bipolar disorder, in partial remission, most recent episode depressed
+- F31.76 Bipolar disorder, in full remission, most recent episode depressed

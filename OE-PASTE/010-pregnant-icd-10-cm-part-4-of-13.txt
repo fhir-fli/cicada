@@ -1,0 +1,31 @@
+Pregnant (ICD-10-CM, part 4 of 13)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Pregnant" (CDSi observation 007) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "CDS Pregnancy" (AHRQ CDS Connect Steward); "Active Pregnancy_ICD10" (B.well Connected Health Steward)
+- O30.03- (3 codes, each trimester) Twin pregnancy, monochorionic/diamniotic: O30.031/2/3
+- O30.04- (3 codes, each trimester) Twin pregnancy, dichorionic/diamniotic: O30.041/2/3
+- O30.09- (4 codes, each trimester) Twin pregnancy, unable to determine number of placenta and number of amniotic sacs: O30.091/2/3/9
+- O30.11- (4 codes, each trimester) Triplet pregnancy with two or more monochorionic fetuses: O30.111/2/3/9
+- O30.12- (4 codes, each trimester) Triplet pregnancy with two or more monoamniotic fetuses: O30.121/2/3/9
+- O30.13- (4 codes, each trimester) Triplet pregnancy, trichorionic/triamniotic: O30.131/2/3/9
+- O30.19- (4 codes, each trimester) Triplet pregnancy, unable to determine number of placenta and number of amniotic sacs: O30.191/2/3/9
+- O30.21- (4 codes, each trimester) Quadruplet pregnancy with two or more monochorionic fetuses: O30.211/2/3/9
+- O30.22- (4 codes, each trimester) Quadruplet pregnancy with two or more monoamniotic fetuses: O30.221/2/3/9
+- O30.23- (4 codes, each trimester) Quadruplet pregnancy, quadrachorionic/quadra-amniotic: O30.231/2/3/9
+- O30.29- (4 codes, each trimester) Quadruplet pregnancy, unable to determine number of placenta and number of amniotic sacs: O30.291/2/3/9
+- O30.81- (4 codes, each trimester) Other specified multiple gestation with two or more monochorionic fetuses: O30.811/2/3/9
+- O30.82- (4 codes, each trimester) Other specified multiple gestation with two or more monoamniotic fetuses: O30.821/2/3/9
+- O30.83- (4 codes, each trimester) Other specified multiple gestation, number of chorions and amnions are both equal to the number of fetuses: O30.831/2/3/9
+- O30.89- (4 codes, each trimester) Other specified multiple gestation, unable to determine number of placenta and number of amniotic sacs: O30.891/2/3/9
+- O30.9- (3 codes, each trimester) Multiple gestation, unspecified: O30.91/2/3
+- O31.00X- (7 codes, each fetus) Papyraceous fetus, unspecified trimester: O31.00X0/1/2/3/4/5/9
+- O31.01X- (7 codes, each fetus) Papyraceous fetus, first trimester: O31.01X0/1/2/3/4/5/9
+- O31.02X- (7 codes, each fetus) Papyraceous fetus, second trimester: O31.02X0/1/2/3/4/5/9
+- O31.03X- (7 codes, each fetus) Papyraceous fetus, third trimester: O31.03X0/1/2/3/4/5/9
+- O31.11X- (7 codes, each fetus) Continuing pregnancy after spontaneous abortion of one fetus or more, first trimester: O31.11X0/1/2/3/4/5/9
+- O31.12X- (7 codes, each fetus) Continuing pregnancy after spontaneous abortion of one fetus or more, second trimester: O31.12X0/1/2/3/4/5/9
+- O31.13X- (7 codes, each fetus) Continuing pregnancy after spontaneous abortion of one fetus or more, third trimester: O31.13X0/1/2/3/4/5/9
+- O31.21X- (7 codes, each fetus) Continuing pregnancy after intrauterine death of one fetus or more, first trimester: O31.21X0/1/2/3/4/5/9
+- O31.22X- (7 codes, each fetus) Continuing pregnancy after intrauterine death of one fetus or more, second trimester: O31.22X0/1/2/3/4/5/9
+- O31.23X- (7 codes, each fetus) Continuing pregnancy after intrauterine death of one fetus or more, third trimester: O31.23X0/1/2/3/4/5/9

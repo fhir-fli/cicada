@@ -1,0 +1,36 @@
+Pregnant (ICD-10-CM, part 10 of 13)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Pregnant" (CDSi observation 007) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "CDS Pregnancy" (AHRQ CDS Connect Steward); "Active Pregnancy_ICD10" (B.well Connected Health Steward)
+- O98.31- (4 codes, each trimester) Other infections with a predominantly sexual mode of transmission complicating pregnancy: O98.311/2/3/9
+- O98.41- (4 codes, each trimester) Viral hepatitis complicating pregnancy: O98.411/2/3/9
+- O98.51- (4 codes, each trimester) Other viral diseases complicating pregnancy: O98.511/2/3/9
+- O98.61- (4 codes, each trimester) Protozoal diseases complicating pregnancy: O98.611/2/3/9
+- O98.71- (4 codes, each trimester) Human immunodeficiency virus [HIV] disease complicating pregnancy: O98.711/2/3/9
+- O98.81- (4 codes, each trimester) Other maternal infectious and parasitic diseases complicating pregnancy: O98.811/2/3/9
+- O98.91- (4 codes, each trimester) Unspecified maternal infectious and parasitic disease complicating pregnancy: O98.911/2/3/9
+- O99.01- (4 codes, each trimester) Anemia complicating pregnancy: O99.011/2/3/9
+- O99.11- (4 codes, each trimester) Other diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism complicating pregnancy: O99.111/2/3/9
+- O99.21- (4 codes, each trimester) Obesity complicating pregnancy: O99.210/1/2/3
+- O99.28- (4 codes, each trimester) Endocrine, nutritional and metabolic diseases complicating pregnancy: O99.280/1/2/3
+- O99.31- (4 codes, each trimester) Alcohol use complicating pregnancy: O99.310/1/2/3
+- O99.32- (4 codes, each trimester) Drug use complicating pregnancy: O99.320/1/2/3
+- O99.33- (4 codes, each trimester) Smoking (tobacco) complicating pregnancy: O99.330/1/2/3
+- O99.34- (4 codes, each trimester) Other mental disorders complicating pregnancy: O99.340/1/2/3
+- O99.35- (4 codes, each trimester) Diseases of the nervous system complicating pregnancy: O99.350/1/2/3
+- O99.41- (4 codes, each trimester) Diseases of the circulatory system complicating pregnancy: O99.411/2/3/9
+- O99.51- (4 codes, each trimester) Diseases of the respiratory system complicating pregnancy: O99.511/2/3/9
+- O99.61- (3 codes, each trimester) Diseases of the digestive system complicating pregnancy: O99.611/2/3
+- O99.71- (4 codes, each trimester) Diseases of the skin and subcutaneous tissue complicating pregnancy: O99.711/2/3/9
+- O99.810 Abnormal glucose complicating pregnancy
+- O99.820 Streptococcus B carrier state complicating pregnancy
+- O99.830 Other infection carrier state complicating pregnancy
+- O99.84- (4 codes, each trimester) Bariatric surgery status complicating pregnancy: O99.840/1/2/3
+- O99.891 Other specified diseases and conditions complicating pregnancy
+- O9A.11- (4 codes, each trimester) Malignant neoplasm complicating pregnancy: O9A.111/2/3/9
+- O9A.21- (4 codes, each trimester) Injury, poisoning and certain other consequences of external causes complicating pregnancy: O9A.211/2/3/9
+- O9A.31- (4 codes, each trimester) Physical abuse complicating pregnancy: O9A.311/2/3/9
+- O9A.41- (4 codes, each trimester) Sexual abuse complicating pregnancy: O9A.411/2/3/9
+- O9A.51- (4 codes, each trimester) Psychological abuse complicating pregnancy: O9A.511/2/3/9
+- Z33.3 Pregnant state, gestational carrier

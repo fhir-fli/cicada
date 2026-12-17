@@ -1,0 +1,12 @@
+Lymphoma (ICD-10-CM, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Lymphoma" (CDSi observation 179) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "Leukemia or Lymphoma" (Mathematica PSI Steward); "Malignant Neoplasm of Lymphatic and Hematopoietic Tissue" (NCQA PHEMUR)
+- C84.A- (9 codes, each lymph-node location) Cutaneous T-cell lymphoma, unspecified: C84.A0/2/3/4/5/6/7/8/9
+- C84.A1 Cutaneous T-cell lymphoma, unspecified lymph nodes of head, face, and neck
+- C84.Z- (10 codes, each lymph-node location) Other mature T/NK-cell lymphomas: C84.Z0/1/2/3/4/5/6/7/8/9
+- C85.1- (10 codes, each lymph-node location) Unspecified B-cell lymphoma: C85.10/1/2/3/4/5/6/7/8/9
+- C85.2- (10 codes, each lymph-node location) Mediastinal (thymic) large B-cell lymphoma: C85.20/1/2/3/4/5/6/7/8/9
+- C85.8- (10 codes, each lymph-node location) Other specified types of non-Hodgkin lymphoma: C85.80/1/2/3/4/5/6/7/8/9
+- C85.9- (6 codes, each lymph-node location) Non-Hodgkin lymphoma, unspecified: C85.91/2/4/5/6/7

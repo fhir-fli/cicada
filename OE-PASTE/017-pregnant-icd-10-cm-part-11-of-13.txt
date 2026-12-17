@@ -1,0 +1,28 @@
+Pregnant (ICD-10-CM, part 11 of 13)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Pregnant" (CDSi observation 007) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "CDS Pregnancy" (AHRQ CDS Connect Steward); "Active Pregnancy_ICD10" (B.well Connected Health Steward)
+- Z34.0- (3 codes, each trimester) Encounter for supervision of normal first pregnancy: Z34.01/2/3
+
+Tentative yes; reason: a published code list for this condition holds the code: "CDS Pregnancy" (AHRQ CDS Connect Steward)
+- O26.649 Intrahepatic cholestasis of pregnancy, unspecified trimester
+- O35.00X- (7 codes, each fetus) Maternal care for (suspected) central nervous system malformation or damage in fetus, unspecified: O35.00X0/1/2/3/4/5/9
+- O35.01X- (7 codes, each fetus) Maternal care for (suspected) central nervous system malformation or damage in fetus, agenesis of the corpus callosum: O35.01X0/1/2/3/4/5/9
+- O35.02X- (7 codes, each fetus) Maternal care for (suspected) central nervous system malformation or damage in fetus, anencephaly: O35.02X0/1/2/3/4/5/9
+- O35.03X- (7 codes, each fetus) Maternal care for (suspected) central nervous system malformation or damage in fetus, choroid plexus cysts: O35.03X0/1/2/3/4/5/9
+- O35.04X- (7 codes, each fetus) Maternal care for (suspected) central nervous system malformation or damage in fetus, encephalocele: O35.04X0/1/2/3/4/5/9
+- O35.05X- (7 codes, each fetus) Maternal care for (suspected) central nervous system malformation or damage in fetus, holoprosencephaly: O35.05X0/1/2/3/4/5/9
+- O35.06X- (7 codes, each fetus) Maternal care for (suspected) central nervous system malformation or damage in fetus, hydrocephaly: O35.06X0/1/2/3/4/5/9
+- O35.07X- (7 codes, each fetus) Maternal care for (suspected) central nervous system malformation or damage in fetus, microcephaly: O35.07X0/1/2/3/4/5/9
+- O35.08X- (7 codes, each fetus) Maternal care for (suspected) central nervous system malformation or damage in fetus, spina bifida: O35.08X0/1/2/3/4/5/9
+- O35.09X- (7 codes, each fetus) Maternal care for (suspected) other central nervous system malformation or damage in fetus: O35.09X0/1/2/3/4/5/9
+- O35.10X- (7 codes, each fetus) Maternal care for (suspected) chromosomal abnormality in fetus, unspecified: O35.10X0/1/2/3/4/5/9
+- O35.11X- (7 codes, each fetus) Maternal care for (suspected) chromosomal abnormality in fetus, Trisomy 13: O35.11X0/1/2/3/4/5/9
+- O35.12X- (7 codes, each fetus) Maternal care for (suspected) chromosomal abnormality in fetus, Trisomy 18: O35.12X0/1/2/3/4/5/9
+- O35.13X- (7 codes, each fetus) Maternal care for (suspected) chromosomal abnormality in fetus, Trisomy 21: O35.13X0/1/2/3/4/5/9
+- O35.14X- (7 codes, each fetus) Maternal care for (suspected) chromosomal abnormality in fetus, Turner Syndrome: O35.14X0/1/2/3/4/5/9
+- O35.15X- (7 codes, each fetus) Maternal care for (suspected) chromosomal abnormality in fetus, sex chromosome abnormality: O35.15X0/1/2/3/4/5/9
+- O35.19X- (7 codes, each fetus) Maternal care for (suspected) chromosomal abnormality in fetus, other chromosomal abnormality: O35.19X0/1/2/3/4/5/9
+- O35.AXX- (7 codes, each fetus) Maternal care for other (suspected) fetal abnormality and damage, fetal facial anomalies: O35.AXX0/1/2/3/4/5/9
+- O35.BXX- (7 codes, each fetus) Maternal care for other (suspected) fetal abnormality and damage, fetal cardiac anomalies: O35.BXX0/1/2/3/4/5/9
