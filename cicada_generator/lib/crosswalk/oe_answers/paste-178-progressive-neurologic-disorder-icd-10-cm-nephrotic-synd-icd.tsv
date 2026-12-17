@@ -1,0 +1,11 @@
+observation	icd10cm	decision	decided by
+076	O99.354	no	OpenEvidence 2026-12-16: tentative answer held; covers any nervous system disease, such as migraine or controlled epilepsy
+076	O99.355	no	OpenEvidence 2026-12-16: tentative answer held; covers any nervous system disease, such as migraine or controlled epilepsy
+167	N00.7	no	OpenEvidence 2026-12-16: tentative answer held; acute nephritic syndrome, a different syndrome from nephrotic syndrome
+169	Y07.010	no	OpenEvidence 2026-12-16: tentative answer held; names the perpetrator, not the abuse; Y07 includes neglect and non-sexual abuse
+169	Y07.020	no	OpenEvidence 2026-12-16: tentative answer held; names the perpetrator, not the abuse; Y07 includes neglect and non-sexual abuse
+181	C90.20	no	OpenEvidence 2026-12-16: tentative answer held; plasmacytoma is a separate diagnosis from multiple myeloma; myeloma is coded C90.0-
+181	C90.21	no	OpenEvidence 2026-12-16: tentative answer held; plasmacytoma is a separate diagnosis from multiple myeloma; myeloma is coded C90.0-
+181	C90.30	no	OpenEvidence 2026-12-16: tentative answer held; plasmacytoma is a separate diagnosis from multiple myeloma; myeloma is coded C90.0-
+181	C90.31	no	OpenEvidence 2026-12-16: tentative answer held; plasmacytoma is a separate diagnosis from multiple myeloma; myeloma is coded C90.0-
+186	H54.8	no	OpenEvidence 2026-12-16: tentative answer held; legal blindness records vision only; HIV has its own codes

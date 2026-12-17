@@ -1,0 +1,33 @@
+observation	icd10cm	decision	decided by
+016	I50.82	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+016	I97.131	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	B38.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	B39.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	B40.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	J43.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	J43.2	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	J43.8	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	J44.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	J44.81	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	J44.89	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	J84.116	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	J96.10	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	J96.11	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	J96.20	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	J96.21	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	J96.22	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	J98.19	no	OpenEvidence 2026-12-16: pulmonary collapse is often acute and reversible; the code says nothing about chronicity
+017	J98.3	no	OpenEvidence 2026-12-16: compensatory overinflation, not destructive emphysema; J43 excludes it
+017	P27.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	P27.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+017	P27.8	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+024	B01.11	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+024	B01.2	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+024	B02.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+024	B02.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+024	B02.24	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+024	B02.30	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+024	B02.31	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+024	B02.34	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+024	B02.7	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+024	B02.9	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person

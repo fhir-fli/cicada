@@ -1,0 +1,42 @@
+observation	icd10cm	decision	decided by
+039	A54.43	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A54.49	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A54.5	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A54.6	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A54.81	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A54.84	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A55	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A56.00	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A56.01	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A56.02	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A56.09	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A56.11	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A56.19	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A56.2	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A56.8	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A57	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A59.00	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A60.00	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A60.01	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A60.02	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A60.03	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A60.09	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A64	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	A71.0	no	OpenEvidence 2026-12-16: trachoma (ocular serovars A-C) is not sexually transmitted
+039	A71.1	no	OpenEvidence 2026-12-16: trachoma (ocular serovars A-C) is not sexually transmitted
+039	A71.9	no	OpenEvidence 2026-12-16: trachoma (ocular serovars A-C) is not sexually transmitted
+039	B97.35	no	OpenEvidence 2026-12-16: HIV is a separate ACIP hepatitis B risk group; the code belongs to the HIV condition
+039	C44.82	no	OpenEvidence 2026-12-16: skin malignancy, not an infection
+039	H54.8	no	OpenEvidence 2026-12-16: level of visual impairment, not an infection
+039	N34.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	O98.119	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	O98.12	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	O98.13	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	O98.219	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	O98.22	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	O98.23	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	O98.319	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	O98.32	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	O98.33	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+039	O98.719	no	OpenEvidence 2026-12-16: HIV is a separate ACIP hepatitis B risk group; the code belongs to the HIV condition
+039	O98.72	no	OpenEvidence 2026-12-16: HIV is a separate ACIP hepatitis B risk group; the code belongs to the HIV condition

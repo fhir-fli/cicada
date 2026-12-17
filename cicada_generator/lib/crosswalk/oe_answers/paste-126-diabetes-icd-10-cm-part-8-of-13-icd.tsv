@@ -1,0 +1,28 @@
+observation	icd10cm	decision	decided by
+014	E10.3533	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.3539	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.3541	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.3542	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.3543	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.3549	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.3551	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.3552	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.3553	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.3559	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.37X1	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.37X2	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.37X3	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.37X9	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.49	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.630	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.638	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E10: E10.8 E10.9 count
+014	E10.A0	no	OpenEvidence 2026-12-16: presymptomatic type 1 diabetes (stage 1 or 2) does not meet the diagnostic criteria for diabetes
+014	E10.A1	no	OpenEvidence 2026-12-16: stage 1: islet autoantibodies with normoglycemia; diagnostic criteria for diabetes are not met
+014	E10.A2	no	OpenEvidence 2026-12-16: stage 2: islet autoantibodies with dysglycemia below the diagnostic threshold for diabetes
+014	E11.11	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.1: E11.10 count
+014	E11.3211	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count
+014	E11.3212	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count
+014	E11.3213	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count
+014	E11.3219	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count
+014	E11.3311	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count
+014	E11.3312	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count

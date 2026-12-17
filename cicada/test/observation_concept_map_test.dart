@@ -199,13 +199,16 @@ void main() {
         expect(_codes(_icd10, 'K76.1'), contains('016'));
       });
 
-      // NLM's SNOMED CT map reaches no concept on E11.3211, so until
-      // 2026-12-14 the derivation never saw it. It is now a candidate on the
-      // review sheet beside E11.329 and counts only once reviewed yes.
-      // When OpenEvidence rules it yes, this becomes contains('014').
-      test('a code outside the NLM map does not count before review', () {
-        expect(_codes(_icd10, 'E11.3211'), isNot(contains('014')));
+      // NLM's SNOMED CT map reaches no concept on E11.3211 or P01.0, so until
+      // 2026-12-14 the derivation never saw them. Each went on the review
+      // sheet as a candidate that counts only once reviewed yes. OpenEvidence
+      // ruled E11.3211 yes on 2026-12-16 (diabetes with retinopathy) and P01.0
+      // no under 007 on 2026-12-14 (a newborn-record code; the infant is not
+      // pregnant).
+      test('a code outside the NLM map counts only as reviewed', () {
+        expect(_codes(_icd10, 'E11.3211'), contains('014'));
         expect(_codes(_icd10, 'E11.9'), contains('014'));
+        expect(_codes(_icd10, 'P01.0'), isNot(contains('007')));
       });
     });
 

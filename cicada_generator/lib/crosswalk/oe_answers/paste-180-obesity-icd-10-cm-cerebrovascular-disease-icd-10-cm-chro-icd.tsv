@@ -1,0 +1,19 @@
+observation	icd10cm	decision	decided by
+204	M79.4	no	OpenEvidence 2026-12-16: tentative answer held; hypertrophy of the infrapatellar fat pad, a local knee disorder
+206	G97.52	no	OpenEvidence 2026-12-16: tentative answer held; postprocedural bleed or hematoma of any nervous system structure; establishes neither a brain location nor vessel disease
+206	G97.62	no	OpenEvidence 2026-12-16: tentative answer held; postprocedural bleed or hematoma of any nervous system structure; establishes neither a brain location nor vessel disease
+206	M47.012	no	OpenEvidence 2026-12-16: tentative answer held; anterior spinal artery compression from spondylosis: spinal cord ischemia, not cerebrovascular disease
+206	M47.014	no	OpenEvidence 2026-12-16: tentative answer held; anterior spinal artery compression from spondylosis: spinal cord ischemia, not cerebrovascular disease
+206	M47.015	no	OpenEvidence 2026-12-16: tentative answer held; anterior spinal artery compression from spondylosis: spinal cord ischemia, not cerebrovascular disease
+254	I26.01	no	OpenEvidence 2026-12-16: tentative answer held; acute pulmonary embolism; chronic pulmonary embolism is I27.82
+254	I26.02	no	OpenEvidence 2026-12-16: tentative answer held; acute pulmonary embolism; chronic pulmonary embolism is I27.82
+254	I26.09	no	OpenEvidence 2026-12-16: tentative answer held; acute pulmonary embolism; chronic pulmonary embolism is I27.82
+254	I26.90	no	OpenEvidence 2026-12-16: tentative answer held; acute pulmonary embolism; chronic pulmonary embolism is I27.82
+254	I26.92	no	OpenEvidence 2026-12-16: tentative answer held; acute pulmonary embolism; chronic pulmonary embolism is I27.82
+254	O88.02	no	OpenEvidence 2026-12-16: tentative answer held; acute obstetric embolism of one pregnancy; chronic sequelae are coded separately
+254	O88.03	no	OpenEvidence 2026-12-16: tentative answer held; acute obstetric embolism of one pregnancy; chronic sequelae are coded separately
+254	O88.12	no	OpenEvidence 2026-12-16: tentative answer held; acute obstetric embolism of one pregnancy; chronic sequelae are coded separately
+254	O88.13	no	OpenEvidence 2026-12-16: tentative answer held; acute obstetric embolism of one pregnancy; chronic sequelae are coded separately
+254	O88.22	no	OpenEvidence 2026-12-16: tentative answer held; acute obstetric embolism of one pregnancy; chronic sequelae are coded separately
+254	O88.32	no	OpenEvidence 2026-12-16: tentative answer held; acute obstetric embolism of one pregnancy; chronic sequelae are coded separately
+254	P29.30	no	OpenEvidence 2026-12-16: tentative answer held; pulmonary hypertension of the newborn, often reversible in the first days of life

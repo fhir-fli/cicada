@@ -1,0 +1,95 @@
+observation	icd10cm	decision	decided by
+206	P52.21	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+206	P52.22	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+206	P52.3	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+206	P52.4	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+206	P52.5	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+206	P52.6	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+206	P52.8	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+206	P52.9	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+206	P91.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+206	Q28.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+206	Q28.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+206	Q28.2	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+206	Q28.3	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+206	S06.2X5A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.2X5D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.2X5S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.309A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.309D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.309S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.34AA	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.34AD	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.34AS	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.35AA	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.35AD	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.35AS	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.360A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.360D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.360S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.36AA	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.36AD	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.36AS	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.4X0A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.4X0D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.4X0S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.4XAA	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.4XAD	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.4XAS	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.5X0A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.5X0D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.5X0S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.5X9A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.5X9D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.5X9S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.5XAA	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.5XAD	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.5XAS	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.6X0A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.6X0D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.6X0S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.6X9A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.6X9D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.6X9S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.81AA	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.81AD	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.81AS	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.82AA	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.82AD	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S06.82AS	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.131A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.131D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.131S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.132A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.132D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.132S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.133A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.133D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.133S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.134A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.134D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.134S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.135A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.135D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.135S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.136A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.136D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.136S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.137A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.137D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.137S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.138A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.138D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S14.138S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S15.001A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S15.001D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S15.001S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S15.002A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S15.002D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S15.002S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S15.009A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S15.009D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S15.009S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S15.011A	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S15.011D	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease
+206	S15.011S	no	OpenEvidence 2026-12-16: OpenEvidence 2026-12-16: traumatic injury; I60-I69 excludes traumatic intracranial hemorrhage, trauma is not vascular disease

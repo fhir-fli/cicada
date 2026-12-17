@@ -1,0 +1,8 @@
+observation	icd10cm	decision	decided by
+013	D81.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+013	D81.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+013	D81.2	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+013	D81.31	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+013	D81.4	no	OpenEvidence 2026-12-16: Nezelof syndrome is a combined immunodeficiency (IUIS, PIDTC), not SCID
+013	D81.6	no	OpenEvidence 2026-12-16: MHC class I deficiency is a combined immunodeficiency far milder than SCID (IUIS)
+013	D81.7	no	OpenEvidence 2026-12-16: MHC class II deficiency is classed as combined immunodeficiency, not SCID (IUIS, PIDTC); closest call

@@ -1,0 +1,23 @@
+observation	icd10cm	decision	decided by
+007	Z3A.31	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+007	Z3A.32	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+007	Z3A.33	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+007	Z3A.34	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+007	Z3A.35	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+007	Z3A.36	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+007	Z3A.37	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+007	Z3A.38	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+007	Z3A.39	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+007	Z3A.40	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+007	Z3A.41	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+007	Z3A.42	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+010	G96.01	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+010	G96.08	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+010	G96.811	no	OpenEvidence 2026-12-16: intracranial hypotension is a pressure syndrome, not a leak; a documented leak has its own G96.0- code
+010	G96.819	no	OpenEvidence 2026-12-16: intracranial hypotension is a pressure syndrome, not a leak; a documented leak has its own G96.0- code
+010	G97.0	no	OpenEvidence 2026-12-16: transient post-dural-puncture leak into spinal epidural tissue, with no communication to the nasopharynx or middle ear
+010	G97.2	no	OpenEvidence 2026-12-16: shunt overdrainage; CSF is diverted through the device, with no dural defect or leak
+010	T85.03XA	no	OpenEvidence 2026-12-16: mechanical shunt complication; a CSF shunt is not an ACIP pneumococcal risk condition
+010	T85.03XD	no	OpenEvidence 2026-12-16: mechanical shunt complication; a CSF shunt is not an ACIP pneumococcal risk condition
+010	T85.03XS	no	OpenEvidence 2026-12-16: mechanical shunt complication; a CSF shunt is not an ACIP pneumococcal risk condition
+011	Z96.21	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person

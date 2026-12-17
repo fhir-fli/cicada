@@ -330,6 +330,14 @@ test cases send CDSi observation codes directly and never reach this path**;
   presymptomatic type 1 (E10.A-) is not 014; E11.A (remission) is 014; E84.0/E84.9 are 017;
   D81.89/D81.9 are 003; O92.03/O92.13 are 009 (the yes ones are `added_icd10cm`). A18.84
   tuberculosis of heart is neither 016 nor 254 (active infection; lasting damage has its own code).
+  MHC class I and II deficiency (D81.6, D81.7) are partial T-cell defects: 148, not 147 or 013.
+- OpenEvidence 2026-12-16, pastes 214-233 (1,010 rows, 303 no): 198 cancer is a malignant
+  neoplasm only; in situ, benign, uncertain-behavior codes, D47.02, Castleman, HES, MEN IIA,
+  AL amyloidosis and M84.5- fractures are no; D45, D46, D47.4, D47.Z1 and carcinoid syndrome
+  are yes. 199 excludes infectious pneumonia, byssinosis, pulmonary edema and ARDS. 206 excludes
+  every traumatic code, birth injury, low-grade germinal matrix hemorrhage, retinal vein
+  occlusion, MELAS and giant cell arteritis. Thalassemia minor (D56.3) is not 205; Prader-Willi
+  alone is not 204; P29.30 is not 201.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,

@@ -1,0 +1,34 @@
+observation	icd10cm	decision	decided by
+161	E09.22	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+161	E10.22	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+161	E11.22	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+161	N14.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+161	N18.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+161	N18.2	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+161	N18.30	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+161	N18.31	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+161	N18.32	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+161	N18.4	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+161	N18.5	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+161	Z52.4	no	OpenEvidence 2026-12-16: kidney donor is an encounter reason, not a disease; donors are screened as healthy
+167	N04.0	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+167	N04.20	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+167	N04.3	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+167	N04.4	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+167	N04.5	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+167	N04.6	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+167	N04.7	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+167	N04.8	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+168	D70.1	yes	OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+168	T38.6X1A	no	OpenEvidence 2026-12-16: poisoning by a hormone antagonist records an overdose, not a course of chemotherapy
+168	T38.6X1D	no	OpenEvidence 2026-12-16: poisoning by a hormone antagonist records an overdose, not a course of chemotherapy
+168	T38.6X1S	no	OpenEvidence 2026-12-16: poisoning by a hormone antagonist records an overdose, not a course of chemotherapy
+168	T38.6X2A	no	OpenEvidence 2026-12-16: poisoning by a hormone antagonist records an overdose, not a course of chemotherapy
+168	T38.6X2D	no	OpenEvidence 2026-12-16: poisoning by a hormone antagonist records an overdose, not a course of chemotherapy
+168	T38.6X2S	no	OpenEvidence 2026-12-16: poisoning by a hormone antagonist records an overdose, not a course of chemotherapy
+168	T38.991A	no	OpenEvidence 2026-12-16: poisoning by a hormone antagonist records an overdose, not a course of chemotherapy
+168	T38.991D	no	OpenEvidence 2026-12-16: poisoning by a hormone antagonist records an overdose, not a course of chemotherapy
+168	T38.991S	no	OpenEvidence 2026-12-16: poisoning by a hormone antagonist records an overdose, not a course of chemotherapy
+168	T38.992A	no	OpenEvidence 2026-12-16: poisoning by a hormone antagonist records an overdose, not a course of chemotherapy
+168	T38.992D	no	OpenEvidence 2026-12-16: poisoning by a hormone antagonist records an overdose, not a course of chemotherapy
+168	T38.992S	no	OpenEvidence 2026-12-16: poisoning by a hormone antagonist records an overdose, not a course of chemotherapy

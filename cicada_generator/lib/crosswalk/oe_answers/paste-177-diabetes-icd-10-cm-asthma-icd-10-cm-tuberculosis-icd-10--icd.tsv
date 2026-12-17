@@ -1,0 +1,12 @@
+observation	icd10cm	decision	decided by
+014	H36.821	no	OpenEvidence 2026-12-16: tentative answer held; proliferative sickle-cell retinopathy, not diabetic retinopathy; the code does not show diabetes
+014	H36.822	no	OpenEvidence 2026-12-16: tentative answer held; proliferative sickle-cell retinopathy, not diabetic retinopathy; the code does not show diabetes
+014	H36.823	no	OpenEvidence 2026-12-16: tentative answer held; proliferative sickle-cell retinopathy, not diabetic retinopathy; the code does not show diabetes
+014	L97.501	no	OpenEvidence 2026-12-16: tentative answer held; a foot ulcer of any cause; the code does not show diabetes
+027	O99.52	no	OpenEvidence 2026-12-16: tentative answer held; any respiratory disease complicating childbirth; the code does not name asthma
+031	B90.0	no	OpenEvidence 2026-12-16: tentative answer held; sequelae of treated tuberculosis, not active disease
+031	B90.2	no	OpenEvidence 2026-12-16: tentative answer held; sequelae of treated tuberculosis, not active disease
+031	Z16.23	no	OpenEvidence 2026-12-16: tentative answer held; quinolone resistance is not specific to tuberculosis
+031	Z22.7	no	OpenEvidence 2026-12-16: tentative answer held; latent tuberculosis is not active disease
+043	O99.314	no	OpenEvidence 2026-12-16: tentative answer held; records alcohol use in childbirth, not a use disorder
+072	Z22.0	no	OpenEvidence 2026-12-16: tentative answer held; the patient is the typhoid carrier, not a contact exposed to one
