@@ -1,6 +1,0 @@
-Two answers to look at again
-
-1. "Receiving long-term aspirin therapy". ACIP contraindicates live attenuated influenza vaccine in children and adolescents taking aspirin or salicylates, because of Reye syndrome. You answered that Z79.82 (Long term (current) use of aspirin) alone does not meet the condition, because the contraindication needs current therapy in a child. The code's title states current use, and the age limit is applied separately from the patient's birth date. Given that, does Z79.82 meet the condition? A false yes means a child gets inactivated influenza vaccine instead of the live one; a false no means the live vaccine for a child on aspirin.
-2. "Dementia". You answered no for F10.26 (Alcohol dependence with alcohol-induced persisting amnestic disorder), because ICD-10-CM codes Korsakoff syndrome apart from alcohol-induced persisting dementia (F10.27). DSM-5-TR classes Korsakoff syndrome as alcohol-induced major neurocognitive disorder, amnestic-confabulatory type, and major neurocognitive disorder is its term for dementia. Should F10.26 meet "Dementia"?
-
-Give the reason and a source for each answer.

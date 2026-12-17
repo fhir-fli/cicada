@@ -37,7 +37,7 @@ reviewer only.]
 312 of 337 condition cases. [TO DO: the split of the 26 disagreements by
 ruling.] The work found nine problems in CDC's supporting data and test
 cases. The chart-code review covered 3,600 SNOMED CT code–condition pairs (1,281 accepted)
-and 11,768 ICD-10-CM code–condition pairs (4,260 accepted). [TO DO: NIST FITS
+and 11,781 ICD-10-CM code–condition pairs (4,252 accepted). [TO DO: NIST FITS
 result once the evaluation matching question is settled.]
 
 **Discussion.** Published forecasting engines describe their design but not
@@ -141,10 +141,14 @@ and other codes for some. We built a map from chart codes to these
 conditions: ICD-10-CM codes through NLM's SNOMED CT to ICD-10-CM map, the
 1,450 billable ICD-10-CM codes that map never reaches but that sit beside a
 mapped code, and SNOMED CT subtypes of CDC's codes. Every pair, 3,600 SNOMED
-CT and 11,768 ICD-10-CM, had the evidence review, including 2,561
+CT and 11,781 ICD-10-CM, had the evidence review, including 2,561
 ICD-10-CM pairs that had counted with no review because every SNOMED CT
 concept NLM maps to the code is the condition; the review turned down some
-of those too (for example H54.8 legal blindness under HIV). [src: CROSSWALK-REVIEW.tsv "decided by", "why it is here";
+of those too (for example H54.8 legal blindness under HIV). Because the
+answers came from many separate conversations, we then compared codes that
+differ only by site, side, trimester or subtype under each condition; ten such
+families had been answered both ways, and the evidence review gave each one
+answer (39 pairs changed). [src: CROSSWALK-REVIEW.tsv "decided by", "why it is here";
 SNOMED-SUBTYPE-REVIEW.tsv] Allergy records are read for
 severity: a condition that ACIP limits to a severe allergic reaction is met
 by a record showing anaphylaxis or an equivalent reaction, a reaction marked
@@ -179,9 +183,9 @@ underlying-conditions test cases (version 4.6) predate the supporting data
 | Review | Pairs | Accepted | Review changed the first-pass answer |
 | --- | --- | --- | --- |
 | SNOMED CT subtypes of CDC codes (11 conditions) | 3,600 | 1,281 | 223 (168 no→yes, 55 yes→no) |
-| ICD-10-CM (7,566 codes, 162 conditions) | 11,768 | 4,260 | 1,191 (1,180 yes→no, 11 no→yes), plus 100 added by policy |
+| ICD-10-CM (7,568 codes, 162 conditions) | 11,781 | 4,252 | 1,226 (1,208 yes→no, 18 no→yes), plus 113 added by policy |
 
-[src: computed 2026-12-16 from the two review sheets]
+[src: computed 2026-12-17 from the two review sheets]
 
 **A silent error, found and fixed.** An earlier version forecast RSV
 vaccination at birth plus 75 years for some patients. The engine did not read

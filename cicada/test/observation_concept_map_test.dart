@@ -210,6 +210,31 @@ void main() {
         expect(_codes(_icd10, 'E11.9'), contains('014'));
         expect(_codes(_icd10, 'P01.0'), isNot(contains('007')));
       });
+
+      // OpenEvidence 2026-12-17, asked about sibling codes it had answered
+      // both ways in different conversations, and two rulings Claude
+      // disputed: one answer for the whole family, and both rulings reversed.
+      test('sibling codes carry one answer', () {
+        // C83.0 small cell B-cell lymphoma is lymphoma, not leukemia.
+        for (final code in ['C83.01', 'C83.03', 'C83.08']) {
+          expect(_codes(_icd10, code), contains('179'), reason: code);
+          expect(_codes(_icd10, code), isNot(contains('178')), reason: code);
+        }
+        // Zoster is the herpes zoster observation, never varicella.
+        expect(_codes(_icd10, 'B02.9'), contains('025'));
+        expect(_codes(_icd10, 'B02.9'), isNot(contains('024')));
+        // Every myelodysplastic syndrome code is cancer.
+        expect(_codes(_icd10, 'D46.9'), contains('198'));
+        expect(_codes(_icd10, 'D46.0'), contains('198'));
+      });
+
+      test('Z79.82 is long-term aspirin therapy; Korsakoff is dementia', () {
+        // 034 is otherwise never taken from a code (an aspirin order does
+        // not say long-term); Z79.82's title does.
+        expect(_codes(_icd10, 'Z79.82'), contains('034'));
+        expect(_codes(_icd10, 'F10.26'), contains('202'));
+        expect(_codes(_icd10, 'F10.96'), contains('202'));
+      });
     });
 
     // OpenEvidence 2026-10-21 rulings on the broad-code rows that differ

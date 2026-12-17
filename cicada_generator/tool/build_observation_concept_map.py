@@ -28,7 +28,11 @@ assert the observation, 'narrower' and 'relatedto' do not). Rows come from:
     sends an OMB category, detailed codes, or both, and no US Core constraint
     requires the category when a detailed code is sent.
 Observations in the policy's not_from_a_code list are never asserted from a
-code: their rows are kept as 'relatedto'. A 'wider' row reached only through a
+code: their rows are kept as 'relatedto', except a (system, code, observation)
+the policy's not_from_a_code_except names because the code itself states what
+the observation needs (OpenEvidence 2026-12-17: Z79.82 says long-term current
+aspirin use, which is 034; the generic aspirin order and CDC finding code do
+not). A 'wider' row reached only through a
 CDC code the policy lists as broad (broad_codes), or listed in review_rows, is
 asserted only when CROSSWALK-REVIEW.tsv says yes.
 
@@ -148,6 +152,11 @@ def cdcrec_descendants(meta, roots):
 def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
     policy = json.load(open(policy_path, encoding='utf-8'))
     not_from = {k: v for k, v in policy['not_from_a_code'].items() if not k.startswith('_')}
+    not_from_except = {k: v for k, v in policy.get('not_from_a_code_except', {}).items()
+                       if not k.startswith('_')}
+    for key in not_from_except:
+        if key.split('|')[2] not in not_from:
+            raise SystemExit(f'not_from_a_code_except {key}: observation is not in not_from_a_code')
     observations = cdc_observations(schedule_path)
     snomed, replacements, policy = derive_icd.with_successors(
         {k: (v[0], {c for s, c, _ in v[1] if s == 'SNOMED'}) for k, v in observations.items()},
@@ -166,7 +175,11 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
 
     def add(system, code, display, obs, equivalence, source, reason, depends_on=None):
         if obs in not_from and equivalence in ('equivalent', 'wider'):
-            equivalence, reason = 'relatedto', f'not from a code: {not_from[obs]}'
+            excepted = not_from_except.get(f'{system}|{code}|{obs}')
+            if excepted:
+                reason = f'{reason} {excepted}'.strip()
+            else:
+                equivalence, reason = 'relatedto', f'not from a code: {not_from[obs]}'
         if system == 'CVX':
             display = cvx_names[code]
         el = elements[(system, code)]

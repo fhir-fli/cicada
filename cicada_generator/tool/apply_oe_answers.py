@@ -17,7 +17,11 @@ Checks, each of which stops before anything is written:
 - no key is answered twice in the inputs;
 - decision is 'yes' or 'no' and 'decided by' starts with 'OpenEvidence ';
 - a row already decided by OpenEvidence is left alone only if it carries the
-  same decision and 'decided by'; a different earlier decision stops the run.
+  same decision and 'decided by'; a different earlier decision stops the run,
+  unless the answer has a 'supersedes' column naming that earlier decision.
+  That column is for OpenEvidence reversing itself when asked about a
+  conflict between its own answers (2026-12-17: sibling codes answered both
+  ways in different conversations); its 'decided by' must say so.
   A row decided by Claude alone is overwritten (Grey, 2026-12-14: those rows
   go to OpenEvidence too).
 
@@ -59,10 +63,13 @@ def main(sheet_path, answer_paths):
                     raise SystemExit(f'{path}: {key} decision {decision!r}')
                 if not decided_by.startswith('OpenEvidence '):
                     raise SystemExit(f'{path}: {key} decided by {decided_by!r}')
-                answers[key] = (decision, decided_by)
+                supersedes = (a.get('supersedes') or '').strip()
+                if supersedes not in ('', 'yes', 'no'):
+                    raise SystemExit(f'{path}: {key} supersedes {supersedes!r}')
+                answers[key] = (decision, decided_by, supersedes)
 
     changed = same = 0
-    for key, (decision, decided_by) in answers.items():
+    for key, (decision, decided_by, supersedes) in answers.items():
         r = by_key[key]
         old = (r[DECISION].strip(), r[DECIDED_BY].strip())
         if old == (decision, decided_by):
@@ -70,8 +77,9 @@ def main(sheet_path, answer_paths):
             continue
         if old[1].startswith('held'):
             raise SystemExit(f'{key} is held for a policy question; answer it there')
-        if old[0] and old[1].startswith('OpenEvidence'):
-            raise SystemExit(f'{key} already decided {old}; answer says {decision}')
+        if old[0] and old[1].startswith('OpenEvidence') and supersedes != old[0]:
+            raise SystemExit(f'{key} already decided {old}; answer says {decision}'
+                             + (f' and supersedes {supersedes!r}' if supersedes else ''))
         r[DECISION], r[DECIDED_BY] = decision, decided_by
         changed += 1
 
@@ -79,7 +87,7 @@ def main(sheet_path, answer_paths):
         w = csv.DictWriter(f, fieldnames=header, delimiter='\t')
         w.writeheader()
         w.writerows(rows)
-    yes = sum(1 for d, _ in answers.values() if d == 'yes')
+    yes = sum(1 for d, _, _ in answers.values() if d == 'yes')
     print(f'{len(answers)} answers ({yes} yes, {len(answers) - yes} no): '
           f'{changed} written, {same} already there', flush=True)
 
