@@ -79,6 +79,10 @@
     "_comment": "Single 'wider' rows sent to the review sheet for a cause other than a broad CDC code, keyed observation|icd10cm.",
     "013|D81.30": "SNOMED files adenosine deaminase deficiency under SCID; OpenEvidence 2026-10-19 said unspecified ADA deficiency is not SCID"
   },
+  "not_from_a_code_except": {
+    "_comment": "system|code|observation keys asserted although the observation is in not_from_a_code, because the code itself states what the observation needs.",
+    "ICD10CM|Z79.82|034": "OpenEvidence 2026-12-17: the title states long-term current aspirin use; ACIP sets no dose threshold, and the LAIV age limit is checked from the birth date"
+  },
   "added_icd10cm": {
     "_comment": [
       "ICD-10-CM rows NLM's SNOMED CT to ICD-10-CM map never reaches, added by a ruling, keyed observation|icd10cm.",
@@ -87,6 +91,19 @@
       "(OpenEvidence 2026-10-21): stem cell -> 004 + 269, solid organ -> 157 + 269, unspecified -> 269 only; skin, bone and",
       "corneal grafts -> none."
     ],
+    "179|C83.00": "OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia",
+    "179|C83.01": "OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia",
+    "179|C83.02": "OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia",
+    "179|C83.03": "OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia",
+    "179|C83.04": "OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia",
+    "179|C83.05": "OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia",
+    "179|C83.06": "OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia",
+    "179|C83.07": "OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia",
+    "179|C83.08": "OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia",
+    "179|C83.09": "OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia",
+    "179|C83.0A": "OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia",
+    "202|F10.96": "OpenEvidence 2026-12-17: alcohol-induced major neurocognitive disorder, amnestic-confabulatory type, without use disorder; DSM-5 major neurocognitive disorder is dementia",
+    "202|F10.97": "OpenEvidence 2026-12-17: alcohol-induced major neurocognitive disorder, nonamnestic-confabulatory type; DSM-5 major neurocognitive disorder is dementia",
     "004|T86.01": "OpenEvidence 2026-10-21: a hematopoietic (bone marrow or stem cell) transplant code is HSCT and Transplantation; HSCT revaccination covers autologous and allogeneic",
     "004|T86.02": "OpenEvidence 2026-10-21: a hematopoietic (bone marrow or stem cell) transplant code is HSCT and Transplantation; HSCT revaccination covers autologous and allogeneic",
     "004|T86.5": "OpenEvidence 2026-10-21: a hematopoietic (bone marrow or stem cell) transplant code is HSCT and Transplantation; HSCT revaccination covers autologous and allogeneic",

@@ -345,6 +345,14 @@ test cases send CDSi observation codes directly and never reach this path**;
   methemoglobinemia, M90.5- osteonecrosis and carbon monoxide. 285 neuromuscular is chronic
   junction or muscle disease only (myasthenia, Lambert-Eaton, Schwartz-Jampel); botulism, toxic
   myoneural disorders, ophthalmoplegia, neuralgic amyotrophy, diabetic amyotrophy and P94.0 no.
+- OpenEvidence 2026-12-17, sibling conflicts (39 rows reversed via the `supersedes` column of
+  apply_oe_answers.py): a site, side, trimester, remission, ascites or bleeding character never
+  changes an answer. All B02 zoster -> 025 only, not 024. Blood cancers never 258 (D47.0- too).
+  C83.0- is lymphoma: not 178, added to 179. MDS (all D46), D45, D47.1, D47.3, D47.4 -> 198;
+  D47.02 and D75.81 not. O98.7- HIV in pregnancy -> 186, not 039. O99.31- and K70 not 043. All
+  I26.9- and I74 not 254. All H34.1- -> 206; both I97.13- -> 016; both I85.1- -> 015. Z79.82
+  -> 034 (age is checked from birth date; 034 stays not_from_a_code, Z79.82 is the one
+  not_from_a_code_except key); F10.26, F10.96, F10.97 -> 202 (DSM-5 major NCD).
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,

@@ -18277,12 +18277,6 @@
      "display": "Zoster encephalitis",
      "target": [
       {
-       "code": "024",
-       "display": "Healthcare provider verified history of or diagnosis of Varicella",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
        "code": "025",
        "display": "Healthcare provider verified history or diagnosis of Herpes Zoster",
        "equivalence": "wider",
@@ -18294,12 +18288,6 @@
      "code": "B02.1",
      "display": "Zoster meningitis",
      "target": [
-      {
-       "code": "024",
-       "display": "Healthcare provider verified history of or diagnosis of Varicella",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
       {
        "code": "025",
        "display": "Healthcare provider verified history or diagnosis of Herpes Zoster",
@@ -18333,18 +18321,6 @@
      ]
     },
     {
-     "code": "B02.24",
-     "display": "Postherpetic myelitis",
-     "target": [
-      {
-       "code": "024",
-       "display": "Healthcare provider verified history of or diagnosis of Varicella",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      }
-     ]
-    },
-    {
      "code": "B02.29",
      "display": "Other postherpetic nervous system involvement",
      "target": [
@@ -18361,12 +18337,6 @@
      "display": "Zoster ocular disease, unspecified",
      "target": [
       {
-       "code": "024",
-       "display": "Healthcare provider verified history of or diagnosis of Varicella",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
        "code": "025",
        "display": "Healthcare provider verified history or diagnosis of Herpes Zoster",
        "equivalence": "wider",
@@ -18378,12 +18348,6 @@
      "code": "B02.31",
      "display": "Zoster conjunctivitis",
      "target": [
-      {
-       "code": "024",
-       "display": "Healthcare provider verified history of or diagnosis of Varicella",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
       {
        "code": "025",
        "display": "Healthcare provider verified history or diagnosis of Herpes Zoster",
@@ -18421,12 +18385,6 @@
      "display": "Zoster scleritis",
      "target": [
       {
-       "code": "024",
-       "display": "Healthcare provider verified history of or diagnosis of Varicella",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
        "code": "025",
        "display": "Healthcare provider verified history or diagnosis of Herpes Zoster",
        "equivalence": "wider",
@@ -18451,12 +18409,6 @@
      "display": "Disseminated zoster",
      "target": [
       {
-       "code": "024",
-       "display": "Healthcare provider verified history of or diagnosis of Varicella",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
        "code": "025",
        "display": "Healthcare provider verified history or diagnosis of Herpes Zoster",
        "equivalence": "wider",
@@ -18480,12 +18432,6 @@
      "code": "B02.9",
      "display": "Zoster without complications",
      "target": [
-      {
-       "code": "024",
-       "display": "Healthcare provider verified history of or diagnosis of Varicella",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
       {
        "code": "025",
        "display": "Healthcare provider verified history or diagnosis of Herpes Zoster",
@@ -28691,6 +28637,12 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 10 of 10 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
+      },
+      {
+       "code": "179",
+       "display": "Lymphoma",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia)"
       }
      ]
     },
@@ -28699,16 +28651,16 @@
      "display": "Small cell B-cell lymphoma, lymph nodes of head, face, and neck",
      "target": [
       {
-       "code": "178",
-       "display": "Leukemia",
-       "equivalence": "wider",
-       "comment": "ICD-10-CM hierarchy: under C83.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C83.0: C83.03 count)"
-      },
-      {
        "code": "198",
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under C83.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C83.0: C83.00 C83.02 C83.03 count)"
+      },
+      {
+       "code": "179",
+       "display": "Lymphoma",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia)"
       }
      ]
     },
@@ -28721,6 +28673,12 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
+      },
+      {
+       "code": "179",
+       "display": "Lymphoma",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia)"
       }
      ]
     },
@@ -28733,6 +28691,12 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
+      },
+      {
+       "code": "179",
+       "display": "Lymphoma",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia)"
       }
      ]
     },
@@ -28745,6 +28709,12 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
+      },
+      {
+       "code": "179",
+       "display": "Lymphoma",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia)"
       }
      ]
     },
@@ -28757,6 +28727,12 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
+      },
+      {
+       "code": "179",
+       "display": "Lymphoma",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia)"
       }
      ]
     },
@@ -28765,16 +28741,16 @@
      "display": "Small cell B-cell lymphoma, intrapelvic lymph nodes",
      "target": [
       {
-       "code": "178",
-       "display": "Leukemia",
-       "equivalence": "wider",
-       "comment": "ICD-10-CM hierarchy: under C83.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C83.0: C83.03 count)"
-      },
-      {
        "code": "198",
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under C83.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C83.0: C83.00 C83.02 C83.03 count)"
+      },
+      {
+       "code": "179",
+       "display": "Lymphoma",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia)"
       }
      ]
     },
@@ -28787,6 +28763,12 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
+      },
+      {
+       "code": "179",
+       "display": "Lymphoma",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia)"
       }
      ]
     },
@@ -28799,6 +28781,12 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
+      },
+      {
+       "code": "179",
+       "display": "Lymphoma",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia)"
       }
      ]
     },
@@ -28807,16 +28795,16 @@
      "display": "Small cell B-cell lymphoma, extranodal and solid organ sites",
      "target": [
       {
-       "code": "178",
-       "display": "Leukemia",
-       "equivalence": "wider",
-       "comment": "ICD-10-CM hierarchy: under C83.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C83.0: C83.03 count)"
-      },
-      {
        "code": "198",
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under C83.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C83.0: C83.00 C83.02 C83.03 count)"
+      },
+      {
+       "code": "179",
+       "display": "Lymphoma",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia)"
       }
      ]
     },
@@ -28825,16 +28813,16 @@
      "display": "Small cell B-cell lymphoma, in remission",
      "target": [
       {
-       "code": "178",
-       "display": "Leukemia",
-       "equivalence": "wider",
-       "comment": "ICD-10-CM hierarchy: under C83.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C83.0: C83.03 count)"
-      },
-      {
        "code": "198",
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under C83.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C83.0: C83.00 C83.02 C83.03 count)"
+      },
+      {
+       "code": "179",
+       "display": "Lymphoma",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia)"
       }
      ]
     },
@@ -31127,12 +31115,6 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 14 of 37 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-14: tentative answer held; lymphoma)"
-      },
-      {
-       "code": "258",
-       "display": "Chronic hematologic disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 14 of 37 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: persistent primary blood or marrow disorder (Red Book: chronic is 3 months or more))"
       }
      ]
     },
@@ -31175,12 +31157,6 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 3 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-14: tentative answer held; malignant neoplasm)"
-      },
-      {
-       "code": "258",
-       "display": "Chronic hematologic disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 3 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: persistent primary blood or marrow disorder (Red Book: chronic is 3 months or more))"
       }
      ]
     },
@@ -31247,12 +31223,6 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 4 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-14: tentative answer held; malignant neoplasm)"
-      },
-      {
-       "code": "258",
-       "display": "Chronic hematologic disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 4 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: persistent primary blood or marrow disorder (Red Book: chronic is 3 months or more))"
       }
      ]
     },
@@ -31271,12 +31241,6 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 41 of 43 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-14: tentative answer held; malignant neoplasm)"
-      },
-      {
-       "code": "258",
-       "display": "Chronic hematologic disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 41 of 43 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: persistent primary blood or marrow disorder (Red Book: chronic is 3 months or more))"
       }
      ]
     },
@@ -32903,12 +32867,6 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 4 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-14: tentative answer held; malignant neoplasm)"
-      },
-      {
-       "code": "258",
-       "display": "Chronic hematologic disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 4 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: persistent primary blood or marrow disorder (Red Book: chronic is 3 months or more))"
       }
      ]
     },
@@ -33467,12 +33425,6 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 9 of 9 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "258",
-       "display": "Chronic hematologic disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 8 of 9 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: persistent primary blood or marrow disorder (Red Book: chronic is 3 months or more))"
       }
      ]
     },
@@ -33629,12 +33581,6 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 4 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-14: tentative answer held; malignant neoplasm)"
-      },
-      {
-       "code": "258",
-       "display": "Chronic hematologic disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 4 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: persistent primary blood or marrow disorder (Red Book: chronic is 3 months or more))"
       }
      ]
     },
@@ -33672,6 +33618,12 @@
      "code": "D46.1",
      "display": "Refractory anemia with ring sideroblasts",
      "target": [
+      {
+       "code": "198",
+       "display": "Cancer",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 2 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-17 (sibling-conflict question, reverses its earlier answer): myelodysplastic syndromes and myeloproliferative neoplasms carry malignant ICD-O-3 behavior, as essential thrombocythemia does; D47.02 and D75.81 stay no)"
+      },
       {
        "code": "258",
        "display": "Chronic hematologic disorders",
@@ -33751,6 +33703,12 @@
      "display": "Myelodysplastic syndrome, unspecified",
      "target": [
       {
+       "code": "198",
+       "display": "Cancer",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 7 of 8 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-17 (sibling-conflict question, reverses its earlier answer): myelodysplastic syndromes and myeloproliferative neoplasms carry malignant ICD-O-3 behavior, as essential thrombocythemia does; D47.02 and D75.81 stay no)"
+      },
+      {
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
@@ -33811,6 +33769,12 @@
      "display": "Other myelodysplastic syndromes",
      "target": [
       {
+       "code": "198",
+       "display": "Cancer",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 7 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-17 (sibling-conflict question, reverses its earlier answer): myelodysplastic syndromes and myeloproliferative neoplasms carry malignant ICD-O-3 behavior, as essential thrombocythemia does; D47.02 and D75.81 stay no)"
+      },
+      {
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
@@ -33819,21 +33783,15 @@
      ]
     },
     {
-     "code": "D47.09",
-     "display": "Other mast cell neoplasms of uncertain behavior",
-     "target": [
-      {
-       "code": "258",
-       "display": "Chronic hematologic disorders",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 5 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: persistent primary blood or marrow disorder (Red Book: chronic is 3 months or more))"
-      }
-     ]
-    },
-    {
      "code": "D47.1",
      "display": "Chronic myeloproliferative disease",
      "target": [
+      {
+       "code": "198",
+       "display": "Cancer",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 7 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-17 (sibling-conflict question, reverses its earlier answer): myelodysplastic syndromes and myeloproliferative neoplasms carry malignant ICD-O-3 behavior, as essential thrombocythemia does; D47.02 and D75.81 stay no)"
+      },
       {
        "code": "258",
        "display": "Chronic hematologic disorders",
@@ -42983,6 +42941,12 @@
        "display": "Alcoholism",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under F10.2, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F10.2: F10.29 count)"
+      },
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under F10.2, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-17 (sibling-conflict question, reverses its earlier answer): FY2027 inclusion term: alcohol-induced major neurocognitive disorder, amnestic-confabulatory type; DSM-5 major neurocognitive disorder is dementia)"
       }
      ]
     },
@@ -43055,6 +43019,30 @@
        "display": "Alcoholism",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
+      }
+     ]
+    },
+    {
+     "code": "F10.96",
+     "display": "Alcohol use, unspecified with alcohol-induced persisting amnestic disorder",
+     "target": [
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-17: alcohol-induced major neurocognitive disorder, amnestic-confabulatory type, without use disorder; DSM-5 major neurocognitive disorder is dementia)"
+      }
+     ]
+    },
+    {
+     "code": "F10.97",
+     "display": "Alcohol use, unspecified with alcohol-induced persisting dementia",
+     "target": [
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-17: alcohol-induced major neurocognitive disorder, nonamnestic-confabulatory type; DSM-5 major neurocognitive disorder is dementia)"
       }
      ]
     },
@@ -44465,6 +44453,18 @@
        "display": "Cerebrospinal fluid leaks",
        "equivalence": "wider",
        "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-14: by ACIP wording: a spinal dural CSF leak, and ACIP does not restrict by site; spinal leaks seldom cause meningitis)"
+      }
+     ]
+    },
+    {
+     "code": "H34.10",
+     "display": "Central retinal artery occlusion, unspecified eye",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 2 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-17 (sibling-conflict question, reverses its earlier answer): central retinal artery occlusion is retinal infarction, an acute ischemic stroke (AHA 2021); an unspecified eye is the same disease)"
       }
      ]
     },
@@ -46457,18 +46457,6 @@
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 10 of 27 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; chronic ischemic heart disease)"
-      }
-     ]
-    },
-    {
-     "code": "I26.99",
-     "display": "Other pulmonary embolism without acute cor pulmonale",
-     "target": [
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 24 of 28 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; pulmonary embolism is a CDC code for \"Chronic cardiovascular disease\")"
       }
      ]
     },
@@ -53727,42 +53715,6 @@
      ]
     },
     {
-     "code": "I74.3",
-     "display": "Embolism and thrombosis of arteries of the lower extremities",
-     "target": [
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 52 of 53 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; arterial thrombosis is a CDC code for \"Chronic cardiovascular disease\")"
-      }
-     ]
-    },
-    {
-     "code": "I74.8",
-     "display": "Embolism and thrombosis of other arteries",
-     "target": [
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 20 of 22 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; arterial thrombosis is a CDC code for \"Chronic cardiovascular disease\")"
-      }
-     ]
-    },
-    {
-     "code": "I74.9",
-     "display": "Embolism and thrombosis of unspecified artery",
-     "target": [
-      {
-       "code": "254",
-       "display": "Chronic cardiovascular disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 15 of 39 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; arterial thrombosis is a CDC code for \"Chronic cardiovascular disease\")"
-      }
-     ]
-    },
-    {
      "code": "I75.011",
      "display": "Atheroembolism of right upper extremity",
      "target": [
@@ -54119,6 +54071,30 @@
        "display": "Chronic liver disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 3 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: secondary varices indicate portal hypertension, mostly from chronic liver disease)"
+      }
+     ]
+    },
+    {
+     "code": "I85.11",
+     "display": "Secondary esophageal varices with bleeding",
+     "target": [
+      {
+       "code": "015",
+       "display": "Chronic liver disease",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 7 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-17 (sibling-conflict question, reverses its earlier answer): secondary varices are due to cirrhosis, alcoholic or toxic liver disease; bleeding is a complication, not a different disease)"
+      }
+     ]
+    },
+    {
+     "code": "I97.130",
+     "display": "Postprocedural heart failure following cardiac surgery",
+     "target": [
+      {
+       "code": "016",
+       "display": "Chronic heart disease",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-17 (sibling-conflict question, reverses its earlier answer): postprocedural heart failure; the sixth character names only the preceding surgery)"
       }
      ]
     },
@@ -55547,12 +55523,6 @@
        "display": "Chronic liver disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 5 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-14: alcoholic liver disease, named by ACIP)"
-      },
-      {
-       "code": "043",
-       "display": "Alcoholism",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 5 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: alcohol use disorder or its sequela)"
       }
      ]
     },
@@ -58297,12 +58267,6 @@
      "display": "Human immunodeficiency virus [HIV] disease complicating pregnancy, first trimester",
      "target": [
       {
-       "code": "039",
-       "display": "Receives treatment for STD",
-       "equivalence": "wider",
-       "comment": "ICD-10-CM hierarchy: under O98.7, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.7: O98.72 count)"
-      },
-      {
        "code": "186",
        "display": "HIV Infection",
        "equivalence": "wider",
@@ -58315,12 +58279,6 @@
      "display": "Human immunodeficiency virus [HIV] disease complicating pregnancy, second trimester",
      "target": [
       {
-       "code": "039",
-       "display": "Receives treatment for STD",
-       "equivalence": "wider",
-       "comment": "ICD-10-CM hierarchy: under O98.7, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.7: O98.72 count)"
-      },
-      {
        "code": "186",
        "display": "HIV Infection",
        "equivalence": "wider",
@@ -58332,12 +58290,6 @@
      "code": "O98.713",
      "display": "Human immunodeficiency virus [HIV] disease complicating pregnancy, third trimester",
      "target": [
-      {
-       "code": "039",
-       "display": "Receives treatment for STD",
-       "equivalence": "wider",
-       "comment": "ICD-10-CM hierarchy: under O98.7, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.7: O98.72 count)"
-      },
       {
        "code": "186",
        "display": "HIV Infection",
@@ -58374,12 +58326,6 @@
      "code": "O98.73",
      "display": "Human immunodeficiency virus [HIV] disease complicating the puerperium",
      "target": [
-      {
-       "code": "039",
-       "display": "Receives treatment for STD",
-       "equivalence": "wider",
-       "comment": "ICD-10-CM hierarchy: under O98.7, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-15: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.7: O98.72 count)"
-      },
       {
        "code": "186",
        "display": "HIV Infection",
@@ -58457,18 +58403,6 @@
        "display": "Obesity",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under O99.21, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O99.21: O99.210 O99.214 count)"
-      }
-     ]
-    },
-    {
-     "code": "O99.310",
-     "display": "Alcohol use complicating pregnancy, unspecified trimester",
-     "target": [
-      {
-       "code": "043",
-       "display": "Alcoholism",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 3 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: alcohol use disorder or its sequela)"
       }
      ]
     },
@@ -62477,6 +62411,18 @@
        "display": "Immunosuppressive therapy",
        "equivalence": "wider",
        "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence, 2026-10-19: implies current immunosuppressive therapy (dose not coded))"
+      }
+     ]
+    },
+    {
+     "code": "Z79.82",
+     "display": "Long term (current) use of aspirin",
+     "target": [
+      {
+       "code": "034",
+       "display": "Receiving long-term aspirin therapy",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-17 (sibling-conflict question, reverses its earlier answer): the title states current long-term aspirin use; ACIP sets no dose threshold, and the 2-18 year age limit is checked from the birth date) OpenEvidence 2026-12-17: the title states long-term current aspirin use; ACIP sets no dose threshold, and the LAIV age limit is checked from the birth date"
       }
      ]
     },
