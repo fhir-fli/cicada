@@ -1,0 +1,12 @@
+observation	icd10cm	decision	decided by
+273	B99.9	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+273	D47.2	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+273	D80.2	yes	OpenEvidence 2026-12-16: tentative answer held; IgA deficiency is an immunoglobulin deficiency
+273	D80.3	yes	OpenEvidence 2026-12-16: tentative answer held; IgG subclass deficiency
+273	D80.9	yes	OpenEvidence 2026-12-16: tentative answer held; antibody deficiency
+273	D89.89	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+274	D84.1	no	OpenEvidence 2026-12-16: tentative answer held; complement deficiency is not complement-inhibitor use
+274	Z79.899	no	OpenEvidence 2026-12-16: tentative answer held; drug not named
+277	D56.9	no	OpenEvidence 2026-12-16: tentative answer held; a hemoglobin disorder is not lab work with chikungunya
+277	D57.3	no	OpenEvidence 2026-12-16: tentative answer held; a hemoglobin disorder is not lab work with chikungunya
+277	D58.2	no	OpenEvidence 2026-12-16: tentative answer held; a hemoglobin disorder is not lab work with chikungunya

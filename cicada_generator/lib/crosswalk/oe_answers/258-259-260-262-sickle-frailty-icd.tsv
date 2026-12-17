@@ -1,0 +1,21 @@
+observation	icd10cm	decision	decided by
+258	R59.1	no	OpenEvidence 2026-12-16: tentative answer held; enlarged lymph nodes
+258	R59.9	no	OpenEvidence 2026-12-16: tentative answer held; enlarged lymph nodes
+259	D56.0	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+259	D56.1	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+259	D56.2	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+259	D56.4	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+259	D57.00	yes	OpenEvidence 2026-12-16: tentative answer held; sickle cell disease
+259	H35.20	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+259	H36.89	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+259	I42.8	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+259	K77	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+259	M10.40	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+259	M14.80	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+259	N08	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+259	N17.2	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+259	N26.9	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+259	O99.02	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+260	R06.89	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+260	Z59.3	no	OpenEvidence 2026-12-16: tentative answer held; institution residence is not a neuromuscular condition
+262	R54	yes	OpenEvidence 2026-12-16: tentative answer held; age-related physical debility is frailty

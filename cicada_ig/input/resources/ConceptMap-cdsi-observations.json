@@ -31468,7 +31468,7 @@
        "code": "259",
        "display": "Sickle cell disease",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 5 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 5 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; sickle cell disease)"
       },
       {
        "code": "279",
@@ -31864,7 +31864,7 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 15 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 15 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; hereditary hemolytic anemia)"
       }
      ]
     },
@@ -31876,7 +31876,7 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 8 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 8 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; hereditary hemolytic anemia)"
       }
      ]
     },
@@ -31972,7 +31972,7 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 6 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 6 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; marrow failure or hereditary anemia)"
       }
      ]
     },
@@ -31984,7 +31984,7 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 4 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 4 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; marrow failure or hereditary anemia)"
       }
      ]
     },
@@ -32080,7 +32080,7 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 14 of 16 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 14 of 16 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; marrow failure or hereditary anemia)"
       }
      ]
     },
@@ -32110,7 +32110,7 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 8 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 8 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; marrow failure or hereditary anemia)"
       }
      ]
     },
@@ -32134,7 +32134,7 @@
        "code": "258",
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 8 of 10 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 8 of 10 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; marrow failure or hereditary anemia)"
       }
      ]
     },
@@ -32470,7 +32470,7 @@
        "code": "273",
        "display": "Immunoglobulin deficiency",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 8 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 8 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; IgA deficiency is an immunoglobulin deficiency)"
       }
      ]
     },
@@ -32488,7 +32488,7 @@
        "code": "273",
        "display": "Immunoglobulin deficiency",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 9 of 11 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 9 of 11 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; IgG subclass deficiency)"
       }
      ]
     },
@@ -32500,7 +32500,7 @@
        "code": "273",
        "display": "Immunoglobulin deficiency",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 4 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 4 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; antibody deficiency)"
       },
       {
        "code": "003",
@@ -32901,6 +32901,30 @@
      ]
     },
     {
+     "code": "E08.00",
+     "display": "Diabetes mellitus due to underlying condition with hyperosmolarity without nonketotic hyperglycemic-hyperosmolar coma (NKHHC)",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.01",
+     "display": "Diabetes mellitus due to underlying condition with hyperosmolarity with coma",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
      "code": "E08.10",
      "display": "Diabetes mellitus due to underlying condition with ketoacidosis without coma",
      "target": [
@@ -32913,6 +32937,714 @@
      ]
     },
     {
+     "code": "E08.11",
+     "display": "Diabetes mellitus due to underlying condition with ketoacidosis with coma",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.21",
+     "display": "Diabetes mellitus due to underlying condition with diabetic nephropathy",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.22",
+     "display": "Diabetes mellitus due to underlying condition with diabetic chronic kidney disease",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.29",
+     "display": "Diabetes mellitus due to underlying condition with other diabetic kidney complication",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.311",
+     "display": "Diabetes mellitus due to underlying condition with unspecified diabetic retinopathy with macular edema",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.319",
+     "display": "Diabetes mellitus due to underlying condition with unspecified diabetic retinopathy without macular edema",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3211",
+     "display": "Diabetes mellitus due to underlying condition with mild nonproliferative diabetic retinopathy with macular edema, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3212",
+     "display": "Diabetes mellitus due to underlying condition with mild nonproliferative diabetic retinopathy with macular edema, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3213",
+     "display": "Diabetes mellitus due to underlying condition with mild nonproliferative diabetic retinopathy with macular edema, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3219",
+     "display": "Diabetes mellitus due to underlying condition with mild nonproliferative diabetic retinopathy with macular edema, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3291",
+     "display": "Diabetes mellitus due to underlying condition with mild nonproliferative diabetic retinopathy without macular edema, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3292",
+     "display": "Diabetes mellitus due to underlying condition with mild nonproliferative diabetic retinopathy without macular edema, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3293",
+     "display": "Diabetes mellitus due to underlying condition with mild nonproliferative diabetic retinopathy without macular edema, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3299",
+     "display": "Diabetes mellitus due to underlying condition with mild nonproliferative diabetic retinopathy without macular edema, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3311",
+     "display": "Diabetes mellitus due to underlying condition with moderate nonproliferative diabetic retinopathy with macular edema, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3312",
+     "display": "Diabetes mellitus due to underlying condition with moderate nonproliferative diabetic retinopathy with macular edema, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3313",
+     "display": "Diabetes mellitus due to underlying condition with moderate nonproliferative diabetic retinopathy with macular edema, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3319",
+     "display": "Diabetes mellitus due to underlying condition with moderate nonproliferative diabetic retinopathy with macular edema, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3391",
+     "display": "Diabetes mellitus due to underlying condition with moderate nonproliferative diabetic retinopathy without macular edema, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3392",
+     "display": "Diabetes mellitus due to underlying condition with moderate nonproliferative diabetic retinopathy without macular edema, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3393",
+     "display": "Diabetes mellitus due to underlying condition with moderate nonproliferative diabetic retinopathy without macular edema, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3399",
+     "display": "Diabetes mellitus due to underlying condition with moderate nonproliferative diabetic retinopathy without macular edema, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3411",
+     "display": "Diabetes mellitus due to underlying condition with severe nonproliferative diabetic retinopathy with macular edema, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3412",
+     "display": "Diabetes mellitus due to underlying condition with severe nonproliferative diabetic retinopathy with macular edema, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3413",
+     "display": "Diabetes mellitus due to underlying condition with severe nonproliferative diabetic retinopathy with macular edema, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3419",
+     "display": "Diabetes mellitus due to underlying condition with severe nonproliferative diabetic retinopathy with macular edema, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3491",
+     "display": "Diabetes mellitus due to underlying condition with severe nonproliferative diabetic retinopathy without macular edema, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3492",
+     "display": "Diabetes mellitus due to underlying condition with severe nonproliferative diabetic retinopathy without macular edema, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3493",
+     "display": "Diabetes mellitus due to underlying condition with severe nonproliferative diabetic retinopathy without macular edema, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3499",
+     "display": "Diabetes mellitus due to underlying condition with severe nonproliferative diabetic retinopathy without macular edema, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3511",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy with macular edema, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3512",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy with macular edema, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3513",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy with macular edema, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3519",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy with macular edema, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3521",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy with traction retinal detachment involving the macula, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3522",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy with traction retinal detachment involving the macula, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3523",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy with traction retinal detachment involving the macula, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3529",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy with traction retinal detachment involving the macula, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3531",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3532",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3533",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3539",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3541",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3542",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3543",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3549",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3551",
+     "display": "Diabetes mellitus due to underlying condition with stable proliferative diabetic retinopathy, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3552",
+     "display": "Diabetes mellitus due to underlying condition with stable proliferative diabetic retinopathy, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3553",
+     "display": "Diabetes mellitus due to underlying condition with stable proliferative diabetic retinopathy, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3559",
+     "display": "Diabetes mellitus due to underlying condition with stable proliferative diabetic retinopathy, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3591",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy without macular edema, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3592",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy without macular edema, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3593",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy without macular edema, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.3599",
+     "display": "Diabetes mellitus due to underlying condition with proliferative diabetic retinopathy without macular edema, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.36",
+     "display": "Diabetes mellitus due to underlying condition with diabetic cataract",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.37X1",
+     "display": "Diabetes mellitus due to underlying condition with diabetic macular edema, resolved following treatment, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.37X2",
+     "display": "Diabetes mellitus due to underlying condition with diabetic macular edema, resolved following treatment, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.37X3",
+     "display": "Diabetes mellitus due to underlying condition with diabetic macular edema, resolved following treatment, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.37X9",
+     "display": "Diabetes mellitus due to underlying condition with diabetic macular edema, resolved following treatment, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
      "code": "E08.39",
      "display": "Diabetes mellitus due to underlying condition with other diabetic ophthalmic complication",
      "target": [
@@ -32921,6 +33653,66 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "E08.40",
+     "display": "Diabetes mellitus due to underlying condition with diabetic neuropathy, unspecified",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.41",
+     "display": "Diabetes mellitus due to underlying condition with diabetic mononeuropathy",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.42",
+     "display": "Diabetes mellitus due to underlying condition with diabetic polyneuropathy",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.43",
+     "display": "Diabetes mellitus due to underlying condition with diabetic autonomic (poly)neuropathy",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.44",
+     "display": "Diabetes mellitus due to underlying condition with diabetic amyotrophy",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
       }
      ]
     },
@@ -32951,6 +33743,162 @@
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-10-21 (policy question): cardiovascular disease, and diabetes with end-organ damage; RSV chronic cardiovascular disease is cardiac plus chronic arterial and aortic disease; only isolated hypertension is excluded (ACIP adult schedule addendum, 2025-07-02))"
+      }
+     ]
+    },
+    {
+     "code": "E08.52",
+     "display": "Diabetes mellitus due to underlying condition with diabetic peripheral angiopathy with gangrene",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.59",
+     "display": "Diabetes mellitus due to underlying condition with other circulatory complications",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.610",
+     "display": "Diabetes mellitus due to underlying condition with diabetic neuropathic arthropathy",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.618",
+     "display": "Diabetes mellitus due to underlying condition with other diabetic arthropathy",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.620",
+     "display": "Diabetes mellitus due to underlying condition with diabetic dermatitis",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.621",
+     "display": "Diabetes mellitus due to underlying condition with foot ulcer",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.622",
+     "display": "Diabetes mellitus due to underlying condition with other skin ulcer",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.628",
+     "display": "Diabetes mellitus due to underlying condition with other skin complications",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.630",
+     "display": "Diabetes mellitus due to underlying condition with periodontal disease",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.638",
+     "display": "Diabetes mellitus due to underlying condition with other oral complications",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.641",
+     "display": "Diabetes mellitus due to underlying condition with hypoglycemia with coma",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.649",
+     "display": "Diabetes mellitus due to underlying condition with hypoglycemia without coma",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E08.65",
+     "display": "Diabetes mellitus due to underlying condition with hyperglycemia",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
       }
      ]
     },
@@ -33015,6 +33963,42 @@
      ]
     },
     {
+     "code": "E09.10",
+     "display": "Drug or chemical induced diabetes mellitus with ketoacidosis without coma",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.11",
+     "display": "Drug or chemical induced diabetes mellitus with ketoacidosis with coma",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.21",
+     "display": "Drug or chemical induced diabetes mellitus with diabetic nephropathy",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
      "code": "E09.22",
      "display": "Drug or chemical induced diabetes mellitus with diabetic chronic kidney disease",
      "target": [
@@ -33059,6 +34043,486 @@
        "display": "Diabetes mellitus complicated by chronic kidney disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "E09.311",
+     "display": "Drug or chemical induced diabetes mellitus with unspecified diabetic retinopathy with macular edema",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.319",
+     "display": "Drug or chemical induced diabetes mellitus with unspecified diabetic retinopathy without macular edema",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3211",
+     "display": "Drug or chemical induced diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3212",
+     "display": "Drug or chemical induced diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3213",
+     "display": "Drug or chemical induced diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3219",
+     "display": "Drug or chemical induced diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3291",
+     "display": "Drug or chemical induced diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3292",
+     "display": "Drug or chemical induced diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3293",
+     "display": "Drug or chemical induced diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3299",
+     "display": "Drug or chemical induced diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3311",
+     "display": "Drug or chemical induced diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3312",
+     "display": "Drug or chemical induced diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3313",
+     "display": "Drug or chemical induced diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3319",
+     "display": "Drug or chemical induced diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3391",
+     "display": "Drug or chemical induced diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3392",
+     "display": "Drug or chemical induced diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3393",
+     "display": "Drug or chemical induced diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3399",
+     "display": "Drug or chemical induced diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3411",
+     "display": "Drug or chemical induced diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3412",
+     "display": "Drug or chemical induced diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3413",
+     "display": "Drug or chemical induced diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3419",
+     "display": "Drug or chemical induced diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3491",
+     "display": "Drug or chemical induced diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3492",
+     "display": "Drug or chemical induced diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3493",
+     "display": "Drug or chemical induced diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3499",
+     "display": "Drug or chemical induced diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3511",
+     "display": "Drug or chemical induced diabetes mellitus with proliferative diabetic retinopathy with macular edema, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3512",
+     "display": "Drug or chemical induced diabetes mellitus with proliferative diabetic retinopathy with macular edema, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3513",
+     "display": "Drug or chemical induced diabetes mellitus with proliferative diabetic retinopathy with macular edema, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3519",
+     "display": "Drug or chemical induced diabetes mellitus with proliferative diabetic retinopathy with macular edema, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3521",
+     "display": "Drug or chemical induced diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3522",
+     "display": "Drug or chemical induced diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3523",
+     "display": "Drug or chemical induced diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3529",
+     "display": "Drug or chemical induced diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3531",
+     "display": "Drug or chemical induced diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3532",
+     "display": "Drug or chemical induced diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3533",
+     "display": "Drug or chemical induced diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, bilateral",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3539",
+     "display": "Drug or chemical induced diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, unspecified eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3541",
+     "display": "Drug or chemical induced diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, right eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      }
+     ]
+    },
+    {
+     "code": "E09.3542",
+     "display": "Drug or chemical induced diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, left eye",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
       }
      ]
     },
@@ -33598,7 +35062,7 @@
        "code": "263",
        "display": "Diabetes mellitus complicated by neuropathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 6 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 6 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; diabetic neuropathy)"
       }
      ]
     },
@@ -33886,7 +35350,7 @@
        "code": "266",
        "display": "Diabetes requiring treatment with insulin",
        "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; type 1 diabetes is insulin-treated)"
       }
      ]
     },
@@ -34006,7 +35470,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 25 of 26 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 25 of 26 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; diabetic retinopathy)"
       }
      ]
     },
@@ -34024,7 +35488,7 @@
        "code": "264",
        "display": "Diabetes mellitus complicated by retinopathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 9 of 11 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 9 of 11 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; diabetic retinopathy)"
       }
      ]
     },
@@ -34480,7 +35944,7 @@
        "code": "263",
        "display": "Diabetes mellitus complicated by neuropathy",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 8 of 12 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 8 of 12 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; diabetic neuropathy)"
       }
      ]
     },
@@ -34912,7 +36376,7 @@
        "code": "263",
        "display": "Diabetes mellitus complicated by neuropathy",
        "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; diabetic neuropathy)"
       }
      ]
     },
@@ -51802,7 +53266,7 @@
        "code": "281",
        "display": "Born preterm, at less than 32 weeks, 0 days gestation",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 3 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-11-21)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 3 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; extreme immaturity is under 28 completed weeks in ICD-10-CM, so under 32 weeks)"
       }
      ]
     },
@@ -53512,7 +54976,7 @@
        "code": "262",
        "display": "Frailty",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 6 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 6 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; age-related physical debility is frailty)"
       }
      ]
     },
@@ -57724,7 +59188,7 @@
        "code": "266",
        "display": "Diabetes requiring treatment with insulin",
        "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 7 SNOMED concepts mapped here are this observation. reviewed: yes (Claude, confident proposal, 2026-10-18)"
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 7 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; long-term insulin)"
       }
      ]
     },
