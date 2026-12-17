@@ -1,0 +1,24 @@
+observation	icd10cm	decision	decided by
+077	T50.B95A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+077	Z88.9	no	OpenEvidence 2026-12-16: tentative answer held; not the 1963-1967 measles vaccine
+079	T50.A95A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+079	T50.A95D	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+079	T50.A95S	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+080	D69.59	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+080	T50.A95A	no	OpenEvidence 2026-12-16: any adverse effect of any severity from an unnamed non-pertussis bacterial vaccine; ACIP uses this condition for a severe allergic reaction, so the code alone would withhold vaccines ACIP does not restrict
+080	T50.A95D	no	OpenEvidence 2026-12-16: any adverse effect of any severity from an unnamed non-pertussis bacterial vaccine; ACIP uses this condition for a severe allergic reaction, so the code alone would withhold vaccines ACIP does not restrict
+080	T50.A95S	no	OpenEvidence 2026-12-16: any adverse effect of any severity from an unnamed non-pertussis bacterial vaccine; ACIP uses this condition for a severe allergic reaction, so the code alone would withhold vaccines ACIP does not restrict
+080	T50.Z15A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+080	T50.Z15D	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+080	T50.Z15S	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+081	G04.02	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+081	T50.A15A	no	OpenEvidence 2026-12-16: names pertussis-containing vaccines (DTaP-IPV may be among them), not polio alone, and any adverse effect of any severity
+081	T50.A15D	no	OpenEvidence 2026-12-16: names pertussis-containing vaccines (DTaP-IPV may be among them), not polio alone, and any adverse effect of any severity
+081	T50.A15S	no	OpenEvidence 2026-12-16: names pertussis-containing vaccines (DTaP-IPV may be among them), not polio alone, and any adverse effect of any severity
+081	T50.B95A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+081	T50.B95D	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+081	T50.B95S	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+081	T80.52XA	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+081	T80.52XD	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+081	T80.52XS	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+081	Z91.012	no	OpenEvidence 2026-12-16: egg allergy (a header in FY2027; billable Z91.0120-Z91.0122) is not a reaction to polio vaccine; IPV allergens are streptomycin, polymyxin B and neomycin

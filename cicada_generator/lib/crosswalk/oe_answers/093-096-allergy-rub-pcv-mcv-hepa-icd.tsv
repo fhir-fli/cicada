@@ -1,0 +1,29 @@
+observation	icd10cm	decision	decided by
+093	G04.02	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+093	T50.B95A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+093	T50.B95D	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+093	T50.B95S	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+093	T80.52XA	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+093	T80.52XD	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+093	T80.52XS	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+094	T50.A95A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+094	T50.A95D	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+094	T50.A95S	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+094	T50.B95A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+094	T80.52XA	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+094	T80.52XD	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+094	T80.52XS	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+095	T50.A95A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+095	T50.A95D	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+095	T50.A95S	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+095	T50.B95A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+095	T80.52XA	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+095	T80.52XD	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+095	T80.52XS	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+096	G04.02	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+096	T50.B95A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+096	T50.B95D	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+096	T50.B95S	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+096	T80.52XA	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+096	T80.52XD	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+096	T80.52XS	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine

@@ -1,0 +1,46 @@
+observation	icd10cm	decision	decided by
+086	G04.02	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+086	R50.83	no	OpenEvidence 2026-12-16: tentative answer held; fever is not a severe allergic reaction
+086	T50.A25A	no	OpenEvidence 2026-12-16: tentative answer held; vaccines without a pertussis component
+086	T50.A25D	no	OpenEvidence 2026-12-16: tentative answer held; vaccines without a pertussis component
+086	T50.A25S	no	OpenEvidence 2026-12-16: tentative answer held; vaccines without a pertussis component
+086	T50.A95A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+086	T50.A95D	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+086	T50.A95S	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+086	T50.B95A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+086	T50.B95D	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+086	T50.B95S	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+086	T50.Z15A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+086	T50.Z15D	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+086	T50.Z15S	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+086	T80.52XA	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+086	T80.52XD	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+086	T80.52XS	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+087	G04.02	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+087	R50.83	no	OpenEvidence 2026-12-16: tentative answer held; fever is not a severe allergic reaction
+087	T50.A95A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+087	T50.A95D	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+087	T50.A95S	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+087	T50.B95A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+087	T50.B95D	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+087	T50.B95S	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+087	T50.Z15A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+087	T50.Z15D	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+087	T50.Z15S	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+087	T80.52XA	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+087	T80.52XD	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+087	T80.52XS	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+088	G04.02	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+088	R50.83	no	OpenEvidence 2026-12-16: tentative answer held; fever is not a severe allergic reaction
+088	T50.A95A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+088	T50.A95D	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+088	T50.A95S	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+088	T50.B95A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+088	T50.B95D	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+088	T50.B95S	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+088	T50.Z15A	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+088	T50.Z15D	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+088	T50.Z15S	no	OpenEvidence 2026-12-16: names a vaccine group, not the vaccine, and any adverse effect of any severity; no allergic reaction shown
+088	T80.52XA	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+088	T80.52XD	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+088	T80.52XS	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
