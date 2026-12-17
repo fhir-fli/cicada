@@ -1,0 +1,19 @@
+observation	icd10cm	decision	decided by
+027	J45.22	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J45.2: J45.20 J45.21 count
+027	J45.32	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J45.3: J45.30 J45.31 count
+027	J45.42	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J45.4: J45.40 J45.41 count
+027	J45.52	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J45.5: J45.50 J45.51 count
+027	J45.902	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J45.90: J45.901 count
+027	O99.511	no	OpenEvidence 2026-12-16: covers any condition in J00-J99; O99 says use an additional code for the specific condition
+027	O99.512	no	OpenEvidence 2026-12-16: covers any condition in J00-J99; O99 says use an additional code for the specific condition
+027	O99.513	no	OpenEvidence 2026-12-16: covers any condition in J00-J99; O99 says use an additional code for the specific condition
+027	O99.53	no	OpenEvidence 2026-12-16: covers any condition in J00-J99; O99 says use an additional code for the specific condition
+031	A17.89	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under A17: A17.0 A17.1 A17.9 count
+031	B90.8	no	OpenEvidence 2026-12-16: a sequela code is used when the tuberculosis itself is no longer present
+031	O98.011	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.0: O98.02 O98.03 count
+031	O98.012	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.0: O98.02 O98.03 count
+031	O98.013	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O98.0: O98.02 O98.03 count
+031	Z16.22	no	OpenEvidence 2026-12-16: a drug-resistance modifier for any infection, not specific to tuberculosis
+031	Z22.341	no	OpenEvidence 2026-12-16: carrier of an unrelated organism, not tuberculosis
+031	Z22.350	no	OpenEvidence 2026-12-16: carrier of an unrelated organism, not tuberculosis
+031	Z22.359	no	OpenEvidence 2026-12-16: carrier of an unrelated organism, not tuberculosis

@@ -1,0 +1,16 @@
+observation	icd10cm	decision	decided by
+076	E74.819	no	OpenEvidence 2026-12-16: unspecified glucose transport disorder includes renal glycosuria (E74.818); does not establish a neurologic disorder
+076	E88.43	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E88.4: E88.42 count
+076	G40.411	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G40.4: G40.42 count
+076	G40.419	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G40.4: G40.42 count
+076	G40.803	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G40.80: G40.801 G40.804 count
+076	G40.811	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G40.81: G40.812 G40.814 count
+076	G40.813	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G40.81: G40.812 G40.814 count
+076	G40.833	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G40.83: G40.834 count
+076	G40.C01	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G40.C0: G40.C09 count
+076	O99.351	no	OpenEvidence 2026-12-16: covers any condition in G00-G99 (migraine, controlled epilepsy); O99 says use an additional code for the specific condition
+076	O99.352	no	OpenEvidence 2026-12-16: covers any condition in G00-G99 (migraine, controlled epilepsy); O99 says use an additional code for the specific condition
+076	O99.353	no	OpenEvidence 2026-12-16: covers any condition in G00-G99 (migraine, controlled epilepsy); O99 says use an additional code for the specific condition
+101	Z91.0121	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z91.012: Z91.0120 count
+101	Z91.0122	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z91.012: Z91.0120 count
+104	Z91.041	no	OpenEvidence 2026-12-16: radiographic dye allergy status; latex is Z91.040

@@ -1,0 +1,13 @@
+observation	icd10cm	decision	decided by
+198	O9A.112	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O9A.1: O9A.12 count
+198	O9A.113	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O9A.1: O9A.12 count
+198	O9A.13	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O9A.1: O9A.12 count
+198	T86.290	no	OpenEvidence 2026-12-16: cardiac allograft vasculopathy is a vascular complication of heart transplant, not a neoplasm; transplant malignancy is coded C80.2 or D47.Z1
+198	Z17.21	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z17: Z17.0 count
+198	Z17.22	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z17: Z17.0 count
+198	Z17.31	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z17: Z17.0 count
+198	Z17.32	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z17: Z17.0 count
+198	Z17.410	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z17: Z17.0 count
+198	Z17.411	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z17: Z17.0 count
+198	Z17.420	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z17: Z17.0 count
+198	Z17.421	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z17: Z17.0 count

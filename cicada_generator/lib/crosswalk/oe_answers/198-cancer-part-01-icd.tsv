@@ -1,0 +1,25 @@
+observation	icd10cm	decision	decided by
+198	C06.80	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C06: C06.0 C06.1 C06.2 count
+198	C06.89	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C06: C06.0 C06.1 C06.2 count
+198	C34.81	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C34: C34.2 count
+198	C34.82	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C34: C34.2 count
+198	C44.1921	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C44.19: C44.191 count
+198	C44.1922	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C44.19: C44.191 count
+198	C44.1991	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C44.19: C44.191 count
+198	C44.1992	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C44.19: C44.191 count
+198	C44.292	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C44.29: C44.291 count
+198	C44.299	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C44.29: C44.291 count
+198	C44.390	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C44.39: C44.391 C44.399 count
+198	C44.49	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C44.4: C44.40 C44.41 C44.42 count
+198	C44.591	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C44.59: C44.590 C44.599 count
+198	C44.692	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C44.69: C44.691 count
+198	C44.699	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C44.69: C44.691 count
+198	C44.81	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C44.8: C44.80 C44.82 count
+198	C44.89	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C44.8: C44.80 C44.82 count
+198	C4A.51	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C4A: C4A.0 C4A.4 C4A.9 count
+198	C4A.8	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C4A: C4A.0 C4A.4 C4A.9 count
+198	C50.911	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C50.91: C50.919 count
+198	C50.912	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C50.91: C50.919 count
+198	C57.7	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C57: C57.3 C57.4 C57.8 count
+198	C69.81	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C69.8: C69.80 count
+198	C69.82	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C69.8: C69.80 count

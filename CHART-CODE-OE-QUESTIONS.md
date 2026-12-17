@@ -1,55 +1,28 @@
-# 51 QUESTIONS OPEN (51 kept from earlier builds; new in this build: 0 ICD-10-CM codes in 0 pastes, 0 SNOMED CT codes in 0 pastes, plus 0 policy questions)
+# 24 QUESTIONS OPEN (24 kept from earlier builds; new in this build: 0 ICD-10-CM codes in 0 pastes, 0 SNOMED CT codes in 0 pastes, plus 0 policy questions)
 
 Each question is one file in OE-PASTE/, at most 4000 characters: open it, select all, paste it into OpenEvidence. Delete the file once its answers are applied.
 
 - [093-chronic-cardiovascular-disease-icd-10-cm-part-14-of-16.txt](OE-PASTE/093-chronic-cardiovascular-disease-icd-10-cm-part-14-of-16.txt) Chronic cardiovascular disease (ICD-10-CM, part 14 of 16) (pasted; answers not yet applied), 3963 characters
 - [103-chronic-hematologic-disorders-icd-10-cm-part-7-of-9.txt](OE-PASTE/103-chronic-hematologic-disorders-icd-10-cm-part-7-of-9.txt) Chronic hematologic disorders (ICD-10-CM, part 7 of 9) (pasted; answers not yet applied), 3900 characters
-- [124-diabetes-icd-10-cm-part-6-of-13.txt](OE-PASTE/124-diabetes-icd-10-cm-part-6-of-13.txt) Diabetes (ICD-10-CM, part 6 of 13) (pasted; answers not yet applied), 3826 characters
-- [125-diabetes-icd-10-cm-part-7-of-13.txt](OE-PASTE/125-diabetes-icd-10-cm-part-7-of-13.txt) Diabetes (ICD-10-CM, part 7 of 13) (pasted; answers not yet applied), 3837 characters
 - [126-diabetes-icd-10-cm-part-8-of-13.txt](OE-PASTE/126-diabetes-icd-10-cm-part-8-of-13.txt) Diabetes (ICD-10-CM, part 8 of 13) (pasted; answers not yet applied), 3778 characters
-- [127-diabetes-icd-10-cm-part-9-of-13.txt](OE-PASTE/127-diabetes-icd-10-cm-part-9-of-13.txt) Diabetes (ICD-10-CM, part 9 of 13) (pasted; answers not yet applied), 3851 characters
-- [128-diabetes-icd-10-cm-part-10-of-13.txt](OE-PASTE/128-diabetes-icd-10-cm-part-10-of-13.txt) Diabetes (ICD-10-CM, part 10 of 13) (pasted; answers not yet applied), 3887 characters
-- [129-diabetes-icd-10-cm-part-11-of-13.txt](OE-PASTE/129-diabetes-icd-10-cm-part-11-of-13.txt) Diabetes (ICD-10-CM, part 11 of 13) (pasted; answers not yet applied), 3872 characters
-- [130-diabetes-icd-10-cm-part-12-of-13.txt](OE-PASTE/130-diabetes-icd-10-cm-part-12-of-13.txt) Diabetes (ICD-10-CM, part 12 of 13) (pasted; answers not yet applied), 3844 characters
-- [131-diabetes-icd-10-cm-part-13-of-13-chronic-liver-disease-icd-10-cm.txt](OE-PASTE/131-diabetes-icd-10-cm-part-13-of-13-chronic-liver-disease-icd-10-cm.txt) Diabetes (ICD-10-CM, part 13 of 13) (pasted; answers not yet applied), 3286 characters
-- [134-asthma-icd-10-cm-tuberculosis-icd-10-cm.txt](OE-PASTE/134-asthma-icd-10-cm-tuberculosis-icd-10-cm.txt) Asthma (ICD-10-CM) (pasted; answers not yet applied), 3410 characters
-- [137-alcoholism-icd-10-cm-intimate-exposure-to-a-documented-s-typhi-carrier-icd-10-cm.txt](OE-PASTE/137-alcoholism-icd-10-cm-intimate-exposure-to-a-documented-s-typhi-carrier-icd-10-cm.txt) Alcoholism (ICD-10-CM), 3563 characters
-- [138-progressive-neurologic-disorder-icd-10-cm-allergic-reaction-to-egg-protein-icd-1.txt](OE-PASTE/138-progressive-neurologic-disorder-icd-10-cm-allergic-reaction-to-egg-protein-icd-1.txt) Progressive neurologic disorder (ICD-10-CM), 3881 characters
-- [139-t-lymphocyte-cell-mediated-and-humoral-complete-defects-icd-10-cm-t-lymphocyte-c.txt](OE-PASTE/139-t-lymphocyte-cell-mediated-and-humoral-complete-defects-icd-10-cm-t-lymphocyte-c.txt) T-lymphocyte [cell-mediated and humoral] - Complete defects (ICD-10-CM), 3305 characters
-- [140-nephrotic-syndrome-icd-10-cm-history-of-sexual-abuse-or-assault-icd-10-cm.txt](OE-PASTE/140-nephrotic-syndrome-icd-10-cm-history-of-sexual-abuse-or-assault-icd-10-cm.txt) Nephrotic Syndrome (ICD-10-CM), 2788 characters
-- [141-leukemia-icd-10-cm-part-1-of-2.txt](OE-PASTE/141-leukemia-icd-10-cm-part-1-of-2.txt) Leukemia (ICD-10-CM, part 1 of 2), 3952 characters
-- [142-leukemia-icd-10-cm-part-2-of-2.txt](OE-PASTE/142-leukemia-icd-10-cm-part-2-of-2.txt) Leukemia (ICD-10-CM, part 2 of 2), 2587 characters
-- [143-hodgkin-s-disease-icd-10-cm-multiple-myeloma-icd-10-cm.txt](OE-PASTE/143-hodgkin-s-disease-icd-10-cm-multiple-myeloma-icd-10-cm.txt) Hodgkin's disease (ICD-10-CM), 3320 characters
-- [144-hiv-infection-icd-10-cm.txt](OE-PASTE/144-hiv-infection-icd-10-cm.txt) HIV Infection (ICD-10-CM), 3537 characters
-- [145-cancer-icd-10-cm-part-1-of-11.txt](OE-PASTE/145-cancer-icd-10-cm-part-1-of-11.txt) Cancer (ICD-10-CM, part 1 of 11), 3871 characters
-- [146-cancer-icd-10-cm-part-2-of-11.txt](OE-PASTE/146-cancer-icd-10-cm-part-2-of-11.txt) Cancer (ICD-10-CM, part 2 of 11), 3868 characters
-- [147-cancer-icd-10-cm-part-3-of-11.txt](OE-PASTE/147-cancer-icd-10-cm-part-3-of-11.txt) Cancer (ICD-10-CM, part 3 of 11), 3829 characters
-- [148-cancer-icd-10-cm-part-4-of-11.txt](OE-PASTE/148-cancer-icd-10-cm-part-4-of-11.txt) Cancer (ICD-10-CM, part 4 of 11), 3917 characters
-- [149-cancer-icd-10-cm-part-5-of-11.txt](OE-PASTE/149-cancer-icd-10-cm-part-5-of-11.txt) Cancer (ICD-10-CM, part 5 of 11), 3778 characters
-- [150-cancer-icd-10-cm-part-6-of-11.txt](OE-PASTE/150-cancer-icd-10-cm-part-6-of-11.txt) Cancer (ICD-10-CM, part 6 of 11), 3978 characters
-- [151-cancer-icd-10-cm-part-7-of-11.txt](OE-PASTE/151-cancer-icd-10-cm-part-7-of-11.txt) Cancer (ICD-10-CM, part 7 of 11), 3934 characters
-- [152-cancer-icd-10-cm-part-8-of-11.txt](OE-PASTE/152-cancer-icd-10-cm-part-8-of-11.txt) Cancer (ICD-10-CM, part 8 of 11), 3854 characters
-- [153-cancer-icd-10-cm-part-9-of-11.txt](OE-PASTE/153-cancer-icd-10-cm-part-9-of-11.txt) Cancer (ICD-10-CM, part 9 of 11), 3861 characters
-- [154-cancer-icd-10-cm-part-10-of-11.txt](OE-PASTE/154-cancer-icd-10-cm-part-10-of-11.txt) Cancer (ICD-10-CM, part 10 of 11), 3918 characters
-- [155-cancer-icd-10-cm-part-11-of-11.txt](OE-PASTE/155-cancer-icd-10-cm-part-11-of-11.txt) Cancer (ICD-10-CM, part 11 of 11), 1699 characters
-- [156-interstitial-lung-disease-icd-10-cm-pulmonary-hypertension-icd-10-cm.txt](OE-PASTE/156-interstitial-lung-disease-icd-10-cm-pulmonary-hypertension-icd-10-cm.txt) Interstitial lung disease (ICD-10-CM), 3648 characters
-- [157-dementia-icd-10-cm-part-1-of-2.txt](OE-PASTE/157-dementia-icd-10-cm-part-1-of-2.txt) Dementia (ICD-10-CM, part 1 of 2), 3845 characters
-- [158-dementia-icd-10-cm-part-2-of-2-obesity-icd-10-cm.txt](OE-PASTE/158-dementia-icd-10-cm-part-2-of-2-obesity-icd-10-cm.txt) Dementia (ICD-10-CM, part 2 of 2), 3157 characters
-- [159-thalassemia-icd-10-cm.txt](OE-PASTE/159-thalassemia-icd-10-cm.txt) Thalassemia (ICD-10-CM), 880 characters
-- [160-cerebrovascular-disease-icd-10-cm-part-1-of-6.txt](OE-PASTE/160-cerebrovascular-disease-icd-10-cm-part-1-of-6.txt) Cerebrovascular disease (ICD-10-CM, part 1 of 6), 3921 characters
-- [161-cerebrovascular-disease-icd-10-cm-part-2-of-6.txt](OE-PASTE/161-cerebrovascular-disease-icd-10-cm-part-2-of-6.txt) Cerebrovascular disease (ICD-10-CM, part 2 of 6), 3827 characters
-- [162-cerebrovascular-disease-icd-10-cm-part-3-of-6.txt](OE-PASTE/162-cerebrovascular-disease-icd-10-cm-part-3-of-6.txt) Cerebrovascular disease (ICD-10-CM, part 3 of 6), 3835 characters
-- [163-cerebrovascular-disease-icd-10-cm-part-4-of-6.txt](OE-PASTE/163-cerebrovascular-disease-icd-10-cm-part-4-of-6.txt) Cerebrovascular disease (ICD-10-CM, part 4 of 6), 3787 characters
-- [164-cerebrovascular-disease-icd-10-cm-part-5-of-6.txt](OE-PASTE/164-cerebrovascular-disease-icd-10-cm-part-5-of-6.txt) Cerebrovascular disease (ICD-10-CM, part 5 of 6), 3852 characters
-- [165-cerebrovascular-disease-icd-10-cm-part-6-of-6-chronic-obstructive-pulmonary-dise.txt](OE-PASTE/165-cerebrovascular-disease-icd-10-cm-part-6-of-6-chronic-obstructive-pulmonary-dise.txt) Cerebrovascular disease (ICD-10-CM, part 6 of 6), 2963 characters
-- [166-chronic-cardiovascular-disease-icd-10-cm-part-1-of-2.txt](OE-PASTE/166-chronic-cardiovascular-disease-icd-10-cm-part-1-of-2.txt) Chronic cardiovascular disease (ICD-10-CM, part 1 of 2), 3832 characters
-- [167-chronic-cardiovascular-disease-icd-10-cm-part-2-of-2-diabetes-mellitus-complicat.txt](OE-PASTE/167-chronic-cardiovascular-disease-icd-10-cm-part-2-of-2-diabetes-mellitus-complicat.txt) Chronic cardiovascular disease (ICD-10-CM, part 2 of 2), 3516 characters
-- [168-severe-obesity-icd-10-cm-chronic-hematologic-disorders-icd-10-cm.txt](OE-PASTE/168-severe-obesity-icd-10-cm-chronic-hematologic-disorders-icd-10-cm.txt) Severe obesity (ICD-10-CM), 3625 characters
-- [169-sickle-cell-disease-icd-10-cm.txt](OE-PASTE/169-sickle-cell-disease-icd-10-cm.txt) Sickle cell disease (ICD-10-CM), 2770 characters
-- [170-diabetes-mellitus-complicated-by-neuropathy-icd-10-cm.txt](OE-PASTE/170-diabetes-mellitus-complicated-by-neuropathy-icd-10-cm.txt) Diabetes mellitus complicated by neuropathy (ICD-10-CM), 1793 characters
-- [171-diabetes-mellitus-complicated-by-retinopathy-icd-10-cm-part-1-of-2.txt](OE-PASTE/171-diabetes-mellitus-complicated-by-retinopathy-icd-10-cm-part-1-of-2.txt) Diabetes mellitus complicated by retinopathy (ICD-10-CM, part 1 of 2), 3947 characters
-- [172-diabetes-mellitus-complicated-by-retinopathy-icd-10-cm-part-2-of-2.txt](OE-PASTE/172-diabetes-mellitus-complicated-by-retinopathy-icd-10-cm-part-2-of-2.txt) Diabetes mellitus complicated by retinopathy (ICD-10-CM, part 2 of 2), 1156 characters
-- [173-hemoglobinopathy-disorder-icd-10-cm-part-1-of-2.txt](OE-PASTE/173-hemoglobinopathy-disorder-icd-10-cm-part-1-of-2.txt) Hemoglobinopathy disorder (ICD-10-CM, part 1 of 2), 3848 characters
-- [174-hemoglobinopathy-disorder-icd-10-cm-part-2-of-2-neuromuscular-disorders-icd-10-c.txt](OE-PASTE/174-hemoglobinopathy-disorder-icd-10-cm-part-2-of-2-neuromuscular-disorders-icd-10-c.txt) Hemoglobinopathy disorder (ICD-10-CM, part 2 of 2), 1722 characters
-- [175-diabetes-edge-codes-and-six-codes-that-may-belong-to-another-condition-icd-10-cm.txt](OE-PASTE/175-diabetes-edge-codes-and-six-codes-that-may-belong-to-another-condition-icd-10-cm.txt) Diabetes edge codes, and six codes that may belong to another condition (ICD-10-CM), 2061 characters
-- [176-tuberculosis-of-heart-a18-84-chronic-heart-disease-or-not-icd-10-cm.txt](OE-PASTE/176-tuberculosis-of-heart-a18-84-chronic-heart-disease-or-not-icd-10-cm.txt) Tuberculosis of heart (A18.84): chronic heart disease or not? (ICD-10-CM), 1375 characters
+- [156-interstitial-lung-disease-icd-10-cm-pulmonary-hypertension-icd-10-cm.txt](OE-PASTE/156-interstitial-lung-disease-icd-10-cm-pulmonary-hypertension-icd-10-cm.txt) Interstitial lung disease (ICD-10-CM) (pasted; answers not yet applied), 3648 characters
+- [157-dementia-icd-10-cm-part-1-of-2.txt](OE-PASTE/157-dementia-icd-10-cm-part-1-of-2.txt) Dementia (ICD-10-CM, part 1 of 2) (pasted; answers not yet applied), 3845 characters
+- [158-dementia-icd-10-cm-part-2-of-2-obesity-icd-10-cm.txt](OE-PASTE/158-dementia-icd-10-cm-part-2-of-2-obesity-icd-10-cm.txt) Dementia (ICD-10-CM, part 2 of 2) (pasted; answers not yet applied), 3157 characters
+- [159-thalassemia-icd-10-cm.txt](OE-PASTE/159-thalassemia-icd-10-cm.txt) Thalassemia (ICD-10-CM) (pasted; answers not yet applied), 880 characters
+- [160-cerebrovascular-disease-icd-10-cm-part-1-of-6.txt](OE-PASTE/160-cerebrovascular-disease-icd-10-cm-part-1-of-6.txt) Cerebrovascular disease (ICD-10-CM, part 1 of 6) (pasted; answers not yet applied), 3921 characters
+- [161-cerebrovascular-disease-icd-10-cm-part-2-of-6.txt](OE-PASTE/161-cerebrovascular-disease-icd-10-cm-part-2-of-6.txt) Cerebrovascular disease (ICD-10-CM, part 2 of 6) (pasted; answers not yet applied), 3827 characters
+- [162-cerebrovascular-disease-icd-10-cm-part-3-of-6.txt](OE-PASTE/162-cerebrovascular-disease-icd-10-cm-part-3-of-6.txt) Cerebrovascular disease (ICD-10-CM, part 3 of 6) (pasted; answers not yet applied), 3835 characters
+- [163-cerebrovascular-disease-icd-10-cm-part-4-of-6.txt](OE-PASTE/163-cerebrovascular-disease-icd-10-cm-part-4-of-6.txt) Cerebrovascular disease (ICD-10-CM, part 4 of 6) (pasted; answers not yet applied), 3787 characters
+- [164-cerebrovascular-disease-icd-10-cm-part-5-of-6.txt](OE-PASTE/164-cerebrovascular-disease-icd-10-cm-part-5-of-6.txt) Cerebrovascular disease (ICD-10-CM, part 5 of 6) (pasted; answers not yet applied), 3852 characters
+- [165-cerebrovascular-disease-icd-10-cm-part-6-of-6-chronic-obstructive-pulmonary-dise.txt](OE-PASTE/165-cerebrovascular-disease-icd-10-cm-part-6-of-6-chronic-obstructive-pulmonary-dise.txt) Cerebrovascular disease (ICD-10-CM, part 6 of 6) (pasted; answers not yet applied), 2963 characters
+- [166-chronic-cardiovascular-disease-icd-10-cm-part-1-of-2.txt](OE-PASTE/166-chronic-cardiovascular-disease-icd-10-cm-part-1-of-2.txt) Chronic cardiovascular disease (ICD-10-CM, part 1 of 2) (pasted; answers not yet applied), 3832 characters
+- [167-chronic-cardiovascular-disease-icd-10-cm-part-2-of-2-diabetes-mellitus-complicat.txt](OE-PASTE/167-chronic-cardiovascular-disease-icd-10-cm-part-2-of-2-diabetes-mellitus-complicat.txt) Chronic cardiovascular disease (ICD-10-CM, part 2 of 2) (pasted; answers not yet applied), 3516 characters
+- [168-severe-obesity-icd-10-cm-chronic-hematologic-disorders-icd-10-cm.txt](OE-PASTE/168-severe-obesity-icd-10-cm-chronic-hematologic-disorders-icd-10-cm.txt) Severe obesity (ICD-10-CM) (pasted; answers not yet applied), 3625 characters
+- [169-sickle-cell-disease-icd-10-cm.txt](OE-PASTE/169-sickle-cell-disease-icd-10-cm.txt) Sickle cell disease (ICD-10-CM) (pasted; answers not yet applied), 2770 characters
+- [170-diabetes-mellitus-complicated-by-neuropathy-icd-10-cm.txt](OE-PASTE/170-diabetes-mellitus-complicated-by-neuropathy-icd-10-cm.txt) Diabetes mellitus complicated by neuropathy (ICD-10-CM) (pasted; answers not yet applied), 1793 characters
+- [171-diabetes-mellitus-complicated-by-retinopathy-icd-10-cm-part-1-of-2.txt](OE-PASTE/171-diabetes-mellitus-complicated-by-retinopathy-icd-10-cm-part-1-of-2.txt) Diabetes mellitus complicated by retinopathy (ICD-10-CM, part 1 of 2) (pasted; answers not yet applied), 3947 characters
+- [172-diabetes-mellitus-complicated-by-retinopathy-icd-10-cm-part-2-of-2.txt](OE-PASTE/172-diabetes-mellitus-complicated-by-retinopathy-icd-10-cm-part-2-of-2.txt) Diabetes mellitus complicated by retinopathy (ICD-10-CM, part 2 of 2) (pasted; answers not yet applied), 1156 characters
+- [173-hemoglobinopathy-disorder-icd-10-cm-part-1-of-2.txt](OE-PASTE/173-hemoglobinopathy-disorder-icd-10-cm-part-1-of-2.txt) Hemoglobinopathy disorder (ICD-10-CM, part 1 of 2) (pasted; answers not yet applied), 3848 characters
+- [174-hemoglobinopathy-disorder-icd-10-cm-part-2-of-2-neuromuscular-disorders-icd-10-c.txt](OE-PASTE/174-hemoglobinopathy-disorder-icd-10-cm-part-2-of-2-neuromuscular-disorders-icd-10-c.txt) Hemoglobinopathy disorder (ICD-10-CM, part 2 of 2) (pasted; answers not yet applied), 1722 characters
+- [175-diabetes-edge-codes-and-six-codes-that-may-belong-to-another-condition-icd-10-cm.txt](OE-PASTE/175-diabetes-edge-codes-and-six-codes-that-may-belong-to-another-condition-icd-10-cm.txt) Diabetes edge codes, and six codes that may belong to another condition (ICD-10-CM) (pasted; answers not yet applied), 2061 characters
+- [176-tuberculosis-of-heart-a18-84-chronic-heart-disease-or-not-icd-10-cm.txt](OE-PASTE/176-tuberculosis-of-heart-a18-84-chronic-heart-disease-or-not-icd-10-cm.txt) Tuberculosis of heart (A18.84): chronic heart disease or not? (ICD-10-CM) (pasted; answers not yet applied), 1375 characters

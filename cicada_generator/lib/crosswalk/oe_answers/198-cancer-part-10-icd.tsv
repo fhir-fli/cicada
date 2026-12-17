@@ -1,0 +1,31 @@
+observation	icd10cm	decision	decided by
+198	C94.42	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C94.4: C94.40 count
+198	C94.82	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C94.8: C94.80 C94.81 count
+198	C95.02	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C95.0: C95.00 C95.01 count
+198	C95.92	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C95.9: C95.90 C95.91 count
+198	C96.22	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under C96: C96.0 C96.4 C96.9 count
+198	D04.8	no	OpenEvidence 2026-12-16: carcinoma in situ (D00-D09) is non-invasive and outside the malignant range C00-C96; D06 includes CIN III
+198	D06.7	no	OpenEvidence 2026-12-16: carcinoma in situ (D00-D09) is non-invasive and outside the malignant range C00-C96; D06 includes CIN III
+198	D3A.091	no	OpenEvidence 2026-12-16: states a benign carcinoid tumor; malignant carcinoid has its own codes (C7A), metastases C7B
+198	D3A.092	no	OpenEvidence 2026-12-16: states a benign carcinoid tumor; malignant carcinoid has its own codes (C7A), metastases C7B
+198	D3A.093	no	OpenEvidence 2026-12-16: states a benign carcinoid tumor; malignant carcinoid has its own codes (C7A), metastases C7B
+198	D3A.094	no	OpenEvidence 2026-12-16: states a benign carcinoid tumor; malignant carcinoid has its own codes (C7A), metastases C7B
+198	D3A.095	no	OpenEvidence 2026-12-16: states a benign carcinoid tumor; malignant carcinoid has its own codes (C7A), metastases C7B
+198	D3A.096	no	OpenEvidence 2026-12-16: states a benign carcinoid tumor; malignant carcinoid has its own codes (C7A), metastases C7B
+198	D46.0	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D46: D46.A D46.C count
+198	D46.4	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D46: D46.A D46.C count
+198	D46.B	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D46: D46.A D46.C count
+198	D89.43	no	OpenEvidence 2026-12-16: mast cell activation or hereditary alpha tryptasemia, not a mast cell neoplasm; D89.4 excludes mastocytosis
+198	D89.44	no	OpenEvidence 2026-12-16: mast cell activation or hereditary alpha tryptasemia, not a mast cell neoplasm; D89.4 excludes mastocytosis
+198	D89.49	no	OpenEvidence 2026-12-16: mast cell activation or hereditary alpha tryptasemia, not a mast cell neoplasm; D89.4 excludes mastocytosis
+198	D89.831	no	OpenEvidence 2026-12-16: cytokine release syndrome is a treatment complication and does not identify a malignancy
+198	D89.832	no	OpenEvidence 2026-12-16: cytokine release syndrome is a treatment complication and does not identify a malignancy
+198	D89.833	no	OpenEvidence 2026-12-16: cytokine release syndrome is a treatment complication and does not identify a malignancy
+198	D89.834	no	OpenEvidence 2026-12-16: cytokine release syndrome is a treatment complication and does not identify a malignancy
+198	D89.835	no	OpenEvidence 2026-12-16: cytokine release syndrome is a treatment complication and does not identify a malignancy
+198	G13.2	no	OpenEvidence 2026-12-16: systemic atrophy caused by hypothyroidism (myxedema), not a paraneoplastic disorder
+198	J84.113	no	OpenEvidence 2026-12-16: interstitial lung disease, not a neoplasm
+198	J84.170	no	OpenEvidence 2026-12-16: interstitial lung disease, not a neoplasm
+198	M25.729	no	OpenEvidence 2026-12-16: osteophyte, a degenerative bone spur, not a neoplasm
+198	M25.749	no	OpenEvidence 2026-12-16: osteophyte, a degenerative bone spur, not a neoplasm
+198	O9A.111	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O9A.1: O9A.12 count
