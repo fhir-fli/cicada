@@ -1,0 +1,40 @@
+Dementia (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Dementia" (CDSi observation 202) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- A81.00 Creutzfeldt-Jakob disease, unspecified
+- A81.01 Variant Creutzfeldt-Jakob disease
+- A81.09 Other Creutzfeldt-Jakob disease
+- A81.81 Kuru
+- A81.82 Gerstmann-Sträussler-Scheinker syndrome
+- A81.83 Fatal familial insomnia
+- A81.89 Other atypical virus infections of central nervous system
+- F01.518 Vascular dementia, unspecified severity, with other behavioral disturbance
+- F02.818 Dementia in other diseases classified elsewhere, unspecified severity, with other behavioral disturbance
+- F02.82 Dementia in other diseases classified elsewhere, unspecified severity, with psychotic disturbance
+- F03.911 Unspecified dementia, unspecified severity, with agitation
+- F03.A0 Unspecified dementia, mild, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety
+- F03.B0 Unspecified dementia, moderate, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety
+- F10.27 Alcohol dependence with alcohol-induced persisting dementia
+- F13.97 Sedative, hypnotic or anxiolytic use, unspecified with sedative, hypnotic or anxiolytic-induced persisting dementia
+- F18.97 Inhalant use, unspecified with inhalant-induced persisting dementia
+- F19.97 Other psychoactive substance use, unspecified with psychoactive substance-induced persisting dementia
+- G30.0 Alzheimer's disease with early onset
+- G30.1 Alzheimer's disease with late onset
+- G30.8 Other Alzheimer's disease
+- G30.9 Alzheimer's disease, unspecified
+- G31.83 Neurocognitive disorder with Lewy bodies
+- T85.738A/D/S Infection and inflammatory reaction due to other nervous system device, implant or graft
+
+
+========
+
+Down syndrome (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Down syndrome" (CDSi observation 203) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- Q90.0 Trisomy 21, nonmosaicism (meiotic nondisjunction)
+- Q90.1 Trisomy 21, mosaicism (mitotic nondisjunction)
+- Q90.2 Trisomy 21, translocation

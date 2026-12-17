@@ -1,0 +1,52 @@
+Cancer (ICD-10-CM, part 4 of 17)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- C40.91 Malignant neoplasm of unspecified bones and articular cartilage of right limb
+- C40.92 Malignant neoplasm of unspecified bones and articular cartilage of left limb
+- C41.0 Malignant neoplasm of bones of skull and face
+- C41.1 Malignant neoplasm of mandible
+- C41.2 Malignant neoplasm of vertebral column
+- C41.3 Malignant neoplasm of ribs, sternum and clavicle
+- C41.4 Malignant neoplasm of pelvic bones, sacrum and coccyx
+- C41.9 Malignant neoplasm of bone and articular cartilage, unspecified
+- C43.0 Malignant melanoma of lip
+- C43.10 Malignant melanoma of unspecified eyelid, including canthus
+- C43.111 Malignant melanoma of right upper eyelid, including canthus
+- C43.112 Malignant melanoma of right lower eyelid, including canthus
+- C43.121 Malignant melanoma of left upper eyelid, including canthus
+- C43.122 Malignant melanoma of left lower eyelid, including canthus
+- C43.20 Malignant melanoma of unspecified ear and external auricular canal
+- C43.21 Malignant melanoma of right ear and external auricular canal
+- C43.22 Malignant melanoma of left ear and external auricular canal
+- C43.30 Malignant melanoma of unspecified part of face
+- C43.31 Malignant melanoma of nose
+- C43.39 Malignant melanoma of other parts of face
+- C43.4 Malignant melanoma of scalp and neck
+- C43.51 Malignant melanoma of anal skin
+- C43.52 Malignant melanoma of skin of breast
+- C43.59 Malignant melanoma of other part of trunk
+- C43.60 Malignant melanoma of unspecified upper limb, including shoulder
+- C43.61 Malignant melanoma of right upper limb, including shoulder
+- C43.62 Malignant melanoma of left upper limb, including shoulder
+- C43.70 Malignant melanoma of unspecified lower limb, including hip
+- C43.71 Malignant melanoma of right lower limb, including hip
+- C43.72 Malignant melanoma of left lower limb, including hip
+- C43.8 Malignant melanoma of overlapping sites of skin
+- C44.00 Unspecified malignant neoplasm of skin of lip
+- C44.01 Basal cell carcinoma of skin of lip
+- C44.02 Squamous cell carcinoma of skin of lip
+- C44.09 Other specified malignant neoplasm of skin of lip
+- C44.101 Unspecified malignant neoplasm of skin of unspecified eyelid, including canthus
+- C44.1021 Unspecified malignant neoplasm of skin of right upper eyelid, including canthus
+- C44.1022 Unspecified malignant neoplasm of skin of right lower eyelid, including canthus
+- C44.1091 Unspecified malignant neoplasm of skin of left upper eyelid, including canthus
+- C44.1092 Unspecified malignant neoplasm of skin of left lower eyelid, including canthus
+- C44.111 Basal cell carcinoma of skin of unspecified eyelid, including canthus
+- C44.1121 Basal cell carcinoma of skin of right upper eyelid, including canthus
+- C44.1122 Basal cell carcinoma of skin of right lower eyelid, including canthus
+- C44.1191 Basal cell carcinoma of skin of left upper eyelid, including canthus
+- C44.1192 Basal cell carcinoma of skin of left lower eyelid, including canthus
+- C44.121 Squamous cell carcinoma of skin of unspecified eyelid, including canthus
+- C44.1221 Squamous cell carcinoma of skin of right upper eyelid, including canthus

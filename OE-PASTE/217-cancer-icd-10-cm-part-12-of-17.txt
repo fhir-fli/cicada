@@ -1,0 +1,54 @@
+Cancer (ICD-10-CM, part 12 of 17)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- C81.47 Lymphocyte-rich Hodgkin lymphoma, spleen
+- C81.48 Lymphocyte-rich Hodgkin lymphoma, lymph nodes of multiple sites
+- C81.71 Other Hodgkin lymphoma, lymph nodes of head, face, and neck
+- C81.72 Other Hodgkin lymphoma, intrathoracic lymph nodes
+- C81.73 Other Hodgkin lymphoma, intra-abdominal lymph nodes
+- C81.74 Other Hodgkin lymphoma, lymph nodes of axilla and upper limb
+- C81.75 Other Hodgkin lymphoma, lymph nodes of inguinal region and lower limb
+- C81.76 Other Hodgkin lymphoma, intrapelvic lymph nodes
+- C81.77 Other Hodgkin lymphoma, spleen
+- C81.78 Other Hodgkin lymphoma, lymph nodes of multiple sites
+- C81.90 Hodgkin lymphoma, unspecified, unspecified site
+- C81.91 Hodgkin lymphoma, unspecified, lymph nodes of head, face, and neck
+- C81.92 Hodgkin lymphoma, unspecified, intrathoracic lymph nodes
+- C81.93 Hodgkin lymphoma, unspecified, intra-abdominal lymph nodes
+- C81.94 Hodgkin lymphoma, unspecified, lymph nodes of axilla and upper limb
+- C81.95 Hodgkin lymphoma, unspecified, lymph nodes of inguinal region and lower limb
+- C81.96 Hodgkin lymphoma, unspecified, intrapelvic lymph nodes
+- C81.97 Hodgkin lymphoma, unspecified, spleen
+- C81.98 Hodgkin lymphoma, unspecified, lymph nodes of multiple sites
+- C81.99 Hodgkin lymphoma, unspecified, extranodal and solid organ sites
+- C82.00 Follicular lymphoma grade I, unspecified site
+- C82.30 Follicular lymphoma grade IIIa, unspecified site
+- C82.40 Follicular lymphoma grade IIIb, unspecified site
+- C82.50 Diffuse follicle center lymphoma, unspecified site
+- C82.60 Cutaneous follicle center lymphoma, unspecified site
+- C82.80 Other types of follicular lymphoma, unspecified site
+- C82.90 Follicular lymphoma, unspecified, unspecified site
+- C82.98 Follicular lymphoma, unspecified, lymph nodes of multiple sites
+- C82.99 Follicular lymphoma, unspecified, extranodal and solid organ sites
+- C83.00 Small cell B-cell lymphoma, unspecified site
+- C83.02 Small cell B-cell lymphoma, intrathoracic lymph nodes
+- C83.03 Small cell B-cell lymphoma, intra-abdominal lymph nodes
+- C83.04 Small cell B-cell lymphoma, lymph nodes of axilla and upper limb
+- C83.05 Small cell B-cell lymphoma, lymph nodes of inguinal region and lower limb
+- C83.07 Small cell B-cell lymphoma, spleen
+- C83.08 Small cell B-cell lymphoma, lymph nodes of multiple sites
+- C83.10 Mantle cell lymphoma, unspecified site
+- C83.17 Mantle cell lymphoma, spleen
+- C83.18 Mantle cell lymphoma, lymph nodes of multiple sites
+- C83.30 Diffuse large B-cell lymphoma, unspecified site
+- C83.31 Diffuse large B-cell lymphoma, lymph nodes of head, face, and neck
+- C83.32 Diffuse large B-cell lymphoma, intrathoracic lymph nodes
+- C83.33 Diffuse large B-cell lymphoma, intra-abdominal lymph nodes
+- C83.34 Diffuse large B-cell lymphoma, lymph nodes of axilla and upper limb
+- C83.35 Diffuse large B-cell lymphoma, lymph nodes of inguinal region and lower limb
+- C83.36 Diffuse large B-cell lymphoma, intrapelvic lymph nodes
+- C83.37 Diffuse large B-cell lymphoma, spleen
+- C83.38 Diffuse large B-cell lymphoma, lymph nodes of multiple sites
+- C83.390 Primary central nervous system lymphoma

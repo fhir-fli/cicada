@@ -1,0 +1,22 @@
+observation	icd10cm	decision	decided by
+199	A21.3	no	OpenEvidence 2026-12-16: gastrointestinal tularemia; no lung involvement
+199	J15.29	no	OpenEvidence 2026-12-16: acute bacterial pneumonia, not a chronic interstitial disease
+199	J84.113	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J84: J84.2 J84.9 count
+199	J84.170	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J84: J84.2 J84.9 count
+199	J95.62	no	OpenEvidence 2026-12-16: a procedural bleed, hematoma, seroma or injury, not interstitial lung disease
+199	J95.72	no	OpenEvidence 2026-12-16: a procedural bleed, hematoma, seroma or injury, not interstitial lung disease
+199	J95.822	no	OpenEvidence 2026-12-16: postprocedural respiratory failure; does not identify the underlying lung disease
+199	J95.860	no	OpenEvidence 2026-12-16: a procedural bleed, hematoma, seroma or injury, not interstitial lung disease
+199	J95.861	no	OpenEvidence 2026-12-16: a procedural bleed, hematoma, seroma or injury, not interstitial lung disease
+199	J95.862	no	OpenEvidence 2026-12-16: a procedural bleed, hematoma, seroma or injury, not interstitial lung disease
+199	J95.863	no	OpenEvidence 2026-12-16: a procedural bleed, hematoma, seroma or injury, not interstitial lung disease
+199	O74.7	no	OpenEvidence 2026-12-16: maternal airway-management event during labor
+199	O74.8	no	OpenEvidence 2026-12-16: nonspecific maternal anesthesia complication
+199	P23.8	no	OpenEvidence 2026-12-16: acute congenital pneumonia
+201	I26.03	no	OpenEvidence 2026-12-16: acute cor pulmonale from an embolic event, not chronic pulmonary hypertension (chronic thromboembolic disease is I27.24)
+201	I26.04	no	OpenEvidence 2026-12-16: acute cor pulmonale from an embolic event, not chronic pulmonary hypertension (chronic thromboembolic disease is I27.24)
+201	I27.840	no	OpenEvidence 2026-12-16: a Fontan-associated condition; Fontan physiology needs low pulmonary vascular resistance and the code does not establish pulmonary hypertensive vascular disease
+201	I27.841	no	OpenEvidence 2026-12-16: a Fontan-associated condition; Fontan physiology needs low pulmonary vascular resistance and the code does not establish pulmonary hypertensive vascular disease
+201	I27.848	no	OpenEvidence 2026-12-16: a Fontan-associated condition; Fontan physiology needs low pulmonary vascular resistance and the code does not establish pulmonary hypertensive vascular disease
+201	I27.849	no	OpenEvidence 2026-12-16: a Fontan-associated condition; Fontan physiology needs low pulmonary vascular resistance and the code does not establish pulmonary hypertensive vascular disease
+201	P29.38	no	OpenEvidence 2026-12-16: inclusion term is delayed closure of the ductus arteriosus; pulmonary hypertension of the newborn is P29.30

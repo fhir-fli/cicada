@@ -1,0 +1,53 @@
+Cancer (ICD-10-CM, part 7 of 17)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- C47.8 Malignant neoplasm of overlapping sites of peripheral nerves and autonomic nervous system
+- C48.0 Malignant neoplasm of retroperitoneum
+- C48.1 Malignant neoplasm of specified parts of peritoneum
+- C48.2 Malignant neoplasm of peritoneum, unspecified
+- C48.8 Malignant neoplasm of overlapping sites of retroperitoneum and peritoneum
+- C49.0 Malignant neoplasm of connective and soft tissue of head, face and neck
+- C49.10 Malignant neoplasm of connective and soft tissue of unspecified upper limb, including shoulder
+- C49.11 Malignant neoplasm of connective and soft tissue of right upper limb, including shoulder
+- C49.12 Malignant neoplasm of connective and soft tissue of left upper limb, including shoulder
+- C49.20 Malignant neoplasm of connective and soft tissue of unspecified lower limb, including hip
+- C49.21 Malignant neoplasm of connective and soft tissue of right lower limb, including hip
+- C49.22 Malignant neoplasm of connective and soft tissue of left lower limb, including hip
+- C49.3 Malignant neoplasm of connective and soft tissue of thorax
+- C49.4 Malignant neoplasm of connective and soft tissue of abdomen
+- C49.5 Malignant neoplasm of connective and soft tissue of pelvis
+- C49.6 Malignant neoplasm of connective and soft tissue of trunk, unspecified
+- C49.8 Malignant neoplasm of overlapping sites of connective and soft tissue
+- C4A.0 Merkel cell carcinoma of lip
+- C4A.10 Merkel cell carcinoma of unspecified eyelid, including canthus
+- C4A.111 Merkel cell carcinoma of right upper eyelid, including canthus
+- C4A.112 Merkel cell carcinoma of right lower eyelid, including canthus
+- C4A.121 Merkel cell carcinoma of left upper eyelid, including canthus
+- C4A.122 Merkel cell carcinoma of left lower eyelid, including canthus
+- C4A.20 Merkel cell carcinoma of unspecified ear and external auricular canal
+- C4A.21 Merkel cell carcinoma of right ear and external auricular canal
+- C4A.22 Merkel cell carcinoma of left ear and external auricular canal
+- C4A.30 Merkel cell carcinoma of unspecified part of face
+- C4A.31 Merkel cell carcinoma of nose
+- C4A.39 Merkel cell carcinoma of other parts of face
+- C4A.4 Merkel cell carcinoma of scalp and neck
+- C4A.52 Merkel cell carcinoma of skin of breast
+- C4A.59 Merkel cell carcinoma of other part of trunk
+- C4A.60 Merkel cell carcinoma of unspecified upper limb, including shoulder
+- C4A.61 Merkel cell carcinoma of right upper limb, including shoulder
+- C4A.62 Merkel cell carcinoma of left upper limb, including shoulder
+- C4A.70 Merkel cell carcinoma of unspecified lower limb, including hip
+- C4A.71 Merkel cell carcinoma of right lower limb, including hip
+- C4A.72 Merkel cell carcinoma of left lower limb, including hip
+- C4A.9 Merkel cell carcinoma, unspecified
+- C50.919 Malignant neoplasm of unspecified site of unspecified female breast
+- C51.0 Malignant neoplasm of labium majus
+- C51.1 Malignant neoplasm of labium minus
+- C51.2 Malignant neoplasm of clitoris
+- C51.8 Malignant neoplasm of overlapping sites of vulva
+- C52 Malignant neoplasm of vagina
+- C53.0 Malignant neoplasm of endocervix
+- C53.1 Malignant neoplasm of exocervix
+- C53.8 Malignant neoplasm of overlapping sites of cervix uteri

@@ -1,0 +1,12 @@
+Severe Combined Immunodeficiency [SCID] (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Severe Combined Immunodeficiency [SCID]" (CDSi observation 013) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- D81.0 Severe combined immunodeficiency [SCID] with reticular dysgenesis
+- D81.1 Severe combined immunodeficiency [SCID] with low T- and B-cell numbers
+- D81.2 Severe combined immunodeficiency [SCID] with low or normal B-cell numbers
+- D81.31 Severe combined immunodeficiency due to adenosine deaminase deficiency
+- D81.4 Nezelof's syndrome
+- D81.6 Major histocompatibility complex class I deficiency
+- D81.7 Major histocompatibility complex class II deficiency

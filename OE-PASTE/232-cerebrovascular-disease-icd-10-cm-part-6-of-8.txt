@@ -1,0 +1,46 @@
+Cerebrovascular disease (ICD-10-CM, part 6 of 8)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cerebrovascular disease" (CDSi observation 206) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- I69.839 Monoplegia of upper limb following other cerebrovascular disease affecting unspecified side
+- I69.849 Monoplegia of lower limb following other cerebrovascular disease affecting unspecified side
+- I69.859 Hemiplegia and hemiparesis following other cerebrovascular disease affecting unspecified side
+- I69.890 Apraxia following other cerebrovascular disease
+- I69.898 Other sequelae of other cerebrovascular disease
+- I69.90 Unspecified sequelae of unspecified cerebrovascular disease
+- I69.911 Memory deficit following unspecified cerebrovascular disease
+- I69.919 Unspecified symptoms and signs involving cognitive functions following unspecified cerebrovascular disease
+- I69.920 Aphasia following unspecified cerebrovascular disease
+- I69.921 Dysphasia following unspecified cerebrovascular disease
+- I69.923 Fluency disorder following unspecified cerebrovascular disease
+- I69.931 Monoplegia of upper limb following unspecified cerebrovascular disease affecting right dominant side
+- I69.932 Monoplegia of upper limb following unspecified cerebrovascular disease affecting left dominant side
+- I69.939 Monoplegia of upper limb following unspecified cerebrovascular disease affecting unspecified side
+- I69.941 Monoplegia of lower limb following unspecified cerebrovascular disease affecting right dominant side
+- I69.942 Monoplegia of lower limb following unspecified cerebrovascular disease affecting left dominant side
+- I69.943 Monoplegia of lower limb following unspecified cerebrovascular disease affecting right non-dominant side
+- I69.944 Monoplegia of lower limb following unspecified cerebrovascular disease affecting left non-dominant side
+- I69.949 Monoplegia of lower limb following unspecified cerebrovascular disease affecting unspecified side
+- I69.959 Hemiplegia and hemiparesis following unspecified cerebrovascular disease affecting unspecified side
+- I69.990 Apraxia following unspecified cerebrovascular disease
+- I69.992 Facial weakness following unspecified cerebrovascular disease
+- I69.993 Ataxia following unspecified cerebrovascular disease
+- I72.5 Aneurysm of other precerebral arteries
+- I72.6 Aneurysm of vertebral artery
+- I77.71 Dissection of carotid artery
+- I77.74 Dissection of vertebral artery
+- I77.75 Dissection of other precerebral arteries
+- I97.810 Intraoperative cerebrovascular infarction during cardiac surgery
+- I97.811 Intraoperative cerebrovascular infarction during other surgery
+- M31.5 Giant cell arteritis with polymyalgia rheumatica
+- M47.016 Anterior spinal artery compression syndromes, lumbar region
+- M47.019 Anterior spinal artery compression syndromes, site unspecified
+- O22.50 Cerebral venous thrombosis in pregnancy, unspecified trimester
+- O87.3 Cerebral venous thrombosis in the puerperium
+- P10.0 Subdural hemorrhage due to birth injury
+- P10.1 Cerebral hemorrhage due to birth injury
+- P10.2 Intraventricular hemorrhage due to birth injury
+- P10.3 Subarachnoid hemorrhage due to birth injury
+- P52.0 Intraventricular (nontraumatic) hemorrhage, grade 1, of newborn
+- P52.1 Intraventricular (nontraumatic) hemorrhage, grade 2, of newborn

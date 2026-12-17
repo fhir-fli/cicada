@@ -1,0 +1,55 @@
+Cancer (ICD-10-CM, part 17 of 17)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- D72.118 Other hypereosinophilic syndrome
+- D72.119 Hypereosinophilic syndrome [HES], unspecified
+- E31.22 Multiple endocrine neoplasia [MEN] type IIA
+- E34.00 Carcinoid syndrome, unspecified
+- E34.01 Carcinoid heart syndrome
+- E85.81 Light chain (AL) amyloidosis
+- G13.0 Paraneoplastic neuromyopathy and neuropathy
+- I31.31 Malignant pericardial effusion in diseases classified elsewhere
+- J84.81 Lymphangioleiomyomatosis
+- M25.741 Osteophyte, right hand
+- M25.742 Osteophyte, left hand
+- M31.2 Lethal midline granuloma
+- M84.511A/D/G/K/P/S Pathological fracture in neoplastic disease, right shoulder
+- M84.512A/D/G/K/P/S Pathological fracture in neoplastic disease, left shoulder
+- M84.519A/D/G/K/P/S Pathological fracture in neoplastic disease, unspecified shoulder
+- M84.521A/D/G/K/P/S Pathological fracture in neoplastic disease, right humerus
+- M84.522A/D/G/K/P/S Pathological fracture in neoplastic disease, left humerus
+- M84.529A/D/G/K/P/S Pathological fracture in neoplastic disease, unspecified humerus
+- M84.531A/D/G/K/P/S Pathological fracture in neoplastic disease, right ulna
+- M84.532A/D/G/K/P/S Pathological fracture in neoplastic disease, left ulna
+- M84.533A/D/G/K/P/S Pathological fracture in neoplastic disease, right radius
+- M84.534A/D/G/K/P/S Pathological fracture in neoplastic disease, left radius
+- M84.539A/D/G/K/P/S Pathological fracture in neoplastic disease, unspecified ulna and radius
+- M84.541A/D/G/K/P/S Pathological fracture in neoplastic disease, right hand
+- M84.542A/D/G/K/P/S Pathological fracture in neoplastic disease, left hand
+- M84.549A/D/G/K/P/S Pathological fracture in neoplastic disease, unspecified hand
+- M85.011 Fibrous dysplasia (monostotic), right shoulder
+- M85.012 Fibrous dysplasia (monostotic), left shoulder
+- M85.019 Fibrous dysplasia (monostotic), unspecified shoulder
+- M85.021 Fibrous dysplasia (monostotic), right upper arm
+- M85.022 Fibrous dysplasia (monostotic), left upper arm
+- M85.029 Fibrous dysplasia (monostotic), unspecified upper arm
+- M85.031 Fibrous dysplasia (monostotic), right forearm
+- M85.032 Fibrous dysplasia (monostotic), left forearm
+- M85.039 Fibrous dysplasia (monostotic), unspecified forearm
+- M85.521 Aneurysmal bone cyst, right upper arm
+- M85.522 Aneurysmal bone cyst, left upper arm
+- M85.529 Aneurysmal bone cyst, unspecified upper arm
+- M85.531 Aneurysmal bone cyst, right forearm
+- M85.532 Aneurysmal bone cyst, left forearm
+- M85.539 Aneurysmal bone cyst, unspecified forearm
+- M85.541 Aneurysmal bone cyst, right hand
+- M85.542 Aneurysmal bone cyst, left hand
+- M85.549 Aneurysmal bone cyst, unspecified hand
+- O9A.119 Malignant neoplasm complicating pregnancy, unspecified trimester
+- O9A.12 Malignant neoplasm complicating childbirth
+- T86.298 Other complications of heart transplant
+- Z17.0 Estrogen receptor positive status [ER+]
+- Z19.1 Hormone sensitive malignancy status
+- Z19.2 Hormone resistant malignancy status

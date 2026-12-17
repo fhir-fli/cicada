@@ -1,0 +1,31 @@
+observation	icd10cm	decision	decided by
+206	E88.43	no	OpenEvidence 2026-12-16: inherited leukoencephalopathy (LBSL, LTBL) with no stroke-like component
+206	F01.511	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F01.51: F01.518 count
+206	G36.8	no	OpenEvidence 2026-12-16: acute disseminated demyelination is immune-mediated, not vascular
+206	G36.9	no	OpenEvidence 2026-12-16: acute disseminated demyelination is immune-mediated, not vascular
+206	G45.2	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G45: G45.0 G45.1 G45.3 count
+206	G46.5	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G46: G46.0 G46.1 G46.2 count
+206	G46.6	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G46: G46.0 G46.1 G46.2 count
+206	G46.7	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G46: G46.0 G46.1 G46.2 count
+206	G46.8	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G46: G46.0 G46.1 G46.2 count
+206	G97.51	no	OpenEvidence 2026-12-16: postprocedural bleed or hematoma of any nervous system structure; establishes neither a brain location nor vessel disease
+206	G97.61	no	OpenEvidence 2026-12-16: postprocedural bleed or hematoma of any nervous system structure; establishes neither a brain location nor vessel disease
+206	G97.63	no	OpenEvidence 2026-12-16: postprocedural seroma, not a vascular lesion
+206	G97.64	no	OpenEvidence 2026-12-16: postprocedural seroma, not a vascular lesion
+206	I60.01	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I60: I60.2 I60.4 I60.6 count
+206	I60.02	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I60: I60.2 I60.4 I60.6 count
+206	I63.00	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count
+206	I63.019	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count
+206	I63.039	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count
+206	I63.119	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count
+206	I63.139	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count
+206	I63.19	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count
+206	I63.313	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count
+206	I63.339	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count
+206	I63.349	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count
+206	I63.39	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count
+206	I63.429	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count
+206	I63.439	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count
+206	I63.449	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count
+206	I63.49	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count
+206	I68.8	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I68: I68.2 count

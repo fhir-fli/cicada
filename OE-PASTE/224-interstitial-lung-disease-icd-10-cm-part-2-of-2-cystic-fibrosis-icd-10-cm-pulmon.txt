@@ -1,0 +1,36 @@
+Interstitial lung disease (ICD-10-CM, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Interstitial lung disease" (CDSi observation 199) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- P27.8 Other chronic respiratory diseases originating in the perinatal period
+- Y21.8XXA/D/S Other drowning and submersion, undetermined intent
+
+
+========
+
+Cystic fibrosis (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cystic fibrosis" (CDSi observation 200) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- E84.0 Cystic fibrosis with pulmonary manifestations
+- E84.11 Meconium ileus in cystic fibrosis
+- E84.9 Cystic fibrosis, unspecified
+
+
+========
+
+Pulmonary hypertension (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Pulmonary hypertension" (CDSi observation 201) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- I27.20 Pulmonary hypertension, unspecified
+- I27.21 Secondary pulmonary arterial hypertension
+- I27.22 Pulmonary hypertension due to left heart disease
+- I27.23 Pulmonary hypertension due to lung diseases and hypoxia
+- I27.24 Chronic thromboembolic pulmonary hypertension
+- I27.29 Other secondary pulmonary hypertension
+- I27.81 Cor pulmonale (chronic)
+- P29.30 Pulmonary hypertension of newborn

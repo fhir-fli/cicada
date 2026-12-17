@@ -1,0 +1,38 @@
+Diabetes (ICD-10-CM, part 1 of 4)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Diabetes" (CDSi observation 014) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- E08.10 Diabetes mellitus due to underlying condition with ketoacidosis without coma
+- E08.39 Diabetes mellitus due to underlying condition with other diabetic ophthalmic complication
+- E08.49 Diabetes mellitus due to underlying condition with other diabetic neurological complication
+- E08.51 Diabetes mellitus due to underlying condition with diabetic peripheral angiopathy without gangrene
+- E08.69 Diabetes mellitus due to underlying condition with other specified complication
+- E08.8 Diabetes mellitus due to underlying condition with unspecified complications
+- E08.9 Diabetes mellitus due to underlying condition without complications
+- E09.00 Drug or chemical induced diabetes mellitus with hyperosmolarity without nonketotic hyperglycemic-hyperosmolar coma (NKHHC)
+- E09.01 Drug or chemical induced diabetes mellitus with hyperosmolarity with coma
+- E09.22 Drug or chemical induced diabetes mellitus with diabetic chronic kidney disease
+- E09.29 Drug or chemical induced diabetes mellitus with other diabetic kidney complication
+- E09.36 Drug or chemical induced diabetes mellitus with diabetic cataract
+- E09.42 Drug or chemical induced diabetes mellitus with neurological complications with diabetic polyneuropathy
+- E09.43 Drug or chemical induced diabetes mellitus with neurological complications with diabetic autonomic (poly)neuropathy
+- E09.620 Drug or chemical induced diabetes mellitus with diabetic dermatitis
+- E09.621 Drug or chemical induced diabetes mellitus with foot ulcer
+- E09.9 Drug or chemical induced diabetes mellitus without complications
+- E10.10 Type 1 diabetes mellitus with ketoacidosis without coma
+- E10.11 Type 1 diabetes mellitus with ketoacidosis with coma
+- E10.21 Type 1 diabetes mellitus with diabetic nephropathy
+- E10.22 Type 1 diabetes mellitus with diabetic chronic kidney disease
+- E10.29 Type 1 diabetes mellitus with other diabetic kidney complication
+- E10.311 Type 1 diabetes mellitus with unspecified diabetic retinopathy with macular edema
+- E10.319 Type 1 diabetes mellitus with unspecified diabetic retinopathy without macular edema
+- E10.3291 Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, right eye
+- E10.3292 Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, left eye
+- E10.3293 Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, bilateral
+- E10.3299 Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, unspecified eye
+- E10.3391 Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, right eye
+- E10.3392 Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, left eye
+- E10.3393 Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, bilateral
+- E10.3399 Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, unspecified eye
+- E10.3491 Type 1 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, right eye

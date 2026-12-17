@@ -1,0 +1,20 @@
+Recipient of a hematopoietic stem cell transplant (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Recipient of a hematopoietic stem cell transplant" (CDSi observation 004) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- T86.03 Bone marrow transplant infection
+
+
+========
+
+Hepatitis C virus infection (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Hepatitis C virus infection" (CDSi observation 005) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- B17.10 Acute hepatitis C without hepatic coma
+- B17.11 Acute hepatitis C with hepatic coma
+- B19.20 Unspecified viral hepatitis C without hepatic coma
+- B19.21 Unspecified viral hepatitis C with hepatic coma
+- K74.01 Hepatic fibrosis, early fibrosis

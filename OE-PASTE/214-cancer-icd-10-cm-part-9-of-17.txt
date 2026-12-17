@@ -1,0 +1,65 @@
+Cancer (ICD-10-CM, part 9 of 17)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- C68.1 Malignant neoplasm of paraurethral glands
+- C68.8 Malignant neoplasm of overlapping sites of urinary organs
+- C68.9 Malignant neoplasm of urinary organ, unspecified
+- C69.00 Malignant neoplasm of unspecified conjunctiva
+- C69.01 Malignant neoplasm of right conjunctiva
+- C69.02 Malignant neoplasm of left conjunctiva
+- C69.10 Malignant neoplasm of unspecified cornea
+- C69.11 Malignant neoplasm of right cornea
+- C69.12 Malignant neoplasm of left cornea
+- C69.21 Malignant neoplasm of right retina
+- C69.22 Malignant neoplasm of left retina
+- C69.30 Malignant neoplasm of unspecified choroid
+- C69.31 Malignant neoplasm of right choroid
+- C69.32 Malignant neoplasm of left choroid
+- C69.40 Malignant neoplasm of unspecified ciliary body
+- C69.41 Malignant neoplasm of right ciliary body
+- C69.42 Malignant neoplasm of left ciliary body
+- C69.50 Malignant neoplasm of unspecified lacrimal gland and duct
+- C69.51 Malignant neoplasm of right lacrimal gland and duct
+- C69.52 Malignant neoplasm of left lacrimal gland and duct
+- C69.60 Malignant neoplasm of unspecified orbit
+- C69.61 Malignant neoplasm of right orbit
+- C69.62 Malignant neoplasm of left orbit
+- C69.80 Malignant neoplasm of overlapping sites of unspecified eye and adnexa
+- C69.90 Malignant neoplasm of unspecified site of unspecified eye
+- C69.91 Malignant neoplasm of unspecified site of right eye
+- C69.92 Malignant neoplasm of unspecified site of left eye
+- C70.1 Malignant neoplasm of spinal meninges
+- C71.1 Malignant neoplasm of frontal lobe
+- C71.2 Malignant neoplasm of temporal lobe
+- C71.3 Malignant neoplasm of parietal lobe
+- C71.4 Malignant neoplasm of occipital lobe
+- C71.5 Malignant neoplasm of cerebral ventricle
+- C71.8 Malignant neoplasm of overlapping sites of brain
+- C72.1 Malignant neoplasm of cauda equina
+- C72.20 Malignant neoplasm of unspecified olfactory nerve
+- C72.30 Malignant neoplasm of unspecified optic nerve
+- C72.31 Malignant neoplasm of right optic nerve
+- C72.32 Malignant neoplasm of left optic nerve
+- C72.40 Malignant neoplasm of unspecified acoustic nerve
+- C72.41 Malignant neoplasm of right acoustic nerve
+- C72.42 Malignant neoplasm of left acoustic nerve
+- C72.50 Malignant neoplasm of unspecified cranial nerve
+- C72.59 Malignant neoplasm of other cranial nerves
+- C73 Malignant neoplasm of thyroid gland
+- C74.01 Malignant neoplasm of cortex of right adrenal gland
+- C74.02 Malignant neoplasm of cortex of left adrenal gland
+- C74.10 Malignant neoplasm of medulla of unspecified adrenal gland
+- C74.11 Malignant neoplasm of medulla of right adrenal gland
+- C74.12 Malignant neoplasm of medulla of left adrenal gland
+- C74.91 Malignant neoplasm of unspecified part of right adrenal gland
+- C74.92 Malignant neoplasm of unspecified part of left adrenal gland
+- C75.0 Malignant neoplasm of parathyroid gland
+- C75.1 Malignant neoplasm of pituitary gland
+- C75.2 Malignant neoplasm of craniopharyngeal duct
+- C75.4 Malignant neoplasm of carotid body
+- C75.5 Malignant neoplasm of aortic body and other paraganglia
+- C75.9 Malignant neoplasm of endocrine gland, unspecified
+- C76.0 Malignant neoplasm of head, face and neck
+- C76.1 Malignant neoplasm of thorax

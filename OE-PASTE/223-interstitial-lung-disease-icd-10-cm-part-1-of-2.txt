@@ -1,0 +1,78 @@
+Interstitial lung disease (ICD-10-CM, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Interstitial lung disease" (CDSi observation 199) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- A01.03 Typhoid pneumonia
+- A02.22 Salmonella pneumonia
+- A20.2 Pneumonic plague
+- A22.1 Pulmonary anthrax
+- A37.01 Whooping cough due to Bordetella pertussis with pneumonia
+- A37.11 Whooping cough due to Bordetella parapertussis with pneumonia
+- A54.84 Gonococcal pneumonia
+- A70 Chlamydia psittaci infections
+- B58.3 Pulmonary toxoplasmosis
+- B77.81 Ascariasis pneumonia
+- J12.1 Respiratory syncytial virus pneumonia
+- J12.2 Parainfluenza virus pneumonia
+- J13 Pneumonia due to Streptococcus pneumoniae
+- J14 Pneumonia due to Hemophilus influenzae
+- J15.20 Pneumonia due to staphylococcus, unspecified
+- J15.211 Pneumonia due to Methicillin susceptible Staphylococcus aureus
+- J15.212 Pneumonia due to Methicillin resistant Staphylococcus aureus
+- J15.4 Pneumonia due to other streptococci
+- J15.5 Pneumonia due to Escherichia coli
+- J15.61 Pneumonia due to Acinetobacter baumannii
+- J15.69 Pneumonia due to other Gram-negative bacteria
+- J15.7 Pneumonia due to Mycoplasma pneumoniae
+- J15.8 Pneumonia due to other specified bacteria
+- J15.9 Unspecified bacterial pneumonia
+- J16.0 Chlamydial pneumonia
+- J60 Coalworker's pneumoconiosis
+- J61 Pneumoconiosis due to asbestos and other mineral fibers
+- J62.0 Pneumoconiosis due to talc dust
+- J62.8 Pneumoconiosis due to other dust containing silica
+- J63.0 Aluminosis (of lung)
+- J63.1 Bauxite fibrosis (of lung)
+- J63.2 Berylliosis
+- J63.3 Graphite fibrosis (of lung)
+- J63.4 Siderosis
+- J63.5 Stannosis
+- J63.6 Pneumoconiosis due to other specified inorganic dusts
+- J66.0 Byssinosis
+- J66.1 Flax-dressers' disease
+- J66.2 Cannabinosis
+- J67.0 Farmer's lung
+- J67.1 Bagassosis
+- J67.2 Bird fancier's lung
+- J67.3 Suberosis
+- J67.4 Maltworker's lung
+- J67.5 Mushroom-worker's lung
+- J67.6 Maple-bark-stripper's lung
+- J67.7 Air conditioner and humidifier lung
+- J68.1 Pulmonary edema due to chemicals, gases, fumes and vapors
+- J70.0 Acute pulmonary manifestations due to radiation
+- J70.2 Acute drug-induced interstitial lung disorders
+- J70.3 Chronic drug-induced interstitial lung disorders
+- J80 Acute respiratory distress syndrome
+- J81.0 Acute pulmonary edema
+- J84.01 Alveolar proteinosis
+- J84.02 Pulmonary alveolar microlithiasis
+- J84.03 Idiopathic pulmonary hemosiderosis
+- J84.111 Idiopathic interstitial pneumonia, not otherwise specified
+- J84.112 Idiopathic pulmonary fibrosis
+- J84.114 Acute interstitial pneumonitis
+- J84.116 Cryptogenic organizing pneumonia
+- J84.117 Desquamative interstitial pneumonia
+- J84.178 Other interstitial pulmonary diseases with fibrosis in diseases classified elsewhere
+- J84.2 Lymphoid interstitial pneumonia
+- J84.81 Lymphangioleiomyomatosis
+- J84.83 Surfactant mutations of the lung
+- J84.841 Neuroendocrine cell hyperplasia of infancy
+- J84.842 Pulmonary interstitial glycogenosis
+- J84.848 Other interstitial lung diseases of childhood
+- J84.9 Interstitial pulmonary disease, unspecified
+- P23.3 Congenital pneumonia due to streptococcus, group B
+- P23.4 Congenital pneumonia due to Escherichia coli
+- P23.5 Congenital pneumonia due to Pseudomonas
+- P23.6 Congenital pneumonia due to other bacterial agents

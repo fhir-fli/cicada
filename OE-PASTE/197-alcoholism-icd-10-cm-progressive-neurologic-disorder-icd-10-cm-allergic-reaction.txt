@@ -1,0 +1,52 @@
+Alcoholism (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Alcoholism" (CDSi observation 043) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- F10.11 Alcohol abuse, in remission
+- F10.231 Alcohol dependence with withdrawal delirium
+- F10.282 Alcohol dependence with alcohol-induced sleep disorder
+- F10.288 Alcohol dependence with other alcohol-induced disorder
+- F10.29 Alcohol dependence with unspecified alcohol-induced disorder
+- K70.0 Alcoholic fatty liver
+- K70.11 Alcoholic hepatitis with ascites
+- K70.2 Alcoholic fibrosis and sclerosis of liver
+- K70.30 Alcoholic cirrhosis of liver without ascites
+- K70.31 Alcoholic cirrhosis of liver with ascites
+- K70.40 Alcoholic hepatic failure without coma
+- K70.41 Alcoholic hepatic failure with coma
+- K70.9 Alcoholic liver disease, unspecified
+
+
+========
+
+Progressive neurologic disorder (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Progressive neurologic disorder" (CDSi observation 076) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- E74.810 Glucose transporter protein type 1 deficiency
+- E88.42 MERRF syndrome
+- G40.101 Localization-related (focal) (partial) symptomatic epilepsy and epileptic syndromes with simple partial seizures, not intractable, with status epilepticus
+- G40.301 Generalized idiopathic epilepsy and epileptic syndromes, not intractable, with status epilepticus
+- G40.401 Other generalized epilepsy and epileptic syndromes, not intractable, with status epilepticus
+- G40.42 Cyclin-Dependent Kinase-Like 5 Deficiency Disorder
+- G40.801 Other epilepsy, not intractable, with status epilepticus
+- G40.804 Other epilepsy, intractable, without status epilepticus
+- G40.812 Lennox-Gastaut syndrome, not intractable, without status epilepticus
+- G40.814 Lennox-Gastaut syndrome, intractable, without status epilepticus
+- G40.834 Dravet syndrome, intractable, without status epilepticus
+- G40.901 Epilepsy, unspecified, not intractable, with status epilepticus
+- G40.911 Epilepsy, unspecified, intractable, with status epilepticus
+- G40.C09 Lafora progressive myoclonus epilepsy, not intractable, without status epilepticus
+- P90 Convulsions of newborn
+
+
+========
+
+Allergic reaction to egg protein (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Allergic reaction to egg protein" (CDSi observation 101) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- Z91.0120 Allergy to eggs, unspecified

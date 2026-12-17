@@ -1,0 +1,48 @@
+Chronic kidney disease (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic kidney disease" (CDSi observation 161) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- E09.22 Drug or chemical induced diabetes mellitus with diabetic chronic kidney disease
+- E10.22 Type 1 diabetes mellitus with diabetic chronic kidney disease
+- E11.22 Type 2 diabetes mellitus with diabetic chronic kidney disease
+- N14.0 Analgesic nephropathy
+- N18.1 Chronic kidney disease, stage 1
+- N18.2 Chronic kidney disease, stage 2 (mild)
+- N18.30 Chronic kidney disease, stage 3 unspecified
+- N18.31 Chronic kidney disease, stage 3a
+- N18.32 Chronic kidney disease, stage 3b
+- N18.4 Chronic kidney disease, stage 4 (severe)
+- N18.5 Chronic kidney disease, stage 5
+- Z52.4 Kidney donor
+
+
+========
+
+Nephrotic Syndrome (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Nephrotic Syndrome" (CDSi observation 167) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- N04.0 Nephrotic syndrome with minor glomerular abnormality
+- N04.20 Nephrotic syndrome with diffuse membranous glomerulonephritis, unspecified
+- N04.3 Nephrotic syndrome with diffuse mesangial proliferative glomerulonephritis
+- N04.4 Nephrotic syndrome with diffuse endocapillary proliferative glomerulonephritis
+- N04.5 Nephrotic syndrome with diffuse mesangiocapillary glomerulonephritis
+- N04.6 Nephrotic syndrome with dense deposit disease
+- N04.7 Nephrotic syndrome with diffuse crescentic glomerulonephritis
+- N04.8 Nephrotic syndrome with other morphologic changes
+
+
+========
+
+Chemotherapy (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chemotherapy" (CDSi observation 168) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- D70.1 Agranulocytosis secondary to cancer chemotherapy
+- T38.6X1A/D/S Poisoning by antigonadotrophins, antiestrogens, antiandrogens, not elsewhere classified, accidental (unintentional)
+- T38.6X2A/D/S Poisoning by antigonadotrophins, antiestrogens, antiandrogens, not elsewhere classified, intentional self-harm
+- T38.991A/D/S Poisoning by other hormone antagonists, accidental (unintentional)
+- T38.992A/D/S Poisoning by other hormone antagonists, intentional self-harm

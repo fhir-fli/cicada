@@ -1,0 +1,58 @@
+Cancer (ICD-10-CM, part 10 of 17)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- C76.3 Malignant neoplasm of pelvis
+- C76.40 Malignant neoplasm of unspecified upper limb
+- C76.41 Malignant neoplasm of right upper limb
+- C76.42 Malignant neoplasm of left upper limb
+- C76.50 Malignant neoplasm of unspecified lower limb
+- C76.51 Malignant neoplasm of right lower limb
+- C76.52 Malignant neoplasm of left lower limb
+- C76.8 Malignant neoplasm of other specified ill-defined sites
+- C77.0 Secondary and unspecified malignant neoplasm of lymph nodes of head, face and neck
+- C77.2 Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes
+- C77.3 Secondary and unspecified malignant neoplasm of axilla and upper limb lymph nodes
+- C77.4 Secondary and unspecified malignant neoplasm of inguinal and lower limb lymph nodes
+- C77.5 Secondary and unspecified malignant neoplasm of intrapelvic lymph nodes
+- C77.8 Secondary and unspecified malignant neoplasm of lymph nodes of multiple regions
+- C78.01 Secondary malignant neoplasm of right lung
+- C78.02 Secondary malignant neoplasm of left lung
+- C78.30 Secondary malignant neoplasm of unspecified respiratory organ
+- C78.80 Secondary malignant neoplasm of unspecified digestive organ
+- C79.00 Secondary malignant neoplasm of unspecified kidney and renal pelvis
+- C79.01 Secondary malignant neoplasm of right kidney and renal pelvis
+- C79.02 Secondary malignant neoplasm of left kidney and renal pelvis
+- C79.10 Secondary malignant neoplasm of unspecified urinary organs
+- C79.11 Secondary malignant neoplasm of bladder
+- C79.31 Secondary malignant neoplasm of brain
+- C79.32 Secondary malignant neoplasm of cerebral meninges
+- C79.40 Secondary malignant neoplasm of unspecified part of nervous system
+- C79.52 Secondary malignant neoplasm of bone marrow
+- C79.60 Secondary malignant neoplasm of unspecified ovary
+- C79.63 Secondary malignant neoplasm of bilateral ovaries
+- C79.71 Secondary malignant neoplasm of right adrenal gland
+- C79.72 Secondary malignant neoplasm of left adrenal gland
+- C79.81 Secondary malignant neoplasm of breast
+- C7A.00 Malignant carcinoid tumor of unspecified site
+- C7A.010 Malignant carcinoid tumor of the duodenum
+- C7A.011 Malignant carcinoid tumor of the jejunum
+- C7A.012 Malignant carcinoid tumor of the ileum
+- C7A.019 Malignant carcinoid tumor of the small intestine, unspecified portion
+- C7A.020 Malignant carcinoid tumor of the appendix
+- C7A.021 Malignant carcinoid tumor of the cecum
+- C7A.022 Malignant carcinoid tumor of the ascending colon
+- C7A.024 Malignant carcinoid tumor of the descending colon
+- C7A.025 Malignant carcinoid tumor of the sigmoid colon
+- C7A.026 Malignant carcinoid tumor of the rectum
+- C7A.029 Malignant carcinoid tumor of the large intestine, unspecified portion
+- C7A.090 Malignant carcinoid tumor of the bronchus and lung
+- C7A.091 Malignant carcinoid tumor of the thymus
+- C7A.092 Malignant carcinoid tumor of the stomach
+- C7A.093 Malignant carcinoid tumor of the kidney
+- C7A.096 Malignant carcinoid tumor of the hindgut, unspecified
+- C7A.098 Malignant carcinoid tumors of other sites
+- C7A.8 Other malignant neuroendocrine tumors
+- C7B.03 Secondary carcinoid tumors of bone
+- C7B.8 Other secondary neuroendocrine tumors

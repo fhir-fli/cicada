@@ -1,0 +1,58 @@
+Tuberculosis (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Tuberculosis" (CDSi observation 031) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- A15.0 Tuberculosis of lung
+- A15.4 Tuberculosis of intrathoracic lymph nodes
+- A15.5 Tuberculosis of larynx, trachea and bronchus
+- A15.6 Tuberculous pleurisy
+- A15.7 Primary respiratory tuberculosis
+- A15.8 Other respiratory tuberculosis
+- A15.9 Respiratory tuberculosis unspecified
+- A17.0 Tuberculous meningitis
+- A17.1 Meningeal tuberculoma
+- A17.81 Tuberculoma of brain and spinal cord
+- A17.82 Tuberculous meningoencephalitis
+- A17.83 Tuberculous neuritis
+- A17.9 Tuberculosis of nervous system, unspecified
+- A18.01 Tuberculosis of spine
+- A18.02 Tuberculous arthritis of other joints
+- A18.03 Tuberculosis of other bones
+- A18.09 Other musculoskeletal tuberculosis
+- A18.10 Tuberculosis of genitourinary system, unspecified
+- A18.11 Tuberculosis of kidney and ureter
+- A18.12 Tuberculosis of bladder
+- A18.13 Tuberculosis of other urinary organs
+- A18.14 Tuberculosis of prostate
+- A18.15 Tuberculosis of other male genital organs
+- A18.16 Tuberculosis of cervix
+- A18.17 Tuberculous female pelvic inflammatory disease
+- A18.18 Tuberculosis of other female genital organs
+- A18.2 Tuberculous peripheral lymphadenopathy
+- A18.31 Tuberculous peritonitis
+- A18.32 Tuberculous enteritis
+- A18.39 Retroperitoneal tuberculosis
+- A18.4 Tuberculosis of skin and subcutaneous tissue
+- A18.50 Tuberculosis of eye, unspecified
+- A18.51 Tuberculous episcleritis
+- A18.52 Tuberculous keratitis
+- A18.53 Tuberculous chorioretinitis
+- A18.54 Tuberculous iridocyclitis
+- A18.59 Other tuberculosis of eye
+- A18.6 Tuberculosis of (inner) (middle) ear
+- A18.7 Tuberculosis of adrenal glands
+- A18.81 Tuberculosis of thyroid gland
+- A18.82 Tuberculosis of other endocrine glands
+- A18.83 Tuberculosis of digestive tract organs, not elsewhere classified
+- A18.84 Tuberculosis of heart
+- A18.85 Tuberculosis of spleen
+- A19.0 Acute miliary tuberculosis of a single specified site
+- A19.1 Acute miliary tuberculosis of multiple sites
+- A19.2 Acute miliary tuberculosis, unspecified
+- A19.8 Other miliary tuberculosis
+- J65 Pneumoconiosis associated with tuberculosis
+- O98.019 Tuberculosis complicating pregnancy, unspecified trimester
+- O98.02 Tuberculosis complicating childbirth
+- O98.03 Tuberculosis complicating the puerperium
+- P37.0 Congenital tuberculosis

@@ -1,0 +1,29 @@
+Chronic liver disease (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic liver disease" (CDSi observation 015) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- B17.0 Acute delta-(super) infection of hepatitis B carrier
+- B18.0 Chronic viral hepatitis B with delta-agent
+- B18.8 Other chronic viral hepatitis
+- B18.9 Chronic viral hepatitis, unspecified
+- K70.2 Alcoholic fibrosis and sclerosis of liver
+- K70.30 Alcoholic cirrhosis of liver without ascites
+- K70.31 Alcoholic cirrhosis of liver with ascites
+- K71.51 Toxic liver disease with chronic active hepatitis with ascites
+- K71.7 Toxic liver disease with fibrosis and cirrhosis of liver
+- K72.11 Chronic hepatic failure with coma
+- K72.91 Hepatic failure, unspecified with coma
+- K73.0 Chronic persistent hepatitis, not elsewhere classified
+- K73.1 Chronic lobular hepatitis, not elsewhere classified
+- K73.2 Chronic active hepatitis, not elsewhere classified
+- K73.8 Other chronic hepatitis, not elsewhere classified
+- K73.9 Chronic hepatitis, unspecified
+- K74.01 Hepatic fibrosis, early fibrosis
+- K74.02 Hepatic fibrosis, advanced fibrosis
+- K74.1 Hepatic sclerosis
+- K74.2 Hepatic fibrosis with hepatic sclerosis
+- K74.3 Primary biliary cirrhosis
+- K74.4 Secondary biliary cirrhosis
+- K74.5 Biliary cirrhosis, unspecified
+- K74.69 Other cirrhosis of liver

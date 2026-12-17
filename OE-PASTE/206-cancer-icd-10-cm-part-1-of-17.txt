@@ -1,0 +1,64 @@
+Cancer (ICD-10-CM, part 1 of 17)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- C00.0 Malignant neoplasm of external upper lip
+- C00.1 Malignant neoplasm of external lower lip
+- C00.2 Malignant neoplasm of external lip, unspecified
+- C00.3 Malignant neoplasm of upper lip, inner aspect
+- C00.4 Malignant neoplasm of lower lip, inner aspect
+- C00.5 Malignant neoplasm of lip, unspecified, inner aspect
+- C00.6 Malignant neoplasm of commissure of lip, unspecified
+- C00.8 Malignant neoplasm of overlapping sites of lip
+- C00.9 Malignant neoplasm of lip, unspecified
+- C01 Malignant neoplasm of base of tongue
+- C02.0 Malignant neoplasm of dorsal surface of tongue
+- C02.1 Malignant neoplasm of border of tongue
+- C02.2 Malignant neoplasm of ventral surface of tongue
+- C02.3 Malignant neoplasm of anterior two-thirds of tongue, part unspecified
+- C02.4 Malignant neoplasm of lingual tonsil
+- C02.8 Malignant neoplasm of overlapping sites of tongue
+- C02.9 Malignant neoplasm of tongue, unspecified
+- C03.0 Malignant neoplasm of upper gum
+- C03.1 Malignant neoplasm of lower gum
+- C03.9 Malignant neoplasm of gum, unspecified
+- C04.0 Malignant neoplasm of anterior floor of mouth
+- C04.1 Malignant neoplasm of lateral floor of mouth
+- C04.8 Malignant neoplasm of overlapping sites of floor of mouth
+- C04.9 Malignant neoplasm of floor of mouth, unspecified
+- C05.0 Malignant neoplasm of hard palate
+- C05.1 Malignant neoplasm of soft palate
+- C05.2 Malignant neoplasm of uvula
+- C05.8 Malignant neoplasm of overlapping sites of palate
+- C05.9 Malignant neoplasm of palate, unspecified
+- C06.0 Malignant neoplasm of cheek mucosa
+- C06.1 Malignant neoplasm of vestibule of mouth
+- C06.2 Malignant neoplasm of retromolar area
+- C06.9 Malignant neoplasm of mouth, unspecified
+- C07 Malignant neoplasm of parotid gland
+- C08.0 Malignant neoplasm of submandibular gland
+- C08.1 Malignant neoplasm of sublingual gland
+- C08.9 Malignant neoplasm of major salivary gland, unspecified
+- C09.0 Malignant neoplasm of tonsillar fossa
+- C09.1 Malignant neoplasm of tonsillar pillar (anterior) (posterior)
+- C09.8 Malignant neoplasm of overlapping sites of tonsil
+- C09.9 Malignant neoplasm of tonsil, unspecified
+- C10.0 Malignant neoplasm of vallecula
+- C10.1 Malignant neoplasm of anterior surface of epiglottis
+- C10.2 Malignant neoplasm of lateral wall of oropharynx
+- C10.3 Malignant neoplasm of posterior wall of oropharynx
+- C10.4 Malignant neoplasm of branchial cleft
+- C10.8 Malignant neoplasm of overlapping sites of oropharynx
+- C10.9 Malignant neoplasm of oropharynx, unspecified
+- C11.0 Malignant neoplasm of superior wall of nasopharynx
+- C11.1 Malignant neoplasm of posterior wall of nasopharynx
+- C11.2 Malignant neoplasm of lateral wall of nasopharynx
+- C11.3 Malignant neoplasm of anterior wall of nasopharynx
+- C11.8 Malignant neoplasm of overlapping sites of nasopharynx
+- C11.9 Malignant neoplasm of nasopharynx, unspecified
+- C12 Malignant neoplasm of pyriform sinus
+- C13.0 Malignant neoplasm of postcricoid region
+- C13.1 Malignant neoplasm of aryepiglottic fold, hypopharyngeal aspect
+- C13.2 Malignant neoplasm of posterior wall of hypopharynx
+- C13.8 Malignant neoplasm of overlapping sites of hypopharynx

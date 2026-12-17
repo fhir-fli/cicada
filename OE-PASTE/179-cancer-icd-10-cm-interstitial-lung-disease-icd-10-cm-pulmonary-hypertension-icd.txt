@@ -1,0 +1,57 @@
+Cancer (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: benign carcinoid tumor; malignant carcinoid is C7A
+- D3A.090 Benign carcinoid tumor of the bronchus and lung
+- D3A.098 Benign carcinoid tumors of other sites
+
+Tentative no; doubt: mast cell activation syndrome, not a mast cell neoplasm
+- D89.41 Monoclonal mast cell activation syndrome
+
+Tentative no; doubt: autoimmune lymphoproliferative syndrome, not a malignancy
+- D89.82 Autoimmune lymphoproliferative syndrome [ALPS]
+
+Tentative no; doubt: lymphoid interstitial pneumonia, not a neoplasm
+- J84.2 Lymphoid interstitial pneumonia
+
+Tentative no; doubt: osteophyte, not a neoplasm
+- M25.721 Osteophyte, right elbow
+- M25.722 Osteophyte, left elbow
+
+
+========
+
+Interstitial lung disease (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Interstitial lung disease" (CDSi observation 199) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: acute pneumonia, not chronic interstitial lung disease
+- A21.2 Pulmonary tularemia
+- J15.0 Pneumonia due to Klebsiella pneumoniae
+- J15.1 Pneumonia due to Pseudomonas
+- J15.3 Pneumonia due to streptococcus, group B
+- P23.0 Congenital pneumonia due to viral agent
+- P23.1 Congenital pneumonia due to Chlamydia
+- P23.2 Congenital pneumonia due to staphylococcus
+
+Tentative no; doubt: chemical pneumonitis due to anesthesia, an acute event
+- J95.4 Chemical pneumonitis due to anesthesia
+
+Tentative no; doubt: aspiration pneumonitis due to anesthesia in labor, an acute event
+- O74.0 Aspiration pneumonitis due to anesthesia during labor and delivery
+
+
+========
+
+Pulmonary hypertension (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Pulmonary hypertension" (CDSi observation 201) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: acute pulmonary embolism with acute cor pulmonale, not chronic pulmonary hypertension
+- I26.01 Septic pulmonary embolism with acute cor pulmonale
+- I26.02 Saddle embolus of pulmonary artery with acute cor pulmonale
+- I26.09 Other pulmonary embolism with acute cor pulmonale
+
+Tentative no; doubt: kyphoscoliotic heart disease; does not by itself establish pulmonary hypertension
+- I27.1 Kyphoscoliotic heart disease

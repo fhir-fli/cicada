@@ -1,0 +1,64 @@
+Cancer (ICD-10-CM, part 8 of 17)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- C53.9 Malignant neoplasm of cervix uteri, unspecified
+- C54.8 Malignant neoplasm of overlapping sites of corpus uteri
+- C55 Malignant neoplasm of uterus, part unspecified
+- C57.00 Malignant neoplasm of unspecified fallopian tube
+- C57.01 Malignant neoplasm of right fallopian tube
+- C57.02 Malignant neoplasm of left fallopian tube
+- C57.10 Malignant neoplasm of unspecified broad ligament
+- C57.11 Malignant neoplasm of right broad ligament
+- C57.12 Malignant neoplasm of left broad ligament
+- C57.20 Malignant neoplasm of unspecified round ligament
+- C57.21 Malignant neoplasm of right round ligament
+- C57.22 Malignant neoplasm of left round ligament
+- C57.3 Malignant neoplasm of parametrium
+- C57.4 Malignant neoplasm of uterine adnexa, unspecified
+- C57.8 Malignant neoplasm of overlapping sites of female genital organs
+- C57.9 Malignant neoplasm of female genital organ, unspecified
+- C58 Malignant neoplasm of placenta
+- C60.0 Malignant neoplasm of prepuce
+- C60.1 Malignant neoplasm of glans penis
+- C60.2 Malignant neoplasm of body of penis
+- C60.8 Malignant neoplasm of overlapping sites of penis
+- C60.9 Malignant neoplasm of penis, unspecified
+- C62.00 Malignant neoplasm of unspecified undescended testis
+- C62.01 Malignant neoplasm of undescended right testis
+- C62.02 Malignant neoplasm of undescended left testis
+- C62.10 Malignant neoplasm of unspecified descended testis
+- C62.11 Malignant neoplasm of descended right testis
+- C62.12 Malignant neoplasm of descended left testis
+- C62.91 Malignant neoplasm of right testis, unspecified whether descended or undescended
+- C62.92 Malignant neoplasm of left testis, unspecified whether descended or undescended
+- C63.00 Malignant neoplasm of unspecified epididymis
+- C63.01 Malignant neoplasm of right epididymis
+- C63.02 Malignant neoplasm of left epididymis
+- C63.10 Malignant neoplasm of unspecified spermatic cord
+- C63.11 Malignant neoplasm of right spermatic cord
+- C63.12 Malignant neoplasm of left spermatic cord
+- C63.2 Malignant neoplasm of scrotum
+- C63.7 Malignant neoplasm of other specified male genital organs
+- C63.8 Malignant neoplasm of overlapping sites of male genital organs
+- C63.9 Malignant neoplasm of male genital organ, unspecified
+- C64.1 Malignant neoplasm of right kidney, except renal pelvis
+- C64.2 Malignant neoplasm of left kidney, except renal pelvis
+- C65.1 Malignant neoplasm of right renal pelvis
+- C65.2 Malignant neoplasm of left renal pelvis
+- C65.9 Malignant neoplasm of unspecified renal pelvis
+- C66.1 Malignant neoplasm of right ureter
+- C66.2 Malignant neoplasm of left ureter
+- C66.9 Malignant neoplasm of unspecified ureter
+- C67.0 Malignant neoplasm of trigone of bladder
+- C67.1 Malignant neoplasm of dome of bladder
+- C67.2 Malignant neoplasm of lateral wall of bladder
+- C67.3 Malignant neoplasm of anterior wall of bladder
+- C67.4 Malignant neoplasm of posterior wall of bladder
+- C67.5 Malignant neoplasm of bladder neck
+- C67.6 Malignant neoplasm of ureteric orifice
+- C67.7 Malignant neoplasm of urachus
+- C67.8 Malignant neoplasm of overlapping sites of bladder
+- C67.9 Malignant neoplasm of bladder, unspecified
+- C68.0 Malignant neoplasm of urethra

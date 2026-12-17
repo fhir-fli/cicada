@@ -1,0 +1,55 @@
+Chronic heart disease (ICD-10-CM, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- I50.82 Biventricular heart failure
+- I97.131 Postprocedural heart failure following other surgery
+
+
+========
+
+Chronic lung disease (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic lung disease" (CDSi observation 017) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- B38.1 Chronic pulmonary coccidioidomycosis
+- B39.1 Chronic pulmonary histoplasmosis capsulati
+- B40.1 Chronic pulmonary blastomycosis
+- J43.1 Panlobular emphysema
+- J43.2 Centrilobular emphysema
+- J43.8 Other emphysema
+- J44.0 Chronic obstructive pulmonary disease with (acute) lower respiratory infection
+- J44.81 Bronchiolitis obliterans and bronchiolitis obliterans syndrome
+- J44.89 Other specified chronic obstructive pulmonary disease
+- J84.116 Cryptogenic organizing pneumonia
+- J96.10 Chronic respiratory failure, unspecified whether with hypoxia or hypercapnia
+- J96.11 Chronic respiratory failure with hypoxia
+- J96.20 Acute and chronic respiratory failure, unspecified whether with hypoxia or hypercapnia
+- J96.21 Acute and chronic respiratory failure with hypoxia
+- J96.22 Acute and chronic respiratory failure with hypercapnia
+- J98.19 Other pulmonary collapse
+- J98.3 Compensatory emphysema
+- P27.0 Wilson-Mikity syndrome
+- P27.1 Bronchopulmonary dysplasia originating in the perinatal period
+- P27.8 Other chronic respiratory diseases originating in the perinatal period
+
+
+========
+
+Healthcare provider verified history of or diagnosis of Varicella (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Healthcare provider verified history of or diagnosis of Varicella" (CDSi observation 024) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- B01.11 Varicella encephalitis and encephalomyelitis
+- B01.2 Varicella pneumonia
+- B02.0 Zoster encephalitis
+- B02.1 Zoster meningitis
+- B02.24 Postherpetic myelitis
+- B02.30 Zoster ocular disease, unspecified
+- B02.31 Zoster conjunctivitis
+- B02.34 Zoster scleritis
+- B02.7 Disseminated zoster
+- B02.9 Zoster without complications

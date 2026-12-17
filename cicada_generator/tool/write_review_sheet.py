@@ -20,7 +20,14 @@ observation. The rest need a person. Three kinds go on the sheet:
     2026-12-14), with a tentative yes marked unsure, to go to OpenEvidence;
   * rows NLM's map never reaches, added by a ruling in
     observation_map_policy.json (added_icd10cm), written already decided
-    'yes' with the ruling as 'decided by'.
+    'yes' with the ruling as 'decided by';
+  * every other 'wider' row: every SNOMED concept NLM maps to the code is the
+    observation (added 2026-12-16). Until then these counted with no review at
+    all, and OpenEvidence, answering other questions, named codes among them
+    that are wrong: H54.8 legal blindness under 186 HIV, gestational diabetes
+    under 014, latent tuberculosis Z22.7 under 031. They are written with a
+    tentative yes and keep counting until a decision says no (Grey,
+    2026-12-16: send all of them to OpenEvidence).
 Observations in observation_map_policy.json's not_from_a_code list get no NLM
 rows; their hand-typed rows stay on the sheet, marked.
 
@@ -58,6 +65,11 @@ HAND = 'hand-typed 2026-02-06 file; NLM map does not confirm it'
 ADDED = 'added by a ruling (observation_map_policy.json added_icd10cm); NLM map does not reach it'
 # write_oe_code_questions.py sends every row with this reason to OpenEvidence.
 BROAD = 'NLM map: every SNOMED concept mapped here is this observation, but '
+# Every SNOMED concept NLM maps here is the observation and no broad code is
+# involved: counted unless the decision is no.
+WHOLE = 'NLM map: every SNOMED concept mapped here is this observation; never reviewed until 2026-12-16'
+WHOLE_PROPOSED = ('every SNOMED CT concept the National Library of Medicine maps to this code is this '
+                  'condition; never reviewed by a person')
 UNMAPPED = 'NLM map reaches no SNOMED concept here; it sits beside codes that count, under '
 
 
@@ -85,6 +97,10 @@ def main(schedule_path, meta, policy_path, sheet_path):
                          BROAD + d['review']]
         elif d['grade'] == 'wider':
             wider.add(key)
+            if d['observation'] not in not_from:
+                rows[key] = [d['observation'], titles.get(d['observation'], ''), d['icd10cm'], d['display'],
+                             str(d['nlm_sources']), str(d['sources_in_observation']), d['example_outside'],
+                             WHOLE]
         elif d['grade'] == 'unmapped':
             if d['observation'] not in not_from:
                 unmapped[key] = (d['display'], d['review'])
@@ -136,6 +152,10 @@ def main(schedule_path, meta, policy_path, sheet_path):
             kept = previous.get(key, {})
             if key in added:
                 kept = {'decision (yes/no)': 'yes', 'decided by': added[key]}
+            elif rows[key][-1] == WHOLE and not kept.get('proposed (Claude)'):
+                # Claude's tentative answer for OpenEvidence; the row counts
+                # until a decision says no.
+                kept = {**kept, 'proposed (Claude)': 'yes', 'why proposed': WHOLE_PROPOSED}
             elif key in unmapped and not kept.get('proposed (Claude)'):
                 # Claude's tentative answer for OpenEvidence; not a decision.
                 kept = {**kept, 'proposed (Claude)': 'yes', 'unsure': 'unsure',

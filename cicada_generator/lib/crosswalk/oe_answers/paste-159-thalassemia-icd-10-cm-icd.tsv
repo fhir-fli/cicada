@@ -1,0 +1,4 @@
+observation	icd10cm	decision	decided by
+205	D57.413	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57.41: D57.411 D57.412 D57.419 count
+205	D57.414	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57.41: D57.411 D57.412 D57.419 count
+205	D57.418	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57.41: D57.411 D57.412 D57.419 count

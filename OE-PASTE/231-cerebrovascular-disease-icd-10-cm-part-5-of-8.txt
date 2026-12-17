@@ -1,0 +1,48 @@
+Cerebrovascular disease (ICD-10-CM, part 5 of 8)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cerebrovascular disease" (CDSi observation 206) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- I69.020 Aphasia following nontraumatic subarachnoid hemorrhage
+- I69.021 Dysphasia following nontraumatic subarachnoid hemorrhage
+- I69.022 Dysarthria following nontraumatic subarachnoid hemorrhage
+- I69.090 Apraxia following nontraumatic subarachnoid hemorrhage
+- I69.091 Dysphagia following nontraumatic subarachnoid hemorrhage
+- I69.092 Facial weakness following nontraumatic subarachnoid hemorrhage
+- I69.093 Ataxia following nontraumatic subarachnoid hemorrhage
+- I69.10 Unspecified sequelae of nontraumatic intracerebral hemorrhage
+- I69.111 Memory deficit following nontraumatic intracerebral hemorrhage
+- I69.113 Psychomotor deficit following nontraumatic intracerebral hemorrhage
+- I69.119 Unspecified symptoms and signs involving cognitive functions following nontraumatic intracerebral hemorrhage
+- I69.120 Aphasia following nontraumatic intracerebral hemorrhage
+- I69.121 Dysphasia following nontraumatic intracerebral hemorrhage
+- I69.122 Dysarthria following nontraumatic intracerebral hemorrhage
+- I69.123 Fluency disorder following nontraumatic intracerebral hemorrhage
+- I69.190 Apraxia following nontraumatic intracerebral hemorrhage
+- I69.191 Dysphagia following nontraumatic intracerebral hemorrhage
+- I69.192 Facial weakness following nontraumatic intracerebral hemorrhage
+- I69.193 Ataxia following nontraumatic intracerebral hemorrhage
+- I69.198 Other sequelae of nontraumatic intracerebral hemorrhage
+- I69.311 Memory deficit following cerebral infarction
+- I69.313 Psychomotor deficit following cerebral infarction
+- I69.319 Unspecified symptoms and signs involving cognitive functions following cerebral infarction
+- I69.320 Aphasia following cerebral infarction
+- I69.321 Dysphasia following cerebral infarction
+- I69.322 Dysarthria following cerebral infarction
+- I69.323 Fluency disorder following cerebral infarction
+- I69.328 Other speech and language deficits following cerebral infarction
+- I69.333 Monoplegia of upper limb following cerebral infarction affecting right non-dominant side
+- I69.334 Monoplegia of upper limb following cerebral infarction affecting left non-dominant side
+- I69.339 Monoplegia of upper limb following cerebral infarction affecting unspecified side
+- I69.349 Monoplegia of lower limb following cerebral infarction affecting unspecified side
+- I69.351 Hemiplegia and hemiparesis following cerebral infarction affecting right dominant side
+- I69.352 Hemiplegia and hemiparesis following cerebral infarction affecting left dominant side
+- I69.353 Hemiplegia and hemiparesis following cerebral infarction affecting right non-dominant side
+- I69.354 Hemiplegia and hemiparesis following cerebral infarction affecting left non-dominant side
+- I69.365 Other paralytic syndrome following cerebral infarction, bilateral
+- I69.369 Other paralytic syndrome following cerebral infarction affecting unspecified side
+- I69.390 Apraxia following cerebral infarction
+- I69.391 Dysphagia following cerebral infarction
+- I69.392 Facial weakness following cerebral infarction
+- I69.393 Ataxia following cerebral infarction
+- I69.823 Fluency disorder following other cerebrovascular disease

@@ -53,6 +53,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from write_review_sheet import WHOLE  # noqa: E402
+
 MAX_CHARS = 4000
 PASTE_DIR = 'OE-PASTE'
 HELD = 'held for policy question'
@@ -307,7 +309,12 @@ def main(sheet, out_path, extra_path, snomed_sheet=None):
     snomed_rows = [r for r in asked(snomed_every) if (r['observation'], r['snomed']) not in already]
     for r in rows + snomed_rows:
         r['why proposed'] = self_contained(r['why proposed'], all_titles)
-    pastes = (combined(sectioned(rows, fold, 'ICD-10-CM', all_titles))
+    # Never-reviewed rows that Claude proposes as no (OpenEvidence named them
+    # wrong while answering other questions, 2026-12-16) are asked first.
+    first = [r for r in rows if r['why it is here'] == WHOLE and r['proposed (Claude)'].strip() == 'no']
+    rest = [r for r in rows if r not in first]
+    pastes = (combined(sectioned(first, fold, 'ICD-10-CM', all_titles))
+              + combined(sectioned(rest, fold, 'ICD-10-CM', all_titles))
               + combined(sectioned(snomed_rows, snomed_lines, 'SNOMED CT', all_titles)))
     n_code_pastes = len(pastes)
     extra = open(extra_path, encoding='utf-8').read().strip()

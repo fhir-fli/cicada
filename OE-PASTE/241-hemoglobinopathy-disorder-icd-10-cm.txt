@@ -1,0 +1,51 @@
+Hemoglobinopathy disorder (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Hemoglobinopathy disorder" (CDSi observation 279) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- D56.0 Alpha thalassemia
+- D56.1 Beta thalassemia
+- D56.2 Delta-beta thalassemia
+- D56.3 Thalassemia minor
+- D56.4 Hereditary persistence of fetal hemoglobin [HPFH]
+- D56.5 Hemoglobin E-beta thalassemia
+- D56.8 Other thalassemias
+- D56.9 Thalassemia, unspecified
+- D57.00 Hb-SS disease with crisis, unspecified
+- D57.01 Hb-SS disease with acute chest syndrome
+- D57.02 Hb-SS disease with splenic sequestration
+- D57.1 Sickle-cell disease without crisis
+- D57.20 Sickle-cell/Hb-C disease without crisis
+- D57.211 Sickle-cell/Hb-C disease with acute chest syndrome
+- D57.212 Sickle-cell/Hb-C disease with splenic sequestration
+- D57.219 Sickle-cell/Hb-C disease with crisis, unspecified
+- D57.40 Sickle-cell thalassemia without crisis
+- D57.411 Sickle-cell thalassemia, unspecified, with acute chest syndrome
+- D57.412 Sickle-cell thalassemia, unspecified, with splenic sequestration
+- D57.419 Sickle-cell thalassemia, unspecified, with crisis
+- D57.80 Other sickle-cell disorders without crisis
+- D57.819 Other sickle-cell disorders with crisis, unspecified
+- D58.2 Other hemoglobinopathies
+- D74.0 Congenital methemoglobinemia
+- D74.8 Other methemoglobinemias
+- D74.9 Methemoglobinemia, unspecified
+- H36.811 Nonproliferative sickle-cell retinopathy, right eye
+- H36.812 Nonproliferative sickle-cell retinopathy, left eye
+- H36.813 Nonproliferative sickle-cell retinopathy, bilateral
+- H36.819 Nonproliferative sickle-cell retinopathy, unspecified eye
+- H36.821 Proliferative sickle-cell retinopathy, right eye
+- H36.822 Proliferative sickle-cell retinopathy, left eye
+- H36.823 Proliferative sickle-cell retinopathy, bilateral
+- M90.519 Osteonecrosis in diseases classified elsewhere, unspecified shoulder
+- M90.529 Osteonecrosis in diseases classified elsewhere, unspecified upper arm
+- M90.539 Osteonecrosis in diseases classified elsewhere, unspecified forearm
+- M90.549 Osteonecrosis in diseases classified elsewhere, unspecified hand
+- M90.559 Osteonecrosis in diseases classified elsewhere, unspecified thigh
+- M90.569 Osteonecrosis in diseases classified elsewhere, unspecified lower leg
+- M90.579 Osteonecrosis in diseases classified elsewhere, unspecified ankle and foot
+- N48.32 Priapism due to disease classified elsewhere
+- T58.01XA/D/S Toxic effect of carbon monoxide from motor vehicle exhaust, accidental (unintentional)
+- T58.02XA/D/S Toxic effect of carbon monoxide from motor vehicle exhaust, intentional self-harm
+- T58.2X1A/D/S Toxic effect of carbon monoxide from incomplete combustion of other domestic fuels, accidental (unintentional)
+- T58.2X2A/D/S Toxic effect of carbon monoxide from incomplete combustion of other domestic fuels, intentional self-harm
+- T58.8X1A/D/S Toxic effect of carbon monoxide from other source, accidental (unintentional)

@@ -1,0 +1,31 @@
+Diabetes mellitus complicated by retinopathy (ICD-10-CM, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Diabetes mellitus complicated by retinopathy" (CDSi observation 264) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- E10.311 Type 1 diabetes mellitus with unspecified diabetic retinopathy with macular edema
+- E10.319 Type 1 diabetes mellitus with unspecified diabetic retinopathy without macular edema
+- E10.3291 Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, right eye
+- E10.3292 Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, left eye
+- E10.3293 Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, bilateral
+- E10.3299 Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, unspecified eye
+- E10.3391 Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, right eye
+- E10.3392 Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, left eye
+- E10.3393 Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, bilateral
+- E10.3399 Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, unspecified eye
+- E10.3491 Type 1 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, right eye
+- E10.3492 Type 1 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, left eye
+- E10.3493 Type 1 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, bilateral
+- E10.3499 Type 1 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, unspecified eye
+- E10.3591 Type 1 diabetes mellitus with proliferative diabetic retinopathy without macular edema, right eye
+- E10.3592 Type 1 diabetes mellitus with proliferative diabetic retinopathy without macular edema, left eye
+- E10.3593 Type 1 diabetes mellitus with proliferative diabetic retinopathy without macular edema, bilateral
+- E10.3599 Type 1 diabetes mellitus with proliferative diabetic retinopathy without macular edema, unspecified eye
+- E11.3291 Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, right eye
+- E11.3292 Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, left eye
+- E11.3293 Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, bilateral
+- E11.3299 Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, unspecified eye
+- E11.3391 Type 2 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, right eye
+- E11.3392 Type 2 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, left eye
+- E11.3393 Type 2 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, bilateral
+- E11.3399 Type 2 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, unspecified eye

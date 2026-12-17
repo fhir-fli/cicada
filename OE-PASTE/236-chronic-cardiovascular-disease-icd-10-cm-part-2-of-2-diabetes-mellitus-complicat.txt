@@ -1,0 +1,50 @@
+Chronic cardiovascular disease (ICD-10-CM, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- I70.313 Atherosclerosis of unspecified type of bypass graft(s) of the extremities with intermittent claudication, bilateral legs
+- I70.613 Atherosclerosis of nonbiological bypass graft(s) of the extremities with intermittent claudication, bilateral legs
+- I71.010 Dissection of ascending aorta
+- I71.011 Dissection of aortic arch
+- I71.012 Dissection of descending thoracic aorta
+- I71.03 Dissection of thoracoabdominal aorta
+- I71.12 Aneurysm of the aortic arch, ruptured
+- I71.13 Aneurysm of the descending thoracic aorta, ruptured
+- I71.20 Thoracic aortic aneurysm, without rupture, unspecified
+- I71.21 Aneurysm of the ascending aorta, without rupture
+- I71.22 Aneurysm of the aortic arch, without rupture
+- I71.23 Aneurysm of the descending thoracic aorta, without rupture
+- I71.30 Abdominal aortic aneurysm, ruptured, unspecified
+- I71.31 Pararenal abdominal aortic aneurysm, ruptured
+- I71.32 Juxtarenal abdominal aortic aneurysm, ruptured
+- I71.33 Infrarenal abdominal aortic aneurysm, ruptured
+- I71.40 Abdominal aortic aneurysm, without rupture, unspecified
+- I71.41 Pararenal abdominal aortic aneurysm, without rupture
+- I71.42 Juxtarenal abdominal aortic aneurysm, without rupture
+- I71.43 Infrarenal abdominal aortic aneurysm, without rupture
+- I71.50 Thoracoabdominal aortic aneurysm, ruptured, unspecified
+- I71.60 Thoracoabdominal aortic aneurysm, without rupture, unspecified
+- I71.61 Supraceliac aneurysm of the thoracoabdominal aorta, without rupture
+- M31.10 Thrombotic microangiopathy, unspecified
+- M31.11 Hematopoietic stem cell transplantation-associated thrombotic microangiopathy [HSCT-TMA]
+- M31.19 Other thrombotic microangiopathy
+- O88.019 Air embolism in pregnancy, unspecified trimester
+- O88.119 Amniotic fluid embolism in pregnancy, unspecified trimester
+
+
+========
+
+Diabetes mellitus complicated by chronic kidney disease (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Diabetes mellitus complicated by chronic kidney disease" (CDSi observation 256) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- E09.22 Drug or chemical induced diabetes mellitus with diabetic chronic kidney disease
+- E09.29 Drug or chemical induced diabetes mellitus with other diabetic kidney complication
+- E10.21 Type 1 diabetes mellitus with diabetic nephropathy
+- E10.22 Type 1 diabetes mellitus with diabetic chronic kidney disease
+- E10.29 Type 1 diabetes mellitus with other diabetic kidney complication
+- E11.22 Type 2 diabetes mellitus with diabetic chronic kidney disease
+- E11.29 Type 2 diabetes mellitus with other diabetic kidney complication
+- E13.21 Other specified diabetes mellitus with diabetic nephropathy

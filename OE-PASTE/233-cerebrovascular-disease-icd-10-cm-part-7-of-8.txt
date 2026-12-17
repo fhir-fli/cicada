@@ -1,0 +1,45 @@
+Cerebrovascular disease (ICD-10-CM, part 7 of 8)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cerebrovascular disease" (CDSi observation 206) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- P52.21 Intraventricular (nontraumatic) hemorrhage, grade 3, of newborn
+- P52.22 Intraventricular (nontraumatic) hemorrhage, grade 4, of newborn
+- P52.3 Unspecified intraventricular (nontraumatic) hemorrhage of newborn
+- P52.4 Intracerebral (nontraumatic) hemorrhage of newborn
+- P52.5 Subarachnoid (nontraumatic) hemorrhage of newborn
+- P52.6 Cerebellar (nontraumatic) and posterior fossa hemorrhage of newborn
+- P52.8 Other intracranial (nontraumatic) hemorrhages of newborn
+- P52.9 Intracranial (nontraumatic) hemorrhage of newborn, unspecified
+- P91.0 Neonatal cerebral ischemia
+- Q28.0 Arteriovenous malformation of precerebral vessels
+- Q28.1 Other malformations of precerebral vessels
+- Q28.2 Arteriovenous malformation of cerebral vessels
+- Q28.3 Other malformations of cerebral vessels
+- S06.2X5A/D/S Diffuse traumatic brain injury with loss of consciousness greater than 24 hours with return to pre-existing conscious levels
+- S06.309A/D/S Unspecified focal traumatic brain injury with loss of consciousness of unspecified duration
+- S06.34AA/D/S Traumatic hemorrhage of right cerebrum with loss of consciousness status unknown
+- S06.35AA/D/S Traumatic hemorrhage of left cerebrum with loss of consciousness status unknown
+- S06.360A/D/S Traumatic hemorrhage of cerebrum, unspecified, without loss of consciousness
+- S06.36AA/D/S Traumatic hemorrhage of cerebrum, unspecified, with loss of consciousness status unknown
+- S06.4X0A/D/S Epidural hemorrhage without loss of consciousness
+- S06.4XAA/D/S Epidural hemorrhage with loss of consciousness status unknown
+- S06.5X0A/D/S Traumatic subdural hemorrhage without loss of consciousness
+- S06.5X9A/D/S Traumatic subdural hemorrhage with loss of consciousness of unspecified duration
+- S06.5XAA/D/S Traumatic subdural hemorrhage with loss of consciousness status unknown
+- S06.6X0A/D/S Traumatic subarachnoid hemorrhage without loss of consciousness
+- S06.6X9A/D/S Traumatic subarachnoid hemorrhage with loss of consciousness of unspecified duration
+- S06.81AA/D/S Injury of right internal carotid artery, intracranial portion, not elsewhere classified with loss of consciousness status unknown
+- S06.82AA/D/S Injury of left internal carotid artery, intracranial portion, not elsewhere classified with loss of consciousness status unknown
+- S14.131A/D/S Anterior cord syndrome at C1 level of cervical spinal cord
+- S14.132A/D/S Anterior cord syndrome at C2 level of cervical spinal cord
+- S14.133A/D/S Anterior cord syndrome at C3 level of cervical spinal cord
+- S14.134A/D/S Anterior cord syndrome at C4 level of cervical spinal cord
+- S14.135A/D/S Anterior cord syndrome at C5 level of cervical spinal cord
+- S14.136A/D/S Anterior cord syndrome at C6 level of cervical spinal cord
+- S14.137A/D/S Anterior cord syndrome at C7 level of cervical spinal cord
+- S14.138A/D/S Anterior cord syndrome at C8 level of cervical spinal cord
+- S15.001A/D/S Unspecified injury of right carotid artery
+- S15.002A/D/S Unspecified injury of left carotid artery
+- S15.009A/D/S Unspecified injury of unspecified carotid artery
+- S15.011A/D/S Minor laceration of right carotid artery

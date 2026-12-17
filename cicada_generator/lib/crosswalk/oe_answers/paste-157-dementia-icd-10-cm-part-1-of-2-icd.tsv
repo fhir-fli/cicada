@@ -1,0 +1,36 @@
+observation	icd10cm	decision	decided by
+202	F01.511	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F01.51: F01.518 count
+202	F02.811	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F02.8: F02.82 count
+202	F02.83	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F02.8: F02.82 count
+202	F02.84	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F02.8: F02.82 count
+202	F03.A11	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.A: F03.A0 count
+202	F03.A18	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.A: F03.A0 count
+202	F03.A2	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.A: F03.A0 count
+202	F03.A3	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.A: F03.A0 count
+202	F03.A4	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.A: F03.A0 count
+202	F03.B11	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.B: F03.B0 count
+202	F03.B18	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.B: F03.B0 count
+202	F03.B2	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.B: F03.B0 count
+202	F03.B3	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.B: F03.B0 count
+202	F03.B4	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.B: F03.B0 count
+202	F10.220	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F10.221	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F10.229	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F10.230	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F10.24	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F10.250	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F10.251	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F10.259	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F10.26	no	OpenEvidence 2026-12-16: alcohol-induced persisting amnestic disorder (Korsakoff) is coded apart from alcohol-induced dementia (F10.27)
+202	F10.280	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F10.281	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F13.91	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F13.920	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F13.929	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F13.930	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F13.931	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F13.932	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F13.939	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F18.91	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F18.920	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7
+202	F18.929	no	OpenEvidence 2026-12-16: substance intoxication, withdrawal, delirium, remission or another induced disorder; persisting dementia has its own code ending in 7

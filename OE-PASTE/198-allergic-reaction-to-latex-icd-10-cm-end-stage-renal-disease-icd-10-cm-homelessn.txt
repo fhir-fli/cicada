@@ -1,0 +1,38 @@
+Allergic reaction to latex (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Allergic reaction to latex" (CDSi observation 104) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- Z91.040 Latex allergy status
+
+
+========
+
+End stage renal disease (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "End stage renal disease" (CDSi observation 114) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- N18.5 Chronic kidney disease, stage 5
+
+
+========
+
+Homelessness (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Homelessness" (CDSi observation 121) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- Z59.00 Homelessness unspecified
+- Z59.02 Unsheltered homelessness
+
+
+========
+
+B-lymphocyte [humoral] - Severe antibody deficiencies (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "B-lymphocyte [humoral] - Severe antibody deficiencies" (CDSi observation 145) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- D83.1 Common variable immunodeficiency with predominant immunoregulatory T-cell disorders
+- D83.2 Common variable immunodeficiency with autoantibodies to B- or T-cells

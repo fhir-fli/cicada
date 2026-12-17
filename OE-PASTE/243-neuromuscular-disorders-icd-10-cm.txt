@@ -1,0 +1,34 @@
+Neuromuscular disorders (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Neuromuscular disorders" (CDSi observation 285) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- A48.52 Wound botulism
+- E10.44 Type 1 diabetes mellitus with diabetic amyotrophy
+- E11.44 Type 2 diabetes mellitus with diabetic amyotrophy
+- G51.31 Clonic hemifacial spasm, right
+- G51.32 Clonic hemifacial spasm, left
+- G51.33 Clonic hemifacial spasm, bilateral
+- G54.5 Neuralgic amyotrophy
+- G70.00 Myasthenia gravis without (acute) exacerbation
+- G70.01 Myasthenia gravis with (acute) exacerbation
+- G70.1 Toxic myoneural disorders
+- G70.2 Congenital and developmental myasthenia
+- G70.80 Lambert-Eaton syndrome, unspecified
+- G70.89 Other specified myoneural disorders
+- G71.13 Myotonic chondrodystrophy
+- G73.1 Lambert-Eaton syndrome in neoplastic disease
+- G73.3 Myasthenic syndromes in other diseases classified elsewhere
+- H49.32 Total (external) ophthalmoplegia, left eye
+- H49.33 Total (external) ophthalmoplegia, bilateral
+- H49.42 Progressive external ophthalmoplegia, left eye
+- H49.43 Progressive external ophthalmoplegia, bilateral
+- H49.882 Other paralytic strabismus, left eye
+- H49.883 Other paralytic strabismus, bilateral
+- M79.A21 Nontraumatic compartment syndrome of right lower extremity
+- M79.A22 Nontraumatic compartment syndrome of left lower extremity
+- M79.A29 Nontraumatic compartment syndrome of unspecified lower extremity
+- P94.0 Transient neonatal myasthenia gravis
+- T44.1X4A/D/S Poisoning by other parasympathomimetics [cholinergics], undetermined
+- T63.484A/D/S Toxic effect of venom of other arthropod, undetermined
+- T79.A9XA/D/S Traumatic compartment syndrome of other sites

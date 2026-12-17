@@ -1,0 +1,56 @@
+Pregnant (ICD-10-CM, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Pregnant" (CDSi observation 007) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- O00.119 Unspecified tubal pregnancy with intrauterine pregnancy
+- O00.219 Unspecified ovarian pregnancy with intrauterine pregnancy
+- O00.91 Unspecified ectopic pregnancy with intrauterine pregnancy
+- O09.219 Supervision of pregnancy with history of pre-term labor, unspecified trimester
+- O11.9 Pre-existing hypertension with pre-eclampsia, unspecified trimester
+- O13.9 Gestational [pregnancy-induced] hypertension without significant proteinuria, unspecified trimester
+- O14.00 Mild to moderate pre-eclampsia, unspecified trimester
+- O14.05 Mild to moderate pre-eclampsia, complicating the puerperium
+- O14.10 Severe pre-eclampsia, unspecified trimester
+- O14.20 HELLP syndrome (HELLP), unspecified trimester
+- O14.25 HELLP syndrome, complicating the puerperium
+- O14.95 Unspecified pre-eclampsia, complicating the puerperium
+- O15.00 Eclampsia complicating pregnancy, unspecified trimester
+- O15.1 Eclampsia complicating labor
+- O26.20 Pregnancy care for patient with recurrent pregnancy loss, unspecified trimester
+- O30.109 Triplet pregnancy, unspecified number of placenta and unspecified number of amniotic sacs, unspecified trimester
+- O30.209 Quadruplet pregnancy, unspecified number of placenta and unspecified number of amniotic sacs, unspecified trimester
+- O30.809 Other specified multiple gestation, unspecified number of placenta and unspecified number of amniotic sacs, unspecified trimester
+- O31.10X0 Continuing pregnancy after spontaneous abortion of one fetus or more, unspecified trimester, not applicable or unspecified
+- O31.20X0 Continuing pregnancy after intrauterine death of one fetus or more, unspecified trimester, not applicable or unspecified
+- O32.9XX9 Maternal care for malpresentation of fetus, unspecified, other fetus
+- O63.2 Delayed delivery of second twin, triplet, etc.
+- O66.1 Obstructed labor due to locked twins
+- P01.5 Newborn affected by multiple pregnancy
+- Z34.80 Encounter for supervision of other normal pregnancy, unspecified trimester
+- Z34.92 Encounter for supervision of normal pregnancy, unspecified, second trimester
+- Z34.93 Encounter for supervision of normal pregnancy, unspecified, third trimester
+- Z3A.01 Less than 8 weeks gestation of pregnancy
+- Z3A.08 8 weeks gestation of pregnancy
+- Z3A.09 9 weeks gestation of pregnancy
+- Z3A.10 10 weeks gestation of pregnancy
+- Z3A.11 11 weeks gestation of pregnancy
+- Z3A.12 12 weeks gestation of pregnancy
+- Z3A.13 13 weeks gestation of pregnancy
+- Z3A.14 14 weeks gestation of pregnancy
+- Z3A.15 15 weeks gestation of pregnancy
+- Z3A.16 16 weeks gestation of pregnancy
+- Z3A.17 17 weeks gestation of pregnancy
+- Z3A.18 18 weeks gestation of pregnancy
+- Z3A.19 19 weeks gestation of pregnancy
+- Z3A.20 20 weeks gestation of pregnancy
+- Z3A.21 21 weeks gestation of pregnancy
+- Z3A.22 22 weeks gestation of pregnancy
+- Z3A.23 23 weeks gestation of pregnancy
+- Z3A.24 24 weeks gestation of pregnancy
+- Z3A.25 25 weeks gestation of pregnancy
+- Z3A.26 26 weeks gestation of pregnancy
+- Z3A.27 27 weeks gestation of pregnancy
+- Z3A.28 28 weeks gestation of pregnancy
+- Z3A.29 29 weeks gestation of pregnancy
+- Z3A.30 30 weeks gestation of pregnancy

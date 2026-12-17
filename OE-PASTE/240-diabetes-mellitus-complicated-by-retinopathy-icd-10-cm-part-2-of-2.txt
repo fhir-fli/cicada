@@ -1,0 +1,23 @@
+Diabetes mellitus complicated by retinopathy (ICD-10-CM, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Diabetes mellitus complicated by retinopathy" (CDSi observation 264) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- E11.3419 Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, unspecified eye
+- E11.3491 Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, right eye
+- E11.3492 Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, left eye
+- E11.3493 Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, bilateral
+- E11.3499 Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, unspecified eye
+- E11.3519 Type 2 diabetes mellitus with proliferative diabetic retinopathy with macular edema, unspecified eye
+- E11.3529 Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, unspecified eye
+- E11.3539 Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, unspecified eye
+- E11.3549 Type 2 diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, unspecified eye
+- E11.3553 Type 2 diabetes mellitus with stable proliferative diabetic retinopathy, bilateral
+- E11.3559 Type 2 diabetes mellitus with stable proliferative diabetic retinopathy, unspecified eye
+- E11.3591 Type 2 diabetes mellitus with proliferative diabetic retinopathy without macular edema, right eye
+- E11.3592 Type 2 diabetes mellitus with proliferative diabetic retinopathy without macular edema, left eye
+- E11.3593 Type 2 diabetes mellitus with proliferative diabetic retinopathy without macular edema, bilateral
+- E11.3599 Type 2 diabetes mellitus with proliferative diabetic retinopathy without macular edema, unspecified eye
+- E13.319 Other specified diabetes mellitus with unspecified diabetic retinopathy without macular edema
+- E13.3399 Other specified diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, unspecified eye
+- H35.23 Other non-diabetic proliferative retinopathy, bilateral

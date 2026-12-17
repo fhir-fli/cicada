@@ -1,0 +1,47 @@
+Sickle cell disease (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Sickle cell disease" (CDSi observation 259) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- D57.02 Hb-SS disease with splenic sequestration
+- D57.1 Sickle-cell disease without crisis
+- D57.20 Sickle-cell/Hb-C disease without crisis
+- D57.211 Sickle-cell/Hb-C disease with acute chest syndrome
+- D57.212 Sickle-cell/Hb-C disease with splenic sequestration
+- D57.219 Sickle-cell/Hb-C disease with crisis, unspecified
+- D57.40 Sickle-cell thalassemia without crisis
+- D57.411 Sickle-cell thalassemia, unspecified, with acute chest syndrome
+- D57.412 Sickle-cell thalassemia, unspecified, with splenic sequestration
+- D57.419 Sickle-cell thalassemia, unspecified, with crisis
+- D57.80 Other sickle-cell disorders without crisis
+- D57.819 Other sickle-cell disorders with crisis, unspecified
+- H36.811 Nonproliferative sickle-cell retinopathy, right eye
+- H36.812 Nonproliferative sickle-cell retinopathy, left eye
+- H36.813 Nonproliferative sickle-cell retinopathy, bilateral
+- H36.819 Nonproliferative sickle-cell retinopathy, unspecified eye
+- H36.821 Proliferative sickle-cell retinopathy, right eye
+- H36.822 Proliferative sickle-cell retinopathy, left eye
+- H36.823 Proliferative sickle-cell retinopathy, bilateral
+- N48.32 Priapism due to disease classified elsewhere
+
+
+========
+
+Diabetes mellitus complicated by neuropathy (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Diabetes mellitus complicated by neuropathy" (CDSi observation 263) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- E09.42 Drug or chemical induced diabetes mellitus with neurological complications with diabetic polyneuropathy
+- E09.43 Drug or chemical induced diabetes mellitus with neurological complications with diabetic autonomic (poly)neuropathy
+- E10.41 Type 1 diabetes mellitus with diabetic mononeuropathy
+- E10.42 Type 1 diabetes mellitus with diabetic polyneuropathy
+- E10.43 Type 1 diabetes mellitus with diabetic autonomic (poly)neuropathy
+- E10.44 Type 1 diabetes mellitus with diabetic amyotrophy
+- E10.610 Type 1 diabetes mellitus with diabetic neuropathic arthropathy
+- E11.41 Type 2 diabetes mellitus with diabetic mononeuropathy
+- E11.42 Type 2 diabetes mellitus with diabetic polyneuropathy
+- E11.43 Type 2 diabetes mellitus with diabetic autonomic (poly)neuropathy
+- E11.44 Type 2 diabetes mellitus with diabetic amyotrophy
+- E11.610 Type 2 diabetes mellitus with diabetic neuropathic arthropathy
+- E13.42 Other specified diabetes mellitus with diabetic polyneuropathy

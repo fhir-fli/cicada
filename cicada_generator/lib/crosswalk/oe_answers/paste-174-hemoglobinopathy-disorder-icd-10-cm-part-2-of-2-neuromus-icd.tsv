@@ -1,0 +1,5 @@
+observation	icd10cm	decision	decided by
+279	M90.572	no	OpenEvidence 2026-12-16: osteonecrosis in diseases classified elsewhere; the underlying disease may be caisson disease or another cause, so the code does not show a hemoglobinopathy
+279	M90.58	no	OpenEvidence 2026-12-16: osteonecrosis in diseases classified elsewhere; the underlying disease may be caisson disease or another cause, so the code does not show a hemoglobinopathy
+285	E10.49	no	OpenEvidence 2026-12-16: residual other diabetic neurological complication; names no neuromuscular disease
+285	G70.81	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G70: G70.1 G70.2 count

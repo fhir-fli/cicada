@@ -1,0 +1,39 @@
+Cerebrovascular disease (ICD-10-CM, part 3 of 8)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cerebrovascular disease" (CDSi observation 206) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- I63.323 Cerebral infarction due to thrombosis of bilateral anterior cerebral arteries
+- I63.329 Cerebral infarction due to thrombosis of unspecified anterior cerebral artery
+- I63.331 Cerebral infarction due to thrombosis of right posterior cerebral artery
+- I63.332 Cerebral infarction due to thrombosis of left posterior cerebral artery
+- I63.333 Cerebral infarction due to thrombosis of bilateral posterior cerebral arteries
+- I63.341 Cerebral infarction due to thrombosis of right cerebellar artery
+- I63.342 Cerebral infarction due to thrombosis of left cerebellar artery
+- I63.343 Cerebral infarction due to thrombosis of bilateral cerebellar arteries
+- I63.40 Cerebral infarction due to embolism of unspecified cerebral artery
+- I63.411 Cerebral infarction due to embolism of right middle cerebral artery
+- I63.412 Cerebral infarction due to embolism of left middle cerebral artery
+- I63.413 Cerebral infarction due to embolism of bilateral middle cerebral arteries
+- I63.419 Cerebral infarction due to embolism of unspecified middle cerebral artery
+- I63.421 Cerebral infarction due to embolism of right anterior cerebral artery
+- I63.422 Cerebral infarction due to embolism of left anterior cerebral artery
+- I63.423 Cerebral infarction due to embolism of bilateral anterior cerebral arteries
+- I63.431 Cerebral infarction due to embolism of right posterior cerebral artery
+- I63.432 Cerebral infarction due to embolism of left posterior cerebral artery
+- I63.433 Cerebral infarction due to embolism of bilateral posterior cerebral arteries
+- I63.441 Cerebral infarction due to embolism of right cerebellar artery
+- I63.442 Cerebral infarction due to embolism of left cerebellar artery
+- I63.443 Cerebral infarction due to embolism of bilateral cerebellar arteries
+- I63.50 Cerebral infarction due to unspecified occlusion or stenosis of unspecified cerebral artery
+- I63.511 Cerebral infarction due to unspecified occlusion or stenosis of right middle cerebral artery
+- I63.512 Cerebral infarction due to unspecified occlusion or stenosis of left middle cerebral artery
+- I63.513 Cerebral infarction due to unspecified occlusion or stenosis of bilateral middle cerebral arteries
+- I63.519 Cerebral infarction due to unspecified occlusion or stenosis of unspecified middle cerebral artery
+- I63.521 Cerebral infarction due to unspecified occlusion or stenosis of right anterior cerebral artery
+- I63.522 Cerebral infarction due to unspecified occlusion or stenosis of left anterior cerebral artery
+- I63.523 Cerebral infarction due to unspecified occlusion or stenosis of bilateral anterior cerebral arteries
+- I63.529 Cerebral infarction due to unspecified occlusion or stenosis of unspecified anterior cerebral artery
+- I63.531 Cerebral infarction due to unspecified occlusion or stenosis of right posterior cerebral artery
+- I63.532 Cerebral infarction due to unspecified occlusion or stenosis of left posterior cerebral artery
+- I63.533 Cerebral infarction due to unspecified occlusion or stenosis of bilateral posterior cerebral arteries

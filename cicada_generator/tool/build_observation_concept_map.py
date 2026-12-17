@@ -246,8 +246,17 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
                 add('ICD10CM', icd, row['display'], obs, 'narrower', evidence, 'awaiting review')
                 counts['broad, awaiting review'] += 1
         elif row['grade'] == 'wider':
-            add('ICD10CM', icd, row['display'], obs, 'wider', evidence, 'every one is')
-            counts['wider'] += 1
+            # On the sheet since 2026-12-16 (write_review_sheet.WHOLE): counted
+            # until a decision says no.
+            answer, _, who = decisions.pop((obs, icd), ('', '', ''))
+            if answer == 'no':
+                counts['wider, reviewed no'] += 1
+            elif answer == 'yes':
+                add('ICD10CM', icd, row['display'], obs, 'wider', evidence, f'every one is; reviewed: yes ({who})')
+                counts['wider, reviewed yes'] += 1
+            else:
+                add('ICD10CM', icd, row['display'], obs, 'wider', evidence, 'every one is')
+                counts['wider'] += 1
         elif row['sources_in_observation'] * 2 >= row['nlm_sources']:
             answer, _, who = decisions.pop((obs, icd), ('', '', ''))
             if answer == 'yes':

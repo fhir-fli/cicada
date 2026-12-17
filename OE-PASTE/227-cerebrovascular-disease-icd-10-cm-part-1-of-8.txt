@@ -1,0 +1,57 @@
+Cerebrovascular disease (ICD-10-CM, part 1 of 8)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cerebrovascular disease" (CDSi observation 206) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- A52.04 Syphilitic cerebral arteritis
+- A52.05 Other cerebrovascular syphilis
+- E88.41 MELAS syndrome
+- F01.518 Vascular dementia, unspecified severity, with other behavioral disturbance
+- G08 Intracranial and intraspinal phlebitis and thrombophlebitis
+- G21.4 Vascular parkinsonism
+- G36.1 Acute and subacute hemorrhagic leukoencephalitis [Hurst]
+- G45.0 Vertebro-basilar artery syndrome
+- G45.1 Carotid artery syndrome (hemispheric)
+- G45.3 Amaurosis fugax
+- G46.0 Middle cerebral artery syndrome
+- G46.1 Anterior cerebral artery syndrome
+- G46.2 Posterior cerebral artery syndrome
+- G46.3 Brain stem stroke syndrome
+- G46.4 Cerebellar stroke syndrome
+- G83.82 Anterior cord syndrome
+- G90.01 Carotid sinus syncope
+- H34.11 Central retinal artery occlusion, right eye
+- H34.12 Central retinal artery occlusion, left eye
+- H34.13 Central retinal artery occlusion, bilateral
+- H34.231 Retinal artery branch occlusion, right eye
+- H34.232 Retinal artery branch occlusion, left eye
+- H34.233 Retinal artery branch occlusion, bilateral
+- H34.239 Retinal artery branch occlusion, unspecified eye
+- H34.8190 Central retinal vein occlusion, unspecified eye, with macular edema
+- H34.8191 Central retinal vein occlusion, unspecified eye, with retinal neovascularization
+- H47.021 Hemorrhage in optic nerve sheath, right eye
+- H47.022 Hemorrhage in optic nerve sheath, left eye
+- H47.023 Hemorrhage in optic nerve sheath, bilateral
+- H47.029 Hemorrhage in optic nerve sheath, unspecified eye
+- I60.00 Nontraumatic subarachnoid hemorrhage from unspecified carotid siphon and bifurcation
+- I60.10 Nontraumatic subarachnoid hemorrhage from unspecified middle cerebral artery
+- I60.11 Nontraumatic subarachnoid hemorrhage from right middle cerebral artery
+- I60.12 Nontraumatic subarachnoid hemorrhage from left middle cerebral artery
+- I60.2 Nontraumatic subarachnoid hemorrhage from anterior communicating artery
+- I60.30 Nontraumatic subarachnoid hemorrhage from unspecified posterior communicating artery
+- I60.31 Nontraumatic subarachnoid hemorrhage from right posterior communicating artery
+- I60.32 Nontraumatic subarachnoid hemorrhage from left posterior communicating artery
+- I60.4 Nontraumatic subarachnoid hemorrhage from basilar artery
+- I60.50 Nontraumatic subarachnoid hemorrhage from unspecified vertebral artery
+- I60.51 Nontraumatic subarachnoid hemorrhage from right vertebral artery
+- I60.52 Nontraumatic subarachnoid hemorrhage from left vertebral artery
+- I60.6 Nontraumatic subarachnoid hemorrhage from other intracranial arteries
+- I60.7 Nontraumatic subarachnoid hemorrhage from unspecified intracranial artery
+- I60.9 Nontraumatic subarachnoid hemorrhage, unspecified
+- I61.0 Nontraumatic intracerebral hemorrhage in hemisphere, subcortical
+- I61.1 Nontraumatic intracerebral hemorrhage in hemisphere, cortical
+- I61.2 Nontraumatic intracerebral hemorrhage in hemisphere, unspecified
+- I61.3 Nontraumatic intracerebral hemorrhage in brain stem
+- I61.4 Nontraumatic intracerebral hemorrhage in cerebellum
+- I61.5 Nontraumatic intracerebral hemorrhage, intraventricular
+- I61.6 Nontraumatic intracerebral hemorrhage, multiple localized

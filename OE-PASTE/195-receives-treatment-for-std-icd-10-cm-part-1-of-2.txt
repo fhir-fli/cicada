@@ -1,0 +1,79 @@
+Receives treatment for STD (ICD-10-CM, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Receives treatment for STD" (CDSi observation 039) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- A50.01 Early congenital syphilitic oculopathy
+- A50.02 Early congenital syphilitic osteochondropathy
+- A50.05 Early congenital syphilitic rhinitis
+- A50.06 Early cutaneous congenital syphilis
+- A50.07 Early mucocutaneous congenital syphilis
+- A50.08 Early visceral congenital syphilis
+- A50.09 Other early congenital syphilis, symptomatic
+- A50.1 Early congenital syphilis, latent
+- A50.2 Early congenital syphilis, unspecified
+- A50.30 Late congenital syphilitic oculopathy, unspecified
+- A50.31 Late congenital syphilitic interstitial keratitis
+- A50.40 Late congenital neurosyphilis, unspecified
+- A50.41 Late congenital syphilitic meningitis
+- A50.42 Late congenital syphilitic encephalitis
+- A50.43 Late congenital syphilitic polyneuropathy
+- A50.44 Late congenital syphilitic optic nerve atrophy
+- A50.45 Juvenile general paresis
+- A50.49 Other late congenital neurosyphilis
+- A50.51 Clutton's joints
+- A50.52 Hutchinson's teeth
+- A50.53 Hutchinson's triad
+- A50.54 Late congenital cardiovascular syphilis
+- A50.57 Syphilitic saddle nose
+- A50.59 Other late congenital syphilis, symptomatic
+- A50.6 Late congenital syphilis, latent
+- A50.7 Late congenital syphilis, unspecified
+- A50.9 Congenital syphilis, unspecified
+- A51.0 Primary genital syphilis
+- A51.1 Primary anal syphilis
+- A51.2 Primary syphilis of other sites
+- A51.31 Condyloma latum
+- A51.32 Syphilitic alopecia
+- A51.39 Other secondary syphilis of skin
+- A51.41 Secondary syphilitic meningitis
+- A51.42 Secondary syphilitic female pelvic disease
+- A51.45 Secondary syphilitic hepatitis
+- A51.46 Secondary syphilitic osteopathy
+- A51.49 Other secondary syphilitic conditions
+- A51.5 Early syphilis, latent
+- A51.9 Early syphilis, unspecified
+- A52.00 Cardiovascular syphilis, unspecified
+- A52.01 Syphilitic aneurysm of aorta
+- A52.02 Syphilitic aortitis
+- A52.03 Syphilitic endocarditis
+- A52.04 Syphilitic cerebral arteritis
+- A52.05 Other cerebrovascular syphilis
+- A52.06 Other syphilitic heart involvement
+- A52.09 Other cardiovascular syphilis
+- A52.13 Late syphilitic meningitis
+- A52.15 Late syphilitic neuropathy
+- A52.16 Charcôt's arthropathy (tabetic)
+- A52.19 Other symptomatic neurosyphilis
+- A52.2 Asymptomatic neurosyphilis
+- A52.3 Neurosyphilis, unspecified
+- A52.72 Syphilis of lung and bronchus
+- A52.73 Symptomatic late syphilis of other respiratory organs
+- A52.74 Syphilis of liver and other viscera
+- A52.75 Syphilis of kidney and ureter
+- A52.76 Other genitourinary symptomatic late syphilis
+- A52.78 Syphilis of other musculoskeletal tissue
+- A52.79 Other symptomatic late syphilis
+- A52.8 Late syphilis, latent
+- A54.01 Gonococcal cystitis and urethritis, unspecified
+- A54.02 Gonococcal vulvovaginitis, unspecified
+- A54.03 Gonococcal cervicitis, unspecified
+- A54.21 Gonococcal infection of kidney and ureter
+- A54.22 Gonococcal prostatitis
+- A54.23 Gonococcal infection of other male genital organs
+- A54.24 Gonococcal female pelvic inflammatory disease
+- A54.30 Gonococcal infection of eye, unspecified
+- A54.32 Gonococcal iridocyclitis
+- A54.33 Gonococcal keratitis
+- A54.41 Gonococcal spondylopathy
+- A54.42 Gonococcal arthritis

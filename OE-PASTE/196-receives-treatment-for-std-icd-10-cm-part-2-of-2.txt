@@ -1,0 +1,46 @@
+Receives treatment for STD (ICD-10-CM, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Receives treatment for STD" (CDSi observation 039) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- A54.43 Gonococcal osteomyelitis
+- A54.49 Gonococcal infection of other musculoskeletal tissue
+- A54.5 Gonococcal pharyngitis
+- A54.6 Gonococcal infection of anus and rectum
+- A54.81 Gonococcal meningitis
+- A54.84 Gonococcal pneumonia
+- A55 Chlamydial lymphogranuloma (venereum)
+- A56.00 Chlamydial infection of lower genitourinary tract, unspecified
+- A56.01 Chlamydial cystitis and urethritis
+- A56.02 Chlamydial vulvovaginitis
+- A56.09 Other chlamydial infection of lower genitourinary tract
+- A56.11 Chlamydial female pelvic inflammatory disease
+- A56.19 Other chlamydial genitourinary infection
+- A56.2 Chlamydial infection of genitourinary tract, unspecified
+- A56.8 Sexually transmitted chlamydial infection of other sites
+- A57 Chancroid
+- A59.00 Urogenital trichomoniasis, unspecified
+- A60.00 Herpesviral infection of urogenital system, unspecified
+- A60.01 Herpesviral infection of penis
+- A60.02 Herpesviral infection of other male genital organs
+- A60.03 Herpesviral cervicitis
+- A60.09 Herpesviral infection of other urogenital tract
+- A64 Unspecified sexually transmitted disease
+- A71.0 Initial stage of trachoma
+- A71.1 Active stage of trachoma
+- A71.9 Trachoma, unspecified
+- B97.35 Human immunodeficiency virus, type 2 [HIV 2] as the cause of diseases classified elsewhere
+- C44.82 Squamous cell carcinoma of overlapping sites of skin
+- H54.8 Legal blindness, as defined in USA
+- N34.1 Nonspecific urethritis
+- O98.119 Syphilis complicating pregnancy, unspecified trimester
+- O98.12 Syphilis complicating childbirth
+- O98.13 Syphilis complicating the puerperium
+- O98.219 Gonorrhea complicating pregnancy, unspecified trimester
+- O98.22 Gonorrhea complicating childbirth
+- O98.23 Gonorrhea complicating the puerperium
+- O98.319 Other infections with a predominantly sexual mode of transmission complicating pregnancy, unspecified trimester
+- O98.32 Other infections with a predominantly sexual mode of transmission complicating childbirth
+- O98.33 Other infections with a predominantly sexual mode of transmission complicating the puerperium
+- O98.719 Human immunodeficiency virus [HIV] disease complicating pregnancy, unspecified trimester
+- O98.72 Human immunodeficiency virus [HIV] disease complicating childbirth

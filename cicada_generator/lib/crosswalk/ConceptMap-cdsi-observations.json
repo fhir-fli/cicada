@@ -35385,6 +35385,78 @@
      ]
     },
     {
+     "code": "D57.03",
+     "display": "Hb-SS disease with cerebral vascular involvement",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.04",
+     "display": "Hb-SS disease with dactylitis",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.09",
+     "display": "Hb-SS disease with crisis with other specified complication",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
      "code": "D57.1",
      "display": "Sickle-cell disease without crisis",
      "target": [
@@ -35477,6 +35549,78 @@
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "D57.213",
+     "display": "Sickle-cell/Hb-C disease with cerebral vascular involvement",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.214",
+     "display": "Sickle-cell/Hb-C disease with dactylitis",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.218",
+     "display": "Sickle-cell/Hb-C disease with crisis with other specified complication",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
       }
      ]
     },
@@ -35607,6 +35751,96 @@
      ]
     },
     {
+     "code": "D57.413",
+     "display": "Sickle-cell thalassemia, unspecified, with cerebral vascular involvement",
+     "target": [
+      {
+       "code": "205",
+       "display": "Thalassemia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57.41, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57.41: D57.411 D57.412 D57.419 count)"
+      },
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.414",
+     "display": "Sickle-cell thalassemia, unspecified, with dactylitis",
+     "target": [
+      {
+       "code": "205",
+       "display": "Thalassemia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57.41, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57.41: D57.411 D57.412 D57.419 count)"
+      },
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.418",
+     "display": "Sickle-cell thalassemia, unspecified, with crisis with other specified complication",
+     "target": [
+      {
+       "code": "205",
+       "display": "Thalassemia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57.41, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57.41: D57.411 D57.412 D57.419 count)"
+      },
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
      "code": "D57.419",
      "display": "Sickle-cell thalassemia, unspecified, with crisis",
      "target": [
@@ -35637,6 +35871,342 @@
      ]
     },
     {
+     "code": "D57.42",
+     "display": "Sickle-cell thalassemia beta zero without crisis",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.431",
+     "display": "Sickle-cell thalassemia beta zero with acute chest syndrome",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.432",
+     "display": "Sickle-cell thalassemia beta zero with splenic sequestration",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.433",
+     "display": "Sickle-cell thalassemia beta zero with cerebral vascular involvement",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.434",
+     "display": "Sickle-cell thalassemia beta zero with dactylitis",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.438",
+     "display": "Sickle-cell thalassemia beta zero with crisis with other specified complication",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.439",
+     "display": "Sickle-cell thalassemia beta zero with crisis, unspecified",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.44",
+     "display": "Sickle-cell thalassemia beta plus without crisis",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.451",
+     "display": "Sickle-cell thalassemia beta plus with acute chest syndrome",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.452",
+     "display": "Sickle-cell thalassemia beta plus with splenic sequestration",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.453",
+     "display": "Sickle-cell thalassemia beta plus with cerebral vascular involvement",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.454",
+     "display": "Sickle-cell thalassemia beta plus with dactylitis",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.458",
+     "display": "Sickle-cell thalassemia beta plus with crisis with other specified complication",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.459",
+     "display": "Sickle-cell thalassemia beta plus with crisis, unspecified",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
      "code": "D57.80",
      "display": "Other sickle-cell disorders without crisis",
      "target": [
@@ -35657,6 +36227,126 @@
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 6 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "D57.811",
+     "display": "Other sickle-cell disorders with acute chest syndrome",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.812",
+     "display": "Other sickle-cell disorders with splenic sequestration",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.813",
+     "display": "Other sickle-cell disorders with cerebral vascular involvement",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.814",
+     "display": "Other sickle-cell disorders with dactylitis",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
+      }
+     ]
+    },
+    {
+     "code": "D57.818",
+     "display": "Other sickle-cell disorders with crisis with other specified complication",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under D57, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under D57: D57.1 D57.3 count)"
       }
      ]
     },
@@ -36527,6 +37217,30 @@
        "display": "T-lymphocyte [cell-mediated and humoral] - Complete defects",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "D81.89",
+     "display": "Other combined immunodeficiencies",
+     "target": [
+      {
+       "code": "003",
+       "display": "Immunocompromised",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-16 (policy question): combined T- and B-cell immunodeficiency; ACIP contraindicates all live vaccines for complete and partial T-lymphocyte defects)"
+      }
+     ]
+    },
+    {
+     "code": "D81.9",
+     "display": "Combined immunodeficiency, unspecified",
+     "target": [
+      {
+       "code": "003",
+       "display": "Immunocompromised",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-16 (policy question): inclusion term SCID NOS; SCID contraindicates live vaccines, rotavirus included)"
       }
      ]
     },
@@ -37883,6 +38597,12 @@
        "display": "Chronic kidney disease",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E09.2, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09.2: E09.22 count)"
+      },
+      {
+       "code": "256",
+       "display": "Diabetes mellitus complicated by chronic kidney disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09.2, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09.2: E09.22 E09.29 count)"
       }
      ]
     },
@@ -38615,6 +39335,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      },
+      {
+       "code": "263",
+       "display": "Diabetes mellitus complicated by neuropathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09.4, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09.4: E09.42 E09.43 count)"
       }
      ]
     },
@@ -38627,6 +39353,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      },
+      {
+       "code": "263",
+       "display": "Diabetes mellitus complicated by neuropathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09.4, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09.4: E09.42 E09.43 count)"
       }
      ]
     },
@@ -38675,6 +39407,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E09, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09: E09.9 count)"
+      },
+      {
+       "code": "263",
+       "display": "Diabetes mellitus complicated by neuropathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E09.4, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E09.4: E09.42 E09.43 count)"
       }
      ]
     },
@@ -40217,6 +40955,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.341, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.341: E11.3419 count)"
       }
      ]
     },
@@ -40229,6 +40973,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.341, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.341: E11.3419 count)"
       }
      ]
     },
@@ -40241,6 +40991,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.341, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.341: E11.3419 count)"
       }
      ]
     },
@@ -40343,6 +41099,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.351, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.351: E11.3519 count)"
       }
      ]
     },
@@ -40355,6 +41117,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.351, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.351: E11.3519 count)"
       }
      ]
     },
@@ -40367,6 +41135,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.351, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.351: E11.3519 count)"
       }
      ]
     },
@@ -40397,6 +41171,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.352, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.352: E11.3529 count)"
       }
      ]
     },
@@ -40409,6 +41189,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.352, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.352: E11.3529 count)"
       }
      ]
     },
@@ -40421,6 +41207,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.352, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.352: E11.3529 count)"
       }
      ]
     },
@@ -40451,6 +41243,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.353, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.353: E11.3539 count)"
       }
      ]
     },
@@ -40463,6 +41261,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.353, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.353: E11.3539 count)"
       }
      ]
     },
@@ -40475,6 +41279,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.353, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.353: E11.3539 count)"
       }
      ]
     },
@@ -40505,6 +41315,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.354, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.354: E11.3549 count)"
       }
      ]
     },
@@ -40517,6 +41333,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.354, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.354: E11.3549 count)"
       }
      ]
     },
@@ -40529,6 +41351,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.354, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.354: E11.3549 count)"
       }
      ]
     },
@@ -40559,6 +41387,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.355, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.355: E11.3553 E11.3559 count)"
       }
      ]
     },
@@ -40571,6 +41405,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E11.3, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.3: E11.36 E11.39 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E11.355, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E11.355: E11.3553 E11.3559 count)"
       }
      ]
     },
@@ -41091,6 +41931,18 @@
      ]
     },
     {
+     "code": "E11.A",
+     "display": "Type 2 diabetes mellitus without complications in remission",
+     "target": [
+      {
+       "code": "014",
+       "display": "Diabetes",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-16 (policy question): type 2 diabetes in remission stays current disease in E11 (not a history code); hyperglycemia often recurs and complication screening continues)"
+      }
+     ]
+    },
+    {
      "code": "E13.00",
      "display": "Other specified diabetes mellitus with hyperosmolarity without nonketotic hyperglycemic-hyperosmolar coma (NKHHC)",
      "target": [
@@ -41165,6 +42017,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E13, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13: E13.8 count)"
+      },
+      {
+       "code": "256",
+       "display": "Diabetes mellitus complicated by chronic kidney disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E13.2, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13.2: E13.21 count)"
       }
      ]
     },
@@ -41177,6 +42035,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E13, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13: E13.8 count)"
+      },
+      {
+       "code": "256",
+       "display": "Diabetes mellitus complicated by chronic kidney disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E13.2, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13.2: E13.21 count)"
       }
      ]
     },
@@ -41189,6 +42053,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E13, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13: E13.8 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E13.31, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13.31: E13.319 count)"
       }
      ]
     },
@@ -41363,6 +42233,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E13, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13: E13.8 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E13.339, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13.339: E13.3399 count)"
       }
      ]
     },
@@ -41375,6 +42251,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E13, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13: E13.8 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E13.339, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13.339: E13.3399 count)"
       }
      ]
     },
@@ -41387,6 +42269,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E13, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13: E13.8 count)"
+      },
+      {
+       "code": "264",
+       "display": "Diabetes mellitus complicated by retinopathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E13.339, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13.339: E13.3399 count)"
       }
      ]
     },
@@ -41891,6 +42779,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E13, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13: E13.8 count)"
+      },
+      {
+       "code": "263",
+       "display": "Diabetes mellitus complicated by neuropathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E13.4, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13.4: E13.42 count)"
       }
      ]
     },
@@ -41921,6 +42815,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E13, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13: E13.8 count)"
+      },
+      {
+       "code": "263",
+       "display": "Diabetes mellitus complicated by neuropathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E13.4, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13.4: E13.42 count)"
       }
      ]
     },
@@ -41933,6 +42833,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E13, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13: E13.8 count)"
+      },
+      {
+       "code": "263",
+       "display": "Diabetes mellitus complicated by neuropathy",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E13.4, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13.4: E13.42 count)"
       }
      ]
     },
@@ -42231,6 +43137,18 @@
      ]
     },
     {
+     "code": "E66.09",
+     "display": "Other obesity due to excess calories",
+     "target": [
+      {
+       "code": "204",
+       "display": "Obesity",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E66, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E66: E66.1 E66.2 count)"
+      }
+     ]
+    },
+    {
      "code": "E66.1",
      "display": "Drug-induced obesity",
      "target": [
@@ -42251,6 +43169,42 @@
        "display": "Obesity",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "E66.811",
+     "display": "Obesity, class 1",
+     "target": [
+      {
+       "code": "204",
+       "display": "Obesity",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E66, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E66: E66.1 E66.2 count)"
+      }
+     ]
+    },
+    {
+     "code": "E66.812",
+     "display": "Obesity, class 2",
+     "target": [
+      {
+       "code": "204",
+       "display": "Obesity",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E66, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E66: E66.1 E66.2 count)"
+      }
+     ]
+    },
+    {
+     "code": "E66.813",
+     "display": "Obesity, class 3",
+     "target": [
+      {
+       "code": "204",
+       "display": "Obesity",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under E66, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E66: E66.1 E66.2 count)"
       }
      ]
     },
@@ -42359,6 +43313,12 @@
        "display": "Cystic fibrosis",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      },
+      {
+       "code": "017",
+       "display": "Chronic lung disease",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-16 (policy question): cystic fibrosis is a chronic lung disease; ACIP names it in the adult RSV list)"
       }
      ]
     },
@@ -42407,6 +43367,12 @@
        "display": "Cystic fibrosis",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 11 of 11 SNOMED concepts mapped here are this observation. every one is"
+      },
+      {
+       "code": "017",
+       "display": "Chronic lung disease",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-16 (policy question): cystic fibrosis is a chronic lung disease; ACIP names the disease without requiring a documented pulmonary manifestation)"
       }
      ]
     },
@@ -42537,6 +43503,24 @@
      ]
     },
     {
+     "code": "F01.511",
+     "display": "Vascular dementia, unspecified severity, with agitation",
+     "target": [
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under F01.51, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F01.51: F01.518 count)"
+      },
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under F01.51, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F01.51: F01.518 count)"
+      }
+     ]
+    },
+    {
      "code": "F01.518",
      "display": "Vascular dementia, unspecified severity, with other behavioral disturbance",
      "target": [
@@ -42567,6 +43551,18 @@
      ]
     },
     {
+     "code": "F02.811",
+     "display": "Dementia in other diseases classified elsewhere, unspecified severity, with agitation",
+     "target": [
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under F02.8, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F02.8: F02.82 count)"
+      }
+     ]
+    },
+    {
      "code": "F02.818",
      "display": "Dementia in other diseases classified elsewhere, unspecified severity, with other behavioral disturbance",
      "target": [
@@ -42587,6 +43583,30 @@
        "display": "Dementia",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "F02.83",
+     "display": "Dementia in other diseases classified elsewhere, unspecified severity, with mood disturbance",
+     "target": [
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under F02.8, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F02.8: F02.82 count)"
+      }
+     ]
+    },
+    {
+     "code": "F02.84",
+     "display": "Dementia in other diseases classified elsewhere, unspecified severity, with anxiety",
+     "target": [
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under F02.8, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F02.8: F02.82 count)"
       }
      ]
     },
@@ -42639,6 +43659,66 @@
      ]
     },
     {
+     "code": "F03.A11",
+     "display": "Unspecified dementia, mild, with agitation",
+     "target": [
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under F03.A, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.A: F03.A0 count)"
+      }
+     ]
+    },
+    {
+     "code": "F03.A18",
+     "display": "Unspecified dementia, mild, with other behavioral disturbance",
+     "target": [
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under F03.A, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.A: F03.A0 count)"
+      }
+     ]
+    },
+    {
+     "code": "F03.A2",
+     "display": "Unspecified dementia, mild, with psychotic disturbance",
+     "target": [
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under F03.A, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.A: F03.A0 count)"
+      }
+     ]
+    },
+    {
+     "code": "F03.A3",
+     "display": "Unspecified dementia, mild, with mood disturbance",
+     "target": [
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under F03.A, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.A: F03.A0 count)"
+      }
+     ]
+    },
+    {
+     "code": "F03.A4",
+     "display": "Unspecified dementia, mild, with anxiety",
+     "target": [
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under F03.A, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.A: F03.A0 count)"
+      }
+     ]
+    },
+    {
      "code": "F03.B0",
      "display": "Unspecified dementia, moderate, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety",
      "target": [
@@ -42647,6 +43727,66 @@
        "display": "Dementia",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "F03.B11",
+     "display": "Unspecified dementia, moderate, with agitation",
+     "target": [
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under F03.B, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.B: F03.B0 count)"
+      }
+     ]
+    },
+    {
+     "code": "F03.B18",
+     "display": "Unspecified dementia, moderate, with other behavioral disturbance",
+     "target": [
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under F03.B, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.B: F03.B0 count)"
+      }
+     ]
+    },
+    {
+     "code": "F03.B2",
+     "display": "Unspecified dementia, moderate, with psychotic disturbance",
+     "target": [
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under F03.B, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.B: F03.B0 count)"
+      }
+     ]
+    },
+    {
+     "code": "F03.B3",
+     "display": "Unspecified dementia, moderate, with mood disturbance",
+     "target": [
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under F03.B, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.B: F03.B0 count)"
+      }
+     ]
+    },
+    {
+     "code": "F03.B4",
+     "display": "Unspecified dementia, moderate, with anxiety",
+     "target": [
+      {
+       "code": "202",
+       "display": "Dementia",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under F03.B, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under F03.B: F03.B0 count)"
       }
      ]
     },
@@ -43875,6 +45015,18 @@
      ]
     },
     {
+     "code": "G45.2",
+     "display": "Multiple and bilateral precerebral artery syndromes",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under G45, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G45: G45.0 G45.1 G45.3 count)"
+      }
+     ]
+    },
+    {
      "code": "G45.3",
      "display": "Amaurosis fugax",
      "target": [
@@ -43967,6 +45119,54 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "G46.5",
+     "display": "Pure motor lacunar syndrome",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under G46, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G46: G46.0 G46.1 G46.2 count)"
+      }
+     ]
+    },
+    {
+     "code": "G46.6",
+     "display": "Pure sensory lacunar syndrome",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under G46, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G46: G46.0 G46.1 G46.2 count)"
+      }
+     ]
+    },
+    {
+     "code": "G46.7",
+     "display": "Other lacunar syndromes",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under G46, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G46: G46.0 G46.1 G46.2 count)"
+      }
+     ]
+    },
+    {
+     "code": "G46.8",
+     "display": "Other vascular syndromes of brain in cerebrovascular diseases",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under G46, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G46: G46.0 G46.1 G46.2 count)"
       }
      ]
     },
@@ -44111,6 +45311,18 @@
        "display": "Neuromuscular disorders",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "G70.81",
+     "display": "Lambert-Eaton syndrome in disease classified elsewhere",
+     "target": [
+      {
+       "code": "285",
+       "display": "Neuromuscular disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under G70, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under G70: G70.1 G70.2 count)"
       }
      ]
     },
@@ -44975,6 +46187,30 @@
        "display": "Hemoglobinopathy disorder",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "H36.829",
+     "display": "Proliferative sickle-cell retinopathy, unspecified eye",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under H36.82, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under H36.82: H36.821 H36.822 H36.823 count)"
+      },
+      {
+       "code": "259",
+       "display": "Sickle cell disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under H36.82, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under H36.82: H36.821 H36.822 H36.823 count)"
+      },
+      {
+       "code": "279",
+       "display": "Hemoglobinopathy disorder",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under H36.82, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under H36.82: H36.821 H36.822 H36.823 count)"
       }
      ]
     },
@@ -47151,9 +48387,63 @@
      ]
     },
     {
+     "code": "I27.840",
+     "display": "Fontan-associated liver disease [FALD]",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I27, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I27: I27.1 count)"
+      }
+     ]
+    },
+    {
+     "code": "I27.841",
+     "display": "Fontan-associated lymphatic dysfunction",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I27, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I27: I27.1 count)"
+      }
+     ]
+    },
+    {
+     "code": "I27.848",
+     "display": "Other Fontan-associated condition",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I27, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I27: I27.1 count)"
+      }
+     ]
+    },
+    {
+     "code": "I27.849",
+     "display": "Fontan related circulation, unspecified",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I27, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I27: I27.1 count)"
+      }
+     ]
+    },
+    {
      "code": "I27.9",
      "display": "Pulmonary heart disease, unspecified",
      "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I27, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I27: I27.1 count)"
+      },
       {
        "code": "201",
        "display": "Pulmonary hypertension",
@@ -48501,6 +49791,30 @@
      ]
     },
     {
+     "code": "I60.01",
+     "display": "Nontraumatic subarachnoid hemorrhage from right carotid siphon and bifurcation",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I60, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I60: I60.2 I60.4 I60.6 count)"
+      }
+     ]
+    },
+    {
+     "code": "I60.02",
+     "display": "Nontraumatic subarachnoid hemorrhage from left carotid siphon and bifurcation",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I60, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I60: I60.2 I60.4 I60.6 count)"
+      }
+     ]
+    },
+    {
      "code": "I60.10",
      "display": "Nontraumatic subarachnoid hemorrhage from unspecified middle cerebral artery",
      "target": [
@@ -48861,6 +50175,18 @@
      ]
     },
     {
+     "code": "I63.00",
+     "display": "Cerebral infarction due to thrombosis of unspecified precerebral artery",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I63, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count)"
+      }
+     ]
+    },
+    {
      "code": "I63.011",
      "display": "Cerebral infarction due to thrombosis of right vertebral artery",
      "target": [
@@ -48911,6 +50237,18 @@
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I63.019",
+     "display": "Cerebral infarction due to thrombosis of unspecified vertebral artery",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I63, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count)"
       }
      ]
     },
@@ -48987,6 +50325,18 @@
      ]
     },
     {
+     "code": "I63.039",
+     "display": "Cerebral infarction due to thrombosis of unspecified carotid artery",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I63, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count)"
+      }
+     ]
+    },
+    {
      "code": "I63.09",
      "display": "Cerebral infarction due to thrombosis of other precerebral artery",
      "target": [
@@ -49053,6 +50403,18 @@
      ]
     },
     {
+     "code": "I63.119",
+     "display": "Cerebral infarction due to embolism of unspecified vertebral artery",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I63, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count)"
+      }
+     ]
+    },
+    {
      "code": "I63.12",
      "display": "Cerebral infarction due to embolism of basilar artery",
      "target": [
@@ -49097,6 +50459,30 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I63.139",
+     "display": "Cerebral infarction due to embolism of unspecified carotid artery",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I63, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count)"
+      }
+     ]
+    },
+    {
+     "code": "I63.19",
+     "display": "Cerebral infarction due to embolism of other precerebral artery",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I63, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count)"
       }
      ]
     },
@@ -49287,6 +50673,18 @@
      ]
     },
     {
+     "code": "I63.313",
+     "display": "Cerebral infarction due to thrombosis of bilateral middle cerebral arteries",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I63, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count)"
+      }
+     ]
+    },
+    {
      "code": "I63.319",
      "display": "Cerebral infarction due to thrombosis of unspecified middle cerebral artery",
      "target": [
@@ -49431,6 +50829,18 @@
      ]
     },
     {
+     "code": "I63.339",
+     "display": "Cerebral infarction due to thrombosis of unspecified posterior cerebral artery",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I63, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count)"
+      }
+     ]
+    },
+    {
      "code": "I63.341",
      "display": "Cerebral infarction due to thrombosis of right cerebellar artery",
      "target": [
@@ -49481,6 +50891,30 @@
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I63.349",
+     "display": "Cerebral infarction due to thrombosis of unspecified cerebellar artery",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I63, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count)"
+      }
+     ]
+    },
+    {
+     "code": "I63.39",
+     "display": "Cerebral infarction due to thrombosis of other cerebral artery",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I63, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count)"
       }
      ]
     },
@@ -49581,6 +51015,18 @@
      ]
     },
     {
+     "code": "I63.429",
+     "display": "Cerebral infarction due to embolism of unspecified anterior cerebral artery",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I63, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count)"
+      }
+     ]
+    },
+    {
      "code": "I63.431",
      "display": "Cerebral infarction due to embolism of right posterior cerebral artery",
      "target": [
@@ -49617,6 +51063,18 @@
      ]
     },
     {
+     "code": "I63.439",
+     "display": "Cerebral infarction due to embolism of unspecified posterior cerebral artery",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I63, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count)"
+      }
+     ]
+    },
+    {
      "code": "I63.441",
      "display": "Cerebral infarction due to embolism of right cerebellar artery",
      "target": [
@@ -49649,6 +51107,30 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I63.449",
+     "display": "Cerebral infarction due to embolism of unspecified cerebellar artery",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I63, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count)"
+      }
+     ]
+    },
+    {
+     "code": "I63.49",
+     "display": "Cerebral infarction due to embolism of other cerebral artery",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I63, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I63: I63.6 count)"
       }
      ]
     },
@@ -50451,6 +51933,18 @@
      ]
     },
     {
+     "code": "I68.8",
+     "display": "Other cerebrovascular disorders in diseases classified elsewhere",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I68, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I68: I68.2 count)"
+      }
+     ]
+    },
+    {
      "code": "I69.00",
      "display": "Unspecified sequelae of nontraumatic subarachnoid hemorrhage",
      "target": [
@@ -50463,6 +51957,18 @@
      ]
     },
     {
+     "code": "I69.010",
+     "display": "Attention and concentration deficit following nontraumatic subarachnoid hemorrhage",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
      "code": "I69.011",
      "display": "Memory deficit following nontraumatic subarachnoid hemorrhage",
      "target": [
@@ -50471,6 +51977,66 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I69.012",
+     "display": "Visuospatial deficit and spatial neglect following nontraumatic subarachnoid hemorrhage",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.013",
+     "display": "Psychomotor deficit following nontraumatic subarachnoid hemorrhage",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.014",
+     "display": "Frontal lobe and executive function deficit following nontraumatic subarachnoid hemorrhage",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.015",
+     "display": "Cognitive social or emotional deficit following nontraumatic subarachnoid hemorrhage",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.018",
+     "display": "Other symptoms and signs involving cognitive functions following nontraumatic subarachnoid hemorrhage",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
       }
      ]
     },
@@ -50523,6 +52089,282 @@
      ]
     },
     {
+     "code": "I69.023",
+     "display": "Fluency disorder following nontraumatic subarachnoid hemorrhage",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.028",
+     "display": "Other speech and language deficits following nontraumatic subarachnoid hemorrhage",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.031",
+     "display": "Monoplegia of upper limb following nontraumatic subarachnoid hemorrhage affecting right dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.032",
+     "display": "Monoplegia of upper limb following nontraumatic subarachnoid hemorrhage affecting left dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.033",
+     "display": "Monoplegia of upper limb following nontraumatic subarachnoid hemorrhage affecting right non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.034",
+     "display": "Monoplegia of upper limb following nontraumatic subarachnoid hemorrhage affecting left non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.039",
+     "display": "Monoplegia of upper limb following nontraumatic subarachnoid hemorrhage affecting unspecified side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.041",
+     "display": "Monoplegia of lower limb following nontraumatic subarachnoid hemorrhage affecting right dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.042",
+     "display": "Monoplegia of lower limb following nontraumatic subarachnoid hemorrhage affecting left dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.043",
+     "display": "Monoplegia of lower limb following nontraumatic subarachnoid hemorrhage affecting right non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.044",
+     "display": "Monoplegia of lower limb following nontraumatic subarachnoid hemorrhage affecting left non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.049",
+     "display": "Monoplegia of lower limb following nontraumatic subarachnoid hemorrhage affecting unspecified side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.051",
+     "display": "Hemiplegia and hemiparesis following nontraumatic subarachnoid hemorrhage affecting right dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.052",
+     "display": "Hemiplegia and hemiparesis following nontraumatic subarachnoid hemorrhage affecting left dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.053",
+     "display": "Hemiplegia and hemiparesis following nontraumatic subarachnoid hemorrhage affecting right non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.054",
+     "display": "Hemiplegia and hemiparesis following nontraumatic subarachnoid hemorrhage affecting left non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.059",
+     "display": "Hemiplegia and hemiparesis following nontraumatic subarachnoid hemorrhage affecting unspecified side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.061",
+     "display": "Other paralytic syndrome following nontraumatic subarachnoid hemorrhage affecting right dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.062",
+     "display": "Other paralytic syndrome following nontraumatic subarachnoid hemorrhage affecting left dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.063",
+     "display": "Other paralytic syndrome following nontraumatic subarachnoid hemorrhage affecting right non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.064",
+     "display": "Other paralytic syndrome following nontraumatic subarachnoid hemorrhage affecting left non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.065",
+     "display": "Other paralytic syndrome following nontraumatic subarachnoid hemorrhage, bilateral",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.069",
+     "display": "Other paralytic syndrome following nontraumatic subarachnoid hemorrhage affecting unspecified side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
      "code": "I69.090",
      "display": "Apraxia following nontraumatic subarachnoid hemorrhage",
      "target": [
@@ -50571,6 +52413,18 @@
      ]
     },
     {
+     "code": "I69.098",
+     "display": "Other sequelae following nontraumatic subarachnoid hemorrhage",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.0, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.0: I69.00 count)"
+      }
+     ]
+    },
+    {
      "code": "I69.10",
      "display": "Unspecified sequelae of nontraumatic intracerebral hemorrhage",
      "target": [
@@ -50579,6 +52433,18 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I69.110",
+     "display": "Attention and concentration deficit following nontraumatic intracerebral hemorrhage",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
       }
      ]
     },
@@ -50595,6 +52461,18 @@
      ]
     },
     {
+     "code": "I69.112",
+     "display": "Visuospatial deficit and spatial neglect following nontraumatic intracerebral hemorrhage",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
      "code": "I69.113",
      "display": "Psychomotor deficit following nontraumatic intracerebral hemorrhage",
      "target": [
@@ -50603,6 +52481,42 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I69.114",
+     "display": "Frontal lobe and executive function deficit following nontraumatic intracerebral hemorrhage",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.115",
+     "display": "Cognitive social or emotional deficit following nontraumatic intracerebral hemorrhage",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.118",
+     "display": "Other symptoms and signs involving cognitive functions following nontraumatic intracerebral hemorrhage",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
       }
      ]
     },
@@ -50663,6 +52577,270 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I69.128",
+     "display": "Other speech and language deficits following nontraumatic intracerebral hemorrhage",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.131",
+     "display": "Monoplegia of upper limb following nontraumatic intracerebral hemorrhage affecting right dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.132",
+     "display": "Monoplegia of upper limb following nontraumatic intracerebral hemorrhage affecting left dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.133",
+     "display": "Monoplegia of upper limb following nontraumatic intracerebral hemorrhage affecting right non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.134",
+     "display": "Monoplegia of upper limb following nontraumatic intracerebral hemorrhage affecting left non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.139",
+     "display": "Monoplegia of upper limb following nontraumatic intracerebral hemorrhage affecting unspecified side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.141",
+     "display": "Monoplegia of lower limb following nontraumatic intracerebral hemorrhage affecting right dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.142",
+     "display": "Monoplegia of lower limb following nontraumatic intracerebral hemorrhage affecting left dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.143",
+     "display": "Monoplegia of lower limb following nontraumatic intracerebral hemorrhage affecting right non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.144",
+     "display": "Monoplegia of lower limb following nontraumatic intracerebral hemorrhage affecting left non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.149",
+     "display": "Monoplegia of lower limb following nontraumatic intracerebral hemorrhage affecting unspecified side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.151",
+     "display": "Hemiplegia and hemiparesis following nontraumatic intracerebral hemorrhage affecting right dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.152",
+     "display": "Hemiplegia and hemiparesis following nontraumatic intracerebral hemorrhage affecting left dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.153",
+     "display": "Hemiplegia and hemiparesis following nontraumatic intracerebral hemorrhage affecting right non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.154",
+     "display": "Hemiplegia and hemiparesis following nontraumatic intracerebral hemorrhage affecting left non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.159",
+     "display": "Hemiplegia and hemiparesis following nontraumatic intracerebral hemorrhage affecting unspecified side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.161",
+     "display": "Other paralytic syndrome following nontraumatic intracerebral hemorrhage affecting right dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.162",
+     "display": "Other paralytic syndrome following nontraumatic intracerebral hemorrhage affecting left dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.163",
+     "display": "Other paralytic syndrome following nontraumatic intracerebral hemorrhage affecting right non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.164",
+     "display": "Other paralytic syndrome following nontraumatic intracerebral hemorrhage affecting left non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.165",
+     "display": "Other paralytic syndrome following nontraumatic intracerebral hemorrhage, bilateral",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.169",
+     "display": "Other paralytic syndrome following nontraumatic intracerebral hemorrhage affecting unspecified side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.1, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.1: I69.10 count)"
       }
      ]
     },
@@ -50739,6 +52917,18 @@
      ]
     },
     {
+     "code": "I69.310",
+     "display": "Attention and concentration deficit following cerebral infarction",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.31, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.31: I69.311 I69.313 I69.319 count)"
+      }
+     ]
+    },
+    {
      "code": "I69.311",
      "display": "Memory deficit following cerebral infarction",
      "target": [
@@ -50751,6 +52941,18 @@
      ]
     },
     {
+     "code": "I69.312",
+     "display": "Visuospatial deficit and spatial neglect following cerebral infarction",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.31, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.31: I69.311 I69.313 I69.319 count)"
+      }
+     ]
+    },
+    {
      "code": "I69.313",
      "display": "Psychomotor deficit following cerebral infarction",
      "target": [
@@ -50759,6 +52961,42 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I69.314",
+     "display": "Frontal lobe and executive function deficit following cerebral infarction",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.31, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.31: I69.311 I69.313 I69.319 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.315",
+     "display": "Cognitive social or emotional deficit following cerebral infarction",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.31, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.31: I69.311 I69.313 I69.319 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.318",
+     "display": "Other symptoms and signs involving cognitive functions following cerebral infarction",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.31, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.31: I69.311 I69.313 I69.319 count)"
       }
      ]
     },
@@ -50835,6 +53073,30 @@
      ]
     },
     {
+     "code": "I69.331",
+     "display": "Monoplegia of upper limb following cerebral infarction affecting right dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.33, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.33: I69.333 I69.334 I69.339 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.332",
+     "display": "Monoplegia of upper limb following cerebral infarction affecting left dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.33, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.33: I69.333 I69.334 I69.339 count)"
+      }
+     ]
+    },
+    {
      "code": "I69.333",
      "display": "Monoplegia of upper limb following cerebral infarction affecting right non-dominant side",
      "target": [
@@ -50867,6 +53129,54 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I69.341",
+     "display": "Monoplegia of lower limb following cerebral infarction affecting right dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.34, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.34: I69.349 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.342",
+     "display": "Monoplegia of lower limb following cerebral infarction affecting left dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.34, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.34: I69.349 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.343",
+     "display": "Monoplegia of lower limb following cerebral infarction affecting right non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.34, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.34: I69.349 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.344",
+     "display": "Monoplegia of lower limb following cerebral infarction affecting left non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.34, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.34: I69.349 count)"
       }
      ]
     },
@@ -50939,6 +53249,54 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 7 of 10 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-14: tentative answer held; cerebrovascular disease)"
+      }
+     ]
+    },
+    {
+     "code": "I69.361",
+     "display": "Other paralytic syndrome following cerebral infarction affecting right dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.36, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.36: I69.365 I69.369 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.362",
+     "display": "Other paralytic syndrome following cerebral infarction affecting left dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.36, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.36: I69.365 I69.369 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.363",
+     "display": "Other paralytic syndrome following cerebral infarction affecting right non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.36, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.36: I69.365 I69.369 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.364",
+     "display": "Other paralytic syndrome following cerebral infarction affecting left non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.36, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.36: I69.365 I69.369 count)"
       }
      ]
     },
@@ -51027,6 +53385,42 @@
      ]
     },
     {
+     "code": "I69.820",
+     "display": "Aphasia following other cerebrovascular disease",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.82, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.82: I69.823 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.821",
+     "display": "Dysphasia following other cerebrovascular disease",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.82, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.82: I69.823 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.822",
+     "display": "Dysarthria following other cerebrovascular disease",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.82, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.82: I69.823 count)"
+      }
+     ]
+    },
+    {
      "code": "I69.823",
      "display": "Fluency disorder following other cerebrovascular disease",
      "target": [
@@ -51035,6 +53429,66 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I69.828",
+     "display": "Other speech and language deficits following other cerebrovascular disease",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.82, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.82: I69.823 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.831",
+     "display": "Monoplegia of upper limb following other cerebrovascular disease affecting right dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.83, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.83: I69.839 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.832",
+     "display": "Monoplegia of upper limb following other cerebrovascular disease affecting left dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.83, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.83: I69.839 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.833",
+     "display": "Monoplegia of upper limb following other cerebrovascular disease affecting right non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.83, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.83: I69.839 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.834",
+     "display": "Monoplegia of upper limb following other cerebrovascular disease affecting left non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.83, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.83: I69.839 count)"
       }
      ]
     },
@@ -51051,6 +53505,54 @@
      ]
     },
     {
+     "code": "I69.841",
+     "display": "Monoplegia of lower limb following other cerebrovascular disease affecting right dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.84, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.84: I69.849 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.842",
+     "display": "Monoplegia of lower limb following other cerebrovascular disease affecting left dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.84, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.84: I69.849 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.843",
+     "display": "Monoplegia of lower limb following other cerebrovascular disease affecting right non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.84, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.84: I69.849 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.844",
+     "display": "Monoplegia of lower limb following other cerebrovascular disease affecting left non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.84, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.84: I69.849 count)"
+      }
+     ]
+    },
+    {
      "code": "I69.849",
      "display": "Monoplegia of lower limb following other cerebrovascular disease affecting unspecified side",
      "target": [
@@ -51059,6 +53561,54 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 4 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I69.851",
+     "display": "Hemiplegia and hemiparesis following other cerebrovascular disease affecting right dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.85, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.85: I69.859 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.852",
+     "display": "Hemiplegia and hemiparesis following other cerebrovascular disease affecting left dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.85, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.85: I69.859 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.853",
+     "display": "Hemiplegia and hemiparesis following other cerebrovascular disease affecting right non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.85, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.85: I69.859 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.854",
+     "display": "Hemiplegia and hemiparesis following other cerebrovascular disease affecting left non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.85, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.85: I69.859 count)"
       }
      ]
     },
@@ -51087,6 +53637,42 @@
      ]
     },
     {
+     "code": "I69.891",
+     "display": "Dysphagia following other cerebrovascular disease",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.89, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.89: I69.890 I69.898 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.892",
+     "display": "Facial weakness following other cerebrovascular disease",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.89, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.89: I69.890 I69.898 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.893",
+     "display": "Ataxia following other cerebrovascular disease",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.89, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.89: I69.890 I69.898 count)"
+      }
+     ]
+    },
+    {
      "code": "I69.898",
      "display": "Other sequelae of other cerebrovascular disease",
      "target": [
@@ -51111,6 +53697,18 @@
      ]
     },
     {
+     "code": "I69.910",
+     "display": "Attention and concentration deficit following unspecified cerebrovascular disease",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
      "code": "I69.911",
      "display": "Memory deficit following unspecified cerebrovascular disease",
      "target": [
@@ -51119,6 +53717,66 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I69.912",
+     "display": "Visuospatial deficit and spatial neglect following unspecified cerebrovascular disease",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.913",
+     "display": "Psychomotor deficit following unspecified cerebrovascular disease",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.914",
+     "display": "Frontal lobe and executive function deficit following unspecified cerebrovascular disease",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.915",
+     "display": "Cognitive social or emotional deficit following unspecified cerebrovascular disease",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.918",
+     "display": "Other symptoms and signs involving cognitive functions following unspecified cerebrovascular disease",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
       }
      ]
     },
@@ -51159,6 +53817,18 @@
      ]
     },
     {
+     "code": "I69.922",
+     "display": "Dysarthria following unspecified cerebrovascular disease",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
      "code": "I69.923",
      "display": "Fluency disorder following unspecified cerebrovascular disease",
      "target": [
@@ -51167,6 +53837,18 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I69.928",
+     "display": "Other speech and language deficits following unspecified cerebrovascular disease",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
       }
      ]
     },
@@ -51191,6 +53873,30 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I69.933",
+     "display": "Monoplegia of upper limb following unspecified cerebrovascular disease affecting right non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.934",
+     "display": "Monoplegia of upper limb following unspecified cerebrovascular disease affecting left non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
       }
      ]
     },
@@ -51267,6 +53973,54 @@
      ]
     },
     {
+     "code": "I69.951",
+     "display": "Hemiplegia and hemiparesis following unspecified cerebrovascular disease affecting right dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.952",
+     "display": "Hemiplegia and hemiparesis following unspecified cerebrovascular disease affecting left dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.953",
+     "display": "Hemiplegia and hemiparesis following unspecified cerebrovascular disease affecting right non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.954",
+     "display": "Hemiplegia and hemiparesis following unspecified cerebrovascular disease affecting left non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
      "code": "I69.959",
      "display": "Hemiplegia and hemiparesis following unspecified cerebrovascular disease affecting unspecified side",
      "target": [
@@ -51279,6 +54033,78 @@
      ]
     },
     {
+     "code": "I69.961",
+     "display": "Other paralytic syndrome following unspecified cerebrovascular disease affecting right dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.962",
+     "display": "Other paralytic syndrome following unspecified cerebrovascular disease affecting left dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.963",
+     "display": "Other paralytic syndrome following unspecified cerebrovascular disease affecting right non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.964",
+     "display": "Other paralytic syndrome following unspecified cerebrovascular disease affecting left non-dominant side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.965",
+     "display": "Other paralytic syndrome following unspecified cerebrovascular disease, bilateral",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
+     "code": "I69.969",
+     "display": "Other paralytic syndrome following unspecified cerebrovascular disease affecting unspecified side",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
+      }
+     ]
+    },
+    {
      "code": "I69.990",
      "display": "Apraxia following unspecified cerebrovascular disease",
      "target": [
@@ -51287,6 +54113,18 @@
        "display": "Cerebrovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I69.991",
+     "display": "Dysphagia following unspecified cerebrovascular disease",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I69.9, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I69.9: I69.90 count)"
       }
      ]
     },
@@ -51843,6 +54681,30 @@
      ]
     },
     {
+     "code": "I70.318",
+     "display": "Atherosclerosis of unspecified type of bypass graft(s) of the extremities with intermittent claudication, other extremity",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I70.31, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I70.31: I70.311 I70.312 I70.313 count)"
+      }
+     ]
+    },
+    {
+     "code": "I70.319",
+     "display": "Atherosclerosis of unspecified type of bypass graft(s) of the extremities with intermittent claudication, unspecified extremity",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I70.31, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I70.31: I70.311 I70.312 I70.313 count)"
+      }
+     ]
+    },
+    {
      "code": "I70.321",
      "display": "Atherosclerosis of unspecified type of bypass graft(s) of the extremities with rest pain, right leg",
      "target": [
@@ -52095,6 +54957,30 @@
      ]
     },
     {
+     "code": "I70.611",
+     "display": "Atherosclerosis of nonbiological bypass graft(s) of the extremities with intermittent claudication, right leg",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I70.61, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I70.61: I70.613 count)"
+      }
+     ]
+    },
+    {
+     "code": "I70.612",
+     "display": "Atherosclerosis of nonbiological bypass graft(s) of the extremities with intermittent claudication, left leg",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I70.61, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I70.61: I70.613 count)"
+      }
+     ]
+    },
+    {
      "code": "I70.613",
      "display": "Atherosclerosis of nonbiological bypass graft(s) of the extremities with intermittent claudication, bilateral legs",
      "target": [
@@ -52103,6 +54989,30 @@
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I70.618",
+     "display": "Atherosclerosis of nonbiological bypass graft(s) of the extremities with intermittent claudication, other extremity",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I70.61, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I70.61: I70.613 count)"
+      }
+     ]
+    },
+    {
+     "code": "I70.619",
+     "display": "Atherosclerosis of nonbiological bypass graft(s) of the extremities with intermittent claudication, unspecified extremity",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I70.61, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I70.61: I70.613 count)"
       }
      ]
     },
@@ -52431,6 +55341,30 @@
      ]
     },
     {
+     "code": "I71.51",
+     "display": "Supraceliac aneurysm of the thoracoabdominal aorta, ruptured",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I71.5, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I71.5: I71.50 count)"
+      }
+     ]
+    },
+    {
+     "code": "I71.52",
+     "display": "Paravisceral aneurysm of the thoracoabdominal aorta, ruptured",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I71.5, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I71.5: I71.50 count)"
+      }
+     ]
+    },
+    {
      "code": "I71.60",
      "display": "Thoracoabdominal aortic aneurysm, without rupture, unspecified",
      "target": [
@@ -52451,6 +55385,18 @@
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "I71.62",
+     "display": "Paravisceral aneurysm of the thoracoabdominal aorta, without rupture",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under I71.6, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under I71.6: I71.60 I71.61 count)"
       }
      ]
     },
@@ -53351,6 +56297,18 @@
        "display": "Chronic lung disease",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under J43, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J43: J43.1 J43.2 J43.8 count)"
+      },
+      {
+       "code": "214",
+       "display": "Chronic obstructive pulmonary disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under J43, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J43: J43.1 J43.2 J43.8 count)"
+      },
+      {
+       "code": "215",
+       "display": "Emphysema",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under J43, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J43: J43.1 J43.2 J43.8 count)"
       }
      ]
     },
@@ -54461,6 +57419,12 @@
        "display": "Chronic lung disease",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under J84.11, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-14: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J84.11: J84.116 count)"
+      },
+      {
+       "code": "199",
+       "display": "Interstitial lung disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under J84, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J84: J84.2 J84.9 count)"
       }
      ]
     },
@@ -54527,6 +57491,18 @@
        "display": "Interstitial lung disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "J84.170",
+     "display": "Interstitial lung disease with progressive fibrotic phenotype in diseases classified elsewhere",
+     "target": [
+      {
+       "code": "199",
+       "display": "Interstitial lung disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under J84, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J84: J84.2 J84.9 count)"
       }
      ]
     },
@@ -58077,6 +61053,42 @@
      ]
     },
     {
+     "code": "O22.51",
+     "display": "Cerebral venous thrombosis in pregnancy, first trimester",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O22.5, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O22.5: O22.50 count)"
+      }
+     ]
+    },
+    {
+     "code": "O22.52",
+     "display": "Cerebral venous thrombosis in pregnancy, second trimester",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O22.5, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O22.5: O22.50 count)"
+      }
+     ]
+    },
+    {
+     "code": "O22.53",
+     "display": "Cerebral venous thrombosis in pregnancy, third trimester",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O22.5, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O22.5: O22.50 count)"
+      }
+     ]
+    },
+    {
      "code": "O24.011",
      "display": "Pre-existing type 1 diabetes mellitus, in pregnancy, first trimester",
      "target": [
@@ -58199,66 +61211,6 @@
     {
      "code": "O24.33",
      "display": "Unspecified pre-existing diabetes mellitus in the puerperium",
-     "target": [
-      {
-       "code": "014",
-       "display": "Diabetes",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "O24.410",
-     "display": "Gestational diabetes mellitus in pregnancy, diet controlled",
-     "target": [
-      {
-       "code": "014",
-       "display": "Diabetes",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "O24.414",
-     "display": "Gestational diabetes mellitus in pregnancy, insulin controlled",
-     "target": [
-      {
-       "code": "014",
-       "display": "Diabetes",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "O24.419",
-     "display": "Gestational diabetes mellitus in pregnancy, unspecified control",
-     "target": [
-      {
-       "code": "014",
-       "display": "Diabetes",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "O24.429",
-     "display": "Gestational diabetes mellitus in childbirth, unspecified control",
-     "target": [
-      {
-       "code": "014",
-       "display": "Diabetes",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
-      }
-     ]
-    },
-    {
-     "code": "O24.439",
-     "display": "Gestational diabetes mellitus in the puerperium, unspecified control",
      "target": [
       {
        "code": "014",
@@ -59157,6 +62109,30 @@
      ]
     },
     {
+     "code": "O92.03",
+     "display": "Retracted nipple associated with lactation",
+     "target": [
+      {
+       "code": "009",
+       "display": "Breastfeeding",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-16 (policy question): the code states lactation)"
+      }
+     ]
+    },
+    {
+     "code": "O92.13",
+     "display": "Cracked nipple associated with lactation",
+     "target": [
+      {
+       "code": "009",
+       "display": "Breastfeeding",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-16 (policy question): the code states lactation)"
+      }
+     ]
+    },
+    {
      "code": "O98.011",
      "display": "Tuberculosis complicating pregnancy, first trimester",
      "target": [
@@ -59565,6 +62541,42 @@
      ]
     },
     {
+     "code": "O99.211",
+     "display": "Obesity complicating pregnancy, first trimester",
+     "target": [
+      {
+       "code": "204",
+       "display": "Obesity",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O99.21, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O99.21: O99.210 O99.214 count)"
+      }
+     ]
+    },
+    {
+     "code": "O99.212",
+     "display": "Obesity complicating pregnancy, second trimester",
+     "target": [
+      {
+       "code": "204",
+       "display": "Obesity",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O99.21, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O99.21: O99.210 O99.214 count)"
+      }
+     ]
+    },
+    {
+     "code": "O99.213",
+     "display": "Obesity complicating pregnancy, third trimester",
+     "target": [
+      {
+       "code": "204",
+       "display": "Obesity",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O99.21, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O99.21: O99.210 O99.214 count)"
+      }
+     ]
+    },
+    {
      "code": "O99.214",
      "display": "Obesity complicating childbirth",
      "target": [
@@ -59573,6 +62585,18 @@
        "display": "Obesity",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "O99.215",
+     "display": "Obesity complicating the puerperium",
+     "target": [
+      {
+       "code": "204",
+       "display": "Obesity",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under O99.21, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O99.21: O99.210 O99.214 count)"
       }
      ]
     },
@@ -60371,6 +63395,42 @@
        "display": "Progressive neurologic disorder",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 4 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-20: the underlying disease, such as a metabolic disorder, may be progressive; unlike P91.819 hypoxic-ischaemic encephalopathy, which leaves a static injury)"
+      }
+     ]
+    },
+    {
+     "code": "P91.821",
+     "display": "Neonatal cerebral infarction, right side of brain",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under P91, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under P91: P91.0 count)"
+      }
+     ]
+    },
+    {
+     "code": "P91.822",
+     "display": "Neonatal cerebral infarction, left side of brain",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under P91, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under P91: P91.0 count)"
+      }
+     ]
+    },
+    {
+     "code": "P91.823",
+     "display": "Neonatal cerebral infarction, bilateral",
+     "target": [
+      {
+       "code": "206",
+       "display": "Cerebrovascular disease",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under P91, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under P91: P91.0 count)"
       }
      ]
     },
@@ -65789,6 +68849,78 @@
        "display": "Severe obesity",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is"
+      }
+     ]
+    },
+    {
+     "code": "Z68.42",
+     "display": "Body mass index [BMI] 45.0-49.9, adult",
+     "target": [
+      {
+       "code": "204",
+       "display": "Obesity",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under Z68.4, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z68.4: Z68.41 count)"
+      },
+      {
+       "code": "257",
+       "display": "Severe obesity",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under Z68.4, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z68.4: Z68.41 count)"
+      }
+     ]
+    },
+    {
+     "code": "Z68.43",
+     "display": "Body mass index [BMI] 50.0-59.9, adult",
+     "target": [
+      {
+       "code": "204",
+       "display": "Obesity",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under Z68.4, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z68.4: Z68.41 count)"
+      },
+      {
+       "code": "257",
+       "display": "Severe obesity",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under Z68.4, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z68.4: Z68.41 count)"
+      }
+     ]
+    },
+    {
+     "code": "Z68.44",
+     "display": "Body mass index [BMI] 60.0-69.9, adult",
+     "target": [
+      {
+       "code": "204",
+       "display": "Obesity",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under Z68.4, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z68.4: Z68.41 count)"
+      },
+      {
+       "code": "257",
+       "display": "Severe obesity",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under Z68.4, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z68.4: Z68.41 count)"
+      }
+     ]
+    },
+    {
+     "code": "Z68.45",
+     "display": "Body mass index [BMI] 70 or greater, adult",
+     "target": [
+      {
+       "code": "204",
+       "display": "Obesity",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under Z68.4, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z68.4: Z68.41 count)"
+      },
+      {
+       "code": "257",
+       "display": "Severe obesity",
+       "equivalence": "wider",
+       "comment": "ICD-10-CM hierarchy: under Z68.4, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under Z68.4: Z68.41 count)"
       }
      ]
     },

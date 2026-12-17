@@ -1,0 +1,43 @@
+Pregnant (ICD-10-CM, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Pregnant" (CDSi observation 007) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- Z3A.31 31 weeks gestation of pregnancy
+- Z3A.32 32 weeks gestation of pregnancy
+- Z3A.33 33 weeks gestation of pregnancy
+- Z3A.34 34 weeks gestation of pregnancy
+- Z3A.35 35 weeks gestation of pregnancy
+- Z3A.36 36 weeks gestation of pregnancy
+- Z3A.37 37 weeks gestation of pregnancy
+- Z3A.38 38 weeks gestation of pregnancy
+- Z3A.39 39 weeks gestation of pregnancy
+- Z3A.40 40 weeks gestation of pregnancy
+- Z3A.41 41 weeks gestation of pregnancy
+- Z3A.42 42 weeks gestation of pregnancy
+
+
+========
+
+Cerebrospinal fluid leaks (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cerebrospinal fluid leaks" (CDSi observation 010) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- G96.01 Cranial cerebrospinal fluid leak, spontaneous
+- G96.08 Other cranial cerebrospinal fluid leak
+- G96.811 Intracranial hypotension, spontaneous
+- G96.819 Other intracranial hypotension
+- G97.0 Cerebrospinal fluid leak from spinal puncture
+- G97.2 Intracranial hypotension following ventricular shunting
+- T85.03XA/D/S Leakage of ventricular intracranial (communicating) shunt
+
+
+========
+
+Cochlear implants (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cochlear implants" (CDSi observation 011) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- Z96.21 Cochlear implant status

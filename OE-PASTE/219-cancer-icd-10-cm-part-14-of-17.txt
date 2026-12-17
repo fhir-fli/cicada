@@ -1,0 +1,49 @@
+Cancer (ICD-10-CM, part 14 of 17)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- C85.20 Mediastinal (thymic) large B-cell lymphoma, unspecified site
+- C85.80 Other specified types of non-Hodgkin lymphoma, unspecified site
+- C85.81 Other specified types of non-Hodgkin lymphoma, lymph nodes of head, face, and neck
+- C85.82 Other specified types of non-Hodgkin lymphoma, intrathoracic lymph nodes
+- C85.83 Other specified types of non-Hodgkin lymphoma, intra-abdominal lymph nodes
+- C85.84 Other specified types of non-Hodgkin lymphoma, lymph nodes of axilla and upper limb
+- C85.85 Other specified types of non-Hodgkin lymphoma, lymph nodes of inguinal region and lower limb
+- C85.86 Other specified types of non-Hodgkin lymphoma, intrapelvic lymph nodes
+- C85.87 Other specified types of non-Hodgkin lymphoma, spleen
+- C85.88 Other specified types of non-Hodgkin lymphoma, lymph nodes of multiple sites
+- C85.89 Other specified types of non-Hodgkin lymphoma, extranodal and solid organ sites
+- C85.91 Non-Hodgkin lymphoma, unspecified, lymph nodes of head, face, and neck
+- C85.92 Non-Hodgkin lymphoma, unspecified, intrathoracic lymph nodes
+- C85.94 Non-Hodgkin lymphoma, unspecified, lymph nodes of axilla and upper limb
+- C85.95 Non-Hodgkin lymphoma, unspecified, lymph nodes of inguinal region and lower limb
+- C85.96 Non-Hodgkin lymphoma, unspecified, intrapelvic lymph nodes
+- C85.97 Non-Hodgkin lymphoma, unspecified, spleen
+- C86.00 Extranodal NK/T-cell lymphoma, nasal type not having achieved remission
+- C86.10 Hepatosplenic T-cell lymphoma not having achieved remission
+- C86.20 Enteropathy-type (intestinal) T-cell lymphoma not having achieved remission
+- C86.30 Subcutaneous panniculitis-like T-cell lymphoma not having achieved remission
+- C86.40 Blastic NK-cell lymphoma not having achieved remission
+- C86.50 Angioimmunoblastic T-cell lymphoma not having achieved remission
+- C86.60 Primary cutaneous CD30-positive T-cell proliferations not having achieved remission
+- C88.20 Heavy chain disease not having achieved remission
+- C88.30 Immunoproliferative small intestinal disease not having achieved remission
+- C88.40 Extranodal marginal zone B-cell lymphoma of mucosa-associated lymphoid tissue [MALT-lymphoma] not having achieved remission
+- C88.90 Malignant immunoproliferative disease, unspecified not having achieved remission
+- C88.91 Malignant immunoproliferative disease, unspecified, in remission
+- C90.00 Multiple myeloma not having achieved remission
+- C90.01 Multiple myeloma in remission
+- C90.02 Multiple myeloma in relapse
+- C90.10 Plasma cell leukemia not having achieved remission
+- C90.11 Plasma cell leukemia in remission
+- C90.12 Plasma cell leukemia in relapse
+- C90.20 Extramedullary plasmacytoma not having achieved remission
+- C90.21 Extramedullary plasmacytoma in remission
+- C90.30 Solitary plasmacytoma not having achieved remission
+- C90.31 Solitary plasmacytoma in remission
+- C91.00 Acute lymphoblastic leukemia not having achieved remission
+- C91.01 Acute lymphoblastic leukemia, in remission
+- C91.10 Chronic lymphocytic leukemia of B-cell type not having achieved remission
+- C91.11 Chronic lymphocytic leukemia of B-cell type in remission
+- C91.30 Prolymphocytic leukemia of B-cell type not having achieved remission

@@ -319,6 +319,17 @@ test cases send CDSi observation codes directly and never reach this path**;
   answered. When OpenEvidence says every tentative answer in some files held,
   `tool/oe_held_answers.py` writes the answer file from the sheet (with `--override` for a
   corrected reason) and prints yes/no counts per file to check against OpenEvidence's counts.
+- 2026-12-16 (Grey "yes, go ahead and write the 66 files"): the 2,561 'wider' rows that had
+  counted with no review (every SNOMED concept NLM maps to the code is the observation) are on
+  the sheet ("why it is here" `write_review_sheet.WHOLE`), proposed yes, and keep counting until a
+  decision says no; the builder now obeys that no. OpenEvidence had named 64 of them wrong while
+  answering other questions (H54.8 legal blindness under 186 HIV, gestational diabetes under 014,
+  Z22.7 latent tuberculosis under 031, plasmacytoma under 181, ...); those are proposed no and
+  asked first.
+- OpenEvidence 2026-12-16 policy questions: gestational diabetes (O24.4-) is not 014;
+  presymptomatic type 1 (E10.A-) is not 014; E11.A (remission) is 014; E84.0/E84.9 are 017;
+  D81.89/D81.9 are 003; O92.03/O92.13 are 009 (the yes ones are `added_icd10cm`). A18.84
+  tuberculosis of heart is neither 016 nor 254 (active infection; lasting damage has its own code).
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,

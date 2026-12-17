@@ -1,0 +1,49 @@
+Cerebrovascular disease (ICD-10-CM, part 8 of 8)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cerebrovascular disease" (CDSi observation 206) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- S15.012A/D/S Minor laceration of left carotid artery
+- S15.019A/D/S Minor laceration of unspecified carotid artery
+- S15.021A/D/S Major laceration of right carotid artery
+- S15.022A/D/S Major laceration of left carotid artery
+- S15.029A/D/S Major laceration of unspecified carotid artery
+- S15.101A/D/S Unspecified injury of right vertebral artery
+- S15.102A/D/S Unspecified injury of left vertebral artery
+- S15.109A/D/S Unspecified injury of unspecified vertebral artery
+- S15.119A/D/S Minor laceration of unspecified vertebral artery
+- S15.129A/D/S Major laceration of unspecified vertebral artery
+- S24.131A/D/S Anterior cord syndrome at T1 level of thoracic spinal cord
+- S24.133A/D/S Anterior cord syndrome at T7-T10 level of thoracic spinal cord
+- S24.134A/D/S Anterior cord syndrome at T11-T12 level of thoracic spinal cord
+
+
+========
+
+Chronic obstructive pulmonary disease (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic obstructive pulmonary disease" (CDSi observation 214) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- J43.1 Panlobular emphysema
+- J43.2 Centrilobular emphysema
+- J43.8 Other emphysema
+- J44.0 Chronic obstructive pulmonary disease with (acute) lower respiratory infection
+- J44.81 Bronchiolitis obliterans and bronchiolitis obliterans syndrome
+- J84.116 Cryptogenic organizing pneumonia
+- J98.19 Other pulmonary collapse
+- J98.3 Compensatory emphysema
+
+
+========
+
+Emphysema (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Emphysema" (CDSi observation 215) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person
+- J43.1 Panlobular emphysema
+- J43.2 Centrilobular emphysema
+- J43.8 Other emphysema
+- J98.19 Other pulmonary collapse
+- J98.3 Compensatory emphysema

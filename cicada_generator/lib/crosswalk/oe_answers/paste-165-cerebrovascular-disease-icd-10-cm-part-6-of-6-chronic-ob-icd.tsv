@@ -1,0 +1,11 @@
+observation	icd10cm	decision	decided by
+206	M47.013	no	OpenEvidence 2026-12-16: anterior spinal artery compression from spondylosis: spinal cord ischemia, outside cerebrovascular diseases (I60-I69)
+206	O22.51	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O22.5: O22.50 count
+206	O22.52	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O22.5: O22.50 count
+206	O22.53	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under O22.5: O22.50 count
+206	P91.821	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under P91: P91.0 count
+206	P91.822	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under P91: P91.0 count
+206	P91.823	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under P91: P91.0 count
+214	J43.0	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J43: J43.1 J43.2 J43.8 count
+214	J84.113	no	OpenEvidence 2026-12-16: restrictive interstitial lung disease without airflow obstruction, filed under J80-J84
+215	J43.0	yes	OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under J43: J43.1 J43.2 J43.8 count
