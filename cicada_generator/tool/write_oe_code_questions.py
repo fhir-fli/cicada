@@ -283,6 +283,19 @@ def last_build(paste_dir, index_path):
 
 def main(sheet, out_path, extra_path, snomed_sheet=None):
     every = list(csv.DictReader(open(sheet, encoding='utf-8'), delimiter='\t'))
+    # A paste shows Claude's proposal as the tentative answer, and
+    # oe_held_answers.py records that proposal when OpenEvidence says it held.
+    # A row whose decision was later set to something else would be asked
+    # with a stale answer (2026-12-16: 080 T50.A95A/D/S asked as yes while
+    # the sheet had held no since 2026-10-19). Stop before writing anything.
+    stale = [(r['observation'], r['icd10cm'], r['decision (yes/no)'], r['proposed (Claude)'])
+             for r in asked(every)
+             if r['decision (yes/no)'].strip()
+             and r['decision (yes/no)'].strip() != r['proposed (Claude)'].strip()]
+    if stale:
+        raise SystemExit(f'{len(stale)} rows to ask have a decision that differs from the '
+                         f'proposal shown as the tentative answer; set the proposal to the '
+                         f'decision first: {stale[:10]}')
     snomed_every = (list(csv.DictReader(open(snomed_sheet, encoding='utf-8'), delimiter='\t'))
                     if snomed_sheet else [])
     all_titles = {r['observation']: r['observation title'] for r in every + snomed_every}
