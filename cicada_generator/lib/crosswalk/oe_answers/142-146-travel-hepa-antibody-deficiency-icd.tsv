@@ -1,0 +1,10 @@
+observation	icd10cm	decision	decided by
+142	B20	no	OpenEvidence 2026-12-16: tentative answer held; HIV is not travel
+142	D84.821	no	OpenEvidence 2026-12-16: tentative answer held; immunodeficiency is not travel
+142	D84.9	no	OpenEvidence 2026-12-16: tentative answer held; immunodeficiency is not travel
+142	Z21	no	OpenEvidence 2026-12-16: tentative answer held; HIV is not travel
+145	D80.0	yes	OpenEvidence 2026-12-16: tentative answer held; hereditary hypogammaglobulinemia (XLA) is a severe antibody deficiency (ACIP table)
+145	D83.0	yes	OpenEvidence 2026-12-16: tentative answer held; CVID is a severe antibody deficiency (ACIP table)
+145	D83.9	yes	OpenEvidence 2026-12-16: tentative answer held; CVID is a severe antibody deficiency (ACIP table)
+146	D80.2	yes	OpenEvidence 2026-12-16: tentative answer held; selective IgA deficiency is a less severe antibody deficiency
+146	D80.3	yes	OpenEvidence 2026-12-16: tentative answer held; IgG subclass deficiency is a less severe antibody deficiency

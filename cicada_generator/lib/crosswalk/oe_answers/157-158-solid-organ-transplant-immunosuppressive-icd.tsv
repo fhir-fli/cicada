@@ -1,0 +1,33 @@
+observation	icd10cm	decision	decided by
+157	B99.9	no	OpenEvidence 2026-12-16: the code does not itself assert a solid organ transplant in every patient who carries it
+157	D59.4	no	OpenEvidence 2026-12-16: the code does not itself assert a solid organ transplant in every patient who carries it
+157	D89.810	no	OpenEvidence 2026-12-16: GVHD occurs rarely after solid organ transplant but mostly after stem cell transplant; the cause is coded separately (T86.- or T80.89), so the code does not identify the graft
+157	D89.811	no	OpenEvidence 2026-12-16: GVHD occurs rarely after solid organ transplant but mostly after stem cell transplant; the cause is coded separately (T86.- or T80.89), so the code does not identify the graft
+157	D89.812	no	OpenEvidence 2026-12-16: GVHD occurs rarely after solid organ transplant but mostly after stem cell transplant; the cause is coded separately (T86.- or T80.89), so the code does not identify the graft
+157	D89.813	no	OpenEvidence 2026-12-16: GVHD occurs rarely after solid organ transplant but mostly after stem cell transplant; the cause is coded separately (T86.- or T80.89), so the code does not identify the graft
+157	G58.8	no	OpenEvidence 2026-12-16: the code does not itself assert a solid organ transplant in every patient who carries it
+157	I70.1	no	OpenEvidence 2026-12-16: the code does not itself assert a solid organ transplant in every patient who carries it
+157	I89.8	no	OpenEvidence 2026-12-16: the code does not itself assert a solid organ transplant in every patient who carries it
+157	J42	no	OpenEvidence 2026-12-16: the code does not itself assert a solid organ transplant in every patient who carries it
+157	N05.9	no	OpenEvidence 2026-12-16: the code does not itself assert a solid organ transplant in every patient who carries it
+157	N11.9	no	OpenEvidence 2026-12-16: the code does not itself assert a solid organ transplant in every patient who carries it
+157	N13.70	no	OpenEvidence 2026-12-16: the code does not itself assert a solid organ transplant in every patient who carries it
+157	N18.9	no	OpenEvidence 2026-12-16: the code does not itself assert a solid organ transplant in every patient who carries it
+157	T82.897A	no	OpenEvidence 2026-12-16: the code does not itself assert a solid organ transplant in every patient who carries it
+157	T82.897D	no	OpenEvidence 2026-12-16: the code does not itself assert a solid organ transplant in every patient who carries it
+157	T82.897S	no	OpenEvidence 2026-12-16: the code does not itself assert a solid organ transplant in every patient who carries it
+157	T86.10	yes	OpenEvidence 2026-12-16: tentative answer held; kidney transplant
+157	T86.13	yes	OpenEvidence 2026-12-16: tentative answer held; kidney transplant
+157	T86.19	yes	OpenEvidence 2026-12-16: tentative answer held; kidney transplant
+157	T86.43	yes	OpenEvidence 2026-12-16: tentative answer held; liver transplant
+157	T86.818	yes	OpenEvidence 2026-12-16: tentative answer held; lung transplant
+157	Y71.2	no	OpenEvidence 2026-12-16: the code does not itself assert a solid organ transplant in every patient who carries it
+157	Y83.2	no	OpenEvidence 2026-12-16: the code does not itself assert a solid organ transplant in every patient who carries it
+157	Z94.0	yes	OpenEvidence 2026-12-16: tentative answer held; kidney transplant status
+157	Z94.1	yes	OpenEvidence 2026-12-16: tentative answer held; heart transplant status
+157	Z94.2	yes	OpenEvidence 2026-12-16: tentative answer held; lung transplant status
+157	Z94.4	yes	OpenEvidence 2026-12-16: tentative answer held; liver transplant status
+157	Z95.0	no	OpenEvidence 2026-12-16: the code does not itself assert a solid organ transplant in every patient who carries it
+158	B07.9	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+158	D84.821	yes	OpenEvidence 2026-12-16: tentative answer held; drug-induced immunodeficiency
+158	Z79.899	no	OpenEvidence 2026-12-16: tentative answer held; drug not named

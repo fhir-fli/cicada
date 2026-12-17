@@ -1,0 +1,10 @@
+observation	icd10cm	decision	decided by
+110	T78.1	no	OpenEvidence 2026-12-16: tentative answer held; names no food
+110	Z91.018	no	OpenEvidence 2026-12-16: tentative answer held; names no food
+110	Z91.048	no	OpenEvidence 2026-12-16: tentative answer held; allergy to some other nonmedicinal substance, not yeast in particular
+111	T78.49XA	no	OpenEvidence 2026-12-16: tentative answer held; names no substance
+113	G04.02	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+113	N18.6	no	OpenEvidence 2026-12-16: tentative answer held; ESRD is not rabies vaccine allergy
+113	T50.B95A	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+113	T50.B95D	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+113	T50.B95S	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine

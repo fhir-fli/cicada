@@ -1,0 +1,20 @@
+observation	icd10cm	decision	decided by
+114	D63.1	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+114	E09.22	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+114	E10.22	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+114	E11.22	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+114	H32	no	OpenEvidence 2026-12-16: tentative answer held; chorioretinal disorder in another disease, not kidney disease
+114	I13.11	yes	OpenEvidence 2026-12-16: tentative answer held; the code itself says stage 5 chronic kidney disease or end stage renal disease
+114	I15.1	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+114	N18.6	yes	OpenEvidence 2026-12-16: tentative answer held; end stage renal disease
+114	T50.905A	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+114	T50.905D	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+114	T50.905S	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+114	Z94.0	no	OpenEvidence 2026-12-16: tentative answer held; most SNOMED CT concepts that the National Library of Medicine maps to this ICD-10-CM code are something other than this condition
+114	Z99.2	yes	OpenEvidence 2026-12-16: tentative answer held; dialysis means end-stage renal disease
+115	T45.7X5A	no	OpenEvidence 2026-12-16: tentative answer held; names no drug
+115	Z88.8	no	OpenEvidence 2026-12-16: tentative answer held; names no drug
+116	T50.A95A	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+116	T50.A95D	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+116	T50.A95S	no	OpenEvidence 2026-12-16: tentative answer held; names no vaccine
+116	Z88.8	no	OpenEvidence 2026-12-16: tentative answer held; names no drug
