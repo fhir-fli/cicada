@@ -1,0 +1,16 @@
+Chronic hematologic disorders (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "Sickle Cell Disease with Crisis" (Joint Commission); "Sickle cell Anemia and HB S Disease CN_HD_ICD10" (B.well Connected Health Steward)
+- D57.01 Hb-SS disease with acute chest syndrome
+
+
+========
+
+Sickle cell disease (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Sickle cell disease" (CDSi observation 259) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "Sickle Cell Disease with Crisis" (Joint Commission); "Sickle cell Anemia and HB S Disease CN_HD_ICD10" (B.well Connected Health Steward); "Sickle Cell Disease with Vaso Occlusive Episode" (American Society of Hematology Steward)
+- D57.01 Hb-SS disease with acute chest syndrome

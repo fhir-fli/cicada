@@ -1,0 +1,37 @@
+Immunocompromised (ICD-10-CM, part 1 of 6)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Immunocompromised" (CDSi observation 003) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: an opportunistic infection that implies immune deficiency
+- B59 Pneumocystosis
+
+Tentative yes; reason: CDSi's guidance for this condition names HIV, leukemia, lymphoma, generalized malignancy and solid organ transplant
+- B97.35 Human immunodeficiency virus, type 2 [HIV 2] as the cause of diseases classified elsewhere
+- C80.2 Malignant neoplasm associated with transplanted organ
+- C81.0- (10 codes, each lymph-node location) Nodular lymphocyte predominant Hodgkin lymphoma: C81.00/1/2/3/4/5/6/7/8/9
+- C81.1- (10 codes, each lymph-node location) Nodular sclerosis Hodgkin lymphoma: C81.10/1/2/3/4/5/6/7/8/9
+- C81.2- (10 codes, each lymph-node location) Mixed cellularity Hodgkin lymphoma: C81.20/1/2/3/4/5/6/7/8/9
+- C81.3- (10 codes, each lymph-node location) Lymphocyte depleted Hodgkin lymphoma: C81.30/1/2/3/4/5/6/7/8/9
+- C81.4- (10 codes, each lymph-node location) Lymphocyte-rich Hodgkin lymphoma: C81.40/1/2/3/4/5/6/7/8/9
+- C81.7- (10 codes, each lymph-node location) Other Hodgkin lymphoma: C81.70/1/2/3/4/5/6/7/8/9
+- C81.9- (10 codes, each lymph-node location) Hodgkin lymphoma, unspecified: C81.90/1/2/3/4/5/6/7/8/9
+- C82.0- (10 codes, each lymph-node location) Follicular lymphoma grade I: C82.00/1/2/3/4/5/6/7/8/9
+- C82.1- (10 codes, each lymph-node location) Follicular lymphoma grade II: C82.10/1/2/3/4/5/6/7/8/9
+- C82.2- (10 codes, each lymph-node location) Follicular lymphoma grade III, unspecified: C82.20/1/2/3/4/5/6/7/8/9
+- C82.3- (10 codes, each lymph-node location) Follicular lymphoma grade IIIa: C82.30/1/2/3/4/5/6/7/8/9
+- C82.4- (10 codes, each lymph-node location) Follicular lymphoma grade IIIb: C82.40/1/2/3/4/5/6/7/8/9
+- C82.5- (10 codes, each lymph-node location) Diffuse follicle center lymphoma: C82.50/1/2/3/4/5/6/7/8/9
+- C82.6- (10 codes, each lymph-node location) Cutaneous follicle center lymphoma: C82.60/1/2/3/4/5/6/7/8/9
+- C82.8- (10 codes, each lymph-node location) Other types of follicular lymphoma: C82.80/1/2/3/4/5/6/7/8/9
+- C82.9- (10 codes, each lymph-node location) Follicular lymphoma, unspecified: C82.90/1/2/3/4/5/6/7/8/9
+- C83.1- (10 codes, each lymph-node location) Mantle cell lymphoma: C83.10/1/2/3/4/5/6/7/8/9
+- C83.3- (8 codes, each lymph-node location) Diffuse large B-cell lymphoma: C83.31/2/3/4/5/6/7/8
+- C83.7- (10 codes, each lymph-node location) Burkitt lymphoma: C83.70/1/2/3/4/5/6/7/8/9
+- C83.8- (10 codes, each lymph-node location) Other non-follicular lymphoma: C83.80/1/2/3/4/5/6/7/8/9
+- C84.4- (10 codes, each lymph-node location) Peripheral T-cell lymphoma, not elsewhere classified: C84.40/1/2/3/4/5/6/7/8/9
+- C84.6- (10 codes, each lymph-node location) Anaplastic large cell lymphoma, ALK-positive: C84.60/1/2/3/4/5/6/7/8/9
+- C84.7- (10 codes, each lymph-node location) Anaplastic large cell lymphoma, ALK-negative: C84.70/1/2/3/4/5/6/7/8/9
+- C84.9- (10 codes, each lymph-node location) Mature T/NK-cell lymphomas, unspecified: C84.90/1/2/3/4/5/6/7/8/9
+- C84.A- (9 codes, each lymph-node location) Cutaneous T-cell lymphoma, unspecified: C84.A0/2/3/4/5/6/7/8/9
+- C84.A1 Cutaneous T-cell lymphoma, unspecified lymph nodes of head, face, and neck
+- C84.Z- (10 codes, each lymph-node location) Other mature T/NK-cell lymphomas: C84.Z0/1/2/3/4/5/6/7/8/9

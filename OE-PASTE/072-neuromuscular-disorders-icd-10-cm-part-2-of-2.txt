@@ -1,0 +1,7 @@
+Neuromuscular disorders (ICD-10-CM, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Neuromuscular disorders" (CDSi observation 285) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: toxic, drug-induced or acute myopathy is usually reversible; OpenEvidence ruled drug-induced myopathy no on 2026-11-21
+- G72.81 Critical illness myopathy
+- G72.89 Other specified myopathies

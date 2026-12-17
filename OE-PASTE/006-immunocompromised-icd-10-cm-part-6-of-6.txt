@@ -1,0 +1,28 @@
+Immunocompromised (ICD-10-CM, part 6 of 6)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Immunocompromised" (CDSi observation 003) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; doubt: stem cell transplant; CDSi's guidance counts it within 24 months, or later with graft-versus-host disease or relapse, and the code gives no date
+- T86.5 Complications of stem cell transplant
+- Z94.81 Bone marrow transplant status
+- Z94.84 Stem cells transplant status
+
+Tentative no; reason: skin, bone and cornea grafts are not solid organs; OpenEvidence ruled on 2026-10-21 that they are no transplant condition
+- T86.830 Bone graft rejection
+- T86.831 Bone graft failure
+- T86.832 Bone graft infection
+- T86.838 Other complications of bone graft
+- T86.839 Unspecified complication of bone graft
+
+Tentative no; doubt: the transplanted organ or tissue is not named; OpenEvidence ruled on 2026-10-21 that these count as transplantation only, not solid organ
+- T86.890 Other transplanted tissue rejection
+- T86.891 Other transplanted tissue failure
+- T86.892 Other transplanted tissue infection
+- T86.898 Other complications of other transplanted tissue
+- T86.899 Unspecified complication of other transplanted tissue
+- T86.90 Unspecified complication of unspecified transplanted organ and tissue
+- T86.91 Unspecified transplanted organ and tissue rejection
+- T86.92 Unspecified transplanted organ and tissue failure
+- T86.93 Unspecified transplanted organ and tissue infection
+- T86.99 Other complications of unspecified transplanted organ and tissue
+- Z94.89 Other transplanted organ and tissue status

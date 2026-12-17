@@ -1,0 +1,67 @@
+Chronic heart disease (ICD-10-CM, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic heart disease" (CDSi observation 016) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+- I08.1 Rheumatic disorders of both mitral and tricuspid valves
+- I08.2 Rheumatic disorders of both aortic and tricuspid valves
+- I08.3 Combined rheumatic disorders of mitral, aortic and tricuspid valves
+- I08.8 Other rheumatic multiple valve diseases
+- I08.9 Rheumatic multiple valve disease, unspecified
+- I20.2 Refractory angina pectoris
+- I25.41 Coronary artery aneurysm
+- I25.790 Atherosclerosis of other coronary artery bypass graft(s) with unstable angina pectoris
+- I25.791 Atherosclerosis of other coronary artery bypass graft(s) with angina pectoris with documented spasm
+- I25.792 Atherosclerosis of other coronary artery bypass graft(s) with refractory angina pectoris
+- I25.798 Atherosclerosis of other coronary artery bypass graft(s) with other forms of angina pectoris
+- I25.799 Atherosclerosis of other coronary artery bypass graft(s) with unspecified angina pectoris
+- I34.9 Nonrheumatic mitral valve disorder, unspecified
+- I35.0 Nonrheumatic aortic (valve) stenosis
+- I35.1 Nonrheumatic aortic (valve) insufficiency
+- I35.2 Nonrheumatic aortic (valve) stenosis with insufficiency
+- I35.9 Nonrheumatic aortic valve disorder, unspecified
+- I36.0 Nonrheumatic tricuspid (valve) stenosis
+- I36.1 Nonrheumatic tricuspid (valve) insufficiency
+- I36.2 Nonrheumatic tricuspid (valve) stenosis with insufficiency
+- I36.8 Other nonrheumatic tricuspid valve disorders
+- I36.9 Nonrheumatic tricuspid valve disorder, unspecified
+- I37.0 Nonrheumatic pulmonary valve stenosis
+- I37.1 Nonrheumatic pulmonary valve insufficiency
+- I37.2 Nonrheumatic pulmonary valve stenosis with insufficiency
+- I37.8 Other nonrheumatic pulmonary valve disorders
+- I37.9 Nonrheumatic pulmonary valve disorder, unspecified
+- Q20.0 Common arterial trunk
+- Q20.1 Double outlet right ventricle
+- Q20.2 Double outlet left ventricle
+- Q20.3 Discordant ventriculoarterial connection
+- Q20.5 Discordant atrioventricular connection
+- Q20.6 Isomerism of atrial appendages
+- Q20.9 Congenital malformation of cardiac chambers and connections, unspecified
+- Q21.0 Ventricular septal defect
+- Q21.11 Secundum atrial septal defect
+- Q21.13 Coronary sinus atrial septal defect
+- Q21.14 Superior sinus venosus atrial septal defect
+- Q21.15 Inferior sinus venosus atrial septal defect
+- Q21.16 Sinus venosus atrial septal defect, unspecified
+- Q21.21 Partial atrioventricular septal defect
+- Q21.22 Transitional atrioventricular septal defect
+- Q21.4 Aortopulmonary septal defect
+- Q21.9 Congenital malformation of cardiac septum, unspecified
+- Q22.2 Congenital pulmonary valve insufficiency
+- Q22.4 Congenital tricuspid stenosis
+- Q22.5 Ebstein's anomaly
+- Q22.6 Hypoplastic right heart syndrome
+- Q22.9 Congenital malformation of tricuspid valve, unspecified
+- Q23.0 Congenital stenosis of aortic valve
+- Q23.1 Congenital insufficiency of aortic valve
+- Q23.3 Congenital mitral insufficiency
+- Q23.4 Hypoplastic left heart syndrome
+- Q23.81 Bicuspid aortic valve
+- Q23.82 Congenital mitral valve cleft leaflet
+- Q23.9 Congenital malformation of aortic and mitral valves, unspecified
+- Q24.0 Dextrocardia
+- Q24.2 Cor triatriatum
+- Q24.4 Congenital subaortic stenosis
+
+Tentative no; doubt: pulmonary vascular disease, not a disease of the heart
+- I27.82 Chronic pulmonary embolism

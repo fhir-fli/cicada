@@ -1,0 +1,44 @@
+Chronic kidney disease (ICD-10-CM, part 3 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic kidney disease" (CDSi observation 161) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: nephritic syndrome not said to be chronic
+- N05.7 Unspecified nephritic syndrome with diffuse crescentic glomerulonephritis
+- N05.8 Unspecified nephritic syndrome with other morphologic changes
+- N05.9 Unspecified nephritic syndrome with unspecified morphologic changes
+- N05.A Unspecified nephritic syndrome with C3 glomerulonephritis
+
+Tentative no; doubt: glomerular disorder in another disease: chronicity not named
+- N08 Glomerular disorders in diseases classified elsewhere
+
+Tentative no; reason: vesicoureteral reflux without reflux nephropathy is not kidney disease
+- N13.71 Vesicoureteral-reflux without reflux nephropathy
+
+Tentative yes; doubt: reflux nephropathy is chronic kidney damage
+- N13.72- (2 codes, each side) Vesicoureteral-reflux with reflux nephropathy without hydroureter: N13.722/9
+- N13.721 Vesicoureteral-reflux with reflux nephropathy without hydroureter, unilateral
+- N13.73- (2 codes, each side) Vesicoureteral-reflux with reflux nephropathy with hydroureter: N13.732/9
+- N13.731 Vesicoureteral-reflux with reflux nephropathy with hydroureter, unilateral
+
+Tentative no; doubt: toxic nephropathy or a tubular function disorder: chronicity not named
+- N14.4 Toxic nephropathy, not elsewhere classified
+- N25.1 Nephrogenic diabetes insipidus
+- N25.89 Other disorders resulting from impaired renal tubular function
+- N25.9 Disorder resulting from impaired renal tubular function, unspecified
+
+Tentative yes; reason: a published code list for this condition holds the code: "Chronic kidney disease I10" (Optum Steward)
+- N15.0 Balkan nephropathy
+- O10.23 Pre-existing hypertensive chronic kidney disease complicating the puerperium
+
+Tentative no; reason: pregnancy-related renal disease is not chronic kidney disease
+- O26.83- (4 codes, each trimester) Pregnancy related renal disease: O26.831/2/3/9
+
+Tentative yes; reason: a published code list for this condition holds the code: "Chronic Kidney Disease All Stages (1 through 5) ICD10CM" (HL7 Patient Care WG Steward)
+- Q61.2 Polycystic kidney, adult type
+- Q61.3 Polycystic kidney, unspecified
+
+Tentative yes; doubt: other cystic kidney disease
+- Q61.8 Other cystic kidney diseases
+
+Tentative no; reason: personal history: the condition is not current
+- Z87.441 Personal history of nephrotic syndrome

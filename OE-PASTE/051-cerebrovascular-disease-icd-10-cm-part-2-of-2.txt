@@ -1,0 +1,37 @@
+Cerebrovascular disease (ICD-10-CM, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cerebrovascular disease" (CDSi observation 206) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a sequela of cerebrovascular disease; OpenEvidence held sibling sequela codes yes on 2026-12-16
+- I69.262 Other paralytic syndrome following other nontraumatic intracranial hemorrhage affecting left dominant side
+- I69.263 Other paralytic syndrome following other nontraumatic intracranial hemorrhage affecting right non-dominant side
+- I69.264 Other paralytic syndrome following other nontraumatic intracranial hemorrhage affecting left non-dominant side
+- I69.265 Other paralytic syndrome following other nontraumatic intracranial hemorrhage, bilateral
+- I69.269 Other paralytic syndrome following other nontraumatic intracranial hemorrhage affecting unspecified side
+- I69.290 Apraxia following other nontraumatic intracranial hemorrhage
+- I69.291 Dysphagia following other nontraumatic intracranial hemorrhage
+- I69.292 Facial weakness following other nontraumatic intracranial hemorrhage
+- I69.293 Ataxia following other nontraumatic intracranial hemorrhage
+- I69.298 Other sequelae of other nontraumatic intracranial hemorrhage
+- I69.80 Unspecified sequelae of other cerebrovascular disease
+- I69.810 Attention and concentration deficit following other cerebrovascular disease
+- I69.811 Memory deficit following other cerebrovascular disease
+- I69.812 Visuospatial deficit and spatial neglect following other cerebrovascular disease
+- I69.813 Psychomotor deficit following other cerebrovascular disease
+- I69.814 Frontal lobe and executive function deficit following other cerebrovascular disease
+- I69.815 Cognitive social or emotional deficit following other cerebrovascular disease
+- I69.818 Other symptoms and signs involving cognitive functions following other cerebrovascular disease
+- I69.819 Unspecified symptoms and signs involving cognitive functions following other cerebrovascular disease
+- I69.861 Other paralytic syndrome following other cerebrovascular disease affecting right dominant side
+- I69.862 Other paralytic syndrome following other cerebrovascular disease affecting left dominant side
+- I69.863 Other paralytic syndrome following other cerebrovascular disease affecting right non-dominant side
+- I69.864 Other paralytic syndrome following other cerebrovascular disease affecting left non-dominant side
+- I69.865 Other paralytic syndrome following other cerebrovascular disease, bilateral
+- I69.869 Other paralytic syndrome following other cerebrovascular disease affecting unspecified side
+
+Tentative yes; reason: a published code list for this condition holds the code: "Stroke transient ischemic attack" (Acumen OP Steward)
+- I97.821 Postprocedural cerebrovascular infarction following other surgery
+
+Tentative no; doubt: circulatory disease in pregnancy: the brain is not named
+- O99.41- (4 codes, each trimester) Diseases of the circulatory system complicating pregnancy: O99.411/2/3/9
+- O99.42 Diseases of the circulatory system complicating childbirth

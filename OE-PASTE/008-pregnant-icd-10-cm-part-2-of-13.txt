@@ -1,0 +1,39 @@
+Pregnant (ICD-10-CM, part 2 of 13)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Pregnant" (CDSi observation 007) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "CDS Pregnancy" (AHRQ CDS Connect Steward); "Active Pregnancy_ICD10" (B.well Connected Health Steward)
+- O22.2- (4 codes, each trimester) Superficial thrombophlebitis in pregnancy: O22.20/1/2/3
+- O22.3- (4 codes, each trimester) Deep phlebothrombosis in pregnancy: O22.30/1/2/3
+- O22.4- (4 codes, each trimester) Hemorrhoids in pregnancy: O22.40/1/2/3
+- O22.5- (4 codes, each trimester) Cerebral venous thrombosis in pregnancy: O22.50/1/2/3
+- O22.8X- (4 codes, each trimester) Other venous complications in pregnancy: O22.8X1/2/3/9
+- O22.9- (4 codes, each trimester) Venous complication in pregnancy, unspecified: O22.90/1/2/3
+- O23.0- (4 codes, each trimester) Infections of kidney in pregnancy: O23.00/1/2/3
+- O23.1- (4 codes, each trimester) Infections of bladder in pregnancy: O23.10/1/2/3
+- O23.2- (4 codes, each trimester) Infections of urethra in pregnancy: O23.20/1/2/3
+- O23.3- (4 codes, each trimester) Infections of other parts of urinary tract in pregnancy: O23.30/1/2/3
+- O23.4- (4 codes, each trimester) Unspecified infection of urinary tract in pregnancy: O23.40/1/2/3
+- O23.51- (4 codes, each trimester) Infections of cervix in pregnancy: O23.511/2/3/9
+- O23.52- (4 codes, each trimester) Salpingo-oophoritis in pregnancy: O23.521/2/3/9
+- O23.59- (4 codes, each trimester) Infection of other part of genital tract in pregnancy: O23.591/2/3/9
+- O23.9- (4 codes, each trimester) Unspecified genitourinary tract infection in pregnancy: O23.90/1/2/3
+- O24.01- (4 codes, each trimester) Pre-existing type 1 diabetes mellitus, in pregnancy: O24.011/2/3/9
+- O24.11- (4 codes, each trimester) Pre-existing type 2 diabetes mellitus, in pregnancy: O24.111/2/3/9
+- O24.31- (4 codes, each trimester) Unspecified pre-existing diabetes mellitus in pregnancy: O24.311/2/3/9
+- O24.410 Gestational diabetes mellitus in pregnancy, diet controlled
+- O24.414 Gestational diabetes mellitus in pregnancy, insulin controlled
+- O24.415 Gestational diabetes mellitus in pregnancy, controlled by oral hypoglycemic drugs
+- O24.419 Gestational diabetes mellitus in pregnancy, unspecified control
+- O24.81- (4 codes, each trimester) Other pre-existing diabetes mellitus in pregnancy: O24.811/2/3/9
+- O24.91- (4 codes, each trimester) Unspecified diabetes mellitus in pregnancy: O24.911/2/3/9
+- O25.1- (4 codes, each trimester) Malnutrition in pregnancy: O25.10/1/2/3
+- O26.0- (4 codes, each trimester) Excessive weight gain in pregnancy: O26.00/1/2/3
+- O26.1- (4 codes, each trimester) Low weight gain in pregnancy: O26.10/1/2/3
+- O26.3- (3 codes, each trimester) Retained intrauterine contraceptive device in pregnancy: O26.31/2/3
+- O26.4- (4 codes, each trimester) Herpes gestationis: O26.40/1/2/3
+- O26.5- (4 codes, each trimester) Maternal hypotension syndrome: O26.50/1/2/3
+- O26.61- (4 codes, each trimester) Liver and biliary tract disorders in pregnancy: O26.611/2/3/9
+- O26.64- (3 codes, each trimester) Intrahepatic cholestasis of pregnancy: O26.641/2/3
+- O26.71- (4 codes, each trimester) Subluxation of symphysis (pubis) in pregnancy: O26.711/2/3/9
+- O26.81- (4 codes, each trimester) Pregnancy related exhaustion and fatigue: O26.811/2/3/9

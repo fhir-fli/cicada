@@ -19,7 +19,10 @@ No file is longer than MAX_CHARS. OpenEvidence publishes no input limit
 Questions are per CDSi observation; within one, codes sharing a tentative
 answer and reason are listed under that answer once, and the 7th-character
 variants of one ICD-10-CM code (A, D, S ...) that share a proposal are folded
-into one line. CHART-CODE-OE-QUESTIONS.md is the index: its first line gives
+into one line. Codes that differ only by trimester, fetus, side or lymph-node
+location and share a proposal are also listed as one line, with every code
+named (fold_families, added 2026-12-17; see QUALIFIERS for what backs each).
+CHART-CODE-OE-QUESTIONS.md is the index: its first line gives
 the open count. Rebuild after every change to the sheet: files already
 written are kept as they are (see below), and only new codes get new files.
 Grey deletes a file once he has pasted it.
@@ -45,6 +48,7 @@ extra-questions file holds hand-written sections (policy questions, each
 starting "## "); each becomes one paste file as it stands.
 """
 import csv
+import os
 import re
 import subprocess
 import sys
@@ -60,8 +64,110 @@ PASTE_DIR = 'OE-PASTE'
 HELD = 'held for policy question'
 
 
+# The last ', '-part of an ICD-10-CM title that names only trimester, fetus,
+# side or lymph-node location. OpenEvidence's 2026-12-17 sibling-conflict
+# answers (oe_answers/policy-2026-12-17-sibling-conflicts-icd.tsv) held one
+# answer across site, side and trimester characters. Fetus is Claude's
+# addition: in chapter O it says which fetus of a multiple pregnancy, which
+# cannot change a condition of the mother. Remission, acuity, product and
+# complication characters are never folded (a 2026-12-17 review found that
+# folding F10-F19 complications merged cigarettes with chewing tobacco and
+# F10.26 with F10.220, which OpenEvidence answered differently).
+QUALIFIERS = (
+    ('trimester', re.compile(r'(?:first|second|third|unspecified) trimester')),
+    ('fetus', re.compile(r'fetus \d|other fetus|not applicable or unspecified')),
+    ('lymph-node location', re.compile(
+        r'unspecified site|lymph nodes of [a-z ,]+|intrathoracic lymph nodes|intra-abdominal lymph nodes'
+        r'|intrapelvic lymph nodes|spleen|extranodal and solid organ sites')),
+    ('side', re.compile(r'(?:right|left|bilateral|unspecified)(?P<rest>(?: [a-z]+)*)')),
+)
+FAMILY = re.compile(r'^- (\S+)- \(\d+ codes')
+
+
+def qualifier(name):
+    """(base title, kind) when the title ends in a qualifier, else None."""
+    # A tail may hold commas itself ('lymph nodes of head, face, and neck'),
+    # so try every ', ' from the right.
+    cut = len(name)
+    while (cut := name.rfind(', ', 0, cut)) > 0:
+        base, tail = name[:cut], name[cut + 2:]
+        for kind, pattern in QUALIFIERS:
+            m = pattern.fullmatch(tail)
+            if m:
+                # 'right female breast' and 'right male breast' are different kinds.
+                return base, kind + (m.group('rest') if 'rest' in pattern.groupindex else '')
+    return None
+
+
+def fold_families(rows):
+    """Split rows into family lines and the rest.
+
+    A family is two or more codes that differ only in their last characters,
+    whose titles differ only in a QUALIFIERS tail, with one proposal and
+    reason. Folding repeats a level up (each fetus, then each trimester).
+    Returns ([(code, name, proposal, label, reason)], [rows not in a family]).
+    """
+    items = []
+    for r in rows:
+        label = 'doubt' if r['unsure'].strip() == 'unsure' else 'reason'
+        items.append({'prefix': r['icd10cm'], 'name': r['icd10cm name'], 'rows': [r], 'kinds': [],
+                      'key': (r['proposed (Claude)'], label, r['why proposed'])})
+    while True:
+        groups = defaultdict(list)
+        for it in items:
+            q = qualifier(it['name'])
+            parent = it['prefix'][:-1].rstrip('.')
+            if q and len(parent) >= 3:
+                groups[(parent, q[0], q[1], it['key'])].append(it)
+        merged = False
+        for (parent, base, kind, key), members in groups.items():
+            if len(members) < 2:
+                continue
+            merged = True
+            kinds = [kind.split(' ')[0] if kind.startswith('side') else kind]
+            for m in members:
+                kinds += [k for k in m['kinds'] if k not in kinds]
+                items.remove(m)
+            # Keep what follows the side ('female breast'), so the line still says it.
+            name = f'{base},{kind[4:]}' if kind.startswith('side ') else base
+            items.append({'prefix': parent, 'name': name, 'kinds': kinds, 'key': key,
+                          'rows': [r for m in members for r in m['rows']]})
+        if not merged:
+            break
+    lines, rest = [], []
+    for it in sorted(items, key=lambda i: i['rows'][0]['icd10cm']):
+        if len(it['rows']) == 1:
+            rest += it['rows']
+            continue
+        codes = sorted(r['icd10cm'] for r in it['rows'])
+        each = ' and '.join(it['kinds'])
+        # Name the family by what its codes share, not the shorter parent it
+        # was merged under. Two families can still share a prefix (H66.1-
+        # twice for 017); the codes after ': ' are what identify a family.
+        prefix = os.path.commonprefix(codes)
+        lines.append((f'{prefix}-', f'({len(codes)} codes, each {each}) {it["name"]}: '
+                      + member_list(prefix, codes), *it["key"]))
+    return lines, rest
+
+
+def member_list(prefix, codes):
+    """Codes of one family, short: 'O36.5110/11/19' when all share the length, else spaced."""
+    if len({len(c) for c in codes}) == 1:
+        return codes[0] + ''.join('/' + c[len(prefix):] for c in codes[1:])
+    return ' '.join(codes)
+
+
+def family_codes(prefix, listed):
+    """Inverse of member_list()."""
+    if '/' not in listed:
+        return listed.split()
+    first, *more = listed.split('/')
+    return [first] + [prefix + m for m in more]
+
+
 def fold(rows):
-    """[(code, name, proposal, label, reason)] with 7th-character variants folded."""
+    """[(code, name, proposal, label, reason)]: families, then 7th-character variants folded."""
+    families, rows = fold_families(rows)
     groups = defaultdict(list)
     order = []
     for r in rows:
@@ -82,7 +188,7 @@ def fold(rows):
             sevenths = '/'.join(r['icd10cm'][-1] for r in rs)
             name = rs[0]['icd10cm name'].rsplit(',', 1)[0]
             out.append((f'{key[0]}{sevenths}', name, key[1], key[2], key[3]))
-    return out
+    return sorted(families + out, key=lambda line: line[0])
 
 
 def self_contained(reason, titles):
@@ -235,7 +341,7 @@ def snomed_lines(rows):
 
 
 def pasted_codes(text):
-    """(observation, code) pairs a paste file asks, with folded 7th characters expanded."""
+    """(observation, code) pairs a paste file asks, with folded lines expanded."""
     pairs = set()
     for section in text.split(SEPARATOR.strip()):
         m = re.search(r'\(CDSi observation (\d{3})\)', section)
@@ -243,6 +349,12 @@ def pasted_codes(text):
             continue
         for line in section.splitlines():
             if not line.startswith('- '):
+                continue
+            family = FAMILY.match(line)
+            if family:
+                # A family line names every code after its last ': '.
+                pairs |= {(m.group(1), c)
+                          for c in family_codes(family.group(1), line.rsplit(': ', 1)[1].strip())}
                 continue
             token = line[2:].split(' ', 1)[0]
             first, *more = token.split('/')
@@ -317,6 +429,14 @@ def main(sheet, out_path, extra_path, snomed_sheet=None):
               + combined(sectioned(rest, fold, 'ICD-10-CM', all_titles))
               + combined(sectioned(snomed_rows, snomed_lines, 'SNOMED CT', all_titles)))
     n_code_pastes = len(pastes)
+    # Every asked code must parse back out of the pastes, or the next build
+    # would ask it again and oe_held_answers.py would miss it.
+    parsed = set().union(*(pasted_codes(t) for _, t in pastes)) if pastes else set()
+    wanted = {(r['observation'], r['icd10cm']) for r in rows} | {(r['observation'], r['snomed'])
+                                                                 for r in snomed_rows}
+    if parsed != wanted:
+        raise SystemExit(f'pastes do not parse back to the codes asked: '
+                         f'{sorted(parsed ^ wanted)[:10]}')
     extra = open(extra_path, encoding='utf-8').read().strip()
     for section in re.split(r'^(?=## )', extra, flags=re.M):
         if section.strip():

@@ -9,18 +9,20 @@
 # retired_snomed changes: cicada_generator/tool/check_inactive_snomed.py (network,
 # ~6 min). The builder stops if its results do not cover every CDC SNOMED code.
 #
-# Usage: cicada_generator/tool/rebuild_observation_map.sh [UMLS META dir]
+# Usage: cicada_generator/tool/rebuild_observation_map.sh [UMLS META dir] [VSAC package dir]
 # The decisions TSV and logs go to scratch/observation_map/ (gitignored scratch).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 META="${1:-/home/grey/dev/graiai/2025AB/META}"
+# Published code lists (crosswalk/vsac_picks.json names the package version).
+VSAC="${2:-$HOME/.fhir/packages/us.nlm.vsac#0.24.0/package}"
 OUT="$ROOT/scratch/observation_map"
 mkdir -p "$OUT"
 cd "$ROOT"
 
 python3 -I cicada_generator/tool/write_review_sheet.py \
   cicada_generator/lib/generated_files/schedule_supporting_data.json "$META" \
-  cicada_generator/lib/crosswalk/observation_map_policy.json CROSSWALK-REVIEW.tsv
+  cicada_generator/lib/crosswalk/observation_map_policy.json CROSSWALK-REVIEW.tsv "$VSAC"
 
 python3 -I cicada_generator/tool/build_observation_concept_map.py \
   cicada_generator/lib/generated_files/schedule_supporting_data.json "$META" \

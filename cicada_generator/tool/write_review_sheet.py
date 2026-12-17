@@ -27,7 +27,11 @@ observation. The rest need a person. Three kinds go on the sheet:
     that are wrong: H54.8 legal blindness under 186 HIV, gestational diabetes
     under 014, latent tuberculosis Z22.7 under 031. They are written with a
     tentative yes and keep counting until a decision says no (Grey,
-    2026-12-16: send all of them to OpenEvidence).
+    2026-12-16: send all of them to OpenEvidence);
+  * codes NLM's map never reaches that a published code list for the
+    condition holds (crosswalk/vsac_picks.json, read by vsac_picks.py; added
+    2026-12-17 after G71.01 Duchenne was found missing from 285). Claude's
+    proposal comes from the picks file; counted only on a reviewed yes.
 Observations in observation_map_policy.json's not_from_a_code list get no NLM
 rows; their hand-typed rows stay on the sheet, marked.
 
@@ -39,6 +43,8 @@ silently dropped. build_observation_concept_map.py reads only the decision
 column.
 
 Usage: write_review_sheet.py <schedule.json> <META dir> <policy.json> <CROSSWALK-REVIEW.tsv>
+                             [<VSAC package dir>]
+With the VSAC package, vsac_picks.json beside policy.json adds its rows.
 """
 import csv
 import json
@@ -48,6 +54,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import derive_icd10_observation_rows as derive_icd  # noqa: E402
+import vsac_picks  # noqa: E402
 import umls_snomed  # noqa: E402
 
 # The hand-typed crosswalk was deleted in 97e46867; its last version is read
@@ -73,7 +80,7 @@ WHOLE_PROPOSED = ('every SNOMED CT concept the National Library of Medicine maps
 UNMAPPED = 'NLM map reaches no SNOMED concept here; it sits beside codes that count, under '
 
 
-def main(schedule_path, meta, policy_path, sheet_path):
+def main(schedule_path, meta, policy_path, sheet_path, vsac_dir=None):
     policy = json.load(open(policy_path, encoding='utf-8'))
     not_from = {k for k in policy['not_from_a_code'] if not k.startswith('_')}
     # The same roots the map builder uses: CDC's codes plus what replaces the
@@ -145,6 +152,27 @@ def main(schedule_path, meta, policy_path, sheet_path):
         rows[key] = [obs, titles.get(obs, ''), icd, cm_codes[icd], '', '', '', ADDED]
         added[key] = source
 
+    # Codes a published list for the condition holds that nothing above put on
+    # the sheet (vsac_picks.py). Claude's proposal: the picks file's, else yes.
+    from_lists, proposals = {}, []
+    if vsac_dir:
+        picks_path = Path(policy_path).resolve().parent / 'vsac_picks.json'
+        listed = vsac_picks.picked(picks_path, vsac_dir, cm_codes)
+        proposals = vsac_picks.proposals(picks_path)
+        for (obs, icd), why in listed.items():
+            key = (obs, icd)
+            if key in rows or key in wider or obs in not_from:
+                continue
+            rows[key] = [obs, titles.get(obs, ''), icd, cm_codes[icd], '0', '0', '', why]
+            from_lists[key] = why
+        # A rule that matches no listed row is dead or mistyped (2026-12-17:
+        # a review found two); stop rather than keep a rule nobody checks.
+        dead = [r for r in proposals
+                if not any(vsac_picks.propose([r], k, cm_codes[k[1]], w)['why proposed'] == r['why']
+                           for k, w in listed.items() if k[0] == r['observation'])]
+        if dead:
+            raise SystemExit(f'vsac_picks.json proposal rules that match no listed code: {dead}')
+
     with open(sheet_path, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, delimiter='\t')
         w.writerow(HEADER)
@@ -156,6 +184,8 @@ def main(schedule_path, meta, policy_path, sheet_path):
                 # Claude's tentative answer for OpenEvidence; the row counts
                 # until a decision says no.
                 kept = {**kept, 'proposed (Claude)': 'yes', 'why proposed': WHOLE_PROPOSED}
+            elif key in from_lists and not kept.get('proposed (Claude)'):
+                kept = {**kept, **vsac_picks.propose(proposals, key, cm_codes[key[1]], from_lists[key])}
             elif key in unmapped and not kept.get('proposed (Claude)'):
                 # Claude's tentative answer for OpenEvidence; not a decision.
                 kept = {**kept, 'proposed (Claude)': 'yes', 'unsure': 'unsure',
@@ -173,4 +203,6 @@ def main(schedule_path, meta, policy_path, sheet_path):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])
+    if len(sys.argv) not in (5, 6):
+        raise SystemExit(__doc__)
+    main(*sys.argv[1:6])

@@ -1,4 +1,76 @@
-# 0 QUESTIONS OPEN (0 kept from earlier builds; new in this build: 0 ICD-10-CM codes in 0 pastes, 0 SNOMED CT codes in 0 pastes, plus 0 policy questions)
+# 72 QUESTIONS OPEN (0 kept from earlier builds; new in this build: 4470 ICD-10-CM codes in 72 pastes, 0 SNOMED CT codes in 0 pastes, plus 0 policy questions)
 
 Each question is one file in OE-PASTE/, at most 4000 characters: open it, select all, paste it into OpenEvidence. Delete the file once its answers are applied.
 
+- [001-immunocompromised-icd-10-cm-part-1-of-6.txt](OE-PASTE/001-immunocompromised-icd-10-cm-part-1-of-6.txt) Immunocompromised (ICD-10-CM, part 1 of 6), 3780 characters
+- [002-immunocompromised-icd-10-cm-part-2-of-6.txt](OE-PASTE/002-immunocompromised-icd-10-cm-part-2-of-6.txt) Immunocompromised (ICD-10-CM, part 2 of 6), 3817 characters
+- [003-immunocompromised-icd-10-cm-part-3-of-6.txt](OE-PASTE/003-immunocompromised-icd-10-cm-part-3-of-6.txt) Immunocompromised (ICD-10-CM, part 3 of 6), 3994 characters
+- [004-immunocompromised-icd-10-cm-part-4-of-6.txt](OE-PASTE/004-immunocompromised-icd-10-cm-part-4-of-6.txt) Immunocompromised (ICD-10-CM, part 4 of 6), 3923 characters
+- [005-immunocompromised-icd-10-cm-part-5-of-6.txt](OE-PASTE/005-immunocompromised-icd-10-cm-part-5-of-6.txt) Immunocompromised (ICD-10-CM, part 5 of 6), 3794 characters
+- [006-immunocompromised-icd-10-cm-part-6-of-6.txt](OE-PASTE/006-immunocompromised-icd-10-cm-part-6-of-6.txt) Immunocompromised (ICD-10-CM, part 6 of 6), 1961 characters
+- [007-pregnant-icd-10-cm-part-1-of-13.txt](OE-PASTE/007-pregnant-icd-10-cm-part-1-of-13.txt) Pregnant (ICD-10-CM, part 1 of 13), 3758 characters
+- [008-pregnant-icd-10-cm-part-2-of-13.txt](OE-PASTE/008-pregnant-icd-10-cm-part-2-of-13.txt) Pregnant (ICD-10-CM, part 2 of 13), 3740 characters
+- [009-pregnant-icd-10-cm-part-3-of-13.txt](OE-PASTE/009-pregnant-icd-10-cm-part-3-of-13.txt) Pregnant (ICD-10-CM, part 3 of 13), 3766 characters
+- [010-pregnant-icd-10-cm-part-4-of-13.txt](OE-PASTE/010-pregnant-icd-10-cm-part-4-of-13.txt) Pregnant (ICD-10-CM, part 4 of 13), 3777 characters
+- [011-pregnant-icd-10-cm-part-5-of-13.txt](OE-PASTE/011-pregnant-icd-10-cm-part-5-of-13.txt) Pregnant (ICD-10-CM, part 5 of 13), 3751 characters
+- [012-pregnant-icd-10-cm-part-6-of-13.txt](OE-PASTE/012-pregnant-icd-10-cm-part-6-of-13.txt) Pregnant (ICD-10-CM, part 6 of 13), 3799 characters
+- [013-pregnant-icd-10-cm-part-7-of-13.txt](OE-PASTE/013-pregnant-icd-10-cm-part-7-of-13.txt) Pregnant (ICD-10-CM, part 7 of 13), 3784 characters
+- [014-pregnant-icd-10-cm-part-8-of-13.txt](OE-PASTE/014-pregnant-icd-10-cm-part-8-of-13.txt) Pregnant (ICD-10-CM, part 8 of 13), 3748 characters
+- [015-pregnant-icd-10-cm-part-9-of-13.txt](OE-PASTE/015-pregnant-icd-10-cm-part-9-of-13.txt) Pregnant (ICD-10-CM, part 9 of 13), 3743 characters
+- [016-pregnant-icd-10-cm-part-10-of-13.txt](OE-PASTE/016-pregnant-icd-10-cm-part-10-of-13.txt) Pregnant (ICD-10-CM, part 10 of 13), 3755 characters
+- [017-pregnant-icd-10-cm-part-11-of-13.txt](OE-PASTE/017-pregnant-icd-10-cm-part-11-of-13.txt) Pregnant (ICD-10-CM, part 11 of 13), 3801 characters
+- [018-pregnant-icd-10-cm-part-12-of-13.txt](OE-PASTE/018-pregnant-icd-10-cm-part-12-of-13.txt) Pregnant (ICD-10-CM, part 12 of 13), 3878 characters
+- [019-pregnant-icd-10-cm-part-13-of-13-breastfeeding-icd-10-cm.txt](OE-PASTE/019-pregnant-icd-10-cm-part-13-of-13-breastfeeding-icd-10-cm.txt) Pregnant (ICD-10-CM, part 13 of 13) + Breastfeeding (ICD-10-CM), 3851 characters
+- [020-cochlear-implants-icd-10-cm-diabetes-icd-10-cm.txt](OE-PASTE/020-cochlear-implants-icd-10-cm-diabetes-icd-10-cm.txt) Cochlear implants (ICD-10-CM) + Diabetes (ICD-10-CM), 1917 characters
+- [021-chronic-liver-disease-icd-10-cm.txt](OE-PASTE/021-chronic-liver-disease-icd-10-cm.txt) Chronic liver disease (ICD-10-CM), 2487 characters
+- [022-chronic-heart-disease-icd-10-cm-part-1-of-2.txt](OE-PASTE/022-chronic-heart-disease-icd-10-cm-part-1-of-2.txt) Chronic heart disease (ICD-10-CM, part 1 of 2), 3912 characters
+- [023-chronic-heart-disease-icd-10-cm-part-2-of-2-healthcare-provider-verified-history.txt](OE-PASTE/023-chronic-heart-disease-icd-10-cm-part-2-of-2-healthcare-provider-verified-history.txt) Chronic heart disease (ICD-10-CM, part 2 of 2) + Healthcare provider verified history or diagnosis of Herpes Zoster (ICD-10-CM) + Asthma (ICD-10-CM), 3409 characters
+- [024-tuberculosis-icd-10-cm-dialysis-patient-icd-10-cm.txt](OE-PASTE/024-tuberculosis-icd-10-cm-dialysis-patient-icd-10-cm.txt) Tuberculosis (ICD-10-CM) + Dialysis patient (ICD-10-CM), 1892 characters
+- [025-illicit-drug-use-icd-10-cm-part-1-of-10.txt](OE-PASTE/025-illicit-drug-use-icd-10-cm-part-1-of-10.txt) Illicit drug use (ICD-10-CM, part 1 of 10), 3810 characters
+- [026-illicit-drug-use-icd-10-cm-part-2-of-10.txt](OE-PASTE/026-illicit-drug-use-icd-10-cm-part-2-of-10.txt) Illicit drug use (ICD-10-CM, part 2 of 10), 3778 characters
+- [027-illicit-drug-use-icd-10-cm-part-3-of-10.txt](OE-PASTE/027-illicit-drug-use-icd-10-cm-part-3-of-10.txt) Illicit drug use (ICD-10-CM, part 3 of 10), 3805 characters
+- [028-illicit-drug-use-icd-10-cm-part-4-of-10.txt](OE-PASTE/028-illicit-drug-use-icd-10-cm-part-4-of-10.txt) Illicit drug use (ICD-10-CM, part 4 of 10), 3792 characters
+- [029-illicit-drug-use-icd-10-cm-part-5-of-10.txt](OE-PASTE/029-illicit-drug-use-icd-10-cm-part-5-of-10.txt) Illicit drug use (ICD-10-CM, part 5 of 10), 3812 characters
+- [030-illicit-drug-use-icd-10-cm-part-6-of-10.txt](OE-PASTE/030-illicit-drug-use-icd-10-cm-part-6-of-10.txt) Illicit drug use (ICD-10-CM, part 6 of 10), 3741 characters
+- [031-illicit-drug-use-icd-10-cm-part-7-of-10.txt](OE-PASTE/031-illicit-drug-use-icd-10-cm-part-7-of-10.txt) Illicit drug use (ICD-10-CM, part 7 of 10), 3795 characters
+- [032-illicit-drug-use-icd-10-cm-part-8-of-10.txt](OE-PASTE/032-illicit-drug-use-icd-10-cm-part-8-of-10.txt) Illicit drug use (ICD-10-CM, part 8 of 10), 3881 characters
+- [033-illicit-drug-use-icd-10-cm-part-9-of-10.txt](OE-PASTE/033-illicit-drug-use-icd-10-cm-part-9-of-10.txt) Illicit drug use (ICD-10-CM, part 9 of 10), 3814 characters
+- [034-illicit-drug-use-icd-10-cm-part-10-of-10-smoke-cigarettes-icd-10-cm.txt](OE-PASTE/034-illicit-drug-use-icd-10-cm-part-10-of-10-smoke-cigarettes-icd-10-cm.txt) Illicit drug use (ICD-10-CM, part 10 of 10) + Smoke cigarettes (ICD-10-CM), 3769 characters
+- [035-alcoholism-icd-10-cm-transgender-person-icd-10-cm.txt](OE-PASTE/035-alcoholism-icd-10-cm-transgender-person-icd-10-cm.txt) Alcoholism (ICD-10-CM) + Transgender person (ICD-10-CM), 3180 characters
+- [036-end-stage-renal-disease-icd-10-cm-homelessness-icd-10-cm-solid-organ-transplanta.txt](OE-PASTE/036-end-stage-renal-disease-icd-10-cm-homelessness-icd-10-cm-solid-organ-transplanta.txt) End stage renal disease (ICD-10-CM) + Homelessness (ICD-10-CM) + Solid organ transplantation (ICD-10-CM), 3820 characters
+- [037-chronic-kidney-disease-icd-10-cm-part-1-of-3.txt](OE-PASTE/037-chronic-kidney-disease-icd-10-cm-part-1-of-3.txt) Chronic kidney disease (ICD-10-CM, part 1 of 3), 3826 characters
+- [038-chronic-kidney-disease-icd-10-cm-part-2-of-3.txt](OE-PASTE/038-chronic-kidney-disease-icd-10-cm-part-2-of-3.txt) Chronic kidney disease (ICD-10-CM, part 2 of 3), 3915 characters
+- [039-chronic-kidney-disease-icd-10-cm-part-3-of-3.txt](OE-PASTE/039-chronic-kidney-disease-icd-10-cm-part-3-of-3.txt) Chronic kidney disease (ICD-10-CM, part 3 of 3), 2845 characters
+- [040-history-of-sexual-abuse-or-assault-icd-10-cm.txt](OE-PASTE/040-history-of-sexual-abuse-or-assault-icd-10-cm.txt) History of sexual abuse or assault (ICD-10-CM), 1262 characters
+- [041-lymphoma-icd-10-cm-part-1-of-2.txt](OE-PASTE/041-lymphoma-icd-10-cm-part-1-of-2.txt) Lymphoma (ICD-10-CM, part 1 of 2), 3727 characters
+- [042-lymphoma-icd-10-cm-part-2-of-2.txt](OE-PASTE/042-lymphoma-icd-10-cm-part-2-of-2.txt) Lymphoma (ICD-10-CM, part 2 of 2), 1449 characters
+- [043-cancer-icd-10-cm-part-1-of-3.txt](OE-PASTE/043-cancer-icd-10-cm-part-1-of-3.txt) Cancer (ICD-10-CM, part 1 of 3), 3814 characters
+- [044-cancer-icd-10-cm-part-2-of-3.txt](OE-PASTE/044-cancer-icd-10-cm-part-2-of-3.txt) Cancer (ICD-10-CM, part 2 of 3), 3839 characters
+- [045-cancer-icd-10-cm-part-3-of-3.txt](OE-PASTE/045-cancer-icd-10-cm-part-3-of-3.txt) Cancer (ICD-10-CM, part 3 of 3), 3448 characters
+- [046-interstitial-lung-disease-icd-10-cm.txt](OE-PASTE/046-interstitial-lung-disease-icd-10-cm.txt) Interstitial lung disease (ICD-10-CM), 941 characters
+- [047-dementia-icd-10-cm-part-1-of-2.txt](OE-PASTE/047-dementia-icd-10-cm-part-1-of-2.txt) Dementia (ICD-10-CM, part 1 of 2), 3824 characters
+- [048-dementia-icd-10-cm-part-2-of-2-obesity-icd-10-cm.txt](OE-PASTE/048-dementia-icd-10-cm-part-2-of-2-obesity-icd-10-cm.txt) Dementia (ICD-10-CM, part 2 of 2) + Obesity (ICD-10-CM), 2511 characters
+- [049-thalassemia-icd-10-cm.txt](OE-PASTE/049-thalassemia-icd-10-cm.txt) Thalassemia (ICD-10-CM), 2023 characters
+- [050-cerebrovascular-disease-icd-10-cm-part-1-of-2.txt](OE-PASTE/050-cerebrovascular-disease-icd-10-cm-part-1-of-2.txt) Cerebrovascular disease (ICD-10-CM, part 1 of 2), 3861 characters
+- [051-cerebrovascular-disease-icd-10-cm-part-2-of-2.txt](OE-PASTE/051-cerebrovascular-disease-icd-10-cm-part-2-of-2.txt) Cerebrovascular disease (ICD-10-CM, part 2 of 2), 3461 characters
+- [052-substance-use-disorder-icd-10-cm-part-1-of-7.txt](OE-PASTE/052-substance-use-disorder-icd-10-cm-part-1-of-7.txt) Substance use disorder (ICD-10-CM, part 1 of 7), 3845 characters
+- [053-substance-use-disorder-icd-10-cm-part-2-of-7.txt](OE-PASTE/053-substance-use-disorder-icd-10-cm-part-2-of-7.txt) Substance use disorder (ICD-10-CM, part 2 of 7), 3860 characters
+- [054-substance-use-disorder-icd-10-cm-part-3-of-7.txt](OE-PASTE/054-substance-use-disorder-icd-10-cm-part-3-of-7.txt) Substance use disorder (ICD-10-CM, part 3 of 7), 3833 characters
+- [055-substance-use-disorder-icd-10-cm-part-4-of-7.txt](OE-PASTE/055-substance-use-disorder-icd-10-cm-part-4-of-7.txt) Substance use disorder (ICD-10-CM, part 4 of 7), 3787 characters
+- [056-substance-use-disorder-icd-10-cm-part-5-of-7.txt](OE-PASTE/056-substance-use-disorder-icd-10-cm-part-5-of-7.txt) Substance use disorder (ICD-10-CM, part 5 of 7), 3846 characters
+- [057-substance-use-disorder-icd-10-cm-part-6-of-7.txt](OE-PASTE/057-substance-use-disorder-icd-10-cm-part-6-of-7.txt) Substance use disorder (ICD-10-CM, part 6 of 7), 3876 characters
+- [058-substance-use-disorder-icd-10-cm-part-7-of-7.txt](OE-PASTE/058-substance-use-disorder-icd-10-cm-part-7-of-7.txt) Substance use disorder (ICD-10-CM, part 7 of 7), 2036 characters
+- [059-mental-health-conditions-icd-10-cm-part-1-of-5.txt](OE-PASTE/059-mental-health-conditions-icd-10-cm-part-1-of-5.txt) Mental Health conditions (ICD-10-CM, part 1 of 5), 3843 characters
+- [060-mental-health-conditions-icd-10-cm-part-2-of-5.txt](OE-PASTE/060-mental-health-conditions-icd-10-cm-part-2-of-5.txt) Mental Health conditions (ICD-10-CM, part 2 of 5), 3869 characters
+- [061-mental-health-conditions-icd-10-cm-part-3-of-5.txt](OE-PASTE/061-mental-health-conditions-icd-10-cm-part-3-of-5.txt) Mental Health conditions (ICD-10-CM, part 3 of 5), 3863 characters
+- [062-mental-health-conditions-icd-10-cm-part-4-of-5.txt](OE-PASTE/062-mental-health-conditions-icd-10-cm-part-4-of-5.txt) Mental Health conditions (ICD-10-CM, part 4 of 5), 3884 characters
+- [063-mental-health-conditions-icd-10-cm-part-5-of-5-chronic-obstructive-pulmonary-dis.txt](OE-PASTE/063-mental-health-conditions-icd-10-cm-part-5-of-5-chronic-obstructive-pulmonary-dis.txt) Mental Health conditions (ICD-10-CM, part 5 of 5) + Chronic obstructive pulmonary disease (ICD-10-CM) + Emphysema (ICD-10-CM), 3892 characters
+- [064-moderate-persistent-or-severe-persistent-asthma-icd-10-cm-diabetes-mellitus-comp.txt](OE-PASTE/064-moderate-persistent-or-severe-persistent-asthma-icd-10-cm-diabetes-mellitus-comp.txt) Moderate persistent or severe persistent asthma (ICD-10-CM) + Diabetes mellitus complicated by chronic kidney disease (ICD-10-CM) + Severe obesity (ICD-10-CM), 3850 characters
+- [065-chronic-hematologic-disorders-icd-10-cm-sickle-cell-disease-icd-10-cm.txt](OE-PASTE/065-chronic-hematologic-disorders-icd-10-cm-sickle-cell-disease-icd-10-cm.txt) Chronic hematologic disorders (ICD-10-CM) + Sickle cell disease (ICD-10-CM), 1714 characters
+- [066-neurologic-or-neuromuscular-conditions-causing-impaired-airway-clearance-or-resp.txt](OE-PASTE/066-neurologic-or-neuromuscular-conditions-causing-impaired-airway-clearance-or-resp.txt) Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness (ICD-10-CM, part 1 of 2), 3845 characters
+- [067-neurologic-or-neuromuscular-conditions-causing-impaired-airway-clearance-or-resp.txt](OE-PASTE/067-neurologic-or-neuromuscular-conditions-causing-impaired-airway-clearance-or-resp.txt) Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness (ICD-10-CM, part 2 of 2) + Frailty (ICD-10-CM), 1507 characters
+- [068-diabetes-requiring-treatment-with-insulin-icd-10-cm-part-1-of-2.txt](OE-PASTE/068-diabetes-requiring-treatment-with-insulin-icd-10-cm-part-1-of-2.txt) Diabetes requiring treatment with insulin (ICD-10-CM, part 1 of 2), 3815 characters
+- [069-diabetes-requiring-treatment-with-insulin-icd-10-cm-part-2-of-2.txt](OE-PASTE/069-diabetes-requiring-treatment-with-insulin-icd-10-cm-part-2-of-2.txt) Diabetes requiring treatment with insulin (ICD-10-CM, part 2 of 2), 3347 characters
+- [070-transplantation-icd-10-cm.txt](OE-PASTE/070-transplantation-icd-10-cm.txt) Transplantation (ICD-10-CM), 2038 characters
+- [071-neuromuscular-disorders-icd-10-cm-part-1-of-2.txt](OE-PASTE/071-neuromuscular-disorders-icd-10-cm-part-1-of-2.txt) Neuromuscular disorders (ICD-10-CM, part 1 of 2), 3835 characters
+- [072-neuromuscular-disorders-icd-10-cm-part-2-of-2.txt](OE-PASTE/072-neuromuscular-disorders-icd-10-cm-part-2-of-2.txt) Neuromuscular disorders (ICD-10-CM, part 2 of 2), 760 characters

@@ -1,0 +1,71 @@
+Immunocompromised (ICD-10-CM, part 3 of 6)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Immunocompromised" (CDSi observation 003) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: CDSi's guidance for this condition names HIV, leukemia, lymphoma, generalized malignancy and solid organ transplant
+- C93.Z2 Other monocytic leukemia, in relapse
+- C94.20 Acute megakaryoblastic leukemia not having achieved remission
+- C94.22 Acute megakaryoblastic leukemia, in relapse
+- C94.30 Mast cell leukemia not having achieved remission
+- C94.32 Mast cell leukemia, in relapse
+- C94.40 Acute panmyelosis with myelofibrosis not having achieved remission
+- C94.42 Acute panmyelosis with myelofibrosis, in relapse
+- C94.6 Myelodysplastic disease, not elsewhere classified
+- C94.80 Other specified leukemias not having achieved remission
+- C94.82 Other specified leukemias, in relapse
+- C95.00 Acute leukemia of unspecified cell type not having achieved remission
+- C95.02 Acute leukemia of unspecified cell type, in relapse
+- C95.10 Chronic leukemia of unspecified cell type not having achieved remission
+- C95.12 Chronic leukemia of unspecified cell type, in relapse
+- C95.90 Leukemia, unspecified not having achieved remission
+- C95.92 Leukemia, unspecified, in relapse
+- T86.10 Unspecified complication of kidney transplant
+- T86.11 Kidney transplant rejection
+- T86.12 Kidney transplant failure
+- T86.13 Kidney transplant infection
+- T86.19 Other complication of kidney transplant
+- T86.20 Unspecified complication of heart transplant
+- T86.21 Heart transplant rejection
+- T86.22 Heart transplant failure
+- T86.23 Heart transplant infection
+- T86.290 Cardiac allograft vasculopathy
+- T86.298 Other complications of heart transplant
+- T86.30 Unspecified complication of heart-lung transplant
+- T86.31 Heart-lung transplant rejection
+- T86.32 Heart-lung transplant failure
+- T86.33 Heart-lung transplant infection
+- T86.39 Other complications of heart-lung transplant
+- T86.40 Unspecified complication of liver transplant
+- T86.41 Liver transplant rejection
+- T86.42 Liver transplant failure
+- T86.43 Liver transplant infection
+- T86.49 Other complications of liver transplant
+- T86.810 Lung transplant rejection
+- T86.811 Lung transplant failure
+- T86.812 Lung transplant infection
+- T86.818 Other complications of lung transplant
+- T86.819 Unspecified complication of lung transplant
+- T86.850 Intestine transplant rejection
+- T86.851 Intestine transplant failure
+- T86.852 Intestine transplant infection
+- T86.858 Other complications of intestine transplant
+- T86.859 Unspecified complication of intestine transplant
+- Z21 Asymptomatic human immunodeficiency virus [HIV] infection status
+- Z48.21 Encounter for aftercare following heart transplant
+- Z48.22 Encounter for aftercare following kidney transplant
+- Z48.23 Encounter for aftercare following liver transplant
+- Z48.24 Encounter for aftercare following lung transplant
+- Z48.280 Encounter for aftercare following heart-lung transplant
+- Z48.288 Encounter for aftercare following multiple organ transplant
+- Z48.290 Encounter for aftercare following bone marrow transplant
+- Z48.298 Encounter for aftercare following other organ transplant
+- Z94.0 Kidney transplant status
+- Z94.1 Heart transplant status
+- Z94.2 Lung transplant status
+- Z94.3 Heart and lungs transplant status
+- Z94.4 Liver transplant status
+- Z94.82 Intestine transplant status
+- Z94.83 Pancreas transplant status
+
+Tentative yes; doubt: a malignancy of blood-forming or lymphoid tissue, which CDSi's guidance counts as generalized malignancy
+- C90.00 Multiple myeloma not having achieved remission

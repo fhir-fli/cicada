@@ -1,0 +1,22 @@
+Tuberculosis (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Tuberculosis" (CDSi observation 031) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: late effect of tuberculosis, not active disease; OpenEvidence ruled that this condition is active disease
+- B90.1 Sequelae of genitourinary tuberculosis
+
+
+========
+
+Dialysis patient (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Dialysis patient" (CDSi observation 032) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: stage 5 chronic kidney disease does not say the patient is on dialysis
+- I12.0 Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease
+- I13.11 Hypertensive heart and chronic kidney disease without heart failure, with stage 5 chronic kidney disease, or end stage renal disease
+- I13.2 Hypertensive heart and chronic kidney disease with heart failure and with stage 5 chronic kidney disease, or end stage renal disease
+- N18.5 Chronic kidney disease, stage 5
+
+Tentative no; doubt: end-stage renal disease is treated by dialysis or a transplant; the code does not say which
+- N18.6 End stage renal disease

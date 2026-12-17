@@ -1,0 +1,44 @@
+Substance use disorder (ICD-10-CM, part 6 of 7)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Substance use disorder" (CDSi observation 207) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a published code list for this condition holds the code: "Substance Use Disorder" (NCQA PHEMUR)
+- F18.188 Inhalant abuse with other inhalant-induced disorder
+- F18.19 Inhalant abuse with unspecified inhalant-induced disorder
+- F18.20 Inhalant dependence, uncomplicated
+- F18.220 Inhalant dependence with intoxication, uncomplicated
+- F18.221 Inhalant dependence with intoxication delirium
+- F18.229 Inhalant dependence with intoxication, unspecified
+- F18.24 Inhalant dependence with inhalant-induced mood disorder
+- F18.250 Inhalant dependence with inhalant-induced psychotic disorder with delusions
+- F18.251 Inhalant dependence with inhalant-induced psychotic disorder with hallucinations
+- F18.259 Inhalant dependence with inhalant-induced psychotic disorder, unspecified
+- F18.27 Inhalant dependence with inhalant-induced dementia
+- F18.280 Inhalant dependence with inhalant-induced anxiety disorder
+- F18.288 Inhalant dependence with other inhalant-induced disorder
+- F18.29 Inhalant dependence with unspecified inhalant-induced disorder
+- F19.120 Other psychoactive substance abuse with intoxication, uncomplicated
+- F19.121 Other psychoactive substance abuse with intoxication delirium
+- F19.122 Other psychoactive substance abuse with intoxication with perceptual disturbances
+- F19.129 Other psychoactive substance abuse with intoxication, unspecified
+- F19.130 Other psychoactive substance abuse with withdrawal, uncomplicated
+- F19.131 Other psychoactive substance abuse with withdrawal delirium
+- F19.132 Other psychoactive substance abuse with withdrawal with perceptual disturbance
+- F19.139 Other psychoactive substance abuse with withdrawal, unspecified
+- F19.14 Other psychoactive substance abuse with psychoactive substance-induced mood disorder
+- F19.150 Other psychoactive substance abuse with psychoactive substance-induced psychotic disorder with delusions
+- F19.151 Other psychoactive substance abuse with psychoactive substance-induced psychotic disorder with hallucinations
+- F19.159 Other psychoactive substance abuse with psychoactive substance-induced psychotic disorder, unspecified
+- F19.16 Other psychoactive substance abuse with psychoactive substance-induced persisting amnestic disorder
+- F19.17 Other psychoactive substance abuse with psychoactive substance-induced persisting dementia
+- F19.180 Other psychoactive substance abuse with psychoactive substance-induced anxiety disorder
+- F19.181 Other psychoactive substance abuse with psychoactive substance-induced sexual dysfunction
+- F19.182 Other psychoactive substance abuse with psychoactive substance-induced sleep disorder
+- F19.188 Other psychoactive substance abuse with other psychoactive substance-induced disorder
+- F19.19 Other psychoactive substance abuse with unspecified psychoactive substance-induced disorder
+- F19.220 Other psychoactive substance dependence with intoxication, uncomplicated
+- F19.221 Other psychoactive substance dependence with intoxication delirium
+- F19.222 Other psychoactive substance dependence with intoxication with perceptual disturbance
+- F19.229 Other psychoactive substance dependence with intoxication, unspecified
+- F19.230 Other psychoactive substance dependence with withdrawal, uncomplicated
+- F19.231 Other psychoactive substance dependence with withdrawal delirium
