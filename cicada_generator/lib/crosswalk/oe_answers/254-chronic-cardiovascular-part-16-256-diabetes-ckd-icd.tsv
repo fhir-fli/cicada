@@ -1,0 +1,29 @@
+observation	icd10cm	decision	decided by
+254	Q25.79	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart or great vessel disease
+254	Q25.8	yes	OpenEvidence 2026-12-16: tentative answer held; congenital heart or great vessel disease
+254	Q28.3	no	OpenEvidence 2026-12-16: tentative answer held; cerebral vessel malformation
+254	Q78.1	no	OpenEvidence 2026-12-16: tentative answer held; bone
+254	R23.2	no	OpenEvidence 2026-12-16: tentative answer held; flushing
+254	Z95.1	yes	OpenEvidence 2026-12-16: tentative answer held; bypass graft means coronary disease
+254	Z98.61	yes	OpenEvidence 2026-12-16: tentative answer held; coronary angioplasty means coronary disease
+256	E11.21	yes	OpenEvidence 2026-12-16: tentative answer held; diabetic nephropathy
+256	E66.01	no	OpenEvidence 2026-12-16: tentative answer held; obesity is not diabetic CKD
+256	E66.2	no	OpenEvidence 2026-12-16: tentative answer held; obesity is not diabetic CKD
+256	I12.0	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+256	I15.1	no	OpenEvidence 2026-12-16: tentative answer held; renal hypertension does not say diabetes
+256	N17.2	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+256	N18.1	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+256	N18.2	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+256	N18.30	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+256	N18.31	no	OpenEvidence 2026-12-16: tentative answer held; CKD does not say diabetes
+256	N18.32	no	OpenEvidence 2026-12-16: tentative answer held; CKD does not say diabetes
+256	N18.4	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+256	N18.5	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+256	N18.6	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+256	N18.9	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+256	R80.1	no	OpenEvidence 2026-12-16: tentative answer held; proteinuria does not say diabetes
+256	R80.9	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+256	T50.905A	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+256	T50.905D	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+256	T50.905S	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+256	Z99.2	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it

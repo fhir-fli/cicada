@@ -1,0 +1,9 @@
+observation	icd10cm	decision	decided by
+247	J45.40	no	OpenEvidence 2026-12-16: tentative answer held; asthma is not the mpox risk group
+247	J45.50	no	OpenEvidence 2026-12-16: tentative answer held; asthma is not the mpox risk group
+253	J45.40	yes	OpenEvidence 2026-12-16: tentative answer held; moderate or severe persistent asthma
+253	J45.41	yes	OpenEvidence 2026-12-16: tentative answer held; moderate or severe persistent asthma
+253	J45.50	yes	OpenEvidence 2026-12-16: tentative answer held; moderate or severe persistent asthma
+253	J45.51	yes	OpenEvidence 2026-12-16: tentative answer held; moderate or severe persistent asthma
+253	J45.909	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+253	J45.998	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it

@@ -1,0 +1,29 @@
+observation	icd10cm	decision	decided by
+178	C79.2	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+178	C88.20	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+178	C91.50	yes	OpenEvidence 2026-12-16: tentative answer held; adult T-cell leukemia/lymphoma
+178	C93.30	yes	OpenEvidence 2026-12-16: tentative answer held; leukemia
+178	C95.90	yes	OpenEvidence 2026-12-16: tentative answer held; leukemia
+178	D47.1	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+178	G03.8	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+178	G96.9	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+178	K05.11	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+178	K05.30	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+178	Q90.9	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+178	Q99.89	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+178	T45.1X5A	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+178	T45.1X5D	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+178	T45.1X5S	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+178	T81.89XA	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+178	T81.89XD	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+178	T81.89XS	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+178	Y84.2	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+178	Y84.9	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+179	C78.7	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+179	C78.89	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+179	C79.89	no	OpenEvidence 2026-12-16: the code's own title, inclusion terms and notes do not assert this condition in every patient who carries it
+179	C84.40	yes	OpenEvidence 2026-12-16: tentative answer held; lymphoma
+179	C85.90	yes	OpenEvidence 2026-12-16: tentative answer held; lymphoma
+179	C85.93	yes	OpenEvidence 2026-12-16: tentative answer held; lymphoma
+179	C85.98	yes	OpenEvidence 2026-12-16: tentative answer held; lymphoma
+179	C85.99	yes	OpenEvidence 2026-12-16: tentative answer held; lymphoma

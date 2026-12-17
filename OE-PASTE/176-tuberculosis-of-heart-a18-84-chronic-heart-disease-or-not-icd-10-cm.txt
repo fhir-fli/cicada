@@ -1,0 +1,9 @@
+Tuberculosis of heart (A18.84): chronic heart disease or not? (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has two heart conditions that change vaccine recommendations: "Chronic heart disease" (used for pneumococcal vaccination) and "Chronic cardiovascular disease" (used for RSV vaccination at ages 50-74, ACIP wording: chronic cardiovascular disease such as heart failure, coronary artery disease or congenital heart disease, excluding isolated hypertension). A clinic system has only the ICD-10-CM code on the problem list.
+
+Two earlier answers disagree on the same code:
+- A18.84 Tuberculosis of heart, under "Chronic heart disease": answered no, because cardiac tuberculosis is a curable infection, mostly pericardial, and residual constriction or heart failure is coded separately.
+- A18.84 Tuberculosis of heart, under "Chronic cardiovascular disease": answered yes as the closest call, because cardiac tuberculosis is a months-long disease with frequent lasting damage, and I43, I39 and I32 exclude tuberculosis, so this is the only code that carries tuberculous cardiomyopathy.
+
+The chronicity question is the same for both conditions. Does a patient carrying A18.84 meet "Chronic heart disease"? Does that patient meet "Chronic cardiovascular disease"? Answer yes or no for each, with the reason and a source, and say whether the two should match.

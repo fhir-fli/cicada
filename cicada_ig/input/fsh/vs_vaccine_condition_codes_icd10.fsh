@@ -2788,7 +2788,6 @@ Description: "ICD-10-CM codes that assert a CDSi observation in ConceptMap cdsi-
 * include http://hl7.org/fhir/sid/icd-10-cm#Q25.43 "Congenital aneurysm of aorta"
 * include http://hl7.org/fhir/sid/icd-10-cm#Q25.44 "Congenital dilation of aorta"
 * include http://hl7.org/fhir/sid/icd-10-cm#Q25.45 "Double aortic arch"
-* include http://hl7.org/fhir/sid/icd-10-cm#Q25.49 "Other congenital malformations of aorta"
 * include http://hl7.org/fhir/sid/icd-10-cm#Q25.5 "Atresia of pulmonary artery"
 * include http://hl7.org/fhir/sid/icd-10-cm#Q25.6 "Stenosis of pulmonary artery"
 * include http://hl7.org/fhir/sid/icd-10-cm#Q25.71 "Coarctation of pulmonary artery"

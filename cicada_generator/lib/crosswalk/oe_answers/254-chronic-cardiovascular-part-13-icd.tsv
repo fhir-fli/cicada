@@ -1,0 +1,43 @@
+observation	icd10cm	decision	decided by
+254	I21.29	yes	OpenEvidence 2026-12-16: tentative answer held; myocardial infarction
+254	I21.3	yes	OpenEvidence 2026-12-16: tentative answer held; myocardial infarction
+254	I21.4	yes	OpenEvidence 2026-12-16: tentative answer held; myocardial infarction
+254	I21.9	yes	OpenEvidence 2026-12-16: tentative answer held; myocardial infarction
+254	I21.A9	yes	OpenEvidence 2026-12-16: tentative answer held; myocardial infarction
+254	I22.2	yes	OpenEvidence 2026-12-16: tentative answer held; myocardial infarction
+254	I23.4	yes	OpenEvidence 2026-12-16: tentative answer held; myocardial infarction
+254	I23.6	yes	OpenEvidence 2026-12-16: tentative answer held; myocardial infarction
+254	I24.0	yes	OpenEvidence 2026-12-16: tentative answer held; coronary thrombosis
+254	I24.89	yes	OpenEvidence 2026-12-16: tentative answer held; ischemic heart disease
+254	I25.10	yes	OpenEvidence 2026-12-16: tentative answer held; coronary disease
+254	I25.118	yes	OpenEvidence 2026-12-16: tentative answer held; coronary disease
+254	I25.2	yes	OpenEvidence 2026-12-16: tentative answer held; old myocardial infarction is coronary disease
+254	I25.3	yes	OpenEvidence 2026-12-16: tentative answer held; aneurysm of heart
+254	I25.41	yes	OpenEvidence 2026-12-16: tentative answer held; coronary disease
+254	I25.42	yes	OpenEvidence 2026-12-16: tentative answer held; coronary dissection
+254	I25.5	yes	OpenEvidence 2026-12-16: tentative answer held; ischemic cardiomyopathy
+254	I25.709	yes	OpenEvidence 2026-12-16: tentative answer held; coronary disease
+254	I25.810	yes	OpenEvidence 2026-12-16: tentative answer held; coronary disease
+254	I25.85	yes	OpenEvidence 2026-12-16: tentative answer held; coronary disease
+254	I25.89	yes	OpenEvidence 2026-12-16: tentative answer held; chronic ischemic heart disease
+254	I25.9	yes	OpenEvidence 2026-12-16: tentative answer held; chronic ischemic heart disease
+254	I26.99	yes	OpenEvidence 2026-12-16: tentative answer held; pulmonary embolism is a CDC code for "Chronic cardiovascular disease"
+254	I27.0	yes	OpenEvidence 2026-12-16: tentative answer held; pulmonary hypertension is a CDC code for "Chronic cardiovascular disease"
+254	I30.0	no	OpenEvidence 2026-12-16: tentative answer held; acute pericarditis
+254	I31.0	yes	OpenEvidence 2026-12-16: tentative answer held; chronic pericarditis
+254	I31.1	yes	OpenEvidence 2026-12-16: tentative answer held; chronic constrictive pericarditis
+254	I34.0	yes	OpenEvidence 2026-12-16: tentative answer held; chronic mitral valve disease
+254	I35.0	yes	OpenEvidence 2026-12-16: tentative answer held; aortic stenosis
+254	I35.1	yes	OpenEvidence 2026-12-16: tentative answer held; aortic insufficiency
+254	I35.8	yes	OpenEvidence 2026-12-16: tentative answer held; aortic valve disease
+254	I42.0	yes	OpenEvidence 2026-12-16: tentative answer held; cardiomyopathy
+254	I42.4	yes	OpenEvidence 2026-12-16: tentative answer held; cardiomyopathy
+254	I42.5	yes	OpenEvidence 2026-12-16: tentative answer held; cardiomyopathy
+254	I42.7	yes	OpenEvidence 2026-12-16: tentative answer held; cardiomyopathy
+254	I42.8	yes	OpenEvidence 2026-12-16: tentative answer held; cardiomyopathy
+254	I42.9	yes	OpenEvidence 2026-12-16: tentative answer held; cardiomyopathy
+254	I43	yes	OpenEvidence 2026-12-16: tentative answer held; cardiomyopathy
+254	I44.1	yes	OpenEvidence 2026-12-16: tentative answer held; heart block
+254	I45.5	yes	OpenEvidence 2026-12-16: tentative answer held; heart block
+254	I45.81	yes	OpenEvidence 2026-12-16: tentative answer held; long QT
+254	I45.89	yes	OpenEvidence 2026-12-16: tentative answer held; conduction disorder
