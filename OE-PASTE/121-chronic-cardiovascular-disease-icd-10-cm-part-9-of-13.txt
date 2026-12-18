@@ -1,0 +1,57 @@
+Chronic cardiovascular disease (ICD-10-CM, part 9 of 13)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: chronic heart, valve, coronary, rhythm or peripheral arterial disease
+- I70.75 Atherosclerosis of other type of bypass graft(s) of other extremity with ulceration
+- I70.76- (2 codes, each side) Atherosclerosis of other type of bypass graft(s) of the extremities with gangrene, leg: I70.761/2
+- I70.763 Atherosclerosis of other type of bypass graft(s) of the extremities with gangrene, bilateral legs
+- I70.768 Atherosclerosis of other type of bypass graft(s) of the extremities with gangrene, other extremity
+- I70.769 Atherosclerosis of other type of bypass graft(s) of the extremities with gangrene, unspecified extremity
+- I70.79- (2 codes, each side) Other atherosclerosis of other type of bypass graft(s) of the extremities, leg: I70.791/2
+- I70.793 Other atherosclerosis of other type of bypass graft(s) of the extremities, bilateral legs
+- I70.798 Other atherosclerosis of other type of bypass graft(s) of the extremities, other extremity
+- I70.799 Other atherosclerosis of other type of bypass graft(s) of the extremities, unspecified extremity
+- I70.92 Chronic total occlusion of artery of the extremities
+
+Tentative yes; reason: a myocardial infarction means coronary artery disease
+- I21.01 ST elevation (STEMI) myocardial infarction involving left main coronary artery
+- I21.02 ST elevation (STEMI) myocardial infarction involving left anterior descending coronary artery
+- I21.11 ST elevation (STEMI) myocardial infarction involving right coronary artery
+- I21.21 ST elevation (STEMI) myocardial infarction involving left circumflex coronary artery
+- I21.B Myocardial infarction with coronary microvascular dysfunction
+- I22.8 Subsequent ST elevation (STEMI) myocardial infarction of other sites
+- I22.9 Subsequent ST elevation (STEMI) myocardial infarction of unspecified site
+
+Tentative no; doubt: a type 2 infarction, post-infarction pericarditis, a pulmonary vascular disease, a conduction block, a supraventricular tachycardia or a myocardial injury that may or may not be chronic cardiovascular disease
+- I21.A1 Myocardial infarction type 2
+- I24.1 Dressler's syndrome
+- I27.89 Other specified pulmonary heart diseases
+- I28.9 Disease of pulmonary vessels, unspecified
+- I44.0 Atrioventricular block, first degree
+- I44.30 Unspecified atrioventricular block
+- I44.39 Other atrioventricular block
+- I44.4 Left anterior fascicular block
+- I44.5 Left posterior fascicular block
+- I44.60 Unspecified fascicular block
+- I44.69 Other fascicular block
+- I44.7 Left bundle-branch block, unspecified
+- I45.0 Right fascicular block
+- I45.10 Unspecified right bundle-branch block
+- I45.19 Other right bundle-branch block
+- I45.2 Bifascicular block
+- I45.3 Trifascicular block
+- I45.4 Nonspecific intraventricular block
+- I45.6 Pre-excitation syndrome
+- I47.10 Supraventricular tachycardia, unspecified
+- I47.9 Paroxysmal tachycardia, unspecified
+- I51.81 Takotsubo syndrome
+- I5A Non-ischemic myocardial injury (non-traumatic)
+
+Tentative no; reason: an acute pericardial complication, inappropriate sinus tachycardia or premature beats
+- I31.2 Hemopericardium, not elsewhere classified
+- I31.4 Cardiac tamponade
+- I47.11 Inappropriate sinus tachycardia, so stated
+- I49.1 Atrial premature depolarization
+- I49.2 Junctional premature depolarization
+- I49.3 Ventricular premature depolarization

@@ -1,0 +1,38 @@
+Tuberculosis (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Tuberculosis" (CDSi observation 031) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: a pneumoconiosis or another infection, not tuberculosis
+- J61 Pneumoconiosis due to asbestos and other mineral fibers
+- J64 Unspecified pneumoconiosis
+- P37.1 Congenital toxoplasmosis
+- P37.2 Neonatal (disseminated) listeriosis
+- P37.3 Congenital falciparum malaria
+- P37.4 Other congenital malaria
+- P37.5 Neonatal candidiasis
+- P37.8 Other specified congenital infectious and parasitic diseases
+- P37.9 Congenital infectious or parasitic disease, unspecified
+
+
+========
+
+Dialysis patient (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Dialysis patient" (CDSi observation 032) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: dependence on a device other than dialysis
+- Z99.0 Dependence on aspirator
+- Z99.3 Dependence on wheelchair
+
+
+========
+
+Men who have sex with men (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Men who have sex with men" (CDSi observation 036) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: a lifestyle problem unrelated to sexual behavior between men
+- Z72.51 High risk heterosexual behavior
+
+Tentative no; doubt: high-risk bisexual behavior in a man implies sex with men, but the code does not give sex
+- Z72.53 High risk bisexual behavior

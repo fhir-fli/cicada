@@ -1,0 +1,58 @@
+Chronic cardiovascular disease (ICD-10-CM, part 3 of 13)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: chronic heart, valve, coronary, rhythm or peripheral arterial disease
+- I25.790 Atherosclerosis of other coronary artery bypass graft(s) with unstable angina pectoris
+- I25.791 Atherosclerosis of other coronary artery bypass graft(s) with angina pectoris with documented spasm
+- I25.792 Atherosclerosis of other coronary artery bypass graft(s) with refractory angina pectoris
+- I25.798 Atherosclerosis of other coronary artery bypass graft(s) with other forms of angina pectoris
+- I25.799 Atherosclerosis of other coronary artery bypass graft(s) with unspecified angina pectoris
+- I25.811 Atherosclerosis of native coronary artery of transplanted heart without angina pectoris
+- I25.812 Atherosclerosis of bypass graft of coronary artery of transplanted heart without angina pectoris
+- I25.83 Coronary atherosclerosis due to lipid rich plaque
+- I25.84 Coronary atherosclerosis due to calcified coronary lesion
+- I34.2 Nonrheumatic mitral (valve) stenosis
+- I34.9 Nonrheumatic mitral valve disorder, unspecified
+- I35.2 Nonrheumatic aortic (valve) stenosis with insufficiency
+- I35.9 Nonrheumatic aortic valve disorder, unspecified
+- I36.9 Nonrheumatic tricuspid valve disorder, unspecified
+- I37.0 Nonrheumatic pulmonary valve stenosis
+- I37.1 Nonrheumatic pulmonary valve insufficiency
+- I37.2 Nonrheumatic pulmonary valve stenosis with insufficiency
+- I37.9 Nonrheumatic pulmonary valve disorder, unspecified
+- I42.3 Endomyocardial (eosinophilic) disease
+- I42.6 Alcoholic cardiomyopathy
+- I44.2 Atrioventricular block, complete
+- I47.0 Re-entry ventricular arrhythmia
+- I47.21 Torsades de pointes
+- I47.29 Other ventricular tachycardia
+- I48.0 Paroxysmal atrial fibrillation
+- I48.11 Longstanding persistent atrial fibrillation
+- I48.19 Other persistent atrial fibrillation
+- I48.21 Permanent atrial fibrillation
+- I48.3 Typical atrial flutter
+- I48.4 Atypical atrial flutter
+- I48.91 Unspecified atrial fibrillation
+- I49.01 Ventricular fibrillation
+- I49.02 Ventricular flutter
+- I50.20 Unspecified systolic (congestive) heart failure
+- I50.21 Acute systolic (congestive) heart failure
+- I50.31 Acute diastolic (congestive) heart failure
+- I50.40 Unspecified combined systolic (congestive) and diastolic (congestive) heart failure
+- I50.41 Acute combined systolic (congestive) and diastolic (congestive) heart failure
+- I50.811 Acute right heart failure
+- I50.812 Chronic right heart failure
+- I50.814 Right heart failure due to left heart failure
+- I50.82 Biventricular heart failure
+- I50.83 High output heart failure
+- I50.84 End stage heart failure
+- I50.89 Other heart failure
+- I51.5 Myocardial degeneration
+- I70.239 Atherosclerosis of native arteries of right leg with ulceration of unspecified site
+- I70.249 Atherosclerosis of native arteries of left leg with ulceration of unspecified site
+- I70.29- (2 codes, each side) Other atherosclerosis of native arteries of extremities, leg: I70.291/2
+- I70.293 Other atherosclerosis of native arteries of extremities, bilateral legs
+- I70.298 Other atherosclerosis of native arteries of extremities, other extremity
+- I70.299 Other atherosclerosis of native arteries of extremities, unspecified extremity
+- I70.323 Atherosclerosis of unspecified type of bypass graft(s) of the extremities with rest pain, bilateral legs

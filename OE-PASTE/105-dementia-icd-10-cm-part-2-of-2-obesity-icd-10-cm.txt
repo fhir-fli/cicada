@@ -1,0 +1,39 @@
+Dementia (ICD-10-CM, part 2 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Dementia" (CDSi observation 202) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: substance-induced persisting dementia or amnestic disorder is a major neurocognitive disorder (OpenEvidence ruled F10.26, F10.96 and F10.97 yes on 2026-12-17)
+- F13.27 Sedative, hypnotic or anxiolytic dependence with sedative, hypnotic or anxiolytic-induced persisting dementia
+- F13.96 Sedative, hypnotic or anxiolytic use, unspecified with sedative, hypnotic or anxiolytic-induced persisting amnestic disorder
+- F18.17 Inhalant abuse with inhalant-induced dementia
+- F18.27 Inhalant dependence with inhalant-induced dementia
+- F19.16 Other psychoactive substance abuse with psychoactive substance-induced persisting amnestic disorder
+- F19.17 Other psychoactive substance abuse with psychoactive substance-induced persisting dementia
+- F19.26 Other psychoactive substance dependence with psychoactive substance-induced persisting amnestic disorder
+- F19.27 Other psychoactive substance dependence with psychoactive substance-induced persisting dementia
+- F19.96 Other psychoactive substance use, unspecified with psychoactive substance-induced persisting amnestic disorder
+
+Tentative no; doubt: a brain degeneration that may or may not have reached dementia
+- G31.1 Senile degeneration of brain, not elsewhere classified
+- G31.2 Degeneration of nervous system due to alcohol
+- G31.81 Alpers disease
+- G31.82 Leigh's disease
+- G31.86 Alexander disease
+
+Tentative no; reason: mild cognitive impairment is not dementia
+- G31.84 Mild cognitive impairment of uncertain or unknown etiology
+
+Tentative yes; reason: corticobasal degeneration usually causes dementia
+- G31.85 Corticobasal degeneration
+
+
+========
+
+Obesity (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Obesity" (CDSi observation 204) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a pediatric body mass index at or above the 95th percentile is obesity
+- Z68.54 Body mass index [BMI] pediatric, 95th percentile for age to less than 120% of the 95th percentile for age
+- Z68.55 Body mass index [BMI] pediatric, 120% of the 95th percentile for age to less than 140% of the 95th percentile for age
+- Z68.56 Body mass index [BMI] pediatric, greater than or equal to 140% of the 95th percentile for age

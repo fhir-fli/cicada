@@ -1,0 +1,56 @@
+T-lymphocyte [cell-mediated and humoral] - Complete defects (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "T-lymphocyte [cell-mediated and humoral] - Complete defects" (CDSi observation 147) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: purine nucleoside phosphorylase deficiency can be a complete or partial T-cell defect
+- D81.5 Purine nucleoside phosphorylase [PNP] deficiency
+
+
+========
+
+T-lymphocyte [cell-mediated and humoral] - Partial defects (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "T-lymphocyte [cell-mediated and humoral] - Partial defects" (CDSi observation 148) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: severe combined immunodeficiency (a complete defect), a metabolic disorder, or a chromosome disorder or ataxia without a T-cell defect
+- D81.0 Severe combined immunodeficiency [SCID] with reticular dysgenesis
+- D81.1 Severe combined immunodeficiency [SCID] with low T- and B-cell numbers
+- D81.2 Severe combined immunodeficiency [SCID] with low or normal B-cell numbers
+- G11.0 Congenital nonprogressive ataxia
+- G11.2 Late-onset cerebellar ataxia
+- G11.4 Hereditary spastic paraplegia
+- G11.5 Hypomyelination - hypogonadotropic hypogonadism - hypodontia
+- G11.6 Leukodystrophy with vanishing white matter disease
+- G11.8 Other hereditary ataxias
+- G11.9 Hereditary ataxia, unspecified
+- Q93.82 Williams syndrome
+- Q93.88 Other microdeletions
+- Q93.89 Other deletions from the autosomes
+
+Tentative no; doubt: adenosine deaminase deficiency without severe combined immunodeficiency may be a partial T-cell defect
+- D81.30 Adenosine deaminase deficiency, unspecified
+- D81.32 Adenosine deaminase 2 deficiency
+- D81.39 Other adenosine deaminase deficiency
+
+Tentative no; doubt: a combined or syndromic immunodeficiency that may be a partial T-cell defect
+- D81.4 Nezelof's syndrome
+- D81.5 Purine nucleoside phosphorylase [PNP] deficiency
+- D81.89 Other combined immunodeficiencies
+- D81.9 Combined immunodeficiency, unspecified
+- D82.3 Immunodeficiency following hereditary defective response to Epstein-Barr virus
+- D82.4 Hyperimmunoglobulin E [IgE] syndrome
+- D82.8 Immunodeficiency associated with other specified major defects
+- D82.9 Immunodeficiency associated with major defect, unspecified
+
+Tentative yes; reason: activated PI3K delta syndrome is a partial combined defect
+- D81.82 Activated Phosphoinositide 3-kinase Delta Syndrome [APDS]
+
+
+========
+
+Persistent complement, properdin, or factor B deficiency (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Persistent complement, properdin, or factor B deficiency" (CDSi observation 151) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: an immunodeficiency that is not of complement
+- D84.0 Lymphocyte function antigen-1 [LFA-1] defect

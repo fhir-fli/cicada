@@ -1,0 +1,25 @@
+Chronic renal failure (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic renal failure" (CDSi observation 066) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: not chronic kidney disease of stage 4 or worse (OpenEvidence 2026-10-20)
+- D63.0 Anemia in neoplastic disease
+- D63.8 Anemia in other chronic diseases classified elsewhere
+- N12 Tubulo-interstitial nephritis, not specified as acute or chronic
+- N16 Renal tubulo-interstitial disorders in diseases classified elsewhere
+- N18.1 Chronic kidney disease, stage 1
+- N18.2 Chronic kidney disease, stage 2 (mild)
+- Z99.0 Dependence on aspirator
+- Z99.3 Dependence on wheelchair
+
+Tentative no; doubt: diabetic kidney disease of unstated stage; this condition needs stage 4-5 or end-stage (OpenEvidence 2026-10-20)
+- E09.21 Drug or chemical induced diabetes mellitus with diabetic nephropathy
+- E09.29 Drug or chemical induced diabetes mellitus with other diabetic kidney complication
+- E10.21 Type 1 diabetes mellitus with diabetic nephropathy
+- E10.29 Type 1 diabetes mellitus with other diabetic kidney complication
+- E11.21 Type 2 diabetes mellitus with diabetic nephropathy
+- E11.29 Type 2 diabetes mellitus with other diabetic kidney complication
+
+Tentative yes; reason: chronic kidney disease stage 4 or 5 (OpenEvidence 2026-10-20: this condition needs stage 4-5 or end-stage)
+- N18.4 Chronic kidney disease, stage 4 (severe)
+- N18.5 Chronic kidney disease, stage 5

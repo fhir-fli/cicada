@@ -1,0 +1,22 @@
+Cancer (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cancer" (CDSi observation 198) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a malignant neoplasm; remission does not change the answer (OpenEvidence 2026-12-17)
+- C50.A0 Malignant inflammatory neoplasm of unspecified breast
+- C50.A1 Malignant inflammatory neoplasm of right breast
+- C50.A2 Malignant inflammatory neoplasm of left breast
+- C82.1A Follicular lymphoma grade II, in remission
+- C82.2A Follicular lymphoma grade III, unspecified, in remission
+- C88.01 Waldenström macroglobulinemia, in remission
+- C88.81 Other malignant immunoproliferative diseases, in remission
+
+Tentative no; doubt: systemic atrophy in neoplastic disease implies a cancer, but it may be past
+- G13.1 Other systemic atrophy primarily affecting central nervous system in neoplastic disease
+
+Tentative no; reason: not a malignant neoplasm
+- G13.8 Systemic atrophy primarily affecting central nervous system in other diseases classified elsewhere
+- I31.39 Other pericardial effusion (noninflammatory)
+
+Tentative yes; reason: estrogen receptor status is recorded for breast cancer, like Z17.0 already counted
+- Z17.1 Estrogen receptor negative status [ER-]

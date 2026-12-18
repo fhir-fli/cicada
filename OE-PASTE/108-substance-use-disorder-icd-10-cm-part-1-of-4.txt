@@ -1,0 +1,54 @@
+Substance use disorder (ICD-10-CM, part 1 of 4)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Substance use disorder" (CDSi observation 207) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: a substance use disorder in remission is still the diagnosis, but may not be the current condition the recommendation means (OpenEvidence ruled remission not current illicit drug use)
+- F10.11 Alcohol abuse, in remission
+- F10.21 Alcohol dependence, in remission
+- F11.11 Opioid abuse, in remission
+- F11.21 Opioid dependence, in remission
+- F12.11 Cannabis abuse, in remission
+- F12.21 Cannabis dependence, in remission
+- F13.11 Sedative, hypnotic or anxiolytic abuse, in remission
+- F13.21 Sedative, hypnotic or anxiolytic dependence, in remission
+- F14.11 Cocaine abuse, in remission
+- F14.21 Cocaine dependence, in remission
+- F15.11 Other stimulant abuse, in remission
+- F15.21 Other stimulant dependence, in remission
+- F16.11 Hallucinogen abuse, in remission
+- F16.21 Hallucinogen dependence, in remission
+- F18.11 Inhalant abuse, in remission
+- F18.21 Inhalant dependence, in remission
+- F19.11 Other psychoactive substance abuse, in remission
+- F19.21 Other psychoactive substance dependence, in remission
+
+Tentative no; doubt: substance use with an intoxication, withdrawal or induced disorder, without a stated use disorder
+- F10.920 Alcohol use, unspecified with intoxication, uncomplicated
+- F10.921 Alcohol use, unspecified with intoxication delirium
+- F10.929 Alcohol use, unspecified with intoxication, unspecified
+- F10.930 Alcohol use, unspecified with withdrawal, uncomplicated
+- F10.931 Alcohol use, unspecified with withdrawal delirium
+- F10.932 Alcohol use, unspecified with withdrawal with perceptual disturbance
+- F10.939 Alcohol use, unspecified with withdrawal, unspecified
+- F10.94 Alcohol use, unspecified with alcohol-induced mood disorder
+- F10.950 Alcohol use, unspecified with alcohol-induced psychotic disorder with delusions
+- F10.951 Alcohol use, unspecified with alcohol-induced psychotic disorder with hallucinations
+- F10.959 Alcohol use, unspecified with alcohol-induced psychotic disorder, unspecified
+- F10.96 Alcohol use, unspecified with alcohol-induced persisting amnestic disorder
+- F10.97 Alcohol use, unspecified with alcohol-induced persisting dementia
+- F10.980 Alcohol use, unspecified with alcohol-induced anxiety disorder
+- F10.981 Alcohol use, unspecified with alcohol-induced sexual dysfunction
+- F10.982 Alcohol use, unspecified with alcohol-induced sleep disorder
+- F10.988 Alcohol use, unspecified with other alcohol-induced disorder
+- F10.99 Alcohol use, unspecified with unspecified alcohol-induced disorder
+- F11.920 Opioid use, unspecified with intoxication, uncomplicated
+- F11.921 Opioid use, unspecified with intoxication delirium
+- F11.922 Opioid use, unspecified with intoxication with perceptual disturbance
+- F11.929 Opioid use, unspecified with intoxication, unspecified
+- F11.93 Opioid use, unspecified with withdrawal
+- F11.94 Opioid use, unspecified with opioid-induced mood disorder
+- F11.950 Opioid use, unspecified with opioid-induced psychotic disorder with delusions
+- F11.951 Opioid use, unspecified with opioid-induced psychotic disorder with hallucinations
+- F11.959 Opioid use, unspecified with opioid-induced psychotic disorder, unspecified
+- F11.981 Opioid use, unspecified with opioid-induced sexual dysfunction
+- F11.982 Opioid use, unspecified with opioid-induced sleep disorder

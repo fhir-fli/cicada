@@ -1,0 +1,60 @@
+Chemotherapy (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chemotherapy" (CDSi observation 168) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: an anemia not stated to be from chemotherapy
+- D64.89 Other specified anemias
+
+Tentative no; reason: not stated to follow chemotherapy, or a poisoning or overdose event rather than treatment
+- D70.0 Congenital agranulocytosis
+- D70.3 Neutropenia due to infection
+- D70.4 Cyclic neutropenia
+- D70.8 Other neutropenia
+- D70.9 Neutropenia, unspecified
+- K12.30 Oral mucositis (ulcerative), unspecified
+- K12.32 Oral mucositis (ulcerative) due to other drugs
+- K12.33 Oral mucositis (ulcerative) due to radiation
+- K12.39 Other oral mucositis (ulcerative)
+
+Tentative no; doubt: drug-induced agranulocytosis is often from chemotherapy, but the code does not name the drug
+- D70.2 Other drug-induced agranulocytosis
+
+Tentative yes; reason: underdosing of an antineoplastic or immunosuppressive drug means the patient is prescribed one (OpenEvidence ruled the adverse-effect code T45.1X5A yes)
+- T45.1X6A/D/S Underdosing of antineoplastic and immunosuppressive drugs
+
+
+========
+
+History of sexual abuse or assault (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "History of sexual abuse or assault" (CDSi observation 169) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: suspected sexual exploitation, or an examination after alleged rape (suspected sexual abuse, T76.2-, and Z04.81 already count)
+- T76.51XA/D/S Adult forced sexual exploitation, suspected
+- T76.52XA/D/S Child sexual exploitation, suspected
+- Z04.41 Encounter for examination and observation following alleged adult rape
+- Z04.42 Encounter for examination and observation following alleged child rape
+
+Tentative no; reason: abuse, neglect or another history that is not sexual
+- Z04.82 Encounter for examination and observation of victim following forced labor exploitation
+- Z04.89 Encounter for examination and observation for other specified reasons
+- Z91.411 Personal history of adult psychological abuse
+- Z91.412 Personal history of adult neglect
+- Z91.413 Personal history of adult financial abuse
+
+Tentative no; doubt: a history of abuse or exploitation that may have been sexual
+- Z91.414 Personal history of adult intimate partner abuse
+- Z91.419 Personal history of unspecified adult abuse
+- Z91.42 Personal history of forced labor or sexual exploitation
+
+
+========
+
+Leukemia (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Leukemia" (CDSi observation 178) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: mature B-cell leukemia, Burkitt type, is a leukemia
+- C91.A0 Mature B-cell leukemia Burkitt-type not having achieved remission
+- C91.A1 Mature B-cell leukemia Burkitt-type, in remission
+- C91.A2 Mature B-cell leukemia Burkitt-type, in relapse

@@ -364,6 +364,21 @@ test cases send CDSi observation codes directly and never reach this path**;
   CDSi's Orthopoxvirus guidance names HIV, leukemia, lymphoma, malignancy and transplants.
   The question writer folds codes differing only by trimester, fetus, side or lymph-node
   location into one line that names every code, and stops if a paste does not parse back.
+- 2026-12-17, the final widening (Grey "do it, and we'll see", after asking whether rounds
+  would ever end). OpenEvidence's earlier answers measured where yeses are
+  (`tool/neighbour_yield.py`): a sibling of a counted code 95% yes, same 3-character
+  category only 30%, neither 3%. So the scope is
+  every billable code that is a sibling of, or shares a category with, a counted code for
+  the same observation, and nothing wider: `crosswalk/neighbour_pairs.tsv` (8,804 pairs,
+  written once by `tool/neighbour_census.py` and committed; never rerun without telling
+  Grey the count first). Claude read every pair into `crosswalk/neighbour_reads.tsv`
+  (rules by code prefix and name, read by `tool/neighbour_reads.py`; every pair must match
+  a rule and every rule a pair). Every sibling and every same-category yes or unsure goes
+  to OpenEvidence; a same-category clear no is written decided no, "decided by"
+  `neighbour_reads.CLAUDE_NO`, and not asked. The reads file is re-applied on every rebuild, so a
+  corrected read reaches the sheet; only OpenEvidence's own answer to a row is kept over it. After this, new codes come only from the
+  yearly ICD-10-CM update (FY2027 adds 190 billable codes not in UMLS 2025AB) and from
+  CDSi releases that add conditions.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,

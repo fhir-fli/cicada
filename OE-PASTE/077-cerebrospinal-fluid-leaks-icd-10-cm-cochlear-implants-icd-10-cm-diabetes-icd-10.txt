@@ -1,0 +1,39 @@
+Cerebrospinal fluid leaks (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cerebrospinal fluid leaks" (CDSi observation 010) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: a dural tear often leaks cerebrospinal fluid, but the code does not say it does
+- G96.11 Dural tear
+
+
+========
+
+Cochlear implants (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Cochlear implants" (CDSi observation 011) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: an implant that is not in the ear
+- Z96.22 Myringotomy tube(s) status
+
+Tentative no; doubt: another ear implant, such as an auditory brainstem implant, may carry the same meningitis risk as a cochlear implant
+- Z96.29 Presence of other otological and audiological implants
+
+
+========
+
+Diabetes (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Diabetes" (CDSi observation 014) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: neonatal transient glucose disorder or another long-term drug that does not imply diabetes
+- P70.3 Iatrogenic neonatal hypoglycemia
+- P70.4 Other neonatal hypoglycemia
+- P70.8 Other transitory disorders of carbohydrate metabolism of newborn
+- P70.9 Transitory disorder of carbohydrate metabolism of newborn, unspecified
+- Z79.1 Long term (current) use of non-steroidal anti-inflammatories (NSAID)
+- Z79.2 Long term (current) use of antibiotics
+- Z79.3 Long term (current) use of hormonal contraceptives
+
+Tentative no; doubt: these drugs are mostly for diabetes, but also for prediabetes, polycystic ovary syndrome or obesity
+- Z79.84 Long term (current) use of oral hypoglycemic drugs
+- Z79.85 Long-term (current) use of injectable non-insulin antidiabetic drugs

@@ -1,0 +1,302 @@
+observation	codes	names	read	decided by	why
+003	T86.82 T86.84 Z94.5 Z94.7		no		skin and cornea grafts are not solid organs
+003	Z94.6		no		bone grafts are not solid organs
+003	Z94.9		unsure		the transplanted organ or tissue is not named, so it may not be a solid organ
+003	C80.0		yes		disseminated malignancy is generalized malignancy, which CDSi's guidance names
+003	C80.1		unsure		a malignant neoplasm of unstated site may or may not be generalized
+003	C81 C82 C83 C84 C85		yes		lymphoma, which CDSi's guidance names; a remission character does not change the answer (OpenEvidence 2026-12-17)
+003	C90.0 C90.1		yes		multiple myeloma and plasma cell leukemia are generalized malignancies of immune cells
+003	C90.2 C90.3		unsure		a plasmacytoma can be solitary and localized
+003	C91 C92 C93 C94 C95		yes		leukemia, which CDSi's guidance names; remission or relapse does not change the answer
+003	C96.6		no		unifocal Langerhans-cell histiocytosis is a single lesion
+003	C96		unsure		a histiocytic or mast cell malignancy; whether it suppresses immunity depends on extent
+003	D81.30 D81.32 D81.39 D81.5		yes		adenosine deaminase and purine nucleoside phosphorylase deficiencies cause combined immunodeficiency
+003	D81.82		yes		activated PI3K delta syndrome is a combined immunodeficiency
+003	D81.81		no		biotin-dependent carboxylase deficiencies are metabolic, not immune, disorders
+003	E70.331		unsure		Hermansky-Pudlak syndrome type 2 includes immunodeficiency; other types do not
+003	E70		no		an amino-acid metabolism or albinism disorder with no immune defect
+003	B54 B97		no		an infection or infectious agent that does not by itself suppress immunity
+003	Z23 Z48		no		an encounter or aftercare code that says nothing about immune status
+004	D89.810 D89.812 D89.813		yes		graft-versus-host disease follows a hematopoietic stem cell transplant
+004	D89		no		an immune disorder that does not imply a stem cell transplant
+004	T86.1 T86.2 T86.3 T86.4 T86.81 T86.85 Z94.0 Z94.1 Z94.2 Z94.3 Z94.4 Z94.82 Z94.83		no	OpenEvidence 2026-10-21 transplant ruling (every billable T86 and Z94 code): named solid organ is 157 and 269, not 004, applied by Claude to this code	a solid organ transplant, not a stem cell transplant
+004	T86.82 T86.83 T86.84 Z94.5 Z94.6 Z94.7		no	OpenEvidence 2026-10-21 transplant ruling (every billable T86 and Z94 code): skin, bone and cornea grafts are no transplant condition, applied by Claude to this code	a skin, bone or cornea graft
+004	T86.89 T86.9 Z94.89 Z94.9		no	OpenEvidence 2026-10-21 transplant ruling (every billable T86 and Z94 code): unspecified or other tissue is 269 only, applied by Claude to this code	the transplanted tissue is not named as stem cells
+005	B17 B18 B19		no		a hepatitis virus other than C, or viral hepatitis of unstated type
+007	Z32.2		unsure		childbirth classes are usually taken while pregnant, but the code does not say so
+007		childbirth|puerperium	no	OpenEvidence 2026-12-14 ruling (codes for childbirth or the puerperium are not Pregnant), applied by Claude to this code	the code is about childbirth or the puerperium, after the pregnancy
+007		lactation|delivery|during labor|postpartum	no		the code is about labor, delivery, lactation or the time after delivery, not a current pregnancy
+007	O00		yes		an ectopic pregnancy is a current pregnancy
+007	O71 O92		no		obstetric trauma or a lactation disorder, at or after delivery
+007	Z03 Z32 Z33		no		an encounter that does not establish a current pregnancy
+009	O91.0 O91.1 O91.2 O92.0 O92.1	associated with pregnancy	no		during pregnancy, before breastfeeding
+009	O91 O92.0 O92.1		unsure		a breast problem in the puerperium, usually but not always while breastfeeding
+009	O92.4		yes		hypogalactia is low milk supply in a woman who is breastfeeding
+009	O92		no		a breast disorder or absent or non-puerperal milk production, not breastfeeding
+009	Z39		no		postpartum care does not say whether the mother breastfeeds
+010	G96.11		unsure		a dural tear often leaks cerebrospinal fluid, but the code does not say it does
+010	G96		no		a nervous system disorder that is not a cerebrospinal fluid leak
+011	Z96.29		unsure		another ear implant, such as an auditory brainstem implant, may carry the same meningitis risk as a cochlear implant
+011	Z96		no		an implant that is not in the ear
+013	D81.81		no		biotin-dependent carboxylase deficiencies are metabolic, not immune, disorders
+014	Z79.84 Z79.85		unsure		these drugs are mostly for diabetes, but also for prediabetes, polycystic ovary syndrome or obesity
+014	P70 Z79		no		neonatal transient glucose disorder or another long-term drug that does not imply diabetes
+015	I85.0		yes		esophageal varices come from portal hypertension, almost always from chronic liver disease (OpenEvidence ruled I85.1- yes on 2026-12-17)
+015	K76.81		yes		hepatopulmonary syndrome occurs with portal hypertension from chronic liver disease
+015	K76.82 K76.4 K75.89 K75.9 P78.84		unsure		can be part of chronic liver disease but also of an acute or transient liver injury
+015	K75 K83 P78		no		an acute liver infection, a biliary tract disorder or a neonatal gut disorder
+016	A52.03 A52.06		yes		late syphilis of the heart or its valves is chronic heart disease
+016	A52.00		unsure		cardiovascular syphilis of unstated site may be aortic, not cardiac
+016	A52 B33 B57 D86		no		an infection or sarcoidosis not of the heart (this condition is heart disease only)
+016	E85.0 E85.3		no		these amyloidoses rarely involve the heart
+016	E85		unsure		amyloidosis that often but not always involves the heart
+016	I21.B I22.8 I23.7 I24.0 I50.40		yes		coronary artery disease or heart failure
+016	I27.84		yes		a Fontan circulation means single-ventricle congenital heart disease
+016	I27		unsure		pulmonary hypertension or pulmonary heart disease; this condition is heart disease, and this is heart disease only when it causes right heart failure
+016	I51.3		unsure		an intracardiac thrombus usually comes with heart disease but is not itself a chronic disease
+016	I97 K76		no		a procedural complication, lymphedema, hypertension or liver disease, not chronic heart disease
+016	M05.3		yes		rheumatoid heart disease
+016	M05		no		rheumatoid arthritis without heart involvement
+016	O10.1 O10.3		yes		pre-existing hypertensive heart disease in pregnancy is chronic heart disease
+016	O10 O90		no		hypertension without heart disease, or a puerperal complication
+016	Q25.46 Q25.47 Q25.48 Q25.72		no		an aortic arch variant or a lung vascular malformation, not heart disease (OpenEvidence ruled Q25.46-48 not chronic cardiovascular disease on 2026-10-21)
+016	Q25.0 Q25.1 Q25.2 Q25.3 Q25.5 Q25.6 Q25.71		yes		congenital heart disease of the great arteries, treated as congenital heart disease
+016	Q25		unsure		a congenital malformation of the great arteries that may not affect the heart
+016	T82	umbrella|balloon|other cardiac and vascular|cardiac and vascular prosthetic	unsure		the device may be cardiac or vascular
+016	T82	heart valve|cardiac|coronary|artificial heart	yes		a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82		no		a vascular graft, dialysis access or catheter, not a heart device
+016	T86.2 T86.3		yes		a heart transplant means chronic heart disease
+016	T86		no		a transplant of an organ other than the heart
+016	Z98		no		a past procedure other than on the coronary arteries
+017	B38.2 B39.2 B40.2		unsure		pulmonary fungal infection of unstated duration may be the chronic form
+017	B38 B39 B40		no		an acute or non-lung fungal infection
+017	E84		yes		cystic fibrosis; OpenEvidence ruled E84.0 and E84.9 yes on 2026-12-16, and the manifestation character does not change it
+017	E88		no		a metabolic disorder that is not lung disease
+017	I27.1		unsure		kyphoscoliotic heart disease comes from restrictive chest-wall lung disease
+017	I27		no		pulmonary vascular or heart disease, not chronic lung disease
+017	J47 J62 J63 J66		yes		bronchiectasis or a pneumoconiosis or organic dust airway disease is chronic lung disease
+017	J70.3		yes		chronic drug-induced interstitial lung disease
+017	J70.4 J82.89 J98.09 J98.6		unsure		may be chronic lung disease, but the code does not say it is chronic
+017	J68 J70 J82 J96 J98		no		an acute lung condition, asthma or a mediastinal disorder (OpenEvidence 2026-10-19: chronic lung disease here excludes asthma)
+017	J84.114		unsure		acute interstitial pneumonitis can leave chronic fibrosis
+017	J84		yes		an interstitial or alveolar lung disease
+017	Q33.3 Q33.4		yes		lung agenesis or congenital bronchiectasis is chronic lung disease
+017	Q33.0 Q33.8 Q33.9		unsure		a congenital lung malformation that may or may not impair lung function
+017	Q33		no		a lung malformation that rarely impairs lung function
+017	T86.81 T86.3		yes		a lung or heart-lung transplant means chronic lung disease
+017	T86		no		a transplant of an organ other than the lung
+024	B01		yes		varicella
+027	J82		no		eosinophilic pneumonia, not asthma
+028	K56		no		another bowel obstruction, not intussusception
+029	A08.8		unsure		other intestinal infections are not all acute gastroenteritis
+029	A08		yes		acute viral gastroenteritis
+030	R50.81		yes		fever with another condition is an acute febrile illness
+030	R50		unsure		a fever from a drug, procedure, vaccine or transfusion; whether it counts as an acute febrile illness for deferring vaccination is uncertain
+031	J61 J64 O98 P37		no		a pneumoconiosis or another infection, not tuberculosis
+032	Z99		no		dependence on a device other than dialysis
+034	Z79.02		unsure		antiplatelet therapy may be aspirin, but the code does not name it
+034	Z79		no		long-term use of a drug other than aspirin
+036	Z72.53		unsure		high-risk bisexual behavior in a man implies sex with men, but the code does not give sex
+036	Z72		no		a lifestyle problem unrelated to sexual behavior between men
+039	A54 A59 A60 A63		yes		a sexually transmitted infection, which is treated
+039	B85.4		yes		includes pubic lice (phthiriasis), sexually transmitted
+039	N34.2		unsure		other urethritis may be sexually transmitted
+039	Z20.6		unsure		exposure to HIV may lead to post-exposure treatment
+039	B85 B97 N34 O98 Z11 Z20 Z23		no		not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+040	O99		no		a pregnancy complication other than drug use
+042	F17.201		no		in remission, so not currently smoking (OpenEvidence ruled remission is not current illicit drug use on 2026-12-14)
+042	F17.20		yes		nicotine dependence with the product unstated, like F17.200 already counted; the complication does not change it
+042	F17		no		chewing tobacco or another tobacco product, not cigarettes
+042	O99 Z72		no		not cigarette smoking
+043	G31 G72 K86		no		a nervous system, muscle or pancreas disease not stated to be alcoholic
+066	E09.21 E09.29 E10.21 E10.29 E11.21 E11.29		unsure		diabetic kidney disease of unstated stage; this condition needs stage 4-5 or end-stage (OpenEvidence 2026-10-20)
+066	E09 E10 E11		no		diabetes without kidney failure
+066	N18.4 N18.5		yes		chronic kidney disease stage 4 or 5 (OpenEvidence 2026-10-20: this condition needs stage 4-5 or end-stage)
+066	D63 N12 N16 N18 Z99		no		not chronic kidney disease of stage 4 or worse (OpenEvidence 2026-10-20)
+076	E71.51 E71.52		yes		a peroxisomal biogenesis disorder or X-linked adrenoleukodystrophy is a progressive neurologic disease
+076	E71.5		unsure		a peroxisomal disorder; most but not all progress neurologically
+076	E71		no		an organic acid, fatty-acid or carnitine disorder, episodic rather than progressive
+076	E88.40 E88.41		yes		a mitochondrial disorder; MELAS is progressive
+076	E88		no		a metabolic disorder without progressive neurologic disease
+076	G11.0		no		congenital ataxia that does not progress
+076	G11		yes		a hereditary ataxia or leukodystrophy that progresses
+076	G12		yes		spinal muscular atrophy or motor neuron disease progresses
+076	G31.2		unsure		alcoholic brain degeneration may stop progressing with abstinence
+076	G31.84		no		mild cognitive impairment is not itself a progressive disease
+076	G31		yes		a degenerative brain disease that progresses
+076	G40.82		yes		epileptic spasms are named as a progressive neurologic disorder for DTaP
+076	G40	(?<!not )intractable	yes		intractable epilepsy is uncontrolled epilepsy, named as a progressive neurologic disorder for DTaP
+076	G40	with status epilepticus	unsure		status epilepticus in epilepsy that is not intractable may or may not mean uncontrolled epilepsy
+076	G40		no		epilepsy that is not intractable
+076	G71.0 G71.11		yes		a muscular dystrophy, which progresses (G71.09 already counts)
+076	G71.2 G71.8 G71.9		unsure		a congenital myopathy or muscle disorder; most do not progress
+076	G71		no		myotonia without dystrophy does not progress
+076	G93.41		unsure		metabolic encephalopathy is usually acute, but counts until shown static (OpenEvidence 2026-10-20 on G93.40 and G93.49)
+076	G93.42 G93.43 G93.44 G93.45		yes		a leukoencephalopathy or developmental and epileptic encephalopathy that progresses
+076	G93		no		a brain disorder that is acute, static or not neurologic disease
+076	P91		no		a static or acute neonatal brain injury (OpenEvidence 2026-10-20: P91.819, usually hypoxic-ischemic, does not count)
+080	T80.62		unsure		a serum reaction due to vaccination; a delayed immune-complex reaction may not be a severe allergy
+080	T80		no		a reaction to transfusion, infusion or serum; this condition is a severe allergy to a vaccine component (OpenEvidence 2026-10-19)
+101	T78.080 T78.081		yes		anaphylaxis to egg
+101	T78.12 T78.00		unsure		an adverse reaction to egg that may be intolerance rather than allergy, or anaphylaxis to an unnamed food (OpenEvidence 2026-12-13: intolerance with a non-allergic manifestation does not count)
+101	T78 Z91		no		an allergy to something other than egg, or not an allergy
+104	Z91		no		an allergy to something other than latex, or not an allergy
+114	Z49.3		yes		adequacy testing for dialysis means the patient is on dialysis
+114	I12 I13 N18 Z99		no		chronic kidney disease short of end stage, or another device dependence
+121	Z59.812		unsure		homeless at some time in the past 12 months, not necessarily now
+121	Z59		no		a housing or economic problem short of homelessness
+145	D80.5 D83.8		yes		hyper-IgM syndrome or common variable immunodeficiency is a severe antibody deficiency
+145	D80.1 D80.6 D80.8 D80.9		unsure		an antibody deficiency whose severity the code does not give
+145	D80		no		a selective or transient antibody deficiency, which is less severe
+146	D80.4 D80.6		yes		a selective IgM or specific antibody deficiency is a less severe antibody deficiency
+146	D80.1 D80.7 D80.8 D80.9		unsure		an antibody deficiency whose severity the code does not give
+146	D80		no		hereditary hypogammaglobulinemia or hyper-IgM syndrome is a severe antibody deficiency
+147	D81.5		unsure		purine nucleoside phosphorylase deficiency can be a complete or partial T-cell defect
+147	D81		no		a metabolic disorder, not a T-cell defect
+148	D81.82		yes		activated PI3K delta syndrome is a partial combined defect
+148	D81.4 D81.5 D81.89 D81.9 D82.3 D82.4 D82.8 D82.9		unsure		a combined or syndromic immunodeficiency that may be a partial T-cell defect
+148	D81.30 D81.32 D81.39		unsure		adenosine deaminase deficiency without severe combined immunodeficiency may be a partial T-cell defect
+148	D81 G11 Q93		no		severe combined immunodeficiency (a complete defect), a metabolic disorder, or a chromosome disorder or ataxia without a T-cell defect
+151	D84		no		an immunodeficiency that is not of complement
+156	C80.2		no		a cancer in a transplanted organ is not by itself generalized
+157	T86.82 T86.83 T86.84		no	OpenEvidence 2026-10-21 transplant ruling (every billable T86 and Z94 code): skin, bone and cornea grafts are no transplant condition, applied by Claude to this code	a skin, bone or cornea graft is not a solid organ
+157	T86.9		no	OpenEvidence 2026-10-21 transplant ruling (every billable T86 and Z94 code): unspecified or other tissue is 269 only, applied by Claude to this code	the transplanted organ is not named
+157	Z48.21 Z48.23 Z48.24 Z48.280 Z48.288		yes		aftercare after a named solid organ transplant
+157	Z48.298		unsure		aftercare after an organ transplant whose organ is not named
+157	I25 Z48		no		heart disease of the native heart, or aftercare not after a solid organ transplant
+158	Z79.60 Z79.62 Z79.63 Z79.64 Z79.69		yes		long-term use of an immunosuppressant or cytotoxic drug is immunosuppressive therapy
+158	Z79.61		unsure		an immunomodulator may or may not suppress immunity
+158	T45.1X6		yes		underdosing of an antineoplastic or immunosuppressive drug means the patient is prescribed one (OpenEvidence ruled the adverse-effect code T45.1X5A yes)
+158	D84 T45 Z79		no		an immunodeficiency not due to drugs, a poisoning or overdose event, or a drug that does not suppress immunity
+159	Z51		no		treatment other than radiation
+160	D73.5 Q89.09		unsure		splenic infarction or a congenital spleen malformation can leave the spleen non-functioning
+160	D73 Q89 Z90		no		a spleen that is present and working, or another organ absent
+161	E08.29 E09.29 E10.29 E11.29 E13.29		yes		a diabetic kidney complication is kidney disease
+161	M32.14 M35.0A N04.B N07.B N11.0 N26.1		yes		glomerular, hereditary or chronic tubulo-interstitial kidney disease, or a terminally atrophied kidney
+161	O10.31		yes		pre-existing hypertensive heart and chronic kidney disease in pregnancy
+161	Q61.19 Q61.5		yes		polycystic or medullary cystic kidney disease is chronic kidney disease
+161	N15.8 N15.9 Q61.4 Q61.9		unsure		a tubulo-interstitial or cystic kidney disease that may or may not impair kidney function
+161	D63 E08 E09 E10 E11 E13 M32 M35 N13 N15 N26 O10 Q61 Z94 Z99		no		not chronic kidney disease: diabetes without kidney involvement, lupus or Sjögren without kidney involvement, obstruction, reflux, an abscess, a simple cyst, another organ's transplant (OpenEvidence ruled vesicoureteral reflux without nephropathy no in the code-list round)
+168	D64		no		an anemia not stated to be from chemotherapy
+168	D70.2		unsure		drug-induced agranulocytosis is often from chemotherapy, but the code does not name the drug
+168	T45.1X6		yes		underdosing of an antineoplastic or immunosuppressive drug means the patient is prescribed one (OpenEvidence ruled the adverse-effect code T45.1X5A yes)
+168	D70 K12 T45 Z51		no		not stated to follow chemotherapy, or a poisoning or overdose event rather than treatment
+169	T76.51 T76.52 Z04.41 Z04.42		yes		suspected sexual exploitation, or an examination after alleged rape (suspected sexual abuse, T76.2-, and Z04.81 already count)
+169	Z91.414 Z91.419 Z91.42		unsure		a history of abuse or exploitation that may have been sexual
+169	O9A T74 T76 Z04 Z91		no		abuse, neglect or another history that is not sexual
+178	C91.A		yes		mature B-cell leukemia, Burkitt type, is a leukemia
+178	C90 C94.6		no		myeloma, plasmacytoma or myelodysplastic disease is not a leukemia
+179	C8		yes		a lymphoma; remission does not change the answer (OpenEvidence 2026-12-17)
+186	B97.31		unsure		HIV is a lentivirus, but the code does not name HIV
+186	B97		no		a virus other than HIV
+186	O98 Z23		no		another infection in pregnancy, or immunization (O98.7- HIV in pregnancy already counts)
+191	T80		no		a transfusion, infusion or serum reaction, not CAR-T therapy
+198	C50.A C82 C88		yes		a malignant neoplasm; remission does not change the answer (OpenEvidence 2026-12-17)
+198	Z17.1		yes		estrogen receptor status is recorded for breast cancer, like Z17.0 already counted
+198	G13.1		unsure		systemic atrophy in neoplastic disease implies a cancer, but it may be past
+198	E34 G13 I31 O9A		no		not a malignant neoplasm
+199	M05.1 M33.01 M33.11		yes		rheumatoid lung disease or myositis with respiratory involvement is interstitial lung disease
+199	J70 M05 M32 M33		no		smoke or other external-agent lung injury, or a connective tissue disease without lung involvement
+201	I27.82 I27.89		unsure		chronic pulmonary embolism or another pulmonary heart disease may or may not cause pulmonary hypertension
+202	F13.26 F13.27 F13.96 F18.17 F18.27 F19.16 F19.17 F19.26 F19.27 F19.96		yes		substance-induced persisting dementia or amnestic disorder is a major neurocognitive disorder (OpenEvidence ruled F10.26, F10.96 and F10.97 yes on 2026-12-17)
+202	F10 F13 F18 F19		no		substance use without a persisting dementia or amnestic disorder (OpenEvidence 2026-12-17)
+202	E75.21 E75.22 E75.241 E75.3 E75.5 E75.6		no		a lipid storage disorder without brain degeneration (Niemann-Pick type B is visceral), or of unstated type
+202	E75		unsure		a neurodegenerative storage disorder that can cause dementia, often in childhood
+202	G31.85		yes		corticobasal degeneration usually causes dementia
+202	G31.84		no		mild cognitive impairment is not dementia
+202	G31		unsure		a brain degeneration that may or may not have reached dementia
+202	A50 A52 G14		no		syphilis without general paresis, or postpolio syndrome (general paresis, A52.17 and A50.45, already counts)
+204	Z68.54 Z68.55 Z68.56		yes		a pediatric body mass index at or above the 95th percentile is obesity
+204	O99 Z68		no		a body mass index below obesity, or another pregnancy complication
+205	D57		no		sickle-cell disease without thalassemia (sickle-cell thalassemia, D57.4-, already counts)
+206	A52		no		syphilis not of the brain's vessels (A52.04 and A52.05 already count)
+206	F01		yes		vascular dementia comes from cerebrovascular disease
+206	H34.21		yes		partial retinal artery occlusion is embolic arterial disease like central retinal artery occlusion (OpenEvidence ruled H34.1- yes on 2026-12-17)
+206	H34.0 H34.9		unsure		a transient or unspecified retinal vascular occlusion may be arterial (like a TIA) or venous
+206	H34.8		no		retinal vein occlusion (OpenEvidence ruled no on 2026-12-16)
+206	G01 G02 G07 G09 G21 G45 I67 I72 I77 I97 O22 O87 P91 Q28 Z86		no		an infection, drug-induced parkinsonism, transient global amnesia, PRES, a non-cerebral artery or vein, a procedural complication, a neonatal brain injury or another history (OpenEvidence 2026-12-16 excluded birth injury and venous disease)
+207	F10.11 F10.21 F11.11 F11.21 F12.11 F12.21 F13.11 F13.21 F14.11 F14.21 F15.11 F15.21 F16.11 F16.21 F18.11 F18.21 F19.11 F19.21		unsure		a substance use disorder in remission is still the diagnosis, but may not be the current condition the recommendation means (OpenEvidence ruled remission not current illicit drug use)
+207	F10.90 F10.91 F11.90 F11.91 F12.90 F12.91 F13.90 F13.91 F14.90 F14.91 F15.90 F15.91 F16.90 F16.91 F18.90 F18.91 F19.90 F19.91		no		substance use without a use disorder or an induced disorder
+207	F1		unsure		substance use with an intoxication, withdrawal or induced disorder, without a stated use disorder
+208	F06.3 F28 F32 F34		yes		a mood or psychotic disorder
+208	F06		no		mild neurocognitive disorder is not a mood or psychotic disorder
+216	D84		no		an immunodeficiency not due to treatment (D84.821, due to drugs, already counts)
+246	D83		yes		common variable immunodeficiency, like D83.9 already counted
+246	D84.1		no		a complement defect is not severe immunocompromise
+246	D84		unsure		an immunodeficiency whose severity the code does not give
+253	J45		no		mild or exercise-induced asthma, or cough-variant asthma, not moderate or severe persistent
+254	A52.00 A52.06 A52.09		yes		cardiovascular syphilis is chronic cardiac or aortic disease
+254	A52		no		syphilis not of the heart or aorta
+254	B57.0		unsure		acute Chagas heart disease may become chronic
+254	B57		no		Chagas disease without heart involvement
+254	E08.51 E08.52 E10.51 E10.52 E11.51 E11.52 E13.51 E13.52		yes		diabetic peripheral arterial disease with gangrene is peripheral artery disease (OpenEvidence 2026-12-16)
+254	E08.59 E10.59 E11.59 E13.59		unsure		another circulatory complication of diabetes, arterial or not
+254	E08 E10 E11 E13		no		diabetes without a cardiovascular complication
+254	I06 I08 I11.0 I13.0 I13.2 I20 I23 I24.81 I24.9 I25 I34 I35 I36 I37 I42 I44.2 I47.0 I47.2 I48 I49.0 I50 I51.5 I70		yes		chronic heart, valve, coronary, rhythm or peripheral arterial disease
+254	I21.A1 I24.1 I27.89 I28.9 I44 I45 I47.10 I47.9 I51.81 I5A		unsure		a type 2 infarction, post-infarction pericarditis, a pulmonary vascular disease, a conduction block, a supraventricular tachycardia or a myocardial injury that may or may not be chronic cardiovascular disease
+254	I21 I22		yes		a myocardial infarction means coronary artery disease
+254	I31 I47 I49		no		an acute pericardial complication, inappropriate sinus tachycardia or premature beats
+254	I73 I79		yes		Buerger disease or an aortic aneurysm is chronic arterial disease (OpenEvidence 2026-12-16: chronic cardiovascular disease includes aortic aneurysm)
+254	I77.5 I77.82 M31.31 M31.7		unsure		arterial necrosis or a vasculitis that may or may not leave chronic arterial disease
+254	I97.13		yes		postprocedural heart failure is heart failure (OpenEvidence ruled both I97.13- yes for chronic heart disease on 2026-12-17)
+254	I97.11 I97.79		unsure		postprocedural cardiac insufficiency or an intraoperative cardiac disturbance may be transient
+254	I77 I97 K55 K76 M31		no		an acute, procedural, intestinal, liver or non-arterial condition
+254	O10.1 O10.3		yes		pre-existing hypertensive heart disease in pregnancy
+254	O10 P29		no		hypertension without heart disease (excluded from this condition), or a transient neonatal disturbance
+254	Q21.14 Q21.15 Q23.81 Q23.82		yes		congenital heart disease
+254	Q24.1 Q25.9 Q87.40 Q87.82		unsure		a malformation or syndrome that may or may not involve the heart or arteries
+254	Q87.418		yes		Marfan syndrome with cardiovascular manifestations
+254	Q26 Q27 Q87		no		a venous or limb vascular malformation, or a syndrome without cardiovascular disease
+254	T82	dialysis|arteriovenous|infusion catheter	no		dialysis access or an infusion catheter, not cardiovascular disease
+254	T82	balloon|other cardiac and vascular|vascular prosthetic|unspecified vascular	unsure		the device or graft may or may not be for heart or arterial disease
+254	T82		yes		a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T86.2 T86.3		yes		a heart transplant means chronic heart disease
+254	T86		no		a transplant of an organ other than the heart
+254	Z95.9		unsure		an unspecified cardiac or vascular implant
+254	Z95 Z98.62		yes		a pacemaker, defibrillator, valve, coronary or peripheral arterial implant, or assist device means chronic heart or arterial disease
+254	Z87 Z98		no		a history or status unrelated to heart or arterial disease
+256	E08 E09 E10 E11 E13		no		diabetes without a kidney complication
+257	E66.813		yes		class 3 obesity is severe obesity
+257	Z68.56		yes		a pediatric body mass index at or above 1.4 times the 95th percentile is severe obesity
+257	Z68.55		unsure		a pediatric body mass index from 1.2 to 1.4 times the 95th percentile is class 2 obesity
+257	E66 Z68		no		overweight or obesity below class 3
+258	C92.11 C92.12 C92.21 C92.22 C93.11 C93.12 C93.32		yes		a chronic myeloid, chronic myelomonocytic or juvenile myelomonocytic leukemia, which OpenEvidence ruled chronic blood disorders on 2026-12-12; remission or relapse does not change it
+258	C88 C92 C93 C94		no		an acute leukemia, lymphoid neoplasm or other blood cancer (OpenEvidence 2026-12-17: blood cancers are never chronic blood disorders, except the clonal myeloid neoplasms named)
+258	D46 D55.3 D55.9 D59.11 D59.13 D59.19 D59.5 D60.8 D61.03 D69.41 D70.4 D71 D72.111 D72.119 E70.338		yes		a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D51.8 D59.8 D59.9 D64.1 D64.89 D69.8 D72.810 P61.8		unsure		a blood disorder that may be chronic or transient
+258	D51 D59 D61 D64 D69 D70 D72 D74 D75 E70 P61		no		a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+260	G12.0		yes		infantile spinal muscular atrophy weakens the breathing muscles
+260	E74.03 E74.05 G61.81 G80.3 G80.8 G80.9 G82.2		unsure		a muscle, nerve or brain condition that may or may not weaken breathing or airway clearance
+260	M33	without myopathy	no		dermatomyositis without muscle disease
+260	M33		unsure		inflammatory myopathy that may or may not weaken breathing muscles
+260	E74 G61 G71 G80 G82 M34 M35 M41		no		a condition that does not weaken breathing or airway clearance
+262	R52 R55 R58		no		pain, syncope or hemorrhage is not frailty
+263		neuropath|neurological|amyotrophy	yes		a diabetic nerve complication
+263	E08 E09 E10 E11 E13		no		diabetes without a nerve complication
+264		retinopathy|macular edema	yes		a diabetic retinal complication
+264		other diabetic ophthalmic	unsure		another diabetic eye complication may be retinal
+264	E08 E09 E10 E11 E13		no		diabetes without a retinal complication
+265		nephropathy|kidney|retinopathy|macular edema|neuropath|neurological|amyotrophy|angiopathy|arthropathy|foot ulcer	yes		diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265		other diabetic ophthalmic|other skin ulcer|other circulatory|other specified complication	unsure		another diabetic complication that may be end-organ damage
+265	E08 E09 E10 E11 E13		no		diabetes without end-organ damage
+266	E10.A		no		presymptomatic type 1 diabetes needs no insulin yet (OpenEvidence 2026-12-16: E10.A- is not diabetes for vaccine purposes)
+266		insulin controlled	yes		insulin-controlled diabetes
+266		type 2|Unspecified pre-existing|Other pre-existing	unsure		pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24 Z79		no		diet- or drug-controlled gestational diabetes, or another drug
+269	T86.82 T86.84		no	OpenEvidence 2026-10-21 transplant ruling (every billable T86 and Z94 code): skin, bone and cornea grafts are no transplant condition, applied by Claude to this code	a skin or cornea graft
+269	Z48.21 Z48.23 Z48.24 Z48.28 Z48.29		yes		aftercare after an organ or bone marrow transplant (OpenEvidence 2026-10-21: every organ, stem cell and unspecified transplant is a transplant)
+269	D89 I25 Y83 Z48		no		an immune or heart disorder not from a transplant, another surgery, or aftercare not after a transplant
+273	D80.7		unsure		transient hypogammaglobulinemia of infancy is an immunoglobulin deficiency that resolves
+273	D80		yes		an immunoglobulin deficiency
+279	D58		no		a red cell membrane disorder, not a hemoglobinopathy
+280	P27.0		yes		Wilson-Mikity syndrome is chronic lung disease of prematurity
+280	P27		unsure		chronic respiratory disease from the perinatal period, not stated to be of prematurity
+281	P07.0		unsure		extremely low birth weight usually but not always means birth before 32 weeks
+281	P07		no		birth weight from 1000 grams, or birth at 32 weeks or later
+285	E74.04 E74.05 G71.036		yes		a metabolic myopathy or limb girdle muscular dystrophy is chronic muscle disease
+285	E74.03 E74.09 G12.0		unsure		a glycogen storage disease or spinal muscular atrophy that may or may not weaken muscles
+285	M33	without myopathy	no		dermatomyositis without muscle disease
+285	M33	myopathy	yes		inflammatory myopathy is chronic muscle disease
+285	M33		unsure		inflammatory myositis whose muscle involvement the code does not state
+285	G60 G61.81 G61.82 G61.89 G61.9 G71.14		unsure		a chronic neuropathy or a myotonia; OpenEvidence counted hereditary motor and sensory neuropathy (G60.0) under this condition
+285	E74 G60 G61 G71 G80 G82 M34 M35 M41		no		a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease

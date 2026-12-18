@@ -1,0 +1,63 @@
+Immunocompromised (ICD-10-CM, part 2 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Immunocompromised" (CDSi observation 003) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: lymphoma, which CDSi's guidance names; a remission character does not change the answer (OpenEvidence 2026-12-17)
+- C84.7B Anaplastic large cell lymphoma, ALK-negative, in remission
+- C84.9A Mature T/NK-cell lymphomas, unspecified, in remission
+- C84.AA Cutaneous T-cell lymphoma, unspecified, in remission
+- C84.ZA Other mature T/NK-cell lymphomas, in remission
+- C85.1A Unspecified B-cell lymphoma, in remission
+- C85.2A Mediastinal (thymic) large B-cell lymphoma, in remission
+- C85.8A Other specified types of non-Hodgkin lymphoma, in remission
+- C85.9A Non-Hodgkin lymphoma, unspecified, in remission
+
+Tentative yes; reason: multiple myeloma and plasma cell leukemia are generalized malignancies of immune cells
+- C90.01 Multiple myeloma in remission
+- C90.11 Plasma cell leukemia in remission
+
+Tentative no; doubt: a plasmacytoma can be solitary and localized
+- C90.20 Extramedullary plasmacytoma not having achieved remission
+- C90.21 Extramedullary plasmacytoma in remission
+- C90.22 Extramedullary plasmacytoma in relapse
+- C90.30 Solitary plasmacytoma not having achieved remission
+- C90.31 Solitary plasmacytoma in remission
+- C90.32 Solitary plasmacytoma in relapse
+
+Tentative yes; reason: leukemia, which CDSi's guidance names; remission or relapse does not change the answer
+- C91.01 Acute lymphoblastic leukemia, in remission
+- C91.10 Chronic lymphocytic leukemia of B-cell type not having achieved remission
+- C91.11 Chronic lymphocytic leukemia of B-cell type in remission
+- C91.12 Chronic lymphocytic leukemia of B-cell type in relapse
+- C91.31 Prolymphocytic leukemia of B-cell type, in remission
+- C91.40 Hairy cell leukemia not having achieved remission
+- C91.41 Hairy cell leukemia, in remission
+- C91.42 Hairy cell leukemia, in relapse
+- C91.51 Adult T-cell lymphoma/leukemia (HTLV-1-associated), in remission
+- C91.61 Prolymphocytic leukemia of T-cell type, in remission
+- C91.91 Lymphoid leukemia, unspecified, in remission
+- C91.A1 Mature B-cell leukemia Burkitt-type, in remission
+- C91.Z1 Other lymphoid leukemia, in remission
+- C92.01 Acute myeloblastic leukemia, in remission
+- C92.11 Chronic myeloid leukemia, BCR/ABL-positive, in remission
+- C92.21 Atypical chronic myeloid leukemia, BCR/ABL-negative, in remission
+- C92.30 Myeloid sarcoma, not having achieved remission
+- C92.31 Myeloid sarcoma, in remission
+- C92.32 Myeloid sarcoma, in relapse
+- C92.41 Acute promyelocytic leukemia, in remission
+- C92.51 Acute myelomonocytic leukemia, in remission
+- C92.61 Acute myeloid leukemia with 11q23-abnormality in remission
+- C92.91 Myeloid leukemia, unspecified in remission
+- C92.A1 Acute myeloid leukemia with multilineage dysplasia, in remission
+- C92.Z1 Other myeloid leukemia, in remission
+- C93.01 Acute monoblastic/monocytic leukemia, in remission
+- C93.11 Chronic myelomonocytic leukemia, in remission
+- C93.31 Juvenile myelomonocytic leukemia, in remission
+- C93.91 Monocytic leukemia, unspecified in remission
+- C93.Z1 Other monocytic leukemia, in remission
+- C94.00 Acute erythroid leukemia, not having achieved remission
+- C94.01 Acute erythroid leukemia, in remission
+- C94.02 Acute erythroid leukemia, in relapse
+- C94.21 Acute megakaryoblastic leukemia, in remission
+- C94.31 Mast cell leukemia, in remission
+- C94.81 Other specified leukemias, in remission

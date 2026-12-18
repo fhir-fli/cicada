@@ -58,6 +58,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from write_review_sheet import WHOLE  # noqa: E402
+import neighbour_reads  # noqa: E402
 
 MAX_CHARS = 4000
 PASTE_DIR = 'OE-PASTE'
@@ -237,9 +238,12 @@ def asked(every):
     proposal alone (5,101 of 7,748). Grey, 2026-12-14: they go to
     OpenEvidence too, so that every chart-code decision has had two reviewers.
     """
+    # Grey, 2026-12-17: in the final widening, same-category neighbours
+    # Claude reads as a clear no are not asked (neighbour_reads.py).
     return [r for r in every
             if not r['decided by'].startswith(HELD)
-            and not r['decided by'].startswith('OpenEvidence')]
+            and not r['decided by'].startswith('OpenEvidence')
+            and r['decided by'] != neighbour_reads.CLAUDE_NO]
 
 
 def preamble(title, obs, system):

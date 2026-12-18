@@ -1,0 +1,39 @@
+Transplantation (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Transplantation" (CDSi observation 269) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: an immune or heart disorder not from a transplant, another surgery, or aftercare not after a transplant
+- I25.810 Atherosclerosis of coronary artery bypass graft(s) without angina pectoris
+- Y83.3 Surgical operation with formation of external stoma as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure
+- Y83.4 Other reconstructive surgery as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure
+- Y83.5 Amputation of limb(s) as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure
+- Y83.6 Removal of other organ (partial) (total) as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure
+- Y83.8 Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure
+- Y83.9 Surgical procedure, unspecified as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure
+
+Tentative yes; reason: aftercare after an organ or bone marrow transplant (OpenEvidence 2026-10-21: every organ, stem cell and unspecified transplant is a transplant)
+- Z48.21 Encounter for aftercare following heart transplant
+- Z48.23 Encounter for aftercare following liver transplant
+- Z48.24 Encounter for aftercare following lung transplant
+- Z48.280 Encounter for aftercare following heart-lung transplant
+- Z48.288 Encounter for aftercare following multiple organ transplant
+- Z48.290 Encounter for aftercare following bone marrow transplant
+- Z48.298 Encounter for aftercare following other organ transplant
+
+
+========
+
+Immunoglobulin deficiency (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Immunoglobulin deficiency" (CDSi observation 273) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: an immunoglobulin deficiency
+- D80.0 Hereditary hypogammaglobulinemia
+- D80.1 Nonfamilial hypogammaglobulinemia
+- D80.4 Selective deficiency of immunoglobulin M [IgM]
+- D80.5 Immunodeficiency with increased immunoglobulin M [IgM]
+- D80.6 Antibody deficiency with near-normal immunoglobulins or with hyperimmunoglobulinemia
+- D80.8 Other immunodeficiencies with predominantly antibody defects
+
+Tentative no; doubt: transient hypogammaglobulinemia of infancy is an immunoglobulin deficiency that resolves
+- D80.7 Transient hypogammaglobulinemia of infancy

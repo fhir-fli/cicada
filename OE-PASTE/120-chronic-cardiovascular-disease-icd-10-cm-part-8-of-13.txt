@@ -1,0 +1,33 @@
+Chronic cardiovascular disease (ICD-10-CM, part 8 of 13)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: chronic heart, valve, coronary, rhythm or peripheral arterial disease
+- I70.698 Other atherosclerosis of nonbiological bypass graft(s) of the extremities, other extremity
+- I70.699 Other atherosclerosis of nonbiological bypass graft(s) of the extremities, unspecified extremity
+- I70.70- (2 codes, each side) Unspecified atherosclerosis of other type of bypass graft(s) of the extremities, leg: I70.701/2
+- I70.703 Unspecified atherosclerosis of other type of bypass graft(s) of the extremities, bilateral legs
+- I70.708 Unspecified atherosclerosis of other type of bypass graft(s) of the extremities, other extremity
+- I70.709 Unspecified atherosclerosis of other type of bypass graft(s) of the extremities, unspecified extremity
+- I70.71- (2 codes, each side) Atherosclerosis of other type of bypass graft(s) of the extremities with intermittent claudication, leg: I70.711/2
+- I70.713 Atherosclerosis of other type of bypass graft(s) of the extremities with intermittent claudication, bilateral legs
+- I70.718 Atherosclerosis of other type of bypass graft(s) of the extremities with intermittent claudication, other extremity
+- I70.719 Atherosclerosis of other type of bypass graft(s) of the extremities with intermittent claudication, unspecified extremity
+- I70.72- (2 codes, each side) Atherosclerosis of other type of bypass graft(s) of the extremities with rest pain, leg: I70.721/2
+- I70.723 Atherosclerosis of other type of bypass graft(s) of the extremities with rest pain, bilateral legs
+- I70.728 Atherosclerosis of other type of bypass graft(s) of the extremities with rest pain, other extremity
+- I70.729 Atherosclerosis of other type of bypass graft(s) of the extremities with rest pain, unspecified extremity
+- I70.731 Atherosclerosis of other type of bypass graft(s) of the right leg with ulceration of thigh
+- I70.732 Atherosclerosis of other type of bypass graft(s) of the right leg with ulceration of calf
+- I70.733 Atherosclerosis of other type of bypass graft(s) of the right leg with ulceration of ankle
+- I70.734 Atherosclerosis of other type of bypass graft(s) of the right leg with ulceration of heel and midfoot
+- I70.735 Atherosclerosis of other type of bypass graft(s) of the right leg with ulceration of other part of foot
+- I70.738 Atherosclerosis of other type of bypass graft(s) of the right leg with ulceration of other part of lower leg
+- I70.739 Atherosclerosis of other type of bypass graft(s) of the right leg with ulceration of unspecified site
+- I70.741 Atherosclerosis of other type of bypass graft(s) of the left leg with ulceration of thigh
+- I70.742 Atherosclerosis of other type of bypass graft(s) of the left leg with ulceration of calf
+- I70.743 Atherosclerosis of other type of bypass graft(s) of the left leg with ulceration of ankle
+- I70.744 Atherosclerosis of other type of bypass graft(s) of the left leg with ulceration of heel and midfoot
+- I70.745 Atherosclerosis of other type of bypass graft(s) of the left leg with ulceration of other part of foot
+- I70.748 Atherosclerosis of other type of bypass graft(s) of the left leg with ulceration of other part of lower leg
+- I70.749 Atherosclerosis of other type of bypass graft(s) of the left leg with ulceration of unspecified site

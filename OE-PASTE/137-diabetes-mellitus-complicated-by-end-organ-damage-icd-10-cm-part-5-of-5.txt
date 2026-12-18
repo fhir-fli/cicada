@@ -1,0 +1,37 @@
+Diabetes mellitus complicated by end-organ damage (ICD-10-CM, part 5 of 5)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Diabetes mellitus complicated by end-organ damage" (CDSi observation 265) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: diabetic kidney, eye, nerve or vessel damage is end-organ damage
+- E13.355- (3 codes, each side) Other specified diabetes mellitus with stable proliferative diabetic retinopathy, eye: E13.3551/2/9
+- E13.3553 Other specified diabetes mellitus with stable proliferative diabetic retinopathy, bilateral
+- E13.359- (3 codes, each side) Other specified diabetes mellitus with proliferative diabetic retinopathy without macular edema, eye: E13.3591/2/9
+- E13.3593 Other specified diabetes mellitus with proliferative diabetic retinopathy without macular edema, bilateral
+- E13.37X- (3 codes, each side) Other specified diabetes mellitus with diabetic macular edema, resolved following treatment, eye: E13.37X1/2/9
+- E13.37X3 Other specified diabetes mellitus with diabetic macular edema, resolved following treatment, bilateral
+- E13.40 Other specified diabetes mellitus with diabetic neuropathy, unspecified
+- E13.41 Other specified diabetes mellitus with diabetic mononeuropathy
+- E13.42 Other specified diabetes mellitus with diabetic polyneuropathy
+- E13.43 Other specified diabetes mellitus with diabetic autonomic (poly)neuropathy
+- E13.44 Other specified diabetes mellitus with diabetic amyotrophy
+- E13.49 Other specified diabetes mellitus with other diabetic neurological complication
+- E13.51 Other specified diabetes mellitus with diabetic peripheral angiopathy without gangrene
+- E13.52 Other specified diabetes mellitus with diabetic peripheral angiopathy with gangrene
+- E13.610 Other specified diabetes mellitus with diabetic neuropathic arthropathy
+- E13.618 Other specified diabetes mellitus with other diabetic arthropathy
+- E13.621 Other specified diabetes mellitus with foot ulcer
+
+Tentative no; doubt: another diabetic complication that may be end-organ damage
+- E10.39 Type 1 diabetes mellitus with other diabetic ophthalmic complication
+- E10.59 Type 1 diabetes mellitus with other circulatory complications
+- E10.622 Type 1 diabetes mellitus with other skin ulcer
+- E11.39 Type 2 diabetes mellitus with other diabetic ophthalmic complication
+- E11.59 Type 2 diabetes mellitus with other circulatory complications
+- E11.622 Type 2 diabetes mellitus with other skin ulcer
+- E13.39 Other specified diabetes mellitus with other diabetic ophthalmic complication
+- E13.59 Other specified diabetes mellitus with other circulatory complications
+- E13.622 Other specified diabetes mellitus with other skin ulcer
+
+Tentative no; reason: diabetes without end-organ damage
+- E10.65 Type 1 diabetes mellitus with hyperglycemia
+- E13.65 Other specified diabetes mellitus with hyperglycemia

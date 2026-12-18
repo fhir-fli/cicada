@@ -1,0 +1,24 @@
+Diabetes requiring treatment with insulin (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Diabetes requiring treatment with insulin" (CDSi observation 266) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+- O24.11- (4 codes, each trimester) Pre-existing type 2 diabetes mellitus, in pregnancy: O24.111/2/3/9
+- O24.12 Pre-existing type 2 diabetes mellitus, in childbirth
+- O24.13 Pre-existing type 2 diabetes mellitus, in the puerperium
+- O24.31- (4 codes, each trimester) Unspecified pre-existing diabetes mellitus in pregnancy: O24.311/2/3/9
+- O24.32 Unspecified pre-existing diabetes mellitus in childbirth
+- O24.33 Unspecified pre-existing diabetes mellitus in the puerperium
+- O24.81- (4 codes, each trimester) Other pre-existing diabetes mellitus in pregnancy: O24.811/2/3/9
+- O24.82 Other pre-existing diabetes mellitus in childbirth
+- O24.83 Other pre-existing diabetes mellitus in the puerperium
+
+Tentative yes; reason: insulin-controlled diabetes
+- O24.414 Gestational diabetes mellitus in pregnancy, insulin controlled
+- O24.424 Gestational diabetes mellitus in childbirth, insulin controlled
+- O24.434 Gestational diabetes mellitus in the puerperium, insulin controlled
+
+Tentative no; reason: diet- or drug-controlled gestational diabetes, or another drug
+- Z79.1 Long term (current) use of non-steroidal anti-inflammatories (NSAID)
+- Z79.2 Long term (current) use of antibiotics
+- Z79.3 Long term (current) use of hormonal contraceptives

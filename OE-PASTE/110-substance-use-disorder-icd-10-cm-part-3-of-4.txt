@@ -1,0 +1,44 @@
+Substance use disorder (ICD-10-CM, part 3 of 4)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Substance use disorder" (CDSi observation 207) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: substance use with an intoxication, withdrawal or induced disorder, without a stated use disorder
+- F14.929 Cocaine use, unspecified with intoxication, unspecified
+- F14.93 Cocaine use, unspecified with withdrawal
+- F14.94 Cocaine use, unspecified with cocaine-induced mood disorder
+- F14.950 Cocaine use, unspecified with cocaine-induced psychotic disorder with delusions
+- F14.951 Cocaine use, unspecified with cocaine-induced psychotic disorder with hallucinations
+- F14.959 Cocaine use, unspecified with cocaine-induced psychotic disorder, unspecified
+- F14.980 Cocaine use, unspecified with cocaine-induced anxiety disorder
+- F14.981 Cocaine use, unspecified with cocaine-induced sexual dysfunction
+- F14.982 Cocaine use, unspecified with cocaine-induced sleep disorder
+- F14.988 Cocaine use, unspecified with other cocaine-induced disorder
+- F14.99 Cocaine use, unspecified with unspecified cocaine-induced disorder
+- F15.920 Other stimulant use, unspecified with intoxication, uncomplicated
+- F15.921 Other stimulant use, unspecified with intoxication delirium
+- F15.922 Other stimulant use, unspecified with intoxication with perceptual disturbance
+- F15.929 Other stimulant use, unspecified with intoxication, unspecified
+- F15.93 Other stimulant use, unspecified with withdrawal
+- F15.94 Other stimulant use, unspecified with stimulant-induced mood disorder
+- F15.950 Other stimulant use, unspecified with stimulant-induced psychotic disorder with delusions
+- F15.951 Other stimulant use, unspecified with stimulant-induced psychotic disorder with hallucinations
+- F15.959 Other stimulant use, unspecified with stimulant-induced psychotic disorder, unspecified
+- F15.980 Other stimulant use, unspecified with stimulant-induced anxiety disorder
+- F15.981 Other stimulant use, unspecified with stimulant-induced sexual dysfunction
+- F15.982 Other stimulant use, unspecified with stimulant-induced sleep disorder
+- F15.988 Other stimulant use, unspecified with other stimulant-induced disorder
+- F15.99 Other stimulant use, unspecified with unspecified stimulant-induced disorder
+- F16.920 Hallucinogen use, unspecified with intoxication, uncomplicated
+- F16.921 Hallucinogen use, unspecified with intoxication with delirium
+- F16.929 Hallucinogen use, unspecified with intoxication, unspecified
+- F16.94 Hallucinogen use, unspecified with hallucinogen-induced mood disorder
+- F16.950 Hallucinogen use, unspecified with hallucinogen-induced psychotic disorder with delusions
+- F16.951 Hallucinogen use, unspecified with hallucinogen-induced psychotic disorder with hallucinations
+- F16.959 Hallucinogen use, unspecified with hallucinogen-induced psychotic disorder, unspecified
+- F16.980 Hallucinogen use, unspecified with hallucinogen-induced anxiety disorder
+- F16.983 Hallucinogen use, unspecified with hallucinogen persisting perception disorder (flashbacks)
+- F16.988 Hallucinogen use, unspecified with other hallucinogen-induced disorder
+- F16.99 Hallucinogen use, unspecified with unspecified hallucinogen-induced disorder
+- F18.920 Inhalant use, unspecified with intoxication, uncomplicated
+- F18.921 Inhalant use, unspecified with intoxication with delirium
+- F18.929 Inhalant use, unspecified with intoxication, unspecified

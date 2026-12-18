@@ -1,0 +1,23 @@
+Frailty (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Frailty" (CDSi observation 262) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: pain, syncope or hemorrhage is not frailty
+- R52 Pain, unspecified
+- R55 Syncope and collapse
+- R58 Hemorrhage, not elsewhere classified
+
+
+========
+
+Diabetes mellitus complicated by neuropathy (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Diabetes mellitus complicated by neuropathy" (CDSi observation 263) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a diabetic nerve complication
+- E09.610 Drug or chemical induced diabetes mellitus with diabetic neuropathic arthropathy
+- E13.610 Other specified diabetes mellitus with diabetic neuropathic arthropathy
+
+Tentative no; reason: diabetes without a nerve complication
+- E10.618 Type 1 diabetes mellitus with other diabetic arthropathy
+- E11.618 Type 2 diabetes mellitus with other diabetic arthropathy

@@ -1,0 +1,56 @@
+Hepatitis C virus infection (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Hepatitis C virus infection" (CDSi observation 005) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: a hepatitis virus other than C, or viral hepatitis of unstated type
+- B18.0 Chronic viral hepatitis B with delta-agent
+- B18.9 Chronic viral hepatitis, unspecified
+
+
+========
+
+Pregnant (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Pregnant" (CDSi observation 007) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: an ectopic pregnancy is a current pregnancy
+- O00.00 Abdominal pregnancy without intrauterine pregnancy
+- O00.01 Abdominal pregnancy with intrauterine pregnancy
+- O00.101 Right tubal pregnancy without intrauterine pregnancy
+- O00.102 Left tubal pregnancy without intrauterine pregnancy
+- O00.109 Unspecified tubal pregnancy without intrauterine pregnancy
+- O00.201 Right ovarian pregnancy without intrauterine pregnancy
+- O00.202 Left ovarian pregnancy without intrauterine pregnancy
+- O00.209 Unspecified ovarian pregnancy without intrauterine pregnancy
+- O00.80 Other ectopic pregnancy without intrauterine pregnancy
+- O00.81 Other ectopic pregnancy with intrauterine pregnancy
+- O00.90 Unspecified ectopic pregnancy without intrauterine pregnancy
+
+Tentative no; reason: an encounter that does not establish a current pregnancy
+- Z32.00 Encounter for pregnancy test, result unknown
+- Z32.02 Encounter for pregnancy test, result negative
+- Z33.2 Encounter for elective termination of pregnancy
+
+Tentative no; doubt: childbirth classes are usually taken while pregnant, but the code does not say so
+- Z32.2 Encounter for childbirth instruction
+
+
+========
+
+Breastfeeding (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Breastfeeding" (CDSi observation 009) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: a breast problem in the puerperium, usually but not always while breastfeeding
+- O91.02 Infection of nipple associated with the puerperium
+- O91.12 Abscess of breast associated with the puerperium
+- O91.22 Nonpurulent mastitis associated with the puerperium
+- O92.02 Retracted nipple associated with the puerperium
+- O92.12 Cracked nipple associated with the puerperium
+
+Tentative yes; reason: hypogalactia is low milk supply in a woman who is breastfeeding
+- O92.4 Hypogalactia
+
+Tentative no; reason: postpartum care does not say whether the mother breastfeeds
+- Z39.0 Encounter for care and examination of mother immediately after delivery
+- Z39.2 Encounter for routine postpartum follow-up
