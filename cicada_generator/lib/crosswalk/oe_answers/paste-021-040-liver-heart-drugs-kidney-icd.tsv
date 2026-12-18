@@ -1,0 +1,608 @@
+observation	icd10cm	decision	decided by
+015	B17.10	yes	OpenEvidence 2026-12-18: tentative answer held; hepatitis C infection; OpenEvidence ruled on 2026-12-14 that ACIP sets no chronicity requirement for hepatitis C
+015	B17.11	yes	OpenEvidence 2026-12-18: tentative answer held; hepatitis C infection; OpenEvidence ruled on 2026-12-14 that ACIP sets no chronicity requirement for hepatitis C
+015	B17.2	no	OpenEvidence 2026-12-18: tentative answer held; acute hepatitis of a virus that does not become chronic, or virus not named
+015	B17.8	no	OpenEvidence 2026-12-18: tentative answer held; acute hepatitis of a virus that does not become chronic, or virus not named
+015	B17.9	no	OpenEvidence 2026-12-18: tentative answer held; acute hepatitis of a virus that does not become chronic, or virus not named
+015	B19.0	no	OpenEvidence 2026-12-18: tentative answer held; acute hepatitis of a virus that does not become chronic, or virus not named
+015	B19.21	yes	OpenEvidence 2026-12-18: tentative answer held; hepatitis C infection; OpenEvidence ruled on 2026-12-14 that ACIP sets no chronicity requirement for hepatitis C
+015	K70.0	yes	OpenEvidence 2026-12-18: tentative answer held; alcoholic liver disease, which ACIP names
+015	K70.40	yes	OpenEvidence 2026-12-18: tentative answer held; alcoholic liver disease, which ACIP names
+015	K70.41	yes	OpenEvidence 2026-12-18: tentative answer held; alcoholic liver disease, which ACIP names
+015	K71.0	no	OpenEvidence 2026-12-18: tentative answer held; toxic liver injury or acute liver failure: chronicity not established
+015	K71.10	no	OpenEvidence 2026-12-18: tentative answer held; toxic liver injury or acute liver failure: chronicity not established
+015	K71.2	no	OpenEvidence 2026-12-18: tentative answer held; toxic liver injury or acute liver failure: chronicity not established
+015	K71.9	no	OpenEvidence 2026-12-18: tentative answer held; toxic liver injury or acute liver failure: chronicity not established
+015	K72.01	no	OpenEvidence 2026-12-18: tentative answer held; toxic liver injury or acute liver failure: chronicity not established
+015	K72.90	no	OpenEvidence 2026-12-18: tentative answer held; toxic liver injury or acute liver failure: chronicity not established
+015	K75.81	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Nonalcoholic Fatty Liver Disease" (HL7 Patient Care WG Steward)
+015	K76.2	no	OpenEvidence 2026-12-18: tentative answer held; toxic liver injury or acute liver failure: chronicity not established
+015	K76.3	no	OpenEvidence 2026-12-18: tentative answer held; toxic liver injury or acute liver failure: chronicity not established
+015	K76.5	no	OpenEvidence 2026-12-18: tentative answer held; toxic liver injury or acute liver failure: chronicity not established
+015	K76.6	yes	OpenEvidence 2026-12-18: tentative answer held; portal hypertension and hepatorenal syndrome are complications of chronic liver disease
+015	K76.7	yes	OpenEvidence 2026-12-18: tentative answer held; portal hypertension and hepatorenal syndrome are complications of chronic liver disease
+015	O98.411	no	OpenEvidence 2026-12-18: tentative answer held; viral hepatitis in pregnancy: virus and chronicity not named
+015	O98.412	no	OpenEvidence 2026-12-18: tentative answer held; viral hepatitis in pregnancy: virus and chronicity not named
+015	O98.413	no	OpenEvidence 2026-12-18: tentative answer held; viral hepatitis in pregnancy: virus and chronicity not named
+015	P78.81	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cirrhosis_ICD10" (B.well Connected Health Steward)
+016	I08.1	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I08.2	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I08.3	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I08.8	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I08.9	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I20.2	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I25.41	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I25.790	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I25.791	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I25.792	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I25.798	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I25.799	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I27.82	no	OpenEvidence 2026-12-18: tentative answer held; pulmonary vascular disease, not a disease of the heart
+016	I34.9	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I35.0	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I35.1	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I35.2	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I35.9	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I36.0	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I36.1	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I36.2	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I36.8	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I36.9	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I37.0	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I37.1	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I37.2	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I37.8	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I37.9	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q20.0	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q20.1	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q20.2	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q20.3	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q20.5	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q20.6	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q20.9	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q21.0	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q21.11	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q21.13	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q21.14	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q21.15	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q21.16	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q21.21	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q21.22	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q21.4	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q21.9	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q22.2	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q22.4	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q22.5	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q22.6	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q22.9	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q23.0	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q23.1	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q23.3	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q23.4	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q23.81	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q23.82	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q23.9	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q24.0	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q24.2	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	Q24.4	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Cardiac Disease" (Joint Commission)
+016	I27.89	yes	OpenEvidence 2026-12-18: a pulmonary heart disease, not a vascular code (pulmonary hypertension is I27.0 and I27.2-); its I27.8 siblings are chronic cor pulmonale and Eisenmenger syndrome; chronic right-heart disease fits ACIP's open list (ACIP pneumococcal recommendations 2023)
+016	I30.0	no	OpenEvidence 2026-12-18: tentative answer held; acute pericardial disease, not a chronic heart disease
+016	I30.8	no	OpenEvidence 2026-12-18: tentative answer held; acute pericardial disease, not a chronic heart disease
+016	I31.2	no	OpenEvidence 2026-12-18: tentative answer held; acute pericardial disease, not a chronic heart disease
+016	I31.31	no	OpenEvidence 2026-12-18: tentative answer held; acute pericardial disease, not a chronic heart disease
+016	I31.4	no	OpenEvidence 2026-12-18: tentative answer held; acute pericardial disease, not a chronic heart disease
+016	I44.69	no	OpenEvidence 2026-12-18: tentative answer held; a conduction finding on the ECG, not a chronic heart disease
+016	I45.0	no	OpenEvidence 2026-12-18: tentative answer held; a conduction finding on the ECG, not a chronic heart disease
+016	I52	yes	OpenEvidence 2026-12-18: tentative answer held; heart disease in a disease classified elsewhere; the disease is not named
+016	I5A	no	OpenEvidence 2026-12-18: tentative answer held; acute myocardial injury, not a chronic heart disease
+016	O99.411	no	OpenEvidence 2026-12-18: tentative answer held; circulatory disease in pregnancy: the heart is not named
+016	O99.412	no	OpenEvidence 2026-12-18: tentative answer held; circulatory disease in pregnancy: the heart is not named
+016	O99.413	no	OpenEvidence 2026-12-18: tentative answer held; circulatory disease in pregnancy: the heart is not named
+016	Q21.12	no	OpenEvidence 2026-12-18: tentative answer held; patent foramen ovale is common in healthy adults and is not a chronic heart disease
+016	Q24.1	yes	OpenEvidence 2026-12-18: tentative answer held; levocardia is coded when the heart is on the left with other organs reversed, which comes with heart malformations; the code alone does not say which
+025	B02.23	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Herpes zoster Diagnosis ICD10" (HL7 Patient Care WG Steward)
+025	B02.24	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Herpes zoster Diagnosis ICD10" (HL7 Patient Care WG Steward)
+027	J45.990	yes	OpenEvidence 2026-12-18: filed under J45 asthma; exercise-induced bronchoconstriction occurs in 40-90% of people with asthma and the code cannot separate those without asthma; a false no could allow live attenuated influenza vaccine in a child with asthma (CDC influenza clinical considerations 2026; Fainardi 2024)
+031	B90.1	no	OpenEvidence 2026-12-18: tentative answer held; late effect of tuberculosis, not active disease; OpenEvidence ruled that this condition is active disease
+032	I12.0	no	OpenEvidence 2026-12-18: tentative answer held; stage 5 chronic kidney disease does not say the patient is on dialysis
+032	I13.11	no	OpenEvidence 2026-12-18: tentative answer held; stage 5 chronic kidney disease does not say the patient is on dialysis
+032	I13.2	no	OpenEvidence 2026-12-18: tentative answer held; stage 5 chronic kidney disease does not say the patient is on dialysis
+032	N18.5	no	OpenEvidence 2026-12-18: tentative answer held; stage 5 chronic kidney disease does not say the patient is on dialysis
+032	N18.6	yes	OpenEvidence 2026-12-18: inclusion term "chronic kidney disease requiring chronic dialysis" with a use-additional-code note for Z99.2; the weakest yes, as it can stay on the list after transplant or with conservative care (ICD-10-CM FY2027 N18.6; ACIP pneumococcal recommendations 2023)
+040	F11.11	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F11.120	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F11.121	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F11.122	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F11.129	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F11.13	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F11.14	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F11.150	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F11.151	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F11.159	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F11.181	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F11.182	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F11.188	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F11.19	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F11.21	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F11.91	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F12.11	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F12.120	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.121	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.122	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.129	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.13	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.150	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.151	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.159	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.180	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.188	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.19	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.20	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.21	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F12.220	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.221	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.222	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.229	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.23	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.250	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.91	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F13.11	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F13.21	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F13.91	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F14.11	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F14.21	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F14.91	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F15.11	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F15.21	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F15.91	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F16.11	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F16.21	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F16.91	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F18.11	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F18.21	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F18.91	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F19.11	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F19.91	no	OpenEvidence 2026-12-18: tentative answer held; in remission; OpenEvidence ruled 2026-10-19 that remission is not current use
+040	F12.251	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.259	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.280	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.288	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.29	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.90	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.920	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.921	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.922	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.929	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.93	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.950	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.951	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.959	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.980	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.988	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F12.99	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F13.120	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F13.121	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F13.129	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F13.130	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F13.131	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F13.132	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F13.139	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F13.14	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F13.150	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F13.151	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F13.159	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F13.180	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F13.181	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F13.182	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F13.188	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F13.19	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.120	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.121	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.122	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.129	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.13	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.14	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.150	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.151	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.159	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.180	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.181	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.182	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.188	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.19	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.20	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.220	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.221	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.222	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.229	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.23	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.24	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.250	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.251	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.259	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.280	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.281	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.282	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.288	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.29	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.920	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.921	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.922	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.929	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.93	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.94	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.950	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.951	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.959	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.980	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.981	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.982	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.988	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F14.99	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.120	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.121	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.122	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.129	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.13	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.14	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.150	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.129	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.14	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.150	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.151	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.159	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.180	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.183	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.188	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.19	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.20	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.220	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.221	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.229	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.24	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.250	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.251	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.259	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.280	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.283	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.288	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.29	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.90	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.920	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.921	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.929	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.94	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.950	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.951	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.959	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.980	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.983	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.988	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.99	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.120	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.121	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.129	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.14	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.150	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.151	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.159	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.17	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.180	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.188	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.19	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.20	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.220	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.221	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.229	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.24	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.250	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.251	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.259	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.27	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.280	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.288	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.29	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.90	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.920	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.921	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.929	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.94	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.950	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.951	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.959	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.97	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.980	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.988	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F18.99	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.120	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.121	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.122	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.129	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.130	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.131	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.132	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.139	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.14	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.150	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.151	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.159	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.16	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.17	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.180	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.181	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.182	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.188	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.19	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.220	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.221	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.222	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.229	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.230	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.231	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.232	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.239	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.24	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.250	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.251	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.259	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.26	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.27	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.280	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.281	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.282	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.288	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.29	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F19.920	no	OpenEvidence 2026-12-18: use, unspecified: no use disorder documented; one intoxication episode with an unclassified or unknown substance, not a pattern of illegal drug use (ICD-10-CM FY2027 F19.9; ACIP hepatitis A recommendations 2020)
+040	F19.921	no	OpenEvidence 2026-12-18: use, unspecified: other or unknown substance-induced delirium, also where delirium from a medication taken as prescribed is coded (ICD-10-CM FY2027 F19.921; DSM-5-TR)
+040	F19.922	no	OpenEvidence 2026-12-18: use, unspecified: no use disorder documented; one intoxication episode with an unclassified or unknown substance, not a pattern of illegal drug use (ICD-10-CM FY2027 F19.9; ACIP hepatitis A recommendations 2020)
+040	F19.929	no	OpenEvidence 2026-12-18: use, unspecified: no use disorder documented; one intoxication episode with an unclassified or unknown substance, not a pattern of illegal drug use (ICD-10-CM FY2027 F19.9; ACIP hepatitis A recommendations 2020)
+040	F19.930	no	OpenEvidence 2026-12-18: use, unspecified with withdrawal: withdrawal after stopping a medication taken as prescribed is coded the same way, so drug misuse is not established (ICD-10-CM FY2027 F19.93)
+040	F19.931	no	OpenEvidence 2026-12-18: use, unspecified with withdrawal: withdrawal after stopping a medication taken as prescribed is coded the same way, so drug misuse is not established (ICD-10-CM FY2027 F19.93)
+040	F11.20	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F11.220	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F11.221	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F11.222	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F11.229	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F11.23	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F11.24	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F11.250	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F11.251	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F11.259	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F11.281	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F11.282	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F11.288	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F11.29	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.20	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.220	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.221	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.229	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.230	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.231	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.232	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.239	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.24	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.250	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F19.932	no	OpenEvidence 2026-12-18: use, unspecified excludes abuse and dependence; inclusion terms read other (or unknown) substance-induced disorder without use disorder, so neither an illegal drug nor nonmedical use is established (ICD-10-CM FY2027 F19.9; ACIP hepatitis A recommendations 2020)
+040	F19.94	no	OpenEvidence 2026-12-18: use, unspecified excludes abuse and dependence; inclusion terms read other (or unknown) substance-induced disorder without use disorder, so neither an illegal drug nor nonmedical use is established (ICD-10-CM FY2027 F19.9; ACIP hepatitis A recommendations 2020)
+040	F19.950	no	OpenEvidence 2026-12-18: use, unspecified excludes abuse and dependence; inclusion terms read other (or unknown) substance-induced disorder without use disorder, so neither an illegal drug nor nonmedical use is established (ICD-10-CM FY2027 F19.9; ACIP hepatitis A recommendations 2020)
+040	F19.951	no	OpenEvidence 2026-12-18: use, unspecified excludes abuse and dependence; inclusion terms read other (or unknown) substance-induced disorder without use disorder, so neither an illegal drug nor nonmedical use is established (ICD-10-CM FY2027 F19.9; ACIP hepatitis A recommendations 2020)
+040	F19.959	no	OpenEvidence 2026-12-18: use, unspecified excludes abuse and dependence; inclusion terms read other (or unknown) substance-induced disorder without use disorder, so neither an illegal drug nor nonmedical use is established (ICD-10-CM FY2027 F19.9; ACIP hepatitis A recommendations 2020)
+040	F19.96	no	OpenEvidence 2026-12-18: use, unspecified excludes abuse and dependence; inclusion terms read other (or unknown) substance-induced disorder without use disorder, so neither an illegal drug nor nonmedical use is established (ICD-10-CM FY2027 F19.9; ACIP hepatitis A recommendations 2020)
+040	F19.97	no	OpenEvidence 2026-12-18: use, unspecified excludes abuse and dependence; inclusion terms read other (or unknown) substance-induced disorder without use disorder, so neither an illegal drug nor nonmedical use is established (ICD-10-CM FY2027 F19.9; ACIP hepatitis A recommendations 2020)
+040	F19.980	no	OpenEvidence 2026-12-18: use, unspecified excludes abuse and dependence; inclusion terms read other (or unknown) substance-induced disorder without use disorder, so neither an illegal drug nor nonmedical use is established (ICD-10-CM FY2027 F19.9; ACIP hepatitis A recommendations 2020)
+040	F19.981	no	OpenEvidence 2026-12-18: use, unspecified excludes abuse and dependence; inclusion terms read other (or unknown) substance-induced disorder without use disorder, so neither an illegal drug nor nonmedical use is established (ICD-10-CM FY2027 F19.9; ACIP hepatitis A recommendations 2020)
+040	F19.982	no	OpenEvidence 2026-12-18: use, unspecified excludes abuse and dependence; inclusion terms read other (or unknown) substance-induced disorder without use disorder, so neither an illegal drug nor nonmedical use is established (ICD-10-CM FY2027 F19.9; ACIP hepatitis A recommendations 2020)
+040	F19.988	no	OpenEvidence 2026-12-18: use, unspecified excludes abuse and dependence; inclusion terms read other (or unknown) substance-induced disorder without use disorder, so neither an illegal drug nor nonmedical use is established (ICD-10-CM FY2027 F19.9; ACIP hepatitis A recommendations 2020)
+040	F11.90	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F11.920	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F11.921	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F11.922	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F11.929	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F11.94	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F11.950	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F11.951	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F11.959	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F11.981	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F11.982	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F11.988	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F11.99	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.251	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.259	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.26	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.27	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.280	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.281	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.282	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.288	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.29	yes	OpenEvidence 2026-12-18: tentative answer held; dependence on a drug that is often prescribed (opioid or sedative) need not be illicit use
+040	F13.90	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.920	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.921	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.929	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.930	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.931	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.932	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.939	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.94	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.950	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.951	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.959	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.96	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.97	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.980	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.981	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.982	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.988	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	F13.99	no	OpenEvidence 2026-12-18: tentative answer held; opioid or sedative use with no abuse or dependence could be prescribed therapy; OpenEvidence ruled F11.93 no on 2026-10-19
+040	O99.310	no	OpenEvidence 2026-12-18: tentative answer held; alcohol is not an illicit drug
+040	O99.311	no	OpenEvidence 2026-12-18: tentative answer held; alcohol is not an illicit drug
+040	O99.312	no	OpenEvidence 2026-12-18: tentative answer held; alcohol is not an illicit drug
+040	O99.313	no	OpenEvidence 2026-12-18: tentative answer held; alcohol is not an illicit drug
+040	O99.314	no	OpenEvidence 2026-12-18: tentative answer held; alcohol is not an illicit drug
+040	O99.315	no	OpenEvidence 2026-12-18: tentative answer held; alcohol is not an illicit drug
+040	O99.320	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Substance Abuse" (Joint Commission)
+040	O99.321	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Substance Abuse" (Joint Commission)
+040	O99.322	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Substance Abuse" (Joint Commission)
+040	O99.323	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Substance Abuse" (Joint Commission)
+040	O99.324	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Substance Abuse" (Joint Commission)
+040	O99.325	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Substance Abuse" (Joint Commission)
+042	F17.211	no	OpenEvidence 2026-12-18: tentative answer held; in remission: the patient no longer smokes
+042	F17.213	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Tobacco Use or Exposure" (HL7 Patient Care WG Steward); "C2S Tobacco Use Disorders" (SAMHSA Steward)
+042	F17.218	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Tobacco Use or Exposure" (HL7 Patient Care WG Steward); "C2S Tobacco Use Disorders" (SAMHSA Steward)
+042	F17.219	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Tobacco Use or Exposure" (HL7 Patient Care WG Steward); "C2S Tobacco Use Disorders" (SAMHSA Steward)
+042	O99.330	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Tobacco Use or Exposure" (HL7 Patient Care WG Steward)
+042	O99.331	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Tobacco Use or Exposure" (HL7 Patient Care WG Steward)
+042	O99.332	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Tobacco Use or Exposure" (HL7 Patient Care WG Steward)
+042	O99.333	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Tobacco Use or Exposure" (HL7 Patient Care WG Steward)
+042	O99.334	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Tobacco Use or Exposure" (HL7 Patient Care WG Steward)
+042	O99.335	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Tobacco Use or Exposure" (HL7 Patient Care WG Steward)
+043	F10.121	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Alcohol Use Disorder ICD10" (HL7 Patient Care WG Steward)
+043	F10.129	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Alcohol Use Disorder ICD10" (HL7 Patient Care WG Steward)
+043	F10.27	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Alcohol Use Disorder ICD10" (HL7 Patient Care WG Steward)
+043	F10.90	no	OpenEvidence 2026-12-18: alcohol use without use disorder (F10.9 Excludes1 abuse and dependence); intoxication, remission of unspecified use, or an induced disorder not specific to chronic heavy drinking does not show alcoholism; F10.9 withdrawal, psychosis, amnestic disorder and dementia do (ICD-10-CM FY2027 F10.9; ACIP pneumococcal recommendations 2023)
+043	F10.91	no	OpenEvidence 2026-12-18: alcohol use without use disorder (F10.9 Excludes1 abuse and dependence); intoxication, remission of unspecified use, or an induced disorder not specific to chronic heavy drinking does not show alcoholism; F10.9 withdrawal, psychosis, amnestic disorder and dementia do (ICD-10-CM FY2027 F10.9; ACIP pneumococcal recommendations 2023)
+043	F10.920	no	OpenEvidence 2026-12-18: alcohol use without use disorder (F10.9 Excludes1 abuse and dependence); intoxication, remission of unspecified use, or an induced disorder not specific to chronic heavy drinking does not show alcoholism; F10.9 withdrawal, psychosis, amnestic disorder and dementia do (ICD-10-CM FY2027 F10.9; ACIP pneumococcal recommendations 2023)
+043	F10.921	no	OpenEvidence 2026-12-18: alcohol use without use disorder (F10.9 Excludes1 abuse and dependence); intoxication, remission of unspecified use, or an induced disorder not specific to chronic heavy drinking does not show alcoholism; F10.9 withdrawal, psychosis, amnestic disorder and dementia do (ICD-10-CM FY2027 F10.9; ACIP pneumococcal recommendations 2023)
+043	F10.929	no	OpenEvidence 2026-12-18: alcohol use without use disorder (F10.9 Excludes1 abuse and dependence); intoxication, remission of unspecified use, or an induced disorder not specific to chronic heavy drinking does not show alcoholism; F10.9 withdrawal, psychosis, amnestic disorder and dementia do (ICD-10-CM FY2027 F10.9; ACIP pneumococcal recommendations 2023)
+043	F10.930	yes	OpenEvidence 2026-12-18: tentative answer held; alcohol use with no abuse or dependence named; ACIP sets no severity threshold
+043	F10.931	yes	OpenEvidence 2026-12-18: tentative answer held; alcohol use with no abuse or dependence named; ACIP sets no severity threshold
+043	F10.932	yes	OpenEvidence 2026-12-18: tentative answer held; alcohol use with no abuse or dependence named; ACIP sets no severity threshold
+043	F10.939	yes	OpenEvidence 2026-12-18: tentative answer held; alcohol use with no abuse or dependence named; ACIP sets no severity threshold
+043	F10.94	no	OpenEvidence 2026-12-18: alcohol use without use disorder (F10.9 Excludes1 abuse and dependence); intoxication, remission of unspecified use, or an induced disorder not specific to chronic heavy drinking does not show alcoholism; F10.9 withdrawal, psychosis, amnestic disorder and dementia do (ICD-10-CM FY2027 F10.9; ACIP pneumococcal recommendations 2023)
+043	F10.950	yes	OpenEvidence 2026-12-18: tentative answer held; alcohol use with no abuse or dependence named; ACIP sets no severity threshold
+043	F10.951	yes	OpenEvidence 2026-12-18: tentative answer held; alcohol use with no abuse or dependence named; ACIP sets no severity threshold
+043	F10.959	yes	OpenEvidence 2026-12-18: tentative answer held; alcohol use with no abuse or dependence named; ACIP sets no severity threshold
+043	F10.96	yes	OpenEvidence 2026-12-18: tentative answer held; alcohol use with no abuse or dependence named; ACIP sets no severity threshold
+043	F10.97	yes	OpenEvidence 2026-12-18: tentative answer held; alcohol use with no abuse or dependence named; ACIP sets no severity threshold
+043	F10.980	no	OpenEvidence 2026-12-18: alcohol use without use disorder (F10.9 Excludes1 abuse and dependence); intoxication, remission of unspecified use, or an induced disorder not specific to chronic heavy drinking does not show alcoholism; F10.9 withdrawal, psychosis, amnestic disorder and dementia do (ICD-10-CM FY2027 F10.9; ACIP pneumococcal recommendations 2023)
+043	F10.981	no	OpenEvidence 2026-12-18: alcohol use without use disorder (F10.9 Excludes1 abuse and dependence); intoxication, remission of unspecified use, or an induced disorder not specific to chronic heavy drinking does not show alcoholism; F10.9 withdrawal, psychosis, amnestic disorder and dementia do (ICD-10-CM FY2027 F10.9; ACIP pneumococcal recommendations 2023)
+043	F10.982	no	OpenEvidence 2026-12-18: alcohol use without use disorder (F10.9 Excludes1 abuse and dependence); intoxication, remission of unspecified use, or an induced disorder not specific to chronic heavy drinking does not show alcoholism; F10.9 withdrawal, psychosis, amnestic disorder and dementia do (ICD-10-CM FY2027 F10.9; ACIP pneumococcal recommendations 2023)
+043	F10.99	no	OpenEvidence 2026-12-18: alcohol use without use disorder (F10.9 Excludes1 abuse and dependence); intoxication, remission of unspecified use, or an induced disorder not specific to chronic heavy drinking does not show alcoholism; F10.9 withdrawal, psychosis, amnestic disorder and dementia do (ICD-10-CM FY2027 F10.9; ACIP pneumococcal recommendations 2023)
+075	F64.1	no	OpenEvidence 2026-12-18: tentative answer held; dual role transvestism is not a statement of gender identity
+075	F64.2	yes	OpenEvidence 2026-12-18: tentative answer held; gender identity disorder implies a transgender identity, though the code does not say so
+075	F64.8	yes	OpenEvidence 2026-12-18: tentative answer held; gender identity disorder implies a transgender identity, though the code does not say so
+075	F64.9	yes	OpenEvidence 2026-12-18: tentative answer held; gender identity disorder implies a transgender identity, though the code does not say so
+114	I13.2	yes	OpenEvidence 2026-12-18: both halves qualify: ACIP's end-stage renal disease group includes predialysis patients, and stage 5 CKD is GFR under 15; dialysis-specific hepatitis B regimens still need N18.6, Z99.2 or a Z49 code (ACIP hepatitis B recommendations 2018; ACP/CDC 2017)
+114	Z49.01	yes	OpenEvidence 2026-12-18: tentative answer held; dialysis care implies kidney failure, though not that it is end-stage
+114	Z49.02	yes	OpenEvidence 2026-12-18: tentative answer held; dialysis care implies kidney failure, though not that it is end-stage
+121	Z71.88	no	OpenEvidence 2026-12-18: tentative answer held; counseling for socioeconomic factors does not establish homelessness
+157	I25.750	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Transplant Diagnoses ICD10CM" (Mathematica PSI Steward)
+157	I25.751	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Transplant Diagnoses ICD10CM" (Mathematica PSI Steward)
+157	I25.752	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Transplant Diagnoses ICD10CM" (Mathematica PSI Steward)
+157	I25.758	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Transplant Diagnoses ICD10CM" (Mathematica PSI Steward)
+157	I25.759	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Transplant Diagnoses ICD10CM" (Mathematica PSI Steward)
+157	I25.760	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Transplant Diagnoses ICD10CM" (Mathematica PSI Steward)
+157	I25.761	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Transplant Diagnoses ICD10CM" (Mathematica PSI Steward)
+157	I25.762	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Transplant Diagnoses ICD10CM" (Mathematica PSI Steward)
+157	I25.768	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Transplant Diagnoses ICD10CM" (Mathematica PSI Steward)
+157	I25.769	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Transplant Diagnoses ICD10CM" (Mathematica PSI Steward)
+157	I25.811	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Transplant Diagnoses ICD10CM" (Mathematica PSI Steward)
+157	I25.812	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Transplant Diagnoses ICD10CM" (Mathematica PSI Steward)
+157	Z48.22	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Transplant Diagnoses ICD10CM" (Mathematica PSI Steward)
+161	A02.25	no	OpenEvidence 2026-12-18: tentative answer held; an acute infection of the kidney, not chronic kidney disease
+161	A36.84	no	OpenEvidence 2026-12-18: tentative answer held; an acute infection of the kidney, not chronic kidney disease
+161	B58.83	no	OpenEvidence 2026-12-18: tentative answer held; an acute infection of the kidney, not chronic kidney disease
+161	D86.84	no	OpenEvidence 2026-12-18: tentative answer held; sarcoid pyelonephritis: chronicity not named
+161	E08.21	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic nephropathy is a chronic kidney disease, though no stage is given
+161	E08.22	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic Kidney Disease All Stages (1 through 5) ICD10CM" (HL7 Patient Care WG Steward); "Chronic kidney disease I10" (Optum Steward)
+161	E08.29	no	OpenEvidence 2026-12-18: tentative answer held; other diabetic kidney complication: chronic kidney disease not named
+161	E09.29	no	OpenEvidence 2026-12-18: tentative answer held; other diabetic kidney complication: chronic kidney disease not named
+161	E10.21	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic nephropathy is a chronic kidney disease, though no stage is given
+161	E10.29	no	OpenEvidence 2026-12-18: tentative answer held; other diabetic kidney complication: chronic kidney disease not named
+161	E11.21	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic nephropathy is a chronic kidney disease, though no stage is given
+161	E11.29	no	OpenEvidence 2026-12-18: tentative answer held; other diabetic kidney complication: chronic kidney disease not named
+161	E13.21	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic nephropathy is a chronic kidney disease, though no stage is given
+161	E13.22	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic Kidney Disease All Stages (1 through 5) ICD10CM" (HL7 Patient Care WG Steward); "Chronic kidney disease I10" (Optum Steward)
+161	I13.0	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic kidney disease I10" (Optum Steward); "Renal Disease" (Joint Commission)
+161	N03.9	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic kidney disease I10" (Optum Steward); "Renal Disease" (Joint Commission)
+161	N07.0	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic kidney disease I10" (Optum Steward); "Renal Disease" (Joint Commission)
+161	N07.1	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic kidney disease I10" (Optum Steward); "Renal Disease" (Joint Commission)
+161	N07.2	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic kidney disease I10" (Optum Steward); "Renal Disease" (Joint Commission)
+161	N07.3	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic kidney disease I10" (Optum Steward); "Renal Disease" (Joint Commission)
+161	N07.4	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic kidney disease I10" (Optum Steward); "Renal Disease" (Joint Commission)
+161	N07.5	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic kidney disease I10" (Optum Steward); "Renal Disease" (Joint Commission)
+161	N07.6	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic kidney disease I10" (Optum Steward); "Renal Disease" (Joint Commission)
+161	N07.7	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic kidney disease I10" (Optum Steward); "Renal Disease" (Joint Commission)
+161	N07.8	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic kidney disease I10" (Optum Steward); "Renal Disease" (Joint Commission)
+161	N07.9	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic kidney disease I10" (Optum Steward); "Renal Disease" (Joint Commission)
+161	N07.A	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic kidney disease I10" (Optum Steward); "Renal Disease" (Joint Commission)
+161	O10.211	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic Kidney Disease All Stages (1 through 5) ICD10CM" (HL7 Patient Care WG Steward); "Chronic kidney disease I10" (Optum Steward)
+161	O10.212	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic Kidney Disease All Stages (1 through 5) ICD10CM" (HL7 Patient Care WG Steward); "Chronic kidney disease I10" (Optum Steward)
+161	O10.213	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic Kidney Disease All Stages (1 through 5) ICD10CM" (HL7 Patient Care WG Steward); "Chronic kidney disease I10" (Optum Steward)
+161	O10.22	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic Kidney Disease All Stages (1 through 5) ICD10CM" (HL7 Patient Care WG Steward); "Chronic kidney disease I10" (Optum Steward)
+161	O10.33	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic Kidney Disease All Stages (1 through 5) ICD10CM" (HL7 Patient Care WG Steward); "Chronic kidney disease I10" (Optum Steward)
+161	I13.2	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic Kidney Disease All Stages (1 through 5) ICD10CM" (HL7 Patient Care WG Steward); "Chronic kidney disease I10" (Optum Steward); "Renal Disease" (Joint Commission)
+161	M32.15	yes	OpenEvidence 2026-12-18: tentative answer held; tubulo-interstitial nephropathy in a chronic systemic disease
+161	M35.04	yes	OpenEvidence 2026-12-18: tentative answer held; tubulo-interstitial nephropathy in a chronic systemic disease
+161	N03.0	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Renal Disease" (Joint Commission)
+161	N03.1	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Renal Disease" (Joint Commission)
+161	N03.2	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Renal Disease" (Joint Commission)
+161	N03.3	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Renal Disease" (Joint Commission)
+161	N03.4	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Renal Disease" (Joint Commission)
+161	N03.5	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Renal Disease" (Joint Commission)
+161	N03.6	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Renal Disease" (Joint Commission)
+161	N03.7	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Renal Disease" (Joint Commission)
+161	N03.8	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Renal Disease" (Joint Commission)
+161	N03.A	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Renal Disease" (Joint Commission)
+161	N04.0	yes	OpenEvidence 2026-12-18: tentative answer held; nephrotic syndrome is a chronic glomerular disease, though no stage is given
+161	N04.1	yes	OpenEvidence 2026-12-18: tentative answer held; nephrotic syndrome is a chronic glomerular disease, though no stage is given
+161	N04.20	yes	OpenEvidence 2026-12-18: tentative answer held; nephrotic syndrome is a chronic glomerular disease, though no stage is given
+161	N04.21	yes	OpenEvidence 2026-12-18: tentative answer held; nephrotic syndrome is a chronic glomerular disease, though no stage is given
+161	N04.22	yes	OpenEvidence 2026-12-18: tentative answer held; nephrotic syndrome is a chronic glomerular disease, though no stage is given
+161	N04.29	yes	OpenEvidence 2026-12-18: tentative answer held; nephrotic syndrome is a chronic glomerular disease, though no stage is given
+161	N04.3	yes	OpenEvidence 2026-12-18: tentative answer held; nephrotic syndrome is a chronic glomerular disease, though no stage is given
+161	N04.4	yes	OpenEvidence 2026-12-18: tentative answer held; nephrotic syndrome is a chronic glomerular disease, though no stage is given
+161	N04.5	yes	OpenEvidence 2026-12-18: tentative answer held; nephrotic syndrome is a chronic glomerular disease, though no stage is given
+161	N04.6	yes	OpenEvidence 2026-12-18: tentative answer held; nephrotic syndrome is a chronic glomerular disease, though no stage is given
+161	N04.7	yes	OpenEvidence 2026-12-18: tentative answer held; nephrotic syndrome is a chronic glomerular disease, though no stage is given
+161	N04.8	yes	OpenEvidence 2026-12-18: tentative answer held; nephrotic syndrome is a chronic glomerular disease, though no stage is given
+161	N04.9	yes	OpenEvidence 2026-12-18: tentative answer held; nephrotic syndrome is a chronic glomerular disease, though no stage is given
+161	N04.A	yes	OpenEvidence 2026-12-18: tentative answer held; nephrotic syndrome is a chronic glomerular disease, though no stage is given
+161	N05.0	no	OpenEvidence 2026-12-18: tentative answer held; nephritic syndrome not said to be chronic
+161	N05.1	no	OpenEvidence 2026-12-18: tentative answer held; nephritic syndrome not said to be chronic
+161	N05.2	no	OpenEvidence 2026-12-18: tentative answer held; nephritic syndrome not said to be chronic
+161	N05.3	no	OpenEvidence 2026-12-18: tentative answer held; nephritic syndrome not said to be chronic
+161	N05.4	no	OpenEvidence 2026-12-18: tentative answer held; nephritic syndrome not said to be chronic
+161	N05.5	no	OpenEvidence 2026-12-18: tentative answer held; nephritic syndrome not said to be chronic
+161	N05.6	no	OpenEvidence 2026-12-18: tentative answer held; nephritic syndrome not said to be chronic
+161	N11.1	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Renal Disease" (Joint Commission)
+161	N11.8	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Renal Disease" (Joint Commission)
+161	N11.9	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Renal Disease" (Joint Commission)
+161	N05.7	no	OpenEvidence 2026-12-18: tentative answer held; nephritic syndrome not said to be chronic
+161	N05.8	no	OpenEvidence 2026-12-18: tentative answer held; nephritic syndrome not said to be chronic
+161	N05.9	no	OpenEvidence 2026-12-18: tentative answer held; nephritic syndrome not said to be chronic
+161	N05.A	no	OpenEvidence 2026-12-18: tentative answer held; nephritic syndrome not said to be chronic
+161	N08	no	OpenEvidence 2026-12-18: tentative answer held; glomerular disorder in another disease: chronicity not named
+161	N13.71	no	OpenEvidence 2026-12-18: tentative answer held; vesicoureteral reflux without reflux nephropathy is not kidney disease
+161	N13.721	yes	OpenEvidence 2026-12-18: tentative answer held; reflux nephropathy is chronic kidney damage
+161	N13.722	yes	OpenEvidence 2026-12-18: tentative answer held; reflux nephropathy is chronic kidney damage
+161	N13.729	yes	OpenEvidence 2026-12-18: tentative answer held; reflux nephropathy is chronic kidney damage
+161	N13.731	yes	OpenEvidence 2026-12-18: tentative answer held; reflux nephropathy is chronic kidney damage
+161	N13.732	yes	OpenEvidence 2026-12-18: tentative answer held; reflux nephropathy is chronic kidney damage
+161	N13.739	yes	OpenEvidence 2026-12-18: tentative answer held; reflux nephropathy is chronic kidney damage
+161	N14.4	no	OpenEvidence 2026-12-18: tentative answer held; toxic nephropathy or a tubular function disorder: chronicity not named
+161	N15.0	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic kidney disease I10" (Optum Steward)
+161	N25.1	no	OpenEvidence 2026-12-18: tentative answer held; toxic nephropathy or a tubular function disorder: chronicity not named
+161	N25.89	no	OpenEvidence 2026-12-18: tentative answer held; toxic nephropathy or a tubular function disorder: chronicity not named
+161	N25.9	no	OpenEvidence 2026-12-18: tentative answer held; toxic nephropathy or a tubular function disorder: chronicity not named
+161	O10.23	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic kidney disease I10" (Optum Steward)
+161	O26.831	no	OpenEvidence 2026-12-18: tentative answer held; pregnancy-related renal disease is not chronic kidney disease
+161	O26.832	no	OpenEvidence 2026-12-18: tentative answer held; pregnancy-related renal disease is not chronic kidney disease
+161	O26.833	no	OpenEvidence 2026-12-18: tentative answer held; pregnancy-related renal disease is not chronic kidney disease
+161	O26.839	no	OpenEvidence 2026-12-18: tentative answer held; pregnancy-related renal disease is not chronic kidney disease
+161	Q61.2	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic Kidney Disease All Stages (1 through 5) ICD10CM" (HL7 Patient Care WG Steward)
+161	Q61.3	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Chronic Kidney Disease All Stages (1 through 5) ICD10CM" (HL7 Patient Care WG Steward)
+161	Q61.8	yes	OpenEvidence 2026-12-18: tentative answer held; other cystic kidney disease
+161	Z87.441	no	OpenEvidence 2026-12-18: tentative answer held; personal history: the condition is not current
+169	T74.51XA	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Elder and Child Abuse" (HL7 Patient Care WG Steward)
+169	T74.51XD	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Elder and Child Abuse" (HL7 Patient Care WG Steward)
+169	T74.51XS	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Elder and Child Abuse" (HL7 Patient Care WG Steward)
+169	T74.52XA	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Elder and Child Abuse" (HL7 Patient Care WG Steward)
+169	T74.52XD	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Elder and Child Abuse" (HL7 Patient Care WG Steward)
+169	T74.52XS	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Elder and Child Abuse" (HL7 Patient Care WG Steward)
+169	T76.21XA	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Elder and Child Abuse" (HL7 Patient Care WG Steward); "Intimate Partner Violence Diagnoses ICD10CM" (The Gravity Project Steward)
+169	T76.21XD	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Elder and Child Abuse" (HL7 Patient Care WG Steward); "Intimate Partner Violence Diagnoses ICD10CM" (The Gravity Project Steward)
+169	T76.21XS	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Elder and Child Abuse" (HL7 Patient Care WG Steward); "Intimate Partner Violence Diagnoses ICD10CM" (The Gravity Project Steward)
+169	T76.22XA	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Intimate Partner Violence Diagnoses ICD10CM" (The Gravity Project Steward)
+169	T76.22XD	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Intimate Partner Violence Diagnoses ICD10CM" (The Gravity Project Steward)
+169	T76.22XS	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Intimate Partner Violence Diagnoses ICD10CM" (The Gravity Project Steward)
