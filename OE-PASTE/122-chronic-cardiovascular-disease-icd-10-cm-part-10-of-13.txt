@@ -1,0 +1,64 @@
+Chronic cardiovascular disease (ICD-10-CM, part 10 of 13)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: Buerger disease or an aortic aneurysm is chronic arterial disease (OpenEvidence 2026-12-16: chronic cardiovascular disease includes aortic aneurysm)
+- I73.1 Thromboangiitis obliterans [Buerger's disease]
+- I79.0 Aneurysm of aorta in diseases classified elsewhere
+
+Tentative no; doubt: arterial necrosis or a vasculitis that may or may not leave chronic arterial disease
+- I77.5 Necrosis of artery
+- I77.82 Antineutrophilic cytoplasmic antibody [ANCA] vasculitis
+- M31.31 Wegener's granulomatosis with renal involvement
+- M31.7 Microscopic polyangiitis
+
+Tentative no; doubt: postprocedural cardiac insufficiency or an intraoperative cardiac disturbance may be transient
+- I97.110 Postprocedural cardiac insufficiency following cardiac surgery
+- I97.111 Postprocedural cardiac insufficiency following other surgery
+- I97.790 Other intraoperative cardiac functional disturbances during cardiac surgery
+- I97.791 Other intraoperative cardiac functional disturbances during other surgery
+
+Tentative yes; reason: postprocedural heart failure is heart failure (OpenEvidence ruled both I97.13- yes for chronic heart disease on 2026-12-17)
+- I97.130 Postprocedural heart failure following cardiac surgery
+- I97.131 Postprocedural heart failure following other surgery
+
+Tentative no; reason: an acute, procedural, intestinal, liver or non-arterial condition
+- K55.9 Vascular disorder of intestine, unspecified
+- K76.0 Fatty (change of) liver, not elsewhere classified
+- K76.2 Central hemorrhagic necrosis of liver
+- K76.3 Infarction of liver
+- K76.4 Peliosis hepatis
+- K76.5 Hepatic veno-occlusive disease
+- K76.7 Hepatorenal syndrome
+- M31.2 Lethal midline granuloma
+
+Tentative yes; reason: pre-existing hypertensive heart disease in pregnancy
+- O10.11- (4 codes, each trimester) Pre-existing hypertensive heart disease complicating pregnancy: O10.111/2/3/9
+- O10.12 Pre-existing hypertensive heart disease complicating childbirth
+- O10.13 Pre-existing hypertensive heart disease complicating the puerperium
+- O10.31- (3 codes, each trimester) Pre-existing hypertensive heart and chronic kidney disease complicating pregnancy: O10.311/2/3
+- O10.33 Pre-existing hypertensive heart and chronic kidney disease complicating the puerperium
+
+Tentative no; reason: hypertension without heart disease (excluded from this condition), or a transient neonatal disturbance
+- P29.2 Neonatal hypertension
+- P29.4 Transient myocardial ischemia in newborn
+- P29.9 Cardiovascular disorder originating in the perinatal period, unspecified
+
+Tentative yes; reason: congenital heart disease
+- Q21.14 Superior sinus venosus atrial septal defect
+- Q21.15 Inferior sinus venosus atrial septal defect
+- Q23.81 Bicuspid aortic valve
+- Q23.82 Congenital mitral valve cleft leaflet
+
+Tentative no; doubt: a malformation or syndrome that may or may not involve the heart or arteries
+- Q24.1 Levocardia
+- Q25.9 Congenital malformation of great arteries, unspecified
+- Q87.40 Marfan syndrome, unspecified
+- Q87.82 Arterial tortuosity syndrome
+
+Tentative no; reason: a venous or limb vascular malformation, or a syndrome without cardiovascular disease
+- Q26.5 Anomalous portal venous connection
+- Q27.4 Congenital phlebectasia
+
+Tentative yes; reason: Marfan syndrome with cardiovascular manifestations
+- Q87.418 Marfan syndrome with other cardiovascular manifestations

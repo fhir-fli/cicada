@@ -1,0 +1,15 @@
+Anatomical or functional asplenia (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Anatomical or functional asplenia" (CDSi observation 160) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: a spleen that is present and working, or another organ absent
+- D73.1 Hypersplenism
+- D73.2 Chronic congestive splenomegaly
+- D73.3 Abscess of spleen
+- D73.4 Cyst of spleen
+- D73.9 Disease of spleen, unspecified
+- Z90.89 Acquired absence of other organs
+
+Tentative no; doubt: splenic infarction or a congenital spleen malformation can leave the spleen non-functioning
+- D73.5 Infarction of spleen
+- Q89.09 Congenital malformations of spleen

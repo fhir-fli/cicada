@@ -1,0 +1,63 @@
+Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness" (CDSi observation 260) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: a condition that does not weaken breathing or airway clearance
+- E74.00 Glycogen storage disease, unspecified
+- E74.01 von Gierke disease
+- E74.04 McArdle disease
+- E74.09 Other glycogen storage disease
+- G61.1 Serum neuropathy
+- G61.9 Inflammatory polyneuropathy, unspecified
+- G71.14 Drug induced myotonia
+- G80.1 Spastic diplegic cerebral palsy
+- G80.2 Spastic hemiplegic cerebral palsy
+- G80.4 Ataxic cerebral palsy
+- M34.81 Systemic sclerosis with lung involvement
+- M34.83 Systemic sclerosis with polyneuropathy
+- M34.89 Other systemic sclerosis
+- M35.00 Sjögren syndrome, unspecified
+- M35.01 Sjögren syndrome with keratoconjunctivitis
+- M35.02 Sjögren syndrome with lung involvement
+- M35.04 Sjögren syndrome with tubulo-interstitial nephropathy
+- M35.05 Sjögren syndrome with inflammatory arthritis
+- M35.06 Sjögren syndrome with peripheral nervous system involvement
+- M35.07 Sjögren syndrome with central nervous system involvement
+- M35.08 Sjögren syndrome with gastrointestinal involvement
+- M35.09 Sjögren syndrome with other organ involvement
+- M35.0A Sjögren syndrome with glomerular disease
+- M35.0B Sjögren syndrome with vasculitis
+- M35.0C Sjögren syndrome with dental involvement
+
+Tentative no; doubt: a muscle, nerve or brain condition that may or may not weaken breathing or airway clearance
+- E74.03 Cori disease
+- E74.05 Lysosome-associated membrane protein 2 [LAMP2] deficiency
+- G61.81 Chronic inflammatory demyelinating polyneuritis
+- G80.3 Athetoid cerebral palsy
+- G80.8 Other cerebral palsy
+- G80.9 Cerebral palsy, unspecified
+- G82.20 Paraplegia, unspecified
+- G82.21 Paraplegia, complete
+- G82.22 Paraplegia, incomplete
+
+Tentative yes; reason: infantile spinal muscular atrophy weakens the breathing muscles
+- G12.0 Infantile spinal muscular atrophy, type I [Werdnig-Hoffman]
+
+Tentative no; doubt: inflammatory myopathy that may or may not weaken breathing muscles
+- M33.00 Juvenile dermatomyositis, organ involvement unspecified
+- M33.02 Juvenile dermatomyositis with myopathy
+- M33.09 Juvenile dermatomyositis with other organ involvement
+- M33.10 Other dermatomyositis, organ involvement unspecified
+- M33.12 Other dermatomyositis with myopathy
+- M33.19 Other dermatomyositis with other organ involvement
+- M33.20 Polymyositis, organ involvement unspecified
+- M33.22 Polymyositis with myopathy
+- M33.29 Polymyositis with other organ involvement
+- M33.90 Dermatopolymyositis, unspecified, organ involvement unspecified
+- M33.92 Dermatopolymyositis, unspecified with myopathy
+- M33.99 Dermatopolymyositis, unspecified with other organ involvement
+
+Tentative no; reason: dermatomyositis without muscle disease
+- M33.03 Juvenile dermatomyositis without myopathy
+- M33.13 Other dermatomyositis without myopathy
+- M33.93 Dermatopolymyositis, unspecified without myopathy

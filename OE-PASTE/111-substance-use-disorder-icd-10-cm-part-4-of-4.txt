@@ -1,0 +1,32 @@
+Substance use disorder (ICD-10-CM, part 4 of 4)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Substance use disorder" (CDSi observation 207) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: substance use with an intoxication, withdrawal or induced disorder, without a stated use disorder
+- F18.94 Inhalant use, unspecified with inhalant-induced mood disorder
+- F18.950 Inhalant use, unspecified with inhalant-induced psychotic disorder with delusions
+- F18.951 Inhalant use, unspecified with inhalant-induced psychotic disorder with hallucinations
+- F18.959 Inhalant use, unspecified with inhalant-induced psychotic disorder, unspecified
+- F18.97 Inhalant use, unspecified with inhalant-induced persisting dementia
+- F18.980 Inhalant use, unspecified with inhalant-induced anxiety disorder
+- F18.988 Inhalant use, unspecified with other inhalant-induced disorder
+- F18.99 Inhalant use, unspecified with unspecified inhalant-induced disorder
+- F19.920 Other psychoactive substance use, unspecified with intoxication, uncomplicated
+- F19.921 Other psychoactive substance use, unspecified with intoxication with delirium
+- F19.922 Other psychoactive substance use, unspecified with intoxication with perceptual disturbance
+- F19.929 Other psychoactive substance use, unspecified with intoxication, unspecified
+- F19.930 Other psychoactive substance use, unspecified with withdrawal, uncomplicated
+- F19.931 Other psychoactive substance use, unspecified with withdrawal delirium
+- F19.932 Other psychoactive substance use, unspecified with withdrawal with perceptual disturbance
+- F19.939 Other psychoactive substance use, unspecified with withdrawal, unspecified
+- F19.94 Other psychoactive substance use, unspecified with psychoactive substance-induced mood disorder
+- F19.950 Other psychoactive substance use, unspecified with psychoactive substance-induced psychotic disorder with delusions
+- F19.951 Other psychoactive substance use, unspecified with psychoactive substance-induced psychotic disorder with hallucinations
+- F19.959 Other psychoactive substance use, unspecified with psychoactive substance-induced psychotic disorder, unspecified
+- F19.96 Other psychoactive substance use, unspecified with psychoactive substance-induced persisting amnestic disorder
+- F19.97 Other psychoactive substance use, unspecified with psychoactive substance-induced persisting dementia
+- F19.980 Other psychoactive substance use, unspecified with psychoactive substance-induced anxiety disorder
+- F19.981 Other psychoactive substance use, unspecified with psychoactive substance-induced sexual dysfunction
+- F19.982 Other psychoactive substance use, unspecified with psychoactive substance-induced sleep disorder
+- F19.988 Other psychoactive substance use, unspecified with other psychoactive substance-induced disorder
+- F19.99 Other psychoactive substance use, unspecified with unspecified psychoactive substance-induced disorder

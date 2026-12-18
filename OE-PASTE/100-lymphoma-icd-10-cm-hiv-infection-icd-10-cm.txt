@@ -1,0 +1,61 @@
+Lymphoma (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Lymphoma" (CDSi observation 179) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a lymphoma; remission does not change the answer (OpenEvidence 2026-12-17)
+- C81.0A Nodular lymphocyte predominant Hodgkin lymphoma, in remission
+- C81.1A Nodular sclerosis Hodgkin lymphoma, in remission
+- C81.2A Mixed cellularity Hodgkin lymphoma, in remission
+- C81.3A Lymphocyte depleted Hodgkin lymphoma, in remission
+- C81.4A Lymphocyte-rich Hodgkin lymphoma, in remission
+- C81.7A Other Hodgkin lymphoma, in remission
+- C81.9A Hodgkin lymphoma, unspecified, in remission
+- C82.0A Follicular lymphoma grade I, in remission
+- C82.1A Follicular lymphoma grade II, in remission
+- C82.2A Follicular lymphoma grade III, unspecified, in remission
+- C82.3A Follicular lymphoma grade IIIa, in remission
+- C82.4A Follicular lymphoma grade IIIb, in remission
+- C82.5A Diffuse follicle center lymphoma, in remission
+- C82.6A Cutaneous follicle center lymphoma, in remission
+- C82.8A Other types of follicular lymphoma, in remission
+- C82.9A Follicular lymphoma, unspecified, in remission
+- C83.1A Mantle cell lymphoma, in remission
+- C83.390 Primary central nervous system lymphoma
+- C83.398 Diffuse large B-cell lymphoma of other extranodal and solid organ sites
+- C83.3A Diffuse large B-cell lymphoma, in remission
+- C83.5A Lymphoblastic (diffuse) lymphoma, in remission
+- C83.7A Burkitt lymphoma, in remission
+- C83.8A Other non-follicular lymphoma, in remission
+- C83.9A Non-follicular (diffuse) lymphoma, unspecified, in remission
+- C84.0A Mycosis fungoides, in remission
+- C84.1A Sézary disease, in remission
+- C84.4A Peripheral T-cell lymphoma, not elsewhere classified, in remission
+- C84.6A Anaplastic large cell lymphoma, ALK-positive, in remission
+- C84.7B Anaplastic large cell lymphoma, ALK-negative, in remission
+- C84.9A Mature T/NK-cell lymphomas, unspecified, in remission
+- C84.AA Cutaneous T-cell lymphoma, unspecified, in remission
+- C84.ZA Other mature T/NK-cell lymphomas, in remission
+- C85.1A Unspecified B-cell lymphoma, in remission
+- C85.2A Mediastinal (thymic) large B-cell lymphoma, in remission
+- C85.8A Other specified types of non-Hodgkin lymphoma, in remission
+- C85.9A Non-Hodgkin lymphoma, unspecified, in remission
+
+
+========
+
+HIV Infection (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "HIV Infection" (CDSi observation 186) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: a virus other than HIV
+- B97.30 Unspecified retrovirus as the cause of diseases classified elsewhere
+- B97.32 Oncovirus as the cause of diseases classified elsewhere
+- B97.33 Human T-cell lymphotrophic virus, type I [HTLV-I] as the cause of diseases classified elsewhere
+- B97.34 Human T-cell lymphotrophic virus, type II [HTLV-II] as the cause of diseases classified elsewhere
+- B97.39 Other retrovirus as the cause of diseases classified elsewhere
+
+Tentative no; doubt: HIV is a lentivirus, but the code does not name HIV
+- B97.31 Lentivirus as the cause of diseases classified elsewhere
+
+Tentative no; reason: another infection in pregnancy, or immunization (O98.7- HIV in pregnancy already counts)
+- Z23 Encounter for immunization

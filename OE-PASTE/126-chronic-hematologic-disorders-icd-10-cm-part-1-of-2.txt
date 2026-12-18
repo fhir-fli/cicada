@@ -1,0 +1,64 @@
+Chronic hematologic disorders (ICD-10-CM, part 1 of 2)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic hematologic disorders" (CDSi observation 258) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: an acute leukemia, lymphoid neoplasm or other blood cancer (OpenEvidence 2026-12-17: blood cancers are never chronic blood disorders, except the clonal myeloid neoplasms named)
+- C88.01 Waldenström macroglobulinemia, in remission
+- C88.81 Other malignant immunoproliferative diseases, in remission
+
+Tentative yes; reason: a chronic myeloid, chronic myelomonocytic or juvenile myelomonocytic leukemia, which OpenEvidence ruled chronic blood disorders on 2026-12-12; remission or relapse does not change it
+- C92.11 Chronic myeloid leukemia, BCR/ABL-positive, in remission
+- C92.12 Chronic myeloid leukemia, BCR/ABL-positive, in relapse
+- C92.21 Atypical chronic myeloid leukemia, BCR/ABL-negative, in remission
+- C92.22 Atypical chronic myeloid leukemia, BCR/ABL-negative, in relapse
+- C93.11 Chronic myelomonocytic leukemia, in remission
+- C93.12 Chronic myelomonocytic leukemia, in relapse
+- C93.32 Juvenile myelomonocytic leukemia, in relapse
+
+Tentative yes; reason: a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+- D46.0 Refractory anemia without ring sideroblasts, so stated
+- D46.4 Refractory anemia, unspecified
+- D46.B Refractory cytopenia with multilineage dysplasia and ring sideroblasts
+- D55.3 Anemia due to disorders of nucleotide metabolism
+- D55.9 Anemia due to enzyme disorder, unspecified
+- D59.11 Warm autoimmune hemolytic anemia
+- D59.13 Mixed type autoimmune hemolytic anemia
+- D59.19 Other autoimmune hemolytic anemia
+- D59.5 Paroxysmal nocturnal hemoglobinuria [Marchiafava-Micheli]
+- D60.8 Other acquired pure red cell aplasias
+- D61.03 Fanconi anemia
+- D69.41 Evans syndrome
+- D70.4 Cyclic neutropenia
+- D71.1 Leukocyte adhesion deficiency
+- D71.9 Functional disorders of polymorphonuclear neutrophils, unspecified
+- D72.111 Lymphocytic Variant Hypereosinophilic Syndrome [LHES]
+- D72.119 Hypereosinophilic syndrome [HES], unspecified
+- E70.338 Other albinism with hematologic abnormality
+
+Tentative no; reason: a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+- D51.3 Other dietary vitamin B12 deficiency anemia
+- D64.2 Secondary sideroblastic anemia due to drugs and toxins
+- D64.9 Anemia, unspecified
+- D69.0 Allergic purpura
+- D69.9 Hemorrhagic condition, unspecified
+- D70.1 Agranulocytosis secondary to cancer chemotherapy
+- D70.3 Neutropenia due to infection
+- D72.9 Disorder of white blood cells, unspecified
+- D74.8 Other methemoglobinemias
+- D74.9 Methemoglobinemia, unspecified
+- D75.84 Other platelet-activating anti-PF4 disorders
+- D75.A Glucose-6-phosphate dehydrogenase (G6PD) deficiency without anemia
+- P61.0 Transient neonatal thrombocytopenia
+- P61.1 Polycythemia neonatorum
+- P61.2 Anemia of prematurity
+- P61.5 Transient neonatal neutropenia
+- P61.6 Other transient neonatal disorders of coagulation
+
+Tentative no; doubt: a blood disorder that may be chronic or transient
+- D51.8 Other vitamin B12 deficiency anemias
+- D59.8 Other acquired hemolytic anemias
+- D59.9 Acquired hemolytic anemia, unspecified
+- D64.1 Secondary sideroblastic anemia due to disease
+- D64.89 Other specified anemias
+- D69.8 Other specified hemorrhagic conditions
+- D72.810 Lymphocytopenia

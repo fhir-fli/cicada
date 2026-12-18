@@ -1,0 +1,34 @@
+Chronic cardiovascular disease (ICD-10-CM, part 7 of 13)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: chronic heart, valve, coronary, rhythm or peripheral arterial disease
+- I70.59- (2 codes, each side) Other atherosclerosis of nonautologous biological bypass graft(s) of the extremities, leg: I70.591/2
+- I70.593 Other atherosclerosis of nonautologous biological bypass graft(s) of the extremities, bilateral legs
+- I70.598 Other atherosclerosis of nonautologous biological bypass graft(s) of the extremities, other extremity
+- I70.599 Other atherosclerosis of nonautologous biological bypass graft(s) of the extremities, unspecified extremity
+- I70.62- (2 codes, each side) Atherosclerosis of nonbiological bypass graft(s) of the extremities with rest pain, leg: I70.621/2
+- I70.623 Atherosclerosis of nonbiological bypass graft(s) of the extremities with rest pain, bilateral legs
+- I70.628 Atherosclerosis of nonbiological bypass graft(s) of the extremities with rest pain, other extremity
+- I70.629 Atherosclerosis of nonbiological bypass graft(s) of the extremities with rest pain, unspecified extremity
+- I70.631 Atherosclerosis of nonbiological bypass graft(s) of the right leg with ulceration of thigh
+- I70.632 Atherosclerosis of nonbiological bypass graft(s) of the right leg with ulceration of calf
+- I70.633 Atherosclerosis of nonbiological bypass graft(s) of the right leg with ulceration of ankle
+- I70.634 Atherosclerosis of nonbiological bypass graft(s) of the right leg with ulceration of heel and midfoot
+- I70.635 Atherosclerosis of nonbiological bypass graft(s) of the right leg with ulceration of other part of foot
+- I70.638 Atherosclerosis of nonbiological bypass graft(s) of the right leg with ulceration of other part of lower leg
+- I70.639 Atherosclerosis of nonbiological bypass graft(s) of the right leg with ulceration of unspecified site
+- I70.641 Atherosclerosis of nonbiological bypass graft(s) of the left leg with ulceration of thigh
+- I70.642 Atherosclerosis of nonbiological bypass graft(s) of the left leg with ulceration of calf
+- I70.643 Atherosclerosis of nonbiological bypass graft(s) of the left leg with ulceration of ankle
+- I70.644 Atherosclerosis of nonbiological bypass graft(s) of the left leg with ulceration of heel and midfoot
+- I70.645 Atherosclerosis of nonbiological bypass graft(s) of the left leg with ulceration of other part of foot
+- I70.648 Atherosclerosis of nonbiological bypass graft(s) of the left leg with ulceration of other part of lower leg
+- I70.649 Atherosclerosis of nonbiological bypass graft(s) of the left leg with ulceration of unspecified site
+- I70.65 Atherosclerosis of nonbiological bypass graft(s) of other extremity with ulceration
+- I70.66- (2 codes, each side) Atherosclerosis of nonbiological bypass graft(s) of the extremities with gangrene, leg: I70.661/2
+- I70.663 Atherosclerosis of nonbiological bypass graft(s) of the extremities with gangrene, bilateral legs
+- I70.668 Atherosclerosis of nonbiological bypass graft(s) of the extremities with gangrene, other extremity
+- I70.669 Atherosclerosis of nonbiological bypass graft(s) of the extremities with gangrene, unspecified extremity
+- I70.69- (2 codes, each side) Other atherosclerosis of nonbiological bypass graft(s) of the extremities, leg: I70.691/2
+- I70.693 Other atherosclerosis of nonbiological bypass graft(s) of the extremities, bilateral legs

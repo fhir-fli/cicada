@@ -1,0 +1,56 @@
+Chronic cardiovascular disease (ICD-10-CM, part 12 of 13)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+- T82.592A/D/S Other mechanical complication of artificial heart
+- T82.595A/D/S Other mechanical complication of umbrella device
+- T82.599A/D/S Other mechanical complication of unspecified cardiac and vascular devices and implants
+- T82.817A/D/S Embolism due to cardiac prosthetic devices, implants and grafts
+- T82.827A/D/S Fibrosis due to cardiac prosthetic devices, implants and grafts
+- T82.837A/D/S Hemorrhage due to cardiac prosthetic devices, implants and grafts
+- T82.847A/D/S Pain due to cardiac prosthetic devices, implants and grafts
+- T82.855A/D/S Stenosis of coronary artery stent
+- T82.856A/D/S Stenosis of peripheral vascular stent
+
+Tentative no; doubt: the device or graft may or may not be for heart or arterial disease
+- T82.319A/D/S Breakdown (mechanical) of unspecified vascular grafts
+- T82.329A/D/S Displacement of unspecified vascular grafts
+- T82.339A/D/S Leakage of unspecified vascular graft
+- T82.399A/D/S Other mechanical complication of unspecified vascular grafts
+- T82.518A/D/S Breakdown (mechanical) of other cardiac and vascular devices and implants
+- T82.523A/D/S Displacement of balloon (counterpulsation) device
+- T82.528A/D/S Displacement of other cardiac and vascular devices and implants
+- T82.533A/D/S Leakage of balloon (counterpulsation) device
+- T82.538A/D/S Leakage of other cardiac and vascular devices and implants
+- T82.593A/D/S Other mechanical complication of balloon (counterpulsation) device
+- T82.598A/D/S Other mechanical complication of other cardiac and vascular devices and implants
+- T82.818A/D/S Embolism due to vascular prosthetic devices, implants and grafts
+- T82.828A/D/S Fibrosis due to vascular prosthetic devices, implants and grafts
+- T82.838A/D/S Hemorrhage due to vascular prosthetic devices, implants and grafts
+- T82.848A/D/S Pain due to vascular prosthetic devices, implants and grafts
+- T82.858A/D/S Stenosis of other vascular prosthetic devices, implants and grafts
+
+Tentative yes; reason: a heart transplant means chronic heart disease
+- T86.20 Unspecified complication of heart transplant
+- T86.22 Heart transplant failure
+- T86.23 Heart transplant infection
+- T86.290 Cardiac allograft vasculopathy
+- T86.298 Other complications of heart transplant
+- T86.30 Unspecified complication of heart-lung transplant
+- T86.31 Heart-lung transplant rejection
+- T86.32 Heart-lung transplant failure
+- T86.33 Heart-lung transplant infection
+- T86.39 Other complications of heart-lung transplant
+
+Tentative no; reason: a history or status unrelated to heart or arterial disease
+- Z87.75 Personal history of (corrected) congenital malformations of respiratory system
+
+Tentative yes; reason: a pacemaker, defibrillator, valve, coronary or peripheral arterial implant, or assist device means chronic heart or arterial disease
+- Z95.0 Presence of cardiac pacemaker
+- Z95.2 Presence of prosthetic heart valve
+- Z95.3 Presence of xenogenic heart valve
+- Z95.4 Presence of other heart-valve replacement
+- Z95.5 Presence of coronary angioplasty implant and graft
+- Z95.810 Presence of automatic (implantable) cardiac defibrillator
+- Z95.811 Presence of heart assist device

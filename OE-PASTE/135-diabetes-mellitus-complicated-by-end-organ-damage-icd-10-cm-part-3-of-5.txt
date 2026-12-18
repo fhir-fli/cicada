@@ -1,0 +1,35 @@
+Diabetes mellitus complicated by end-organ damage (ICD-10-CM, part 3 of 5)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Diabetes mellitus complicated by end-organ damage" (CDSi observation 265) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: diabetic kidney, eye, nerve or vessel damage is end-organ damage
+- E11.349- (3 codes, each side) Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, eye: E11.3491/2/9
+- E11.3493 Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, bilateral
+- E11.351- (3 codes, each side) Type 2 diabetes mellitus with proliferative diabetic retinopathy with macular edema, eye: E11.3511/2/9
+- E11.3513 Type 2 diabetes mellitus with proliferative diabetic retinopathy with macular edema, bilateral
+- E11.352- (3 codes, each side) Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, eye: E11.3521/2/9
+- E11.3523 Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, bilateral
+- E11.353- (3 codes, each side) Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, eye: E11.3531/2/9
+- E11.3533 Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, bilateral
+- E11.354- (3 codes, each side) Type 2 diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, eye: E11.3541/2/9
+- E11.3543 Type 2 diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, bilateral
+- E11.355- (3 codes, each side) Type 2 diabetes mellitus with stable proliferative diabetic retinopathy, eye: E11.3551/2/9
+- E11.3553 Type 2 diabetes mellitus with stable proliferative diabetic retinopathy, bilateral
+- E11.359- (3 codes, each side) Type 2 diabetes mellitus with proliferative diabetic retinopathy without macular edema, eye: E11.3591/2/9
+- E11.3593 Type 2 diabetes mellitus with proliferative diabetic retinopathy without macular edema, bilateral
+- E11.37X- (3 codes, each side) Type 2 diabetes mellitus with diabetic macular edema, resolved following treatment, eye: E11.37X1/2/9
+- E11.37X3 Type 2 diabetes mellitus with diabetic macular edema, resolved following treatment, bilateral
+- E11.40 Type 2 diabetes mellitus with diabetic neuropathy, unspecified
+- E11.41 Type 2 diabetes mellitus with diabetic mononeuropathy
+- E11.42 Type 2 diabetes mellitus with diabetic polyneuropathy
+- E11.43 Type 2 diabetes mellitus with diabetic autonomic (poly)neuropathy
+- E11.44 Type 2 diabetes mellitus with diabetic amyotrophy
+- E11.49 Type 2 diabetes mellitus with other diabetic neurological complication
+- E11.51 Type 2 diabetes mellitus with diabetic peripheral angiopathy without gangrene
+- E11.52 Type 2 diabetes mellitus with diabetic peripheral angiopathy with gangrene
+- E11.610 Type 2 diabetes mellitus with diabetic neuropathic arthropathy
+- E11.618 Type 2 diabetes mellitus with other diabetic arthropathy
+- E11.621 Type 2 diabetes mellitus with foot ulcer
+- E13.21 Other specified diabetes mellitus with diabetic nephropathy
+- E13.22 Other specified diabetes mellitus with diabetic chronic kidney disease
+- E13.29 Other specified diabetes mellitus with other diabetic kidney complication

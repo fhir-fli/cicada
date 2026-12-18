@@ -1,0 +1,44 @@
+Receives treatment for STD (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Receives treatment for STD" (CDSi observation 039) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a sexually transmitted infection, which is treated
+- A54.40 Gonococcal infection of musculoskeletal system, unspecified
+- A54.82 Gonococcal brain abscess
+- A59.02 Trichomonal prostatitis
+- A59.09 Other urogenital trichomoniasis
+- A59.8 Trichomoniasis of other sites
+- A60.1 Herpesviral infection of perianal skin and rectum
+- A63.8 Other specified predominantly sexually transmitted diseases
+
+Tentative no; reason: not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+- B85.0 Pediculosis due to Pediculus humanus capitis
+- B85.2 Pediculosis, unspecified
+- B97.0 Adenovirus as the cause of diseases classified elsewhere
+- B97.4 Respiratory syncytial virus as the cause of diseases classified elsewhere
+- B97.5 Reovirus as the cause of diseases classified elsewhere
+- B97.6 Parvovirus as the cause of diseases classified elsewhere
+- N34.3 Urethral syndrome, unspecified
+- Z11.0 Encounter for screening for intestinal infectious diseases
+- Z11.1 Encounter for screening for respiratory tuberculosis
+- Z11.2 Encounter for screening for other bacterial diseases
+- Z11.6 Encounter for screening for other protozoal diseases and helminthiases
+- Z11.7 Encounter for testing for latent tuberculosis infection
+- Z11.8 Encounter for screening for other infectious and parasitic diseases
+- Z11.9 Encounter for screening for infectious and parasitic diseases, unspecified
+- Z20.1 Contact with and (suspected) exposure to tuberculosis
+- Z20.3 Contact with and (suspected) exposure to rabies
+- Z20.4 Contact with and (suspected) exposure to rubella
+- Z20.5 Contact with and (suspected) exposure to viral hepatitis
+- Z20.7 Contact with and (suspected) exposure to pediculosis, acariasis and other infestations
+- Z20.9 Contact with and (suspected) exposure to unspecified communicable disease
+- Z23 Encounter for immunization
+
+Tentative yes; reason: includes pubic lice (phthiriasis), sexually transmitted
+- B85.4 Mixed pediculosis and phthiriasis
+
+Tentative no; doubt: other urethritis may be sexually transmitted
+- N34.2 Other urethritis
+
+Tentative no; doubt: exposure to HIV may lead to post-exposure treatment
+- Z20.6 Contact with and (suspected) exposure to human immunodeficiency virus [HIV]

@@ -1,0 +1,54 @@
+Asthma (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Asthma" (CDSi observation 027) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: eosinophilic pneumonia, not asthma
+- J82.81 Chronic eosinophilic pneumonia
+- J82.82 Acute eosinophilic pneumonia
+
+
+========
+
+Intussusception (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Intussusception" (CDSi observation 028) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: another bowel obstruction, not intussusception
+- K56.0 Paralytic ileus
+- K56.2 Volvulus
+- K56.3 Gallstone ileus
+- K56.7 Ileus, unspecified
+
+
+========
+
+Acute gastroenteritis (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Acute gastroenteritis" (CDSi observation 029) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: acute viral gastroenteritis
+- A08.11 Acute gastroenteropathy due to Norwalk agent
+- A08.19 Acute gastroenteropathy due to other small round viruses
+- A08.2 Adenoviral enteritis
+- A08.31 Calicivirus enteritis
+- A08.32 Astrovirus enteritis
+- A08.4 Viral intestinal infection, unspecified
+
+Tentative no; doubt: other intestinal infections are not all acute gastroenteritis
+- A08.8 Other specified intestinal infections
+
+
+========
+
+Acute febrile illness (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Acute febrile illness" (CDSi observation 030) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: a fever from a drug, procedure, vaccine or transfusion; whether it counts as an acute febrile illness for deferring vaccination is uncertain
+- R50.2 Drug induced fever
+- R50.82 Postprocedural fever
+- R50.83 Postvaccination fever
+- R50.84 Febrile nonhemolytic transfusion reaction
+
+Tentative yes; reason: fever with another condition is an acute febrile illness
+- R50.81 Fever presenting with conditions classified elsewhere

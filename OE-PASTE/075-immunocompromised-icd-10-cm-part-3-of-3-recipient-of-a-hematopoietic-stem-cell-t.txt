@@ -1,0 +1,54 @@
+Immunocompromised (ICD-10-CM, part 3 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Immunocompromised" (CDSi observation 003) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: leukemia, which CDSi's guidance names; remission or relapse does not change the answer
+- C95.01 Acute leukemia of unspecified cell type, in remission
+- C95.11 Chronic leukemia of unspecified cell type, in remission
+- C95.91 Leukemia, unspecified, in remission
+
+Tentative no; doubt: a histiocytic or mast cell malignancy; whether it suppresses immunity depends on extent
+- C96.0 Multifocal and multisystemic (disseminated) Langerhans-cell histiocytosis
+- C96.20 Malignant mast cell neoplasm, unspecified
+- C96.21 Aggressive systemic mastocytosis
+- C96.22 Mast cell sarcoma
+- C96.29 Other malignant mast cell neoplasm
+- C96.5 Multifocal and unisystemic Langerhans-cell histiocytosis
+- C96.A Histiocytic sarcoma
+
+Tentative no; reason: unifocal Langerhans-cell histiocytosis is a single lesion
+- C96.6 Unifocal Langerhans-cell histiocytosis
+
+Tentative yes; reason: adenosine deaminase and purine nucleoside phosphorylase deficiencies cause combined immunodeficiency
+- D81.30 Adenosine deaminase deficiency, unspecified
+- D81.32 Adenosine deaminase 2 deficiency
+- D81.39 Other adenosine deaminase deficiency
+- D81.5 Purine nucleoside phosphorylase [PNP] deficiency
+
+Tentative yes; reason: activated PI3K delta syndrome is a combined immunodeficiency
+- D81.82 Activated Phosphoinositide 3-kinase Delta Syndrome [APDS]
+
+Tentative no; doubt: Hermansky-Pudlak syndrome type 2 includes immunodeficiency; other types do not
+- E70.331 Hermansky-Pudlak syndrome
+
+Tentative no; reason: an amino-acid metabolism or albinism disorder with no immune defect
+- E70.338 Other albinism with hematologic abnormality
+- E70.339 Albinism with hematologic abnormality, unspecified
+
+Tentative no; reason: an encounter or aftercare code that says nothing about immune status
+- Z23 Encounter for immunization
+
+Tentative no; doubt: the transplanted organ or tissue is not named, so it may not be a solid organ
+- Z94.9 Transplanted organ and tissue status, unspecified
+
+
+========
+
+Recipient of a hematopoietic stem cell transplant (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Recipient of a hematopoietic stem cell transplant" (CDSi observation 004) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: graft-versus-host disease follows a hematopoietic stem cell transplant
+- D89.810 Acute graft-versus-host disease
+- D89.812 Acute on chronic graft-versus-host disease
+- D89.813 Graft-versus-host disease, unspecified

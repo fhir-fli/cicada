@@ -1,0 +1,53 @@
+Chronic cardiovascular disease (ICD-10-CM, part 1 of 13)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Chronic cardiovascular disease" (CDSi observation 254) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: cardiovascular syphilis is chronic cardiac or aortic disease
+- A52.00 Cardiovascular syphilis, unspecified
+- A52.06 Other syphilitic heart involvement
+- A52.09 Other cardiovascular syphilis
+
+Tentative no; doubt: acute Chagas heart disease may become chronic
+- B57.0 Acute Chagas' disease with heart involvement
+
+Tentative no; reason: Chagas disease without heart involvement
+- B57.1 Acute Chagas' disease without heart involvement
+- B57.5 Chagas' disease (chronic) with other organ involvement
+
+Tentative yes; reason: diabetic peripheral arterial disease with gangrene is peripheral artery disease (OpenEvidence 2026-12-16)
+- E08.52 Diabetes mellitus due to underlying condition with diabetic peripheral angiopathy with gangrene
+- E10.52 Type 1 diabetes mellitus with diabetic peripheral angiopathy with gangrene
+- E11.52 Type 2 diabetes mellitus with diabetic peripheral angiopathy with gangrene
+- E13.51 Other specified diabetes mellitus with diabetic peripheral angiopathy without gangrene
+- E13.52 Other specified diabetes mellitus with diabetic peripheral angiopathy with gangrene
+
+Tentative no; doubt: another circulatory complication of diabetes, arterial or not
+- E08.59 Diabetes mellitus due to underlying condition with other circulatory complications
+- E10.59 Type 1 diabetes mellitus with other circulatory complications
+- E11.59 Type 2 diabetes mellitus with other circulatory complications
+
+Tentative yes; reason: chronic heart, valve, coronary, rhythm or peripheral arterial disease
+- I06.8 Other rheumatic aortic valve diseases
+- I08.1 Rheumatic disorders of both mitral and tricuspid valves
+- I08.2 Rheumatic disorders of both aortic and tricuspid valves
+- I08.3 Combined rheumatic disorders of mitral, aortic and tricuspid valves
+- I08.8 Other rheumatic multiple valve diseases
+- I08.9 Rheumatic multiple valve disease, unspecified
+- I11.0 Hypertensive heart disease with heart failure
+- I13.0 Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease
+- I13.2 Hypertensive heart and chronic kidney disease with heart failure and with stage 5 chronic kidney disease, or end stage renal disease
+- I20.1 Angina pectoris with documented spasm
+- I20.2 Refractory angina pectoris
+- I20.81 Angina pectoris with coronary microvascular dysfunction
+- I23.0 Hemopericardium as current complication following acute myocardial infarction
+- I23.3 Rupture of cardiac wall without hemopericardium as current complication following acute myocardial infarction
+- I23.7 Postinfarction angina
+- I23.8 Other current complications following acute myocardial infarction
+- I24.81 Acute coronary microvascular dysfunction
+- I24.9 Acute ischemic heart disease, unspecified
+- I25.110 Atherosclerotic heart disease of native coronary artery with unstable angina pectoris
+- I25.111 Atherosclerotic heart disease of native coronary artery with angina pectoris with documented spasm
+- I25.112 Atherosclerotic heart disease of native coronary artery with refractory angina pectoris
+- I25.119 Atherosclerotic heart disease of native coronary artery with unspecified angina pectoris
+- I25.6 Silent myocardial ischemia
+- I25.700 Atherosclerosis of coronary artery bypass graft(s), unspecified, with unstable angina pectoris

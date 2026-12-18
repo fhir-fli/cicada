@@ -31,7 +31,13 @@ observation. The rest need a person. Three kinds go on the sheet:
   * codes NLM's map never reaches that a published code list for the
     condition holds (crosswalk/vsac_picks.json, read by vsac_picks.py; added
     2026-12-17 after G71.01 Duchenne was found missing from 285). Claude's
-    proposal comes from the picks file; counted only on a reviewed yes.
+    proposal comes from the picks file; counted only on a reviewed yes;
+  * the final widening (Grey, 2026-12-17): every billable code that is a
+    sibling of, or shares a 3-character category with, a counted code
+    (crosswalk/neighbour_pairs.tsv, written once by neighbour_census.py), with
+    Claude's read of each (crosswalk/neighbour_reads.tsv, neighbour_reads.py).
+    Same-category codes Claude reads as a clear no are written decided no and
+    not asked; the rest go to OpenEvidence. Counted only on a yes.
 Observations in observation_map_policy.json's not_from_a_code list get no NLM
 rows; their hand-typed rows stay on the sheet, marked.
 
@@ -45,6 +51,7 @@ column.
 Usage: write_review_sheet.py <schedule.json> <META dir> <policy.json> <CROSSWALK-REVIEW.tsv>
                              [<VSAC package dir>]
 With the VSAC package, vsac_picks.json beside policy.json adds its rows.
+neighbour_pairs.tsv and neighbour_reads.tsv beside policy.json are always read.
 """
 import csv
 import json
@@ -55,6 +62,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import derive_icd10_observation_rows as derive_icd  # noqa: E402
 import vsac_picks  # noqa: E402
+import neighbour_reads  # noqa: E402
 import umls_snomed  # noqa: E402
 
 # The hand-typed crosswalk was deleted in 97e46867; its last version is read
@@ -173,6 +181,19 @@ def main(schedule_path, meta, policy_path, sheet_path, vsac_dir=None):
         if dead:
             raise SystemExit(f'vsac_picks.json proposal rules that match no listed code: {dead}')
 
+    # The final widening: the frozen neighbour pairs and Claude's read of each.
+    crosswalk = Path(policy_path).resolve().parent
+    neighbours = {}
+    for key, (kind, beside, name, cols) in neighbour_reads.read(
+            crosswalk / 'neighbour_pairs.tsv', crosswalk / 'neighbour_reads.tsv').items():
+        if key in rows or key in wider or key[0] in not_from:
+            continue
+        if key[1] not in cm_codes:
+            raise SystemExit(f'neighbour_pairs.tsv {key}: not an ICD-10-CM code in this release')
+        rows[key] = [key[0], titles.get(key[0], ''), key[1], cm_codes[key[1]], '0', '0', '',
+                     f'{neighbour_reads.WHY}{kind} of {beside})']
+        neighbours[key] = cols
+
     with open(sheet_path, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, delimiter='\t')
         w.writerow(HEADER)
@@ -186,6 +207,8 @@ def main(schedule_path, meta, policy_path, sheet_path, vsac_dir=None):
                 kept = {**kept, 'proposed (Claude)': 'yes', 'why proposed': WHOLE_PROPOSED}
             elif key in from_lists and not kept.get('proposed (Claude)'):
                 kept = {**kept, **vsac_picks.propose(proposals, key, cm_codes[key[1]], from_lists[key])}
+            elif key in neighbours and not kept.get('proposed (Claude)'):
+                kept = {**kept, **neighbours[key]}
             elif key in unmapped and not kept.get('proposed (Claude)'):
                 # Claude's tentative answer for OpenEvidence; not a decision.
                 kept = {**kept, 'proposed (Claude)': 'yes', 'unsure': 'unsure',

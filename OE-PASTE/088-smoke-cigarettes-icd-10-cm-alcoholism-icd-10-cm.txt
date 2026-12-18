@@ -1,0 +1,36 @@
+Smoke cigarettes (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Smoke cigarettes" (CDSi observation 042) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: in remission, so not currently smoking (OpenEvidence ruled remission is not current illicit drug use on 2026-12-14)
+- F17.201 Nicotine dependence, unspecified, in remission
+
+Tentative yes; reason: nicotine dependence with the product unstated, like F17.200 already counted; the complication does not change it
+- F17.203 Nicotine dependence unspecified, with withdrawal
+- F17.208 Nicotine dependence, unspecified, with other nicotine-induced disorders
+- F17.209 Nicotine dependence, unspecified, with unspecified nicotine-induced disorders
+
+Tentative no; reason: not cigarette smoking
+- Z72.3 Lack of physical exercise
+- Z72.4 Inappropriate diet and eating habits
+- Z72.6 Gambling and betting
+- Z72.9 Problem related to lifestyle, unspecified
+
+
+========
+
+Alcoholism (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Alcoholism" (CDSi observation 043) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: a nervous system, muscle or pancreas disease not stated to be alcoholic
+- G31.1 Senile degeneration of brain, not elsewhere classified
+- G31.9 Degenerative disease of nervous system, unspecified
+- G72.0 Drug-induced myopathy
+- G72.2 Myopathy due to other toxic agents
+- G72.3 Periodic paralysis
+- G72.9 Myopathy, unspecified
+- K86.1 Other chronic pancreatitis
+- K86.2 Cyst of pancreas
+- K86.3 Pseudocyst of pancreas
+- K86.9 Disease of pancreas, unspecified

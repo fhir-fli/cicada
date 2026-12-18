@@ -1,0 +1,27 @@
+Diabetes mellitus complicated by retinopathy (ICD-10-CM, part 2 of 3)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Diabetes mellitus complicated by retinopathy" (CDSi observation 264) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative yes; reason: a diabetic retinal complication
+- E13.321- (3 codes, each side) Other specified diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, eye: E13.3211/2/9
+- E13.3213 Other specified diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, bilateral
+- E13.329- (3 codes, each side) Other specified diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, eye: E13.3291/2/9
+- E13.3293 Other specified diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, bilateral
+- E13.331- (3 codes, each side) Other specified diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, eye: E13.3311/2/9
+- E13.3313 Other specified diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, bilateral
+- E13.341- (3 codes, each side) Other specified diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, eye: E13.3411/2/9
+- E13.3413 Other specified diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, bilateral
+- E13.349- (3 codes, each side) Other specified diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, eye: E13.3491/2/9
+- E13.3493 Other specified diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, bilateral
+- E13.351- (3 codes, each side) Other specified diabetes mellitus with proliferative diabetic retinopathy with macular edema, eye: E13.3511/2/9
+- E13.3513 Other specified diabetes mellitus with proliferative diabetic retinopathy with macular edema, bilateral
+- E13.352- (3 codes, each side) Other specified diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, eye: E13.3521/2/9
+- E13.3523 Other specified diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, bilateral
+- E13.353- (3 codes, each side) Other specified diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, eye: E13.3531/2/9
+- E13.3533 Other specified diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, bilateral
+- E13.354- (3 codes, each side) Other specified diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, eye: E13.3541/2/9
+- E13.3543 Other specified diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, bilateral
+- E13.355- (3 codes, each side) Other specified diabetes mellitus with stable proliferative diabetic retinopathy, eye: E13.3551/2/9
+- E13.3553 Other specified diabetes mellitus with stable proliferative diabetic retinopathy, bilateral
+- E13.359- (3 codes, each side) Other specified diabetes mellitus with proliferative diabetic retinopathy without macular edema, eye: E13.3591/2/9
+- E13.3593 Other specified diabetes mellitus with proliferative diabetic retinopathy without macular edema, bilateral

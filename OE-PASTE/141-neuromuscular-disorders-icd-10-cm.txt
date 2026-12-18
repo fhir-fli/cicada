@@ -1,0 +1,64 @@
+Neuromuscular disorders (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "Neuromuscular disorders" (CDSi observation 285) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: a nerve, brain, spine or connective tissue disease, not junction or muscle disease (OpenEvidence 2026-12-16)
+- E74.00 Glycogen storage disease, unspecified
+- E74.01 von Gierke disease
+- G60.1 Refsum's disease
+- G60.3 Idiopathic progressive neuropathy
+- G61.1 Serum neuropathy
+- G61.9 Inflammatory polyneuropathy, unspecified
+- G71.14 Drug induced myotonia
+- G80.1 Spastic diplegic cerebral palsy
+- G80.2 Spastic hemiplegic cerebral palsy
+- G80.3 Athetoid cerebral palsy
+- G80.4 Ataxic cerebral palsy
+- G80.8 Other cerebral palsy
+- G80.9 Cerebral palsy, unspecified
+- M34.81 Systemic sclerosis with lung involvement
+- M34.83 Systemic sclerosis with polyneuropathy
+- M34.89 Other systemic sclerosis
+- M35.00 Sjögren syndrome, unspecified
+- M35.01 Sjögren syndrome with keratoconjunctivitis
+- M35.02 Sjögren syndrome with lung involvement
+- M35.04 Sjögren syndrome with tubulo-interstitial nephropathy
+- M35.05 Sjögren syndrome with inflammatory arthritis
+- M35.06 Sjögren syndrome with peripheral nervous system involvement
+- M35.07 Sjögren syndrome with central nervous system involvement
+- M35.08 Sjögren syndrome with gastrointestinal involvement
+- M35.09 Sjögren syndrome with other organ involvement
+- M35.0A Sjögren syndrome with glomerular disease
+- M35.0B Sjögren syndrome with vasculitis
+- M35.0C Sjögren syndrome with dental involvement
+
+Tentative no; doubt: a glycogen storage disease or spinal muscular atrophy; this condition is chronic junction or muscle disease (OpenEvidence 2026-12-16), and these may or may not count
+- E74.03 Cori disease
+- E74.09 Other glycogen storage disease
+- G12.0 Infantile spinal muscular atrophy, type I [Werdnig-Hoffman]
+
+Tentative yes; reason: a metabolic myopathy or limb girdle muscular dystrophy is chronic muscle disease
+- E74.04 McArdle disease
+- E74.05 Lysosome-associated membrane protein 2 [LAMP2] deficiency
+- G71.036 Limb girdle muscular dystrophy due to fukutin related protein dysfunction
+
+Tentative no; doubt: inflammatory myositis whose muscle involvement the code does not state
+- M33.00 Juvenile dermatomyositis, organ involvement unspecified
+- M33.09 Juvenile dermatomyositis with other organ involvement
+- M33.10 Other dermatomyositis, organ involvement unspecified
+- M33.19 Other dermatomyositis with other organ involvement
+- M33.20 Polymyositis, organ involvement unspecified
+- M33.29 Polymyositis with other organ involvement
+- M33.90 Dermatopolymyositis, unspecified, organ involvement unspecified
+- M33.99 Dermatopolymyositis, unspecified with other organ involvement
+
+Tentative yes; reason: inflammatory myopathy is chronic muscle disease
+- M33.02 Juvenile dermatomyositis with myopathy
+- M33.12 Other dermatomyositis with myopathy
+- M33.22 Polymyositis with myopathy
+- M33.92 Dermatopolymyositis, unspecified with myopathy
+
+Tentative no; reason: dermatomyositis without muscle disease
+- M33.03 Juvenile dermatomyositis without myopathy
+- M33.13 Other dermatomyositis without myopathy
+- M33.93 Dermatopolymyositis, unspecified without myopathy
