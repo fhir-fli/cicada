@@ -5558,6 +5558,15 @@ observationConceptMap = {
     'C44.729': [
       ObservationMapTarget('198', 'wider'),
     ],
+    'C44.791': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C44.792': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C44.799': [
+      ObservationMapTarget('198', 'wider'),
+    ],
     'C44.80': [
       ObservationMapTarget('198', 'wider'),
     ],
@@ -5717,6 +5726,12 @@ observationConceptMap = {
     'C49.9': [
       ObservationMapTarget('198', 'wider'),
     ],
+    'C49.A0': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C49.A1': [
+      ObservationMapTarget('198', 'wider'),
+    ],
     'C49.A2': [
       ObservationMapTarget('198', 'wider'),
     ],
@@ -5804,6 +5819,150 @@ observationConceptMap = {
     'C4A.9': [
       ObservationMapTarget('198', 'wider'),
     ],
+    'C50.011': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.012': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.019': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.021': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.022': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.029': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.111': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.112': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.119': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.121': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.122': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.129': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.211': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.212': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.219': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.221': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.222': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.229': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.311': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.312': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.319': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.321': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.322': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.329': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.411': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.412': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.419': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.421': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.422': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.429': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.511': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.512': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.519': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.521': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.522': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.529': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.611': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.612': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.619': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.621': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.622': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.629': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.811': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.812': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.819': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.821': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.822': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.829': [
+      ObservationMapTarget('198', 'wider'),
+    ],
     'C50.911': [
       ObservationMapTarget('198', 'wider'),
     ],
@@ -5811,6 +5970,15 @@ observationConceptMap = {
       ObservationMapTarget('198', 'wider'),
     ],
     'C50.919': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.921': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.922': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C50.929': [
       ObservationMapTarget('198', 'wider'),
     ],
     'C51.0': [
@@ -5868,6 +6036,9 @@ observationConceptMap = {
       ObservationMapTarget('198', 'wider'),
     ],
     'C56.2': [
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C56.3': [
       ObservationMapTarget('198', 'wider'),
     ],
     'C56.9': [
@@ -6541,6 +6712,7 @@ observationConceptMap = {
     ],
     'C80.0': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
       ObservationMapTarget('156', 'wider'),
     ],
     'C80.1': [
@@ -6554,1089 +6726,1430 @@ observationConceptMap = {
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.01': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.02': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.03': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.04': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.05': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.06': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.07': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.08': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.09': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.0A': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C81.10': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.11': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.12': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.13': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.14': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.15': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.16': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.17': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.18': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.19': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.1A': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C81.20': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.21': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.22': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.23': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.24': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.25': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.26': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.27': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.28': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.29': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.2A': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C81.30': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.31': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.32': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.33': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.34': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.35': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.36': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.37': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.38': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.39': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.3A': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C81.40': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.41': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.42': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.43': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.44': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.45': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.46': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.47': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.48': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.49': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.4A': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C81.70': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.71': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.72': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.73': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.74': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.75': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.76': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.77': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.78': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.79': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.7A': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C81.90': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.91': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.92': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.93': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.94': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.95': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.96': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.97': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.98': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.99': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C81.9A': [
       ObservationMapTarget('180', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C82.00': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.01': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.02': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.03': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.04': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.05': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.06': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.07': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.08': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.09': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.0A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C82.10': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.11': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.12': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.13': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.14': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.15': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.16': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.17': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.18': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.19': [
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C82.1A': [
       ObservationMapTarget('003', 'wider'),
     ],
     'C82.20': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.21': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.22': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.23': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.24': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.25': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.26': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.27': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.28': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C82.29': [
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C82.2A': [
       ObservationMapTarget('003', 'wider'),
     ],
     'C82.30': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.31': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.32': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.33': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.34': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.35': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.36': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.37': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.38': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.39': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.3A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C82.40': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.41': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.42': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.43': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.44': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.45': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.46': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.47': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.48': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.49': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.4A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C82.50': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.51': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.52': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.53': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.54': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.55': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.56': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.57': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.58': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.59': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.5A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C82.60': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.61': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.62': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.63': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.64': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.65': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.66': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.67': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.68': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.69': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.6A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C82.80': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.81': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.82': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.83': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.84': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.85': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.86': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.87': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.88': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.89': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.8A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C82.90': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.91': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.92': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.93': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.94': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.95': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.96': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.97': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.98': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.99': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C82.9A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C83.00': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
       ObservationMapTarget('179', 'wider'),
     ],
     'C83.01': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
       ObservationMapTarget('179', 'wider'),
     ],
     'C83.02': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
       ObservationMapTarget('179', 'wider'),
     ],
     'C83.03': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
       ObservationMapTarget('179', 'wider'),
     ],
     'C83.04': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
       ObservationMapTarget('179', 'wider'),
     ],
     'C83.05': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
       ObservationMapTarget('179', 'wider'),
     ],
     'C83.06': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
       ObservationMapTarget('179', 'wider'),
     ],
     'C83.07': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
       ObservationMapTarget('179', 'wider'),
     ],
     'C83.08': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
       ObservationMapTarget('179', 'wider'),
     ],
     'C83.09': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
       ObservationMapTarget('179', 'wider'),
     ],
     'C83.0A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
       ObservationMapTarget('179', 'wider'),
     ],
     'C83.10': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.11': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.12': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.13': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.14': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.15': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.16': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.17': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.18': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.19': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.1A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C83.30': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.31': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.32': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.33': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.34': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.35': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.36': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.37': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.38': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.390': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C83.398': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C83.3A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C83.50': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.51': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.52': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.53': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.54': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.55': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.56': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.57': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.58': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.59': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.5A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C83.70': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.71': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.72': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.73': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.74': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.75': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.76': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.77': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.78': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.79': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.7A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C83.80': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.81': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.82': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.83': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.84': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.85': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.86': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.87': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.88': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.89': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.8A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C83.90': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.91': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.92': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.93': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.94': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.95': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.96': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.97': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.98': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.99': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C83.9A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C84.00': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.01': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.02': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.03': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.04': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.05': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.06': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.07': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.08': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.09': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.0A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C84.10': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.11': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.12': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.13': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.14': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.15': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.16': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.17': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.18': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.19': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.1A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C84.40': [
       ObservationMapTarget('198', 'wider'),
@@ -7646,388 +8159,488 @@ observationConceptMap = {
     'C84.41': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.42': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.43': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.44': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.45': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.46': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.47': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.48': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.49': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.4A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C84.60': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.61': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.62': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.63': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.64': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.65': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.66': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.67': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.68': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.69': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.6A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C84.70': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.71': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.72': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.73': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.74': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.75': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.76': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.77': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.78': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.79': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.7A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.7B': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C84.90': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.91': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.92': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.93': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.94': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.95': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.96': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.97': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.98': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.99': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.9A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C84.A0': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.A1': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.A2': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.A3': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.A4': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.A5': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.A6': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.A7': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.A8': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.A9': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.AA': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C84.Z0': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.Z1': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.Z2': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.Z3': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.Z4': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.Z5': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.Z6': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.Z7': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.Z8': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.Z9': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C84.ZA': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C85.10': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.11': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.12': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.13': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.14': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.15': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.16': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.17': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.18': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.19': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.1A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C85.20': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.21': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.22': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.23': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.24': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.25': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.26': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.27': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.28': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.29': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.2A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C85.80': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.81': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.82': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.83': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.84': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.85': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.86': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.87': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.88': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.89': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.8A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C85.90': [
       ObservationMapTarget('179', 'wider'),
@@ -8037,10 +8650,12 @@ observationConceptMap = {
     'C85.91': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.92': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.93': [
       ObservationMapTarget('179', 'wider'),
@@ -8050,18 +8665,22 @@ observationConceptMap = {
     'C85.94': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.95': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.96': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.97': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('179', 'wider'),
     ],
     'C85.98': [
       ObservationMapTarget('179', 'wider'),
@@ -8075,6 +8694,7 @@ observationConceptMap = {
     ],
     'C85.9A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C86.00': [
       ObservationMapTarget('198', 'wider'),
@@ -8158,6 +8778,7 @@ observationConceptMap = {
     'C90.01': [
       ObservationMapTarget('181', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C90.02': [
       ObservationMapTarget('181', 'wider'),
@@ -8174,6 +8795,7 @@ observationConceptMap = {
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('181', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C90.12': [
       ObservationMapTarget('178', 'wider'),
@@ -8183,21 +8805,27 @@ observationConceptMap = {
     ],
     'C90.20': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C90.21': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C90.22': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C90.30': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C90.31': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C90.32': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C91.00': [
       ObservationMapTarget('178', 'wider'),
@@ -8207,6 +8835,7 @@ observationConceptMap = {
     'C91.01': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C91.02': [
       ObservationMapTarget('178', 'wider'),
@@ -8216,14 +8845,17 @@ observationConceptMap = {
     'C91.10': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C91.11': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C91.12': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C91.30': [
       ObservationMapTarget('178', 'wider'),
@@ -8233,6 +8865,7 @@ observationConceptMap = {
     'C91.31': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C91.32': [
       ObservationMapTarget('178', 'wider'),
@@ -8242,14 +8875,17 @@ observationConceptMap = {
     'C91.40': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C91.41': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C91.42': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C91.50': [
       ObservationMapTarget('178', 'wider'),
@@ -8259,6 +8895,7 @@ observationConceptMap = {
     'C91.51': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C91.52': [
       ObservationMapTarget('178', 'wider'),
@@ -8273,6 +8910,7 @@ observationConceptMap = {
     'C91.61': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C91.62': [
       ObservationMapTarget('178', 'wider'),
@@ -8287,6 +8925,7 @@ observationConceptMap = {
     'C91.91': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C91.92': [
       ObservationMapTarget('178', 'wider'),
@@ -8295,9 +8934,15 @@ observationConceptMap = {
     ],
     'C91.A0': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('198', 'wider'),
+    ],
+    'C91.A1': [
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C91.A2': [
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C91.Z0': [
       ObservationMapTarget('178', 'wider'),
@@ -8307,6 +8952,7 @@ observationConceptMap = {
     'C91.Z1': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C91.Z2': [
       ObservationMapTarget('178', 'wider'),
@@ -8321,6 +8967,7 @@ observationConceptMap = {
     'C92.01': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C92.02': [
       ObservationMapTarget('178', 'wider'),
@@ -8336,6 +8983,7 @@ observationConceptMap = {
     'C92.11': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C92.12': [
       ObservationMapTarget('178', 'wider'),
@@ -8351,6 +8999,7 @@ observationConceptMap = {
     'C92.21': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C92.22': [
       ObservationMapTarget('178', 'wider'),
@@ -8360,14 +9009,17 @@ observationConceptMap = {
     'C92.30': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C92.31': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C92.32': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C92.40': [
       ObservationMapTarget('178', 'wider'),
@@ -8377,6 +9029,7 @@ observationConceptMap = {
     'C92.41': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C92.42': [
       ObservationMapTarget('178', 'wider'),
@@ -8391,6 +9044,7 @@ observationConceptMap = {
     'C92.51': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C92.52': [
       ObservationMapTarget('178', 'wider'),
@@ -8405,6 +9059,7 @@ observationConceptMap = {
     'C92.61': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C92.62': [
       ObservationMapTarget('178', 'wider'),
@@ -8419,6 +9074,7 @@ observationConceptMap = {
     'C92.91': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C92.92': [
       ObservationMapTarget('178', 'wider'),
@@ -8433,6 +9089,7 @@ observationConceptMap = {
     'C92.A1': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C92.A2': [
       ObservationMapTarget('178', 'wider'),
@@ -8447,6 +9104,7 @@ observationConceptMap = {
     'C92.Z1': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C92.Z2': [
       ObservationMapTarget('178', 'wider'),
@@ -8461,6 +9119,7 @@ observationConceptMap = {
     'C93.01': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C93.02': [
       ObservationMapTarget('178', 'wider'),
@@ -8476,6 +9135,7 @@ observationConceptMap = {
     'C93.11': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C93.12': [
       ObservationMapTarget('178', 'wider'),
@@ -8490,6 +9150,7 @@ observationConceptMap = {
     'C93.31': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C93.32': [
       ObservationMapTarget('178', 'wider'),
@@ -8504,6 +9165,7 @@ observationConceptMap = {
     'C93.91': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C93.92': [
       ObservationMapTarget('178', 'wider'),
@@ -8518,6 +9180,7 @@ observationConceptMap = {
     'C93.Z1': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C93.Z2': [
       ObservationMapTarget('178', 'wider'),
@@ -8527,14 +9190,17 @@ observationConceptMap = {
     'C94.00': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C94.01': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C94.02': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C94.20': [
       ObservationMapTarget('178', 'wider'),
@@ -8544,6 +9210,7 @@ observationConceptMap = {
     'C94.21': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C94.22': [
       ObservationMapTarget('178', 'wider'),
@@ -8558,6 +9225,7 @@ observationConceptMap = {
     'C94.31': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C94.32': [
       ObservationMapTarget('178', 'wider'),
@@ -8592,6 +9260,7 @@ observationConceptMap = {
     'C94.81': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C94.82': [
       ObservationMapTarget('178', 'wider'),
@@ -8606,6 +9275,7 @@ observationConceptMap = {
     'C95.01': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C95.02': [
       ObservationMapTarget('178', 'wider'),
@@ -8620,6 +9290,7 @@ observationConceptMap = {
     'C95.11': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C95.12': [
       ObservationMapTarget('178', 'wider'),
@@ -8634,6 +9305,7 @@ observationConceptMap = {
     'C95.91': [
       ObservationMapTarget('178', 'wider'),
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C95.92': [
       ObservationMapTarget('178', 'wider'),
@@ -8642,22 +9314,31 @@ observationConceptMap = {
     ],
     'C96.0': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C96.20': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C96.21': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C96.22': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C96.29': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C96.4': [
       ObservationMapTarget('198', 'wider'),
       ObservationMapTarget('003', 'wider'),
+    ],
+    'C96.5': [
+      ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('198', 'wider'),
     ],
     'C96.6': [
       ObservationMapTarget('198', 'wider'),
@@ -8668,6 +9349,7 @@ observationConceptMap = {
     ],
     'C96.A': [
       ObservationMapTarget('198', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'C96.Z': [
       ObservationMapTarget('198', 'wider'),
@@ -8805,6 +9487,8 @@ observationConceptMap = {
     ],
     'D57.01': [
       ObservationMapTarget('279', 'wider'),
+      ObservationMapTarget('258', 'wider'),
+      ObservationMapTarget('259', 'wider'),
     ],
     'D57.02': [
       ObservationMapTarget('258', 'wider'),
@@ -8912,71 +9596,85 @@ observationConceptMap = {
       ObservationMapTarget('258', 'wider'),
       ObservationMapTarget('259', 'wider'),
       ObservationMapTarget('279', 'wider'),
+      ObservationMapTarget('205', 'wider'),
     ],
     'D57.431': [
       ObservationMapTarget('258', 'wider'),
       ObservationMapTarget('259', 'wider'),
       ObservationMapTarget('279', 'wider'),
+      ObservationMapTarget('205', 'wider'),
     ],
     'D57.432': [
       ObservationMapTarget('258', 'wider'),
       ObservationMapTarget('259', 'wider'),
       ObservationMapTarget('279', 'wider'),
+      ObservationMapTarget('205', 'wider'),
     ],
     'D57.433': [
       ObservationMapTarget('258', 'wider'),
       ObservationMapTarget('259', 'wider'),
       ObservationMapTarget('279', 'wider'),
+      ObservationMapTarget('205', 'wider'),
     ],
     'D57.434': [
       ObservationMapTarget('258', 'wider'),
       ObservationMapTarget('259', 'wider'),
       ObservationMapTarget('279', 'wider'),
+      ObservationMapTarget('205', 'wider'),
     ],
     'D57.438': [
       ObservationMapTarget('258', 'wider'),
       ObservationMapTarget('259', 'wider'),
       ObservationMapTarget('279', 'wider'),
+      ObservationMapTarget('205', 'wider'),
     ],
     'D57.439': [
       ObservationMapTarget('258', 'wider'),
       ObservationMapTarget('259', 'wider'),
       ObservationMapTarget('279', 'wider'),
+      ObservationMapTarget('205', 'wider'),
     ],
     'D57.44': [
       ObservationMapTarget('258', 'wider'),
       ObservationMapTarget('259', 'wider'),
       ObservationMapTarget('279', 'wider'),
+      ObservationMapTarget('205', 'wider'),
     ],
     'D57.451': [
       ObservationMapTarget('258', 'wider'),
       ObservationMapTarget('259', 'wider'),
       ObservationMapTarget('279', 'wider'),
+      ObservationMapTarget('205', 'wider'),
     ],
     'D57.452': [
       ObservationMapTarget('258', 'wider'),
       ObservationMapTarget('259', 'wider'),
       ObservationMapTarget('279', 'wider'),
+      ObservationMapTarget('205', 'wider'),
     ],
     'D57.453': [
       ObservationMapTarget('258', 'wider'),
       ObservationMapTarget('259', 'wider'),
       ObservationMapTarget('279', 'wider'),
+      ObservationMapTarget('205', 'wider'),
     ],
     'D57.454': [
       ObservationMapTarget('258', 'wider'),
       ObservationMapTarget('259', 'wider'),
       ObservationMapTarget('279', 'wider'),
+      ObservationMapTarget('205', 'wider'),
     ],
     'D57.458': [
       ObservationMapTarget('258', 'wider'),
       ObservationMapTarget('259', 'wider'),
       ObservationMapTarget('279', 'wider'),
+      ObservationMapTarget('205', 'wider'),
     ],
     'D57.459': [
       ObservationMapTarget('258', 'wider'),
       ObservationMapTarget('259', 'wider'),
       ObservationMapTarget('279', 'wider'),
+      ObservationMapTarget('205', 'wider'),
     ],
     'D57.80': [
       ObservationMapTarget('258', 'wider'),
@@ -9204,10 +9902,17 @@ observationConceptMap = {
     ],
     'D81.30': [
       ObservationMapTarget('147', 'wider'),
+      ObservationMapTarget('003', 'wider'),
     ],
     'D81.31': [
       ObservationMapTarget('013', 'wider'),
       ObservationMapTarget('147', 'wider'),
+      ObservationMapTarget('003', 'wider'),
+    ],
+    'D81.32': [
+      ObservationMapTarget('003', 'wider'),
+    ],
+    'D81.39': [
       ObservationMapTarget('003', 'wider'),
     ],
     'D81.4': [
@@ -9215,6 +9920,7 @@ observationConceptMap = {
       ObservationMapTarget('003', 'wider'),
     ],
     'D81.5': [
+      ObservationMapTarget('003', 'wider'),
       ObservationMapTarget('013', 'wider'),
     ],
     'D81.6': [
@@ -9224,6 +9930,9 @@ observationConceptMap = {
     'D81.7': [
       ObservationMapTarget('003', 'wider'),
       ObservationMapTarget('148', 'wider'),
+    ],
+    'D81.82': [
+      ObservationMapTarget('003', 'wider'),
     ],
     'D81.89': [
       ObservationMapTarget('003', 'wider'),
@@ -9309,6 +10018,7 @@ observationConceptMap = {
     'D89.810': [
       ObservationMapTarget('269', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('004', 'wider'),
     ],
     'D89.811': [
       ObservationMapTarget('004', 'wider'),
@@ -9318,10 +10028,12 @@ observationConceptMap = {
     'D89.812': [
       ObservationMapTarget('269', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('004', 'wider'),
     ],
     'D89.813': [
       ObservationMapTarget('269', 'wider'),
       ObservationMapTarget('003', 'wider'),
+      ObservationMapTarget('004', 'wider'),
     ],
     'D89.82': [
       ObservationMapTarget('003', 'wider'),
@@ -9341,10 +10053,12 @@ observationConceptMap = {
     'E08.21': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('161', 'wider'),
+      ObservationMapTarget('256', 'wider'),
     ],
     'E08.22': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('161', 'wider'),
+      ObservationMapTarget('256', 'wider'),
     ],
     'E08.29': [
       ObservationMapTarget('014', 'wider'),
@@ -9858,284 +10572,367 @@ observationConceptMap = {
     ],
     'E10.10': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.11': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.21': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('256', 'wider'),
       ObservationMapTarget('161', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.22': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('066', 'wider'),
       ObservationMapTarget('161', 'wider'),
       ObservationMapTarget('256', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.29': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('256', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.311': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.319': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3211': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3212': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3213': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3219': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3291': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3292': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3293': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3299': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3311': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3312': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3313': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3319': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3391': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3392': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3393': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3399': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3411': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3412': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3413': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3419': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3491': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3492': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3493': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3499': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3511': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3512': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3513': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3519': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3521': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3522': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3523': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3529': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3531': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3532': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3533': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3539': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3541': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3542': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3543': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3549': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3551': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3552': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3553': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3559': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3591': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3592': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3593': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.3599': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('264', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.36': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.37X1': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.37X2': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.37X3': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.37X9': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.39': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.40': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('263', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.41': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('263', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.42': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('263', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.43': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('263', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.44': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('263', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.49': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.51': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('254', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.52': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.59': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.610': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('263', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.618': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.620': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.621': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.622': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.628': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.630': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.638': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.641': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.649': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.65': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.69': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('265', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.8': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'E10.9': [
       ObservationMapTarget('014', 'wider'),
@@ -10753,6 +11550,7 @@ observationConceptMap = {
     ],
     'E66.2': [
       ObservationMapTarget('204', 'wider'),
+      ObservationMapTarget('257', 'wider'),
     ],
     'E66.811': [
       ObservationMapTarget('204', 'wider'),
@@ -10776,11 +11574,17 @@ observationConceptMap = {
     'E70.331': [
       ObservationMapTarget('258', 'wider'),
     ],
+    'E70.338': [
+      ObservationMapTarget('003', 'wider'),
+    ],
     'E70.339': [
       ObservationMapTarget('258', 'wider'),
     ],
     'E71.548': [
       ObservationMapTarget('076', 'wider'),
+    ],
+    'E74.02': [
+      ObservationMapTarget('285', 'wider'),
     ],
     'E75.4': [
       ObservationMapTarget('202', 'wider'),
@@ -10829,6 +11633,69 @@ observationConceptMap = {
       ObservationMapTarget('202', 'wider'),
       ObservationMapTarget('206', 'wider'),
     ],
+    'F01.52': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.53': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.54': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.A0': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.A11': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.A18': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.A2': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.A3': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.A4': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.B0': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.B11': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.B18': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.B2': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.B3': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.B4': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.C0': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.C11': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.C18': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.C2': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.C3': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F01.C4': [
+      ObservationMapTarget('202', 'wider'),
+    ],
     'F02.80': [
       ObservationMapTarget('202', 'wider'),
     ],
@@ -10847,6 +11714,60 @@ observationConceptMap = {
     'F02.84': [
       ObservationMapTarget('202', 'wider'),
     ],
+    'F02.A0': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.A11': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.A18': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.A2': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.A3': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.A4': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.B0': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.B11': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.B18': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.B2': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.B3': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.B4': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.C0': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.C11': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.C18': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.C2': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.C3': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F02.C4': [
+      ObservationMapTarget('202', 'wider'),
+    ],
     'F03.90': [
       ObservationMapTarget('202', 'wider'),
     ],
@@ -10854,6 +11775,15 @@ observationConceptMap = {
       ObservationMapTarget('202', 'wider'),
     ],
     'F03.918': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F03.92': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F03.93': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F03.94': [
       ObservationMapTarget('202', 'wider'),
     ],
     'F03.A0': [
@@ -10892,118 +11822,184 @@ observationConceptMap = {
     'F03.B4': [
       ObservationMapTarget('202', 'wider'),
     ],
+    'F03.C0': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F03.C11': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F03.C18': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F03.C2': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F03.C3': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F03.C4': [
+      ObservationMapTarget('202', 'wider'),
+    ],
+    'F06.0': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F06.2': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F06.30': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F06.34': [
+      ObservationMapTarget('208', 'wider'),
+    ],
     'F10.10': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.120': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.121': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.129': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.130': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.131': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.132': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.139': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.14': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.150': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.151': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.159': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.180': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.181': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.182': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.188': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.19': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.20': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.21': [
       ObservationMapTarget('043', 'wider'),
     ],
     'F10.220': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.221': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.229': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.230': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.231': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.232': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.239': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.24': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.250': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.251': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.259': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.26': [
       ObservationMapTarget('043', 'wider'),
       ObservationMapTarget('202', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.27': [
       ObservationMapTarget('202', 'wider'),
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.280': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.281': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.282': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.288': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.29': [
       ObservationMapTarget('043', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F10.930': [
       ObservationMapTarget('043', 'wider'),
@@ -11039,159 +12035,211 @@ observationConceptMap = {
     ],
     'F11.10': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.120': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.121': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.122': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.129': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.13': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.14': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.150': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.151': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.159': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.181': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.182': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.188': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.19': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.20': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.220': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.221': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.222': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.229': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.23': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.24': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.250': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.251': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.259': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.281': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.282': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.288': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F11.29': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.10': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.120': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.121': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.122': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.129': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.13': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.150': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.151': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.159': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.180': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.188': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.19': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.20': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.220': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.221': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.222': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.229': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.23': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.250': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.251': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.259': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.280': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.288': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.29': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F12.90': [
       ObservationMapTarget('040', 'wider'),
@@ -11231,204 +12279,270 @@ observationConceptMap = {
     ],
     'F13.10': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.120': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.121': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.129': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.130': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.131': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.132': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.139': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.14': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.150': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.151': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.159': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.180': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.181': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.182': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.188': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.19': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.20': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.220': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.221': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.229': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.230': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.231': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.232': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.239': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.24': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.250': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.251': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.259': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.26': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.27': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.280': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.281': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.282': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.288': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.29': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F13.97': [
       ObservationMapTarget('202', 'wider'),
     ],
     'F14.10': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.120': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.121': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.122': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.129': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.13': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.14': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.150': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.151': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.159': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.180': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.181': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.182': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.188': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.19': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.20': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.220': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.221': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.222': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.229': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.23': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.24': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.250': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.251': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.259': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.280': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.281': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.282': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.288': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.29': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F14.90': [
       ObservationMapTarget('040', 'wider'),
@@ -11477,93 +12591,198 @@ observationConceptMap = {
     ],
     'F15.10': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F15.120': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F15.121': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F15.122': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F15.129': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F15.13': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F15.14': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F15.150': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.151': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.159': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.180': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.181': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.182': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.188': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.19': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.20': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.220': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.221': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.222': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.229': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.23': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.24': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.250': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.251': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.259': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.280': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.281': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.282': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.288': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F15.29': [
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.10': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F16.120': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F16.121': [
+      ObservationMapTarget('207', 'wider'),
+    ],
+    'F16.122': [
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.129': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.14': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.150': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.151': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.159': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.180': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.183': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.188': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.19': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.20': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.220': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.221': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.229': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.24': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.250': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.251': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.259': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.280': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.283': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.288': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.29': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F16.90': [
       ObservationMapTarget('040', 'wider'),
@@ -11618,75 +12837,99 @@ observationConceptMap = {
     ],
     'F18.10': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.120': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.121': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.129': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.14': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.150': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.151': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.159': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.17': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.180': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.188': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.19': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.20': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.220': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.221': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.229': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.24': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.250': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.251': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.259': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.27': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.280': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.288': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.29': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F18.90': [
       ObservationMapTarget('040', 'wider'),
@@ -11731,60 +12974,79 @@ observationConceptMap = {
     ],
     'F19.120': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.121': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.122': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.129': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.130': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.131': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.132': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.139': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.14': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.150': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.151': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.159': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.16': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.17': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.180': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.181': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.182': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.188': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.19': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.20': [
       ObservationMapTarget('040', 'wider'),
@@ -11792,60 +13054,79 @@ observationConceptMap = {
     ],
     'F19.220': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.221': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.222': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.229': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.230': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.231': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.232': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.239': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.24': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.250': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.251': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.259': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.26': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.27': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.280': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.281': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.282': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.288': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.29': [
       ObservationMapTarget('040', 'wider'),
+      ObservationMapTarget('207', 'wider'),
     ],
     'F19.90': [
       ObservationMapTarget('040', 'wider'),
@@ -11855,6 +13136,228 @@ observationConceptMap = {
     ],
     'F19.99': [
       ObservationMapTarget('040', 'wider'),
+    ],
+    'F20.0': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F20.1': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F20.2': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F20.3': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F20.5': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F20.81': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F20.89': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F20.9': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F21': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F22': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F23': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F24': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F25.0': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F25.1': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F25.8': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F25.9': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F29': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F30.10': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F30.11': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F30.12': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F30.13': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F30.2': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F30.3': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F30.4': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F30.8': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F30.9': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.0': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.10': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.11': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.12': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.13': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.2': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.30': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.31': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.32': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.4': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.5': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.60': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.61': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.62': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.63': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.64': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.70': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.71': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.72': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.73': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.74': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.75': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.76': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.77': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.78': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.81': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.89': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F31.9': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F32.0': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F32.1': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F32.2': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F32.3': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F32.4': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F32.5': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F32.9': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F33.0': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F33.1': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F33.2': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F33.3': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F33.40': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F33.41': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F33.42': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F33.8': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F33.9': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F34.0': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F34.1': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F34.9': [
+      ObservationMapTarget('208', 'wider'),
+    ],
+    'F39': [
+      ObservationMapTarget('208', 'wider'),
     ],
     'F64.0': [
       ObservationMapTarget('075', 'wider'),
@@ -11889,14 +13392,43 @@ observationConceptMap = {
     'G11.9': [
       ObservationMapTarget('076', 'wider'),
     ],
+    'G12.1': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G12.20': [
+      ObservationMapTarget('285', 'wider'),
+    ],
     'G12.21': [
       ObservationMapTarget('260', 'wider'),
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G12.22': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G12.23': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G12.24': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G12.25': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G12.29': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G12.8': [
+      ObservationMapTarget('285', 'wider'),
     ],
     'G12.9': [
       ObservationMapTarget('076', 'wider'),
+      ObservationMapTarget('285', 'wider'),
     ],
     'G13.0': [
       ObservationMapTarget('198', 'wider'),
+    ],
+    'G14': [
+      ObservationMapTarget('285', 'wider'),
     ],
     'G21.4': [
       ObservationMapTarget('206', 'wider'),
@@ -12063,42 +13595,54 @@ observationConceptMap = {
     ],
     'G71.01': [
       ObservationMapTarget('260', 'wider'),
+      ObservationMapTarget('285', 'wider'),
     ],
     'G71.02': [
       ObservationMapTarget('260', 'wider'),
+      ObservationMapTarget('285', 'wider'),
     ],
     'G71.031': [
       ObservationMapTarget('260', 'wider'),
+      ObservationMapTarget('285', 'wider'),
     ],
     'G71.032': [
       ObservationMapTarget('260', 'wider'),
+      ObservationMapTarget('285', 'wider'),
     ],
     'G71.033': [
       ObservationMapTarget('260', 'wider'),
+      ObservationMapTarget('285', 'wider'),
     ],
     'G71.0340': [
       ObservationMapTarget('260', 'wider'),
+      ObservationMapTarget('285', 'wider'),
     ],
     'G71.0341': [
       ObservationMapTarget('260', 'wider'),
+      ObservationMapTarget('285', 'wider'),
     ],
     'G71.0342': [
       ObservationMapTarget('260', 'wider'),
+      ObservationMapTarget('285', 'wider'),
     ],
     'G71.0349': [
       ObservationMapTarget('260', 'wider'),
+      ObservationMapTarget('285', 'wider'),
     ],
     'G71.035': [
       ObservationMapTarget('260', 'wider'),
+      ObservationMapTarget('285', 'wider'),
     ],
     'G71.036': [
       ObservationMapTarget('260', 'wider'),
     ],
     'G71.038': [
       ObservationMapTarget('260', 'wider'),
+      ObservationMapTarget('285', 'wider'),
     ],
     'G71.039': [
       ObservationMapTarget('260', 'wider'),
+      ObservationMapTarget('285', 'wider'),
     ],
     'G71.09': [
       ObservationMapTarget('076', 'wider'),
@@ -12108,13 +13652,31 @@ observationConceptMap = {
     'G71.11': [
       ObservationMapTarget('285', 'wider'),
     ],
+    'G71.12': [
+      ObservationMapTarget('285', 'wider'),
+    ],
     'G71.13': [
       ObservationMapTarget('285', 'wider'),
     ],
     'G71.19': [
       ObservationMapTarget('285', 'wider'),
     ],
+    'G71.20': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G71.21': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G71.220': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G71.228': [
+      ObservationMapTarget('285', 'wider'),
+    ],
     'G71.29': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G71.3': [
       ObservationMapTarget('285', 'wider'),
     ],
     'G71.8': [
@@ -12129,6 +13691,15 @@ observationConceptMap = {
     'G72.3': [
       ObservationMapTarget('285', 'wider'),
     ],
+    'G72.41': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G72.49': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G72.9': [
+      ObservationMapTarget('285', 'wider'),
+    ],
     'G73.1': [
       ObservationMapTarget('285', 'wider'),
     ],
@@ -12136,6 +13707,24 @@ observationConceptMap = {
       ObservationMapTarget('285', 'wider'),
     ],
     'G73.7': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G80.0': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G82.50': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G82.51': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G82.52': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G82.53': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'G82.54': [
       ObservationMapTarget('285', 'wider'),
     ],
     'G93.40': [
@@ -12585,42 +14174,52 @@ observationConceptMap = {
     'I25.750': [
       ObservationMapTarget('016', 'wider'),
       ObservationMapTarget('157', 'wider'),
+      ObservationMapTarget('269', 'wider'),
     ],
     'I25.751': [
       ObservationMapTarget('016', 'wider'),
       ObservationMapTarget('157', 'wider'),
+      ObservationMapTarget('269', 'wider'),
     ],
     'I25.752': [
       ObservationMapTarget('016', 'wider'),
       ObservationMapTarget('157', 'wider'),
+      ObservationMapTarget('269', 'wider'),
     ],
     'I25.758': [
       ObservationMapTarget('016', 'wider'),
       ObservationMapTarget('157', 'wider'),
+      ObservationMapTarget('269', 'wider'),
     ],
     'I25.759': [
       ObservationMapTarget('016', 'wider'),
       ObservationMapTarget('157', 'wider'),
+      ObservationMapTarget('269', 'wider'),
     ],
     'I25.760': [
       ObservationMapTarget('016', 'wider'),
       ObservationMapTarget('157', 'wider'),
+      ObservationMapTarget('269', 'wider'),
     ],
     'I25.761': [
       ObservationMapTarget('016', 'wider'),
       ObservationMapTarget('157', 'wider'),
+      ObservationMapTarget('269', 'wider'),
     ],
     'I25.762': [
       ObservationMapTarget('016', 'wider'),
       ObservationMapTarget('157', 'wider'),
+      ObservationMapTarget('269', 'wider'),
     ],
     'I25.768': [
       ObservationMapTarget('016', 'wider'),
       ObservationMapTarget('157', 'wider'),
+      ObservationMapTarget('269', 'wider'),
     ],
     'I25.769': [
       ObservationMapTarget('016', 'wider'),
       ObservationMapTarget('157', 'wider'),
+      ObservationMapTarget('269', 'wider'),
     ],
     'I25.790': [
       ObservationMapTarget('016', 'wider'),
@@ -12644,10 +14243,12 @@ observationConceptMap = {
     'I25.811': [
       ObservationMapTarget('016', 'wider'),
       ObservationMapTarget('157', 'wider'),
+      ObservationMapTarget('269', 'wider'),
     ],
     'I25.812': [
       ObservationMapTarget('016', 'wider'),
       ObservationMapTarget('157', 'wider'),
+      ObservationMapTarget('269', 'wider'),
     ],
     'I25.82': [
       ObservationMapTarget('016', 'wider'),
@@ -13826,6 +15427,126 @@ observationConceptMap = {
     'I69.198': [
       ObservationMapTarget('206', 'wider'),
     ],
+    'I69.20': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.210': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.211': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.212': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.213': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.214': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.215': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.218': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.219': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.220': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.221': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.222': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.223': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.228': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.231': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.232': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.233': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.234': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.239': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.241': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.242': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.243': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.244': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.249': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.251': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.252': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.253': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.254': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.259': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.261': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.262': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.263': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.264': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.265': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.269': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.290': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.291': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.292': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.293': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.298': [
+      ObservationMapTarget('206', 'wider'),
+    ],
     'I69.30': [
       ObservationMapTarget('206', 'wider'),
     ],
@@ -13946,6 +15667,33 @@ observationConceptMap = {
     'I69.398': [
       ObservationMapTarget('206', 'wider'),
     ],
+    'I69.80': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.810': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.811': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.812': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.813': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.814': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.815': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.818': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.819': [
+      ObservationMapTarget('206', 'wider'),
+    ],
     'I69.820': [
       ObservationMapTarget('206', 'wider'),
     ],
@@ -14004,6 +15752,24 @@ observationConceptMap = {
       ObservationMapTarget('206', 'wider'),
     ],
     'I69.859': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.861': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.862': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.863': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.864': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.865': [
+      ObservationMapTarget('206', 'wider'),
+    ],
+    'I69.869': [
       ObservationMapTarget('206', 'wider'),
     ],
     'I69.890': [
@@ -14603,14 +16369,20 @@ observationConceptMap = {
     'I97.820': [
       ObservationMapTarget('206', 'wider'),
     ],
+    'I97.821': [
+      ObservationMapTarget('206', 'wider'),
+    ],
     'J41.0': [
       ObservationMapTarget('017', 'wider'),
+      ObservationMapTarget('214', 'wider'),
     ],
     'J41.1': [
       ObservationMapTarget('017', 'wider'),
+      ObservationMapTarget('214', 'wider'),
     ],
     'J41.8': [
       ObservationMapTarget('017', 'wider'),
+      ObservationMapTarget('214', 'wider'),
     ],
     'J42': [
       ObservationMapTarget('017', 'wider'),
@@ -14654,6 +16426,7 @@ observationConceptMap = {
     ],
     'J44.89': [
       ObservationMapTarget('017', 'wider'),
+      ObservationMapTarget('214', 'wider'),
     ],
     'J44.9': [
       ObservationMapTarget('017', 'wider'),
@@ -14687,6 +16460,7 @@ observationConceptMap = {
     ],
     'J45.42': [
       ObservationMapTarget('027', 'wider'),
+      ObservationMapTarget('253', 'wider'),
     ],
     'J45.50': [
       ObservationMapTarget('027', 'wider'),
@@ -14698,6 +16472,7 @@ observationConceptMap = {
     ],
     'J45.52': [
       ObservationMapTarget('027', 'wider'),
+      ObservationMapTarget('253', 'wider'),
     ],
     'J45.901': [
       ObservationMapTarget('027', 'wider'),
@@ -14833,6 +16608,9 @@ observationConceptMap = {
     'J84.03': [
       ObservationMapTarget('199', 'wider'),
     ],
+    'J84.09': [
+      ObservationMapTarget('199', 'wider'),
+    ],
     'J84.10': [
       ObservationMapTarget('017', 'wider'),
       ObservationMapTarget('199', 'wider'),
@@ -14875,6 +16653,9 @@ observationConceptMap = {
     'J84.81': [
       ObservationMapTarget('199', 'wider'),
     ],
+    'J84.82': [
+      ObservationMapTarget('199', 'wider'),
+    ],
     'J84.83': [
       ObservationMapTarget('017', 'wider'),
       ObservationMapTarget('199', 'wider'),
@@ -14883,6 +16664,9 @@ observationConceptMap = {
       ObservationMapTarget('199', 'wider'),
     ],
     'J84.842': [
+      ObservationMapTarget('199', 'wider'),
+    ],
+    'J84.843': [
       ObservationMapTarget('199', 'wider'),
     ],
     'J84.848': [
@@ -15075,13 +16859,50 @@ observationConceptMap = {
     'M32.15': [
       ObservationMapTarget('161', 'wider'),
     ],
+    'M33.01': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'M33.11': [
+      ObservationMapTarget('285', 'wider'),
+    ],
     'M33.21': [
       ObservationMapTarget('199', 'wider'),
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'M33.91': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'M34.82': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'M35.03': [
+      ObservationMapTarget('285', 'wider'),
     ],
     'M35.04': [
       ObservationMapTarget('161', 'wider'),
     ],
     'M41.40': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'M41.41': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'M41.42': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'M41.43': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'M41.44': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'M41.45': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'M41.46': [
+      ObservationMapTarget('285', 'wider'),
+    ],
+    'M41.47': [
       ObservationMapTarget('285', 'wider'),
     ],
     'N03.0': [
@@ -15952,24 +17773,30 @@ observationConceptMap = {
     'O24.011': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('007', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'O24.012': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('007', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'O24.013': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('007', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'O24.019': [
       ObservationMapTarget('014', 'wider'),
       ObservationMapTarget('007', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'O24.02': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'O24.03': [
       ObservationMapTarget('014', 'wider'),
+      ObservationMapTarget('266', 'wider'),
     ],
     'O24.111': [
       ObservationMapTarget('007', 'wider'),
@@ -22219,6 +24046,7 @@ observationConceptMap = {
     'Z48.22': [
       ObservationMapTarget('003', 'wider'),
       ObservationMapTarget('157', 'wider'),
+      ObservationMapTarget('269', 'wider'),
     ],
     'Z48.23': [
       ObservationMapTarget('003', 'wider'),
@@ -22258,6 +24086,36 @@ observationConceptMap = {
     ],
     'Z59.02': [
       ObservationMapTarget('121', 'wider'),
+    ],
+    'Z68.30': [
+      ObservationMapTarget('204', 'wider'),
+    ],
+    'Z68.31': [
+      ObservationMapTarget('204', 'wider'),
+    ],
+    'Z68.32': [
+      ObservationMapTarget('204', 'wider'),
+    ],
+    'Z68.33': [
+      ObservationMapTarget('204', 'wider'),
+    ],
+    'Z68.34': [
+      ObservationMapTarget('204', 'wider'),
+    ],
+    'Z68.35': [
+      ObservationMapTarget('204', 'wider'),
+    ],
+    'Z68.36': [
+      ObservationMapTarget('204', 'wider'),
+    ],
+    'Z68.37': [
+      ObservationMapTarget('204', 'wider'),
+    ],
+    'Z68.38': [
+      ObservationMapTarget('204', 'wider'),
+    ],
+    'Z68.39': [
+      ObservationMapTarget('204', 'wider'),
     ],
     'Z68.41': [
       ObservationMapTarget('204', 'wider'),

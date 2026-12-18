@@ -394,6 +394,21 @@ test cases send CDSi observation codes directly and never reach this path**;
   illicit drug use: abuse and dependence yes, remission no, F11.9- F13.9- F19.9- "use,
   unspecified" no (can be prescribed use), cannabis and inhalants yes. 043 alcoholism: F10.9-
   yes only for withdrawal, psychosis, amnestic disorder and dementia.
+  Pastes 041-050 (591 rows, 70 no; `oe_answers/paste-041-050-lymphoma-cancer-ild-dementia-thal-cvd-icd.tsv`)
+  and 051-060 (422 rows, 47 no; `oe_answers/paste-051-060-cvd-substance-use-mental-health-icd.tsv`):
+  every tentative answer held except F06.1 catatonia, not 208 (judgment call: neither a mood
+  nor a schizophrenia-spectrum disorder by itself). 208 is mood (F30-F39) and schizophrenia
+  spectrum (F20-F29) plus F06.0/F06.2/F06.3-; anxiety, phobia, stress and adjustment
+  disorders (F40-F43, incl. F41.8, F43.21, F43.23) are no. 207 is every F1x.1- and F1x.2-
+  code. HbS/beta-thalassemia (D57.4-) is 205. O99.4- is not 206.
+  Pastes 061-075 except 066 (524 rows, 206 no; `oe_answers/paste-061-075-mental-lung-diabetes-neuro-immuno-icd.tsv`):
+  208 excludes F43-F98 (personality, developmental, ADHD, tic disorders). 214 COPD adds J41.-
+  chronic bronchitis and J44.89, not J47 bronchiectasis; 215 emphysema is J43 only. 253 needs
+  moderate or severe persistent asthma in the title. 256: E08.21/E08.22 yes, E08.29 no. 257:
+  E66.2 yes, pediatric Z68.54 no. 266: every E10 and O24.0- code. 285 and 260: G61.0
+  Guillain-Barre (acute), G72.1, G72.2, G72.81, G72.89 no. 262 frailty: R41.81 no. 003 now
+  counts plasmacytoma (C90.2-, C90.3-, an inference), every C96 except C96.6 unifocal LCH, and
+  E70.338; C80.1, B54, B97.3- and Z94.5/6/7/9 no.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,
