@@ -379,6 +379,21 @@ test cases send CDSi observation codes directly and never reach this path**;
   corrected read reaches the sheet; only OpenEvidence's own answer to a row is kept over it. After this, new codes come only from the
   yearly ICD-10-CM update (FY2027 adds 190 billable codes not in UMLS 2025AB) and from
   CDSi releases that add conditions.
+- OpenEvidence 2026-12-18, pastes 001-020 of the final round (2,393 rows, 92 no;
+  `oe_answers/paste-001-020-immunocompromised-pregnant-icd.tsv`). 003 immunocompromised now
+  also counts MDS (D46.22, D46.9, D46.Z), D47.1, PTLD D47.Z1, constitutional aplastic anemia
+  D61.09, chemotherapy cytopenias D61.810 and D70.1, D70.0, cyclic neutropenia D70.4, HLH
+  D76.1, graft-versus-host disease D89.810-813, ALPS D89.82, and T86.89-, T86.9- and Z94.89
+  (T86.89- includes pancreas). D84.1 complement deficiency is not 003. 007 pregnant: every
+  antepartum chapter-15 code is yes; labor, delivery and puerperal codes (O42.0-, O42.1-,
+  O61-O75, O86.04, O90.3) and O36.4XX0 (death of the only fetus) are no. 011: Z96.20
+  unspecified otological implant is not a cochlear implant.
+  Pastes 021-040 except 028 (607 rows, 155 no; `oe_answers/paste-021-040-liver-heart-drugs-kidney-icd.tsv`):
+  016 adds I27.89; 027 adds J45.990 exercise-induced bronchospasm; 032 dialysis is N18.6 only
+  (not N18.5, I12.0, I13.x); 114 ESRD adds I13.2 (ACIP's group includes predialysis). 040
+  illicit drug use: abuse and dependence yes, remission no, F11.9- F13.9- F19.9- "use,
+  unspecified" no (can be prescribed use), cannabis and inhalants yes. 043 alcoholism: F10.9-
+  yes only for withdrawal, psychosis, amnestic disorder and dementia.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,
