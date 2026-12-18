@@ -1,34 +1,3 @@
-Progressive neurologic disorder (ICD-10-CM, part 3 of 3)
-
-CDC's immunization decision-support logic (CDSi) has a patient condition "Progressive neurologic disorder" (CDSi observation 076) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
-
-Tentative yes; reason: a muscular dystrophy, which progresses (G71.09 already counts)
-- G71.036 Limb girdle muscular dystrophy due to fukutin related protein dysfunction
-- G71.038 Other limb girdle muscular dystrophy
-- G71.039 Limb girdle muscular dystrophy, unspecified
-- G71.11 Myotonic muscular dystrophy
-
-Tentative no; doubt: a congenital myopathy or muscle disorder; most do not progress
-- G71.20 Congenital myopathy, unspecified
-- G71.21 Nemaline myopathy
-- G71.220 X-linked myotubular myopathy
-- G71.228 Other centronuclear myopathy
-- G71.29 Other congenital myopathy
-- G71.8 Other primary disorders of muscles
-- G71.9 Primary disorder of muscle, unspecified
-
-Tentative no; doubt: metabolic encephalopathy is usually acute, but counts until shown static (OpenEvidence 2026-10-20 on G93.40 and G93.49)
-- G93.41 Metabolic encephalopathy
-
-Tentative yes; reason: a leukoencephalopathy or developmental and epileptic encephalopathy that progresses
-- G93.42 Megalencephalic leukoencephalopathy with subcortical cysts
-- G93.43 Leukoencephalopathy with calcifications and cysts
-- G93.44 Adult-onset leukodystrophy with axonal spheroids
-- G93.45 Developmental and epileptic encephalopathy
-
-
-========
-
 Allergic reaction to egg protein (ICD-10-CM)
 
 CDC's immunization decision-support logic (CDSi) has a patient condition "Allergic reaction to egg protein" (CDSi observation 101) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
@@ -58,3 +27,24 @@ CDC's immunization decision-support logic (CDSi) has a patient condition "Allerg
 
 Tentative no; reason: an allergy to something other than latex, or not an allergy
 - Z91.048 Other nonmedicinal substance allergy status
+
+
+========
+
+End stage renal disease (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "End stage renal disease" (CDSi observation 114) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: chronic kidney disease short of end stage, or another device dependence
+- I12.9 Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease
+- I13.10 Hypertensive heart and chronic kidney disease without heart failure, with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease
+- N18.1 Chronic kidney disease, stage 1
+- N18.2 Chronic kidney disease, stage 2 (mild)
+- N18.4 Chronic kidney disease, stage 4 (severe)
+- N18.9 Chronic kidney disease, unspecified
+- Z99.0 Dependence on aspirator
+- Z99.3 Dependence on wheelchair
+
+Tentative yes; reason: adequacy testing for dialysis means the patient is on dialysis
+- Z49.31 Encounter for adequacy testing for hemodialysis
+- Z49.32 Encounter for adequacy testing for peritoneal dialysis

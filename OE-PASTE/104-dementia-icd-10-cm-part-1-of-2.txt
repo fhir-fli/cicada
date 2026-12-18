@@ -28,8 +28,10 @@ Tentative no; doubt: a neurodegenerative storage disorder that can cause dementi
 - E75.11 Mucolipidosis IV
 - E75.19 Other gangliosidosis
 - E75.23 Krabbe disease
+- E75.240 Niemann-Pick disease type A
 - E75.242 Niemann-Pick disease type C
 - E75.243 Niemann-Pick disease type D
+- E75.244 Niemann-Pick disease type A/B
 - E75.248 Other Niemann-Pick disease
 - E75.249 Niemann-Pick disease, unspecified
 - E75.25 Metachromatic leukodystrophy
@@ -37,7 +39,7 @@ Tentative no; doubt: a neurodegenerative storage disorder that can cause dementi
 - E75.27 Pelizaeus-Merzbacher disease
 - E75.28 Canavan disease
 
-Tentative no; reason: a lipid storage disorder without brain degeneration, or of unstated type
+Tentative no; reason: a lipid storage disorder without brain degeneration (Niemann-Pick type B is visceral), or of unstated type
 - E75.3 Sphingolipidosis, unspecified
 - E75.5 Other lipid storage disorders
 - E75.6 Lipid storage disorder, unspecified

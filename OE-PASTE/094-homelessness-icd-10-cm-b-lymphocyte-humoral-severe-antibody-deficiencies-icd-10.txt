@@ -1,24 +1,3 @@
-End stage renal disease (ICD-10-CM)
-
-CDC's immunization decision-support logic (CDSi) has a patient condition "End stage renal disease" (CDSi observation 114) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
-
-Tentative no; reason: chronic kidney disease short of end stage, or another device dependence
-- I12.9 Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease
-- I13.10 Hypertensive heart and chronic kidney disease without heart failure, with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease
-- N18.1 Chronic kidney disease, stage 1
-- N18.2 Chronic kidney disease, stage 2 (mild)
-- N18.4 Chronic kidney disease, stage 4 (severe)
-- N18.9 Chronic kidney disease, unspecified
-- Z99.0 Dependence on aspirator
-- Z99.3 Dependence on wheelchair
-
-Tentative yes; reason: adequacy testing for dialysis means the patient is on dialysis
-- Z49.31 Encounter for adequacy testing for hemodialysis
-- Z49.32 Encounter for adequacy testing for peritoneal dialysis
-
-
-========
-
 Homelessness (ICD-10-CM)
 
 CDC's immunization decision-support logic (CDSi) has a patient condition "Homelessness" (CDSi observation 121) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
@@ -48,3 +27,24 @@ Tentative no; reason: a selective or transient antibody deficiency, which is les
 Tentative yes; reason: hyper-IgM syndrome or common variable immunodeficiency is a severe antibody deficiency
 - D80.5 Immunodeficiency with increased immunoglobulin M [IgM]
 - D83.8 Other common variable immunodeficiencies
+
+
+========
+
+B-lymphocyte [humoral] - Less severe antibody deficiencies (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "B-lymphocyte [humoral] - Less severe antibody deficiencies" (CDSi observation 146) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; reason: hereditary hypogammaglobulinemia or hyper-IgM syndrome is a severe antibody deficiency
+- D80.0 Hereditary hypogammaglobulinemia
+- D80.5 Immunodeficiency with increased immunoglobulin M [IgM]
+
+Tentative no; doubt: an antibody deficiency whose severity the code does not give
+- D80.1 Nonfamilial hypogammaglobulinemia
+- D80.7 Transient hypogammaglobulinemia of infancy
+- D80.8 Other immunodeficiencies with predominantly antibody defects
+- D80.9 Immunodeficiency with predominantly antibody defects, unspecified
+
+Tentative yes; reason: a selective IgM or specific antibody deficiency is a less severe antibody deficiency
+- D80.4 Selective deficiency of immunoglobulin M [IgM]
+- D80.6 Antibody deficiency with near-normal immunoglobulins or with hyperimmunoglobulinemia

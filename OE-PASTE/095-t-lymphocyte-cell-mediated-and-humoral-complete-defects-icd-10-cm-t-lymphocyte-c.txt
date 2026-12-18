@@ -1,3 +1,13 @@
+T-lymphocyte [cell-mediated and humoral] - Complete defects (ICD-10-CM)
+
+CDC's immunization decision-support logic (CDSi) has a patient condition "T-lymphocyte [cell-mediated and humoral] - Complete defects" (CDSi observation 147) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
+
+Tentative no; doubt: purine nucleoside phosphorylase deficiency can be a complete or partial T-cell defect
+- D81.5 Purine nucleoside phosphorylase [PNP] deficiency
+
+
+========
+
 T-lymphocyte [cell-mediated and humoral] - Partial defects (ICD-10-CM)
 
 CDC's immunization decision-support logic (CDSi) has a patient condition "T-lymphocyte [cell-mediated and humoral] - Partial defects" (CDSi observation 148) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
@@ -16,6 +26,11 @@ Tentative no; reason: severe combined immunodeficiency (a complete defect), a me
 - Q93.82 Williams syndrome
 - Q93.88 Other microdeletions
 - Q93.89 Other deletions from the autosomes
+
+Tentative no; doubt: adenosine deaminase deficiency without severe combined immunodeficiency may be a partial T-cell defect
+- D81.30 Adenosine deaminase deficiency, unspecified
+- D81.32 Adenosine deaminase 2 deficiency
+- D81.39 Other adenosine deaminase deficiency
 
 Tentative no; doubt: a combined or syndromic immunodeficiency that may be a partial T-cell defect
 - D81.4 Nezelof's syndrome
@@ -39,13 +54,3 @@ CDC's immunization decision-support logic (CDSi) has a patient condition "Persis
 
 Tentative no; reason: an immunodeficiency that is not of complement
 - D84.0 Lymphocyte function antigen-1 [LFA-1] defect
-
-
-========
-
-Generalized malignant neoplasm (ICD-10-CM)
-
-CDC's immunization decision-support logic (CDSi) has a patient condition "Generalized malignant neoplasm" (CDSi observation 156) that changes vaccine recommendations. A clinic system has only the ICD-10-CM code on the problem list. For each code below, does a patient carrying that code meet this condition for the purpose of the ACIP recommendations that use it? Answer yes or no for every code, with the reason and a source. The codes are grouped under a tentative answer and its reason (or the doubt).
-
-Tentative no; reason: a cancer in a transplanted organ is not by itself generalized
-- C80.2 Malignant neoplasm associated with transplanted organ

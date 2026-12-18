@@ -19,6 +19,9 @@ Tentative no; reason: not stated to follow chemotherapy, or a poisoning or overd
 Tentative no; doubt: drug-induced agranulocytosis is often from chemotherapy, but the code does not name the drug
 - D70.2 Other drug-induced agranulocytosis
 
+Tentative yes; reason: underdosing of an antineoplastic or immunosuppressive drug means the patient is prescribed one (OpenEvidence ruled the adverse-effect code T45.1X5A yes)
+- T45.1X6A/D/S Underdosing of antineoplastic and immunosuppressive drugs
+
 
 ========
 

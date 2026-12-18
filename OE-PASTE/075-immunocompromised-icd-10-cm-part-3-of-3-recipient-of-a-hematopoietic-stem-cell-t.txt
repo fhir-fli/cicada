@@ -38,6 +38,13 @@ Tentative no; reason: an amino-acid metabolism or albinism disorder with no immu
 Tentative no; reason: an encounter or aftercare code that says nothing about immune status
 - Z23 Encounter for immunization
 
+Tentative no; reason: skin and cornea grafts are not solid organs
+- Z94.5 Skin transplant status
+- Z94.7 Corneal transplant status
+
+Tentative no; reason: bone grafts are not solid organs
+- Z94.6 Bone transplant status
+
 Tentative no; doubt: the transplanted organ or tissue is not named, so it may not be a solid organ
 - Z94.9 Transplanted organ and tissue status, unspecified
 

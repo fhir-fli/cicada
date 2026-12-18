@@ -1,6 +1,6 @@
 observation	codes	names	read	decided by	why
-003	T86.82 T86.84 Z94.5 Z94.7	 	no	OpenEvidence 2026-10-21 transplant ruling: skin, bone and cornea grafts are no transplant condition	skin and cornea grafts are not solid organs
-003	Z94.6		no	OpenEvidence 2026-10-21 transplant ruling: skin, bone and cornea grafts are no transplant condition	bone grafts are not solid organs
+003	T86.82 T86.84 Z94.5 Z94.7		no		skin and cornea grafts are not solid organs
+003	Z94.6		no		bone grafts are not solid organs
 003	Z94.9		unsure		the transplanted organ or tissue is not named, so it may not be a solid organ
 003	C80.0		yes		disseminated malignancy is generalized malignancy, which CDSi's guidance names
 003	C80.1		unsure		a malignant neoplasm of unstated site may or may not be generalized
@@ -19,12 +19,13 @@ observation	codes	names	read	decided by	why
 003	Z23 Z48		no		an encounter or aftercare code that says nothing about immune status
 004	D89.810 D89.812 D89.813		yes		graft-versus-host disease follows a hematopoietic stem cell transplant
 004	D89		no		an immune disorder that does not imply a stem cell transplant
-004	T86.1 T86.2 T86.3 T86.4 T86.81 T86.85 Z94.0 Z94.1 Z94.2 Z94.3 Z94.4 Z94.82 Z94.83		no	OpenEvidence 2026-10-21 transplant ruling: named solid organ is 157 and 269, not 004	a solid organ transplant, not a stem cell transplant
-004	T86.82 T86.83 T86.84 Z94.5 Z94.6 Z94.7		no	OpenEvidence 2026-10-21 transplant ruling: skin, bone and cornea grafts are no transplant condition	a skin, bone or cornea graft
-004	T86.89 T86.9 Z94.89 Z94.9		no	OpenEvidence 2026-10-21 transplant ruling: unspecified or other tissue is 269 only	the transplanted tissue is not named as stem cells
+004	T86.1 T86.2 T86.3 T86.4 T86.81 T86.85 Z94.0 Z94.1 Z94.2 Z94.3 Z94.4 Z94.82 Z94.83		no	OpenEvidence 2026-10-21 transplant ruling (every billable T86 and Z94 code): named solid organ is 157 and 269, not 004, applied by Claude to this code	a solid organ transplant, not a stem cell transplant
+004	T86.82 T86.83 T86.84 Z94.5 Z94.6 Z94.7		no	OpenEvidence 2026-10-21 transplant ruling (every billable T86 and Z94 code): skin, bone and cornea grafts are no transplant condition, applied by Claude to this code	a skin, bone or cornea graft
+004	T86.89 T86.9 Z94.89 Z94.9		no	OpenEvidence 2026-10-21 transplant ruling (every billable T86 and Z94 code): unspecified or other tissue is 269 only, applied by Claude to this code	the transplanted tissue is not named as stem cells
 005	B17 B18 B19		no		a hepatitis virus other than C, or viral hepatitis of unstated type
 007	Z32.2		unsure		childbirth classes are usually taken while pregnant, but the code does not say so
-007		childbirth|puerperium|lactation|delivery|during labor|postpartum	no	OpenEvidence 2026-12-14: childbirth or puerperium codes are not Pregnant	the code is about childbirth, the puerperium or lactation, after the pregnancy
+007		childbirth|puerperium	no	OpenEvidence 2026-12-14 ruling (codes for childbirth or the puerperium are not Pregnant), applied by Claude to this code	the code is about childbirth or the puerperium, after the pregnancy
+007		lactation|delivery|during labor|postpartum	no		the code is about labor, delivery, lactation or the time after delivery, not a current pregnancy
 007	O00		yes		an ectopic pregnancy is a current pregnancy
 007	O71 O92		no		obstetric trauma or a lactation disorder, at or after delivery
 007	Z03 Z32 Z33		no		an encounter that does not establish a current pregnancy
@@ -134,6 +135,7 @@ observation	codes	names	read	decided by	why
 076	G93.42 G93.43 G93.44 G93.45		yes		a leukoencephalopathy or developmental and epileptic encephalopathy that progresses
 076	G93		no		a brain disorder that is acute, static or not neurologic disease
 076	P91		no		a static or acute neonatal brain injury (OpenEvidence 2026-10-20: P91.819, usually hypoxic-ischemic, does not count)
+080	T80.62		unsure		a serum reaction due to vaccination; a delayed immune-complex reaction may not be a severe allergy
 080	T80		no		a reaction to transfusion, infusion or serum; this condition is a severe allergy to a vaccine component (OpenEvidence 2026-10-19)
 101	T78.080 T78.081		yes		anaphylaxis to egg
 101	T78.12 T78.00		unsure		an adverse reaction to egg that may be intolerance rather than allergy, or anaphylaxis to an unnamed food (OpenEvidence 2026-12-13: intolerance with a non-allergic manifestation does not count)
@@ -153,16 +155,18 @@ observation	codes	names	read	decided by	why
 147	D81		no		a metabolic disorder, not a T-cell defect
 148	D81.82		yes		activated PI3K delta syndrome is a partial combined defect
 148	D81.4 D81.5 D81.89 D81.9 D82.3 D82.4 D82.8 D82.9		unsure		a combined or syndromic immunodeficiency that may be a partial T-cell defect
+148	D81.30 D81.32 D81.39		unsure		adenosine deaminase deficiency without severe combined immunodeficiency may be a partial T-cell defect
 148	D81 G11 Q93		no		severe combined immunodeficiency (a complete defect), a metabolic disorder, or a chromosome disorder or ataxia without a T-cell defect
 151	D84		no		an immunodeficiency that is not of complement
 156	C80.2		no		a cancer in a transplanted organ is not by itself generalized
-157	T86.82 T86.83 T86.84		no	OpenEvidence 2026-10-21 transplant ruling: skin, bone and cornea grafts are no transplant condition	a skin, bone or cornea graft is not a solid organ
-157	T86.9		no	OpenEvidence 2026-10-21 transplant ruling: unspecified or other tissue is 269 only	the transplanted organ is not named
+157	T86.82 T86.83 T86.84		no	OpenEvidence 2026-10-21 transplant ruling (every billable T86 and Z94 code): skin, bone and cornea grafts are no transplant condition, applied by Claude to this code	a skin, bone or cornea graft is not a solid organ
+157	T86.9		no	OpenEvidence 2026-10-21 transplant ruling (every billable T86 and Z94 code): unspecified or other tissue is 269 only, applied by Claude to this code	the transplanted organ is not named
 157	Z48.21 Z48.23 Z48.24 Z48.280 Z48.288		yes		aftercare after a named solid organ transplant
 157	Z48.298		unsure		aftercare after an organ transplant whose organ is not named
 157	I25 Z48		no		heart disease of the native heart, or aftercare not after a solid organ transplant
 158	Z79.60 Z79.62 Z79.63 Z79.64 Z79.69		yes		long-term use of an immunosuppressant or cytotoxic drug is immunosuppressive therapy
 158	Z79.61		unsure		an immunomodulator may or may not suppress immunity
+158	T45.1X6		yes		underdosing of an antineoplastic or immunosuppressive drug means the patient is prescribed one (OpenEvidence ruled the adverse-effect code T45.1X5A yes)
 158	D84 T45 Z79		no		an immunodeficiency not due to drugs, a poisoning or overdose event, or a drug that does not suppress immunity
 159	Z51		no		treatment other than radiation
 160	D73.5 Q89.09		unsure		splenic infarction or a congenital spleen malformation can leave the spleen non-functioning
@@ -175,6 +179,7 @@ observation	codes	names	read	decided by	why
 161	D63 E08 E09 E10 E11 E13 M32 M35 N13 N15 N26 O10 Q61 Z94 Z99		no		not chronic kidney disease: diabetes without kidney involvement, lupus or Sjögren without kidney involvement, obstruction, reflux, an abscess, a simple cyst, another organ's transplant (OpenEvidence ruled vesicoureteral reflux without nephropathy no in the code-list round)
 168	D64		no		an anemia not stated to be from chemotherapy
 168	D70.2		unsure		drug-induced agranulocytosis is often from chemotherapy, but the code does not name the drug
+168	T45.1X6		yes		underdosing of an antineoplastic or immunosuppressive drug means the patient is prescribed one (OpenEvidence ruled the adverse-effect code T45.1X5A yes)
 168	D70 K12 T45 Z51		no		not stated to follow chemotherapy, or a poisoning or overdose event rather than treatment
 169	T76.51 T76.52 Z04.41 Z04.42		yes		suspected sexual exploitation, or an examination after alleged rape (suspected sexual abuse, T76.2-, and Z04.81 already count)
 169	Z91.414 Z91.419 Z91.42		unsure		a history of abuse or exploitation that may have been sexual
@@ -195,7 +200,7 @@ observation	codes	names	read	decided by	why
 201	I27.82 I27.89		unsure		chronic pulmonary embolism or another pulmonary heart disease may or may not cause pulmonary hypertension
 202	F13.26 F13.27 F13.96 F18.17 F18.27 F19.16 F19.17 F19.26 F19.27 F19.96		yes		substance-induced persisting dementia or amnestic disorder is a major neurocognitive disorder (OpenEvidence ruled F10.26, F10.96 and F10.97 yes on 2026-12-17)
 202	F10 F13 F18 F19		no		substance use without a persisting dementia or amnestic disorder (OpenEvidence 2026-12-17)
-202	E75.21 E75.22 E75.240 E75.241 E75.244 E75.3 E75.5 E75.6		no		a lipid storage disorder without brain degeneration, or of unstated type
+202	E75.21 E75.22 E75.241 E75.3 E75.5 E75.6		no		a lipid storage disorder without brain degeneration (Niemann-Pick type B is visceral), or of unstated type
 202	E75		unsure		a neurodegenerative storage disorder that can cause dementia, often in childhood
 202	G31.85		yes		corticobasal degeneration usually causes dementia
 202	G31.84		no		mild cognitive impairment is not dementia
@@ -278,7 +283,7 @@ observation	codes	names	read	decided by	why
 266		insulin controlled	yes		insulin-controlled diabetes
 266		type 2|Unspecified pre-existing|Other pre-existing	unsure		pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
 266	O24 Z79		no		diet- or drug-controlled gestational diabetes, or another drug
-269	T86.82 T86.84		no	OpenEvidence 2026-10-21 transplant ruling: skin, bone and cornea grafts are no transplant condition	a skin or cornea graft
+269	T86.82 T86.84		no	OpenEvidence 2026-10-21 transplant ruling (every billable T86 and Z94 code): skin, bone and cornea grafts are no transplant condition, applied by Claude to this code	a skin or cornea graft
 269	Z48.21 Z48.23 Z48.24 Z48.28 Z48.29		yes		aftercare after an organ or bone marrow transplant (OpenEvidence 2026-10-21: every organ, stem cell and unspecified transplant is a transplant)
 269	D89 I25 Y83 Z48		no		an immune or heart disorder not from a transplant, another surgery, or aftercare not after a transplant
 273	D80.7		unsure		transient hypogammaglobulinemia of infancy is an immunoglobulin deficiency that resolves
@@ -289,8 +294,9 @@ observation	codes	names	read	decided by	why
 281	P07.0		unsure		extremely low birth weight usually but not always means birth before 32 weeks
 281	P07		no		birth weight from 1000 grams, or birth at 32 weeks or later
 285	E74.04 E74.05 G71.036		yes		a metabolic myopathy or limb girdle muscular dystrophy is chronic muscle disease
-285	E74.03 E74.09 G12.0		unsure		a glycogen storage disease or spinal muscular atrophy; this condition is chronic junction or muscle disease (OpenEvidence 2026-12-16), and these may or may not count
+285	E74.03 E74.09 G12.0		unsure		a glycogen storage disease or spinal muscular atrophy that may or may not weaken muscles
 285	M33	without myopathy	no		dermatomyositis without muscle disease
 285	M33	myopathy	yes		inflammatory myopathy is chronic muscle disease
 285	M33		unsure		inflammatory myositis whose muscle involvement the code does not state
-285	E74 G60 G61 G71 G80 G82 M34 M35 M41		no		a nerve, brain, spine or connective tissue disease, not junction or muscle disease (OpenEvidence 2026-12-16)
+285	G60 G61.81 G61.82 G61.89 G61.9 G71.14		unsure		a chronic neuropathy or a myotonia; OpenEvidence counted hereditary motor and sensory neuropathy (G60.0) under this condition
+285	E74 G60 G61 G71 G80 G82 M34 M35 M41		no		a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease

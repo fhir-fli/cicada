@@ -28,6 +28,10 @@ import csv
 import re
 
 CLAUDE_NO = 'Claude alone, clear no, not asked (final review scope, Grey 2026-12-17)'
+# Every 'decided by' in the reads file ends so: an earlier OpenEvidence ruling
+# Claude applied to a code OpenEvidence did not see. A row's own OpenEvidence
+# answer never ends so, which is how the sheet writer tells them apart.
+APPLIED = ', applied by Claude to this code'
 # The sheet's "why it is here" for these rows; the census kind follows it.
 WHY = 'not in the SNOMED CT map or a code list; final-scope neighbour ('
 
@@ -40,6 +44,8 @@ def _rules(reads_path):
         codes, names = r['codes'].split(), r['names'].strip()
         if not codes and not names:
             raise SystemExit(f'neighbour_reads.tsv: a rule needs codes or names: {r}')
+        if r['decided by'].strip() and not r['decided by'].strip().endswith(APPLIED):
+            raise SystemExit(f'neighbour_reads.tsv: decided by must end {APPLIED!r}: {r}')
         rules.append({**r, 'codes': tuple(codes), 'names': names, 'decided by': r['decided by'].strip()})
     return rules
 

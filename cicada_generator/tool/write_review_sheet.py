@@ -207,8 +207,14 @@ def main(schedule_path, meta, policy_path, sheet_path, vsac_dir=None):
                 kept = {**kept, 'proposed (Claude)': 'yes', 'why proposed': WHOLE_PROPOSED}
             elif key in from_lists and not kept.get('proposed (Claude)'):
                 kept = {**kept, **vsac_picks.propose(proposals, key, cm_codes[key[1]], from_lists[key])}
-            elif key in neighbours and not kept.get('proposed (Claude)'):
-                kept = {**kept, **neighbours[key]}
+            elif key in neighbours:
+                # The reads file is the source of Claude's read, so a corrected
+                # read reaches the sheet on the next rebuild (review
+                # 2026-12-17). Only an answer OpenEvidence gave to the row
+                # itself is kept over it.
+                own = kept.get('decided by', '')
+                if not (own.startswith('OpenEvidence') and not own.endswith(neighbour_reads.APPLIED)):
+                    kept = dict(neighbours[key])
             elif key in unmapped and not kept.get('proposed (Claude)'):
                 # Claude's tentative answer for OpenEvidence; not a decision.
                 kept = {**kept, 'proposed (Claude)': 'yes', 'unsure': 'unsure',

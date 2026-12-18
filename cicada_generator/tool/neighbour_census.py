@@ -3,11 +3,12 @@
 
 WHY. Every earlier round found more ICD-10-CM codes that mean a CDSi condition
 next to codes already counted. On 2026-12-17 Grey asked for one final, fixed
-scope. OpenEvidence's answers to that date measured where the yeses are:
+scope. OpenEvidence's answers to that date measured where the yeses are
+(neighbour_yield.py on the sheet at commit cf260063):
 
-  sibling of a counted code (same code one character shorter)   95% yes (3,926 of 4,119)
+  sibling of a counted code (same code one character shorter)   95% yes (3,906 of 4,093)
   same 3-character category only                                 30% yes (141 of 476)
-  neither                                                         3% yes (185 of 7,206)
+  neither                                                         3% yes (205 of 7,232)
 
 So the scope is every billable code that is a sibling of, or shares a
 3-character category with, a code counted for the same observation, and
@@ -34,6 +35,14 @@ COLUMNS = ['observation', 'observation title', 'icd10cm', 'icd10cm name', 'kind'
 
 
 def parent(code):
+    """The code one character shorter; a 3-character category has no parent.
+
+    Until 2026-12-17 a 3-character code's parent was its first two characters,
+    so 18 pairs in neighbour_pairs.tsv (B54 beside B59, ...) are labelled
+    siblings across categories. They are asked like any sibling.
+    """
+    if len(code) <= 3:
+        return None
     return code[:-1].rstrip('.')
 
 
