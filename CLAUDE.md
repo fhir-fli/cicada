@@ -472,6 +472,11 @@ test cases send CDSi observation codes directly and never reach this path**;
   71 asked in one paste (`write_oe_code_questions.py --max-chars`); 13 same-category clear no
   (BMI under 20, C. difficile history, gender-transition history, intestinal-failure liver disease
   under the heart observations). Retired I42.0, I42.8, I49.8, D69.1 keep counting (older charts).
+  OpenEvidence 2026-12-19 answered the 71 (66 yes, 5 no; `oe_answers/fy2027-paste-001-icd.tsv`):
+  every tentative answer held except F64.A gender identity disorder in remission, not 075 (its
+  inclusion term covers desistance), and I49.89, not 016 or 254 (I49.8's reason moved to I49.81
+  Brugada; the rest resembles premature beats). Ectopic pregnancy without an intrauterine one is
+  007 while it lasts. I49.82 bigeminy no. Retired I49.8 on older charts keeps counting (OE agreed).
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,

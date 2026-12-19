@@ -26529,6 +26529,30 @@
      ]
     },
     {
+     "code": "C78.31",
+     "display": "Secondary malignant neoplasm of larynx",
+     "target": [
+      {
+       "code": "198",
+       "display": "Cancer",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a secondary malignant neoplasm is cancer, like C78.30, C78.39 and C79.8-)"
+      }
+     ]
+    },
+    {
+     "code": "C78.32",
+     "display": "Secondary malignant neoplasm of pharynx",
+     "target": [
+      {
+       "code": "198",
+       "display": "Cancer",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a secondary malignant neoplasm is cancer, like C78.30, C78.39 and C79.8-)"
+      }
+     ]
+    },
+    {
      "code": "C78.39",
      "display": "Secondary malignant neoplasm of other respiratory organs",
      "target": [
@@ -26873,6 +26897,18 @@
        "display": "Cancer",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 97 of 110 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-14: tentative answer held; malignant neoplasm)"
+      }
+     ]
+    },
+    {
+     "code": "C79.83",
+     "display": "Secondary malignant neoplasm of oral cavity",
+     "target": [
+      {
+       "code": "198",
+       "display": "Cancer",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a secondary malignant neoplasm is cancer, like C78.30, C78.39 and C79.8-)"
       }
      ]
     },
@@ -42383,6 +42419,30 @@
        "display": "Chronic hematologic disorders",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 51 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: persistent primary blood or marrow disorder (Red Book: chronic is 3 months or more))"
+      }
+     ]
+    },
+    {
+     "code": "D69.11",
+     "display": "Glanzmann thrombasthenia",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: Glanzmann thrombasthenia is an inherited lifelong platelet function disorder)"
+      }
+     ]
+    },
+    {
+     "code": "D69.19",
+     "display": "Other qualitative platelet defects",
+     "target": [
+      {
+       "code": "258",
+       "display": "Chronic hematologic disorders",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: the residual of D69.1 (qualitative platelet defects), which was counted; may hold acquired defects (doubtful))"
       }
      ]
     },
@@ -66675,6 +66735,60 @@
      ]
     },
     {
+     "code": "I42.00",
+     "display": "Dilated cardiomyopathy, unspecified",
+     "target": [
+      {
+       "code": "016",
+       "display": "Chronic heart disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 split of I42.0 and I42.8, both counted: dilated, arrhythmogenic and other cardiomyopathy)"
+      },
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 split of I42.0 and I42.8, both counted: cardiomyopathy)"
+      }
+     ]
+    },
+    {
+     "code": "I42.01",
+     "display": "Familial-genetic dilated cardiomyopathy",
+     "target": [
+      {
+       "code": "016",
+       "display": "Chronic heart disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 split of I42.0 and I42.8, both counted: dilated, arrhythmogenic and other cardiomyopathy)"
+      },
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 split of I42.0 and I42.8, both counted: cardiomyopathy)"
+      }
+     ]
+    },
+    {
+     "code": "I42.09",
+     "display": "Other dilated cardiomyopathy",
+     "target": [
+      {
+       "code": "016",
+       "display": "Chronic heart disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 split of I42.0 and I42.8, both counted: dilated, arrhythmogenic and other cardiomyopathy)"
+      },
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 split of I42.0 and I42.8, both counted: cardiomyopathy)"
+      }
+     ]
+    },
+    {
      "code": "I42.1",
      "display": "Obstructive hypertrophic cardiomyopathy",
      "target": [
@@ -66815,6 +66929,42 @@
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 7 of 28 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; cardiomyopathy)"
+      }
+     ]
+    },
+    {
+     "code": "I42.81",
+     "display": "Arrhythmogenic cardiomyopathy",
+     "target": [
+      {
+       "code": "016",
+       "display": "Chronic heart disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 split of I42.0 and I42.8, both counted: dilated, arrhythmogenic and other cardiomyopathy)"
+      },
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 split of I42.0 and I42.8, both counted: cardiomyopathy)"
+      }
+     ]
+    },
+    {
+     "code": "I42.89",
+     "display": "Other cardiomyopathies not elsewhere classified",
+     "target": [
+      {
+       "code": "016",
+       "display": "Chronic heart disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 split of I42.0 and I42.8, both counted: dilated, arrhythmogenic and other cardiomyopathy)"
+      },
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 split of I42.0 and I42.8, both counted: cardiomyopathy)"
       }
      ]
     },
@@ -67113,6 +67263,24 @@
      ]
     },
     {
+     "code": "I47.22",
+     "display": "Catecholaminergic polymorphic ventricular tachycardia [CPVT]",
+     "target": [
+      {
+       "code": "016",
+       "display": "Chronic heart disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: catecholaminergic polymorphic VT is an inherited ventricular arrhythmia, like I47.20 and I47.29)"
+      },
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: catecholaminergic polymorphic VT is an inherited ventricular arrhythmia, like I47.20 and I47.29)"
+      }
+     ]
+    },
+    {
      "code": "I47.29",
      "display": "Other ventricular tachycardia",
      "target": [
@@ -67349,6 +67517,24 @@
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 30 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; arrhythmia)"
+      }
+     ]
+    },
+    {
+     "code": "I49.81",
+     "display": "Brugada syndrome",
+     "target": [
+      {
+       "code": "016",
+       "display": "Chronic heart disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: Brugada syndrome is an inherited cardiac channelopathy; I49.8 was counted (structurally normal heart, so doubtful))"
+      },
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: Brugada syndrome is an inherited cardiac channelopathy; I49.8 was counted (structurally normal heart, so doubtful))"
       }
      ]
     },
@@ -78759,6 +78945,18 @@
      ]
     },
     {
+     "code": "K74.0A",
+     "display": "Hepatic fibrosis, moderate fibrosis",
+     "target": [
+      {
+       "code": "015",
+       "display": "Chronic liver disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: moderate hepatic fibrosis is chronic liver disease, like K74.00-K74.02)"
+      }
+     ]
+    },
+    {
      "code": "K74.1",
      "display": "Hepatic sclerosis",
      "target": [
@@ -78947,6 +79145,18 @@
        "display": "Chronic liver disease",
        "equivalence": "wider",
        "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: outside acute liver failure (K72.0-), hepatic encephalopathy is a defining complication of cirrhosis and portosystemic shunting)"
+      }
+     ]
+    },
+    {
+     "code": "K76.83",
+     "display": "Intestinal failure-associated liver disease",
+     "target": [
+      {
+       "code": "015",
+       "display": "Chronic liver disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: intestinal failure-associated liver disease is a chronic liver disease (cholestasis and fibrosis))"
       }
      ]
     },
@@ -81081,6 +81291,78 @@
      ]
     },
     {
+     "code": "O00.121",
+     "display": "Right interstitial ectopic pregnancy without intrauterine pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O00.122",
+     "display": "Left interstitial ectopic pregnancy without intrauterine pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O00.129",
+     "display": "Unspecified interstitial ectopic pregnancy without intrauterine pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O00.131",
+     "display": "Right interstitial ectopic pregnancy with intrauterine pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O00.132",
+     "display": "Left interstitial ectopic pregnancy with intrauterine pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O00.139",
+     "display": "Unspecified interstitial ectopic pregnancy with intrauterine pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted)"
+      }
+     ]
+    },
+    {
      "code": "O00.201",
      "display": "Right ovarian pregnancy without intrauterine pregnancy",
      "target": [
@@ -81149,6 +81431,126 @@
        "display": "Pregnant",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
+      }
+     ]
+    },
+    {
+     "code": "O00.31",
+     "display": "Cesarean scar ectopic pregnancy without intrauterine pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O00.32",
+     "display": "Cesarean scar ectopic pregnancy with intrauterine pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O00.41",
+     "display": "Cervical ectopic pregnancy without intrauterine pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O00.42",
+     "display": "Cervical ectopic pregnancy with intrauterine pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O00.511",
+     "display": "Right cornual ectopic pregnancy without intrauterine pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O00.512",
+     "display": "Left cornual ectopic pregnancy without intrauterine pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O00.519",
+     "display": "Unspecified cornual ectopic pregnancy without intrauterine pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O00.521",
+     "display": "Right cornual ectopic pregnancy with intrauterine pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O00.522",
+     "display": "Left cornual ectopic pregnancy with intrauterine pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O00.529",
+     "display": "Unspecified cornual ectopic pregnancy with intrauterine pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted)"
       }
      ]
     },
@@ -88535,6 +88937,342 @@
        "display": "Pregnant",
        "equivalence": "wider",
        "comment": "Published code list, \"CDS Pregnancy\" (AHRQ CDS Connect Steward); \"Active Pregnancy_ICD10\" (B.well Connected Health Steward). reviewed: yes (OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: \"CDS Pregnancy\" (AHRQ CDS Connect Steward); \"Active Pregnancy_ICD10\" (B.well Connected Health Steward))"
+      }
+     ]
+    },
+    {
+     "code": "O31.40X0",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, unspecified trimester, not applicable or unspecified",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.40X1",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, unspecified trimester, fetus 1",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.40X2",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, unspecified trimester, fetus 2",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.40X3",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, unspecified trimester, fetus 3",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.40X4",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, unspecified trimester, fetus 4",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.40X5",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, unspecified trimester, fetus 5",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.40X9",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, unspecified trimester, other fetus",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.41X0",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, first trimester, not applicable or unspecified",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.41X1",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, first trimester, fetus 1",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.41X2",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, first trimester, fetus 2",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.41X3",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, first trimester, fetus 3",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.41X4",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, first trimester, fetus 4",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.41X5",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, first trimester, fetus 5",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.41X9",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, first trimester, other fetus",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.42X0",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, second trimester, not applicable or unspecified",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.42X1",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, second trimester, fetus 1",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.42X2",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, second trimester, fetus 2",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.42X3",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, second trimester, fetus 3",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.42X4",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, second trimester, fetus 4",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.42X5",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, second trimester, fetus 5",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.42X9",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, second trimester, other fetus",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.43X0",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, third trimester, not applicable or unspecified",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.43X1",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, third trimester, fetus 1",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.43X2",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, third trimester, fetus 2",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.43X3",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, third trimester, fetus 3",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.43X4",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, third trimester, fetus 4",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.43X5",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, third trimester, fetus 5",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
+      }
+     ]
+    },
+    {
+     "code": "O31.43X9",
+     "display": "Continuing pregnancy after vanishing twin syndrome of one fetus or more, third trimester, other fetus",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted)"
       }
      ]
     },
@@ -106655,6 +107393,18 @@
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
        "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: arterial tortuosity of the aorta and medium arteries defines the syndrome)"
+      }
+     ]
+    },
+    {
+     "code": "Q87.A",
+     "display": "Loeys-Dietz syndrome",
+     "target": [
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-19: tentative answer held; FY2027: Loeys-Dietz syndrome is a heritable aortic and arterial aneurysm disease, like Marfan syndrome (Q87.40, counted))"
       }
      ]
     },
