@@ -1,0 +1,13 @@
+Code families answered both ways, part 2 of 2
+
+Same request as part 1: some codes that differ only by subtype or residual class got opposite answers in different conversations, some of them from an early pass before a later ruling. For each set, give one answer that applies to every code listed, or say why the codes truly differ. Codes are ICD-10-CM FY2027; the conditions are CDSi observations.
+
+1. "Chronic cardiovascular disease". Other circulatory complications of diabetes: yes for E13.59 (from an earlier answer: "cardiovascular disease, and diabetes with end-organ damage"). No for E08.59, E10.59, E11.59 ("another circulatory complication of diabetes; the vessel disease is not named"). You have since ruled E10.59, E11.59 and E13.59 yes under "Diabetes mellitus complicated by end-organ damage".
+2. "Chronic cardiovascular disease". Supraventricular tachycardia: yes for I47.19 (other). No for I47.10 (unspecified).
+3. "Chronic heart disease". Atrioventricular block: yes for I44.30 (unspecified). No for I44.39 (other).
+4. "Chronic heart disease". Cardiovascular syphilis: yes for A52.03 (endocarditis), A52.06 (other heart involvement) and A52.09 (other cardiovascular syphilis). No for A52.00 (unspecified; "site not stated"), A52.01 (aortic aneurysm) and A52.02 (aortitis).
+5. "Chronic heart disease". Cardiac electronic device: yes for T82.110, T82.111, T82.120, T82.121 (electrode, pulse generator) and for T82.119 and T82.129 (unspecified cardiac electronic device). No for T82.118 and T82.128 (other cardiac electronic device; "includes implantable loop recorders"). Does an unspecified cardiac electronic device establish heart disease when the "other" class does not?
+6. "Illicit drug use". You ruled that F19.9- "use, unspecified" codes are no, because the use can be prescribed. Yet an earlier pass left yes for F19.90 (uncomplicated) and F19.99 (with unspecified disorder), while F19.91 to F19.988 are no.
+7. "Alcoholism". You ruled that F10.9- is yes only for withdrawal (F10.93-), psychotic disorder (F10.95-), amnestic disorder (F10.96) and dementia (F10.97). Yet an earlier pass left yes for F10.988 (other alcohol-induced disorder), while F10.980, F10.981, F10.982 and F10.99 are no.
+
+Give the reason and a source for each answer.
