@@ -1,0 +1,85 @@
+observation	observation title	icd10cm	icd10cm name	kind	counted codes beside it
+007	Pregnant	O00.121	Right interstitial ectopic pregnancy without intrauterine pregnancy	same category	O00.00 O00.01 O00.101 O00.102 O00.109
+007	Pregnant	O00.122	Left interstitial ectopic pregnancy without intrauterine pregnancy	same category	O00.00 O00.01 O00.101 O00.102 O00.109
+007	Pregnant	O00.129	Unspecified interstitial ectopic pregnancy without intrauterine pregnancy	same category	O00.00 O00.01 O00.101 O00.102 O00.109
+007	Pregnant	O00.131	Right interstitial ectopic pregnancy with intrauterine pregnancy	same category	O00.00 O00.01 O00.101 O00.102 O00.109
+007	Pregnant	O00.132	Left interstitial ectopic pregnancy with intrauterine pregnancy	same category	O00.00 O00.01 O00.101 O00.102 O00.109
+007	Pregnant	O00.139	Unspecified interstitial ectopic pregnancy with intrauterine pregnancy	same category	O00.00 O00.01 O00.101 O00.102 O00.109
+007	Pregnant	O00.31	Cesarean scar ectopic pregnancy without intrauterine pregnancy	same category	O00.00 O00.01 O00.101 O00.102 O00.109
+007	Pregnant	O00.32	Cesarean scar ectopic pregnancy with intrauterine pregnancy	same category	O00.00 O00.01 O00.101 O00.102 O00.109
+007	Pregnant	O00.41	Cervical ectopic pregnancy without intrauterine pregnancy	same category	O00.00 O00.01 O00.101 O00.102 O00.109
+007	Pregnant	O00.42	Cervical ectopic pregnancy with intrauterine pregnancy	same category	O00.00 O00.01 O00.101 O00.102 O00.109
+007	Pregnant	O00.511	Right cornual ectopic pregnancy without intrauterine pregnancy	same category	O00.00 O00.01 O00.101 O00.102 O00.109
+007	Pregnant	O00.512	Left cornual ectopic pregnancy without intrauterine pregnancy	same category	O00.00 O00.01 O00.101 O00.102 O00.109
+007	Pregnant	O00.519	Unspecified cornual ectopic pregnancy without intrauterine pregnancy	same category	O00.00 O00.01 O00.101 O00.102 O00.109
+007	Pregnant	O00.521	Right cornual ectopic pregnancy with intrauterine pregnancy	same category	O00.00 O00.01 O00.101 O00.102 O00.109
+007	Pregnant	O00.522	Left cornual ectopic pregnancy with intrauterine pregnancy	same category	O00.00 O00.01 O00.101 O00.102 O00.109
+007	Pregnant	O00.529	Unspecified cornual ectopic pregnancy with intrauterine pregnancy	same category	O00.00 O00.01 O00.101 O00.102 O00.109
+007	Pregnant	O31.40X0	Continuing pregnancy after vanishing twin syndrome of one fetus or more, unspecified trimester, not applicable or unspecified	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.40X1	Continuing pregnancy after vanishing twin syndrome of one fetus or more, unspecified trimester, fetus 1	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.40X2	Continuing pregnancy after vanishing twin syndrome of one fetus or more, unspecified trimester, fetus 2	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.40X3	Continuing pregnancy after vanishing twin syndrome of one fetus or more, unspecified trimester, fetus 3	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.40X4	Continuing pregnancy after vanishing twin syndrome of one fetus or more, unspecified trimester, fetus 4	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.40X5	Continuing pregnancy after vanishing twin syndrome of one fetus or more, unspecified trimester, fetus 5	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.40X9	Continuing pregnancy after vanishing twin syndrome of one fetus or more, unspecified trimester, other fetus	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.41X0	Continuing pregnancy after vanishing twin syndrome of one fetus or more, first trimester, not applicable or unspecified	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.41X1	Continuing pregnancy after vanishing twin syndrome of one fetus or more, first trimester, fetus 1	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.41X2	Continuing pregnancy after vanishing twin syndrome of one fetus or more, first trimester, fetus 2	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.41X3	Continuing pregnancy after vanishing twin syndrome of one fetus or more, first trimester, fetus 3	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.41X4	Continuing pregnancy after vanishing twin syndrome of one fetus or more, first trimester, fetus 4	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.41X5	Continuing pregnancy after vanishing twin syndrome of one fetus or more, first trimester, fetus 5	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.41X9	Continuing pregnancy after vanishing twin syndrome of one fetus or more, first trimester, other fetus	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.42X0	Continuing pregnancy after vanishing twin syndrome of one fetus or more, second trimester, not applicable or unspecified	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.42X1	Continuing pregnancy after vanishing twin syndrome of one fetus or more, second trimester, fetus 1	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.42X2	Continuing pregnancy after vanishing twin syndrome of one fetus or more, second trimester, fetus 2	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.42X3	Continuing pregnancy after vanishing twin syndrome of one fetus or more, second trimester, fetus 3	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.42X4	Continuing pregnancy after vanishing twin syndrome of one fetus or more, second trimester, fetus 4	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.42X5	Continuing pregnancy after vanishing twin syndrome of one fetus or more, second trimester, fetus 5	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.42X9	Continuing pregnancy after vanishing twin syndrome of one fetus or more, second trimester, other fetus	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.43X0	Continuing pregnancy after vanishing twin syndrome of one fetus or more, third trimester, not applicable or unspecified	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.43X1	Continuing pregnancy after vanishing twin syndrome of one fetus or more, third trimester, fetus 1	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.43X2	Continuing pregnancy after vanishing twin syndrome of one fetus or more, third trimester, fetus 2	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.43X3	Continuing pregnancy after vanishing twin syndrome of one fetus or more, third trimester, fetus 3	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.43X4	Continuing pregnancy after vanishing twin syndrome of one fetus or more, third trimester, fetus 4	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.43X5	Continuing pregnancy after vanishing twin syndrome of one fetus or more, third trimester, fetus 5	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+007	Pregnant	O31.43X9	Continuing pregnancy after vanishing twin syndrome of one fetus or more, third trimester, other fetus	same category	O31.00X0 O31.00X1 O31.00X2 O31.00X3 O31.00X4
+015	Chronic liver disease	K74.0A	Hepatic fibrosis, moderate fibrosis	sibling	K74.00 K74.01 K74.02
+015	Chronic liver disease	K76.83	Intestinal failure-associated liver disease	sibling	K76.81 K76.82 K76.89
+016	Chronic heart disease	I42.00	Dilated cardiomyopathy, unspecified	same category	I42.0 I42.1 I42.2 I42.3 I42.4
+016	Chronic heart disease	I42.01	Familial-genetic dilated cardiomyopathy	same category	I42.0 I42.1 I42.2 I42.3 I42.4
+016	Chronic heart disease	I42.09	Other dilated cardiomyopathy	same category	I42.0 I42.1 I42.2 I42.3 I42.4
+016	Chronic heart disease	I42.81	Arrhythmogenic cardiomyopathy	same category	I42.0 I42.1 I42.2 I42.3 I42.4
+016	Chronic heart disease	I42.89	Other cardiomyopathies not elsewhere classified	same category	I42.0 I42.1 I42.2 I42.3 I42.4
+016	Chronic heart disease	I47.22	Catecholaminergic polymorphic ventricular tachycardia [CPVT]	sibling	I47.20 I47.29
+016	Chronic heart disease	I49.81	Brugada syndrome	same category	I49.5 I49.8 I49.9
+016	Chronic heart disease	I49.82	Ventricular bigeminy	same category	I49.5 I49.8 I49.9
+016	Chronic heart disease	I49.89	Other specified cardiac arrhythmias not elsewhere classified	same category	I49.5 I49.8 I49.9
+016	Chronic heart disease	K76.83	Intestinal failure-associated liver disease	same category	K76.1
+075	Transgender person	F64.A	Gender identity disorder, in remission	sibling	F64.0 F64.2 F64.8 F64.9
+198	Cancer	C78.31	Secondary malignant neoplasm of larynx	sibling	C78.30 C78.39
+198	Cancer	C78.32	Secondary malignant neoplasm of pharynx	sibling	C78.30 C78.39
+198	Cancer	C79.83	Secondary malignant neoplasm of oral cavity	sibling	C79.81 C79.82 C79.89
+204	Obesity	Z68.18	Body mass index [BMI] 18.4 or less, adult	same category	Z68.30 Z68.31 Z68.32 Z68.33 Z68.34
+204	Obesity	Z68.19	Body mass index [BMI] 18.5-19.9, adult	same category	Z68.30 Z68.31 Z68.32 Z68.33 Z68.34
+206	Cerebrovascular disease	Z86.17	Personal history of Clostridioides difficile infection	same category	Z86.73
+254	Chronic cardiovascular disease	I42.00	Dilated cardiomyopathy, unspecified	same category	I42.0 I42.1 I42.2 I42.3 I42.4
+254	Chronic cardiovascular disease	I42.01	Familial-genetic dilated cardiomyopathy	same category	I42.0 I42.1 I42.2 I42.3 I42.4
+254	Chronic cardiovascular disease	I42.09	Other dilated cardiomyopathy	same category	I42.0 I42.1 I42.2 I42.3 I42.4
+254	Chronic cardiovascular disease	I42.81	Arrhythmogenic cardiomyopathy	same category	I42.0 I42.1 I42.2 I42.3 I42.4
+254	Chronic cardiovascular disease	I42.89	Other cardiomyopathies not elsewhere classified	same category	I42.0 I42.1 I42.2 I42.3 I42.4
+254	Chronic cardiovascular disease	I47.22	Catecholaminergic polymorphic ventricular tachycardia [CPVT]	sibling	I47.20 I47.29
+254	Chronic cardiovascular disease	I49.81	Brugada syndrome	same category	I49.01 I49.02 I49.5 I49.8 I49.9
+254	Chronic cardiovascular disease	I49.82	Ventricular bigeminy	same category	I49.01 I49.02 I49.5 I49.8 I49.9
+254	Chronic cardiovascular disease	I49.89	Other specified cardiac arrhythmias not elsewhere classified	same category	I49.01 I49.02 I49.5 I49.8 I49.9
+254	Chronic cardiovascular disease	K76.83	Intestinal failure-associated liver disease	same category	K76.1
+254	Chronic cardiovascular disease	Q87.A	Loeys-Dietz syndrome	same category	Q87.40 Q87.410 Q87.418 Q87.82
+254	Chronic cardiovascular disease	Z87.8901	Personal history of social gender transition	same category	Z87.74
+254	Chronic cardiovascular disease	Z87.8902	Personal history of medical gender transition	same category	Z87.74
+254	Chronic cardiovascular disease	Z87.8903	Personal history of surgical gender transition	same category	Z87.74
+254	Chronic cardiovascular disease	Z87.8904	Personal history of intersex surgery	same category	Z87.74
+254	Chronic cardiovascular disease	Z87.8909	Personal history of unspecified gender transition	same category	Z87.74
+254	Chronic cardiovascular disease	Z87.893	Personal history of gender detransition	same category	Z87.74
+257	Severe obesity	Z68.18	Body mass index [BMI] 18.4 or less, adult	same category	Z68.41 Z68.42 Z68.43 Z68.44 Z68.45
+257	Severe obesity	Z68.19	Body mass index [BMI] 18.5-19.9, adult	same category	Z68.41 Z68.42 Z68.43 Z68.44 Z68.45
+258	Chronic hematologic disorders	D69.11	Glanzmann thrombasthenia	same category	D69.1 D69.3 D69.41 D69.42 D69.49
+258	Chronic hematologic disorders	D69.19	Other qualitative platelet defects	same category	D69.1 D69.3 D69.41 D69.42 D69.49
