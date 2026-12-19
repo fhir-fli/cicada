@@ -1,0 +1,264 @@
+observation	icd10cm	decision	decided by
+017	J70.4	no	OpenEvidence 2026-12-18: tentative answer held; may be chronic lung disease, but the code does not say it is chronic
+017	J82.89	no	OpenEvidence 2026-12-18: tentative answer held; may be chronic lung disease, but the code does not say it is chronic
+017	J84.02	yes	OpenEvidence 2026-12-18: tentative answer held; an interstitial or alveolar lung disease
+017	J84.03	yes	OpenEvidence 2026-12-18: tentative answer held; an interstitial or alveolar lung disease
+017	J84.09	yes	OpenEvidence 2026-12-18: tentative answer held; an interstitial or alveolar lung disease
+017	J84.114	no	OpenEvidence 2026-12-18: tentative answer held; acute interstitial pneumonitis can leave chronic fibrosis
+017	J84.115	yes	OpenEvidence 2026-12-18: tentative answer held; an interstitial or alveolar lung disease
+017	J84.170	yes	OpenEvidence 2026-12-18: tentative answer held; an interstitial or alveolar lung disease
+017	J84.178	yes	OpenEvidence 2026-12-18: tentative answer held; an interstitial or alveolar lung disease
+017	J84.2	yes	OpenEvidence 2026-12-18: tentative answer held; an interstitial or alveolar lung disease
+017	J84.81	yes	OpenEvidence 2026-12-18: tentative answer held; an interstitial or alveolar lung disease
+017	J84.82	yes	OpenEvidence 2026-12-18: tentative answer held; an interstitial or alveolar lung disease
+017	J84.841	yes	OpenEvidence 2026-12-18: tentative answer held; an interstitial or alveolar lung disease
+017	J84.842	yes	OpenEvidence 2026-12-18: tentative answer held; an interstitial or alveolar lung disease
+017	J84.843	yes	OpenEvidence 2026-12-18: tentative answer held; an interstitial or alveolar lung disease
+017	J84.848	yes	OpenEvidence 2026-12-18: tentative answer held; an interstitial or alveolar lung disease
+017	J98.09	no	OpenEvidence 2026-12-18: tentative answer held; may be chronic lung disease, but the code does not say it is chronic
+017	J98.6	no	OpenEvidence 2026-12-18: tentative answer held; may be chronic lung disease, but the code does not say it is chronic
+017	Q33.0	no	OpenEvidence 2026-12-18: tentative answer held; a congenital lung malformation that may or may not impair lung function
+017	Q33.1	no	OpenEvidence 2026-12-18: tentative answer held; a lung malformation that rarely impairs lung function
+017	Q33.2	no	OpenEvidence 2026-12-18: tentative answer held; a lung malformation that rarely impairs lung function
+017	Q33.3	yes	OpenEvidence 2026-12-18: tentative answer held; lung agenesis or congenital bronchiectasis is chronic lung disease
+017	Q33.4	yes	OpenEvidence 2026-12-18: tentative answer held; lung agenesis or congenital bronchiectasis is chronic lung disease
+017	Q33.5	no	OpenEvidence 2026-12-18: tentative answer held; a lung malformation that rarely impairs lung function
+017	Q33.8	no	OpenEvidence 2026-12-18: tentative answer held; a congenital lung malformation that may or may not impair lung function
+017	Q33.9	no	OpenEvidence 2026-12-18: tentative answer held; a congenital lung malformation that may or may not impair lung function
+017	T86.30	no	OpenEvidence 2026-12-18: a graft complication may be acute or cardiac; it establishes solid organ transplant, a separate condition; chronic graft lung disease has its own codes (J4A.-, J44.81)
+017	T86.31	no	OpenEvidence 2026-12-18: a graft complication may be acute or cardiac; it establishes solid organ transplant, a separate condition; chronic graft lung disease has its own codes (J4A.-, J44.81)
+017	T86.32	no	OpenEvidence 2026-12-18: a graft complication may be acute or cardiac; it establishes solid organ transplant, a separate condition; chronic graft lung disease has its own codes (J4A.-, J44.81)
+017	T86.33	no	OpenEvidence 2026-12-18: a graft complication may be acute or cardiac; it establishes solid organ transplant, a separate condition; chronic graft lung disease has its own codes (J4A.-, J44.81)
+017	T86.39	no	OpenEvidence 2026-12-18: a graft complication may be acute or cardiac; it establishes solid organ transplant, a separate condition; chronic graft lung disease has its own codes (J4A.-, J44.81)
+017	T86.811	no	OpenEvidence 2026-12-18: a graft complication may be acute or cardiac; it establishes solid organ transplant, a separate condition; chronic graft lung disease has its own codes (J4A.-, J44.81)
+017	T86.812	no	OpenEvidence 2026-12-18: a graft complication may be acute or cardiac; it establishes solid organ transplant, a separate condition; chronic graft lung disease has its own codes (J4A.-, J44.81)
+017	T86.819	no	OpenEvidence 2026-12-18: a graft complication may be acute or cardiac; it establishes solid organ transplant, a separate condition; chronic graft lung disease has its own codes (J4A.-, J44.81)
+024	B01.12	yes	OpenEvidence 2026-12-18: tentative answer held; varicella
+027	J82.81	no	OpenEvidence 2026-12-18: tentative answer held; eosinophilic pneumonia, not asthma
+027	J82.82	no	OpenEvidence 2026-12-18: tentative answer held; eosinophilic pneumonia, not asthma
+028	K56.0	no	OpenEvidence 2026-12-18: tentative answer held; another bowel obstruction, not intussusception
+028	K56.2	no	OpenEvidence 2026-12-18: tentative answer held; another bowel obstruction, not intussusception
+028	K56.3	no	OpenEvidence 2026-12-18: tentative answer held; another bowel obstruction, not intussusception
+028	K56.7	no	OpenEvidence 2026-12-18: tentative answer held; another bowel obstruction, not intussusception
+029	A08.11	yes	OpenEvidence 2026-12-18: tentative answer held; acute viral gastroenteritis
+029	A08.19	yes	OpenEvidence 2026-12-18: tentative answer held; acute viral gastroenteritis
+029	A08.2	yes	OpenEvidence 2026-12-18: tentative answer held; acute viral gastroenteritis
+029	A08.31	yes	OpenEvidence 2026-12-18: tentative answer held; acute viral gastroenteritis
+029	A08.32	yes	OpenEvidence 2026-12-18: tentative answer held; acute viral gastroenteritis
+029	A08.4	yes	OpenEvidence 2026-12-18: tentative answer held; acute viral gastroenteritis
+029	A08.8	yes	OpenEvidence 2026-12-18: residual code for intestinal infection from a specified agent presents as infectious enteritis; published acute gastroenteritis code sets take A08 whole (weakest yes)
+030	R50.2	no	OpenEvidence 2026-12-18: tentative answer held; a fever from a drug, procedure, vaccine or transfusion; whether it counts as an acute febrile illness for deferring vaccination is uncertain
+030	R50.81	yes	OpenEvidence 2026-12-18: tentative answer held; fever with another condition is an acute febrile illness
+030	R50.82	no	OpenEvidence 2026-12-18: tentative answer held; a fever from a drug, procedure, vaccine or transfusion; whether it counts as an acute febrile illness for deferring vaccination is uncertain
+030	R50.83	no	OpenEvidence 2026-12-18: tentative answer held; a fever from a drug, procedure, vaccine or transfusion; whether it counts as an acute febrile illness for deferring vaccination is uncertain
+030	R50.84	no	OpenEvidence 2026-12-18: tentative answer held; a fever from a drug, procedure, vaccine or transfusion; whether it counts as an acute febrile illness for deferring vaccination is uncertain
+031	J61	no	OpenEvidence 2026-12-18: tentative answer held; a pneumoconiosis or another infection, not tuberculosis
+031	J64	no	OpenEvidence 2026-12-18: tentative answer held; a pneumoconiosis or another infection, not tuberculosis
+031	P37.1	no	OpenEvidence 2026-12-18: tentative answer held; a pneumoconiosis or another infection, not tuberculosis
+031	P37.2	no	OpenEvidence 2026-12-18: tentative answer held; a pneumoconiosis or another infection, not tuberculosis
+031	P37.3	no	OpenEvidence 2026-12-18: tentative answer held; a pneumoconiosis or another infection, not tuberculosis
+031	P37.4	no	OpenEvidence 2026-12-18: tentative answer held; a pneumoconiosis or another infection, not tuberculosis
+031	P37.5	no	OpenEvidence 2026-12-18: tentative answer held; a pneumoconiosis or another infection, not tuberculosis
+031	P37.8	no	OpenEvidence 2026-12-18: tentative answer held; a pneumoconiosis or another infection, not tuberculosis
+031	P37.9	no	OpenEvidence 2026-12-18: tentative answer held; a pneumoconiosis or another infection, not tuberculosis
+032	Z99.0	no	OpenEvidence 2026-12-18: tentative answer held; dependence on a device other than dialysis
+032	Z99.3	no	OpenEvidence 2026-12-18: tentative answer held; dependence on a device other than dialysis
+036	Z72.51	no	OpenEvidence 2026-12-18: tentative answer held; a lifestyle problem unrelated to sexual behavior between men
+036	Z72.53	no	OpenEvidence 2026-12-18: tentative answer held; high-risk bisexual behavior in a man implies sex with men, but the code does not give sex
+039	A54.40	yes	OpenEvidence 2026-12-18: tentative answer held; a sexually transmitted infection, which is treated
+039	A54.82	yes	OpenEvidence 2026-12-18: tentative answer held; a sexually transmitted infection, which is treated
+039	A59.02	yes	OpenEvidence 2026-12-18: tentative answer held; a sexually transmitted infection, which is treated
+039	A59.09	yes	OpenEvidence 2026-12-18: tentative answer held; a sexually transmitted infection, which is treated
+039	A59.8	yes	OpenEvidence 2026-12-18: tentative answer held; a sexually transmitted infection, which is treated
+039	A60.1	yes	OpenEvidence 2026-12-18: tentative answer held; a sexually transmitted infection, which is treated
+039	A63.8	yes	OpenEvidence 2026-12-18: tentative answer held; a sexually transmitted infection, which is treated
+039	B85.0	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	B85.2	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	B85.4	yes	OpenEvidence 2026-12-18: tentative answer held; includes pubic lice (phthiriasis), sexually transmitted
+039	B97.0	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	B97.4	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	B97.5	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	B97.6	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	N34.2	no	OpenEvidence 2026-12-18: tentative answer held; other urethritis may be sexually transmitted
+039	N34.3	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	Z11.0	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	Z11.1	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	Z11.2	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	Z11.6	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	Z11.7	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	Z11.8	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	Z11.9	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	Z20.1	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	Z20.3	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	Z20.4	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	Z20.5	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	Z20.6	no	OpenEvidence 2026-12-18: tentative answer held; exposure to HIV may lead to post-exposure treatment
+039	Z20.7	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	Z20.9	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+039	Z23	no	OpenEvidence 2026-12-18: tentative answer held; not a sexually transmitted infection under treatment (OpenEvidence ruled O98.7- not this condition on 2026-12-17)
+042	F17.201	no	OpenEvidence 2026-12-18: tentative answer held; in remission, so not currently smoking (OpenEvidence ruled remission is not current illicit drug use on 2026-12-14)
+042	F17.203	yes	OpenEvidence 2026-12-18: tentative answer held; nicotine dependence with the product unstated, like F17.200 already counted; the complication does not change it
+042	F17.208	yes	OpenEvidence 2026-12-18: tentative answer held; nicotine dependence with the product unstated, like F17.200 already counted; the complication does not change it
+042	F17.209	yes	OpenEvidence 2026-12-18: tentative answer held; nicotine dependence with the product unstated, like F17.200 already counted; the complication does not change it
+042	Z72.3	no	OpenEvidence 2026-12-18: tentative answer held; not cigarette smoking
+042	Z72.4	no	OpenEvidence 2026-12-18: tentative answer held; not cigarette smoking
+042	Z72.6	no	OpenEvidence 2026-12-18: tentative answer held; not cigarette smoking
+042	Z72.9	no	OpenEvidence 2026-12-18: tentative answer held; not cigarette smoking
+043	G31.1	no	OpenEvidence 2026-12-18: tentative answer held; a nervous system, muscle or pancreas disease not stated to be alcoholic
+043	G31.9	no	OpenEvidence 2026-12-18: tentative answer held; a nervous system, muscle or pancreas disease not stated to be alcoholic
+043	G72.0	no	OpenEvidence 2026-12-18: tentative answer held; a nervous system, muscle or pancreas disease not stated to be alcoholic
+043	G72.2	no	OpenEvidence 2026-12-18: tentative answer held; a nervous system, muscle or pancreas disease not stated to be alcoholic
+043	G72.3	no	OpenEvidence 2026-12-18: tentative answer held; a nervous system, muscle or pancreas disease not stated to be alcoholic
+043	G72.9	no	OpenEvidence 2026-12-18: tentative answer held; a nervous system, muscle or pancreas disease not stated to be alcoholic
+043	K86.1	no	OpenEvidence 2026-12-18: tentative answer held; a nervous system, muscle or pancreas disease not stated to be alcoholic
+043	K86.2	no	OpenEvidence 2026-12-18: tentative answer held; a nervous system, muscle or pancreas disease not stated to be alcoholic
+043	K86.3	no	OpenEvidence 2026-12-18: tentative answer held; a nervous system, muscle or pancreas disease not stated to be alcoholic
+043	K86.9	no	OpenEvidence 2026-12-18: tentative answer held; a nervous system, muscle or pancreas disease not stated to be alcoholic
+066	D63.0	no	OpenEvidence 2026-12-18: tentative answer held; not chronic kidney disease of stage 4 or worse (OpenEvidence 2026-10-20)
+066	D63.8	no	OpenEvidence 2026-12-18: tentative answer held; not chronic kidney disease of stage 4 or worse (OpenEvidence 2026-10-20)
+066	E09.21	no	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney disease of unstated stage; this condition needs stage 4-5 or end-stage (OpenEvidence 2026-10-20)
+066	E09.29	no	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney disease of unstated stage; this condition needs stage 4-5 or end-stage (OpenEvidence 2026-10-20)
+066	E10.21	no	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney disease of unstated stage; this condition needs stage 4-5 or end-stage (OpenEvidence 2026-10-20)
+066	E10.29	no	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney disease of unstated stage; this condition needs stage 4-5 or end-stage (OpenEvidence 2026-10-20)
+066	E11.21	no	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney disease of unstated stage; this condition needs stage 4-5 or end-stage (OpenEvidence 2026-10-20)
+066	E11.29	no	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney disease of unstated stage; this condition needs stage 4-5 or end-stage (OpenEvidence 2026-10-20)
+066	N12	no	OpenEvidence 2026-12-18: tentative answer held; not chronic kidney disease of stage 4 or worse (OpenEvidence 2026-10-20)
+066	N16	no	OpenEvidence 2026-12-18: tentative answer held; not chronic kidney disease of stage 4 or worse (OpenEvidence 2026-10-20)
+066	N18.1	no	OpenEvidence 2026-12-18: tentative answer held; not chronic kidney disease of stage 4 or worse (OpenEvidence 2026-10-20)
+066	N18.2	no	OpenEvidence 2026-12-18: tentative answer held; not chronic kidney disease of stage 4 or worse (OpenEvidence 2026-10-20)
+066	N18.4	yes	OpenEvidence 2026-12-18: tentative answer held; chronic kidney disease stage 4 or 5 (OpenEvidence 2026-10-20: this condition needs stage 4-5 or end-stage)
+066	N18.5	yes	OpenEvidence 2026-12-18: tentative answer held; chronic kidney disease stage 4 or 5 (OpenEvidence 2026-10-20: this condition needs stage 4-5 or end-stage)
+066	Z99.0	no	OpenEvidence 2026-12-18: tentative answer held; not chronic kidney disease of stage 4 or worse (OpenEvidence 2026-10-20)
+066	Z99.3	no	OpenEvidence 2026-12-18: tentative answer held; not chronic kidney disease of stage 4 or worse (OpenEvidence 2026-10-20)
+076	E71.50	no	OpenEvidence 2026-12-18: tentative answer held; a peroxisomal disorder; most but not all progress neurologically
+076	E71.510	yes	OpenEvidence 2026-12-18: tentative answer held; a peroxisomal biogenesis disorder or X-linked adrenoleukodystrophy is a progressive neurologic disease
+076	E71.511	yes	OpenEvidence 2026-12-18: tentative answer held; a peroxisomal biogenesis disorder or X-linked adrenoleukodystrophy is a progressive neurologic disease
+076	E71.518	yes	OpenEvidence 2026-12-18: tentative answer held; a peroxisomal biogenesis disorder or X-linked adrenoleukodystrophy is a progressive neurologic disease
+076	E71.520	yes	OpenEvidence 2026-12-18: tentative answer held; a peroxisomal biogenesis disorder or X-linked adrenoleukodystrophy is a progressive neurologic disease
+076	E71.521	yes	OpenEvidence 2026-12-18: tentative answer held; a peroxisomal biogenesis disorder or X-linked adrenoleukodystrophy is a progressive neurologic disease
+076	E71.522	yes	OpenEvidence 2026-12-18: tentative answer held; a peroxisomal biogenesis disorder or X-linked adrenoleukodystrophy is a progressive neurologic disease
+076	E71.528	no	OpenEvidence 2026-12-18: inclusion term is the Addison-only phenotype, adrenal insufficiency without neurologic disease
+076	E71.529	no	OpenEvidence 2026-12-18: asymptomatic at birth; newborn screening puts this code on presymptomatic infants
+076	E71.53	yes	OpenEvidence 2026-12-18: the identifiable diseases in this code are neurodegenerative (peroxisomal beta-oxidation defects, rhizomelic chondrodysplasia punctata, Zellweger-like)
+076	E71.540	yes	OpenEvidence 2026-12-18: the identifiable diseases in this code are neurodegenerative (peroxisomal beta-oxidation defects, rhizomelic chondrodysplasia punctata, Zellweger-like)
+076	E71.541	yes	OpenEvidence 2026-12-18: the identifiable diseases in this code are neurodegenerative (peroxisomal beta-oxidation defects, rhizomelic chondrodysplasia punctata, Zellweger-like)
+076	E71.542	no	OpenEvidence 2026-12-18: tentative answer held; a peroxisomal disorder; most but not all progress neurologically
+076	E88.40	no	OpenEvidence 2026-12-18: phenotype not stated; some mitochondrial disorders affect a single non-neurologic organ
+076	E88.41	yes	OpenEvidence 2026-12-18: tentative answer held; a mitochondrial disorder; MELAS is progressive
+076	G11.0	no	OpenEvidence 2026-12-18: tentative answer held; congenital ataxia that does not progress
+076	G11.10	yes	OpenEvidence 2026-12-18: tentative answer held; a hereditary ataxia or leukodystrophy that progresses
+076	G11.11	yes	OpenEvidence 2026-12-18: tentative answer held; a hereditary ataxia or leukodystrophy that progresses
+076	G11.19	yes	OpenEvidence 2026-12-18: tentative answer held; a hereditary ataxia or leukodystrophy that progresses
+076	G11.2	yes	OpenEvidence 2026-12-18: tentative answer held; a hereditary ataxia or leukodystrophy that progresses
+076	G11.3	yes	OpenEvidence 2026-12-18: tentative answer held; a hereditary ataxia or leukodystrophy that progresses
+076	G11.5	yes	OpenEvidence 2026-12-18: tentative answer held; a hereditary ataxia or leukodystrophy that progresses
+076	G11.6	yes	OpenEvidence 2026-12-18: tentative answer held; a hereditary ataxia or leukodystrophy that progresses
+076	G12.0	yes	OpenEvidence 2026-12-18: tentative answer held; spinal muscular atrophy or motor neuron disease progresses
+076	G12.1	yes	OpenEvidence 2026-12-18: tentative answer held; spinal muscular atrophy or motor neuron disease progresses
+076	G12.20	yes	OpenEvidence 2026-12-18: tentative answer held; spinal muscular atrophy or motor neuron disease progresses
+076	G12.21	yes	OpenEvidence 2026-12-18: tentative answer held; spinal muscular atrophy or motor neuron disease progresses
+076	G12.22	yes	OpenEvidence 2026-12-18: tentative answer held; spinal muscular atrophy or motor neuron disease progresses
+076	G12.23	yes	OpenEvidence 2026-12-18: tentative answer held; spinal muscular atrophy or motor neuron disease progresses
+076	G12.24	yes	OpenEvidence 2026-12-18: tentative answer held; spinal muscular atrophy or motor neuron disease progresses
+076	G12.25	yes	OpenEvidence 2026-12-18: tentative answer held; spinal muscular atrophy or motor neuron disease progresses
+076	G12.29	yes	OpenEvidence 2026-12-18: tentative answer held; spinal muscular atrophy or motor neuron disease progresses
+076	G12.8	yes	OpenEvidence 2026-12-18: tentative answer held; spinal muscular atrophy or motor neuron disease progresses
+076	G31.01	yes	OpenEvidence 2026-12-18: tentative answer held; a degenerative brain disease that progresses
+076	G31.09	yes	OpenEvidence 2026-12-18: tentative answer held; a degenerative brain disease that progresses
+076	G31.1	yes	OpenEvidence 2026-12-18: tentative answer held; a degenerative brain disease that progresses
+076	G31.2	no	OpenEvidence 2026-12-18: tentative answer held; alcoholic brain degeneration may stop progressing with abstinence
+076	G31.80	yes	OpenEvidence 2026-12-18: tentative answer held; a degenerative brain disease that progresses
+076	G31.81	yes	OpenEvidence 2026-12-18: tentative answer held; a degenerative brain disease that progresses
+076	G31.82	yes	OpenEvidence 2026-12-18: tentative answer held; a degenerative brain disease that progresses
+076	G31.83	yes	OpenEvidence 2026-12-18: tentative answer held; a degenerative brain disease that progresses
+076	G31.84	no	OpenEvidence 2026-12-18: tentative answer held; mild cognitive impairment is not itself a progressive disease
+076	G31.85	yes	OpenEvidence 2026-12-18: tentative answer held; a degenerative brain disease that progresses
+076	G31.86	yes	OpenEvidence 2026-12-18: tentative answer held; a degenerative brain disease that progresses
+076	G31.87	yes	OpenEvidence 2026-12-18: tentative answer held; a degenerative brain disease that progresses
+076	G40.001	no	OpenEvidence 2026-12-18: tentative answer held; status epilepticus in epilepsy that is not intractable may or may not mean uncontrolled epilepsy
+076	G40.201	no	OpenEvidence 2026-12-18: tentative answer held; status epilepticus in epilepsy that is not intractable may or may not mean uncontrolled epilepsy
+076	G40.501	no	OpenEvidence 2026-12-18: tentative answer held; status epilepticus in epilepsy that is not intractable may or may not mean uncontrolled epilepsy
+076	G40.011	yes	OpenEvidence 2026-12-18: tentative answer held; intractable epilepsy is uncontrolled epilepsy, named as a progressive neurologic disorder for DTaP
+076	G40.019	yes	OpenEvidence 2026-12-18: tentative answer held; intractable epilepsy is uncontrolled epilepsy, named as a progressive neurologic disorder for DTaP
+076	G40.111	yes	OpenEvidence 2026-12-18: tentative answer held; intractable epilepsy is uncontrolled epilepsy, named as a progressive neurologic disorder for DTaP
+076	G40.211	yes	OpenEvidence 2026-12-18: tentative answer held; intractable epilepsy is uncontrolled epilepsy, named as a progressive neurologic disorder for DTaP
+076	G40.219	yes	OpenEvidence 2026-12-18: tentative answer held; intractable epilepsy is uncontrolled epilepsy, named as a progressive neurologic disorder for DTaP
+076	G40.311	yes	OpenEvidence 2026-12-18: tentative answer held; intractable epilepsy is uncontrolled epilepsy, named as a progressive neurologic disorder for DTaP
+076	G40.319	yes	OpenEvidence 2026-12-18: tentative answer held; intractable epilepsy is uncontrolled epilepsy, named as a progressive neurologic disorder for DTaP
+076	G40.821	yes	OpenEvidence 2026-12-18: tentative answer held; epileptic spasms are named as a progressive neurologic disorder for DTaP
+076	G40.823	yes	OpenEvidence 2026-12-18: tentative answer held; epileptic spasms are named as a progressive neurologic disorder for DTaP
+076	G40.824	yes	OpenEvidence 2026-12-18: tentative answer held; epileptic spasms are named as a progressive neurologic disorder for DTaP
+076	G40.841	no	OpenEvidence 2026-12-18: tentative answer held; status epilepticus in epilepsy that is not intractable may or may not mean uncontrolled epilepsy
+076	G40.843	yes	OpenEvidence 2026-12-18: tentative answer held; intractable epilepsy is uncontrolled epilepsy, named as a progressive neurologic disorder for DTaP
+076	G40.844	yes	OpenEvidence 2026-12-18: tentative answer held; intractable epilepsy is uncontrolled epilepsy, named as a progressive neurologic disorder for DTaP
+076	G40.A01	no	OpenEvidence 2026-12-18: tentative answer held; status epilepticus in epilepsy that is not intractable may or may not mean uncontrolled epilepsy
+076	G40.A11	yes	OpenEvidence 2026-12-18: tentative answer held; intractable epilepsy is uncontrolled epilepsy, named as a progressive neurologic disorder for DTaP
+076	G40.A19	yes	OpenEvidence 2026-12-18: tentative answer held; intractable epilepsy is uncontrolled epilepsy, named as a progressive neurologic disorder for DTaP
+076	G40.B01	no	OpenEvidence 2026-12-18: tentative answer held; status epilepticus in epilepsy that is not intractable may or may not mean uncontrolled epilepsy
+076	G40.B11	yes	OpenEvidence 2026-12-18: tentative answer held; intractable epilepsy is uncontrolled epilepsy, named as a progressive neurologic disorder for DTaP
+076	G40.B19	yes	OpenEvidence 2026-12-18: tentative answer held; intractable epilepsy is uncontrolled epilepsy, named as a progressive neurologic disorder for DTaP
+076	G40.C11	yes	OpenEvidence 2026-12-18: tentative answer held; intractable epilepsy is uncontrolled epilepsy, named as a progressive neurologic disorder for DTaP
+076	G40.C19	yes	OpenEvidence 2026-12-18: tentative answer held; intractable epilepsy is uncontrolled epilepsy, named as a progressive neurologic disorder for DTaP
+076	G71.00	no	OpenEvidence 2026-12-18: progressive muscle disease with no seizures or evolving encephalopathy; ACIP's examples are seizure and encephalopathy disorders (conflicts with paste 092, which counted G71.036/038/039 and G71.11 yes)
+076	G71.01	no	OpenEvidence 2026-12-18: progressive muscle disease with no seizures or evolving encephalopathy; ACIP's examples are seizure and encephalopathy disorders (conflicts with paste 092, which counted G71.036/038/039 and G71.11 yes)
+076	G71.02	no	OpenEvidence 2026-12-18: progressive muscle disease with no seizures or evolving encephalopathy; ACIP's examples are seizure and encephalopathy disorders (conflicts with paste 092, which counted G71.036/038/039 and G71.11 yes)
+076	G71.031	no	OpenEvidence 2026-12-18: progressive muscle disease with no seizures or evolving encephalopathy; ACIP's examples are seizure and encephalopathy disorders (conflicts with paste 092, which counted G71.036/038/039 and G71.11 yes)
+076	G71.032	no	OpenEvidence 2026-12-18: progressive muscle disease with no seizures or evolving encephalopathy; ACIP's examples are seizure and encephalopathy disorders (conflicts with paste 092, which counted G71.036/038/039 and G71.11 yes)
+076	G71.033	no	OpenEvidence 2026-12-18: progressive muscle disease with no seizures or evolving encephalopathy; ACIP's examples are seizure and encephalopathy disorders (conflicts with paste 092, which counted G71.036/038/039 and G71.11 yes)
+076	G71.0340	no	OpenEvidence 2026-12-18: progressive muscle disease with no seizures or evolving encephalopathy; ACIP's examples are seizure and encephalopathy disorders (conflicts with paste 092, which counted G71.036/038/039 and G71.11 yes)
+076	G71.0341	no	OpenEvidence 2026-12-18: progressive muscle disease with no seizures or evolving encephalopathy; ACIP's examples are seizure and encephalopathy disorders (conflicts with paste 092, which counted G71.036/038/039 and G71.11 yes)
+076	G71.0342	no	OpenEvidence 2026-12-18: progressive muscle disease with no seizures or evolving encephalopathy; ACIP's examples are seizure and encephalopathy disorders (conflicts with paste 092, which counted G71.036/038/039 and G71.11 yes)
+076	G71.0349	no	OpenEvidence 2026-12-18: progressive muscle disease with no seizures or evolving encephalopathy; ACIP's examples are seizure and encephalopathy disorders (conflicts with paste 092, which counted G71.036/038/039 and G71.11 yes)
+076	G71.035	no	OpenEvidence 2026-12-18: progressive muscle disease with no seizures or evolving encephalopathy; ACIP's examples are seizure and encephalopathy disorders (conflicts with paste 092, which counted G71.036/038/039 and G71.11 yes)
+076	G71.036	yes	OpenEvidence 2026-12-18: tentative answer held; a muscular dystrophy, which progresses (G71.09 already counts)
+076	G71.038	yes	OpenEvidence 2026-12-18: tentative answer held; a muscular dystrophy, which progresses (G71.09 already counts)
+076	G71.039	yes	OpenEvidence 2026-12-18: tentative answer held; a muscular dystrophy, which progresses (G71.09 already counts)
+076	G71.11	yes	OpenEvidence 2026-12-18: tentative answer held; a muscular dystrophy, which progresses (G71.09 already counts)
+076	G71.20	no	OpenEvidence 2026-12-18: tentative answer held; a congenital myopathy or muscle disorder; most do not progress
+076	G71.21	no	OpenEvidence 2026-12-18: tentative answer held; a congenital myopathy or muscle disorder; most do not progress
+076	G71.220	no	OpenEvidence 2026-12-18: tentative answer held; a congenital myopathy or muscle disorder; most do not progress
+076	G71.228	no	OpenEvidence 2026-12-18: tentative answer held; a congenital myopathy or muscle disorder; most do not progress
+076	G71.29	no	OpenEvidence 2026-12-18: tentative answer held; a congenital myopathy or muscle disorder; most do not progress
+076	G71.8	no	OpenEvidence 2026-12-18: tentative answer held; a congenital myopathy or muscle disorder; most do not progress
+076	G71.9	no	OpenEvidence 2026-12-18: tentative answer held; a congenital myopathy or muscle disorder; most do not progress
+076	G93.41	yes	OpenEvidence 2026-12-18: an acute, unstable encephalopathy; ACIP's Tdap guidance cites acute encephalopathic conditions; counts while active
+076	G93.42	yes	OpenEvidence 2026-12-18: tentative answer held; a leukoencephalopathy or developmental and epileptic encephalopathy that progresses
+076	G93.43	yes	OpenEvidence 2026-12-18: tentative answer held; a leukoencephalopathy or developmental and epileptic encephalopathy that progresses
+076	G93.44	yes	OpenEvidence 2026-12-18: tentative answer held; a leukoencephalopathy or developmental and epileptic encephalopathy that progresses
+076	G93.45	yes	OpenEvidence 2026-12-18: tentative answer held; a leukoencephalopathy or developmental and epileptic encephalopathy that progresses
+080	T80.62XA	no	OpenEvidence 2026-12-18: tentative answer held; a serum reaction due to vaccination; a delayed immune-complex reaction may not be a severe allergy
+080	T80.62XD	no	OpenEvidence 2026-12-18: tentative answer held; a serum reaction due to vaccination; a delayed immune-complex reaction may not be a severe allergy
+080	T80.62XS	no	OpenEvidence 2026-12-18: tentative answer held; a serum reaction due to vaccination; a delayed immune-complex reaction may not be a severe allergy
+101	T78.00XA	no	OpenEvidence 2026-12-18: tentative answer held; an adverse reaction to egg that may be intolerance rather than allergy, or anaphylaxis to an unnamed food (OpenEvidence 2026-12-13: intolerance with a non-allergic manifestation does not count)
+101	T78.00XD	no	OpenEvidence 2026-12-18: tentative answer held; an adverse reaction to egg that may be intolerance rather than allergy, or anaphylaxis to an unnamed food (OpenEvidence 2026-12-13: intolerance with a non-allergic manifestation does not count)
+101	T78.00XS	no	OpenEvidence 2026-12-18: tentative answer held; an adverse reaction to egg that may be intolerance rather than allergy, or anaphylaxis to an unnamed food (OpenEvidence 2026-12-13: intolerance with a non-allergic manifestation does not count)
+101	T78.080A	yes	OpenEvidence 2026-12-18: tentative answer held; anaphylaxis to egg
+101	T78.080D	yes	OpenEvidence 2026-12-18: tentative answer held; anaphylaxis to egg
+101	T78.080S	yes	OpenEvidence 2026-12-18: tentative answer held; anaphylaxis to egg
+101	T78.081A	yes	OpenEvidence 2026-12-18: tentative answer held; anaphylaxis to egg
+101	T78.081D	yes	OpenEvidence 2026-12-18: tentative answer held; anaphylaxis to egg
+101	T78.081S	yes	OpenEvidence 2026-12-18: tentative answer held; anaphylaxis to egg
+101	T78.120A	yes	OpenEvidence 2026-12-18: T78.1 is the non-anaphylactic food allergy category; the baked-egg character is an IgE-mediated egg allergy phenotype; yellow fever guidance reaches minor egg reactions (weakest yes)
+101	T78.120D	yes	OpenEvidence 2026-12-18: T78.1 is the non-anaphylactic food allergy category; the baked-egg character is an IgE-mediated egg allergy phenotype; yellow fever guidance reaches minor egg reactions (weakest yes)
+101	T78.120S	yes	OpenEvidence 2026-12-18: T78.1 is the non-anaphylactic food allergy category; the baked-egg character is an IgE-mediated egg allergy phenotype; yellow fever guidance reaches minor egg reactions (weakest yes)
+101	T78.121A	yes	OpenEvidence 2026-12-18: T78.1 is the non-anaphylactic food allergy category; the baked-egg character is an IgE-mediated egg allergy phenotype; yellow fever guidance reaches minor egg reactions (weakest yes)
+101	T78.121D	yes	OpenEvidence 2026-12-18: T78.1 is the non-anaphylactic food allergy category; the baked-egg character is an IgE-mediated egg allergy phenotype; yellow fever guidance reaches minor egg reactions (weakest yes)
+101	T78.121S	yes	OpenEvidence 2026-12-18: T78.1 is the non-anaphylactic food allergy category; the baked-egg character is an IgE-mediated egg allergy phenotype; yellow fever guidance reaches minor egg reactions (weakest yes)
+101	T78.129A	yes	OpenEvidence 2026-12-18: T78.1 is the non-anaphylactic food allergy category; the baked-egg character is an IgE-mediated egg allergy phenotype; yellow fever guidance reaches minor egg reactions (weakest yes)
+101	T78.129D	yes	OpenEvidence 2026-12-18: T78.1 is the non-anaphylactic food allergy category; the baked-egg character is an IgE-mediated egg allergy phenotype; yellow fever guidance reaches minor egg reactions (weakest yes)
+101	T78.129S	yes	OpenEvidence 2026-12-18: T78.1 is the non-anaphylactic food allergy category; the baked-egg character is an IgE-mediated egg allergy phenotype; yellow fever guidance reaches minor egg reactions (weakest yes)
+101	Z91.010	no	OpenEvidence 2026-12-18: tentative answer held; an allergy to something other than egg, or not an allergy
+101	Z91.013	no	OpenEvidence 2026-12-18: tentative answer held; an allergy to something other than egg, or not an allergy
+101	Z91.014	no	OpenEvidence 2026-12-18: tentative answer held; an allergy to something other than egg, or not an allergy
+101	Z91.018	no	OpenEvidence 2026-12-18: tentative answer held; an allergy to something other than egg, or not an allergy
+104	Z91.048	no	OpenEvidence 2026-12-18: tentative answer held; an allergy to something other than latex, or not an allergy
+114	I12.9	no	OpenEvidence 2026-12-18: tentative answer held; chronic kidney disease short of end stage, or another device dependence
+114	I13.10	no	OpenEvidence 2026-12-18: tentative answer held; chronic kidney disease short of end stage, or another device dependence
+114	N18.1	no	OpenEvidence 2026-12-18: tentative answer held; chronic kidney disease short of end stage, or another device dependence
+114	N18.2	no	OpenEvidence 2026-12-18: tentative answer held; chronic kidney disease short of end stage, or another device dependence
+114	N18.4	no	OpenEvidence 2026-12-18: tentative answer held; chronic kidney disease short of end stage, or another device dependence
+114	N18.9	no	OpenEvidence 2026-12-18: tentative answer held; chronic kidney disease short of end stage, or another device dependence
+114	Z49.31	yes	OpenEvidence 2026-12-18: tentative answer held; adequacy testing for dialysis means the patient is on dialysis
+114	Z49.32	yes	OpenEvidence 2026-12-18: tentative answer held; adequacy testing for dialysis means the patient is on dialysis
+114	Z99.0	no	OpenEvidence 2026-12-18: tentative answer held; chronic kidney disease short of end stage, or another device dependence
+114	Z99.3	no	OpenEvidence 2026-12-18: tentative answer held; chronic kidney disease short of end stage, or another device dependence
