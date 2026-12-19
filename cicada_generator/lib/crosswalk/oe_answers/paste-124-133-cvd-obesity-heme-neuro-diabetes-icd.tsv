@@ -1,0 +1,356 @@
+observation	icd10cm	decision	decided by
+254	T82.319A	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.319D	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.319S	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.329A	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.329D	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.329S	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.339A	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.339D	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.339S	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.399A	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.399D	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.399S	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.518A	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.518D	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.518S	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.523A	yes	OpenEvidence 2026-12-18: an intra-aortic balloon pump is always a cardiac device (cardiogenic shock, high-risk PCI, cardiac surgery); lower confidence
+254	T82.523D	yes	OpenEvidence 2026-12-18: an intra-aortic balloon pump is always a cardiac device (cardiogenic shock, high-risk PCI, cardiac surgery); lower confidence
+254	T82.523S	yes	OpenEvidence 2026-12-18: an intra-aortic balloon pump is always a cardiac device (cardiogenic shock, high-risk PCI, cardiac surgery); lower confidence
+254	T82.528A	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.528D	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.528S	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.533A	yes	OpenEvidence 2026-12-18: an intra-aortic balloon pump is always a cardiac device (cardiogenic shock, high-risk PCI, cardiac surgery); lower confidence
+254	T82.533D	yes	OpenEvidence 2026-12-18: an intra-aortic balloon pump is always a cardiac device (cardiogenic shock, high-risk PCI, cardiac surgery); lower confidence
+254	T82.533S	yes	OpenEvidence 2026-12-18: an intra-aortic balloon pump is always a cardiac device (cardiogenic shock, high-risk PCI, cardiac surgery); lower confidence
+254	T82.538A	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.538D	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.538S	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.592A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.592D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.592S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.593A	yes	OpenEvidence 2026-12-18: an intra-aortic balloon pump is always a cardiac device (cardiogenic shock, high-risk PCI, cardiac surgery); lower confidence
+254	T82.593D	yes	OpenEvidence 2026-12-18: an intra-aortic balloon pump is always a cardiac device (cardiogenic shock, high-risk PCI, cardiac surgery); lower confidence
+254	T82.593S	yes	OpenEvidence 2026-12-18: an intra-aortic balloon pump is always a cardiac device (cardiogenic shock, high-risk PCI, cardiac surgery); lower confidence
+254	T82.595A	no	OpenEvidence 2026-12-18: umbrella device is a vena cava filter, placed for venous thromboembolism; not heart or arterial disease
+254	T82.595D	no	OpenEvidence 2026-12-18: umbrella device is a vena cava filter, placed for venous thromboembolism; not heart or arterial disease
+254	T82.595S	no	OpenEvidence 2026-12-18: umbrella device is a vena cava filter, placed for venous thromboembolism; not heart or arterial disease
+254	T82.598A	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.598D	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.598S	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.599A	no	OpenEvidence 2026-12-18: unnamed device; the named T82.5 siblings include dialysis fistulas, infusion catheters and filters
+254	T82.599D	no	OpenEvidence 2026-12-18: unnamed device; the named T82.5 siblings include dialysis fistulas, infusion catheters and filters
+254	T82.599S	no	OpenEvidence 2026-12-18: unnamed device; the named T82.5 siblings include dialysis fistulas, infusion catheters and filters
+254	T82.817A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.817D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.817S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.818A	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.818D	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.818S	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.827A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.827D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.827S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.828A	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.828D	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.828S	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.837A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.837D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.837S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.838A	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.838D	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.838S	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.847A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.847D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.847S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.848A	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.848D	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.848S	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.855A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.855D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.855S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.856A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.856D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.856S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve, cardiac device, coronary graft or arterial graft or stent means chronic heart or arterial disease
+254	T82.858A	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.858D	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T82.858S	no	OpenEvidence 2026-12-18: tentative answer held; the device or graft may or may not be for heart or arterial disease
+254	T86.20	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+254	T86.22	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+254	T86.23	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+254	T86.290	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+254	T86.298	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+254	T86.30	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+254	T86.31	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+254	T86.32	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+254	T86.33	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+254	T86.39	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+254	Z87.75	no	OpenEvidence 2026-12-18: tentative answer held; a history or status unrelated to heart or arterial disease
+254	Z95.0	yes	OpenEvidence 2026-12-18: tentative answer held; a pacemaker, defibrillator, valve, coronary or peripheral arterial implant, or assist device means chronic heart or arterial disease
+254	Z95.2	yes	OpenEvidence 2026-12-18: tentative answer held; a pacemaker, defibrillator, valve, coronary or peripheral arterial implant, or assist device means chronic heart or arterial disease
+254	Z95.3	yes	OpenEvidence 2026-12-18: tentative answer held; a pacemaker, defibrillator, valve, coronary or peripheral arterial implant, or assist device means chronic heart or arterial disease
+254	Z95.4	yes	OpenEvidence 2026-12-18: tentative answer held; a pacemaker, defibrillator, valve, coronary or peripheral arterial implant, or assist device means chronic heart or arterial disease
+254	Z95.5	yes	OpenEvidence 2026-12-18: tentative answer held; a pacemaker, defibrillator, valve, coronary or peripheral arterial implant, or assist device means chronic heart or arterial disease
+254	Z95.810	yes	OpenEvidence 2026-12-18: tentative answer held; a pacemaker, defibrillator, valve, coronary or peripheral arterial implant, or assist device means chronic heart or arterial disease
+254	Z95.811	yes	OpenEvidence 2026-12-18: tentative answer held; a pacemaker, defibrillator, valve, coronary or peripheral arterial implant, or assist device means chronic heart or arterial disease
+254	Z95.812	yes	OpenEvidence 2026-12-18: tentative answer held; a pacemaker, defibrillator, valve, coronary or peripheral arterial implant, or assist device means chronic heart or arterial disease
+254	Z95.818	yes	OpenEvidence 2026-12-18: tentative answer held; a pacemaker, defibrillator, valve, coronary or peripheral arterial implant, or assist device means chronic heart or arterial disease
+254	Z95.820	yes	OpenEvidence 2026-12-18: tentative answer held; a pacemaker, defibrillator, valve, coronary or peripheral arterial implant, or assist device means chronic heart or arterial disease
+254	Z95.9	yes	OpenEvidence 2026-12-18: nearly every specified Z95 sibling is a yes; weakest call
+254	Z98.62	yes	OpenEvidence 2026-12-18: tentative answer held; a pacemaker, defibrillator, valve, coronary or peripheral arterial implant, or assist device means chronic heart or arterial disease
+257	E66.09	no	OpenEvidence 2026-12-18: tentative answer held; overweight or obesity below class 3
+257	E66.1	no	OpenEvidence 2026-12-18: tentative answer held; overweight or obesity below class 3
+257	E66.3	no	OpenEvidence 2026-12-18: tentative answer held; overweight or obesity below class 3
+257	E66.813	yes	OpenEvidence 2026-12-18: tentative answer held; class 3 obesity is severe obesity
+257	Z68.55	no	OpenEvidence 2026-12-18: tentative answer held; a pediatric body mass index from 1.2 to 1.4 times the 95th percentile is class 2 obesity
+257	Z68.56	yes	OpenEvidence 2026-12-18: tentative answer held; a pediatric body mass index at or above 1.4 times the 95th percentile is severe obesity
+258	C88.01	no	OpenEvidence 2026-12-18: tentative answer held; an acute leukemia, lymphoid neoplasm or other blood cancer (OpenEvidence 2026-12-17: blood cancers are never chronic blood disorders, except the clonal myeloid neoplasms named)
+258	C88.81	no	OpenEvidence 2026-12-18: tentative answer held; an acute leukemia, lymphoid neoplasm or other blood cancer (OpenEvidence 2026-12-17: blood cancers are never chronic blood disorders, except the clonal myeloid neoplasms named)
+258	C92.11	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic myeloid, chronic myelomonocytic or juvenile myelomonocytic leukemia, which OpenEvidence ruled chronic blood disorders on 2026-12-12; remission or relapse does not change it
+258	C92.12	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic myeloid, chronic myelomonocytic or juvenile myelomonocytic leukemia, which OpenEvidence ruled chronic blood disorders on 2026-12-12; remission or relapse does not change it
+258	C92.21	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic myeloid, chronic myelomonocytic or juvenile myelomonocytic leukemia, which OpenEvidence ruled chronic blood disorders on 2026-12-12; remission or relapse does not change it
+258	C92.22	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic myeloid, chronic myelomonocytic or juvenile myelomonocytic leukemia, which OpenEvidence ruled chronic blood disorders on 2026-12-12; remission or relapse does not change it
+258	C93.11	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic myeloid, chronic myelomonocytic or juvenile myelomonocytic leukemia, which OpenEvidence ruled chronic blood disorders on 2026-12-12; remission or relapse does not change it
+258	C93.12	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic myeloid, chronic myelomonocytic or juvenile myelomonocytic leukemia, which OpenEvidence ruled chronic blood disorders on 2026-12-12; remission or relapse does not change it
+258	C93.32	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic myeloid, chronic myelomonocytic or juvenile myelomonocytic leukemia, which OpenEvidence ruled chronic blood disorders on 2026-12-12; remission or relapse does not change it
+258	D46.0	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D46.4	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D46.B	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D51.3	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	D51.8	no	OpenEvidence 2026-12-18: tentative answer held; a blood disorder that may be chronic or transient
+258	D55.3	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D55.9	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D59.11	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D59.13	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D59.19	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D59.5	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D59.8	no	OpenEvidence 2026-12-18: tentative answer held; a blood disorder that may be chronic or transient
+258	D59.9	yes	OpenEvidence 2026-12-18: its only inclusion term is chronic idiopathic hemolytic anemia; other forms have their own codes
+258	D60.8	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D61.03	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D64.1	no	OpenEvidence 2026-12-18: tentative answer held; a blood disorder that may be chronic or transient
+258	D64.2	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	D64.89	no	OpenEvidence 2026-12-18: tentative answer held; a blood disorder that may be chronic or transient
+258	D64.9	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	D69.0	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	D69.41	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D69.8	no	OpenEvidence 2026-12-18: tentative answer held; a blood disorder that may be chronic or transient
+258	D69.9	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	D70.1	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	D70.3	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	D70.4	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D71.1	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D71.9	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D72.111	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D72.119	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	D72.810	no	OpenEvidence 2026-12-18: tentative answer held; a blood disorder that may be chronic or transient
+258	D72.9	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	D74.8	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	D74.9	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	D75.84	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	D75.A	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	E70.338	yes	OpenEvidence 2026-12-18: tentative answer held; a chronic non-malignant blood disorder, or a myelodysplastic syndrome (OpenEvidence 2026-12-12: myelodysplastic syndromes count)
+258	P61.0	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	P61.1	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	P61.2	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	P61.5	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	P61.6	no	OpenEvidence 2026-12-18: tentative answer held; a transient, drug-induced, deficiency or neonatal blood disorder, methemoglobinemia (excluded, OpenEvidence 2026-12-16), or a disorder without a blood disease
+258	P61.8	no	OpenEvidence 2026-12-18: tentative answer held; a blood disorder that may be chronic or transient
+260	E74.00	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	E74.01	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	E74.03	no	OpenEvidence 2026-12-18: tentative answer held; a muscle, nerve or brain condition that may or may not weaken breathing or airway clearance
+260	E74.04	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	E74.05	no	OpenEvidence 2026-12-18: tentative answer held; a muscle, nerve or brain condition that may or may not weaken breathing or airway clearance
+260	E74.09	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	G12.0	yes	OpenEvidence 2026-12-18: tentative answer held; infantile spinal muscular atrophy weakens the breathing muscles
+260	G61.1	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	G61.81	no	OpenEvidence 2026-12-18: tentative answer held; a muscle, nerve or brain condition that may or may not weaken breathing or airway clearance
+260	G61.9	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	G71.14	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	G80.1	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	G80.2	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	G80.3	yes	OpenEvidence 2026-12-18: dyskinetic cerebral palsy is mostly GMFCS IV-V with dysphagia; early death mostly from aspiration
+260	G80.4	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	G80.8	no	OpenEvidence 2026-12-18: tentative answer held; a muscle, nerve or brain condition that may or may not weaken breathing or airway clearance
+260	G80.9	no	OpenEvidence 2026-12-18: tentative answer held; a muscle, nerve or brain condition that may or may not weaken breathing or airway clearance
+260	G82.20	no	OpenEvidence 2026-12-18: tentative answer held; a muscle, nerve or brain condition that may or may not weaken breathing or airway clearance
+260	G82.21	no	OpenEvidence 2026-12-18: tentative answer held; a muscle, nerve or brain condition that may or may not weaken breathing or airway clearance
+260	G82.22	no	OpenEvidence 2026-12-18: tentative answer held; a muscle, nerve or brain condition that may or may not weaken breathing or airway clearance
+260	M33.00	no	OpenEvidence 2026-12-18: tentative answer held; inflammatory myopathy that may or may not weaken breathing muscles
+260	M33.02	no	OpenEvidence 2026-12-18: tentative answer held; inflammatory myopathy that may or may not weaken breathing muscles
+260	M33.03	no	OpenEvidence 2026-12-18: tentative answer held; dermatomyositis without muscle disease
+260	M33.09	no	OpenEvidence 2026-12-18: tentative answer held; inflammatory myopathy that may or may not weaken breathing muscles
+260	M33.10	no	OpenEvidence 2026-12-18: tentative answer held; inflammatory myopathy that may or may not weaken breathing muscles
+260	M33.12	no	OpenEvidence 2026-12-18: tentative answer held; inflammatory myopathy that may or may not weaken breathing muscles
+260	M33.13	no	OpenEvidence 2026-12-18: tentative answer held; dermatomyositis without muscle disease
+260	M33.19	no	OpenEvidence 2026-12-18: tentative answer held; inflammatory myopathy that may or may not weaken breathing muscles
+260	M33.20	no	OpenEvidence 2026-12-18: tentative answer held; inflammatory myopathy that may or may not weaken breathing muscles
+260	M33.22	no	OpenEvidence 2026-12-18: tentative answer held; inflammatory myopathy that may or may not weaken breathing muscles
+260	M33.29	no	OpenEvidence 2026-12-18: tentative answer held; inflammatory myopathy that may or may not weaken breathing muscles
+260	M33.90	no	OpenEvidence 2026-12-18: tentative answer held; inflammatory myopathy that may or may not weaken breathing muscles
+260	M33.92	no	OpenEvidence 2026-12-18: tentative answer held; inflammatory myopathy that may or may not weaken breathing muscles
+260	M33.93	no	OpenEvidence 2026-12-18: tentative answer held; dermatomyositis without muscle disease
+260	M33.99	no	OpenEvidence 2026-12-18: tentative answer held; inflammatory myopathy that may or may not weaken breathing muscles
+260	M34.81	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	M34.83	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	M34.89	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	M35.00	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	M35.01	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	M35.02	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	M35.04	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	M35.05	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	M35.06	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	M35.07	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	M35.08	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	M35.09	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	M35.0A	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	M35.0B	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+260	M35.0C	no	OpenEvidence 2026-12-18: tentative answer held; a condition that does not weaken breathing or airway clearance
+262	R52	no	OpenEvidence 2026-12-18: tentative answer held; pain, syncope or hemorrhage is not frailty
+262	R55	no	OpenEvidence 2026-12-18: tentative answer held; pain, syncope or hemorrhage is not frailty
+262	R58	no	OpenEvidence 2026-12-18: tentative answer held; pain, syncope or hemorrhage is not frailty
+263	E09.610	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic nerve complication
+263	E10.618	no	OpenEvidence 2026-12-18: tentative answer held; diabetes without a nerve complication
+263	E11.618	no	OpenEvidence 2026-12-18: tentative answer held; diabetes without a nerve complication
+263	E13.610	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic nerve complication
+264	E10.3211	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3212	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3213	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3219	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3311	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3312	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3313	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3319	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3411	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3412	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3413	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3419	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3511	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3512	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3513	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3519	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3521	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3522	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3523	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3529	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3531	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3532	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3533	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3539	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3541	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3542	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3543	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3549	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3551	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3552	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3553	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.3559	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.37X1	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.37X2	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.37X3	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E10.37X9	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E11.3211	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E11.3212	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E11.3213	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E11.3219	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E11.3311	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E11.3312	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E11.3313	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E11.3319	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E11.37X1	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E11.37X2	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E11.37X3	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E11.37X9	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3211	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3212	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3213	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3219	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3291	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3292	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3293	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3299	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3311	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3312	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3313	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3319	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3411	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3412	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3413	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3419	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3491	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3492	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3493	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3499	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3511	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3512	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3513	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3519	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3521	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3522	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3523	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3529	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3531	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3532	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3533	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3539	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3541	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3542	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3543	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3549	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3551	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3552	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3553	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3559	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3591	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3592	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3593	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.3599	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.37X1	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.37X2	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.37X3	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.37X9	yes	OpenEvidence 2026-12-18: tentative answer held; a diabetic retinal complication
+264	E13.39	no	OpenEvidence 2026-12-18: tentative answer held; another diabetic eye complication may be retinal
+265	E10.21	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.22	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.29	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.311	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.319	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3211	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3212	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3213	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3219	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3291	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3292	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3293	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3299	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3311	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3312	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3313	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3319	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3391	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3392	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3393	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3399	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3411	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3412	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3413	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3419	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3491	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3492	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3493	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3499	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3511	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3512	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3513	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3519	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3521	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3522	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3523	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3529	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3531	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3532	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3533	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3539	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3541	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3542	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3543	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3549	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage

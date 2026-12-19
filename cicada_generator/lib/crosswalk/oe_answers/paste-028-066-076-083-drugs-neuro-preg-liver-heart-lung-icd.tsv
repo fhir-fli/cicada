@@ -1,0 +1,468 @@
+observation	icd10cm	decision	decided by
+040	F15.151	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.159	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.180	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.181	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.182	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.188	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.19	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.20	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.220	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.221	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.222	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.229	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.23	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.24	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.250	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.251	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.259	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.280	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.281	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.282	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.288	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.29	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.90	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.920	no	OpenEvidence 2026-12-18: caffeine diagnoses are assigned to this code, so it does not establish illegal drug use
+040	F15.921	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.922	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.929	no	OpenEvidence 2026-12-18: caffeine diagnoses are assigned to this code, so it does not establish illegal drug use
+040	F15.93	no	OpenEvidence 2026-12-18: caffeine diagnoses are assigned to this code, so it does not establish illegal drug use
+040	F15.94	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.950	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.951	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.959	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.980	no	OpenEvidence 2026-12-18: caffeine diagnoses are assigned to this code, so it does not establish illegal drug use
+040	F15.981	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.982	no	OpenEvidence 2026-12-18: caffeine diagnoses are assigned to this code, so it does not establish illegal drug use
+040	F15.988	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F15.99	no	OpenEvidence 2026-12-18: caffeine diagnoses are assigned to this code, so it does not establish illegal drug use
+040	F16.120	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.121	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+040	F16.122	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Drug Misuse" (HL7 Patient Care WG Steward); "Substance Abuse" (Joint Commission)
+260	E74.02	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G12.1	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G12.20	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G12.22	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G12.23	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G12.24	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G12.25	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G12.29	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G12.8	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G12.9	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G14	yes	OpenEvidence 2026-12-18: tentative answer held; neuromuscular disease that can weaken respiratory muscles; the code does not say it does
+260	G61.0	no	OpenEvidence 2026-12-18: Guillain-Barre syndrome is monophasic; the code cannot show residual deficit
+260	G70.00	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G70.01	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G70.1	no	OpenEvidence 2026-12-18: tentative answer held; toxic, drug-induced or acute myopathy is usually reversible; OpenEvidence ruled drug-induced myopathy no on 2026-11-21
+260	G70.2	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G70.80	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G70.81	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G70.89	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G71.11	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G71.12	no	OpenEvidence 2026-12-18: nondystrophic myotonia: stiffness without progressive wasting; respiratory-muscle weakness is not a feature
+260	G71.13	no	OpenEvidence 2026-12-18: Schwartz-Jampel: myotonia with skeletal dysplasia; respiratory-muscle weakness is not a defining feature
+260	G71.19	no	OpenEvidence 2026-12-18: nondystrophic myotonia: stiffness without progressive wasting; respiratory-muscle weakness is not a feature
+260	G71.20	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G71.21	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G71.220	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G71.228	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G71.29	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G71.3	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G71.8	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G71.9	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G72.0	no	OpenEvidence 2026-12-18: tentative answer held; toxic, drug-induced or acute myopathy is usually reversible; OpenEvidence ruled drug-induced myopathy no on 2026-11-21
+260	G72.1	no	OpenEvidence 2026-12-18: tentative answer held; toxic, drug-induced or acute myopathy is usually reversible; OpenEvidence ruled drug-induced myopathy no on 2026-11-21
+260	G72.2	no	OpenEvidence 2026-12-18: tentative answer held; toxic, drug-induced or acute myopathy is usually reversible; OpenEvidence ruled drug-induced myopathy no on 2026-11-21
+260	G72.3	no	OpenEvidence 2026-12-18: periodic paralysis spares respiratory muscles; late fixed weakness is limb-girdle
+260	G72.41	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G72.49	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G72.81	no	OpenEvidence 2026-12-18: tentative answer held; toxic, drug-induced or acute myopathy is usually reversible; OpenEvidence ruled drug-induced myopathy no on 2026-11-21
+260	G72.9	no	OpenEvidence 2026-12-18: unspecified myopathy includes acquired and reversible myopathies
+260	G73.1	yes	OpenEvidence 2026-12-18: tentative answer held; neuromuscular disease that can weaken respiratory muscles; the code does not say it does
+260	G73.3	yes	OpenEvidence 2026-12-18: tentative answer held; neuromuscular disease that can weaken respiratory muscles; the code does not say it does
+260	G73.7	no	OpenEvidence 2026-12-18: endocrine and metabolic myopathies are mostly proximal-limb and treatable; the underlying disease decides
+260	G80.0	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G82.50	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G82.51	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G82.52	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G82.53	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	G82.54	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	M33.01	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	M33.11	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	M33.21	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	M33.91	yes	OpenEvidence 2026-12-18: tentative answer held; a published code list for this condition holds the code: "Neuromuscular Disorder" (Mathematica PSI Steward)
+260	M34.82	no	OpenEvidence 2026-12-18: connective-tissue myopathy is typically mild and proximal; no bulbar or respiratory involvement stated
+260	M35.03	no	OpenEvidence 2026-12-18: connective-tissue myopathy is typically mild and proximal; no bulbar or respiratory involvement stated
+260	M41.40	yes	OpenEvidence 2026-12-18: tentative answer held; neuromuscular disease that can weaken respiratory muscles; the code does not say it does
+260	M41.41	yes	OpenEvidence 2026-12-18: tentative answer held; neuromuscular disease that can weaken respiratory muscles; the code does not say it does
+260	M41.42	yes	OpenEvidence 2026-12-18: tentative answer held; neuromuscular disease that can weaken respiratory muscles; the code does not say it does
+260	M41.43	yes	OpenEvidence 2026-12-18: tentative answer held; neuromuscular disease that can weaken respiratory muscles; the code does not say it does
+260	M41.44	yes	OpenEvidence 2026-12-18: tentative answer held; neuromuscular disease that can weaken respiratory muscles; the code does not say it does
+260	M41.45	yes	OpenEvidence 2026-12-18: tentative answer held; neuromuscular disease that can weaken respiratory muscles; the code does not say it does
+260	M41.46	yes	OpenEvidence 2026-12-18: tentative answer held; neuromuscular disease that can weaken respiratory muscles; the code does not say it does
+260	M41.47	yes	OpenEvidence 2026-12-18: tentative answer held; neuromuscular disease that can weaken respiratory muscles; the code does not say it does
+005	B18.0	no	OpenEvidence 2026-12-18: tentative answer held; a hepatitis virus other than C, or viral hepatitis of unstated type
+005	B18.9	no	OpenEvidence 2026-12-18: tentative answer held; a hepatitis virus other than C, or viral hepatitis of unstated type
+007	O00.00	yes	OpenEvidence 2026-12-18: tentative answer held; an ectopic pregnancy is a current pregnancy
+007	O00.01	yes	OpenEvidence 2026-12-18: tentative answer held; an ectopic pregnancy is a current pregnancy
+007	O00.101	yes	OpenEvidence 2026-12-18: tentative answer held; an ectopic pregnancy is a current pregnancy
+007	O00.102	yes	OpenEvidence 2026-12-18: tentative answer held; an ectopic pregnancy is a current pregnancy
+007	O00.109	yes	OpenEvidence 2026-12-18: tentative answer held; an ectopic pregnancy is a current pregnancy
+007	O00.201	yes	OpenEvidence 2026-12-18: tentative answer held; an ectopic pregnancy is a current pregnancy
+007	O00.202	yes	OpenEvidence 2026-12-18: tentative answer held; an ectopic pregnancy is a current pregnancy
+007	O00.209	yes	OpenEvidence 2026-12-18: tentative answer held; an ectopic pregnancy is a current pregnancy
+007	O00.80	yes	OpenEvidence 2026-12-18: tentative answer held; an ectopic pregnancy is a current pregnancy
+007	O00.81	yes	OpenEvidence 2026-12-18: tentative answer held; an ectopic pregnancy is a current pregnancy
+007	O00.90	yes	OpenEvidence 2026-12-18: tentative answer held; an ectopic pregnancy is a current pregnancy
+007	Z32.00	no	OpenEvidence 2026-12-18: tentative answer held; an encounter that does not establish a current pregnancy
+007	Z32.02	no	OpenEvidence 2026-12-18: tentative answer held; an encounter that does not establish a current pregnancy
+007	Z32.2	no	OpenEvidence 2026-12-18: tentative answer held; childbirth classes are usually taken while pregnant, but the code does not say so
+007	Z33.2	no	OpenEvidence 2026-12-18: tentative answer held; an encounter that does not establish a current pregnancy
+009	O91.02	no	OpenEvidence 2026-12-18: tentative answer held; a breast problem in the puerperium, usually but not always while breastfeeding
+009	O91.12	no	OpenEvidence 2026-12-18: tentative answer held; a breast problem in the puerperium, usually but not always while breastfeeding
+009	O91.22	no	OpenEvidence 2026-12-18: tentative answer held; a breast problem in the puerperium, usually but not always while breastfeeding
+009	O92.02	no	OpenEvidence 2026-12-18: tentative answer held; a breast problem in the puerperium, usually but not always while breastfeeding
+009	O92.12	no	OpenEvidence 2026-12-18: tentative answer held; a breast problem in the puerperium, usually but not always while breastfeeding
+009	O92.4	yes	OpenEvidence 2026-12-18: tentative answer held; hypogalactia is low milk supply in a woman who is breastfeeding
+009	Z39.0	no	OpenEvidence 2026-12-18: tentative answer held; postpartum care does not say whether the mother breastfeeds
+009	Z39.2	no	OpenEvidence 2026-12-18: tentative answer held; postpartum care does not say whether the mother breastfeeds
+010	G96.11	no	OpenEvidence 2026-12-18: tentative answer held; a dural tear often leaks cerebrospinal fluid, but the code does not say it does
+011	Z96.22	no	OpenEvidence 2026-12-18: tentative answer held; an implant that is not in the ear
+011	Z96.29	no	OpenEvidence 2026-12-18: tentative answer held; another ear implant, such as an auditory brainstem implant, may carry the same meningitis risk as a cochlear implant
+014	P70.3	no	OpenEvidence 2026-12-18: tentative answer held; neonatal transient glucose disorder or another long-term drug that does not imply diabetes
+014	P70.4	no	OpenEvidence 2026-12-18: tentative answer held; neonatal transient glucose disorder or another long-term drug that does not imply diabetes
+014	P70.8	no	OpenEvidence 2026-12-18: tentative answer held; neonatal transient glucose disorder or another long-term drug that does not imply diabetes
+014	P70.9	no	OpenEvidence 2026-12-18: tentative answer held; neonatal transient glucose disorder or another long-term drug that does not imply diabetes
+014	Z79.1	no	OpenEvidence 2026-12-18: tentative answer held; neonatal transient glucose disorder or another long-term drug that does not imply diabetes
+014	Z79.2	no	OpenEvidence 2026-12-18: tentative answer held; neonatal transient glucose disorder or another long-term drug that does not imply diabetes
+014	Z79.3	no	OpenEvidence 2026-12-18: tentative answer held; neonatal transient glucose disorder or another long-term drug that does not imply diabetes
+014	Z79.84	no	OpenEvidence 2026-12-18: tentative answer held; these drugs are mostly for diabetes, but also for prediabetes, polycystic ovary syndrome or obesity
+014	Z79.85	no	OpenEvidence 2026-12-18: tentative answer held; these drugs are mostly for diabetes, but also for prediabetes, polycystic ovary syndrome or obesity
+015	I85.00	yes	OpenEvidence 2026-12-18: tentative answer held; esophageal varices come from portal hypertension, almost always from chronic liver disease (OpenEvidence ruled I85.1- yes on 2026-12-17)
+015	I85.01	yes	OpenEvidence 2026-12-18: tentative answer held; esophageal varices come from portal hypertension, almost always from chronic liver disease (OpenEvidence ruled I85.1- yes on 2026-12-17)
+015	K75.0	no	OpenEvidence 2026-12-18: tentative answer held; an acute liver infection, a biliary tract disorder or a neonatal gut disorder
+015	K75.1	no	OpenEvidence 2026-12-18: tentative answer held; an acute liver infection, a biliary tract disorder or a neonatal gut disorder
+015	K75.2	no	OpenEvidence 2026-12-18: tentative answer held; an acute liver infection, a biliary tract disorder or a neonatal gut disorder
+015	K75.89	no	OpenEvidence 2026-12-18: tentative answer held; can be part of chronic liver disease but also of an acute or transient liver injury
+015	K75.9	no	OpenEvidence 2026-12-18: tentative answer held; can be part of chronic liver disease but also of an acute or transient liver injury
+015	K76.4	no	OpenEvidence 2026-12-18: tentative answer held; can be part of chronic liver disease but also of an acute or transient liver injury
+015	K76.81	yes	OpenEvidence 2026-12-18: tentative answer held; hepatopulmonary syndrome occurs with portal hypertension from chronic liver disease
+015	K76.82	yes	OpenEvidence 2026-12-18: outside acute liver failure (K72.0-), hepatic encephalopathy is a defining complication of cirrhosis and portosystemic shunting
+015	P78.82	no	OpenEvidence 2026-12-18: tentative answer held; an acute liver infection, a biliary tract disorder or a neonatal gut disorder
+015	P78.83	no	OpenEvidence 2026-12-18: tentative answer held; an acute liver infection, a biliary tract disorder or a neonatal gut disorder
+015	P78.84	no	OpenEvidence 2026-12-18: tentative answer held; can be part of chronic liver disease but also of an acute or transient liver injury
+016	A52.00	no	OpenEvidence 2026-12-18: tentative answer held; cardiovascular syphilis of unstated site may be aortic, not cardiac
+016	A52.01	no	OpenEvidence 2026-12-18: tentative answer held; an infection or sarcoidosis not of the heart (this condition is heart disease only)
+016	A52.02	no	OpenEvidence 2026-12-18: tentative answer held; an infection or sarcoidosis not of the heart (this condition is heart disease only)
+016	A52.03	yes	OpenEvidence 2026-12-18: tentative answer held; late syphilis of the heart or its valves is chronic heart disease
+016	A52.04	no	OpenEvidence 2026-12-18: tentative answer held; an infection or sarcoidosis not of the heart (this condition is heart disease only)
+016	A52.05	no	OpenEvidence 2026-12-18: tentative answer held; an infection or sarcoidosis not of the heart (this condition is heart disease only)
+016	A52.06	yes	OpenEvidence 2026-12-18: tentative answer held; late syphilis of the heart or its valves is chronic heart disease
+016	B33.23	no	OpenEvidence 2026-12-18: tentative answer held; an infection or sarcoidosis not of the heart (this condition is heart disease only)
+016	B57.1	no	OpenEvidence 2026-12-18: tentative answer held; an infection or sarcoidosis not of the heart (this condition is heart disease only)
+016	B57.5	no	OpenEvidence 2026-12-18: tentative answer held; an infection or sarcoidosis not of the heart (this condition is heart disease only)
+016	D86.81	no	OpenEvidence 2026-12-18: tentative answer held; an infection or sarcoidosis not of the heart (this condition is heart disease only)
+016	D86.82	no	OpenEvidence 2026-12-18: tentative answer held; an infection or sarcoidosis not of the heart (this condition is heart disease only)
+016	D86.83	no	OpenEvidence 2026-12-18: tentative answer held; an infection or sarcoidosis not of the heart (this condition is heart disease only)
+016	D86.84	no	OpenEvidence 2026-12-18: tentative answer held; an infection or sarcoidosis not of the heart (this condition is heart disease only)
+016	D86.86	no	OpenEvidence 2026-12-18: tentative answer held; an infection or sarcoidosis not of the heart (this condition is heart disease only)
+016	D86.87	no	OpenEvidence 2026-12-18: tentative answer held; an infection or sarcoidosis not of the heart (this condition is heart disease only)
+016	D86.89	no	OpenEvidence 2026-12-18: tentative answer held; an infection or sarcoidosis not of the heart (this condition is heart disease only)
+016	E85.1	no	OpenEvidence 2026-12-18: tentative answer held; amyloidosis that often but not always involves the heart
+016	E85.2	no	OpenEvidence 2026-12-18: tentative answer held; amyloidosis that often but not always involves the heart
+016	E85.81	yes	OpenEvidence 2026-12-18: AL amyloidosis involves the heart in 70-80% and cardiac disease is the leading cause of death (borderline)
+016	E85.89	no	OpenEvidence 2026-12-18: tentative answer held; amyloidosis that often but not always involves the heart
+016	I21.B	yes	OpenEvidence 2026-12-18: tentative answer held; coronary artery disease or heart failure
+016	I22.8	yes	OpenEvidence 2026-12-18: tentative answer held; coronary artery disease or heart failure
+016	I23.7	yes	OpenEvidence 2026-12-18: tentative answer held; coronary artery disease or heart failure
+016	I24.0	yes	OpenEvidence 2026-12-18: tentative answer held; coronary artery disease or heart failure
+016	I27.20	no	OpenEvidence 2026-12-18: tentative answer held; pulmonary hypertension or pulmonary heart disease; this condition is heart disease, and this is heart disease only when it causes right heart failure
+016	I27.21	no	OpenEvidence 2026-12-18: tentative answer held; pulmonary hypertension or pulmonary heart disease; this condition is heart disease, and this is heart disease only when it causes right heart failure
+016	I27.23	no	OpenEvidence 2026-12-18: tentative answer held; pulmonary hypertension or pulmonary heart disease; this condition is heart disease, and this is heart disease only when it causes right heart failure
+016	I27.24	no	OpenEvidence 2026-12-18: tentative answer held; pulmonary hypertension or pulmonary heart disease; this condition is heart disease, and this is heart disease only when it causes right heart failure
+016	I27.840	yes	OpenEvidence 2026-12-18: tentative answer held; a Fontan circulation means single-ventricle congenital heart disease
+016	I27.841	yes	OpenEvidence 2026-12-18: tentative answer held; a Fontan circulation means single-ventricle congenital heart disease
+016	I27.848	yes	OpenEvidence 2026-12-18: tentative answer held; a Fontan circulation means single-ventricle congenital heart disease
+016	I27.849	yes	OpenEvidence 2026-12-18: tentative answer held; a Fontan circulation means single-ventricle congenital heart disease
+016	I27.9	yes	OpenEvidence 2026-12-18: the code names chronic pulmonary heart disease (inclusion term chronic cardiopulmonary disease) (borderline)
+016	I50.40	yes	OpenEvidence 2026-12-18: tentative answer held; coronary artery disease or heart failure
+016	I51.3	no	OpenEvidence 2026-12-18: tentative answer held; an intracardiac thrombus usually comes with heart disease but is not itself a chronic disease
+016	K76.0	no	OpenEvidence 2026-12-18: tentative answer held; a procedural complication, lymphedema, hypertension or liver disease, not chronic heart disease
+016	K76.2	no	OpenEvidence 2026-12-18: tentative answer held; a procedural complication, lymphedema, hypertension or liver disease, not chronic heart disease
+016	K76.3	no	OpenEvidence 2026-12-18: tentative answer held; a procedural complication, lymphedema, hypertension or liver disease, not chronic heart disease
+016	K76.4	no	OpenEvidence 2026-12-18: tentative answer held; a procedural complication, lymphedema, hypertension or liver disease, not chronic heart disease
+016	K76.5	no	OpenEvidence 2026-12-18: tentative answer held; a procedural complication, lymphedema, hypertension or liver disease, not chronic heart disease
+016	K76.6	no	OpenEvidence 2026-12-18: tentative answer held; a procedural complication, lymphedema, hypertension or liver disease, not chronic heart disease
+016	K76.7	no	OpenEvidence 2026-12-18: tentative answer held; a procedural complication, lymphedema, hypertension or liver disease, not chronic heart disease
+016	K76.9	no	OpenEvidence 2026-12-18: tentative answer held; a procedural complication, lymphedema, hypertension or liver disease, not chronic heart disease
+016	M05.311	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.312	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.319	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.321	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.322	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.329	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.331	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.332	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.339	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.341	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.342	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.349	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.351	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.352	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.359	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.361	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.362	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.369	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.371	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.372	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.379	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	M05.39	yes	OpenEvidence 2026-12-18: tentative answer held; rheumatoid heart disease
+016	O10.111	yes	OpenEvidence 2026-12-18: tentative answer held; pre-existing hypertensive heart disease in pregnancy is chronic heart disease
+016	O10.112	yes	OpenEvidence 2026-12-18: tentative answer held; pre-existing hypertensive heart disease in pregnancy is chronic heart disease
+016	O10.113	yes	OpenEvidence 2026-12-18: tentative answer held; pre-existing hypertensive heart disease in pregnancy is chronic heart disease
+016	O10.119	yes	OpenEvidence 2026-12-18: tentative answer held; pre-existing hypertensive heart disease in pregnancy is chronic heart disease
+016	O10.12	yes	OpenEvidence 2026-12-18: tentative answer held; pre-existing hypertensive heart disease in pregnancy is chronic heart disease
+016	O10.13	yes	OpenEvidence 2026-12-18: tentative answer held; pre-existing hypertensive heart disease in pregnancy is chronic heart disease
+016	O10.311	yes	OpenEvidence 2026-12-18: tentative answer held; pre-existing hypertensive heart disease in pregnancy is chronic heart disease
+016	O10.312	yes	OpenEvidence 2026-12-18: tentative answer held; pre-existing hypertensive heart disease in pregnancy is chronic heart disease
+016	O10.313	yes	OpenEvidence 2026-12-18: tentative answer held; pre-existing hypertensive heart disease in pregnancy is chronic heart disease
+016	O10.33	yes	OpenEvidence 2026-12-18: tentative answer held; pre-existing hypertensive heart disease in pregnancy is chronic heart disease
+016	O90.0	no	OpenEvidence 2026-12-18: tentative answer held; hypertension without heart disease, or a puerperal complication
+016	O90.1	no	OpenEvidence 2026-12-18: tentative answer held; hypertension without heart disease, or a puerperal complication
+016	O90.2	no	OpenEvidence 2026-12-18: tentative answer held; hypertension without heart disease, or a puerperal complication
+016	O90.5	no	OpenEvidence 2026-12-18: tentative answer held; hypertension without heart disease, or a puerperal complication
+016	O90.6	no	OpenEvidence 2026-12-18: tentative answer held; hypertension without heart disease, or a puerperal complication
+016	O90.9	no	OpenEvidence 2026-12-18: tentative answer held; hypertension without heart disease, or a puerperal complication
+016	Q25.0	yes	OpenEvidence 2026-12-18: tentative answer held; congenital heart disease of the great arteries, treated as congenital heart disease
+016	Q25.1	yes	OpenEvidence 2026-12-18: tentative answer held; congenital heart disease of the great arteries, treated as congenital heart disease
+016	Q25.21	yes	OpenEvidence 2026-12-18: tentative answer held; congenital heart disease of the great arteries, treated as congenital heart disease
+016	Q25.29	yes	OpenEvidence 2026-12-18: tentative answer held; congenital heart disease of the great arteries, treated as congenital heart disease
+016	Q25.3	yes	OpenEvidence 2026-12-18: tentative answer held; congenital heart disease of the great arteries, treated as congenital heart disease
+016	Q25.40	no	OpenEvidence 2026-12-18: tentative answer held; a congenital malformation of the great arteries that may not affect the heart
+016	Q25.41	yes	OpenEvidence 2026-12-18: obstructive aortic lesion equivalent to atresia, interruption or coarctation; left ventricular pressure load
+016	Q25.42	yes	OpenEvidence 2026-12-18: obstructive aortic lesion equivalent to atresia, interruption or coarctation; left ventricular pressure load
+016	Q25.43	yes	OpenEvidence 2026-12-18: inclusion terms place it at the aortic root and sinus; sinus of Valsalva aneurysm is moderate-complexity congenital heart disease
+016	Q25.44	no	OpenEvidence 2026-12-18: tentative answer held; a congenital malformation of the great arteries that may not affect the heart
+016	Q25.45	no	OpenEvidence 2026-12-18: tentative answer held; a congenital malformation of the great arteries that may not affect the heart
+016	Q25.49	no	OpenEvidence 2026-12-18: tentative answer held; a congenital malformation of the great arteries that may not affect the heart
+016	Q25.5	yes	OpenEvidence 2026-12-18: tentative answer held; congenital heart disease of the great arteries, treated as congenital heart disease
+016	Q25.6	yes	OpenEvidence 2026-12-18: tentative answer held; congenital heart disease of the great arteries, treated as congenital heart disease
+016	Q25.71	yes	OpenEvidence 2026-12-18: tentative answer held; congenital heart disease of the great arteries, treated as congenital heart disease
+016	Q25.72	no	OpenEvidence 2026-12-18: tentative answer held; an aortic arch variant or a lung vascular malformation, not heart disease (OpenEvidence ruled Q25.46-48 not chronic cardiovascular disease on 2026-10-21)
+016	Q25.8	no	OpenEvidence 2026-12-18: tentative answer held; a congenital malformation of the great arteries that may not affect the heart
+016	Q25.9	no	OpenEvidence 2026-12-18: tentative answer held; a congenital malformation of the great arteries that may not affect the heart
+016	T82.01XA	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.01XD	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.01XS	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.02XA	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.02XD	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.02XS	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.03XA	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.03XD	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.03XS	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.09XA	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.09XD	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.09XS	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.110A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.110D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.110S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.118A	no	OpenEvidence 2026-12-18: residual class includes implantable loop recorders, placed with or without structural heart disease
+016	T82.118D	no	OpenEvidence 2026-12-18: residual class includes implantable loop recorders, placed with or without structural heart disease
+016	T82.118S	no	OpenEvidence 2026-12-18: residual class includes implantable loop recorders, placed with or without structural heart disease
+016	T82.119A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.119D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.119S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.120A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.120D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.120S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.121A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.121D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.121S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.128A	no	OpenEvidence 2026-12-18: residual class includes implantable loop recorders, placed with or without structural heart disease
+016	T82.128D	no	OpenEvidence 2026-12-18: residual class includes implantable loop recorders, placed with or without structural heart disease
+016	T82.128S	no	OpenEvidence 2026-12-18: residual class includes implantable loop recorders, placed with or without structural heart disease
+016	T82.129A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.129D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.129S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.190A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.190D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.190S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.191A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.191D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.191S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.199A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.199D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.199S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.211A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.211D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.211S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.212A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.212D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.212S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.213A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.213D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.213S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.218A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.218D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.218S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.221A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.221D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.221S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.222A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.222D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.222S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.223A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.223D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.223S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.228A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.228D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.228S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.512A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.512D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.512S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.513A	yes	OpenEvidence 2026-12-18: every balloon counterpulsation indication is cardiac (shock from infarction or heart failure, high-risk PCI, cardiac surgery)
+016	T82.513D	yes	OpenEvidence 2026-12-18: every balloon counterpulsation indication is cardiac (shock from infarction or heart failure, high-risk PCI, cardiac surgery)
+016	T82.513S	yes	OpenEvidence 2026-12-18: every balloon counterpulsation indication is cardiac (shock from infarction or heart failure, high-risk PCI, cardiac surgery)
+016	T82.515A	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.515D	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.515S	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.518A	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.518D	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.518S	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.519A	no	OpenEvidence 2026-12-18: unspecified within T82.5, whose named devices are mostly vascular
+016	T82.519D	no	OpenEvidence 2026-12-18: unspecified within T82.5, whose named devices are mostly vascular
+016	T82.519S	no	OpenEvidence 2026-12-18: unspecified within T82.5, whose named devices are mostly vascular
+016	T82.522A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.522D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.522S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.523A	yes	OpenEvidence 2026-12-18: every balloon counterpulsation indication is cardiac (shock from infarction or heart failure, high-risk PCI, cardiac surgery)
+016	T82.523D	yes	OpenEvidence 2026-12-18: every balloon counterpulsation indication is cardiac (shock from infarction or heart failure, high-risk PCI, cardiac surgery)
+016	T82.523S	yes	OpenEvidence 2026-12-18: every balloon counterpulsation indication is cardiac (shock from infarction or heart failure, high-risk PCI, cardiac surgery)
+016	T82.525A	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.525D	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.525S	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.528A	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.528D	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.528S	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.529A	no	OpenEvidence 2026-12-18: unspecified within T82.5, whose named devices are mostly vascular
+016	T82.529D	no	OpenEvidence 2026-12-18: unspecified within T82.5, whose named devices are mostly vascular
+016	T82.529S	no	OpenEvidence 2026-12-18: unspecified within T82.5, whose named devices are mostly vascular
+016	T82.532A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.532D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.532S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.533A	yes	OpenEvidence 2026-12-18: every balloon counterpulsation indication is cardiac (shock from infarction or heart failure, high-risk PCI, cardiac surgery)
+016	T82.533D	yes	OpenEvidence 2026-12-18: every balloon counterpulsation indication is cardiac (shock from infarction or heart failure, high-risk PCI, cardiac surgery)
+016	T82.533S	yes	OpenEvidence 2026-12-18: every balloon counterpulsation indication is cardiac (shock from infarction or heart failure, high-risk PCI, cardiac surgery)
+016	T82.535A	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.535D	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.535S	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.538A	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.538D	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.538S	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.539A	no	OpenEvidence 2026-12-18: unspecified within T82.5, whose named devices are mostly vascular
+016	T82.539D	no	OpenEvidence 2026-12-18: unspecified within T82.5, whose named devices are mostly vascular
+016	T82.539S	no	OpenEvidence 2026-12-18: unspecified within T82.5, whose named devices are mostly vascular
+016	T82.592A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.592D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.592S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.599A	no	OpenEvidence 2026-12-18: unspecified within T82.5, whose named devices are mostly vascular
+016	T82.599D	no	OpenEvidence 2026-12-18: unspecified within T82.5, whose named devices are mostly vascular
+016	T82.599S	no	OpenEvidence 2026-12-18: unspecified within T82.5, whose named devices are mostly vascular
+016	T82.6XXA	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.6XXD	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.6XXS	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.817A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.817D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.817S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.837A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.837D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.837S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.847A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.847D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.847S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.855A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.855D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.855S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.867A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.867D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.867S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.897A	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.897D	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.897S	yes	OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease
+016	T82.593A	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.593D	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.593S	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.595A	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.595D	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.595S	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.598A	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.598D	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.598S	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.7XXA	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.7XXD	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.7XXS	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.9XXA	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.9XXD	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T82.9XXS	no	OpenEvidence 2026-12-18: tentative answer held; the device may be cardiac or vascular
+016	T86.20	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+016	T86.22	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+016	T86.23	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+016	T86.290	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+016	T86.298	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+016	T86.30	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+016	T86.31	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+016	T86.32	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+016	T86.33	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+016	T86.39	yes	OpenEvidence 2026-12-18: tentative answer held; a heart transplant means chronic heart disease
+016	Z98.62	no	OpenEvidence 2026-12-18: tentative answer held; a past procedure other than on the coronary arteries
+017	B38.0	no	OpenEvidence 2026-12-18: tentative answer held; an acute or non-lung fungal infection
+017	B38.2	no	OpenEvidence 2026-12-18: tentative answer held; pulmonary fungal infection of unstated duration may be the chronic form
+017	B38.3	no	OpenEvidence 2026-12-18: tentative answer held; an acute or non-lung fungal infection
+017	B38.4	no	OpenEvidence 2026-12-18: tentative answer held; an acute or non-lung fungal infection
+017	B38.7	no	OpenEvidence 2026-12-18: tentative answer held; an acute or non-lung fungal infection
+017	B38.9	no	OpenEvidence 2026-12-18: tentative answer held; an acute or non-lung fungal infection
+017	B39.0	no	OpenEvidence 2026-12-18: tentative answer held; an acute or non-lung fungal infection
+017	B39.2	no	OpenEvidence 2026-12-18: tentative answer held; pulmonary fungal infection of unstated duration may be the chronic form
+017	B39.3	no	OpenEvidence 2026-12-18: tentative answer held; an acute or non-lung fungal infection
+017	B39.4	no	OpenEvidence 2026-12-18: tentative answer held; an acute or non-lung fungal infection
+017	B39.9	no	OpenEvidence 2026-12-18: tentative answer held; an acute or non-lung fungal infection
+017	B40.0	no	OpenEvidence 2026-12-18: tentative answer held; an acute or non-lung fungal infection
+017	B40.2	no	OpenEvidence 2026-12-18: tentative answer held; pulmonary fungal infection of unstated duration may be the chronic form
+017	B40.3	no	OpenEvidence 2026-12-18: tentative answer held; an acute or non-lung fungal infection
+017	B40.7	no	OpenEvidence 2026-12-18: tentative answer held; an acute or non-lung fungal infection
+017	B40.9	no	OpenEvidence 2026-12-18: tentative answer held; an acute or non-lung fungal infection
+017	E84.11	yes	OpenEvidence 2026-12-18: tentative answer held; cystic fibrosis; OpenEvidence ruled E84.0 and E84.9 yes on 2026-12-16, and the manifestation character does not change it
+017	E84.19	yes	OpenEvidence 2026-12-18: tentative answer held; cystic fibrosis; OpenEvidence ruled E84.0 and E84.9 yes on 2026-12-16, and the manifestation character does not change it
+017	E84.8	yes	OpenEvidence 2026-12-18: tentative answer held; cystic fibrosis; OpenEvidence ruled E84.0 and E84.9 yes on 2026-12-16, and the manifestation character does not change it
+017	E88.02	no	OpenEvidence 2026-12-18: tentative answer held; a metabolic disorder that is not lung disease
+017	E88.09	no	OpenEvidence 2026-12-18: tentative answer held; a metabolic disorder that is not lung disease
+017	I27.1	no	OpenEvidence 2026-12-18: tentative answer held; kyphoscoliotic heart disease comes from restrictive chest-wall lung disease
+017	I27.21	no	OpenEvidence 2026-12-18: tentative answer held; pulmonary vascular or heart disease, not chronic lung disease
+017	I27.22	no	OpenEvidence 2026-12-18: tentative answer held; pulmonary vascular or heart disease, not chronic lung disease
+017	I27.24	no	OpenEvidence 2026-12-18: tentative answer held; pulmonary vascular or heart disease, not chronic lung disease
+017	I27.29	no	OpenEvidence 2026-12-18: tentative answer held; pulmonary vascular or heart disease, not chronic lung disease
+017	J47.0	yes	OpenEvidence 2026-12-18: tentative answer held; bronchiectasis or a pneumoconiosis or organic dust airway disease is chronic lung disease
+017	J47.1	yes	OpenEvidence 2026-12-18: tentative answer held; bronchiectasis or a pneumoconiosis or organic dust airway disease is chronic lung disease
+017	J62.0	yes	OpenEvidence 2026-12-18: tentative answer held; bronchiectasis or a pneumoconiosis or organic dust airway disease is chronic lung disease
+017	J63.0	yes	OpenEvidence 2026-12-18: tentative answer held; bronchiectasis or a pneumoconiosis or organic dust airway disease is chronic lung disease
+017	J63.1	yes	OpenEvidence 2026-12-18: tentative answer held; bronchiectasis or a pneumoconiosis or organic dust airway disease is chronic lung disease
+017	J63.3	yes	OpenEvidence 2026-12-18: tentative answer held; bronchiectasis or a pneumoconiosis or organic dust airway disease is chronic lung disease
+017	J63.4	yes	OpenEvidence 2026-12-18: tentative answer held; bronchiectasis or a pneumoconiosis or organic dust airway disease is chronic lung disease
+017	J63.5	yes	OpenEvidence 2026-12-18: tentative answer held; bronchiectasis or a pneumoconiosis or organic dust airway disease is chronic lung disease
+017	J63.6	yes	OpenEvidence 2026-12-18: tentative answer held; bronchiectasis or a pneumoconiosis or organic dust airway disease is chronic lung disease
+017	J66.1	yes	OpenEvidence 2026-12-18: tentative answer held; bronchiectasis or a pneumoconiosis or organic dust airway disease is chronic lung disease
+017	J66.2	yes	OpenEvidence 2026-12-18: tentative answer held; bronchiectasis or a pneumoconiosis or organic dust airway disease is chronic lung disease
+017	J66.8	yes	OpenEvidence 2026-12-18: tentative answer held; bronchiectasis or a pneumoconiosis or organic dust airway disease is chronic lung disease
+017	J68.0	no	OpenEvidence 2026-12-18: tentative answer held; an acute lung condition, asthma or a mediastinal disorder (OpenEvidence 2026-10-19: chronic lung disease here excludes asthma)
+017	J68.1	no	OpenEvidence 2026-12-18: tentative answer held; an acute lung condition, asthma or a mediastinal disorder (OpenEvidence 2026-10-19: chronic lung disease here excludes asthma)
+017	J68.2	no	OpenEvidence 2026-12-18: tentative answer held; an acute lung condition, asthma or a mediastinal disorder (OpenEvidence 2026-10-19: chronic lung disease here excludes asthma)
+017	J68.3	no	OpenEvidence 2026-12-18: tentative answer held; an acute lung condition, asthma or a mediastinal disorder (OpenEvidence 2026-10-19: chronic lung disease here excludes asthma)
+017	J68.9	no	OpenEvidence 2026-12-18: tentative answer held; an acute lung condition, asthma or a mediastinal disorder (OpenEvidence 2026-10-19: chronic lung disease here excludes asthma)
+017	J70.0	no	OpenEvidence 2026-12-18: tentative answer held; an acute lung condition, asthma or a mediastinal disorder (OpenEvidence 2026-10-19: chronic lung disease here excludes asthma)
+017	J70.2	no	OpenEvidence 2026-12-18: tentative answer held; an acute lung condition, asthma or a mediastinal disorder (OpenEvidence 2026-10-19: chronic lung disease here excludes asthma)
+017	J70.3	yes	OpenEvidence 2026-12-18: tentative answer held; chronic drug-induced interstitial lung disease
+017	J70.5	no	OpenEvidence 2026-12-18: tentative answer held; an acute lung condition, asthma or a mediastinal disorder (OpenEvidence 2026-10-19: chronic lung disease here excludes asthma)
+017	J70.8	no	OpenEvidence 2026-12-18: tentative answer held; an acute lung condition, asthma or a mediastinal disorder (OpenEvidence 2026-10-19: chronic lung disease here excludes asthma)
+017	J70.9	no	OpenEvidence 2026-12-18: tentative answer held; an acute lung condition, asthma or a mediastinal disorder (OpenEvidence 2026-10-19: chronic lung disease here excludes asthma)
+017	J82.82	no	OpenEvidence 2026-12-18: tentative answer held; an acute lung condition, asthma or a mediastinal disorder (OpenEvidence 2026-10-19: chronic lung disease here excludes asthma)
+017	J82.83	no	OpenEvidence 2026-12-18: tentative answer held; an acute lung condition, asthma or a mediastinal disorder (OpenEvidence 2026-10-19: chronic lung disease here excludes asthma)

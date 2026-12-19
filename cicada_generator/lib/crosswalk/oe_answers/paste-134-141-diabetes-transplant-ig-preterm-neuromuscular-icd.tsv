@@ -1,0 +1,284 @@
+observation	icd10cm	decision	decided by
+265	E10.3551	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3552	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3553	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3559	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3591	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3592	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3593	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.3599	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.37X1	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.37X2	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.37X3	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.37X9	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.40	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.41	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.42	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.43	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.44	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.49	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.51	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.52	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.610	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.618	no	OpenEvidence 2026-12-18: non-neuropathic arthropathy (cheiroarthropathy) is a collagen change, not kidney, eye, nerve or vessel damage; lower confidence
+265	E10.621	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.21	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.22	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.29	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.311	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.319	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3211	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3212	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3213	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3219	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3291	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3292	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3293	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3299	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3311	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3312	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3313	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3319	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3391	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3392	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3393	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3399	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3411	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3412	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3413	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3419	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3491	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3492	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3493	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3499	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3511	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3512	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3513	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3519	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3521	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3522	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3523	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3529	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3531	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3532	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3533	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3539	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3541	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3542	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3543	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3549	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3551	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3552	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3553	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3559	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3591	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3592	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3593	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.3599	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.37X1	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.37X2	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.37X3	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.37X9	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.40	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.41	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.42	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.43	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.44	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.49	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.51	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.52	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.610	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.618	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E11.621	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.21	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.22	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.29	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.311	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.319	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3211	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3212	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3213	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3219	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3291	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3292	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3293	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3299	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3311	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3312	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3313	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3319	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3391	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3392	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3393	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3399	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3411	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3412	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3413	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3419	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3491	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3492	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3493	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3499	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3511	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3512	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3513	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3519	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3521	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3522	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3523	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3529	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3531	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3532	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3533	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3539	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3541	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3542	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3543	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3549	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E10.39	yes	OpenEvidence 2026-12-18: a diabetic eye complication; the Tabular example is diabetic glaucoma, a manifestation of advanced retinopathy
+265	E10.59	yes	OpenEvidence 2026-12-18: a diabetic complication of the heart or vessels such as diabetic cardiomyopathy
+265	E10.622	yes	OpenEvidence 2026-12-18: a diabetic skin ulcer arises from the same nerve and vessel damage as a foot ulcer
+265	E10.65	no	OpenEvidence 2026-12-18: tentative answer held; diabetes without end-organ damage
+265	E11.39	yes	OpenEvidence 2026-12-18: a diabetic eye complication; the Tabular example is diabetic glaucoma, a manifestation of advanced retinopathy
+265	E11.59	yes	OpenEvidence 2026-12-18: a diabetic complication of the heart or vessels such as diabetic cardiomyopathy
+265	E11.622	yes	OpenEvidence 2026-12-18: a diabetic skin ulcer arises from the same nerve and vessel damage as a foot ulcer
+265	E13.3551	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3552	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3553	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3559	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3591	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3592	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3593	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.3599	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.37X1	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.37X2	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.37X3	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.37X9	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.39	yes	OpenEvidence 2026-12-18: a diabetic eye complication; the Tabular example is diabetic glaucoma, a manifestation of advanced retinopathy
+265	E13.40	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.41	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.42	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.43	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.44	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.49	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.51	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.52	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.59	yes	OpenEvidence 2026-12-18: a diabetic complication of the heart or vessels such as diabetic cardiomyopathy
+265	E13.610	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.618	no	OpenEvidence 2026-12-18: non-neuropathic arthropathy (cheiroarthropathy) is a collagen change, not kidney, eye, nerve or vessel damage; close call
+265	E13.621	yes	OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage
+265	E13.622	yes	OpenEvidence 2026-12-18: a diabetic skin ulcer arises from the same nerve and vessel damage as a foot ulcer
+265	E13.65	no	OpenEvidence 2026-12-18: tentative answer held; diabetes without end-organ damage
+266	O24.111	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.112	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.113	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.119	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.12	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.13	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.311	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.312	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.313	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.319	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.32	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.33	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.414	yes	OpenEvidence 2026-12-18: tentative answer held; insulin-controlled diabetes
+266	O24.424	yes	OpenEvidence 2026-12-18: tentative answer held; insulin-controlled diabetes
+266	O24.434	yes	OpenEvidence 2026-12-18: tentative answer held; insulin-controlled diabetes
+266	O24.811	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.812	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.813	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.819	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.82	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	O24.83	no	OpenEvidence 2026-12-18: tentative answer held; pre-existing diabetes in pregnancy is often treated with insulin, but the code does not say so
+266	Z79.1	no	OpenEvidence 2026-12-18: tentative answer held; diet- or drug-controlled gestational diabetes, or another drug
+266	Z79.2	no	OpenEvidence 2026-12-18: tentative answer held; diet- or drug-controlled gestational diabetes, or another drug
+266	Z79.3	no	OpenEvidence 2026-12-18: tentative answer held; diet- or drug-controlled gestational diabetes, or another drug
+269	I25.810	no	OpenEvidence 2026-12-18: tentative answer held; an immune or heart disorder not from a transplant, another surgery, or aftercare not after a transplant
+269	Y83.3	no	OpenEvidence 2026-12-18: tentative answer held; an immune or heart disorder not from a transplant, another surgery, or aftercare not after a transplant
+269	Y83.4	no	OpenEvidence 2026-12-18: tentative answer held; an immune or heart disorder not from a transplant, another surgery, or aftercare not after a transplant
+269	Y83.5	no	OpenEvidence 2026-12-18: tentative answer held; an immune or heart disorder not from a transplant, another surgery, or aftercare not after a transplant
+269	Y83.6	no	OpenEvidence 2026-12-18: tentative answer held; an immune or heart disorder not from a transplant, another surgery, or aftercare not after a transplant
+269	Y83.8	no	OpenEvidence 2026-12-18: tentative answer held; an immune or heart disorder not from a transplant, another surgery, or aftercare not after a transplant
+269	Y83.9	no	OpenEvidence 2026-12-18: tentative answer held; an immune or heart disorder not from a transplant, another surgery, or aftercare not after a transplant
+269	Z48.21	yes	OpenEvidence 2026-12-18: tentative answer held; aftercare after an organ or bone marrow transplant (OpenEvidence 2026-10-21: every organ, stem cell and unspecified transplant is a transplant)
+269	Z48.23	yes	OpenEvidence 2026-12-18: tentative answer held; aftercare after an organ or bone marrow transplant (OpenEvidence 2026-10-21: every organ, stem cell and unspecified transplant is a transplant)
+269	Z48.24	yes	OpenEvidence 2026-12-18: tentative answer held; aftercare after an organ or bone marrow transplant (OpenEvidence 2026-10-21: every organ, stem cell and unspecified transplant is a transplant)
+269	Z48.280	yes	OpenEvidence 2026-12-18: tentative answer held; aftercare after an organ or bone marrow transplant (OpenEvidence 2026-10-21: every organ, stem cell and unspecified transplant is a transplant)
+269	Z48.288	yes	OpenEvidence 2026-12-18: tentative answer held; aftercare after an organ or bone marrow transplant (OpenEvidence 2026-10-21: every organ, stem cell and unspecified transplant is a transplant)
+269	Z48.290	yes	OpenEvidence 2026-12-18: tentative answer held; aftercare after an organ or bone marrow transplant (OpenEvidence 2026-10-21: every organ, stem cell and unspecified transplant is a transplant)
+269	Z48.298	yes	OpenEvidence 2026-12-18: tentative answer held; aftercare after an organ or bone marrow transplant (OpenEvidence 2026-10-21: every organ, stem cell and unspecified transplant is a transplant)
+273	D80.0	yes	OpenEvidence 2026-12-18: tentative answer held; an immunoglobulin deficiency
+273	D80.1	yes	OpenEvidence 2026-12-18: tentative answer held; an immunoglobulin deficiency
+273	D80.4	yes	OpenEvidence 2026-12-18: tentative answer held; an immunoglobulin deficiency
+273	D80.5	yes	OpenEvidence 2026-12-18: tentative answer held; an immunoglobulin deficiency
+273	D80.6	yes	OpenEvidence 2026-12-18: tentative answer held; an immunoglobulin deficiency
+273	D80.7	no	OpenEvidence 2026-12-18: tentative answer held; transient hypogammaglobulinemia of infancy is an immunoglobulin deficiency that resolves
+273	D80.8	yes	OpenEvidence 2026-12-18: tentative answer held; an immunoglobulin deficiency
+279	D58.0	no	OpenEvidence 2026-12-18: tentative answer held; a red cell membrane disorder, not a hemoglobinopathy
+279	D58.1	no	OpenEvidence 2026-12-18: tentative answer held; a red cell membrane disorder, not a hemoglobinopathy
+279	D58.8	no	OpenEvidence 2026-12-18: tentative answer held; a red cell membrane disorder, not a hemoglobinopathy
+279	D58.9	no	OpenEvidence 2026-12-18: tentative answer held; a red cell membrane disorder, not a hemoglobinopathy
+280	P27.0	yes	OpenEvidence 2026-12-18: tentative answer held; Wilson-Mikity syndrome is chronic lung disease of prematurity
+280	P27.8	no	OpenEvidence 2026-12-18: tentative answer held; chronic respiratory disease from the perinatal period, not stated to be of prematurity
+280	P27.9	no	OpenEvidence 2026-12-18: tentative answer held; chronic respiratory disease from the perinatal period, not stated to be of prematurity
+281	P07.00	no	OpenEvidence 2026-12-18: tentative answer held; extremely low birth weight usually but not always means birth before 32 weeks
+281	P07.01	no	OpenEvidence 2026-12-18: tentative answer held; extremely low birth weight usually but not always means birth before 32 weeks
+281	P07.02	no	OpenEvidence 2026-12-18: tentative answer held; extremely low birth weight usually but not always means birth before 32 weeks
+281	P07.03	no	OpenEvidence 2026-12-18: tentative answer held; extremely low birth weight usually but not always means birth before 32 weeks
+281	P07.35	no	OpenEvidence 2026-12-18: tentative answer held; birth weight from 1000 grams, or birth at 32 weeks or later
+281	P07.36	no	OpenEvidence 2026-12-18: tentative answer held; birth weight from 1000 grams, or birth at 32 weeks or later
+281	P07.37	no	OpenEvidence 2026-12-18: tentative answer held; birth weight from 1000 grams, or birth at 32 weeks or later
+281	P07.38	no	OpenEvidence 2026-12-18: tentative answer held; birth weight from 1000 grams, or birth at 32 weeks or later
+281	P07.39	no	OpenEvidence 2026-12-18: tentative answer held; birth weight from 1000 grams, or birth at 32 weeks or later
+285	E74.00	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	E74.01	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	E74.03	yes	OpenEvidence 2026-12-18: type IIIa (the majority) brings progressive skeletal muscle weakness in adults
+285	E74.04	yes	OpenEvidence 2026-12-18: tentative answer held; a metabolic myopathy or limb girdle muscular dystrophy is chronic muscle disease
+285	E74.05	yes	OpenEvidence 2026-12-18: tentative answer held; a metabolic myopathy or limb girdle muscular dystrophy is chronic muscle disease
+285	E74.09	no	OpenEvidence 2026-12-18: tentative answer held; a glycogen storage disease or spinal muscular atrophy that may or may not weaken muscles
+285	G12.0	yes	OpenEvidence 2026-12-18: the most severe spinal muscular atrophy; ventilation needs persist on treatment
+285	G60.1	yes	OpenEvidence 2026-12-18: Refsum disease: sensory-motor polyneuropathy with weakness that generalizes
+285	G60.3	no	OpenEvidence 2026-12-18: tentative answer held; a chronic neuropathy or a myotonia; OpenEvidence counted hereditary motor and sensory neuropathy (G60.0) under this condition
+285	G61.1	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	G61.81	yes	OpenEvidence 2026-12-18: CIDP: chronic progressive or relapsing proximal and distal weakness
+285	G61.82	yes	OpenEvidence 2026-12-18: multifocal motor neuropathy: chronic pure motor neuropathy
+285	G61.89	no	OpenEvidence 2026-12-18: tentative answer held; a chronic neuropathy or a myotonia; OpenEvidence counted hereditary motor and sensory neuropathy (G60.0) under this condition
+285	G61.9	no	OpenEvidence 2026-12-18: tentative answer held; a chronic neuropathy or a myotonia; OpenEvidence counted hereditary motor and sensory neuropathy (G60.0) under this condition
+285	G71.036	yes	OpenEvidence 2026-12-18: tentative answer held; a metabolic myopathy or limb girdle muscular dystrophy is chronic muscle disease
+285	G71.14	no	OpenEvidence 2026-12-18: tentative answer held; a chronic neuropathy or a myotonia; OpenEvidence counted hereditary motor and sensory neuropathy (G60.0) under this condition
+285	G80.1	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	G80.2	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	G80.3	yes	OpenEvidence 2026-12-18: dyskinetic cerebral palsy is generalized and mostly non-ambulatory
+285	G80.4	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	G80.8	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	G80.9	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	M33.00	yes	OpenEvidence 2026-12-18: dermatomyositis and polymyositis are inflammatory myopathies; amyopathic forms have their own codes
+285	M33.02	yes	OpenEvidence 2026-12-18: tentative answer held; inflammatory myopathy is chronic muscle disease
+285	M33.03	no	OpenEvidence 2026-12-18: tentative answer held; dermatomyositis without muscle disease
+285	M33.09	yes	OpenEvidence 2026-12-18: dermatomyositis and polymyositis are inflammatory myopathies; amyopathic forms have their own codes
+285	M33.10	yes	OpenEvidence 2026-12-18: dermatomyositis and polymyositis are inflammatory myopathies; amyopathic forms have their own codes
+285	M33.12	yes	OpenEvidence 2026-12-18: tentative answer held; inflammatory myopathy is chronic muscle disease
+285	M33.13	no	OpenEvidence 2026-12-18: tentative answer held; dermatomyositis without muscle disease
+285	M33.19	yes	OpenEvidence 2026-12-18: dermatomyositis and polymyositis are inflammatory myopathies; amyopathic forms have their own codes
+285	M33.20	yes	OpenEvidence 2026-12-18: dermatomyositis and polymyositis are inflammatory myopathies; amyopathic forms have their own codes
+285	M33.22	yes	OpenEvidence 2026-12-18: tentative answer held; inflammatory myopathy is chronic muscle disease
+285	M33.29	yes	OpenEvidence 2026-12-18: dermatomyositis and polymyositis are inflammatory myopathies; amyopathic forms have their own codes
+285	M33.90	yes	OpenEvidence 2026-12-18: dermatomyositis and polymyositis are inflammatory myopathies; amyopathic forms have their own codes
+285	M33.92	yes	OpenEvidence 2026-12-18: tentative answer held; inflammatory myopathy is chronic muscle disease
+285	M33.93	no	OpenEvidence 2026-12-18: tentative answer held; dermatomyositis without muscle disease
+285	M33.99	yes	OpenEvidence 2026-12-18: dermatomyositis and polymyositis are inflammatory myopathies; amyopathic forms have their own codes
+285	M34.81	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	M34.83	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	M34.89	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	M35.00	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	M35.01	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	M35.02	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	M35.04	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	M35.05	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	M35.06	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	M35.07	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	M35.08	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	M35.09	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	M35.0A	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	M35.0B	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease
+285	M35.0C	no	OpenEvidence 2026-12-18: tentative answer held; a brain, spinal cord, spine, connective tissue or carbohydrate disorder, or an acute neuropathy, not a chronic neuromuscular disease

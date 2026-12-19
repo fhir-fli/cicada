@@ -409,6 +409,51 @@ test cases send CDSi observation codes directly and never reach this path**;
   Guillain-Barre (acute), G72.1, G72.2, G72.81, G72.89 no. 262 frailty: R41.81 no. 003 now
   counts plasmacytoma (C90.2-, C90.3-, an inference), every C96 except C96.6 unifocal LCH, and
   E70.338; C80.1, B54, B97.3- and Z94.5/6/7/9 no.
+  Pastes 028, 066, 076-083 (467 rows, 185 no; `oe_answers/paste-028-066-076-083-drugs-neuro-preg-liver-heart-lung-icd.tsv`):
+  040 illicit drug use excludes the six F15.9- codes caffeine diagnoses go to (F15.920, F15.929,
+  F15.93, F15.980, F15.982, F15.99). 260 excludes nondystrophic myotonia (G71.12, G71.13,
+  G71.19), G61.0, G72.3, G72.9, G73.7, M34.82, M35.03. 015 adds K76.82 hepatic encephalopathy.
+  016 adds E85.81 AL amyloidosis, I27.9, Q25.41-43 and balloon pump T82.513/523/533; excludes
+  T82.118, T82.128 (loop recorders) and unspecified T82.519/529/539/599. Open conflict: T82.593
+  (balloon, other mechanical) was asked separately and answered no.
+  Pastes 084-093 (263 rows, 145 no; `oe_answers/paste-084-093-lung-std-renal-neuro-allergy-icd.tsv`):
+  017 excludes heart-lung and lung transplant complications (T86.3-, T86.81-; they are
+  transplant). 029 adds A08.8. 076 adds E71.53, E71.540, E71.541 and G93.41 (while active);
+  excludes E71.528, E71.529, E88.40. 101 adds T78.12- (egg, non-anaphylactic). Open conflict:
+  paste 091 ruled the muscular dystrophies G71.00-G71.035 not 076 (ACIP's examples are seizure
+  and encephalopathy disorders), paste 092 ruled G71.036/038/039 and G71.11 yes to match G71.09.
+  Pastes 094-103 (255 rows, 126 no; `oe_answers/paste-094-103-immune-transplant-kidney-cancer-lung-icd.tsv`):
+  146 adds D80.7; 148 partial T-cell adds every non-SCID combined code (D81.30, D81.39, D81.4,
+  D81.5, D81.89, D82.3, D82.4, D82.8, D82.9); D81.9 (SCID NOS) and D81.32 (DADA2) are not 148.
+  169 excludes Z04.41/Z04.42 (abuse ruled out). G13.1 is not 198 (benign neoplasms too).
+  Pastes 104-113 (348 rows, 252 no; `oe_answers/paste-104-113-dementia-cerebro-substance-immuno-cvd-icd.tsv`):
+  202 dementia adds G31.1 and F13.26; storage diseases and neurosyphilis without F02 are no. 206
+  adds every F01 vascular dementia code, I67.83 PRES and H34.0- transient retinal artery
+  occlusion; G45.4 transient global amnesia is no. 207 substance use disorder: remission and
+  every F1x.9- use-unspecified code are no except F10.93- alcohol withdrawal. 216 adds
+  D84.822; 246 adds D84.0 (leukocyte adhesion deficiency).
+  Pastes 114-123 (470 rows, 63 no; `oe_answers/paste-114-123-cardiovascular-icd.tsv`): 254 counts
+  every limb bypass-graft atherosclerosis code, type 2 MI I21.A1, I24.1, I27.89, left bundle-branch
+  block I44.7, bi- and trifascicular block I45.2/I45.3, Q24.1, Q25.9, Marfan Q87.40 and arterial
+  tortuosity Q87.82; excludes torsades I47.21, takotsubo I51.81, I5A, single-fascicle and right
+  bundle-branch block, premature beats, and umbrella or unspecified devices T82.515/525/535 and
+  T82.519/529/539.
+  Pastes 124-133 (355 rows, 130 no; `oe_answers/paste-124-133-cvd-obesity-heme-neuro-diabetes-icd.tsv`):
+  254 adds balloon pump T82.523/533/593, Z95.9 and the Z95 device codes; excludes T82.595 and
+  T82.599 (filters, unnamed devices) and the residual vascular-graft and other-device codes. 257
+  severe obesity is E66.813 and Z68.56 only (Z68.55 no). 258 adds D59.9 (chronic idiopathic
+  hemolytic anemia); P61 neonatal codes no. 260 is G12.0 SMA type I and G80.3 dyskinetic CP only;
+  other CP, paraplegia, myositis and Sjogren codes no. 263 adds diabetic Charcot joint (.610).
+  264 and 265: every diabetic retinopathy code, resolved macular edema (.37X-) included; .39 no.
+  Pastes 134-141 (283 rows, 79 no; `oe_answers/paste-134-141-diabetes-transplant-ig-preterm-neuromuscular-icd.tsv`;
+  every ICD-10-CM row of the final round now answered): 265 adds .39, .59 and .622 (other eye,
+  circulatory and skin-ulcer complications) for E10, E11, E13; .65 hyperglycemia no. 266 insulin:
+  O24.414/424/434 yes; pre-existing diabetes in pregnancy (O24.1-/.3-/.8-) no without Z79.4. 269
+  adds Z48.2- transplant aftercare; Y83 other operations and I25.810 no. 273 adds D80.0-D80.8
+  except D80.7. 279 hemoglobinopathy: D58.0/.1/.8/.9 no. 280: P27.0 yes, P27.8 and P27.9 no.
+  281 born before 32 weeks: P07.0- and P07.35-39 no. 285 adds E74.03-05, G12.0, G60.1, G61.81, G61.82, G80.3 and every M33 code
+  except the amyopathic M33.x3. Open conflict: .618 other diabetic arthropathy under 265 is no for
+  E10 and E13 (pastes 134, 137) but yes for E11 (paste 135, tie-break).
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,
