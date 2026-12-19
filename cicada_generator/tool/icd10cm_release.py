@@ -4,9 +4,9 @@ adds to, or retires from, the release UMLS holds.
 
 WHY. Code names and the billable list come from UMLS (MRCONSO SAB ICD10CM).
 Grey's 2025AB holds FY2026, so the 190 billable codes FY2027 added (I42.00,
-I42.01, I49.81 Brugada syndrome, ...) reached nothing, and the four codes FY2027
-turned into headings (I42.0, I42.8, I49.8, D69.1) were still treated as
-billable. This is the yearly step the 2026-12-17 final scope names: the new
+I42.01, I49.81 Brugada syndrome, ...) reached nothing. FY2027 also retired 30
+codes, 15 of them turned into headings (I42.0, I42.8, I49.8, D69.1 were counted
+yes; they keep counting, for older charts). This is the yearly step the 2026-12-17 final scope names: the new
 codes go through the same neighbour rule (release_census.py), and the sheet
 writer takes their names from this file.
 

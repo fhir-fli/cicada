@@ -20,7 +20,7 @@ observation	codes	names	read	decided by	why
 254	I49.89		yes		FY2027: the residual of I49.8, which was counted
 254	K76.83		no		a liver disease, not heart or arterial disease
 254	Q87.A		yes		FY2027: Loeys-Dietz syndrome is a heritable aortic and arterial aneurysm disease, like Marfan syndrome (Q87.40, counted)
-254	Z87.8901 Z87.8902 Z87.8903 Z87.8904 Z87.8909 Z87.893		no		a history of gender transition, unrelated to heart or arterial disease
+254	Z87.8901 Z87.8902 Z87.8903 Z87.8904 Z87.8909 Z87.893		no		a history of gender transition or intersex surgery, unrelated to heart or arterial disease
 257	Z68.18 Z68.19		no		a body mass index below obesity
 258	D69.11		yes		FY2027: Glanzmann thrombasthenia is an inherited lifelong platelet function disorder
 258	D69.19		yes		FY2027: the residual of D69.1 (qualitative platelet defects), which was counted; may hold acquired defects (doubtful)

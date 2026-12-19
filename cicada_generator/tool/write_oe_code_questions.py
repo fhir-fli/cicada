@@ -484,7 +484,7 @@ def main(sheet, out_path, extra_path, snomed_sheet=None):
                 f'new in this build: {len(rows)} ICD-10-CM codes in {n_icd} pastes, '
                 f'{len(snomed_rows)} SNOMED CT codes in {n_code_pastes - n_icd} pastes, plus '
                 f'{len(pastes) - n_code_pastes} policy questions)\n\n')
-        f.write(f'Each question is one file in {PASTE_DIR}/, at most {MAX_CHARS} characters: open '
+        f.write(f'Each question is one file in {PASTE_DIR}/: open '
                 'it, select all, paste it into OpenEvidence. Delete the file once its answers are '
                 'applied.\n\n')
         for name, heading, size in names:

@@ -131,10 +131,14 @@ def main(schedule_path, meta, policy_path, sheet_path, vsac_dir=None):
     cm_codes = umls_snomed.icd10cm_codes(meta)
     # Billable codes a CMS release added after the UMLS release (icd10cm_release.py).
     crosswalk = Path(policy_path).resolve().parent
+    # Kept apart from cm_codes: added to it, the codes a release turned into
+    # headings (I49.8) would be dropped from the published lists (review
+    # 2026-12-18); only the neighbour pairs use these names.
+    release_codes = dict(cm_codes)
     for path in sorted(crosswalk.glob('icd10cm_fy*.tsv')):
         for r in csv.DictReader(open(path, encoding='utf-8', newline=''), delimiter='\t'):
             if r['change'] == 'added':
-                cm_codes.setdefault(r['icd10cm'], r['name'])
+                release_codes.setdefault(r['icd10cm'], r['name'])
     old = json.loads(subprocess.run(['git', 'show', OLD_CROSSWALK], capture_output=True, text=True,
                                     check=True, cwd=Path(sheet_path).resolve().parent).stdout)
     for obs, systems in old.items():
@@ -194,9 +198,9 @@ def main(schedule_path, meta, policy_path, sheet_path, vsac_dir=None):
             pairs_paths, crosswalk / 'neighbour_reads.tsv').items():
         if key in rows or key in wider or key[0] in not_from:
             continue
-        if key[1] not in cm_codes:
-            raise SystemExit(f'neighbour_pairs.tsv {key}: not an ICD-10-CM code in this release')
-        rows[key] = [key[0], titles.get(key[0], ''), key[1], cm_codes[key[1]], '0', '0', '',
+        if key[1] not in release_codes:
+            raise SystemExit(f'neighbour pairs {key}: not an ICD-10-CM code in this release')
+        rows[key] = [key[0], titles.get(key[0], ''), key[1], release_codes[key[1]], '0', '0', '',
                      f'{neighbour_reads.WHY}{kind} of {beside})']
         neighbours[key] = cols
 
