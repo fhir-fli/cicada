@@ -62,15 +62,20 @@ def _match(rules, obs, code, name):
     return None
 
 
-def read(pairs_path, reads_path):
+def read(pairs_paths, reads_path):
     """{(observation, code): (kind, beside, name, columns)}.
+
+    pairs_paths: neighbour_pairs.tsv (2026-12-17) and one
+    neighbour_pairs_<release>.tsv per later ICD-10-CM release (release_census.py).
 
     columns holds the sheet's carried columns for a new row: decision,
     proposed (Claude), unsure, why proposed, decided by.
     """
     rules = _rules(reads_path)
     used, out, missing = set(), {}, []
-    for p in csv.DictReader(open(pairs_path, encoding='utf-8', newline=''), delimiter='\t'):
+    pairs = [p for path in pairs_paths
+             for p in csv.DictReader(open(path, encoding='utf-8', newline=''), delimiter='\t')]
+    for p in pairs:
         key = (p['observation'], p['icd10cm'])
         if key in out:
             raise SystemExit(f'neighbour_pairs.tsv: {key} twice')

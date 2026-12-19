@@ -462,6 +462,16 @@ test cases send CDSi observation codes directly and never reach this path**;
   T82.199 (unspecified or other cardiac electronic device, may be a loop recorder) no; A52.09 no
   (A52.03, A52.06 are the heart); I44.39 yes. 265 .618 no for every type. 263 .49 no. 161 and 256
   .29 no (diabetic CKD is .22). 254: every .59 yes, I47.10 yes. 040 every F19.9- no. 043 F10.988 no.
+- 2026-12-18, ICD-10-CM FY2027 (the yearly step; Grey "just write the 71 pairs as one file"). UMLS
+  2025AB holds FY2026, so `tool/icd10cm_release.py` reads CMS's icd10cm_codes_2027.txt (dated
+  2026-06-01) into `crosswalk/icd10cm_fy2027.tsv`: 190 billable codes added, 30 retired. The sheet
+  writer takes the added codes' names from it. `tool/release_census.py` applies the 2026-12-17
+  neighbour rule to the added codes only: `crosswalk/neighbour_pairs_fy2027.tsv`, 84 pairs (8
+  siblings). Their reads sit at the top of neighbour_reads.tsv with exact codes, so an older broad
+  rule never reads a new code (Glanzmann, Brugada and Loeys-Dietz fell to old catch-all no rules).
+  71 asked in one paste (`write_oe_code_questions.py --max-chars`); 13 same-category clear no
+  (BMI under 20, C. difficile history, gender-transition history, intestinal-failure liver disease
+  under the heart observations). Retired I42.0, I42.8, I49.8, D69.1 keep counting (older charts).
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,

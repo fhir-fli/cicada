@@ -1,4 +1,29 @@
 observation	codes	names	read	decided by	why
+007	O00.12 O00.13 O00.3 O00.4 O00.5		yes		FY2027 ectopic pregnancy codes: an ectopic pregnancy is a current pregnancy, like the O00 codes already counted
+007	O31.4		yes		FY2027: a pregnancy continuing after a vanishing twin is a current pregnancy, like the O31 codes already counted
+015	K74.0A		yes		FY2027: moderate hepatic fibrosis is chronic liver disease, like K74.00-K74.02
+015	K76.83		yes		FY2027: intestinal failure-associated liver disease is a chronic liver disease (cholestasis and fibrosis)
+016	I42.0 I42.8		yes		FY2027 split of I42.0 and I42.8, both counted: dilated, arrhythmogenic and other cardiomyopathy
+016	I47.22		yes		FY2027: catecholaminergic polymorphic VT is an inherited ventricular arrhythmia, like I47.20 and I47.29
+016	I49.81		yes		FY2027: Brugada syndrome is an inherited cardiac channelopathy; I49.8 was counted (structurally normal heart, so doubtful)
+016	I49.82		unsure		FY2027: ventricular bigeminy is a pattern of premature beats, which were ruled out as chronic cardiovascular disease
+016	I49.89		yes		FY2027: the residual of I49.8, which was counted
+016	K76.83		no		a liver disease, not heart disease
+075	F64.A		yes		FY2027: gender identity disorder in remission; remission of distress does not change gender identity (doubtful)
+198	C78.31 C78.32 C79.83		yes		FY2027: a secondary malignant neoplasm is cancer, like C78.30, C78.39 and C79.8-
+204	Z68.18 Z68.19		no		a body mass index below obesity
+206	Z86.17		no		a history of infection, not cerebrovascular disease
+254	I42.0 I42.8		yes		FY2027 split of I42.0 and I42.8, both counted: cardiomyopathy
+254	I47.22		yes		FY2027: catecholaminergic polymorphic VT is an inherited ventricular arrhythmia, like I47.20 and I47.29
+254	I49.81		yes		FY2027: Brugada syndrome is an inherited cardiac channelopathy; I49.8 was counted (structurally normal heart, so doubtful)
+254	I49.82		unsure		FY2027: ventricular bigeminy is a pattern of premature beats, which were ruled out as chronic cardiovascular disease
+254	I49.89		yes		FY2027: the residual of I49.8, which was counted
+254	K76.83		no		a liver disease, not heart or arterial disease
+254	Q87.A		yes		FY2027: Loeys-Dietz syndrome is a heritable aortic and arterial aneurysm disease, like Marfan syndrome (Q87.40, counted)
+254	Z87.8901 Z87.8902 Z87.8903 Z87.8904 Z87.8909 Z87.893		no		a history of gender transition or intersex surgery, unrelated to heart or arterial disease
+257	Z68.18 Z68.19		no		a body mass index below obesity
+258	D69.11		yes		FY2027: Glanzmann thrombasthenia is an inherited lifelong platelet function disorder
+258	D69.19		yes		FY2027: the residual of D69.1 (qualitative platelet defects), which was counted; may hold acquired defects (doubtful)
 003	T86.82 T86.84 Z94.5 Z94.7		no		skin and cornea grafts are not solid organs
 003	Z94.6		no		bone grafts are not solid organs
 003	Z94.9		unsure		the transplanted organ or tissue is not named, so it may not be a solid organ

@@ -16,6 +16,9 @@ at once ... I don't want to [work out how big a chunk it can manage]").
 No file is longer than MAX_CHARS. OpenEvidence publishes no input limit
 (searched 2026-12-04); the largest question it answered from this tool was
 5,415 characters (the file as of 1bde908f^), so MAX_CHARS stays under it.
+Grey may ask for fewer, larger files (2026-12-18: the 71 FY2027 pairs "as one
+file"); --max-chars N raises the cap for that run. Files already written are
+never rewritten, so a later default run leaves them as they are.
 Questions are per CDSi observation; within one, codes sharing a tentative
 answer and reason are listed under that answer once, and the 7th-character
 variants of one ICD-10-CM code (A, D, S ...) that share a proposal are folded
@@ -481,7 +484,7 @@ def main(sheet, out_path, extra_path, snomed_sheet=None):
                 f'new in this build: {len(rows)} ICD-10-CM codes in {n_icd} pastes, '
                 f'{len(snomed_rows)} SNOMED CT codes in {n_code_pastes - n_icd} pastes, plus '
                 f'{len(pastes) - n_code_pastes} policy questions)\n\n')
-        f.write(f'Each question is one file in {PASTE_DIR}/, at most {MAX_CHARS} characters: open '
+        f.write(f'Each question is one file in {PASTE_DIR}/: open '
                 'it, select all, paste it into OpenEvidence. Delete the file once its answers are '
                 'applied.\n\n')
         for name, heading, size in names:
@@ -491,4 +494,9 @@ def main(sheet, out_path, extra_path, snomed_sheet=None):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])
+    args = sys.argv[1:]
+    if '--max-chars' in args:
+        i = args.index('--max-chars')
+        MAX_CHARS = int(args[i + 1])
+        del args[i:i + 2]
+    main(*args[:4])
