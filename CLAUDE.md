@@ -453,7 +453,15 @@ test cases send CDSi observation codes directly and never reach this path**;
   except D80.7. 279 hemoglobinopathy: D58.0/.1/.8/.9 no. 280: P27.0 yes, P27.8 and P27.9 no.
   281 born before 32 weeks: P07.0- and P07.35-39 no. 285 adds E74.03-05, G12.0, G60.1, G61.81, G61.82, G80.3 and every M33 code
   except the amyopathic M33.x3. Open conflict: .618 other diabetic arthropathy under 265 is no for
-  E10 and E13 (pastes 134, 137) but yes for E11 (paste 135, tie-break).
+  E10 and E13 (pastes 134, 137) but yes for E11 (paste 135, tie-break); resolved below.
+- OpenEvidence 2026-12-18, second sibling-conflict question (13 code families answered both ways;
+  36 rows reversed, `oe_answers/policy-2026-12-18-sibling-conflicts-icd.tsv`). The type of diabetes
+  never changes the answer for one complication. An 'other' code takes the parent's answer only when
+  the whole parent meets the observation; an 'unspecified' code is no when its specified siblings split.
+  076: every muscular dystrophy (G71.0-, G71.11) no. 016: T82.593 yes; T82.119, T82.129, T82.198,
+  T82.199 (unspecified or other cardiac electronic device, may be a loop recorder) no; A52.09 no
+  (A52.03, A52.06 are the heart); I44.39 yes. 265 .618 no for every type. 263 .49 no. 161 and 256
+  .29 no (diabetic CKD is .22). 254: every .59 yes, I47.10 yes. 040 every F19.9- no. 043 F10.988 no.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,
