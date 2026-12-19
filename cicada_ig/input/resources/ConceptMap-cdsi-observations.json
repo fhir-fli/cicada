@@ -17257,12 +17257,6 @@
      "display": "Other cardiovascular syphilis",
      "target": [
       {
-       "code": "016",
-       "display": "Chronic heart disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-10-21: ACIP chronic heart disease: coronary disease, cardiomyopathy, heart failure, chronic rheumatic or structural disease, chronic arrhythmia count; acute carditis, arrest, acute PE, isolated conduction findings do not (Kobayashi 2023; Drazner 2025))"
-      },
-      {
        "code": "039",
        "display": "Receives treatment for STD",
        "equivalence": "wider",
@@ -44597,6 +44591,12 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E08, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E08: E08.8 E08.9 count)"
+      },
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18 (sibling-conflict question, one answer per family): a chronic diabetic complication of the heart or vessels is cardiovascular disease; ACIP excludes only isolated hypertension; same for every type)"
       }
      ]
     },
@@ -44877,12 +44877,6 @@
       {
        "code": "014",
        "display": "Diabetes",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "256",
-       "display": "Diabetes mellitus complicated by chronic kidney disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       }
@@ -45993,12 +45987,6 @@
       {
        "code": "014",
        "display": "Diabetes",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "256",
-       "display": "Diabetes mellitus complicated by chronic kidney disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
@@ -47923,6 +47911,12 @@
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18 (sibling-conflict question, one answer per family): a chronic diabetic complication of the heart or vessels is cardiovascular disease; ACIP excludes only isolated hypertension; same for every type)"
+      },
+      {
        "code": "265",
        "display": "Diabetes mellitus complicated by end-organ damage",
        "equivalence": "wider",
@@ -48339,12 +48333,6 @@
       {
        "code": "014",
        "display": "Diabetes",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "256",
-       "display": "Diabetes mellitus complicated by chronic kidney disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 5 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
@@ -49813,12 +49801,6 @@
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 7 of 7 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
-       "code": "263",
-       "display": "Diabetes mellitus complicated by neuropathy",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 6 of 7 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: diabetic neurological complication)"
-      },
-      {
        "code": "265",
        "display": "Diabetes mellitus complicated by end-organ damage",
        "equivalence": "wider",
@@ -49885,6 +49867,12 @@
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
       },
       {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18 (sibling-conflict question, one answer per family): a chronic diabetic complication of the heart or vessels is cardiovascular disease; ACIP excludes only isolated hypertension; same for every type)"
+      },
+      {
        "code": "265",
        "display": "Diabetes mellitus complicated by end-organ damage",
        "equivalence": "wider",
@@ -49925,12 +49913,6 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 3 of 3 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      },
-      {
-       "code": "265",
-       "display": "Diabetes mellitus complicated by end-organ damage",
-       "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: tentative answer held; diabetic kidney, eye, nerve or vessel damage is end-organ damage)"
       }
      ]
     },
@@ -50225,18 +50207,6 @@
        "display": "Diabetes",
        "equivalence": "wider",
        "comment": "ICD-10-CM hierarchy: under E13, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13: E13.8 count)"
-      },
-      {
-       "code": "256",
-       "display": "Diabetes mellitus complicated by chronic kidney disease",
-       "equivalence": "wider",
-       "comment": "ICD-10-CM hierarchy: under E13.2, beside codes the NLM map grades as this observation. reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; not in the SNOMED CT map, so never reviewed; codes beside it under E13.2: E13.21 count)"
-      },
-      {
-       "code": "161",
-       "display": "Chronic kidney disease",
-       "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: tentative answer held; a diabetic kidney complication is kidney disease)"
       },
       {
        "code": "265",
@@ -54455,18 +54425,6 @@
        "display": "Dementia",
        "equivalence": "wider",
        "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-17: alcohol-induced major neurocognitive disorder, nonamnestic-confabulatory type; DSM-5 major neurocognitive disorder is dementia)"
-      }
-     ]
-    },
-    {
-     "code": "F10.988",
-     "display": "Alcohol use, unspecified with other alcohol-induced disorder",
-     "target": [
-      {
-       "code": "043",
-       "display": "Alcoholism",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 4 of 25 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: alcohol use disorder or its sequela)"
       }
      ]
     },
@@ -59631,18 +59589,6 @@
      ]
     },
     {
-     "code": "F19.90",
-     "display": "Other psychoactive substance use, unspecified, uncomplicated",
-     "target": [
-      {
-       "code": "040",
-       "display": "Illicit drug use",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 10 of 23 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: within CDC 2012 definition of illicit drug use)"
-      }
-     ]
-    },
-    {
      "code": "F19.96",
      "display": "Other psychoactive substance use, unspecified with psychoactive substance-induced persisting amnestic disorder",
      "target": [
@@ -59663,18 +59609,6 @@
        "display": "Dementia",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 2 SNOMED concepts mapped here are this observation. every one is; reviewed: yes (OpenEvidence 2026-12-16: tentative answer held; every SNOMED CT concept the National Library of Medicine maps to this code is this condition; never reviewed by a person)"
-      }
-     ]
-    },
-    {
-     "code": "F19.99",
-     "display": "Other psychoactive substance use, unspecified with unspecified psychoactive substance-induced disorder",
-     "target": [
-      {
-       "code": "040",
-       "display": "Illicit drug use",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 2 of 7 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: within CDC 2012 definition of illicit drug use)"
       }
      ]
     },
@@ -62383,12 +62317,6 @@
      "display": "Limb girdle muscular dystrophy due to fukutin related protein dysfunction",
      "target": [
       {
-       "code": "076",
-       "display": "Progressive neurologic disorder",
-       "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: tentative answer held; a muscular dystrophy, which progresses (G71.09 already counts))"
-      },
-      {
        "code": "260",
        "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
        "equivalence": "wider",
@@ -62406,12 +62334,6 @@
      "code": "G71.038",
      "display": "Other limb girdle muscular dystrophy",
      "target": [
-      {
-       "code": "076",
-       "display": "Progressive neurologic disorder",
-       "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: tentative answer held; a muscular dystrophy, which progresses (G71.09 already counts))"
-      },
       {
        "code": "260",
        "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
@@ -62431,12 +62353,6 @@
      "display": "Limb girdle muscular dystrophy, unspecified",
      "target": [
       {
-       "code": "076",
-       "display": "Progressive neurologic disorder",
-       "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: tentative answer held; a muscular dystrophy, which progresses (G71.09 already counts))"
-      },
-      {
        "code": "260",
        "display": "Neurologic or neuromuscular conditions causing impaired airway clearance or respiratory muscle weakness",
        "equivalence": "wider",
@@ -62454,12 +62370,6 @@
      "code": "G71.09",
      "display": "Other specified muscular dystrophies",
      "target": [
-      {
-       "code": "076",
-       "display": "Progressive neurologic disorder",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 73 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: progressive neurologic or neuromuscular disease)"
-      },
       {
        "code": "285",
        "display": "Neuromuscular disorders",
@@ -62483,12 +62393,6 @@
        "display": "Neuromuscular disorders",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 11 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-14: tentative answer held; myotonic dystrophy)"
-      },
-      {
-       "code": "076",
-       "display": "Progressive neurologic disorder",
-       "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: tentative answer held; a muscular dystrophy, which progresses (G71.09 already counts))"
       },
       {
        "code": "260",
@@ -66999,6 +66903,18 @@
      ]
     },
     {
+     "code": "I44.39",
+     "display": "Other atrioventricular block",
+     "target": [
+      {
+       "code": "016",
+       "display": "Chronic heart disease",
+       "equivalence": "wider",
+       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 1 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-18 (sibling-conflict question, one answer per family): atrioventricular block of any named or unspecified type is conduction disease)"
+      }
+     ]
+    },
+    {
      "code": "I44.7",
      "display": "Left bundle-branch block, unspecified",
      "target": [
@@ -67151,6 +67067,12 @@
        "display": "Chronic heart disease",
        "equivalence": "wider",
        "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 5 of 6 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence 2026-12-14: tentative answer held; CDC's \"Chronic heart disease\" includes cardiac arrhythmia)"
+      },
+      {
+       "code": "254",
+       "display": "Chronic cardiovascular disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18 (sibling-conflict question, one answer per family): supraventricular tachycardia with or without its mechanism stated)"
       }
      ]
     },
@@ -107887,12 +107809,6 @@
      "display": "Breakdown (mechanical) of unspecified cardiac electronic device, initial encounter",
      "target": [
       {
-       "code": "016",
-       "display": "Chronic heart disease",
-       "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease)"
-      },
-      {
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
@@ -107905,12 +107821,6 @@
      "display": "Breakdown (mechanical) of unspecified cardiac electronic device, subsequent encounter",
      "target": [
       {
-       "code": "016",
-       "display": "Chronic heart disease",
-       "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease)"
-      },
-      {
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
@@ -107922,12 +107832,6 @@
      "code": "T82.119S",
      "display": "Breakdown (mechanical) of unspecified cardiac electronic device, sequela",
      "target": [
-      {
-       "code": "016",
-       "display": "Chronic heart disease",
-       "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease)"
-      },
       {
        "code": "254",
        "display": "Chronic cardiovascular disease",
@@ -108085,12 +107989,6 @@
      "display": "Displacement of unspecified cardiac electronic device, initial encounter",
      "target": [
       {
-       "code": "016",
-       "display": "Chronic heart disease",
-       "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease)"
-      },
-      {
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
@@ -108103,12 +108001,6 @@
      "display": "Displacement of unspecified cardiac electronic device, subsequent encounter",
      "target": [
       {
-       "code": "016",
-       "display": "Chronic heart disease",
-       "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease)"
-      },
-      {
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
@@ -108120,12 +108012,6 @@
      "code": "T82.129S",
      "display": "Displacement of unspecified cardiac electronic device, sequela",
      "target": [
-      {
-       "code": "016",
-       "display": "Chronic heart disease",
-       "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease)"
-      },
       {
        "code": "254",
        "display": "Chronic cardiovascular disease",
@@ -108247,12 +108133,6 @@
      "display": "Other mechanical complication of other cardiac electronic device, initial encounter",
      "target": [
       {
-       "code": "016",
-       "display": "Chronic heart disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 15 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: implanted cardiac device or prosthesis implies underlying heart disease)"
-      },
-      {
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
@@ -108264,12 +108144,6 @@
      "code": "T82.198D",
      "display": "Other mechanical complication of other cardiac electronic device, subsequent encounter",
      "target": [
-      {
-       "code": "016",
-       "display": "Chronic heart disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 15 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: implanted cardiac device or prosthesis implies underlying heart disease)"
-      },
       {
        "code": "254",
        "display": "Chronic cardiovascular disease",
@@ -108283,12 +108157,6 @@
      "display": "Other mechanical complication of other cardiac electronic device, sequela",
      "target": [
       {
-       "code": "016",
-       "display": "Chronic heart disease",
-       "equivalence": "wider",
-       "comment": "NLM SNOMED CT to ICD-10-CM map (UMLS 2025AB): 1 of 15 SNOMED concepts mapped here are this observation. reviewed: yes (OpenEvidence, 2026-10-19: implanted cardiac device or prosthesis implies underlying heart disease)"
-      },
-      {
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
@@ -108300,12 +108168,6 @@
      "code": "T82.199A",
      "display": "Other mechanical complication of unspecified cardiac device, initial encounter",
      "target": [
-      {
-       "code": "016",
-       "display": "Chronic heart disease",
-       "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease)"
-      },
       {
        "code": "254",
        "display": "Chronic cardiovascular disease",
@@ -108319,12 +108181,6 @@
      "display": "Other mechanical complication of unspecified cardiac device, subsequent encounter",
      "target": [
       {
-       "code": "016",
-       "display": "Chronic heart disease",
-       "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease)"
-      },
-      {
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
@@ -108336,12 +108192,6 @@
      "code": "T82.199S",
      "display": "Other mechanical complication of unspecified cardiac device, sequela",
      "target": [
-      {
-       "code": "016",
-       "display": "Chronic heart disease",
-       "equivalence": "wider",
-       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18: tentative answer held; a heart valve prosthesis, cardiac device or coronary graft or stent means chronic heart disease)"
-      },
       {
        "code": "254",
        "display": "Chronic cardiovascular disease",
@@ -109723,6 +109573,12 @@
      "display": "Other mechanical complication of balloon (counterpulsation) device, initial encounter",
      "target": [
       {
+       "code": "016",
+       "display": "Chronic heart disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18 (sibling-conflict question, one answer per family): the 6th character fixes a balloon counterpulsation device whatever the failure mode; its indications are cardiac)"
+      },
+      {
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
@@ -109735,6 +109591,12 @@
      "display": "Other mechanical complication of balloon (counterpulsation) device, subsequent encounter",
      "target": [
       {
+       "code": "016",
+       "display": "Chronic heart disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18 (sibling-conflict question, one answer per family): the 6th character fixes a balloon counterpulsation device whatever the failure mode; its indications are cardiac)"
+      },
+      {
        "code": "254",
        "display": "Chronic cardiovascular disease",
        "equivalence": "wider",
@@ -109746,6 +109608,12 @@
      "code": "T82.593S",
      "display": "Other mechanical complication of balloon (counterpulsation) device, sequela",
      "target": [
+      {
+       "code": "016",
+       "display": "Chronic heart disease",
+       "equivalence": "wider",
+       "comment": "Hand-typed 2026-02-06 file. reviewed: yes (OpenEvidence 2026-12-18 (sibling-conflict question, one answer per family): the 6th character fixes a balloon counterpulsation device whatever the failure mode; its indications are cardiac)"
+      },
       {
        "code": "254",
        "display": "Chronic cardiovascular disease",
