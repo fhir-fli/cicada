@@ -489,7 +489,8 @@ test cases send CDSi observation codes directly and never reach this path**;
   pregnant; nothing counts postpartum. Built 2026-12-19 (Grey "yes"): O01, O02, O03 (short) and O07
   (continuing) added to 007 (50 codes, `added_icd10cm`); `tool/build_pregnancy_rules.py` writes
   `generated_files/pregnancy_rules.dart` (weeks per code, end prefixes O01-O04, O08, O80, O82, Z37,
-  Z39; Z3A.49 grace 2 weeks) from the sheet; `utils/pregnancy_period.dart` bounds every Pregnant
+  Z39; Z3A.49 and O48.1 grace 2 weeks; O48.0 2 weeks; 'at or after 37 weeks', full-term and at-term
+  titles 5 weeks; short codes are never grouped and never ended by an end code) from the sheet; `utils/pregnancy_period.dart` bounds every Pregnant
   observation (a record with no date at all stays open). Before, indications ignored dates and group
   contraindications too: a 2024 pregnancy still gave Tdap and blocked HPV. Now the Pregnant indication,
   the varicella birth-date exclusion and every group contraindication (Table 7-5, the vaccine-level

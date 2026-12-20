@@ -21,7 +21,13 @@ PregnancyRecord _rec(String code, {String? onset, String? recorded}) => (
 
 String? _end(Period p) => p.end?.valueString;
 
-Map<String, dynamic> _condition(String id, String code, String onset) => {
+Map<String, dynamic> _condition(
+  String id,
+  String code,
+  String onset, {
+  String system = _icd,
+  String? abatement,
+}) => {
   'name': 'condition',
   'resource': {
     'resourceType': 'Condition',
@@ -30,39 +36,42 @@ Map<String, dynamic> _condition(String id, String code, String onset) => {
       'coding': [
         {
           'system': 'http://terminology.hl7.org/CodeSystem/condition-clinical',
-          'code': 'active',
+          'code': abatement == null ? 'active' : 'resolved',
         },
       ],
     },
     'subject': {'reference': 'Patient/1'},
     'code': {
       'coding': [
-        {'system': _icd, 'code': code},
+        {'system': system, 'code': code},
       ],
     },
     'onsetDateTime': onset,
+    if (abatement != null) 'abatementDateTime': abatement,
   },
 };
 
-ForecastResult _forecast(List<Map<String, dynamic>> conditions) =>
-    evaluateForForecast(
-      Parameters.fromJson(<String, dynamic>{
-        'resourceType': 'Parameters',
-        'parameter': [
-          {'name': 'assessmentDate', 'valueDate': '2026-01-15'},
-          {
-            'name': 'patient',
-            'resource': {
-              'resourceType': 'Patient',
-              'id': '1',
-              'birthDate': '2000-01-01',
-              'gender': 'female',
-            },
-          },
-          ...conditions,
-        ],
-      }),
-    );
+ForecastResult _forecast(
+  List<Map<String, dynamic>> conditions, {
+  String birthDate = '2000-01-01',
+}) => evaluateForForecast(
+  Parameters.fromJson(<String, dynamic>{
+    'resourceType': 'Parameters',
+    'parameter': [
+      {'name': 'assessmentDate', 'valueDate': '2026-01-15'},
+      {
+        'name': 'patient',
+        'resource': {
+          'resourceType': 'Patient',
+          'id': '1',
+          'birthDate': birthDate,
+          'gender': 'female',
+        },
+      },
+      ...conditions,
+    ],
+  }),
+);
 
 bool _tdapRiskSeries(ForecastResult r) =>
     r.agMap['Pertussis']?.groups.values.any(
@@ -150,6 +159,41 @@ void main() {
       expect(p.map(_end), ['2025-08-13', '2025-08-13']);
     });
 
+    test('Z3A.36 (6 weeks left) is grouped like any continuing code', () {
+      final p = pregnancyPeriods([
+        _rec('Z3A.30', onset: '2025-06-01'),
+        _rec('Z3A.36', onset: '2025-07-01'),
+      ], []);
+      expect(p.map(_end), ['2025-08-12', '2025-08-12']);
+    });
+
+    test('prolonged pregnancy (O48.1) counts a 2-week grace', () {
+      final p = pregnancyPeriods([_rec('O48.1', onset: '2025-01-01')], []);
+      expect(_end(p.single), '2025-01-15');
+    });
+
+    test('false labor at or after 37 weeks (O47.1) counts 5 weeks', () {
+      final p = pregnancyPeriods([_rec('O47.1', onset: '2025-01-01')], []);
+      expect(_end(p.single), '2025-02-05');
+    });
+
+    test('a group is measured from its first record, not chained', () {
+      final p = pregnancyPeriods([
+        _rec('Z34.90', onset: '2025-01-01'),
+        _rec('Z34.90', onset: '2025-02-05'),
+        _rec('Z34.90', onset: '2025-03-12'),
+      ], []);
+      expect(p.map(_end), ['2025-10-22', '2025-10-22', '2025-12-31']);
+    });
+
+    test('a short code is not ended by its own date', () {
+      final p = pregnancyPeriods(
+        [_rec('O03.9', onset: '2025-01-01')],
+        [VaxDate(2025, 1, 1)],
+      );
+      expect(_end(p.single), '2025-02-12');
+    });
+
     test('records more than 6 weeks apart are different pregnancies', () {
       final p = pregnancyPeriods([
         _rec('Z3A.10', onset: '2025-01-01'),
@@ -170,6 +214,50 @@ void main() {
       final r = _forecast([_condition('p', 'Z3A.30', '2024-06-01')]);
       expect(_tdapRiskSeries(r), isFalse);
       expect(_hpvBlocked(r), isFalse);
+    });
+
+    test('a spontaneous abortion 5 days ago still blocks HPV', () {
+      final r = _forecast([_condition('a', 'O03.9', '2026-01-10')]);
+      expect(_hpvBlocked(r), isTrue);
+      expect(_tdapRiskSeries(r), isTrue);
+    });
+
+    test('varicella: born before 1980 and pregnant now is not immune', () {
+      final r = _forecast([
+        _condition('p', 'Z3A.30', '2025-12-01'),
+      ], birthDate: '1975-01-01');
+      expect(r.agMap['Varicella']?.evidenceOfImmunity, isFalse);
+    });
+
+    test('varicella: born before 1980, pregnant in 2024, is immune', () {
+      final r = _forecast([
+        _condition('p', 'Z3A.30', '2024-06-01'),
+      ], birthDate: '1975-01-01');
+      expect(r.agMap['Varicella']?.evidenceOfImmunity, isTrue);
+    });
+
+    // Table 7-5 reads "active patient observations"; the vaccine-level check
+    // already applied the period, the group-level one now does too.
+    const cdsi =
+        'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes';
+    test('an active group contraindication still applies', () {
+      final r = _forecast([
+        _condition('x', '091', '2025-05-01', system: cdsi),
+      ]);
+      expect(r.agMap['Measles']?.contraindication, isTrue);
+    });
+
+    test('an abated group contraindication no longer applies', () {
+      final r = _forecast([
+        _condition(
+          'x',
+          '091',
+          '2025-05-01',
+          system: cdsi,
+          abatement: '2025-06-01',
+        ),
+      ]);
+      expect(r.agMap['Measles']?.contraindication, isFalse);
     });
 
     test('a delivery code ends a current pregnancy', () {

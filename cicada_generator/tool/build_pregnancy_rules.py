@@ -37,10 +37,15 @@ END_PREFIXES = ('O01', 'O02', 'O03', 'O04', 'O08', 'O80', 'O82', 'Z37', 'Z39')
 TRIMESTER_WEEKS = {'first': 0, 'second': 14, 'third': 28}
 
 
+def is_short(code, name):
+    """Ectopic without intrauterine pregnancy, molar, spontaneous abortion."""
+    return code.startswith(SHORT_PREFIXES) or (
+        code.startswith('O00') and bool(re.search(r'without intrauterine pregnancy', name, re.I)))
+
+
 def weeks_counted(code, name):
     """Weeks from the code's date that a pregnancy code counts."""
-    if code.startswith(SHORT_PREFIXES) or (
-            code.startswith('O00') and re.search(r'without intrauterine pregnancy', name, re.I)):
+    if is_short(code, name):
         return SHORT_WEEKS
     m = re.fullmatch(r'Z3A\.(\d\d)', code)
     if m:
@@ -52,6 +57,14 @@ def weeks_counted(code, name):
         if not 8 <= weeks <= 42:
             raise SystemExit(f'{code} {name}: weeks of gestation out of range')
         return FULL_WEEKS - weeks
+    # Titles that state a gestational age (reviewer 2026-12-19: O48.0, O48.1,
+    # O47.1, O42.92, O32.4 counted the full 42 weeks).
+    if re.search(r'^Prolonged pregnancy$', name, re.I):  # O48.1, beyond 42 weeks
+        return GRACE_WEEKS
+    if re.search(r'^Post-term pregnancy$', name, re.I):  # O48.0, over 40 weeks
+        return FULL_WEEKS - 40
+    if re.search(r'at or after 37 completed weeks|\bfull-term\b|\bat term\b', name, re.I):
+        return FULL_WEEKS - 37
     t = re.search(r'\b(first|second|third) trimester\b', name, re.I)
     if t:
         return FULL_WEEKS - TRIMESTER_WEEKS[t.group(1).lower()]
@@ -64,11 +77,14 @@ def main(sheet, out_path):
     if not rows:
         raise SystemExit('no decided-yes Pregnant rows on the sheet')
     weeks = {}
+    short = set()
     for r in rows:
         code, name = r['icd10cm'], r['icd10cm name']
         if code.startswith(END_PREFIXES) and not code.startswith(SHORT_PREFIXES):
             raise SystemExit(f'{code} ends a pregnancy but is decided Pregnant')
         w = weeks_counted(code, name)
+        if is_short(code, name):
+            short.add(code.replace('.', ''))
         if w != FULL_WEEKS:
             weeks[code.replace('.', '')] = w
     with open(out_path, 'w', encoding='utf-8') as f:
@@ -85,16 +101,20 @@ def main(sheet, out_path):
         for code in sorted(weeks):
             f.write(f"  '{code}': {weeks[code]},\n")
         f.write('};\n\n'
-                f'/// Codes counted for [pregnancyShortWeeks] weeks; never grouped with a\n'
-                '/// continuing pregnancy.\n'
-                f'const int pregnancyShortWeeks = {SHORT_WEEKS};\n\n'
+                '/// The short codes ([pregnancyWeeksByCode] gives their weeks): never\n'
+                '/// grouped with a continuing pregnancy, and never ended by an end code\n'
+                '/// (O01-O03 are both).\n'
+                'const Set<String> pregnancyShortCodes = {\n')
+        for code in sorted(short):
+            f.write(f"  '{code}',\n")
+        f.write('};\n\n'
                 '/// ICD-10-CM code prefixes (no dot) that end a pregnancy on their date:\n'
                 '/// delivery, postpartum and pregnancy loss.\n'
                 'const List<String> pregnancyEndPrefixes = [\n')
         for p in END_PREFIXES:
             f.write(f"  '{p}',\n")
         f.write('];\n')
-    n_short = sum(1 for w in weeks.values() if w == SHORT_WEEKS)
+    n_short = len(short)
     print(f'{len(rows)} Pregnant codes; {len(weeks)} counted other than {FULL_WEEKS} weeks '
           f'({n_short} short); -> {out_path}', flush=True)
 

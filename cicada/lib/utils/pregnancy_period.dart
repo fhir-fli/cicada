@@ -46,10 +46,11 @@ typedef PregnancyRecord =
 ///   ([pregnancyWeeksByCode], default [pregnancyFullWeeks]), the earliest
 ///   ceiling winning among records of one pregnancy: records whose implied
 ///   last menstrual periods are within 6 weeks of each other;
-/// - [pregnancyShortWeeks] for ectopic-without-intrauterine, molar and
-///   spontaneous-abortion codes, which are never grouped;
-/// - until the first delivery, postpartum or loss code
-///   ([pregnancyEndPrefixes]) dated on or after it, given in [endDates];
+/// - the short window of an ectopic-without-intrauterine, molar or
+///   spontaneous-abortion code ([pregnancyShortCodes]), never grouped and never
+///   ended by an end code (O01-O03 are themselves end codes);
+/// - for a continuing pregnancy, until the first delivery, postpartum or loss
+///   code ([pregnancyEndPrefixes]) dated on or after it, given in [endDates];
 /// - until its own abatement, when the record has one.
 /// A record with no date at all keeps its period: there is nothing to count
 /// from.
@@ -63,6 +64,7 @@ List<Period> pregnancyPeriods(
   final ceilings = List<VaxDate?>.filled(records.length, null);
   // Continuing pregnancies, as (index, implied last menstrual period).
   final continuing = <(int, VaxDate)>[];
+  final short = List<bool>.filled(records.length, false);
   for (var i = 0; i < records.length; i++) {
     final anchor = anchors[i];
     if (anchor == null) continue;
@@ -71,7 +73,8 @@ List<Period> pregnancyPeriods(
         (code == null ? null : pregnancyWeeksByCode[code]) ??
         pregnancyFullWeeks;
     ceilings[i] = anchor.change('$weeks weeks');
-    if (weeks != pregnancyShortWeeks) {
+    short[i] = code != null && pregnancyShortCodes.contains(code);
+    if (!short[i]) {
       continuing.add((
         i,
         anchor.change('-${pregnancyFullWeeks - weeks} weeks'),
@@ -81,9 +84,11 @@ List<Period> pregnancyPeriods(
   // "Each code gives its own ceiling, and the earliest ceiling applies. Dates
   // that imply last menstrual periods more than 6 weeks apart belong to
   // different pregnancies."
+  // A group is measured from its earliest implied period, so records 0, 5 and
+  // 10 weeks apart are two pregnancies, not one chain.
   continuing.sort((a, b) => a.$2.compareTo(b.$2));
   var group = <int>[];
-  VaxDate? last;
+  VaxDate? first;
   void close() {
     if (group.isEmpty) return;
     final earliest = group
@@ -96,9 +101,12 @@ List<Period> pregnancyPeriods(
   }
 
   for (final (i, lmp) in continuing) {
-    if (last != null && last.change('6 weeks') < lmp) close();
+    if (first != null && first.change('6 weeks') < lmp) {
+      close();
+      first = null;
+    }
     group.add(i);
-    last = lmp;
+    first ??= lmp;
   }
   close();
 
@@ -112,7 +120,7 @@ List<Period> pregnancyPeriods(
           end:
               _earliest([
                 ceilings[i]!,
-                ...endDates.where((d) => anchors[i]! <= d),
+                if (!short[i]) ...endDates.where((d) => anchors[i]! <= d),
                 if (records[i].period.end?.valueDateTime != null)
                   VaxDate.fromDateTime(records[i].period.end!.valueDateTime!),
               ]).toFhirDateTime(),
