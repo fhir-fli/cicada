@@ -136,6 +136,15 @@ class PregnancyWeeks(unittest.TestCase):
         self.assertFalse(build_pregnancy_rules.is_short('Z3A.36', 'Weeks of gestation 36'))
         self.assertFalse(build_pregnancy_rules.is_short('O07.4', 'Failed attempted termination'))
 
+    def test_end_codes_leave_out_continuing_pregnancy(self):
+        # Antepartum care, external version, fetal reduction, cerclage removal.
+        for code in ('59425', '59426', '59412', '59866', '59871'):
+            self.assertNotIn(code, build_pregnancy_rules.CPT_END)
+        # Ectopic extraction does not end an intrauterine pregnancy.
+        self.assertFalse(any('10D2'.startswith(p) for p in build_pregnancy_rules.PCS_END_PREFIXES))
+        # O07 failed termination: the pregnancy may continue.
+        self.assertFalse(any('O07'.startswith(p) for p in build_pregnancy_rules.END_PREFIXES))
+
     def test_bad_z3a_stops(self):
         with self.assertRaises(SystemExit):
             self.weeks('Z3A.05')

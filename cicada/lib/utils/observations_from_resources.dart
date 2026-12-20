@@ -101,8 +101,9 @@ List<ObservationVerdict> conditionObservationVerdicts(
 /// pregnancy, and the delivery and loss codes that end it, are read together.
 List<List<ObservationVerdict>> conditionsObservationVerdicts(
   List<Condition> conditions,
-  VaxDate birthdate,
-) {
+  VaxDate birthdate, {
+  List<DatedRecord> otherRecords = const [],
+}) {
   final all = [
     for (final c in conditions) conditionObservationVerdicts(c, birthdate),
   ];
@@ -123,7 +124,7 @@ List<List<ObservationVerdict>> conditionsObservationVerdicts(
   if (records.isEmpty) return all;
   final periods = pregnancyPeriods(
     records,
-    pregnancyEndDates(conditions, birthdate),
+    pregnancyEndDates(conditions, birthdate, others: otherRecords),
   );
   for (var k = 0; k < slots.length; k++) {
     final (i, j) = slots[k];

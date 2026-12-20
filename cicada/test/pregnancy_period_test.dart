@@ -51,6 +51,57 @@ Map<String, dynamic> _condition(
   },
 };
 
+Map<String, dynamic> _procedure(
+  String id,
+  String system,
+  String code, {
+  Map<String, String>? period,
+}) => {
+  'name': 'procedure',
+  'resource': {
+    'resourceType': 'Procedure',
+    'id': id,
+    'status': 'completed',
+    'subject': {'reference': 'Patient/1'},
+    'code': {
+      'coding': [
+        {'system': system, 'code': code},
+      ],
+    },
+    if (period == null) 'performedDateTime': '2026-01-01',
+    if (period != null) 'performedPeriod': period,
+  },
+};
+
+Map<String, dynamic> _observation(
+  String id,
+  String system,
+  String code, {
+  String date = '2026-01-01',
+}) => {
+  'name': 'observation',
+  'resource': {
+    'resourceType': 'Observation',
+    'id': id,
+    'status': 'final',
+    'subject': {'reference': 'Patient/1'},
+    'code': {
+      'coding': [
+        {'system': system, 'code': code},
+      ],
+    },
+    'effectiveDateTime': date,
+  },
+};
+
+const _sct = 'http://snomed.info/sct';
+const _cpt = 'http://www.ama-assn.org/go/cpt';
+const _pcs = 'http://www.cms.gov/Medicare/Coding/ICD10';
+
+CodeableConcept _in(String system, String code) => CodeableConcept(
+  coding: [Coding(system: FhirUri(system), code: FhirCode(code))],
+);
+
 ForecastResult _forecast(
   List<Map<String, dynamic>> conditions, {
   String birthDate = '2000-01-01',
@@ -203,7 +254,173 @@ void main() {
     });
   });
 
+  group('endsPregnancy', () {
+    test('delivery and loss in every code system', () {
+      expect(endsPregnancy(_in(_icd, 'Z37.0')), isTrue);
+      expect(endsPregnancy(_in(_icd, 'O80')), isTrue);
+      expect(endsPregnancy(_in(_sct, '86569001')), isTrue); // postpartum state
+      expect(endsPregnancy(_in(_sct, '11466000')), isTrue); // cesarean section
+      expect(endsPregnancy(_in(_sct, '17369002')), isTrue); // miscarriage
+      expect(endsPregnancy(_in(_cpt, '59400')), isTrue);
+      expect(endsPregnancy(_in(_cpt, '59840')), isTrue);
+      expect(endsPregnancy(_in(_pcs, '10E0XZZ')), isTrue);
+      expect(endsPregnancy(_in(_pcs, '10A07ZZ')), isTrue);
+    });
+
+    test('every address HL7 Terminology lists for a system', () {
+      expect(
+        endsPregnancy(
+          _in('http://terminology.hl7.org/CodeSystem/icd10PCS', '10E0XZZ'),
+        ),
+        isTrue,
+      );
+      expect(
+        endsPregnancy(_in('urn:oid:2.16.840.1.113883.6.12', '59400')),
+        isTrue,
+      );
+      expect(
+        endsPregnancy(
+          _in('http://terminology.hl7.org/CodeSystem/icd10CM', 'Z37.0'),
+        ),
+        isTrue,
+      );
+      expect(
+        endsPregnancy(_in('urn:oid:2.16.840.1.113883.6.96', '86569001')),
+        isTrue,
+      );
+    });
+
+    // Review 2026-12-19: walking retired SNOMED links brought these in.
+    test('no concept reached only through a retired link', () {
+      for (final code in [
+        '12483006', // osteotomy of clavicle, via retired Cleidotomy
+        '240290003', // aspiration of fetal pleural effusion
+        '387615001', // removal of ectopic pregnancy
+        '199089009', // pregnancy care of habitual aborter
+        '386625001', // nonobstetric trachelotomy
+      ]) {
+        expect(pregnancyEndSnomed.contains(code), isFalse, reason: code);
+      }
+    });
+
+    test('subtrees where the pregnancy may continue', () {
+      for (final code in [
+        '609525000', // miscarriage of tubal ectopic pregnancy
+        '16836811000119108', // under it
+        '102878001', // recurrent miscarriage
+        '1351929005', // single live birth from multiple pregnancy
+      ]) {
+        expect(pregnancyEndSnomed.contains(code), isFalse, reason: code);
+      }
+    });
+
+    test('codes where the pregnancy continues', () {
+      expect(endsPregnancy(_in(_sct, '237245006')), isFalse); // vanishing twin
+      expect(endsPregnancy(_in(_sct, '77386006')), isFalse); // pregnancy
+      expect(endsPregnancy(_in(_cpt, '59425')), isFalse); // antepartum care
+      expect(endsPregnancy(_in(_cpt, '59866')), isFalse); // fetal reduction
+      expect(endsPregnancy(_in(_pcs, '10D20ZZ')), isFalse); // ectopic
+      expect(endsPregnancy(_in(_icd, 'O07.4')), isFalse); // failed termination
+    });
+  });
+
   group('forecast', () {
+    test('a SNOMED postpartum Condition ends a current pregnancy', () {
+      final r = _forecast([
+        _condition('p', 'Z3A.30', '2025-12-01'),
+        _condition('pp', '86569001', '2026-01-01', system: _sct),
+      ]);
+      expect(_tdapRiskSeries(r), isFalse);
+      expect(_hpvBlocked(r), isFalse);
+    });
+
+    for (final (system, code, what) in [
+      (_cpt, '59400', 'a CPT delivery'),
+      (_sct, '11466000', 'a SNOMED cesarean section'),
+      (_pcs, '10E0XZZ', 'an ICD-10-PCS delivery'),
+    ]) {
+      test('$what Procedure ends a current pregnancy', () {
+        final r = _forecast([
+          _condition('p', 'Z3A.30', '2025-12-01'),
+          _procedure('d', system, code),
+        ]);
+        expect(_tdapRiskSeries(r), isFalse);
+        expect(_hpvBlocked(r), isFalse);
+      });
+    }
+
+    test('an Observation recording the birth ends it', () {
+      final r = _forecast([
+        _condition('p', 'Z3A.30', '2025-12-01'),
+        _observation('o', _sct, '289256000'), // mother delivered
+      ]);
+      expect(_hpvBlocked(r), isFalse);
+    });
+
+    test('an end Condition dated only by its recorded date ends it', () {
+      final end = {
+        'name': 'condition',
+        'resource': {
+          'resourceType': 'Condition',
+          'id': 'pp',
+          'subject': {'reference': 'Patient/1'},
+          'code': {
+            'coding': [
+              {'system': _icd, 'code': 'Z39.2'},
+            ],
+          },
+          'recordedDate': '2026-01-01',
+        },
+      };
+      final r = _forecast([_condition('p', 'Z3A.30', '2025-12-01'), end]);
+      expect(_hpvBlocked(r), isFalse);
+    });
+
+    // A global obstetric code may span the first prenatal visit to the
+    // postpartum visit; it ends the pregnancy at its end, not its start.
+    test('a CPT global code with a period ends it at the period end', () {
+      final before = _forecast([
+        _condition('p', 'Z3A.30', '2025-12-01'),
+        _procedure(
+          'g',
+          _cpt,
+          '59400',
+          period: {'start': '2025-12-01', 'end': '2026-02-01'},
+        ),
+      ]);
+      expect(before.agMap['HPV']?.contraindication, isTrue);
+      final after = _forecast([
+        _condition('p', 'Z3A.30', '2025-12-01'),
+        _procedure(
+          'g',
+          _cpt,
+          '59400',
+          period: {'start': '2025-06-01', 'end': '2026-01-01'},
+        ),
+      ]);
+      expect(_hpvBlocked(after), isFalse);
+    });
+
+    test('a Pregnant record that is not a Condition is ended too', () {
+      final r = _forecast([
+        _observation('preg', _sct, '77386006', date: '2025-12-01'),
+        _procedure('d', _cpt, '59409'),
+      ]);
+      expect(_hpvBlocked(r), isFalse);
+      final still = _forecast([
+        _observation('preg', _sct, '77386006', date: '2025-12-01'),
+      ]);
+      expect(_hpvBlocked(still), isTrue);
+    });
+
+    test('a CPT antepartum-care Procedure does not', () {
+      final r = _forecast([
+        _condition('p', 'Z3A.30', '2025-12-01'),
+        _procedure('a', _cpt, '59425'),
+      ]);
+      expect(_hpvBlocked(r), isTrue);
+    });
+
     test('a current pregnancy gets Tdap and blocks HPV', () {
       final r = _forecast([_condition('p', 'Z3A.30', '2025-12-01')]);
       expect(_tdapRiskSeries(r), isTrue);

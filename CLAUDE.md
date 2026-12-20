@@ -495,7 +495,18 @@ test cases send CDSi observation codes directly and never reach this path**;
   contraindications too: a 2024 pregnancy still gave Tdap and blocked HPV. Now the Pregnant indication,
   the varicella birth-date exclusion and every group contraindication (Table 7-5, the vaccine-level
   test) check the observation's period at the assessment date. Other indications stay undated on
-  purpose: a history keeps counting (the Z85 ruling). SNOMED delivery codes end nothing yet.
+  purpose: a history keeps counting (the Z85 ruling). End codes are read in every system (Grey
+  2026-12-19 "yes"; a birth recorded only in SNOMED CT or as a procedure ended nothing): SNOMED CT
+  subtypes of delivery, cesarean, mother delivered, postpartum state, live birth, stillbirth,
+  miscarriage, induced termination (disorder and procedure), evacuation of retained products and
+  molar pregnancy, walked over live SNOMED links only (`umls_snomed.load_graph(active_only=True)`;
+  retired links brought in 451 more, clavicle osteotomy and fetal aspiration among them), less
+  tubal-ectopic miscarriage, recurrent miscarriage, one live birth from a multiple pregnancy and
+  vanishing twin (359 concepts); CPT 2025 delivery, postpartum-care, abortion and obstetric
+  anesthesia codes (40); ICD-10-PCS 10A0, 10D0, 10D1, 10E0; every system address HL7 Terminology
+  lists; from Conditions, Procedures and Observations (a Procedure dated by its period's end, since
+  a global obstetric code can span the whole pregnancy). Not done: a miscarriage or molar pregnancy
+  coded only in SNOMED CT asserts no 6-week Pregnant window, where O01-O03 do.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,

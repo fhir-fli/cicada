@@ -42,14 +42,24 @@ def snomed_atoms(meta):
     return aui_code, names
 
 
-def load_graph(meta, aui_code, relas=EVIDENCE_RELAS):
-    """{rela: {child: {parent}}}, child being the second atom of each row."""
+def load_graph(meta, aui_code, relas=EVIDENCE_RELAS, active_only=False):
+    """{rela: {child: {parent}}}, child being the second atom of each row.
+
+    active_only keeps only MRREL rows whose SUPPRESS (field 15) is N. Rows
+    marked O are relationships SNOMED has retired: from 11 pregnancy-ending
+    roots they brought in 451 extra concepts (clavicle osteotomy through the
+    retired Cleidotomy, fetal aspiration through Extraction of fetus; review
+    2026-12-19). The default keeps every row, as the ICD-10-CM derivation and
+    the allergy rules were built and reviewed.
+    """
     wanted = set(relas)
     graph = {r: defaultdict(set) for r in relas}
     with open(f'{meta}/MRREL.RRF', encoding='utf-8') as f:
         for line in f:
             c = line.split('|')
             if c[10] != 'SNOMEDCT_US' or c[7] not in wanted:
+                continue
+            if active_only and c[14] != 'N':
                 continue
             first, second = aui_code.get(c[1]), aui_code.get(c[5])
             if first and second and first != second:
