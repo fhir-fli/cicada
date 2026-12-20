@@ -22,6 +22,11 @@ printf '=== engine spec citations\n'
 if ( cd "$ROOT/cicada" && python3 tool_check_spec_citations.py ); then :; else fail=1; fi
 printf '\n'
 
+# The Python tools that write files the map and the engine read.
+printf '=== generator tool tests\n'
+if ( cd "$ROOT" && python3 -m unittest discover -s cicada_generator/tool/tests ); then :; else fail=1; fi
+printf '\n'
+
 for f in $pkgs; do
   dir="$(dirname "$f")"
   pkg="$(basename "$dir")"
