@@ -11,12 +11,22 @@ Map<String, VaxAntigen> antigenMap(VaxPatient patient) {
     if (data.series != null &&
         data.series!.isNotEmpty &&
         data.series!.first.targetDisease != null) {
+      // Table 7-5 at the assessment date: a group contraindication applies
+      // only while its observation holds then, the test the vaccine-level
+      // contraindications already apply. Without it a pregnancy, however long
+      // over, blocked HPV vaccine for ever (OpenEvidence 2026-12-19).
       final groupContraindications =
           (data.contraindications?.vaccineGroup?.contraindication?.toList() ??
                 <GroupContraindication>[])
             ..retainWhere(
               (element) =>
-                  observations.codesAsInt?.contains(element.codeAsInt) ?? false,
+                  observations.observation?.any(
+                    (o) =>
+                        o.codeAsInt != null &&
+                        o.codeAsInt == element.codeAsInt &&
+                        o.isCurrentOn(patient.assessmentDate),
+                  ) ??
+                  false,
             );
       final vaccineContraindications =
           (data.contraindications?.vaccine?.contraindication?.toList() ??

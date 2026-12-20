@@ -81603,6 +81603,606 @@
      ]
     },
     {
+     "code": "O01.0",
+     "display": "Classical hydatidiform mole",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O01.1",
+     "display": "Incomplete and partial hydatidiform mole",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O01.9",
+     "display": "Hydatidiform mole, unspecified",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O02.0",
+     "display": "Blighted ovum and nonhydatidiform mole",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O02.1",
+     "display": "Missed abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O02.81",
+     "display": "Inappropriate change in quantitative human chorionic gonadotropin (hCG) in early pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O02.89",
+     "display": "Other abnormal products of conception",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O02.9",
+     "display": "Abnormal product of conception, unspecified",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.0",
+     "display": "Genital tract and pelvic infection following incomplete spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.1",
+     "display": "Delayed or excessive hemorrhage following incomplete spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.2",
+     "display": "Embolism following incomplete spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.30",
+     "display": "Unspecified complication following incomplete spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.31",
+     "display": "Shock following incomplete spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.32",
+     "display": "Renal failure following incomplete spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.33",
+     "display": "Metabolic disorder following incomplete spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.34",
+     "display": "Damage to pelvic organs following incomplete spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.35",
+     "display": "Other venous complications following incomplete spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.36",
+     "display": "Cardiac arrest following incomplete spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.37",
+     "display": "Sepsis following incomplete spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.38",
+     "display": "Urinary tract infection following incomplete spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.39",
+     "display": "Incomplete spontaneous abortion with other complications",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.4",
+     "display": "Incomplete spontaneous abortion without complication",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.5",
+     "display": "Genital tract and pelvic infection following complete or unspecified spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.6",
+     "display": "Delayed or excessive hemorrhage following complete or unspecified spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.7",
+     "display": "Embolism following complete or unspecified spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.80",
+     "display": "Unspecified complication following complete or unspecified spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.81",
+     "display": "Shock following complete or unspecified spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.82",
+     "display": "Renal failure following complete or unspecified spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.83",
+     "display": "Metabolic disorder following complete or unspecified spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.84",
+     "display": "Damage to pelvic organs following complete or unspecified spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.85",
+     "display": "Other venous complications following complete or unspecified spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.86",
+     "display": "Cardiac arrest following complete or unspecified spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.87",
+     "display": "Sepsis following complete or unspecified spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.88",
+     "display": "Urinary tract infection following complete or unspecified spontaneous abortion",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.89",
+     "display": "Complete or unspecified spontaneous abortion with other complications",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O03.9",
+     "display": "Complete or unspecified spontaneous abortion without complication",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a molar, failed or spontaneously ended pregnancy counts as Pregnant only for a short window (about 6 weeks from the latest code) so live and HPV vaccines are deferred; it never reaches the Tdap or RSV window)"
+      }
+     ]
+    },
+    {
+     "code": "O07.0",
+     "display": "Genital tract and pelvic infection following failed attempted termination of pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a failed attempted termination may leave the pregnancy continuing, so it counts as Pregnant under the continuing-pregnancy rules)"
+      }
+     ]
+    },
+    {
+     "code": "O07.1",
+     "display": "Delayed or excessive hemorrhage following failed attempted termination of pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a failed attempted termination may leave the pregnancy continuing, so it counts as Pregnant under the continuing-pregnancy rules)"
+      }
+     ]
+    },
+    {
+     "code": "O07.2",
+     "display": "Embolism following failed attempted termination of pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a failed attempted termination may leave the pregnancy continuing, so it counts as Pregnant under the continuing-pregnancy rules)"
+      }
+     ]
+    },
+    {
+     "code": "O07.30",
+     "display": "Failed attempted termination of pregnancy with unspecified complications",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a failed attempted termination may leave the pregnancy continuing, so it counts as Pregnant under the continuing-pregnancy rules)"
+      }
+     ]
+    },
+    {
+     "code": "O07.31",
+     "display": "Shock following failed attempted termination of pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a failed attempted termination may leave the pregnancy continuing, so it counts as Pregnant under the continuing-pregnancy rules)"
+      }
+     ]
+    },
+    {
+     "code": "O07.32",
+     "display": "Renal failure following failed attempted termination of pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a failed attempted termination may leave the pregnancy continuing, so it counts as Pregnant under the continuing-pregnancy rules)"
+      }
+     ]
+    },
+    {
+     "code": "O07.33",
+     "display": "Metabolic disorder following failed attempted termination of pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a failed attempted termination may leave the pregnancy continuing, so it counts as Pregnant under the continuing-pregnancy rules)"
+      }
+     ]
+    },
+    {
+     "code": "O07.34",
+     "display": "Damage to pelvic organs following failed attempted termination of pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a failed attempted termination may leave the pregnancy continuing, so it counts as Pregnant under the continuing-pregnancy rules)"
+      }
+     ]
+    },
+    {
+     "code": "O07.35",
+     "display": "Other venous complications following failed attempted termination of pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a failed attempted termination may leave the pregnancy continuing, so it counts as Pregnant under the continuing-pregnancy rules)"
+      }
+     ]
+    },
+    {
+     "code": "O07.36",
+     "display": "Cardiac arrest following failed attempted termination of pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a failed attempted termination may leave the pregnancy continuing, so it counts as Pregnant under the continuing-pregnancy rules)"
+      }
+     ]
+    },
+    {
+     "code": "O07.37",
+     "display": "Sepsis following failed attempted termination of pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a failed attempted termination may leave the pregnancy continuing, so it counts as Pregnant under the continuing-pregnancy rules)"
+      }
+     ]
+    },
+    {
+     "code": "O07.38",
+     "display": "Urinary tract infection following failed attempted termination of pregnancy",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a failed attempted termination may leave the pregnancy continuing, so it counts as Pregnant under the continuing-pregnancy rules)"
+      }
+     ]
+    },
+    {
+     "code": "O07.39",
+     "display": "Failed attempted termination of pregnancy with other complications",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a failed attempted termination may leave the pregnancy continuing, so it counts as Pregnant under the continuing-pregnancy rules)"
+      }
+     ]
+    },
+    {
+     "code": "O07.4",
+     "display": "Failed attempted termination of pregnancy without complication",
+     "target": [
+      {
+       "code": "007",
+       "display": "Pregnant",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: a failed attempted termination may leave the pregnancy continuing, so it counts as Pregnant under the continuing-pregnancy rules)"
+      }
+     ]
+    },
+    {
      "code": "O09.00",
      "display": "Supervision of pregnancy with history of infertility, unspecified trimester",
      "target": [

@@ -19051,6 +19051,156 @@ observationConceptMap = {
     'O00.91': [
       ObservationMapTarget('007', 'wider'),
     ],
+    'O01.0': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O01.1': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O01.9': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O02.0': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O02.1': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O02.81': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O02.89': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O02.9': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.0': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.1': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.2': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.30': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.31': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.32': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.33': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.34': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.35': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.36': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.37': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.38': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.39': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.4': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.5': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.6': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.7': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.80': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.81': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.82': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.83': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.84': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.85': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.86': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.87': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.88': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.89': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O03.9': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O07.0': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O07.1': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O07.2': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O07.30': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O07.31': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O07.32': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O07.33': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O07.34': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O07.35': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O07.36': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O07.37': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O07.38': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O07.39': [
+      ObservationMapTarget('007', 'wider'),
+    ],
+    'O07.4': [
+      ObservationMapTarget('007', 'wider'),
+    ],
     'O09.00': [
       ObservationMapTarget('007', 'wider'),
     ],

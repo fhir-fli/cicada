@@ -390,8 +390,10 @@ class PatientForAssessment extends _$PatientForAssessment {
     }
 
     // Observations from Condition resources, then AllergyIntolerance.
-    for (final condition in conditions) {
-      for (final v in conditionObservationVerdicts(condition, bd)) {
+    final conditionVerdicts = conditionsObservationVerdicts(conditions, bd);
+    for (var i = 0; i < conditions.length; i++) {
+      final condition = conditions[i];
+      for (final v in conditionVerdicts[i]) {
         apply(
           v,
           condition.id == null ? null : 'Condition/${condition.id}',
@@ -399,6 +401,7 @@ class PatientForAssessment extends _$PatientForAssessment {
         );
       }
     }
+    final pregnancyEnds = pregnancyEndDates(conditions, bd);
     for (final allergy in allergies) {
       for (final v in allergyObservationVerdicts(allergy)) {
         apply(
@@ -417,10 +420,18 @@ class PatientForAssessment extends _$PatientForAssessment {
         pair.code,
         results: pair.results,
       )) {
+        // A Pregnant observation from a record other than a Condition counts
+        // at most 42 weeks from its date, or until a delivery or loss code
+        // (OpenEvidence 2026-12-19, [pregnancyPeriods]).
+        final period =
+            obs.observationCode == pregnantObservation && pair.period != null
+                ? pregnancyPeriods([
+                  (code: pair.code, period: pair.period!, recordedDate: null),
+                ], pregnancyEnds).single
+                : pair.period;
         apply(
           (
-            observation:
-                pair.period == null ? obs : obs.copyWith(period: pair.period),
+            observation: period == null ? obs : obs.copyWith(period: period),
             // A CDSi observation code sent directly is met as stated.
             assertion:
                 isDirectCdsiCode(pair.code)

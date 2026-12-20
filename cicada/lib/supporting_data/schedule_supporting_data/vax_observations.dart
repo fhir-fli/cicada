@@ -1,3 +1,4 @@
+import 'package:cicada/cicada.dart';
 import 'package:fhir_r4/fhir_r4.dart';
 
 class VaxObservations {
@@ -96,6 +97,15 @@ class VaxObservation {
   final String? clarifyingText;
   final CodedValues? codedValues;
   final Period? period;
+
+  /// Whether this observation holds on [date]: its period starts on or before
+  /// it and ends after it, a missing start or end open. The test the
+  /// vaccine-level contraindication check applies (Table 7-5 at the
+  /// assessment date).
+  bool isCurrentOn(VaxDate date) =>
+      VaxDate.fromNullableDateTime(period?.start?.valueDateTime, false) <=
+          date &&
+      date < VaxDate.fromNullableDateTime(period?.end?.valueDateTime, true);
 
   VaxObservation copyWith({
     String? observationCode,

@@ -136,6 +136,8 @@ class VaxAntigen {
               ))) {
         /// If it does, then we have to check and see if they have
         /// any exclusion criteria
+        /// A Pregnant (007) exclusion holds only while the pregnancy lasts on
+        /// the assessment date (OpenEvidence 2026-12-19, [pregnancyPeriods]).
         final index = ag?.immunity?.dateOfBirth?.exclusion?.indexWhere((
           element,
         ) {
@@ -145,6 +147,13 @@ class VaxAntigen {
                   : int.tryParse(element.exclusionCode!);
           if (code == null) {
             return false;
+          } else if (element.exclusionCode == pregnantObservation) {
+            return observations.observation?.any(
+                  (o) =>
+                      o.observationCode == pregnantObservation &&
+                      o.isCurrentOn(assessmentDate),
+                ) ??
+                false;
           } else {
             return obsInts?.contains(code) ?? false;
           }

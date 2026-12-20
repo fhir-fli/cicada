@@ -95,14 +95,55 @@ List<ObservationVerdict> conditionObservationVerdicts(
   ];
 }
 
+/// The verdicts of each of [conditions], in order
+/// ([conditionObservationVerdicts]), with every Pregnant observation's period
+/// bounded by [pregnancyPeriods] (OpenEvidence 2026-12-19): the records of one
+/// pregnancy, and the delivery and loss codes that end it, are read together.
+List<List<ObservationVerdict>> conditionsObservationVerdicts(
+  List<Condition> conditions,
+  VaxDate birthdate,
+) {
+  final all = [
+    for (final c in conditions) conditionObservationVerdicts(c, birthdate),
+  ];
+  final slots = <(int, int)>[];
+  final records = <PregnancyRecord>[];
+  for (var i = 0; i < all.length; i++) {
+    for (var j = 0; j < all[i].length; j++) {
+      final obs = all[i][j].observation;
+      if (obs.observationCode != pregnantObservation) continue;
+      slots.add((i, j));
+      records.add((
+        code: conditions[i].code,
+        period: obs.period ?? const Period(),
+        recordedDate: conditions[i].recordedDate,
+      ));
+    }
+  }
+  if (records.isEmpty) return all;
+  final periods = pregnancyPeriods(
+    records,
+    pregnancyEndDates(conditions, birthdate),
+  );
+  for (var k = 0; k < slots.length; k++) {
+    final (i, j) = slots[k];
+    final v = all[i][j];
+    all[i][j] = (
+      observation: v.observation.copyWith(period: periods[k]),
+      assertion: v.assertion,
+    );
+  }
+  return all;
+}
+
 /// Extracts the CDSi observations a list of FHIR Conditions meets, each
-/// carrying the Condition's period. See [conditionObservationVerdicts].
+/// carrying the Condition's period. See [conditionsObservationVerdicts].
 List<VaxObservation> observationsFromConditions(
   List<Condition> conditions,
   VaxDate birthdate,
 ) => [
-  for (final condition in conditions)
-    for (final v in conditionObservationVerdicts(condition, birthdate))
+  for (final verdicts in conditionsObservationVerdicts(conditions, birthdate))
+    for (final v in verdicts)
       if (v.assertion == AllergyAssertion.met) v.observation,
 ];
 
