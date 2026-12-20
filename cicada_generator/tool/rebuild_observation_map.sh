@@ -36,6 +36,11 @@ python3 -I cicada_generator/tool/build_allergy_rules.py "$META" \
   cicada_generator/lib/generated_files/schedule_supporting_data.json \
   cicada/lib/generated_files/allergy_rules.dart
 
+# How long each pregnancy code counts and which codes end a pregnancy
+# (OpenEvidence 2026-12-19), from the sheet's decided-yes Pregnant rows.
+python3 -I cicada_generator/tool/build_pregnancy_rules.py CROSSWALK-REVIEW.tsv \
+  cicada/lib/generated_files/pregnancy_rules.dart
+
 # Network: tx.fhir.org, one paged expansion per asserting SNOMED code.
 python3 -I cicada_generator/tool/build_snomed_closure.py \
   cicada_generator/lib/crosswalk/ConceptMap-cdsi-observations.json "$OUT/snomed_closure.tsv" "$META"

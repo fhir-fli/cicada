@@ -486,8 +486,16 @@ test cases send CDSi observation codes directly and never reach this path**;
   onset preferred over recorded date; a later delivery, postpartum (O80, O82, Z37, Z39) or loss code
   ends it on its date; O00 without intrauterine pregnancy and O01-O03 about 6 weeks (design choice);
   O00 with intrauterine pregnancy and O07 follow the continuing rules; O04 and O08 are an end, not
-  pregnant; nothing counts postpartum. Not built yet: today an undated or active Condition has no end,
-  and series indications (`relevant_series.applicableIndications`) ignore the period entirely.
+  pregnant; nothing counts postpartum. Built 2026-12-19 (Grey "yes"): O01, O02, O03 (short) and O07
+  (continuing) added to 007 (50 codes, `added_icd10cm`); `tool/build_pregnancy_rules.py` writes
+  `generated_files/pregnancy_rules.dart` (weeks per code, end prefixes O01-O04, O08, O80, O82, Z37,
+  Z39; Z3A.49 and O48.1 grace 2 weeks; O48.0 2 weeks; 'at or after 37 weeks', full-term and at-term
+  titles 5 weeks; short codes are never grouped and never ended by an end code) from the sheet; `utils/pregnancy_period.dart` bounds every Pregnant
+  observation (a record with no date at all stays open). Before, indications ignored dates and group
+  contraindications too: a 2024 pregnancy still gave Tdap and blocked HPV. Now the Pregnant indication,
+  the varicella birth-date exclusion and every group contraindication (Table 7-5, the vaccine-level
+  test) check the observation's period at the assessment date. Other indications stay undated on
+  purpose: a history keeps counting (the Z85 ruling). SNOMED delivery codes end nothing yet.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,

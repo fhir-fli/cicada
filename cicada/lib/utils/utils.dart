@@ -10,5 +10,6 @@ export 'is_substandard.dart';
 export 'observations_from_resources.dart';
 export 'parameters_from_bundle.dart';
 export 'period_of_condition.dart';
+export 'pregnancy_period.dart';
 export 'relevant_series.dart';
 export 'string_to_list.dart';

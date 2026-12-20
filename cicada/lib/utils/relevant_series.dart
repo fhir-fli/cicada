@@ -70,7 +70,15 @@ List<Indication> applicableIndications(
   return indications.where((ind) {
     final code = ind.observationCode?.code;
     if (code == null || code.isEmpty) return false;
-    if (patient.observations.codeIndex(code) == -1) return false;
+    // Pregnant (007) applies only while the pregnancy lasts on the assessment
+    // date: DELIBERATE DEVIATION FROM CDSi, OpenEvidence 2026-12-19
+    // ([pregnancyPeriods]). Every other indication is read as CDSi gives it,
+    // undated: a history keeps counting (OpenEvidence 2026-12-19, Z85).
+    if (code == pregnantObservation) {
+      if (!pregnantOn(patient, patient.assessmentDate)) return false;
+    } else if (patient.observations.codeIndex(code) == -1) {
+      return false;
+    }
     final beforeEnd =
         patient.assessmentDate <
         patient.birthdate.changeNullable(ind.endAge, true)!;
@@ -108,16 +116,15 @@ List<Indication> applicableIndications(
 /// is a subset of pregnancy-capable — and ACIP recommends Tdap in every
 /// pregnancy irrespective of history, with no sex condition (MMWR 69(3); ACOG
 /// Committee Opinion 718). Reported to CDC as finding 8.
+///
+/// Pregnant only while the pregnancy lasts on the assessment date
+/// (OpenEvidence 2026-12-19, [pregnantOn]).
 bool _pregnancyOutranksGender(Series series, VaxPatient patient) {
-  const pregnantObservation = '007';
   final gated =
       series.indication?.any(
         (i) => i.observationCode?.code == pregnantObservation,
       ) ??
       false;
   if (!gated) return false;
-  return patient.observations.observation?.any(
-        (o) => o.observationCode == pregnantObservation,
-      ) ??
-      false;
+  return pregnantOn(patient, patient.assessmentDate);
 }
