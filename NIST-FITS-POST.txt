@@ -2,12 +2,16 @@ Where: reply in the FITS Google Group thread where NIST answered on 2026-08-31 a
 
 Hello again,
 
-Following up on the FHIR R4 Connector evaluation issue from August. We re-ran FITS against cicada on 2 and 3 November 2026. On the 131-case run of 2 November the forecasts had 0 errors (81 of 81 dose numbers and dates, 67 of 67 past-due dates). Three questions:
+Following up on the FHIR R4 Connector evaluation issue from August. We re-ran FITS 1.4.7 (tools.valitheus.com/fits) against cicada on 20 December 2026: 62 AART test cases, with cicada on CDSi supporting data 4.66. FITS reports 0 errors in all 62. Earliest date was correct in 46 of 46 and recommended date in 46 of 46. Past-due date was correct in 42 of 44 with 2 warnings, and dose number in 45 of 58 with 1 warning and 12 incomplete. Five questions:
 
-Question 1: Was the R4 Connector evaluation fix deployed? In that run all 288 evaluations came back NO MATCH, and the same on 3 November, for example all 8 evaluations in AART-DTAP-9 (run 2026-11-03 14:34 UTC).
+Question 1: Was the R4 Connector evaluation fix deployed? All 108 evaluations came back NO_MATCH with an empty actual value (0% completion), as they did in August and November. For example, AART-HepA-2 and AART-HepA-3: we return "Valid" for each Hep A dose and FITS shows no match.
 
-Question 2: When the expected dose number is "-" (series complete or aged out), FITS grades our forecast's dose number as incomplete. We send no dose number in that case, since there is no next dose. Seen in AART-CONF-4 and AART-CONF-6. What should a forecaster send there?
+Question 2: Series status was graded in only 15 of 62 cases; the other 47 are incomplete. For a series that is not complete we send forecastStatus with the ImmDS code notComplete (http://hl7.org/fhir/us/immds/CodeSystem/ForecastStatus), the R4 code due or overdue (http://terminology.hl7.org/CodeSystem/immunization-recommendation-status), and a LOINC code such as LA13422-3 "On schedule". AART-HepA-1 is one example. What does FITS read for series status?
 
-Question 3: AART-CONF-5 expects the Hep A dose 2 past-due date 11/29/2027 (12 months + 4 weeks). CDSi supporting data 4.65 and 4.66 give Hep A dose 2 a latest recommended interval of "19 months + 4 weeks", which gives 06/29/2028. Which CDSi version are the FITS expectations built on?
+Question 3: When the expected dose number is "-" (series complete or aged out), FITS grades our forecast's dose number as incomplete. We send no dose number in that case, since there is no next dose. Seen in AART-CONF-4 and AART-CONF-6. What should a forecaster send there?
+
+Question 4: AART-HepA-2 (girl born 12/20/2025, one Hep A dose on 12/20/2026) expects dose number 1 and a past-due date of 01/16/2028, the day before dose 1's latest recommended age of 24 months + 4 weeks. We send dose number 2 and 08/16/2028, the day before dose 2's latest recommended interval of "19 months + 4 weeks" after dose 1 (CDSi supporting data 4.65 and 4.66). AART-CONF-5 has the same history (a Hep A dose at 12 months) and in our November run expected dose number 2, which matches ours, but again dose 1's past-due date (11/29/2027 for a child born 11/02/2025; we sent 06/29/2028). Once dose 1 has been given, should the expected dose number be 2 and the past-due date come from dose 2's interval?
+
+Question 5: The Download Reports button (https://tools.valitheus.com/fits/api/report/export/all/xml) opens a tab that never finishes loading, so we could only download reports one case at a time. Is there another way to export all reports from a run?
 
 Thank you,
