@@ -4,12 +4,11 @@ Found on 4.65-508. All nine were checked again on 2026-11-28 against 4.66-508
 (published 2026-10-09), in its Excel and its XML, and all nine are still there.
 Its release notes mention none of them.
 
-Found while running cicada against the published test cases. Three are defects in
-the **supporting data**, one is a defective **test expectation**, one is an
-indication asked for by a test and carried by no series that could apply to that
-patient, and one is the underlying-conditions workbook as a whole being older
-than the data it is tested against.
- Each was
+Found while running cicada against the published test cases. Findings 1-3 and
+7-9 are defects in the **supporting data**, 4 is a defective **test
+expectation**, 6 is an indication asked for by a test and carried by no series
+that could apply to that patient, and 5 is the underlying-conditions workbook as
+a whole being older than the data it is tested against. Each was
 checked in the published **Excel** supporting data — the authoritative form, and
 the one cicada's generator builds from — and cross-checked against the XML and
 the 4.64 release, so none is new to 4.65.
@@ -29,7 +28,9 @@ care for patients infected with more virulent orthopoxviruses."*
 
 But no series names it. Across the four risk series in
 `AntigenSupportingData- Orthopoxvirus-508`, the indications name observations
-**232, 233, 234, 236, 237, 238, 239, 241, 242, 247 and 248** — and not 235. So a
+**232, 233, 234, 236, 237, 238, 240, 241, 242, 247 and 248** — and not 235. The
+"more virulent" series names only 232, 233 and 234; the "less virulent" series
+names its own healthcare-personnel observation, 240. So a
 patient carrying 235 gets no orthopox recommendation at all, while the
 supporting data shipped alongside says plainly that they should be vaccinated.
 ACIP agrees (MMWR 71(22), shared clinical decision-making).
@@ -152,15 +153,15 @@ gone. Examples:
   child ages out before the season opens. Same month and day as the expected
   answer in each case, three years on.
 
-All fifteen were reviewed against current ACIP by an independent evidence review,
+The fifteen that are not RSV were reviewed against current ACIP by an independent evidence review,
 which found **cicada's answer clinically correct in every one** and the CDC row
 stale. Each was also checked against the 4.64 release, so none is new to
 4.65-508.
 
 **Fix:** regenerate or retire the underlying-conditions test cases against the
 current supporting data. They are dated v4.6 (September 2025) while the data is
-August 2026, and the healthy childhood and adult cases (v4.46) do not show this
-problem — cicada passes 1063 of 1064 of those.
+4.66 (October 2026), and the healthy childhood and adult cases (v4.47) do not show
+this problem: cicada matches 1,087 of 1,088 of those.
 
 ---
 
@@ -330,9 +331,10 @@ as well.
 
 **Fix:** replace each inactive concept with its active successor, which SNOMED
 publishes in the historical association reference set for each inactivation.
-Neither terminology server we can reach exposes those associations through
-`$lookup`, so the successors are not listed here; the SNOMED CT browser's
-"inactive concept" view names them.
+SNOMED's associations for each code (REPLACED BY, SAME AS, POSSIBLY EQUIVALENT
+TO), read from CSIRO's Ontoserver, are in
+`cicada_generator/results/snomed_history.tsv`; 410519009, 413490006 and the two
+US-extension concepts have none there.
 
 Found by the IG publisher's terminology validation of the SNOMED value set
 built from these coded values (19 "filter code is inactive" warnings), then
@@ -343,4 +345,4 @@ checked over every SNOMED coded value by
 ---
 
 Full working, including CDC's own row for each case and cicada's answer, is in
-`CDSI-OE-ADJUDICATED.md`.
+https://github.com/fhir-fli/cicada/blob/main/CDSI-OE-ADJUDICATED.md.
