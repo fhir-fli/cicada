@@ -1,0 +1,147 @@
+To: IISinfo@cdc.gov
+Subject: CDSi 4.66 supporting data and test cases: nine problems found
+
+Hello,
+
+I maintain cicada, an open-source immunization forecaster that implements the
+CDSi logic specification (4.6) and supporting data (4.66) over FHIR R4. While
+running it against your published test cases I found nine problems in the
+supporting data and the test cases. All nine are present in 4.66 (checked
+against both the Excel and the XML on 2026-11-28), and none is mentioned in
+its release notes. All nine were already in 4.65.
+
+1. Orthopoxvirus: observation 235 is used by no series.
+Observation 235, "Healthcare personnel who care for patients infected with
+more virulent orthopoxviruses," has its own indication text ("Administer to
+healthcare personnel who care for patients infected with more virulent
+orthopoxviruses"). But the "Orthopoxvirus risk more virulent 2-dose series"
+names only 232, 233 and 234. The less virulent series does name its
+healthcare-personnel observation (240). So a patient with 235 gets no
+recommendation. Cases 2022-UC-0030 and 2022-UC-0031.
+Fix: add 235 to the indications of the more virulent series.
+
+2. Meningococcal ACWY risk 2-23 month series has no maximum age to start.
+Nothing ages a patient out of it, and it has the higher priority in its
+group, so by SELECTSCORE-2 a 39-year-old microbiologist (2016-UC-0198) is
+given the infant schedule. ACIP gives that adult one MenACWY dose with a
+booster every 5 years.
+Fix: add a maximum age to start of 24 months.
+
+3. Pneumococcal risk 2-5 years (PCV-PCV-PPSV), dose 1, has two rules that
+conflict.
+It has both an interval (8 weeks after the last PCV) and an absolute minimum
+age of 2 years with no grace period. The latest date wins, so a child who
+already had an infant PCV dose must wait until age 2 even when the interval
+is met. The age floor is right for a child starting at 24 months with no
+prior dose, and wrong for a child continuing a series; ACIP says an
+interrupted series is not restarted. Case 2016-UC-0153.
+Fix: make the age floor apply only to a child starting fresh, or split the
+pathway into a starting series and a continuing series.
+
+4. Test case 2018-0022 expects an evaluation reason the data cannot produce.
+It expects a hepatitis B dose to be "Inadvertent Vaccine." All 62 HepB target
+doses carry an inadvertent-vaccine row, and none names a vaccine (all n/a),
+so no engine can give that reason for HepB. The patient got Heplisav-B five
+days before age 18: the right product, too young. The paired case 2018-0019
+(four days before, saved by the grace period) shows the pair tests the age
+boundary.
+Fix: change the expected reason to "Age: Too Young."
+
+5. Nineteen underlying-conditions test cases test rules the 4.66 data no
+longer contains.
+The underlying-conditions workbook (v4.6, September 2025) is older than the
+data (4.66, October 2026). Examples: no HPV risk series is indicated by
+observation 036 any more (2016-UC-0087, -0088); the same for observation 177
+and MenB (2020-UC-0003) and contraindications 116 and 172 (2016-UC-0203,
+2025-UC-0010); the HPV sexual-abuse indication now ends at 11 years and the
+patient in 2016-UC-0079 is 12; 2016-UC-0110 expects a MenACWY interval that
+no longer exists, and 2022-UC-0017 expects 8 weeks where the dose has a
+minimum interval of 1 year; 2016-UC-0032 expects an MMR past-due date the
+dose no longer has; the four RSV cases (2023-UC-0047, -0048, -0050, -0051)
+expect 2023-season dates, while 4.66 carries the 2026-27 season. The full
+list: 2016-UC-0032, -0057, -0079, -0087, -0088, -0110, -0130, -0173, -0178,
+-0203, 2017-UC-0015, 2020-UC-0003, 2022-UC-0017, 2025-UC-0010, -0015, and the
+four RSV cases. An independent evidence review against current ACIP
+recommendations found our answer clinically correct in each of the 15 that
+are not RSV. The healthy childhood and adult cases (v4.47) do not have this
+problem: we match 1,087 of 1,088.
+Fix: regenerate or retire the underlying-conditions cases against the current
+data.
+
+6. Test case 2023-UC-0047 sends an observation no RSV series can use for that
+child.
+The infant (9 months 21 days) carries observation 017, chronic lung disease.
+In the RSV data, 017 is named only by "RSV risk 50-74 years 1-dose series."
+The under-20-months risk series names 280 (chronic lung disease of
+prematurity), 200, 245 and 246, not 017. Yet the case expects a dose 1
+forecast. Its sibling cases send 200 and 245, which the infant series does
+name.
+Fix: send 280 in this case, or add 017 to the under-20-months series if
+chronic lung disease not of prematurity should qualify.
+
+7. Tdap in pregnancy also depends on recorded sex.
+"Pertussis risk 1-dose series" requires gender Female or Unknown and is
+indicated by observation 007, Pregnant ("Administer to women who are
+pregnant"). A pregnant patient whose record says male passes the indication
+and is then excluded, and gets no Tdap. Recorded as other or unknown, the
+same patient gets it. The indication already requires pregnancy, so the
+gender rule can only exclude wrongly. ACIP recommends Tdap during each
+pregnancy with no condition on sex. In FHIR, Patient.gender is an
+administrative field, not anatomy. Of the 11 gender-gated series in 4.66,
+this is the only one whose indication is the qualifying state itself.
+Fix: remove the gender requirement from this series.
+
+8. A SNOMED code has an extra leading digit.
+Observation 095 (severe allergic reaction after previous dose of
+meningococcal) lists SNOMED 2219088009, "Adverse reaction to meningococcal
+vaccine." That code does not exist in any SNOMED edition. The concept with
+that exact name is 219088009. Because 095 is a contraindication, a patient
+recorded with the real concept is not matched, and MenACWY is forecast for
+them.
+Fix: change 2219088009 to 219088009.
+
+9. Nineteen SNOMED concepts in the schedule data are inactive.
+Of the 277 SNOMED codes in 4.66, 21 (19 distinct concepts, on 19
+observations) are inactive in SNOMED CT. A record coded today uses the
+replacement concept, so it matches nothing. Eight observations have no
+active SNOMED code at all: 075, 090, 100, 104, 110, 159, 172 and 245. Five of
+those are contraindications (090, 100, 104, 110, 172): a documented severe
+reaction to HPV or zoster vaccine, a latex allergy, or a yeast allergy coded
+with today's concept does not stop the vaccine being forecast. The inactive
+codes, with SNOMED's own historical association where it publishes one:
+
+  102874004 Possible pregnancy (007): replaced by 146799005
+  255409004 Pregnant woman (007): replaced by 77386006 Pregnant
+  12271241000119109 Transgender identify (075): possibly equivalent to
+    446141000124107, 446151000124109, 33791000087105 or 93461009
+  300916003 Latex allergy (104): possibly 1003755004
+  441593005 Anaphylaxis due to latex (104): possibly 1003758002
+  35327006 Intussusception (028): same as 41444002
+  410519009 At risk context (070): no association found
+  413490006 American Indian or Alaska Native (245): no association found
+  419522004 Gentamycin sensitivity (106): possibly 294469003 or 1269353008
+  422608009 Sexual assault (169): possibly 248110007, 56890008 or 786919007
+  429311000124103 Adverse reaction to HPV vaccine (090): no association found
+    (US edition 2025-09-01)
+  451291000124104 Adverse reaction caused by zoster vaccine (100, 172): no
+    association found (US edition 2025-09-01)
+  53438000 Radiation therapy (159): possibly 1287742003
+  703936006 Allergy to yeast (110): possibly 860956003
+  77128003 DiGeorge sequence (147, 148): replaced by 767263007
+  77358003 Congenital leukocyte adherence deficiency (153): replaced by
+    1187233008
+  91930004 Allergy to eggs (101): possibly 213020009
+  233997009 Dissection of distal aorta (254): possibly 1344841005,
+    1344840006, 1344842003 or 796936501000119105
+  46177005 End stage renal disease (114): replaced by 433146000 (inactive
+    since 2026-06-01)
+
+Fix: replace each inactive code with its successor.
+
+More detail on each finding is public:
+https://github.com/fhir-fli/cicada/blob/main/CDC-REPORT.md
+
+I am glad to send anything else that would help.
+
+Thank you,
+J. Grey Faulkenberry, MD MPH
