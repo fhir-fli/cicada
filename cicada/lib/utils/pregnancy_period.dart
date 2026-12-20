@@ -130,9 +130,26 @@ List<Period> pregnancyPeriods(
 
 VaxDate _earliest(List<VaxDate> dates) => dates.reduce((a, b) => a < b ? a : b);
 
-const _snomedUri = 'http://snomed.info/sct';
-const _cptUri = 'http://www.ama-assn.org/go/cpt';
-const _icd10pcsUri = 'http://www.cms.gov/Medicare/Coding/ICD10';
+// Every address HL7 Terminology (THO 7.5.0 NamingSystem-icd10CM, -CPT,
+// -icd10PCS) lists for each system, preferred or not, and the OID form.
+const Set<String> _icd10cmUris = {
+  _icd10cmUri,
+  'http://terminology.hl7.org/CodeSystem/icd10CM',
+  'urn:oid:2.16.840.1.113883.6.90',
+};
+const Set<String> _snomedUris = {
+  'http://snomed.info/sct',
+  'urn:oid:2.16.840.1.113883.6.96',
+};
+const Set<String> _cptUris = {
+  'http://www.ama-assn.org/go/cpt',
+  'urn:oid:2.16.840.1.113883.6.12',
+};
+const Set<String> _icd10pcsUris = {
+  'http://www.cms.gov/Medicare/Coding/ICD10',
+  'http://terminology.hl7.org/CodeSystem/icd10PCS',
+  'urn:oid:2.16.840.1.113883.6.4',
+};
 
 /// Whether [concept] records a delivery, postpartum state or pregnancy loss,
 /// in any code system a chart uses for one: ICD-10-CM ([pregnancyEndPrefixes]),
@@ -143,17 +160,21 @@ bool endsPregnancy(CodeableConcept? concept) {
   for (final c in concept?.coding ?? const <Coding>[]) {
     final code = c.code?.toString();
     if (code == null) continue;
-    switch (c.system?.toString()) {
-      case _icd10cmUri:
-        final bare = code.replaceAll('.', '').toUpperCase();
-        if (pregnancyEndPrefixes.any(bare.startsWith)) return true;
-      case _snomedUri:
-        if (pregnancyEndSnomed.contains(code)) return true;
-      case _cptUri:
-        if (pregnancyEndCpt.contains(code)) return true;
-      case _icd10pcsUri:
-        final bare = code.toUpperCase();
-        if (pregnancyEndPcsPrefixes.any(bare.startsWith)) return true;
+    final system = c.system?.toString();
+    final upper = code.replaceAll('.', '').toUpperCase();
+    if (_icd10cmUris.contains(system) &&
+        pregnancyEndPrefixes.any(upper.startsWith)) {
+      return true;
+    }
+    if (_snomedUris.contains(system) && pregnancyEndSnomed.contains(code)) {
+      return true;
+    }
+    if (_cptUris.contains(system) && pregnancyEndCpt.contains(upper)) {
+      return true;
+    }
+    if (_icd10pcsUris.contains(system) &&
+        pregnancyEndPcsPrefixes.any(upper.startsWith)) {
+      return true;
     }
   }
   return false;
@@ -165,7 +186,10 @@ typedef DatedRecord = ({CodeableConcept? code, Period? period});
 
 /// The dates of the records that end a pregnancy ([endsPregnancy]): each of
 /// [conditions] dated by onset or else recorded date, each of [others] by the
-/// start of its period. An undated one ends nothing.
+/// end of its period, else its start. A CPT global obstetric code (59400,
+/// 59510) may carry a period from the first prenatal visit to the postpartum
+/// visit; its start is still pregnant, its end is after the birth, and the
+/// 42-week ceiling still applies. An undated one ends nothing.
 List<VaxDate> pregnancyEndDates(
   List<Condition> conditions,
   VaxDate birthdate, {
@@ -179,8 +203,8 @@ List<VaxDate> pregnancyEndDates(
   }
   for (final r in others) {
     if (!endsPregnancy(r.code)) continue;
-    final start = r.period?.start?.valueDateTime;
-    if (start != null) dates.add(VaxDate.fromDateTime(start));
+    final date = r.period?.end?.valueDateTime ?? r.period?.start?.valueDateTime;
+    if (date != null) dates.add(VaxDate.fromDateTime(date));
   }
   return dates;
 }
