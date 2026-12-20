@@ -227,5 +227,7 @@ against. [TO DO: say how WHO logic was checked.]
 
 ## Data and code availability
 
-[TO DO: the repository is private today. A journal will expect code
-access. Grey decides.]
+The source code, generator, crosswalk review sheets and test harness are
+public at https://github.com/fhir-fli/cicada under the MIT License. [src:
+gh repo view fhir-fli/cicada, 2026-12-19: visibility PUBLIC, license MIT]
+[TO DO: name the commit or tagged release the paper's numbers come from.]
