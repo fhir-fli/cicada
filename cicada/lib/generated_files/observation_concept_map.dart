@@ -26950,6 +26950,21 @@ observationConceptMap = {
     'Z79.82': [
       ObservationMapTarget('034', 'wider'),
     ],
+    'Z85.6': [
+      ObservationMapTarget('178', 'wider'),
+    ],
+    'Z85.71': [
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('180', 'wider'),
+    ],
+    'Z85.72': [
+      ObservationMapTarget('179', 'wider'),
+    ],
+    'Z85.79': [
+      ObservationMapTarget('178', 'wider'),
+      ObservationMapTarget('179', 'wider'),
+      ObservationMapTarget('181', 'wider'),
+    ],
     'Z86.73': [
       ObservationMapTarget('206', 'wider'),
     ],

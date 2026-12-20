@@ -91,6 +91,13 @@
       "(OpenEvidence 2026-10-21): stem cell -> 004 + 269, solid organ -> 157 + 269, unspecified -> 269 only; skin, bone and",
       "corneal grafts -> none."
     ],
+    "178|Z85.6": "OpenEvidence 2026-12-19: ACIP names leukemia with no treatment-status qualifier, and pneumococcal risk after leukemia does not wane with time; counts with no time limit for the nonlive vaccines (judgment call; a code alone never drives a live-vaccine contraindication)",
+    "179|Z85.71": "OpenEvidence 2026-12-19: ACIP names Hodgkin disease and lymphoma with no treatment-status qualifier; ASCO gives survivors the immunocompromised schedule; counts with no time limit (judgment call)",
+    "180|Z85.71": "OpenEvidence 2026-12-19: ACIP names Hodgkin disease and lymphoma with no treatment-status qualifier; ASCO gives survivors the immunocompromised schedule; counts with no time limit (judgment call)",
+    "179|Z85.72": "OpenEvidence 2026-12-19: ACIP names lymphoma with no treatment-status qualifier; humoral deficiency persists years after non-Hodgkin lymphoma; counts with no time limit (judgment call)",
+    "178|Z85.79": "OpenEvidence 2026-12-19: covers C88-C90 and C96, so the disease is unknown; leukemia, lymphoma and multiple myeloma carry the same vaccine consequence, so it counts for all three with no time limit (judgment call)",
+    "179|Z85.79": "OpenEvidence 2026-12-19: covers C88-C90 and C96, so the disease is unknown; leukemia, lymphoma and multiple myeloma carry the same vaccine consequence, so it counts for all three with no time limit (judgment call)",
+    "181|Z85.79": "OpenEvidence 2026-12-19: covers C88-C90 and C96, so the disease is unknown; leukemia, lymphoma and multiple myeloma carry the same vaccine consequence, so it counts for all three with no time limit (judgment call)",
     "179|C83.00": "OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia",
     "179|C83.01": "OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia",
     "179|C83.02": "OpenEvidence 2026-12-17: C83.0 small cell B-cell lymphoma is the non-leukemic variant of B-CLL (small lymphocytic lymphoma); it meets Lymphoma, not Leukemia",

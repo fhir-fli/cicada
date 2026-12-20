@@ -114009,6 +114009,72 @@
      ]
     },
     {
+     "code": "Z85.6",
+     "display": "Personal history of leukemia",
+     "target": [
+      {
+       "code": "178",
+       "display": "Leukemia",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: ACIP names leukemia with no treatment-status qualifier, and pneumococcal risk after leukemia does not wane with time; counts with no time limit for the nonlive vaccines (judgment call; a code alone never drives a live-vaccine contraindication))"
+      }
+     ]
+    },
+    {
+     "code": "Z85.71",
+     "display": "Personal history of Hodgkin lymphoma",
+     "target": [
+      {
+       "code": "179",
+       "display": "Lymphoma",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: ACIP names Hodgkin disease and lymphoma with no treatment-status qualifier; ASCO gives survivors the immunocompromised schedule; counts with no time limit (judgment call))"
+      },
+      {
+       "code": "180",
+       "display": "Hodgkin's disease",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: ACIP names Hodgkin disease and lymphoma with no treatment-status qualifier; ASCO gives survivors the immunocompromised schedule; counts with no time limit (judgment call))"
+      }
+     ]
+    },
+    {
+     "code": "Z85.72",
+     "display": "Personal history of non-Hodgkin lymphomas",
+     "target": [
+      {
+       "code": "179",
+       "display": "Lymphoma",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: ACIP names lymphoma with no treatment-status qualifier; humoral deficiency persists years after non-Hodgkin lymphoma; counts with no time limit (judgment call))"
+      }
+     ]
+    },
+    {
+     "code": "Z85.79",
+     "display": "Personal history of other malignant neoplasms of lymphoid, hematopoietic and related tissues",
+     "target": [
+      {
+       "code": "178",
+       "display": "Leukemia",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: covers C88-C90 and C96, so the disease is unknown; leukemia, lymphoma and multiple myeloma carry the same vaccine consequence, so it counts for all three with no time limit (judgment call))"
+      },
+      {
+       "code": "179",
+       "display": "Lymphoma",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: covers C88-C90 and C96, so the disease is unknown; leukemia, lymphoma and multiple myeloma carry the same vaccine consequence, so it counts for all three with no time limit (judgment call))"
+      },
+      {
+       "code": "181",
+       "display": "Multiple myeloma",
+       "equivalence": "wider",
+       "comment": "Cicada policy ruling. reviewed: yes (OpenEvidence 2026-12-19: covers C88-C90 and C96, so the disease is unknown; leukemia, lymphoma and multiple myeloma carry the same vaccine consequence, so it counts for all three with no time limit (judgment call))"
+      }
+     ]
+    },
+    {
      "code": "Z86.73",
      "display": "Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits",
      "target": [

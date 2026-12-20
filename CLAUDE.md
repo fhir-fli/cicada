@@ -477,6 +477,17 @@ test cases send CDSi observation codes directly and never reach this path**;
   inclusion term covers desistance), and I49.89, not 016 or 254 (I49.8's reason moved to I49.81
   Brugada; the rest resembles premature beats). Ectopic pregnancy without an intrauterine one is
   007 while it lasts. I49.82 bigeminy no. Retired I49.8 on older charts keeps counting (OE agreed).
+- OpenEvidence 2026-12-19 policy answer (the last open question). Z85.6 -> 178; Z85.71 -> 179, 180;
+  Z85.72 -> 179; Z85.79 -> 178, 179, 181 (policy `added_icd10cm`), with no time limit: ACIP names the
+  diseases with no treatment-status qualifier and the four conditions only add pneumococcal and
+  recombinant zoster vaccine (judgment call; never a live-vaccine contraindication). Pregnancy (007)
+  ends no later than 42 weeks after its date: date + (42 - W) weeks, W the lowest gestational age
+  the code allows (Z3A weeks; trimester 0/14/28; Z3A.49 a short grace), the earliest ceiling wins,
+  onset preferred over recorded date; a later delivery, postpartum (O80, O82, Z37, Z39) or loss code
+  ends it on its date; O00 without intrauterine pregnancy and O01-O03 about 6 weeks (design choice);
+  O00 with intrauterine pregnancy and O07 follow the continuing rules; O04 and O08 are an end, not
+  pregnant; nothing counts postpartum. Not built yet: today an undated or active Condition has no end,
+  and series indications (`relevant_series.applicableIndications`) ignore the period entirely.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,
