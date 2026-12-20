@@ -52,6 +52,7 @@ import derive_icd10_observation_rows as derive_icd  # noqa: E402
 import umls_rxnorm  # noqa: E402
 from write_review_sheet import UNMAPPED  # noqa: E402
 from vsac_picks import WHY as LISTED  # noqa: E402
+from neighbour_reads import WHY as NEIGHBOUR  # noqa: E402
 
 CDSI_CS = 'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes'
 CDSI_VS = 'http://fhirfli.dev/fhir/ig/cicada/ValueSet/cdsi-observation-codes-vs'
@@ -291,7 +292,8 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
 
     # Reviewed rows the derivation never produced: the hand-typed 2026-02-06
     # file's rows that NLM's map does not confirm, the policy's added_icd10cm
-    # rulings, and codes a published VSAC list adds (vsac_picks.py). Only a
+    # rulings, codes a published VSAC list adds (vsac_picks.py) and the final-scope
+    # neighbours (neighbour_reads.py). Only a
     # yes adds anything.
     added = {k for k in policy.get('added_icd10cm', {}) if not k.startswith('_')}
     for (obs, icd), (answer, display, who) in sorted(decisions.items()):
@@ -300,6 +302,12 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
                 source = 'Cicada policy ruling'
             elif sheet_why.get((obs, icd), '').startswith(LISTED):
                 source = 'Published code list, ' + sheet_why[(obs, icd)].removeprefix(LISTED)
+            elif sheet_why.get((obs, icd), '').startswith(NEIGHBOUR):
+                # The 2026-12-17 final scope: a sibling of, or a code in the
+                # same category as, a counted code. Labelled hand-typed until
+                # 2026-12-19 (1,590 rows).
+                source = ('Code beside a counted code ('
+                          + sheet_why[(obs, icd)].removeprefix(NEIGHBOUR))
             else:
                 source = 'Hand-typed 2026-02-06 file'
             add('ICD10CM', icd, display, obs, 'wider', source, f'reviewed: yes ({who})')
