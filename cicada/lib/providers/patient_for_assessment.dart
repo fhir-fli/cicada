@@ -390,7 +390,16 @@ class PatientForAssessment extends _$PatientForAssessment {
     }
 
     // Observations from Condition resources, then AllergyIntolerance.
-    final conditionVerdicts = conditionsObservationVerdicts(conditions, bd);
+    // Procedures and Observations can record the delivery or loss that ends
+    // a pregnancy ([endsPregnancy]).
+    final otherRecords = [
+      for (final r in otherResourceCodes) (code: r.code, period: r.period),
+    ];
+    final conditionVerdicts = conditionsObservationVerdicts(
+      conditions,
+      bd,
+      otherRecords: otherRecords,
+    );
     for (var i = 0; i < conditions.length; i++) {
       final condition = conditions[i];
       for (final v in conditionVerdicts[i]) {
@@ -401,7 +410,11 @@ class PatientForAssessment extends _$PatientForAssessment {
         );
       }
     }
-    final pregnancyEnds = pregnancyEndDates(conditions, bd);
+    final pregnancyEnds = pregnancyEndDates(
+      conditions,
+      bd,
+      others: otherRecords,
+    );
     for (final allergy in allergies) {
       for (final v in allergyObservationVerdicts(allergy)) {
         apply(

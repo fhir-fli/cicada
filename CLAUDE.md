@@ -495,7 +495,13 @@ test cases send CDSi observation codes directly and never reach this path**;
   contraindications too: a 2024 pregnancy still gave Tdap and blocked HPV. Now the Pregnant indication,
   the varicella birth-date exclusion and every group contraindication (Table 7-5, the vaccine-level
   test) check the observation's period at the assessment date. Other indications stay undated on
-  purpose: a history keeps counting (the Z85 ruling). SNOMED delivery codes end nothing yet.
+  purpose: a history keeps counting (the Z85 ruling). End codes are read in every system (Grey
+  2026-12-19 "yes"; a birth recorded only in SNOMED CT or as a procedure ended nothing): SNOMED CT
+  subtypes of delivery, cesarean, mother delivered, postpartum state, live birth, stillbirth,
+  miscarriage, induced termination (disorder and procedure), evacuation of retained products and
+  molar pregnancy (821 concepts; vanishing twin and one other excluded because they assert Pregnant);
+  CPT delivery, postpartum-care and abortion codes (28); ICD-10-PCS 10A0, 10D0, 10D1, 10E0; from
+  Conditions and from Procedures and Observations.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,

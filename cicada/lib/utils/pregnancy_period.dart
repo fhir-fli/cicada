@@ -130,16 +130,57 @@ List<Period> pregnancyPeriods(
 
 VaxDate _earliest(List<VaxDate> dates) => dates.reduce((a, b) => a < b ? a : b);
 
-/// The dates of the [conditions] whose ICD-10-CM code ends a pregnancy
-/// (delivery, postpartum, loss; [pregnancyEndPrefixes]), dated by onset or
-/// else recorded date. An undated one ends nothing.
-List<VaxDate> pregnancyEndDates(List<Condition> conditions, VaxDate birthdate) {
+const _snomedUri = 'http://snomed.info/sct';
+const _cptUri = 'http://www.ama-assn.org/go/cpt';
+const _icd10pcsUri = 'http://www.cms.gov/Medicare/Coding/ICD10';
+
+/// Whether [concept] records a delivery, postpartum state or pregnancy loss,
+/// in any code system a chart uses for one: ICD-10-CM ([pregnancyEndPrefixes]),
+/// SNOMED CT ([pregnancyEndSnomed]), CPT ([pregnancyEndCpt]) or ICD-10-PCS
+/// ([pregnancyEndPcsPrefixes]). Grey 2026-12-19: a birth recorded only in
+/// SNOMED CT or as a procedure ended nothing.
+bool endsPregnancy(CodeableConcept? concept) {
+  for (final c in concept?.coding ?? const <Coding>[]) {
+    final code = c.code?.toString();
+    if (code == null) continue;
+    switch (c.system?.toString()) {
+      case _icd10cmUri:
+        final bare = code.replaceAll('.', '').toUpperCase();
+        if (pregnancyEndPrefixes.any(bare.startsWith)) return true;
+      case _snomedUri:
+        if (pregnancyEndSnomed.contains(code)) return true;
+      case _cptUri:
+        if (pregnancyEndCpt.contains(code)) return true;
+      case _icd10pcsUri:
+        final bare = code.toUpperCase();
+        if (pregnancyEndPcsPrefixes.any(bare.startsWith)) return true;
+    }
+  }
+  return false;
+}
+
+/// A record other than a Condition (a Procedure, an Observation) with the
+/// period its own date gives.
+typedef DatedRecord = ({CodeableConcept? code, Period? period});
+
+/// The dates of the records that end a pregnancy ([endsPregnancy]): each of
+/// [conditions] dated by onset or else recorded date, each of [others] by the
+/// start of its period. An undated one ends nothing.
+List<VaxDate> pregnancyEndDates(
+  List<Condition> conditions,
+  VaxDate birthdate, {
+  List<DatedRecord> others = const [],
+}) {
   final dates = <VaxDate>[];
   for (final c in conditions) {
-    final code = _icd10cmCode(c.code);
-    if (code == null || !pregnancyEndPrefixes.any(code.startsWith)) continue;
+    if (!endsPregnancy(c.code)) continue;
     final date = _anchor(periodOfCondition(c, birthdate), c.recordedDate);
     if (date != null) dates.add(date);
+  }
+  for (final r in others) {
+    if (!endsPregnancy(r.code)) continue;
+    final start = r.period?.start?.valueDateTime;
+    if (start != null) dates.add(VaxDate.fromDateTime(start));
   }
   return dates;
 }
