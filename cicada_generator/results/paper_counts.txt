@@ -1,0 +1,21 @@
+== ICD-10-CM (CROSSWALK-REVIEW.tsv)
+pairs 25185
+codes 12812
+observations 162
+decision {'no': 15402, 'yes': 9783}
+decided by Claude alone: no 6031
+decided by OpenEvidence: no 9371
+decided by OpenEvidence: yes 9783
+codes with at least one yes 6727
+OpenEvidence rows with a yes/no proposal 18984
+OpenEvidence changed the proposal 1522 {'no->yes': 167, 'yes->no': 1355}
+== SNOMED CT subtypes (SNOMED-SUBTYPE-REVIEW.tsv)
+pairs 3600
+codes 3575
+observations 11
+decision {'no': 2319, 'yes': 1281}
+decided by OpenEvidence: no 2319
+decided by OpenEvidence: yes 1281
+codes with at least one yes 1281
+OpenEvidence rows with a yes/no proposal 3600
+OpenEvidence changed the proposal 223 {'no->yes': 168, 'yes->no': 55}
