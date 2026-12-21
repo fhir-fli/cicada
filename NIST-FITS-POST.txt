@@ -10,7 +10,15 @@ Question 2: Series status was graded in only 326 of 1,150 cases; the other 824 a
 
 Question 3: When the expected dose number is "-" (series complete or aged out), FITS grades our forecast's dose number as incomplete. We send no dose number in that case, since there is no next dose. Seen in AART-CONF-4 and AART-CONF-6. What should a forecaster send there?
 
-Question 4: AART-HepA-2 (girl born 12/20/2025, one Hep A dose on 12/20/2026) expects dose number 1 and a past-due date of 01/16/2028, the day before dose 1's latest recommended age of 24 months + 4 weeks. We send dose number 2 and 08/16/2028, the day before dose 2's latest recommended interval of "19 months + 4 weeks" after dose 1 (CDSi supporting data 4.65 and 4.66). AART-CONF-5 has the same history (a Hep A dose at 12 months) and in our November run expected dose number 2, which matches ours, but again dose 1's past-due date (11/29/2027 for a child born 11/02/2025; we sent 06/29/2028). Once dose 1 has been given, should the expected dose number be 2 and the past-due date come from dose 2's interval?
+Question 4: Once Hep A dose 1 has been given, should the forecast be for dose 2?
+
+AART-HepA-2: born 12/20/2025, Hep A dose 1 on 12/20/2026.
+- FITS expects dose number 1 and past due 01/16/2028. That date comes from dose 1's rule: latest age 24 months + 4 weeks, minus one day.
+- We send dose number 2 and past due 08/16/2028. That date comes from dose 2's rule: latest interval 19 months + 4 weeks after dose 1, minus one day (CDSi supporting data 4.65 and 4.66).
+
+AART-CONF-5 (our November run) has the same history: born 11/02/2025, Hep A dose 1 at 12 months. FITS expects dose number 2, as we send, but dose 1's past-due date, 11/29/2027. We send 06/29/2028.
+
+We read the forecast as being for dose 2, with dose 2's past-due date. Is that right?
 
 Question 5: The Download Reports button (https://tools.valitheus.com/fits/api/report/export/all/xml) opens a tab that never finishes loading, so we could only download reports one case at a time. Is there another way to export all reports from a run?
 
