@@ -30,15 +30,19 @@ and underlying-conditions test cases (version 4.6, 337 cases). Each
 disagreement was written up with CDC's row and the engine's answer; 21 of the
 26 were put to an evidence review against current ACIP recommendations. To
 read real charts, we mapped SNOMED CT and ICD-10-CM codes to CDSi's patient
-conditions. [TO DO: say which mappings had evidence review and which had one
-reviewer only.]
+conditions. Every SNOMED CT pair and 19,154 of the 25,185 ICD-10-CM pairs
+had the evidence review; the other 6,031 ICD-10-CM pairs, codes that only share
+a three-character category with an accepted code and plainly do not name the
+condition, were turned down by one reviewer.
 
 **Results.** The engine agreed with CDC on 1,087 of 1,088 healthy cases and
 312 of 337 condition cases. [TO DO: the split of the 26 disagreements by
 ruling.] The work found nine problems in CDC's supporting data and test
 cases. The chart-code review covered 3,600 SNOMED CT code–condition pairs (1,281 accepted)
-and 11,781 ICD-10-CM code–condition pairs (4,252 accepted). [TO DO: NIST FITS
-result once the evaluation matching question is settled.]
+and 25,185 ICD-10-CM code–condition pairs (9,783 accepted). NIST's
+Forecasting for Immunization Test Suite (FITS) graded 1,150 test cases with 0
+errors; it did not grade dose evaluations (a known problem in its FHIR
+connector).
 
 **Discussion.** Published forecasting engines describe their design but not
 their agreement with CDC's test cases. Reporting each disagreement, with its
@@ -141,21 +145,34 @@ and other codes for some. We built a map from chart codes to these
 conditions: ICD-10-CM codes through NLM's SNOMED CT to ICD-10-CM map, the
 1,450 billable ICD-10-CM codes that map never reaches but that sit beside a
 mapped code, and SNOMED CT subtypes of CDC's codes. Every pair, 3,600 SNOMED
-CT and 11,781 ICD-10-CM, had the evidence review, including 2,561
+CT and 19,154 of 25,185 ICD-10-CM, had the evidence review, including 2,561
 ICD-10-CM pairs that had counted with no review because every SNOMED CT
 concept NLM maps to the code is the condition; the review turned down some
-of those too (for example H54.8 legal blindness under HIV). Because the
+of those too (for example H54.8 legal blindness under HIV). The ICD-10-CM
+pairs also include every code on an NLM Value Set Authority Center list named
+for the condition, every billable sibling or same-category neighbour of an
+accepted code (8,804 pairs), and the 71 of the 190 codes ICD-10-CM FY2027 added that sit beside an accepted
+code (84 pairs). Same-category
+neighbours that plainly do not name the condition (6,031) were turned down by
+one reviewer (Claude) and not sent to the evidence review; an earlier sample of
+the evidence review found yeses among same-category codes 30% of the time and
+among neither siblings nor same-category codes 3%. Because the
 answers came from many separate conversations, we then compared codes that
-differ only by site, side, trimester or subtype under each condition; ten such
-families had been answered both ways, and the evidence review gave each one
-answer (39 pairs changed). [src: CROSSWALK-REVIEW.tsv "decided by", "why it is here";
+differ only by site, side, trimester or subtype under each condition; in two
+rounds, 23 such families had been answered both ways, and the evidence review
+gave each one answer (75 pairs changed). [src: CROSSWALK-REVIEW.tsv "decided by", "why it is here";
 SNOMED-SUBTYPE-REVIEW.tsv] Allergy records are read for
 severity: a condition that ACIP limits to a severe allergic reaction is met
 by a record showing anaphylaxis or an equivalent reaction, a reaction marked
 severe, or criticality high (not enough for an aminoglycoside class record). [src: CLAUDE.md allergy ruling; PRs #39, #40]
 
-**External test.** NIST's Forecasting for Immunization Test Suite (FITS) was
-run against the engine's FHIR endpoint. [TO DO]
+**External test.** NIST's Forecasting for Immunization Test Suite (FITS),
+now hosted by Prometheus Computing (tools.valitheus.com/fits, version 1.4.7),
+sent each of its 1,150 test cases to the engine's FHIR endpoint
+(`$immds-forecast`) on 2026-12-20. FITS grades each forecast value (dose
+number, earliest, recommended, past-due and latest dates, series status) and
+each dose evaluation as correct, error, warning or incomplete. [src: FITS
+Aggregate Analysis, 2026-12-20; NIST-FITS-POST.txt]
 
 ## Results
 
@@ -171,7 +188,7 @@ run against the engine's FHIR endpoint. [TO DO]
 row; CDC data defect; ruled against cicada and engine changed; no
 specification rule. Source: CDSI-OE-ADJUDICATED.md, CDSI-DISPUTED-CASES.md.]
 
-**Problems found in CDC's materials** [TO DO: date sent to CDC]: nine,
+**Problems found in CDC's materials** (sent to CDC 2026-12-20): nine,
 including a condition defined but used by no series, a meningococcal series
 with no maximum start age, a SNOMED CT code with an extra leading digit, and
 nineteen inactive SNOMED CT concepts in the supporting data. The
@@ -183,9 +200,10 @@ underlying-conditions test cases (version 4.6) predate the supporting data
 | Review | Pairs | Accepted | Review changed the first-pass answer |
 | --- | --- | --- | --- |
 | SNOMED CT subtypes of CDC codes (11 conditions) | 3,600 | 1,281 | 223 (168 no→yes, 55 yes→no) |
-| ICD-10-CM (7,568 codes, 162 conditions) | 11,781 | 4,252 | 1,226 (1,208 yes→no, 18 no→yes), plus 113 added by policy |
+| ICD-10-CM (12,812 codes, 162 conditions) | 25,185 | 9,783 | 1,522 of 18,984 (1,355 yes→no, 167 no→yes), plus 170 added by policy; 6,031 turned down by one reviewer |
 
-[src: computed 2026-12-17 from the two review sheets]
+[src: cicada_generator/tool/paper_counts.py, run 2026-12-20; output in
+cicada_generator/results/paper_counts.txt]
 
 **A silent error, found and fixed.** An earlier version forecast RSV
 vaccination at birth plus 75 years for some patients. The engine did not read
@@ -198,7 +216,30 @@ cases it affected.]
 [src: tool/bench_forecast.dart, 2026-12-12] [TO DO: re-run, keep the raw
 output in the repository, name the machine.]
 
-**FITS.** [TO DO]
+**FITS.** 1,150 test cases, 0 with errors.
+
+| Value | Correct | Warning | Incomplete | Total |
+| --- | --- | --- | --- | --- |
+| Dose number | 808 | 1 | 12 | 821 |
+| Earliest date | 809 | 0 | 0 | 809 |
+| Recommended date | 809 | 0 | 0 | 809 |
+| Past-due date | 688 | 2 | 0 | 690 |
+| Latest date | 8 | 0 | 0 | 8 |
+| Series status | 326 | 0 | 824 | 1,150 |
+| Dose evaluation | 0 | 0 | 2,565 | 2,565 |
+
+The full run's cases were not opened one by one. A 62-case run earlier the
+same day had the same 1 dose-number warning, 2 past-due warnings and 12
+incomplete dose numbers. There AART-HepA-2 gave a dose-number and a past-due
+warning: once Hep A dose 1 is given, FITS expects dose 1's number and past-due
+date, and the engine forecasts dose 2 from dose 2's interval. AART-CONF-5, with
+the same Hep A history, gave the third warning. The incomplete dose numbers we
+opened (AART-CONF-4, AART-CONF-6) were cases where FITS expects none (series
+complete). FITS left every dose evaluation and 824 series statuses incomplete;
+every evaluation has come back unmatched since February 2026, including after
+four response changes that each fixed a real defect. These questions were put
+to the FITS maintainers on 2026-12-20. [src: FITS Aggregate Analysis
+2026-12-20; NIST-FITS-POST.txt; cicada CLAUDE.md, Test Results]
 
 **WHO schedule.** 22 WHO antigens. There is no WHO test suite to report
 against. [TO DO: say how WHO logic was checked.]
