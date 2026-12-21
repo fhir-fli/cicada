@@ -2,11 +2,11 @@ Where: reply in the FITS Google Group thread where NIST answered on 2026-08-31 a
 
 Hello again,
 
-Following up on the FHIR R4 Connector evaluation issue from August. We re-ran FITS 1.4.7 (tools.valitheus.com/fits) against cicada on 20 December 2026: 62 AART test cases, with cicada on CDSi supporting data 4.66. FITS reports 0 errors in all 62. Earliest date was correct in 46 of 46 and recommended date in 46 of 46. Past-due date was correct in 42 of 44 with 2 warnings, and dose number in 45 of 58 with 1 warning and 12 incomplete. Five questions:
+Following up on the FHIR R4 Connector evaluation issue from August. We re-ran FITS 1.4.7 (tools.valitheus.com/fits) against cicada on 20 December 2026: 1,150 test cases, with cicada on CDSi supporting data 4.66. FITS reports 0 errors in all 1,150. Earliest date was correct in 809 of 809, recommended date in 809 of 809 and latest date in 8 of 8. Past-due date was correct in 688 of 690 with 2 warnings, and dose number in 808 of 821 with 1 warning and 12 incomplete. Five questions:
 
-Question 1: Was the R4 Connector evaluation fix deployed? All 108 evaluations came back NO_MATCH with an empty actual value (0% completion), as they did in August and November. For example, AART-HepA-2 and AART-HepA-3: we return "Valid" for each Hep A dose and FITS shows no match.
+Question 1: Was the R4 Connector evaluation fix deployed? All 2,565 evaluations came back incomplete (0% completion), as they did in August and November. In the case reports we downloaded, they show NO_MATCH with an empty actual value. For example, AART-HepA-2 and AART-HepA-3: we return "Valid" for each Hep A dose and FITS shows no match.
 
-Question 2: Series status was graded in only 15 of 62 cases; the other 47 are incomplete. For a series that is not complete we send forecastStatus with the ImmDS code notComplete (http://hl7.org/fhir/us/immds/CodeSystem/ForecastStatus), the R4 code due or overdue (http://terminology.hl7.org/CodeSystem/immunization-recommendation-status), and a LOINC code such as LA13422-3 "On schedule". AART-HepA-1 is one example. What does FITS read for series status?
+Question 2: Series status was graded in only 326 of 1,150 cases; the other 824 are incomplete. For a series that is not complete we send forecastStatus with the ImmDS code notComplete (http://hl7.org/fhir/us/immds/CodeSystem/ForecastStatus), the R4 code due or overdue (http://terminology.hl7.org/CodeSystem/immunization-recommendation-status), and a LOINC code such as LA13422-3 "On schedule". AART-HepA-1 is one example. What does FITS read for series status?
 
 Question 3: When the expected dose number is "-" (series complete or aged out), FITS grades our forecast's dose number as incomplete. We send no dose number in that case, since there is no next dose. Seen in AART-CONF-4 and AART-CONF-6. What should a forecaster send there?
 
