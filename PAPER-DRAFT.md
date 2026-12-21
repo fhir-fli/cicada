@@ -151,7 +151,8 @@ concept NLM maps to the code is the condition; the review turned down some
 of those too (for example H54.8 legal blindness under HIV). The ICD-10-CM
 pairs also include every code on an NLM Value Set Authority Center list named
 for the condition, every billable sibling or same-category neighbour of an
-accepted code (8,804 pairs), and the 190 codes ICD-10-CM FY2027 added. Same-category
+accepted code (8,804 pairs), and the 71 of the 190 codes ICD-10-CM FY2027 added that sit beside an accepted
+code (84 pairs). Same-category
 neighbours that plainly do not name the condition (6,031) were turned down by
 one reviewer (Claude) and not sent to the evidence review; an earlier sample of
 the evidence review found yeses among same-category codes 30% of the time and
@@ -215,9 +216,9 @@ cases it affected.]
 [src: tool/bench_forecast.dart, 2026-12-12] [TO DO: re-run, keep the raw
 output in the repository, name the machine.]
 
-**FITS.** 1,150 test cases graded, 0 with errors.
+**FITS.** 1,150 test cases, 0 with errors.
 
-| Value | Correct | Warning | Incomplete | Graded |
+| Value | Correct | Warning | Incomplete | Total |
 | --- | --- | --- | --- | --- |
 | Dose number | 808 | 1 | 12 | 821 |
 | Earliest date | 809 | 0 | 0 | 809 |
@@ -227,12 +228,14 @@ output in the repository, name the machine.]
 | Series status | 326 | 0 | 824 | 1,150 |
 | Dose evaluation | 0 | 0 | 2,565 | 2,565 |
 
-An earlier run the same day of 62 of these cases gave the same warning and
-incomplete counts. There the three warnings came from two Hep A cases read two
-ways: once dose 1 is given, FITS expects dose 1's past-due date, and the engine
-forecasts dose 2 from dose 2's interval. The incomplete dose numbers were cases
-where FITS expects none (series complete). The full run's cases were not
-opened one by one. FITS graded no dose evaluation and most series statuses;
+The full run's cases were not opened one by one. A 62-case run earlier the
+same day had the same 1 dose-number warning, 2 past-due warnings and 12
+incomplete dose numbers. There AART-HepA-2 gave a dose-number and a past-due
+warning: once Hep A dose 1 is given, FITS expects dose 1's number and past-due
+date, and the engine forecasts dose 2 from dose 2's interval. AART-CONF-5, with
+the same Hep A history, gave the third warning. The incomplete dose numbers we
+opened (AART-CONF-4, AART-CONF-6) were cases where FITS expects none (series
+complete). FITS left every dose evaluation and 824 series statuses incomplete;
 every evaluation has come back unmatched since February 2026, including after
 four response changes that each fixed a real defect. These questions were put
 to the FITS maintainers on 2026-12-20. [src: FITS Aggregate Analysis
