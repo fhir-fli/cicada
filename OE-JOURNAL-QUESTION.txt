@@ -1,0 +1,29 @@
+Open questions: 1 (journal choice for one paper). Paste everything below this line into OpenEvidence.
+
+I am a physician (internal medicine, pediatrics, clinical informatics) and the sole author of a paper I want to submit to a peer-reviewed journal. Which journal and article type fit it best? Please check my reasoning, and tell me if a journal I have not listed fits better.
+
+The paper
+- It describes an open-source immunization evaluation and forecasting engine (MIT license, public GitHub repository). It follows CDC's Clinical Decision Support for Immunization (CDSi) logic specification 4.6 and supporting data 4.66, and the WHO Expanded Programme on Immunization schedule. It takes and returns FHIR R4.
+- It reports measured agreement with CDC's published test cases: 1,087 of 1,088 healthy childhood and adult cases, and 312 of 337 underlying-condition cases. Each of the 26 disagreements is written up with CDC's row, the engine's answer and a ruling; 21 were checked against current ACIP recommendations.
+- The work found nine problems in CDC's own supporting data and test cases; these were reported to CDC.
+- It maps chart codes to CDSi patient conditions: 3,600 SNOMED CT code-condition pairs (1,281 accepted) and 25,185 ICD-10-CM pairs (9,783 accepted), each reviewed.
+- An external test: NIST's Forecasting for Immunization Test Suite (FITS) graded 1,150 test cases with 0 errors.
+- No patients, no clinical deployment, no IRB study.
+- The nearest published work is the ICE (Immunization Calculation Engine) paper, Learning Health Systems 2022, a software description with no accuracy figures.
+- AI tools (a coding assistant and OpenEvidence) were used and will be disclosed.
+
+Journals considered
+1. JAMIA Open, Research and Applications: "original work in the formulation, implementation, or evaluation of informatics-based studies"; up to 4,000 words, 250-word structured abstract, 4 tables, 6 figures; encourages a public code repository. Fully open access; the fee was not visible to me. (Its Application Note type is 2,000 words, for "descriptions of computer software".)
+2. BMC Medical Informatics and Decision Making, Software article: fee USD 3,090. I do not have its Software-article criteria.
+3. Learning Health Systems (Wiley), where ICE was published: fee listed by DOAJ as up to USD 2,290, with waivers. I do not have its article types or limits.
+
+My reasoning for JAMIA Open, Research and Applications
+- The paper's core is a measured evaluation against a national reference standard, not only a software description, so a research article fits better than a software note.
+- The journal is published for AMIA, the clinical informatics professional society, so its readers include the people who build and buy immunization decision support.
+- Its limits fit the paper: the main text is about 1,700 words now and should stay under 4,000.
+- It asks for a public code repository, which the paper has.
+
+Questions
+1. Is JAMIA Open Research and Applications the best fit, or does another journal or article type fit better (for example Applied Clinical Informatics, JMIR Medical Informatics, Vaccine, or a public health journal)?
+2. Does single authorship, or the lack of clinical deployment, weaken the paper's chances at any of these journals, and if so how should the paper address it?
+3. Does finding errors in CDC's own test materials change which journal would be most interested?
