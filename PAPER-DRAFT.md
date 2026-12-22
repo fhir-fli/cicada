@@ -1,4 +1,4 @@
-# PAPER DRAFT 1 — cicada (JAMIA Open, Research and Applications)
+# PAPER DRAFT 1 — cicada (venue not decided; drafted to JAMIA Open, Research and Applications)
 
 Status 2026-12-14: first draft, written from the repository's own records.
 Every number names where it came from in a bracketed note `[src: …]`; those
@@ -11,7 +11,7 @@ Nothing here is decided until Grey says so: title, authors, venue, framing.
 implements both CDC and WHO schedules over FHIR, with its agreement against
 CDC's published test cases reported case by case
 
-**Author:** J. Grey Faulkenberry, MD MPH, Emory University, Atlanta, Georgia, USA (sole author)
+**Author:** J. Grey Faulkenberry, MD MPH, Department of Hematology and Medical Oncology, Emory University School of Medicine, Atlanta, Georgia, USA (sole author)
 
 ## Abstract
 
