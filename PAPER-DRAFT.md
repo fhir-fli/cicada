@@ -124,7 +124,21 @@ queries plus 2 known-positive probes, 114 records)]
 **Engine.** cicada is written in Dart. Its schedule logic is generated from
 CDC's CDSi supporting data workbooks (version 4.66) rather than written by
 hand, and the WHO schedule is generated from workbooks in the same layout.
-[src: README; CLAUDE.md] Input is a FHIR R4 `Parameters` resource (or a
+[src: README; CLAUDE.md]
+
+**Which recommendations.** Supporting data 4.66 is dated 9 October 2026. It
+keeps hepatitis B, rotavirus, hepatitis A, meningococcal ACWY and influenza
+routine for children; COVID-19 is shared clinical decision-making under 18.
+That is the schedule in force while CDC's January 2026 revision of the
+childhood schedule is stayed (American Academy of Pediatrics v. Kennedy,
+District of Massachusetts, March 2026; the government appealed on 29 April
+2026). [src: Version_4.66-508/Release Notes.docx; categories read from
+cicada/lib/generated_files/{hepb,rotavirus,hepa,meningococcal,influenza,covid_19}.dart
+2026-12-21; APHA news release "Federal Judge Blocks Immunization Schedule
+Changes, Stays ACIP Member Appointments"; Congressional Research Service
+R48982 "The 2026 Childhood Immunization Schedule"] [TO DO: name the MMWR
+report and date behind each of the 26 rulings, and recheck the appeal's
+status before submission.] Input is a FHIR R4 `Parameters` resource (or a
 Bundle) holding the patient, immunizations, conditions, allergies,
 observations and procedures; output is FHIR R4 `Parameters` with one
 `ImmunizationEvaluation` per dose and antigen and one
