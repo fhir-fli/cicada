@@ -11,7 +11,7 @@ Nothing here is decided until Grey says so: title, authors, venue, framing.
 implements both CDC and WHO schedules over FHIR, with its agreement against
 CDC's published test cases reported case by case
 
-**Authors:** J. Grey Faulkenberry, MD MPH [TO DO: co-authors, affiliations]
+**Author:** J. Grey Faulkenberry, MD MPH, Emory University, Atlanta, Georgia, USA (sole author)
 
 ## Abstract
 
