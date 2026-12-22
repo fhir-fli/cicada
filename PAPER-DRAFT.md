@@ -5,6 +5,29 @@ Every number names where it came from in a bracketed note `[src: …]`; those
 notes come out before submission. `[TO DO: …]` marks a gap not yet filled.
 Nothing here is decided until Grey says so: title, authors, venue, framing.
 
+OpenEvidence 2026-12-21 (journal question; Grey asked, answer recorded here, question
+file deleted): best fit JAMIA Open, Research and Applications; reach JAMIA; backups
+JMIR Medical Informatics, Online Journal of Public Health Informatics. Its reviewer-risk
+list, each a [TO DO] until done:
+- [TO DO: cite the nearest work: Jing et al., Vaccines 2025, PMID 40432049 (465 CQL rules
+  from CDC schedules, tested on hypothetical FHIR patients only); Cunningham et al., Am J
+  Public Health 2014, PMID 25320898 (TCH Forecaster, deployed in 3 systems); Abbott et
+  al., Int J Med Inform 2021, PMID 33588216 (AIRA measurement program).]
+- [TO DO: say plainly the engine was built against CDC's cases, so 1,087/1,088 is
+  conformance, not independent validation.]
+- [TO DO: count how many of FITS's 1,150 cases repeat CDC's 1,425; say "0 errors" means
+  no case failed to run, apart from the warnings and incompletes.]
+- [TO DO: AI-use statement: each ruling checked by the author against the primary ACIP
+  source, with the date of the recommendations used.]
+- [TO DO: frame as technical verification (an early stage in evaluation frameworks such
+  as ELICIT, Kukhareva et al., J Biomed Inform 2022, PMID 35167977); no claim about
+  clinical effect; next step a shadow comparison against a registry forecaster.]
+- [TO DO: expect 3,000-3,500 words; the full mapping and all 26 rulings as supplementary
+  data; the nine CDC problems as a table reviewers can check row by row, with CDC's
+  response to each.]
+- [TO DO: a second clinician independently reviews a random sample of the code mappings
+  and all 26 rulings, with agreement reported. Needs a person Grey names.]
+
 ---
 
 **Title (working):** An open-source immunization forecasting engine that
