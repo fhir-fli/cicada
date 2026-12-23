@@ -105,6 +105,8 @@ from fhirant.
     included).
 - The engine is not changed.
 
+OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/crosswalk/oe_answers/v2-condition-codes-2026-12-22.md`. The pregnancy-date conflict (R4) and the HL7 narrative options go in the next batched question.
+
 ## How it is proved
 
 1. **Same answers both ways.** Every CDC case is sent through version 2 (VXU then QBP, MSH-7 set
