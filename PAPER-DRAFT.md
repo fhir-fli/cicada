@@ -109,7 +109,7 @@ footnote 2 and Appendix B] AIRA confirmed (2026-12-22) that a forecaster
 that is not itself a registry can be measured, through its Product Testing and
 Validation program, but its test tool (AART) speaks only HL7 version 2, not
 FHIR; its Immunization Integration Program tests EHR interfaces, not
-forecasters, and is on hold. [src: AIRA Measurement and Improvement staff,
+forecasters, and is on hold. [src: AIRA technical analyst,
 email 2026-12-22] [TO DO: confirm whether risk-based recommendations are
 excluded; the report says only "routine age-based".]
 
@@ -279,11 +279,13 @@ complete). FITS left every dose evaluation and 824 series statuses incomplete;
 every evaluation has come back unmatched since February 2026, including after
 four response changes that each fixed a real defect. These questions were put
 to the FITS maintainers on 2026-12-20. Their answer (fits-immunization-testing
-group, 2026-12-21): AART-HepA-2 and AART-CONF-5 are wrong in FITS and will be
-corrected, so the forecast for dose 2 with dose 2's past-due date stands; an
+group, 2026-12-21): AART-HepA-2 is wrong in FITS and will be corrected, and AART-CONF-5
+(a similar case reused) is wrong in the same way; neither expectation stands
+against the engine's dose-2 forecast. An
 expected dose number of "-" where no dose is due is a leftover FITS default
-and will be removed. Series status should use the ImmDS ForecastStatus codes,
-which the engine already sends first; why FITS leaves 824 incomplete, and why
+and will be removed. For series status the maintainer believes the ImmDS ForecastStatus
+codes should be used but has no R4 implementation to check; the engine already
+sends them first; why FITS leaves 824 incomplete, and why
 evaluations never match, is still open with the FITS team, as is the
 whole-run report export. [src: FITS Aggregate Analysis 2026-12-20;
 NIST-FITS-POST.txt; FITS maintainers' reply 2026-12-21; cicada CLAUDE.md,
