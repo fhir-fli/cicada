@@ -635,6 +635,12 @@ changed since the last pass, the reply cannot end until 56 fast tests pass
   `date` semantics, the `seriesDoses` choice type, and missing `id`/`meta`.
   Each was a real defect and was fixed anyway. The remaining cause is inside
   the FITS connector — **ask NIST rather than reshaping the response further.**
+  FITS maintainers 2026-12-21: AART-HepA-2 and AART-CONF-5 expectations are wrong
+  (our dose-2 forecast stands), "-" dose numbers are a FITS default to be removed,
+  series status should use ImmDS ForecastStatus (we already send it first);
+  evaluations and the export button are with their developers. AIRA 2026-12-22:
+  AART tests HL7 v2 only, not FHIR; standalone forecasters go through Product
+  Testing and Validation (contact: AIRA technical analyst who replied).
 
 ⚠️ **"Verified as version mismatch" was too strong, and it cost us.** That line
 went unquestioned for months and hid a real engine bug: `selectSeries
