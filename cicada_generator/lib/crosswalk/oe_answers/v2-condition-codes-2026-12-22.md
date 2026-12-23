@@ -17,7 +17,9 @@ orthopoxvirus, pertussis, RSV and varicella.
 - R2 changed. A combination CVX gives the "after previous dose" observation for every component
   antigen. A placeholder dose (CVX 998) still carries vaccine-independent observations (B8 -> 028),
   and anaphylaxis on it falls back to 080 + verify (as A4). Cross-vaccine rules apply: a severe
-  allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication.
+  allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is
+  observation 117 "Severe allergic reaction to diphtheria toxoid" (pneumococcal contraindication),
+  so anaphylaxis after a diphtheria-containing dose also asserts 117.
 - R3 changed. Start = OBX-14 observation date if present, else message date. Temporary-by-definition
   conditions (VXC23, VXC24, pregnancy) need a default expiry or a re-verify flag.
 - R4 partly. 42 weeks from a report date can run ~9 months past delivery and withhold MMR and
