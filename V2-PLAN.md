@@ -12,9 +12,17 @@ from fhirant.
   (no FHIR connector).
 - The adapter may keep each patient's doses **in memory only**, from the dose message until the
   forecast query. They are never written to disk and are gone on restart.
-- Inbound version 2 to FHIR is generated from HL7's tables for every message type they cover,
-  not only immunizations, plus the hand-written pieces listed below that the tables leave out.
-  Outbound is written by hand, only for what we send.
+- **Vaccines only, inside the cicada repo, not published** (Grey 2026-12-22). Inbound is the
+  dose message (VXU) and the segments it uses, generated from HL7's tables, plus the forecast
+  query. Outbound is the three replies, written by hand. The generator is built so the other 12
+  HL7 message maps can be added, and the code moved into the fhir_r4 family, if fhirant ever needs
+  them.
+- **Any code system is accepted in a condition entry (OBX-5)**, not only CDC's value sets. Of
+  CDSi 4.66's 286 observations, 152 have a SNOMED code and 32 a CDCPHINVS code; 131 have
+  neither (travel, occupation, exposure, immunoglobulin, several allergies). Over FHIR those are
+  reached through our ConceptMap (ICD-10-CM, SNOMED subtypes, CVX, CDSi codes), and the adapter
+  feeds OBX codes through the same map. A sender that keeps strictly to CDC's value sets cannot
+  express those 131. AIRA's contextual-conditions work (InteropHub topic 141) is on this gap.
 
 ## Sources (read for this plan)
 
@@ -59,16 +67,17 @@ from fhirant.
 
 ## What gets built
 
-**1. `fhir_r4_v2` (new package in fhir_r4/packages; R5/R6 later the same way).**
+**1. `cicada_v2/lib/v2/` (inside the cicada repo, not published).**
 - Message text is read and written with `hl7v2_parser` (pub.dev 0.1.1, no dependencies).
-- A generator reads the 263 ConceptMaps and writes Dart translators for every message, segment,
-  datatype and vocabulary map. The pattern is the one fhir_generator already uses.
-- Conditions: the 43 FHIRPath ones run on our fhir_path engine (HL7 uses an `element("4.1")`
-  function over version 2 fields, which we add). The 469 ANTLR-only ones are translated by the
-  generator, and each translation is tested.
-- The 70 distinct narrative texts (53 narrative-only, 17 in rows that also have a machine
-  condition) each become a named option, with a default taken from its own text, in a review
-  file. None is dropped or decided silently.
+- A generator reads HL7's ConceptMaps and writes Dart translators for the VXU message map and
+  every segment, datatype and vocabulary map it reaches. The pattern is the one fhir_generator
+  already uses. The generator reads all 263 maps, so adding a message type later is a list entry.
+- Conditions on the rows the VXU chain reaches: FHIRPath ones run on our fhir_path engine (HL7
+  uses an `element("4.1")` function over version 2 fields, which we add), and ANTLR-only ones
+  are translated by the generator, each translation tested. Every narrative text on those rows
+  becomes a named option, with a default taken from its own text, in a review file; none is
+  dropped or decided silently. (Package-wide there are 43 FHIRPath, 469 ANTLR-only and 70
+  distinct narrative texts; the VXU chain's share is counted in PR 1.)
 - Hand-written: table 0396, from version 2 coding-system names to FHIR system URLs (HL7 Table
   0396, checked against HL7 Terminology).
 - Version note: the maps target FHIR 4.0.1, and our fhir_r4 is R4B (4.3.0). Any element that
@@ -76,9 +85,9 @@ from fhirant.
 - Outbound, hand-written: ACK, and for immunizations RSP Z42 and RSP Z33. VXU outbound waits
   until a registry asks.
 
-**2. `cicada_v2` (new package in the cicada repo, beside `cicada/bin/server.dart`).**
+**2. `cicada_v2` adapter (same package, beside `cicada/bin/server.dart`).**
 - SOAP endpoint: `submitSingleMessage` and `connectivityTest`, per CDC's WSDL.
-- VXU Z22: translated by `fhir_r4_v2` into Patient, Immunization and Observation. Then the
+- VXU Z22: translated by the generated code into Patient, Immunization and Observation. Then the
   hand-written CDC rule maps OBX 30945-0, 31044-1 and 59785-6 to Condition, and 59784-9 and
   75505-8 to Observation, for the existing ConceptMap to read. The result is held in memory,
   keyed by the patient identifier (ID, assigning authority, type), and the adapter replies with
@@ -110,7 +119,7 @@ from fhirant.
    Its limits stay visible: no conditions sent, the typhoid dose it adds to the 137 cases with
    no doses, and no status code for Immune or Contraindicated.
 3. **HL7's tables.** Every generated translator has a test built from that map's own rows, each
-   test is seen failing once, and each of the 70 options is tested on and off.
+   test is seen failing once, and each option is tested on and off.
 4. **CDC's example.** The Appendix B message is read leniently. Its four known defects are
    recorded as findings, not patched in our parser: RXA-3 20091051132511 (day 51), OBX-14
    200900531 (9 digits), a missing OBX set ID 12, and OBX-4 sub-IDs that clash. Every other
@@ -119,9 +128,8 @@ from fhirant.
 
 ## Order, one PR each
 
-1. `fhir_r4_v2`: generator, table 0396, and the VXU chain (message, its segments, datatypes,
-   vocabulary) with its tests.
-2. `fhir_r4_v2`: the other 12 message maps.
-3. `fhir_r4_v2`: outbound ACK, RSP Z42, RSP Z33.
-4. `cicada_v2`: read CDC's WSDL; SOAP, the memory store, VXU and QBP handling; proofs 1 and 4.
-5. Proof 2 with AIRA's connector, then the AIRA request.
+1. Generator, table 0396, and the VXU chain (message, its segments, datatypes, vocabulary) with
+   its tests.
+2. Outbound ACK, RSP Z42, RSP Z33.
+3. Read CDC's WSDL; SOAP, the memory store, VXU and QBP handling; proofs 1 and 4.
+4. Proof 2 with AIRA's connector, then the AIRA request.
