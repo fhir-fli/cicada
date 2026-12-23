@@ -105,10 +105,13 @@ measures: evaluation status, earliest date and recommended date, each for
 being returned at all and for agreement with CDC's expected value at child,
 adolescent and adult ages, for routine age-based recommendations. [src: AIRA,
 "Clinical Decision Support Validation Results – Complete Level, Q3 2026",
-footnote 2 and Appendix B] [TO DO: cite AIRA's measures document for the HL7
-version (2.5.1 VXU/QBP per AIRA's measurable-areas page) and confirm whether
-risk-based recommendations are excluded; the report says only "routine
-age-based".]
+footnote 2 and Appendix B] AIRA confirmed (2026-12-22) that a forecaster
+that is not itself a registry can be measured, through its Product Testing and
+Validation program, but its test tool (AART) speaks only HL7 version 2, not
+FHIR; its Immunization Integration Program tests EHR interfaces, not
+forecasters, and is on hold. [src: AIRA technical analyst,
+email 2026-12-22] [TO DO: confirm whether risk-based recommendations are
+excluded; the report says only "routine age-based".]
 
 No published engine reports its agreement with CDC's test cases, explains each
 disagreement, or covers the WHO schedule in the same engine. [search:
@@ -275,8 +278,19 @@ opened (AART-CONF-4, AART-CONF-6) were cases where FITS expects none (series
 complete). FITS left every dose evaluation and 824 series statuses incomplete;
 every evaluation has come back unmatched since February 2026, including after
 four response changes that each fixed a real defect. These questions were put
-to the FITS maintainers on 2026-12-20. [src: FITS Aggregate Analysis
-2026-12-20; NIST-FITS-POST.txt; cicada CLAUDE.md, Test Results]
+to the FITS maintainers on 2026-12-20. Their answer (fits-immunization-testing
+group, 2026-12-21): AART-HepA-2 is wrong in FITS and will be corrected, and AART-CONF-5
+(a similar case reused) is wrong in the same way; neither expectation stands
+against the engine's dose-2 forecast. An
+expected dose number of "-" where no dose is due is a leftover FITS default
+and will be removed. For series status the maintainer believes the ImmDS ForecastStatus
+codes should be used but has no R4 implementation to check; the engine already
+sends them first; why FITS leaves 824 incomplete, and why
+evaluations never match, is still open with the FITS team, as is the
+whole-run report export. [src: FITS Aggregate Analysis 2026-12-20;
+NIST-FITS-POST.txt; FITS maintainers' reply 2026-12-21; cicada CLAUDE.md,
+Test Results] [TO DO: update when FITS fixes the two cases and the
+evaluation connector, and re-run.]
 
 **WHO schedule.** 22 WHO antigens. There is no WHO test suite to report
 against. [TO DO: say how WHO logic was checked.]
@@ -297,7 +311,7 @@ against. [TO DO: say how WHO logic was checked.]
   are both incomplete and, for allergy, broader than ACIP's wording.
 - Limits: our own test runs, not an independent test; the evidence review is
   a tool, not a panel; no patient outcomes; no HL7 version 2 interface, so
-  AIRA's test cannot be run as AIRA runs it.]
+  AIRA's test (HL7 version 2 only, AIRA 2026-12-22) cannot be run yet.]
 
 ## Conclusion
 
