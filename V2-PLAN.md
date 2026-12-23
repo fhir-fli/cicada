@@ -7,37 +7,55 @@ from fhirant.
 
 **Decided by Grey 2026-12-22.**
 - We build the adapter ourselves. No open tool converts FHIR to a version 2 forecast reply. The
-  converters checked were CDC PRIME (ships ORU R01 only), Microsoft FHIR-Converter (FHIR to
-  version 2 is a preview) and AIRA's VaccineForecastConnector (no FHIR connector).
+  converters checked were CDC PRIME (github.com/CDCgov/prime-fhir-converter, ships ORU R01 only),
+  Microsoft FHIR-Converter (FHIR to version 2 is a preview) and AIRA's VaccineForecastConnector
+  (no FHIR connector).
 - The adapter may keep each patient's doses **in memory only**, from the dose message until the
   forecast query. They are never written to disk and are gone on restart.
 - Inbound version 2 to FHIR is generated from HL7's tables for every message type they cover,
-  not only immunizations. Outbound is written by hand, only for what we send.
+  not only immunizations, plus the hand-written pieces listed below that the tables leave out.
+  Outbound is written by hand, only for what we send.
 
 ## Sources (read for this plan)
 
 - CDC, *HL7 Version 2.5.1 Implementation Guide: Immunization Messaging, Release 1.5*, 2018
   update (410 pages). Ch. 5 VXU Z22, ch. 6 ACK Z23, ch. 10 RSP Z33 (no match), ch. 11 QBP Z44,
-  ch. 12 RSP Z42. Appendix B, "Complete Example Of Evaluation And Forecasting" (pp. 29-31).
-  Condition codes in OBX-3: 30945-0 contraindication/precaution, 31044-1 reaction, 59784-9
-  disease with presumed immunity, 75505-8 serological evidence of immunity, 59785-6
-  indications to immunize. Ch. 2, footnote 7: what counts as an "exact" match is local.
+  ch. 12 RSP Z42 (Table 12-1: ORC required, one per RXA). Appendix B, "Complete Example Of
+  Evaluation And Forecasting" (pp. 29-32); Appendix B says the schedule (59779-9) "is a required
+  element in a message that is carrying evaluation or recommendation information". Condition
+  codes in OBX-3: 30945-0 contraindication/precaution, 31044-1 reaction, 59784-9 disease with
+  presumed immunity, 75505-8 serological evidence of immunity, 59785-6 indications to immunize.
+  The OBX-5 value sets are SNOMED and CDCPHINVS. What counts as an exact match is local
+  (footnote 9; Table 11-2 footnote 36). Z44's query (QPD, Table 11-7) has **no assessment date**.
+  The patient identifier is QPD-3, which the guide maps to PID-3.
 - HL7, *HL7 Version 2 to FHIR* 1.0.0 (hl7.fhir.uv.v2mappings, 2025-10-07, CC0, FHIR 4.0.1).
   263 ConceptMaps: 13 message, 75 segment, 105 datatype, 70 vocabulary. There are 13 message
   maps: ADT A01, A02, A05, A06, A09, A11, A17; MDM T02; OML O21; ORM O01; ORU R01; SIU S12;
-  VXU V04. Across the package there are 4,550 target rows. 3,881 have no condition, 459 have a
-  machine-readable condition only (FHIRPath or ANTLR), 53 have both, and 157 have a
-  narrative condition only. The VXU map leaves immunization OBX handling "to a future time
-  TBD", so CDC's OBX codes are mapped by hand.
+  VXU V04. Across the package there are 4,550 target rows:
+  - 3,881 have no condition.
+  - 512 carry a machine condition: 43 in FHIRPath, 469 in ANTLR only. Most of the work is
+    translating ANTLR.
+  - 210 carry narrative text. 157 rows are narrative only, with 53 distinct texts; 53 rows have
+    both kinds, with 17 more texts.
+  - There is no map for table 0396 (coding-system names such as CDCPHINVS, SCT, LN, CVX). The
+    CWE.3 row says "the vocabulary table will give the actual uri".
+  - The VXU map sends every OBX to Observation. Its "future time TBD" note covers only OBX that
+    belong on Immunization elements (funding, eligibility, education material).
 - AIRA VaccineForecastConnector, `IISConnector.java`. It sends a VXU, then a QBP Z44, wrapped in
   CDC's SOAP call `submitSingleMessage` (namespace urn:cdc:iisb:2011), and reads the RSP.
-  Forecast OBX it reads: 30956-7/38890-0 vaccine group, 59779-9 schedule, 30973-2 dose number,
-  30981-5 earliest, 30980-7 due, 59778-1 overdue, 59777-3 latest, 59783-1 series status,
-  59781-5 dose validity. Series status codes it accepts include LOINC LA13422-3,
-  LA13423-1, LA13421-5 and LA13424-9.
-- CDSi 4.66 already lists CDCPHINVS VXC codes (32 entries) and SNOMED codes for its
-  observations. A VXU OBX value therefore reaches a CDSi observation through the existing
-  ConceptMap with no new crosswalk.
+  - Evaluation: 30956-7/38890-0, 59781-5, 30982-3, 30973-2.
+  - Forecast: 30956-7/30979-9, 30973-2, 30981-5, 30980-7, 59778-1, 59777-3 and 59783-1. Series
+    status is accepted as LA13422-3, LA13423-1, LA13421-5 or LA13424-9 (no code for Immune or
+    Contraindicated). 59779-9 is marked "expected but not read".
+  - Its VXU sends **no OBX** (no conditions), and when a case has no doses it adds a typhoid
+    dose (CVX 91).
+- `connectivityTest` in urn:cdc:iisb:2011 appears in AIRA's smm-tester connectors
+  (github.com/immregistries/smm-tester). CDC's WSDL itself is still to be read in PR 4.
+- CDSi 4.66 lists 32 CDCPHINVS entries, 6 distinct codes: VXC17, VXC18, VXC20, VXC21, VXC22 and
+  VXC27. The ConceptMap already grades them; VXC20 is 'relatedto' on all 27 targets, so it
+  asserts nothing, the same as today over FHIR.
+- The engine already sends LOINC series-status codes for every status, from answer list LL940-8:
+  LA27183-5 Immune and LA4216-3 Contraindicated among them.
 
 ## What gets built
 
@@ -45,46 +63,65 @@ from fhirant.
 - Message text is read and written with `hl7v2_parser` (pub.dev 0.1.1, no dependencies).
 - A generator reads the 263 ConceptMaps and writes Dart translators for every message, segment,
   datatype and vocabulary map. The pattern is the one fhir_generator already uses.
-- Conditions: FHIRPath ones run on our fhir_path engine; ANTLR ones that have no FHIRPath twin
-  are translated by the generator. Each of the 157 narrative-only conditions becomes a named
-  option with a default taken from its own text (for example, "Only if the system wants to know
-  about the encounter" becomes an option that is off by default). They are listed in a review file,
-  and none is decided silently.
+- Conditions: the 43 FHIRPath ones run on our fhir_path engine (HL7 uses an `element("4.1")`
+  function over version 2 fields, which we add). The 469 ANTLR-only ones are translated by the
+  generator, and each translation is tested.
+- The 70 distinct narrative texts (53 narrative-only, 17 in rows that also have a machine
+  condition) each become a named option, with a default taken from its own text, in a review
+  file. None is dropped or decided silently.
+- Hand-written: table 0396, from version 2 coding-system names to FHIR system URLs (HL7 Table
+  0396, checked against HL7 Terminology).
 - Version note: the maps target FHIR 4.0.1, and our fhir_r4 is R4B (4.3.0). Any element that
   differs is listed, never guessed.
 - Outbound, hand-written: ACK, and for immunizations RSP Z42 and RSP Z33. VXU outbound waits
   until a registry asks.
 
 **2. `cicada_v2` (new package in the cicada repo, beside `cicada/bin/server.dart`).**
-- SOAP endpoint per CDC's WSDL (namespace urn:cdc:iisb:2011): `submitSingleMessage`, plus `connectivityTest` (both seen in AIRA's smm-tester connectors).
-- VXU Z22: translated by `fhir_r4_v2` into Patient, Immunization, Condition and Observation.
-  CDC's five OBX condition codes become Conditions (contraindications and indications) or
-  Observations (immunity), which the existing ConceptMap reads. The result is held in memory,
-  keyed by PID-3 (ID, assigning authority, type), and the adapter replies with ACK Z23.
-- QBP Z44: look up by PID-3. An exact match is the same identifier (our local rule). A hit
-  builds the same FHIR Parameters cicada takes today, runs `forecastFromParameters`, and writes
-  RSP Z42. A miss writes RSP Z33.
-- RSP Z42 follows Appendix B. Each past dose gets RXA, then OBX 30956-7, 59779-9 (VXC16 ACIP),
-  30973-2, 59782-3 and 59781-5. Each forecast gets RXA with CVX 998, then OBX 30956-7, 30973-2,
-  30981-5, 30980-7, 59778-1, 59777-3 and 59783-1 (LOINC LA codes).
+- SOAP endpoint: `submitSingleMessage` and `connectivityTest`, per CDC's WSDL.
+- VXU Z22: translated by `fhir_r4_v2` into Patient, Immunization and Observation. Then the
+  hand-written CDC rule maps OBX 30945-0, 31044-1 and 59785-6 to Condition, and 59784-9 and
+  75505-8 to Observation, for the existing ConceptMap to read. The result is held in memory,
+  keyed by the patient identifier (ID, assigning authority, type), and the adapter replies with
+  ACK Z23.
+- QBP Z44: look up by QPD-3. An exact match is the same identifier (our local rule).
+- **Assessment date (our local rule, since Z44 carries none):** the date in the query's MSH-7.
+  AART runs on the day it sends, so that is today; our own tests set MSH-7 to each case's date.
+- A hit builds the same FHIR Parameters cicada takes today, runs `forecastFromParameters`, and
+  writes RSP Z42. A miss writes RSP Z33.
+- RSP Z42 follows Table 12-1 and Appendix B:
+  - Each past dose: ORC, RXA, then OBX 30956-7, 59779-9 (VXC16 ACIP), 30973-2, 59782-3 and
+    59781-5.
+  - Each forecast: ORC, RXA with CVX 998, then OBX 30956-7, 59779-9, 30973-2, 30981-5, 30980-7,
+    59778-1, 59777-3 and 59783-1 (the engine's LOINC codes, Immune and Contraindicated
+    included).
 - The engine is not changed.
 
 ## How it is proved
 
-1. **Same answers both ways.** All 1,425 CDC cases run through version 2 (VXU then QBP) and
-   through FHIR, and every forecast and evaluation must be identical. This goes in CI.
-2. **AIRA's own reader.** AIRA's `IISConnector` is pointed at the adapter for the same cases,
-   with zero parse issues and its values equal to CDC's expected values.
-3. **HL7's tables.** Every generated translator has a test built from that map's own rows,
-   each test is seen failing once, and the 157 options are each tested on and off.
-4. **CDC's example.** The Appendix B message is parsed and rewritten field for field.
+1. **Same answers both ways.** Every CDC case is sent through version 2 (VXU then QBP, MSH-7 set
+   to the case's assessment date) and through FHIR, and every forecast and evaluation must be
+   identical. This goes in CI. The condition cases also carry codes the guide's value sets don't
+   have: 128 CDSi observation codes, 19 ICD-10-CM, 27 allergies, 14 procedures and 4 service
+   requests. Those travel in OBX as local codes (version 2 local coding systems start with
+   "99", HL7 Table 0396), so all 1,425 cases are tested. The count of cases needing a local code
+   is reported, because a real sender would use SNOMED or CDCPHINVS.
+2. **AIRA's own reader.** AIRA's `IISConnector` is pointed at the adapter. The pass condition is
+   zero parse issues, and every value it reads must equal our FHIR answer for the same history.
+   Its limits stay visible: no conditions sent, the typhoid dose it adds to the 137 cases with
+   no doses, and no status code for Immune or Contraindicated.
+3. **HL7's tables.** Every generated translator has a test built from that map's own rows, each
+   test is seen failing once, and each of the 70 options is tested on and off.
+4. **CDC's example.** The Appendix B message is read leniently. Its four known defects are
+   recorded as findings, not patched in our parser: RXA-3 20091051132511 (day 51), OBX-14
+   200900531 (9 digits), a missing OBX set ID 12, and OBX-4 sub-IDs that clash. Every other
+   field must survive a round trip.
 5. Then the request to AIRA (Madison Reeber) for AART set-up and sample messages.
 
 ## Order, one PR each
 
-1. `fhir_r4_v2`: generator plus the VXU chain (message, its segments, datatypes, vocabulary)
-   and its tests.
+1. `fhir_r4_v2`: generator, table 0396, and the VXU chain (message, its segments, datatypes,
+   vocabulary) with its tests.
 2. `fhir_r4_v2`: the other 12 message maps.
 3. `fhir_r4_v2`: outbound ACK, RSP Z42, RSP Z33.
-4. `cicada_v2`: SOAP, the memory store, VXU and QBP handling, and proofs 1 and 4.
+4. `cicada_v2`: read CDC's WSDL; SOAP, the memory store, VXU and QBP handling; proofs 1 and 4.
 5. Proof 2 with AIRA's connector, then the AIRA request.
