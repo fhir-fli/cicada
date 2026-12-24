@@ -272,9 +272,14 @@ class _Sheet {
 /// Cell errata matched so far, to check each one was needed.
 final _usedCellErrata = <CellErratum>{};
 
-CellErratum? _erratum(String file, String cell) {
+CellErratum? _erratum(String file, String cell, int column, List<dynamic> r) {
+  final row = r.length > 1 ? '${r[1]}'.trim() : '';
   for (final e in cellErrata) {
-    if (e.file == file && e.from == cell) {
+    if (e.file == file &&
+        e.from == cell &&
+        (e.column == null || e.column == column) &&
+        (e.row == null || e.row == row) &&
+        (e.rowHas == null || r.any((c) => '$c'.trim() == e.rowHas))) {
       _usedCellErrata.add(e);
       return e;
     }
@@ -308,7 +313,8 @@ Map<String, _Sheet> _load(String folder) {
     final rows = [
       for (final r in raw)
         [
-          for (final c in r) _erratum(name0, '$c'.trim())?.to ?? '$c',
+          for (var i = 0; i < r.length; i++)
+            _erratum(name0, '${r[i]}'.trim(), i, r)?.to ?? '${r[i]}',
         ],
     ];
     if (rows.length < 2) throw StateError('$folder/$base: no header');
@@ -561,6 +567,11 @@ String _fieldMap(String name, _Sheet s) {
 
 String _vocabMap(String name, _Sheet s) {
   final c = _VocabCols(s);
+  final shifted = vocabDisplayColumnErrata[name];
+  if (shifted != null && s.rows.any((r) => _cell(r, c.fhirDisplay) != null)) {
+    throw StateError('$name: Display is filled; the display erratum is stale');
+  }
+  final display = shifted ?? c.fhirDisplay;
   final rows = StringBuffer();
   for (final r in s.rows.where((r) => !_blank(r))) {
     rows.write(
@@ -569,7 +580,7 @@ String _vocabMap(String name, _Sheet s) {
       '${_arg('v2System', _cell(r, c.v2System))}'
       '${_cond(r, c.antlr, c.fhirPath, c.narrative)}'
       '${_arg('fhirCode', _cell(r, c.fhirCode))}'
-      '${_arg('fhirDisplay', _cell(r, c.fhirDisplay))}'
+      '${_arg('fhirDisplay', _cell(r, display))}'
       '${_arg('fhirSystem', _cell(r, c.fhirSystem))}'
       '${_arg('comments', _cell(r, c.comments))}), ',
     );

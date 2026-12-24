@@ -1,0 +1,329 @@
+// The interpreter on the CDC guide's example VXU and on small messages, each
+// assertion taken from the guide, HL7 Version 2 to FHIR 1.0.0 or FHIR R4,
+// never from what the code happens to write.
+import 'dart:io';
+
+import 'package:cicada_v2/src/interpreter/interpreter.dart';
+import 'package:test/test.dart';
+
+ConversionResult _convert(String message) {
+  var n = 0;
+  return V2ToFhir(
+    clock: () => DateTime.utc(2026, 12, 24, 12),
+    newId: () => 'id-${++n}',
+  ).convert(message);
+}
+
+List<Map<String, dynamic>> _all(ConversionResult r, String type) => [
+  for (final e in r.bundle['entry']! as List)
+    if ((e as Map)['resource']['resourceType'] == type)
+      (e['resource'] as Map).cast<String, dynamic>(),
+];
+
+Map<String, dynamic> _byId(ConversionResult r, String fullUrl) {
+  for (final e in r.bundle['entry']! as List) {
+    if ((e as Map)['fullUrl'] == fullUrl) {
+      return (e['resource'] as Map).cast<String, dynamic>();
+    }
+  }
+  throw StateError('no $fullUrl');
+}
+
+List<String> _issues(ConversionResult r) => [for (final i in r.issues) '$i'];
+
+/// A minimal VXU; [pid], [extra] segments and [rxa] can be replaced.
+String _vxu({
+  String pid = 'PID|1||1^^^X^MR||Doe^Jane||20200101|F',
+  String extra = '',
+  String rxa = 'RXA|0|1|20200101||08^HepB^CVX|0.5|mL^^UCUM||00^New^NIP001',
+}) => [
+  r'MSH|^~\&|A|B|C|D|20200101120000+0000||VXU^V04^VXU_V04|1|P|2.5.1',
+  pid,
+  if (extra.isNotEmpty) extra,
+  'ORC|RE||1^X',
+  rxa,
+].join('\r');
+
+void main() {
+  group('CDC immunization guide 1.5, Appendix B example VXU', () {
+    final r = _convert(
+      File('test/fixtures/cdc_ig_1_5/vxu_example.hl7').readAsStringSync(),
+    );
+    final imms = _all(r, 'Immunization');
+
+    test('one Immunization per RXA, CVX coded', () {
+      // RXA-5 85, 110 and 48 in the message; CVX's FHIR system is
+      // http://hl7.org/fhir/sid/cvx (HL7 Terminology 7.5.0 NamingSystem CVX).
+      expect(imms, hasLength(3));
+      expect(
+        [
+          for (final i in imms) i['vaccineCode']['coding'][0]['code'],
+        ],
+        ['85', '110', '48'],
+      );
+      for (final i in imms) {
+        expect(
+          i['vaccineCode']['coding'][0]['system'],
+          'http://hl7.org/fhir/sid/cvx',
+        );
+      }
+    });
+
+    test('RXA-9 information source sets primarySource', () {
+      // NIP001 00 is a new record administered by the reporting
+      // organization, 01 a historical record (CDC guide 1.5, NIP001). R4
+      // Immunization.reportOrigin: "Should not be populated if primarySource
+      // = True" (read 2026-12-24 from StructureDefinition-Immunization.json,
+      // hl7.fhir.r4.core 4.0.1).
+      expect(imms[0]['primarySource'], isFalse);
+      expect(imms[0]['reportOrigin']['coding'][0]['code'], '01');
+      expect(imms[1]['primarySource'], isTrue);
+      expect(imms[1].containsKey('reportOrigin'), isFalse);
+      expect(imms[2]['primarySource'], isTrue);
+    });
+
+    test('RXA-6 999 means the amount is unknown', () {
+      // CDC guide 1.5 RXA-6: "When the administered amount is unknown, this
+      // field should record the value 999" (read 2026-12-24 from the
+      // guide's text).
+      expect(imms[0].containsKey('doseQuantity'), isFalse);
+      expect(imms[1]['doseQuantity']['value'], 0.5);
+      expect(imms[1]['doseQuantity']['system'], 'http://unitsofmeasure.org');
+    });
+
+    test('lot, expiration and manufacturer', () {
+      expect(imms[1]['lotNumber'], 'xy3939');
+      expect(imms[1]['expirationDate'], '2014-12-12');
+      final mfr = _byId(r, imms[1]['manufacturer']['reference'] as String);
+      expect(mfr['identifier'][0]['value'], 'SKB');
+      expect(mfr['identifier'][0]['system'], 'http://hl7.org/fhir/sid/mvx');
+    });
+
+    test('RXR route: HL70162 translated, NCIT kept; site HL70163 kept', () {
+      // RXR-1 C28161^IM^NCIT^IM^^HL70162: the HL70162 triplet matches the
+      // RouteOfAdministration map; NCIT has no row and is kept with its
+      // system (Translator Logic).
+      final route = imms[1]['route']['coding'] as List;
+      expect(route, contains(containsPair('code', 'IM')));
+      expect(
+        route,
+        contains(
+          allOf(
+            containsPair('code', 'C28161'),
+            containsPair(
+              'system',
+              'http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl',
+            ),
+          ),
+        ),
+      );
+      expect(imms[1]['site']['coding'][0], {
+        'system': 'http://terminology.hl7.org/CodeSystem/v2-0163',
+        'code': 'RT',
+        'display': 'Right Thigh',
+      });
+    });
+
+    test('patient demographics and race', () {
+      final p = _all(r, 'Patient').single;
+      expect(p['birthDate'], '2011-04-11');
+      expect(p['gender'], 'male');
+      expect(p['name'][0]['family'], 'Patient');
+      // PID-10 1002-5 HL70005: the CDC race code under CDCREC's OID.
+      final race =
+          (p['extension'] as List).firstWhere(
+                (e) => (e as Map)['url'].toString().endsWith('us-core-race'),
+              )
+              as Map;
+      expect(
+        race['extension'][0]['valueCoding']['system'],
+        'urn:oid:2.16.840.1.113883.6.238',
+      );
+    });
+
+    test('OBX stay Observations; a VIS code with no URI keeps its text', () {
+      final obs = _all(r, 'Observation');
+      expect(obs, hasLength(6));
+      final elig = obs.firstWhere(
+        (o) => o['code']['coding'][0]['code'] == '64994-7',
+      );
+      expect(elig['valueCodeableConcept']['coding'][0], {
+        'system': 'http://terminology.hl7.org/CodeSystem/v2-0064',
+        'code': 'V02',
+        'display': 'Medicaid',
+      });
+      // cdcgs1vis has no URI in HL7 Terminology 7.5.0; the guide carries a
+      // code over only "If an appropriate uri is known for the code system"
+      // (read 2026-12-24 from implementation_considerations.md).
+      final vis = obs.firstWhere(
+        (o) => o['code']['coding'][0]['code'] == '69764-9',
+      );
+      expect(vis['valueCodeableConcept'], {'text': 'Multivaccine VIS'});
+    });
+
+    test('the gaps are reported, not filled', () {
+      final issues = _issues(r);
+      expect(issues, contains(contains('ServiceRequest.status is required')));
+      expect(issues, contains(contains('MSH-7')));
+    });
+  });
+
+  group('rules', () {
+    test('XPN.11 empty: order G, prefix given middle family suffix', () {
+      // HL7 table 0444 G: "Prefix Given Middle Family Suffix" (read
+      // 2026-12-24 from CodeSystem-v2-0444.json, hl7.terminology 7.5.0).
+      final r = _convert(
+        _vxu(pid: 'PID|1||1^^^X^MR||Doe^Jane|Smith^Ann^L^Jr^Dr|20200101|F'),
+      );
+      final p = _all(r, 'Patient').single;
+      final maiden =
+          (p['extension'] as List).firstWhere(
+                (e) => (e as Map)['url'].toString().endsWith(
+                  'mothersMaidenName',
+                ),
+              )
+              as Map;
+      expect(maiden['valueString'], 'Dr Ann L Smith Jr');
+    });
+
+    test('a cellular phone is system phone, use mobile', () {
+      // TelecommunicationEquipmentType CP gives contact-point-use mobile,
+      // which is a use, not a system. PID-40 has no use of its own.
+      final r = _convert(
+        _vxu(
+          pid:
+              'PID|1||1^^^X^MR||Doe^Jane||20200101|F'
+              '${'|' * 32}^^CP^^^404^5551234',
+        ),
+      );
+      final t = _all(r, 'Patient').single['telecom'][0] as Map;
+      expect(t['system'], 'phone');
+      expect(t['use'], 'mobile');
+    });
+
+    test('a field-level use wins over the cellular default', () {
+      // PID-14 Phone Number - Business: "IF PID-14.2 IS NOT VALUED" its row
+      // assigns use work.
+      final r = _convert(
+        _vxu(
+          pid: 'PID|1||1^^^X^MR||Doe^Jane||20200101|F||||||^^CP^^^404^5551234',
+        ),
+      );
+      final t = _all(r, 'Patient').single['telecom'][0] as Map;
+      expect(t['use'], 'work');
+    });
+
+    test('Narrative.div is escaped XHTML, with a status', () {
+      // R4 Narrative.div is type xhtml and Narrative.status is 1..1 (read
+      // 2026-12-24 from StructureDefinition-Narrative.json, 4.0.1).
+      final r = _convert(
+        // \T\ is the version 2 escape for the subcomponent separator &.
+        _vxu(
+          extra:
+              r'PV1|1|O'
+              '\r'
+              r'PV2||||||||||||Check <up> \T\ go',
+        ),
+      );
+      final text = _all(r, 'Encounter').single['text'] as Map;
+      expect(
+        text['div'],
+        '<div xmlns="http://www.w3.org/1999/xhtml">Check &lt;up&gt; '
+        '&amp; go</div>',
+      );
+      expect(text['status'], 'additional');
+    });
+
+    test(
+      'a vocabulary row with no FHIR code leaves the value untranslated',
+      () {
+        // The Religion map has a row for AME with no FHIR code.
+        final r = _convert(
+          _vxu(
+            pid:
+                'PID|1||1^^^X^MR||Doe^Jane||20200101|F|||||||||'
+                'AME^Methodist^HL70006',
+          ),
+        );
+        final ext = (_all(r, 'Patient').single['extension'] as List)
+            .cast<Map<dynamic, dynamic>>()
+            .firstWhere(
+              (e) => e['url'].toString().endsWith('patient-religion'),
+            );
+        expect(ext['valueCodeableConcept']['coding'][0], {
+          'system': 'http://terminology.hl7.org/CodeSystem/v2-0006',
+          'code': 'AME',
+          'display': 'Methodist',
+        });
+      },
+    );
+
+    test('a code whose system has no URI is kept as text only', () {
+      final r = _convert(
+        _vxu(
+          extra:
+              'PV1|1|O||||||||||||||||||||||||||||||||||||Vegan^Vegan diet^L',
+        ),
+      );
+      final enc = _all(r, 'Encounter').single;
+      expect(enc['hospitalization']['dietPreference'][0], {
+        'text': 'Vegan diet',
+      });
+    });
+
+    test('PV1-37 builds the discharge Location through DLD', () {
+      // DLD[Location-Discharge] maps DLD.1 to Location.type.
+      final r = _convert(
+        _vxu(extra: 'PV1|1|I|||||||||||||||||||||||||||||||||||22&Homes&FDK'),
+      );
+      final enc = _all(r, 'Encounter').single;
+      final loc = _byId(
+        r,
+        enc['hospitalization']['destination']['reference'] as String,
+      );
+      expect(loc['type'], [
+        {'text': 'Homes'},
+      ]);
+    });
+
+    test('PatientClass displays come from their shifted column', () {
+      // PatientClass[EncounterClass] P: PRENC "pre-admission", v3-ActCode.
+      final r = _convert(_vxu(extra: 'PV1|1|P'));
+      expect(_all(r, 'Encounter').single['class'], {
+        'system': 'http://terminology.hl7.org/CodeSystem/v3-ActCode',
+        'code': 'PRENC',
+        'display': 'pre-admission',
+      });
+    });
+
+    test('ORC-1 businessEvent uses the table 0119 code system', () {
+      // CodeSystem v2-0119's url is http://terminology.hl7.org/CodeSystem/
+      // v2-0119 (read 2026-12-24 from CodeSystem-v2-0119.json, 7.5.0).
+      final sr = _all(_convert(_vxu()), 'ServiceRequest').single;
+      final ext = (sr['extension'] as List).single as Map;
+      expect(
+        ext['extension'][0]['valueCodeableConcept']['coding'][0]['system'],
+        'http://terminology.hl7.org/CodeSystem/v2-0119',
+      );
+    });
+
+    test('identical resources are written once', () {
+      // Implementation Considerations, Common References: reuse resources
+      // where possible (read 2026-12-24 from
+      // implementation_considerations.md). MSH-4 B and RXA-11's facility B
+      // build the same Organization.
+      final r = _convert(
+        _vxu(
+          rxa:
+              'RXA|0|1|20200101||08^HepB^CVX|0.5|mL^^UCUM||00^New^NIP001'
+              '||^^^B',
+        ),
+      );
+      final named = [
+        for (final o in _all(r, 'Organization'))
+          if ((o['identifier'] as List?)?.first['value'] == 'B') o,
+      ];
+      expect(named, hasLength(1));
+    });
+  });
+}

@@ -8,6 +8,7 @@ environment:
   sdk: ^3.7.0
 
 dependencies:
+  hl7v2_parser: ^0.1.1
   meta: ^1.16.0
 
 dev_dependencies:

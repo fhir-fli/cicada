@@ -1,0 +1,159 @@
+type	element	change	4.0.1	4.3.0	VXU chain
+ActivityDefinition	ActivityDefinition.product[x]	types	CodeableConcept Reference:Medication:Substance	CodeableConcept Reference:Medication:Substance:Ingredient	
+ActivityDefinition	ActivityDefinition.subject[x]	types	CodeableConcept Reference:Group	CodeableConcept Reference:Group canonical	
+AdministrableProductDefinition	AdministrableProductDefinition	type only in 4.3.0		present	
+Citation	Citation	type only in 4.3.0		present	
+ClinicalUseDefinition	ClinicalUseDefinition	type only in 4.3.0		present	
+CodeableReference	CodeableReference	type only in 4.3.0		present	
+Composition	Composition.confidentiality	required value set	http://terminology.hl7.org/ValueSet/v3-ConfidentialityClassification	http://terminology.hl7.org/ValueSet/v3-Confidentiality	
+DataType	DataType	type only in 4.3.0		present	
+DiagnosticReport	DiagnosticReport.subject	types	Reference:Patient:Group:Device:Location	Reference:Patient:Group:Device:Location:Organization:Procedure:Practitioner:Medication:Substance	
+EffectEvidenceSynthesis	EffectEvidenceSynthesis	type only in 4.0.1	present		
+ElementDefinition	ElementDefinition.defaultValue[x]	types	Address Age Annotation Attachment CodeableConcept Coding ContactDetail ContactPoint Contributor Count DataRequirement Distance Dosage Duration Expression HumanName Identifier Meta Money ParameterDefinition Period Quantity Range Ratio Reference RelatedArtifact SampledData Signature Timing TriggerDefinition UsageContext base64Binary boolean canonical code date dateTime decimal id instant integer markdown oid positiveInt string time unsignedInt uri url uuid	Address Age Annotation Attachment CodeableConcept CodeableReference Coding ContactDetail ContactPoint Contributor Count DataRequirement Distance Dosage Duration Expression HumanName Identifier Money ParameterDefinition Period Quantity Range Ratio RatioRange Reference RelatedArtifact SampledData Signature Timing TriggerDefinition UsageContext base64Binary boolean canonical code date dateTime decimal id instant integer markdown oid positiveInt string time unsignedInt uri url uuid	
+ElementDefinition	ElementDefinition.example.value[x]	types	Address Age Annotation Attachment CodeableConcept Coding ContactDetail ContactPoint Contributor Count DataRequirement Distance Dosage Duration Expression HumanName Identifier Meta Money ParameterDefinition Period Quantity Range Ratio Reference RelatedArtifact SampledData Signature Timing TriggerDefinition UsageContext base64Binary boolean canonical code date dateTime decimal id instant integer markdown oid positiveInt string time unsignedInt uri url uuid	Address Age Annotation Attachment CodeableConcept CodeableReference Coding ContactDetail ContactPoint Contributor Count DataRequirement Distance Dosage Duration Expression HumanName Identifier Money ParameterDefinition Period Quantity Range Ratio RatioRange Reference RelatedArtifact SampledData Signature Timing TriggerDefinition UsageContext base64Binary boolean canonical code date dateTime decimal id instant integer markdown oid positiveInt string time unsignedInt uri url uuid	
+ElementDefinition	ElementDefinition.fixed[x]	types	Address Age Annotation Attachment CodeableConcept Coding ContactDetail ContactPoint Contributor Count DataRequirement Distance Dosage Duration Expression HumanName Identifier Meta Money ParameterDefinition Period Quantity Range Ratio Reference RelatedArtifact SampledData Signature Timing TriggerDefinition UsageContext base64Binary boolean canonical code date dateTime decimal id instant integer markdown oid positiveInt string time unsignedInt uri url uuid	Address Age Annotation Attachment CodeableConcept CodeableReference Coding ContactDetail ContactPoint Contributor Count DataRequirement Distance Dosage Duration Expression HumanName Identifier Money ParameterDefinition Period Quantity Range Ratio RatioRange Reference RelatedArtifact SampledData Signature Timing TriggerDefinition UsageContext base64Binary boolean canonical code date dateTime decimal id instant integer markdown oid positiveInt string time unsignedInt uri url uuid	
+ElementDefinition	ElementDefinition.pattern[x]	types	Address Age Annotation Attachment CodeableConcept Coding ContactDetail ContactPoint Contributor Count DataRequirement Distance Dosage Duration Expression HumanName Identifier Meta Money ParameterDefinition Period Quantity Range Ratio Reference RelatedArtifact SampledData Signature Timing TriggerDefinition UsageContext base64Binary boolean canonical code date dateTime decimal id instant integer markdown oid positiveInt string time unsignedInt uri url uuid	Address Age Annotation Attachment CodeableConcept CodeableReference Coding ContactDetail ContactPoint Contributor Count DataRequirement Distance Dosage Duration Expression HumanName Identifier Money ParameterDefinition Period Quantity Range Ratio RatioRange Reference RelatedArtifact SampledData Signature Timing TriggerDefinition UsageContext base64Binary boolean canonical code date dateTime decimal id instant integer markdown oid positiveInt string time unsignedInt uri url uuid	
+Evidence	Evidence.assertion	element only in 4.3.0		max 1; markdown	
+Evidence	Evidence.certainty	element only in 4.3.0		max *; BackboneElement	
+Evidence	Evidence.certainty.description	element only in 4.3.0		max 1; string	
+Evidence	Evidence.certainty.extension	element only in 4.3.0		max *; Extension	
+Evidence	Evidence.certainty.id	element only in 4.3.0		max 1; http://hl7.org/fhirpath/System.String	
+Evidence	Evidence.certainty.modifierExtension	element only in 4.3.0		max *; Extension	
+Evidence	Evidence.certainty.note	element only in 4.3.0		max *; Annotation	
+Evidence	Evidence.certainty.rater	element only in 4.3.0		max 1; string	
+Evidence	Evidence.certainty.rating	element only in 4.3.0		max 1; CodeableConcept	
+Evidence	Evidence.certainty.subcomponent	element only in 4.3.0		max *; contentReference #Evidence.certainty	
+Evidence	Evidence.certainty.type	element only in 4.3.0		max 1; CodeableConcept	
+Evidence	Evidence.citeAs[x]	element only in 4.3.0		max 1; Reference:Citation markdown	
+Evidence	Evidence.copyright	element only in 4.0.1	max 1; markdown		
+Evidence	Evidence.effectivePeriod	element only in 4.0.1	max 1; Period		
+Evidence	Evidence.exposureBackground	element only in 4.0.1	max 1; Reference:EvidenceVariable		
+Evidence	Evidence.exposureVariant	element only in 4.0.1	max *; Reference:EvidenceVariable		
+Evidence	Evidence.jurisdiction	element only in 4.0.1	max *; CodeableConcept		
+Evidence	Evidence.name	element only in 4.0.1	max 1; string		
+Evidence	Evidence.outcome	element only in 4.0.1	max *; Reference:EvidenceVariable		
+Evidence	Evidence.shortTitle	element only in 4.0.1	max 1; string		
+Evidence	Evidence.statistic	element only in 4.3.0		max *; BackboneElement	
+Evidence	Evidence.statistic.attributeEstimate	element only in 4.3.0		max *; BackboneElement	
+Evidence	Evidence.statistic.attributeEstimate.attributeEstimate	element only in 4.3.0		max *; contentReference #Evidence.statistic.attributeEstimate	
+Evidence	Evidence.statistic.attributeEstimate.description	element only in 4.3.0		max 1; string	
+Evidence	Evidence.statistic.attributeEstimate.extension	element only in 4.3.0		max *; Extension	
+Evidence	Evidence.statistic.attributeEstimate.id	element only in 4.3.0		max 1; http://hl7.org/fhirpath/System.String	
+Evidence	Evidence.statistic.attributeEstimate.level	element only in 4.3.0		max 1; decimal	
+Evidence	Evidence.statistic.attributeEstimate.modifierExtension	element only in 4.3.0		max *; Extension	
+Evidence	Evidence.statistic.attributeEstimate.note	element only in 4.3.0		max *; Annotation	
+Evidence	Evidence.statistic.attributeEstimate.quantity	element only in 4.3.0		max 1; Quantity	
+Evidence	Evidence.statistic.attributeEstimate.range	element only in 4.3.0		max 1; Range	
+Evidence	Evidence.statistic.attributeEstimate.type	element only in 4.3.0		max 1; CodeableConcept	
+Evidence	Evidence.statistic.category	element only in 4.3.0		max 1; CodeableConcept	
+Evidence	Evidence.statistic.description	element only in 4.3.0		max 1; string	
+Evidence	Evidence.statistic.extension	element only in 4.3.0		max *; Extension	
+Evidence	Evidence.statistic.id	element only in 4.3.0		max 1; http://hl7.org/fhirpath/System.String	
+Evidence	Evidence.statistic.modelCharacteristic	element only in 4.3.0		max *; BackboneElement	
+Evidence	Evidence.statistic.modelCharacteristic.attributeEstimate	element only in 4.3.0		max *; contentReference #Evidence.statistic.attributeEstimate	
+Evidence	Evidence.statistic.modelCharacteristic.code	element only in 4.3.0		max 1; CodeableConcept	
+Evidence	Evidence.statistic.modelCharacteristic.extension	element only in 4.3.0		max *; Extension	
+Evidence	Evidence.statistic.modelCharacteristic.id	element only in 4.3.0		max 1; http://hl7.org/fhirpath/System.String	
+Evidence	Evidence.statistic.modelCharacteristic.modifierExtension	element only in 4.3.0		max *; Extension	
+Evidence	Evidence.statistic.modelCharacteristic.value	element only in 4.3.0		max 1; Quantity	
+Evidence	Evidence.statistic.modelCharacteristic.variable	element only in 4.3.0		max *; BackboneElement	
+Evidence	Evidence.statistic.modelCharacteristic.variable.extension	element only in 4.3.0		max *; Extension	
+Evidence	Evidence.statistic.modelCharacteristic.variable.handling	element only in 4.3.0		max 1; code; required http://hl7.org/fhir/ValueSet/variable-handling	
+Evidence	Evidence.statistic.modelCharacteristic.variable.id	element only in 4.3.0		max 1; http://hl7.org/fhirpath/System.String	
+Evidence	Evidence.statistic.modelCharacteristic.variable.modifierExtension	element only in 4.3.0		max *; Extension	
+Evidence	Evidence.statistic.modelCharacteristic.variable.valueCategory	element only in 4.3.0		max *; CodeableConcept	
+Evidence	Evidence.statistic.modelCharacteristic.variable.valueQuantity	element only in 4.3.0		max *; Quantity	
+Evidence	Evidence.statistic.modelCharacteristic.variable.valueRange	element only in 4.3.0		max *; Range	
+Evidence	Evidence.statistic.modelCharacteristic.variable.variableDefinition	element only in 4.3.0		max 1; Reference:Group:EvidenceVariable	
+Evidence	Evidence.statistic.modifierExtension	element only in 4.3.0		max *; Extension	
+Evidence	Evidence.statistic.note	element only in 4.3.0		max *; Annotation	
+Evidence	Evidence.statistic.numberAffected	element only in 4.3.0		max 1; unsignedInt	
+Evidence	Evidence.statistic.numberOfEvents	element only in 4.3.0		max 1; unsignedInt	
+Evidence	Evidence.statistic.quantity	element only in 4.3.0		max 1; Quantity	
+Evidence	Evidence.statistic.sampleSize	element only in 4.3.0		max 1; BackboneElement	
+Evidence	Evidence.statistic.sampleSize.description	element only in 4.3.0		max 1; string	
+Evidence	Evidence.statistic.sampleSize.extension	element only in 4.3.0		max *; Extension	
+Evidence	Evidence.statistic.sampleSize.id	element only in 4.3.0		max 1; http://hl7.org/fhirpath/System.String	
+Evidence	Evidence.statistic.sampleSize.knownDataCount	element only in 4.3.0		max 1; unsignedInt	
+Evidence	Evidence.statistic.sampleSize.modifierExtension	element only in 4.3.0		max *; Extension	
+Evidence	Evidence.statistic.sampleSize.note	element only in 4.3.0		max *; Annotation	
+Evidence	Evidence.statistic.sampleSize.numberOfParticipants	element only in 4.3.0		max 1; unsignedInt	
+Evidence	Evidence.statistic.sampleSize.numberOfStudies	element only in 4.3.0		max 1; unsignedInt	
+Evidence	Evidence.statistic.statisticType	element only in 4.3.0		max 1; CodeableConcept	
+Evidence	Evidence.studyType	element only in 4.3.0		max 1; CodeableConcept	
+Evidence	Evidence.subtitle	element only in 4.0.1	max 1; string		
+Evidence	Evidence.synthesisType	element only in 4.3.0		max 1; CodeableConcept	
+Evidence	Evidence.topic	element only in 4.0.1	max *; CodeableConcept		
+Evidence	Evidence.variableDefinition	element only in 4.3.0		max *; BackboneElement	
+Evidence	Evidence.variableDefinition.description	element only in 4.3.0		max 1; markdown	
+Evidence	Evidence.variableDefinition.directnessMatch	element only in 4.3.0		max 1; CodeableConcept	
+Evidence	Evidence.variableDefinition.extension	element only in 4.3.0		max *; Extension	
+Evidence	Evidence.variableDefinition.id	element only in 4.3.0		max 1; http://hl7.org/fhirpath/System.String	
+Evidence	Evidence.variableDefinition.intended	element only in 4.3.0		max 1; Reference:Group:EvidenceVariable	
+Evidence	Evidence.variableDefinition.modifierExtension	element only in 4.3.0		max *; Extension	
+Evidence	Evidence.variableDefinition.note	element only in 4.3.0		max *; Annotation	
+Evidence	Evidence.variableDefinition.observed	element only in 4.3.0		max 1; Reference:Group:EvidenceVariable	
+Evidence	Evidence.variableDefinition.variableRole	element only in 4.3.0		max 1; CodeableConcept	
+EvidenceReport	EvidenceReport	type only in 4.3.0		present	
+EvidenceVariable	EvidenceVariable.actual	element only in 4.3.0		max 1; boolean	
+EvidenceVariable	EvidenceVariable.approvalDate	element only in 4.0.1	max 1; date		
+EvidenceVariable	EvidenceVariable.category	element only in 4.3.0		max *; BackboneElement	
+EvidenceVariable	EvidenceVariable.category.extension	element only in 4.3.0		max *; Extension	
+EvidenceVariable	EvidenceVariable.category.id	element only in 4.3.0		max 1; http://hl7.org/fhirpath/System.String	
+EvidenceVariable	EvidenceVariable.category.modifierExtension	element only in 4.3.0		max *; Extension	
+EvidenceVariable	EvidenceVariable.category.name	element only in 4.3.0		max 1; string	
+EvidenceVariable	EvidenceVariable.category.value[x]	element only in 4.3.0		max 1; CodeableConcept Quantity Range	
+EvidenceVariable	EvidenceVariable.characteristic.definition[x]	types	CodeableConcept DataRequirement Expression Reference:Group TriggerDefinition canonical:ActivityDefinition	CodeableConcept Expression Reference:Group:EvidenceVariable canonical:Resource	
+EvidenceVariable	EvidenceVariable.characteristic.device	element only in 4.3.0		max 1; Reference:Device:DeviceMetric	
+EvidenceVariable	EvidenceVariable.characteristic.method	element only in 4.3.0		max 1; CodeableConcept	
+EvidenceVariable	EvidenceVariable.characteristic.participantEffective[x]	element only in 4.0.1	max 1; Duration Period Timing dateTime		
+EvidenceVariable	EvidenceVariable.characteristic.timeFromStart	types	Duration	BackboneElement	
+EvidenceVariable	EvidenceVariable.characteristic.timeFromStart.description	element only in 4.3.0		max 1; string	
+EvidenceVariable	EvidenceVariable.characteristic.timeFromStart.extension	element only in 4.3.0		max *; Extension	
+EvidenceVariable	EvidenceVariable.characteristic.timeFromStart.id	element only in 4.3.0		max 1; http://hl7.org/fhirpath/System.String	
+EvidenceVariable	EvidenceVariable.characteristic.timeFromStart.modifierExtension	element only in 4.3.0		max *; Extension	
+EvidenceVariable	EvidenceVariable.characteristic.timeFromStart.note	element only in 4.3.0		max *; Annotation	
+EvidenceVariable	EvidenceVariable.characteristic.timeFromStart.quantity	element only in 4.3.0		max 1; Quantity	
+EvidenceVariable	EvidenceVariable.characteristic.timeFromStart.range	element only in 4.3.0		max 1; Range	
+EvidenceVariable	EvidenceVariable.characteristic.usageContext	element only in 4.0.1	max *; UsageContext		
+EvidenceVariable	EvidenceVariable.characteristicCombination	element only in 4.3.0		max 1; code; required http://hl7.org/fhir/ValueSet/characteristic-combination	
+EvidenceVariable	EvidenceVariable.copyright	element only in 4.0.1	max 1; markdown		
+EvidenceVariable	EvidenceVariable.effectivePeriod	element only in 4.0.1	max 1; Period		
+EvidenceVariable	EvidenceVariable.handling	element only in 4.3.0		max 1; code; required http://hl7.org/fhir/ValueSet/variable-handling	
+EvidenceVariable	EvidenceVariable.jurisdiction	element only in 4.0.1	max *; CodeableConcept		
+EvidenceVariable	EvidenceVariable.lastReviewDate	element only in 4.0.1	max 1; date		
+EvidenceVariable	EvidenceVariable.topic	element only in 4.0.1	max *; CodeableConcept		
+EvidenceVariable	EvidenceVariable.type	element only in 4.0.1	max 1; code; required http://hl7.org/fhir/ValueSet/variable-type		
+Extension	Extension.value[x]	types	Address Age Annotation Attachment CodeableConcept Coding ContactDetail ContactPoint Contributor Count DataRequirement Distance Dosage Duration Expression HumanName Identifier Meta Money ParameterDefinition Period Quantity Range Ratio Reference RelatedArtifact SampledData Signature Timing TriggerDefinition UsageContext base64Binary boolean canonical code date dateTime decimal id instant integer markdown oid positiveInt string time unsignedInt uri url uuid	Address Age Annotation Attachment CodeableConcept CodeableReference Coding ContactDetail ContactPoint Contributor Count DataRequirement Distance Dosage Duration Expression HumanName Identifier Money ParameterDefinition Period Quantity Range Ratio RatioRange Reference RelatedArtifact SampledData Signature Timing TriggerDefinition UsageContext base64Binary boolean canonical code date dateTime decimal id instant integer markdown oid positiveInt string time unsignedInt uri url uuid	yes
+Group	Group.member.entity	types	Reference:Patient:Practitioner:PractitionerRole:Device:Medication:Substance:Group	Reference:Patient:RelatedPerson:Practitioner:PractitionerRole:Device:Medication:Substance:Group	yes
+Ingredient	Ingredient	type only in 4.3.0		present	
+ManufacturedItemDefinition	ManufacturedItemDefinition	type only in 4.3.0		present	
+MedicinalProduct	MedicinalProduct	type only in 4.0.1	present		
+MedicinalProductAuthorization	MedicinalProductAuthorization	type only in 4.0.1	present		
+MedicinalProductContraindication	MedicinalProductContraindication	type only in 4.0.1	present		
+MedicinalProductDefinition	MedicinalProductDefinition	type only in 4.3.0		present	
+MedicinalProductIndication	MedicinalProductIndication	type only in 4.0.1	present		
+MedicinalProductIngredient	MedicinalProductIngredient	type only in 4.0.1	present		
+MedicinalProductInteraction	MedicinalProductInteraction	type only in 4.0.1	present		
+MedicinalProductManufactured	MedicinalProductManufactured	type only in 4.0.1	present		
+MedicinalProductPackaged	MedicinalProductPackaged	type only in 4.0.1	present		
+MedicinalProductPharmaceutical	MedicinalProductPharmaceutical	type only in 4.0.1	present		
+MedicinalProductUndesirableEffect	MedicinalProductUndesirableEffect	type only in 4.0.1	present		
+NutritionProduct	NutritionProduct	type only in 4.3.0		present	
+Observation	Observation.subject	types	Reference:Patient:Group:Device:Location	Reference:Patient:Group:Device:Location:Organization:Procedure:Practitioner:Medication:Substance	yes
+PackagedProductDefinition	PackagedProductDefinition	type only in 4.3.0		present	
+PlanDefinition	PlanDefinition.action.subject[x]	types	CodeableConcept Reference:Group	CodeableConcept Reference:Group canonical	
+PlanDefinition	PlanDefinition.subject[x]	types	CodeableConcept Reference:Group	CodeableConcept Reference:Group canonical:MedicinalProductDefinition:SubstanceDefinition:AdministrableProductDefinition:ManufacturedItemDefinition:PackagedProductDefinition	
+RatioRange	RatioRange	type only in 4.3.0		present	
+RegulatedAuthorization	RegulatedAuthorization	type only in 4.3.0		present	
+RiskEvidenceSynthesis	RiskEvidenceSynthesis	type only in 4.0.1	present		
+SubscriptionStatus	SubscriptionStatus	type only in 4.3.0		present	
+SubscriptionTopic	SubscriptionTopic	type only in 4.3.0		present	
+SubstanceAmount	SubstanceAmount	type only in 4.0.1	present		
+SubstanceDefinition	SubstanceDefinition	type only in 4.3.0		present	
+SubstanceNucleicAcid	SubstanceNucleicAcid	type only in 4.0.1	present		
+SubstancePolymer	SubstancePolymer	type only in 4.0.1	present		
+SubstanceProtein	SubstanceProtein	type only in 4.0.1	present		
+SubstanceReferenceInformation	SubstanceReferenceInformation	type only in 4.0.1	present		
+SubstanceSourceMaterial	SubstanceSourceMaterial	type only in 4.0.1	present		
+SubstanceSpecification	SubstanceSpecification	type only in 4.0.1	present		

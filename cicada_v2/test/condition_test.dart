@@ -46,10 +46,14 @@ void main() {
       // 2026-12-23 by reading the CSV files directly with Python's csv module
       // (independent of the generator); tool/list_conditions.dart, which
       // reads the generated data, gives the same numbers.
+      // Cell errata that fill an empty condition cell (column 6) add rows
+      // with a condition the CSV count does not have.
+      final filled = cellErrata.where((e) => e.column == 6 && e.from.isEmpty);
+      expect(filled.length, 2); // OBX[Observation-Component] OBX-23, OBX-24
       expect(cells.length, 139);
       expect(
         _allConditions().where((r) => r.$3.antlr != null).length,
-        256,
+        256 + filled.length,
       );
     });
 
@@ -68,11 +72,17 @@ void main() {
     test('every erratum is needed and still matches a cell', () {
       for (final e in conditionErrata.entries) {
         expect(cells, contains(e.key), reason: 'stale erratum ${e.key}');
-        expect(
-          () => parseCondition(e.key),
-          throwsA(isA<ConditionSyntaxError>()),
-          reason: 'erratum not needed: ${e.key}',
-        );
+        if (conditionErrataOfMeaning.contains(e.key)) {
+          // Parses as written; corrected for meaning, so the two differ.
+          expect(() => parseCondition(e.key), returnsNormally);
+          expect(e.value, isNot(e.key));
+        } else {
+          expect(
+            () => parseCondition(e.key),
+            throwsA(isA<ConditionSyntaxError>()),
+            reason: 'erratum not needed: ${e.key}',
+          );
+        }
         expect(() => parseCondition(e.value), returnsNormally);
       }
     });

@@ -111,7 +111,7 @@ from fhirant.
     included).
 - The engine is not changed.
 
-OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/crosswalk/oe_answers/v2-condition-codes-2026-12-22.md`. The pregnancy-date conflict (R4) and the HL7 narrative options go in the next batched question.
+OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/crosswalk/oe_answers/v2-condition-codes-2026-12-22.md`. The pregnancy-date conflict (R4) and the HL7 narrative options are in OE-V2-MAPPING-QUESTION.txt (2026-12-24).
 
 ## How it is proved
 
@@ -139,6 +139,16 @@ OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/c
 1a. Generator, the VXU chain's maps as data, the condition parser, table 0396, and the
    check against HL7's ConceptMaps.
 1b. The interpreter: VXU text to a FHIR Bundle, with the narrative options review file.
+   Built 2026-12-24 (cicada_v2/lib/src/interpreter/). Proofs: the CDC guide's Appendix B VXU
+   (test/fixtures/cdc_ig_1_5) converts to 29 resources and its assertions are in
+   test/interpreter_test.dart; Microsoft FHIR-Converter's four VXU samples are compared both ways
+   (tool/run_msconv_comparison.sh), 399 differences, each with a class and reason in
+   review/msconv_differences.tsv. HL7 map defects reported, not corrected:
+   review/source_defects.tsv; corrected ones in lib/src/maps/errata.dart. Narrative options:
+   review/narrative_options.tsv (76 cells, 75 options). FHIR 4.0.1 against R4B:
+   review/r4b_differences.tsv (158 differences, 3 in types the chain writes, none affecting what
+   is written). The open choices and all 75 narrative options are in OE-V2-MAPPING-QUESTION.txt
+   (repo root) for OpenEvidence.
 2. Outbound ACK, RSP Z42, RSP Z33.
 3. Read CDC's WSDL; SOAP, the memory store, VXU and QBP handling; proofs 1 and 4.
 4. Proof 2 with AIRA's connector, then the AIRA request.
