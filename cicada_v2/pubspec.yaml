@@ -1,0 +1,16 @@
+name: cicada_v2
+description: >-
+  HL7 version 2 immunization messages for the cicada forecaster. Reads VXU and QBP, answers
+  with ACK and RSP. Mapping data generated from HL7 Version 2 to FHIR 1.0.0.
+publish_to: none
+
+environment:
+  sdk: ^3.7.0
+
+dependencies:
+  meta: ^1.16.0
+
+dev_dependencies:
+  csv: ^6.0.0
+  test: ^1.29.0
+  very_good_analysis: ^10.1.0
