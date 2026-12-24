@@ -142,7 +142,7 @@ OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/c
    Built 2026-12-24 (cicada_v2/lib/src/interpreter/). Proofs: the CDC guide's Appendix B VXU
    (test/fixtures/cdc_ig_1_5) converts to 29 resources and its assertions are in
    test/interpreter_test.dart; Microsoft FHIR-Converter's four VXU samples are compared both ways
-   (tool/run_msconv_comparison.sh), 399 differences, each with a class and reason in
+   (tool/run_msconv_comparison.sh), 401 differences, each with a class and reason in
    review/msconv_differences.tsv. HL7 map defects reported, not corrected:
    review/source_defects.tsv; corrected ones in lib/src/maps/errata.dart. Narrative options:
    review/narrative_options.tsv (76 cells, 75 options). FHIR 4.0.1 against R4B:

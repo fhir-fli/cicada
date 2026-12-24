@@ -1,6 +1,12 @@
 // The interpreter on the CDC guide's example VXU and on small messages, each
 // assertion taken from the guide, HL7 Version 2 to FHIR 1.0.0 or FHIR R4,
-// never from what the code happens to write.
+// never from what the code happens to write. Five assert our own proposals,
+// which await OpenEvidence (OE-V2-MAPPING-QUESTION.txt at the repo root):
+// XPN.11 empty gives order G, a cellular phone's use mobile, Narrative status
+// additional, RXA-6 999 gives no doseQuantity, RXA-9 sets primarySource.
+// The tests walk decoded Bundle JSON, whose values are dynamic.
+// ignore_for_file: avoid_dynamic_calls
+
 import 'dart:io';
 
 import 'package:cicada_v2/src/interpreter/interpreter.dart';
@@ -220,7 +226,7 @@ void main() {
         // \T\ is the version 2 escape for the subcomponent separator &.
         _vxu(
           extra:
-              r'PV1|1|O'
+              'PV1|1|O'
               '\r'
               r'PV2||||||||||||Check <up> \T\ go',
         ),
@@ -324,6 +330,68 @@ void main() {
           if ((o['identifier'] as List?)?.first['value'] == 'B') o,
       ];
       expect(named, hasLength(1));
+    });
+
+    test('a decimal FHIR cannot hold is refused, not written', () {
+      // FHIR R4 decimal pattern (read 2026-12-24 from
+      // StructureDefinition-decimal.json, 4.0.1) allows no NaN.
+      final r = _convert(
+        _vxu(rxa: 'RXA|0|1|20200101||08^HepB^CVX|NaN|mL^^UCUM||00^New^NIP001'),
+      );
+      expect(_all(r, 'Immunization').single['doseQuantity']?['value'], isNull);
+      expect(_issues(r), contains(contains('"NaN" is not a number')));
+    });
+
+    test('a code with no system and no text is kept as text', () {
+      // "We strongly encourage the retention of the original v2 value"
+      // (implementation_considerations.md, read 2026-12-24).
+      final r = _convert(
+        _vxu(extra: 'NK1|1|Doe^Sam|MTH^Mother^HL70063${'|' * 17}ara'),
+      );
+      expect(_all(r, 'RelatedPerson').single['communication'], [
+        {
+          'language': {'text': 'ara'},
+        },
+      ]);
+    });
+
+    test('a building is part of the facility', () {
+      // PL[Location]'s comment row: "Bed to Room to Floor to Point of Core
+      // to Building to Facility" (map file, commit 873b331b).
+      final r = _convert(_vxu(extra: 'PV1|1|I|W^1^A^Fac^^^Bld^3'));
+      String urlOf(String v) =>
+          ((r.bundle['entry']! as List).singleWhere(
+                    (e) =>
+                        ((e as Map)['resource']['identifier'] as List?)
+                            ?.first['value'] ==
+                        v,
+                  )
+                  as Map)['fullUrl']
+              as String;
+      expect(_byId(r, urlOf('Bld'))['partOf'], {'reference': urlOf('Fac')});
+    });
+
+    test('PV1-11 classification is coded in its own code system', () {
+      // subject-locationClassification binds a value set whose code system
+      // http://hl7.org/fhir/subject-locationClassification holds "temporary"
+      // (read 2026-12-24 from hl7.fhir.uv.extensions.r4 5.4.1).
+      final r = _convert(_vxu(extra: 'PV1|1|I|||||||||T1'));
+      final loc = (_all(r, 'Encounter').single['location'] as List).single;
+      expect(
+        loc['extension'][0]['valueCodeableConcept']['coding'][0],
+        {
+          'code': 'temporary',
+          'system': 'http://hl7.org/fhir/subject-locationClassification',
+        },
+      );
+    });
+
+    test('PV1-42 pending location is reserved', () {
+      // HL7's PV1[Encounter] PV1-42 rows: the location, status "reserved".
+      final r = _convert(_vxu(extra: 'PV1|1|I${'|' * 40}R1'));
+      final loc = (_all(r, 'Encounter').single['location'] as List).single;
+      expect(loc['status'], 'reserved');
+      expect(loc['location']['reference'], isA<String>());
     });
   });
 }

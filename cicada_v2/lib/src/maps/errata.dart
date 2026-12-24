@@ -74,8 +74,9 @@ const Map<String, String> fhirPathDisagreements = {
 /// column, and the 0-based column it is read from. PatientClass[EncounterClass]
 /// (HL7 master 2026-12-24 too) puts all 16 displays ("pre-admission",
 /// "inpatient encounter") in the unnamed column after the FHIR Code and
-/// leaves Display empty in every row; every other vocabulary map with that
-/// column uses it for nothing or for notes. The generator stops if Display
+/// leaves Display empty in every row; the other vocabulary maps with that
+/// column use it for nothing, for notes, or (DiagnosisType) for displays that
+/// repeat the Display column. The generator stops if Display
 /// holds anything in such a file.
 const Map<String, int> vocabDisplayColumnErrata = {
   'PatientClass[EncounterClass]': 7,
@@ -118,10 +119,31 @@ class CellErratum {
 /// stops if an entry matches no cell.
 const List<CellErratum> cellErrata = [
   // PV1[Encounter], PV1-42 Pending Location: the assignment "reserved" sits
-  // on the location row and the status row has none, so the status row
+  // on the location row and the status row has none in its assignment
+  // column (only "reserved" in its Comments column), so the status row
   // writes the PL itself into Encounter.location.status. PV1-3, PV1-6 and
   // PV1-11 put their status assignment on the status row. Moved there; still
   // as HL7 wrote it on master 2026-12-24.
+  // PV1[Encounter], PV1-11 Temporary Location: the classification coding's
+  // system is `" http://hl7.org/fhir/ValueSet/subject-location"`, with a
+  // leading space (R4 uri allows no whitespace, StructureDefinition-uri.json
+  // 4.0.1) and a ValueSet address. The extension it codes,
+  // subject-locationClassification, binds the value set
+  // http://hl7.org/fhir/ValueSet/subject-locationClassification, whose code
+  // system http://hl7.org/fhir/subject-locationClassification holds
+  // "temporary" (read 2026-12-24 from hl7.fhir.uv.extensions.r4 5.4.1).
+  // Still on HL7 master 2026-12-24.
+  CellErratum(
+    'PV1[Encounter]',
+    '" http://hl7.org/fhir/ValueSet/subject-location"',
+    '"http://hl7.org/fhir/subject-locationClassification"',
+  ),
+  // The same cell twice in PV1[Basic-EncounterHistory] (PV1-11, PV1-43).
+  CellErratum(
+    'PV1[Basic-EncounterHistory]',
+    '" http://hl7.org/fhir/ValueSet/subject-location"',
+    '"http://hl7.org/fhir/subject-locationClassification"',
+  ),
   CellErratum(
     'PV1[Encounter]',
     '"reserved"',
@@ -207,10 +229,18 @@ const List<CellErratum> cellErrata = [
     row: 'FN.5',
   ),
   // PL[Location], PL.7 Building: `[5].partOf.reference(Location[5])` makes
-  // the building's Location part of itself, which has no meaning; the map
-  // names no other target for it, so no partOf is written. Still on HL7
-  // master 2026-12-24.
-  CellErratum('PL[Location]', '[5].partOf.reference(Location[5])', ''),
+  // the building's Location part of itself, which has no meaning. The
+  // map's own comment row gives the next level: "From most granular to
+  // least, the default sequence would be Bed to Room to Floor to Point of
+  // Core [sic] to Building to Facility", and the facility is Location[6]
+  // (PL.4). Still on HL7 master 2026-12-24. Point of care's own row,
+  // `[4].partOf.reference(Location[6])`, skips the building; it is a
+  // coherent row and stays as written (review/source_defects.tsv).
+  CellErratum(
+    'PL[Location]',
+    '[5].partOf.reference(Location[5])',
+    '[5].partOf.reference(Location[6])',
+  ),
   // Extension and Coding have no `uri` element; each of these rows assigns
   // a URL (an extension's canonical, or http://snomed.info/sct for a
   // coding), which is what `url` and `system` hold. XAD[Address] XAD.7

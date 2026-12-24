@@ -29,9 +29,11 @@ A4. A phone number whose equipment type (XTN-3) is CP, cellular phone -> Contact
     "phone" and ContactPoint.use "mobile", unless the message gives a use of its own (XTN-2, or
     the field's own default: home for PID-13, work for PID-14), which wins. HL7's mapping table
     puts "mobile" for CP, but "mobile" is a FHIR use code, not a system code.
-A5. MSH-7 message date/time sent without seconds (for example 201201130000-0500): FHIR instant
-    (Bundle.timestamp, Provenance.recorded) needs seconds. Proposal: write nothing and report it,
-    rather than add ":00". Is adding zero seconds acceptable instead, since the minute is exact?
+A5. MSH-7 message date/time sent without seconds (for example 201201130000-0500). For FHIR
+    dateTime, missing seconds are written as :00, since R4 says seconds "may be zero-filled". FHIR
+    instant (Bundle.timestamp, Provenance.recorded) is "known at least to the second" and has no
+    such sentence, so the proposal writes nothing there and reports it. Is zero-filling an instant
+    acceptable instead, since the minute is exact?
 A6. ORC-1 Order Control RE ("observations to follow"), which every CDC VXU sends. HL7's table for
     ServiceRequest.status gives no status for RE, and status is required. Proposal: write no
     ServiceRequest status and report it. Would "completed" be correct for an order whose dose is
@@ -42,14 +44,13 @@ A7. A code sent with a coding system that has no known FHIR address (for example
     uri is known for the code system". The VIS document type is then known only by its name.
     Should the bar code be kept some other way (for example as an identifier)?
 A8. A code sent with no coding system at all (for example OBX-3 "29769-7" with no "LN"): text
-    only, the same rule. Should a code that is plainly LOINC by its form be given the LOINC system?
-A9. PID-19 Social Security Number: HL7's mapping assigns both identifier type SS and SB to the
-    same identifier. Proposal: SS (social security number) only.
-A10. The same resource reached twice in one message (the sending facility named in MSH-4 and as
+    only, the same rule. When the value carries no text either, the code itself is kept as the
+    text (for example a contact's language sent as "ara" alone). Should a code that is plainly LOINC by its form be given the LOINC system?
+A9. The same resource reached twice in one message (the sending facility named in MSH-4 and as
     the administering facility, or the same ordering clinician on two orders): written once when
     every element is identical, never merged otherwise. HL7's guide asks implementers to be
     certain it is the same person before merging.
-A11. Pregnancy reported in a VXU as a contraindication/precaution entry (OBX-3 30945-0, OBX-5
+A10. Pregnancy reported in a VXU as a contraindication/precaution entry (OBX-3 30945-0, OBX-5
     SNOMED 77386006 "patient currently pregnant") with an observation date but no gestational
     age. Two earlier rulings conflict. One: any pregnancy record ends no later than
     42 weeks after its date. Two: 42 weeks from a report date can run about 9 months past delivery

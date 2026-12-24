@@ -904,9 +904,10 @@ class _Run {
 
   /// PL[Location]'s comment (read 2026-12-24 from the map file at commit
   /// 873b331b): the referencing resource "must reference the most granular
-  /// Location available in PL", and each Location's partOf references "the
-  /// next less granular Location". The map's own partOf rows give that
-  /// order (`[1].partOf.reference(Location[2])`: bed, then room). A level
+  /// Location availabile [sic] in PL", and each Location's partOf
+  /// references "the next less granular Location". The map's own partOf
+  /// rows give that order (`[1].partOf.reference(Location[2])`: bed, then
+  /// room). A level
   /// the message leaves out stands in for the next one present, so a
   /// reference to it reaches that one.
   void _standIns(FieldMap map, Map<int, FResource> family) {
@@ -1463,6 +1464,8 @@ class _Run {
         >[]; // system, code, display, version
     final kept = <(String?, String?, String?, String?)>[];
     final textOnly = <String?>[];
+    // Codes with neither a system nor text of their own.
+    final bare = <String>[];
     final triplets =
         triplet
             ? const [(1, 2, 3, 7), (4, 5, 6, 8), (10, 11, 12, 13)]
@@ -1523,15 +1526,24 @@ class _Run {
         // to convey its text in CodeableConcept.text
         // (implementation_considerations.md, read 2026-12-24). A code with
         // no system is not a coding a receiver can read.
+        // With no text either, the code itself becomes the text when the
+        // value has no other: "We strongly encourage the retention of the
+        // original v2 value" (implementation_considerations.md, read
+        // 2026-12-24).
         if (triplet && uri == null) {
+          final text = value.component(9).text ?? display;
           note(
             where,
             system == null
-                ? '"$code" has no coding system; its text only is kept'
+                ? '"$code" has no coding system'
                 : 'no FHIR system known for coding system "$system"; '
-                    'the text of "$code" only is kept',
+                    '"$code" is not coded',
           );
-          textOnly.add(value.component(9).text ?? display);
+          if (text == null) {
+            bare.add(code);
+          } else {
+            textOnly.add(text);
+          }
           continue;
         }
         kept.add((uri, code, display, version));
@@ -1567,17 +1579,25 @@ class _Run {
           set('code', code);
           set('display', display);
         }
-        if (type == 'CodeableConcept' && (all.isEmpty || textOnly.isNotEmpty)) {
+        if (type == 'CodeableConcept' &&
+            (all.isEmpty || textOnly.isNotEmpty || bare.isNotEmpty)) {
           // A triplet with text and no code: CodeableConcept.text (Edge
-          // Cases, same page); and the text of a code kept as text only.
+          // Cases, same page); the text of a code kept as text only; and,
+          // when the value has no text at all, the bare code itself.
           final text =
               triplet
                   ? (value.component(9).text ??
                       textOnly.whereType<String>().firstOrNull ??
-                      value.component(2).text)
+                      value.component(2).text ??
+                      bare.firstOrNull)
                   : null;
           if (text != null) {
-            entryFor(node, 'text', 0, repeats: false).value ??= text;
+            final e = entryFor(node, 'text', 0, repeats: false)..value ??= text;
+            for (final code in bare) {
+              if (code != e.value) {
+                note(where, '"$code" is dropped: no coding system, no text');
+              }
+            }
           }
         }
       case 'code' || 'boolean' || 'string' || 'uri':

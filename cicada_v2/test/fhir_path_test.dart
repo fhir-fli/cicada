@@ -29,9 +29,9 @@ void main() {
         failures.add('${e.value}: $x');
       }
     }
-    // 574 distinct attribute cells and 27 primary target cells, none both
+    // 575 distinct attribute cells and 27 primary target cells, none both
     // (review/cell_syntax.tsv, written by tool/list_cell_syntax.dart).
-    expect(cells.length, 574 + 27);
+    expect(cells.length, 575 + 27);
     expect(failures, isEmpty, reason: failures.join('\n'));
   });
 

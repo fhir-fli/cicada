@@ -1,5 +1,4 @@
 column	shape	cell	where
-assignment	"x"	" http://hl7.org/fhir/ValueSet/subject-location"	3: PV1[Basic-EncounterHistory] PV1-11; PV1[Basic-EncounterHistory] PV1-43; PV1[Encounter] PV1-11
 assignment	"x"	"75320-2"	1: PD1[Observation-LivingWill] (sort 0)
 assignment	"x"	"ADM"	1: PV1[Encounter] PV1-17
 assignment	"x"	"AP"	1: RXA[Immunization] RXA-10
@@ -87,6 +86,7 @@ assignment	"x"	"http://hl7.org/fhir/StructureDefinition/servicerequest-order-cal
 assignment	"x"	"http://hl7.org/fhir/StructureDefinition/subject-locationClassification"	3: PV1[Basic-EncounterHistory] PV1-11; PV1[Basic-EncounterHistory] PV1-43; PV1[Encounter] PV1-11
 assignment	"x"	"http://hl7.org/fhir/fhir-types"	1: PV1[Basic-EncounterHistory] (sort 0)
 assignment	"x"	"http://hl7.org/fhir/sid/us-ssn"	2: NK1[RelatedPerson] NK1-37; PID[Patient] PID-19
+assignment	"x"	"http://hl7.org/fhir/subject-locationClassification"	3: PV1[Basic-EncounterHistory] PV1-11; PV1[Basic-EncounterHistory] PV1-43; PV1[Encounter] PV1-11
 assignment	"x"	"http://hl7.org/fhir/uv/v2mappings/CodeSystem/provenance-activity-type-v2-to-fhir"	1: MSH[Provenance-Transformation] MSH
 assignment	"x"	"http://loinc.org"	1: PD1[Observation-LivingWill] (sort 0)
 assignment	"x"	"http://terminology.hl7.org/CodeSystem/data-absent-reason"	2: OBX[Observation-Component] OBX-11; OBX[Observation] OBX-11
@@ -96,6 +96,7 @@ assignment	"x"	"http://terminology.hl7.org/CodeSystem/provenance-participant-typ
 assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0003"	1: MSG[Coding] MSG.2
 assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0085"	2: OBX[Observation-Component] OBX-11; OBX[Observation] OBX-11
 assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0103"	1: PT[Meta] PT.1
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0119"	1: ORC[ServiceRequest] ORC-1
 assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0190"	1: XAD[Address] XAD.7
 assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0203"	15: ORC[Immunization] ORC-2; ORC[Immunization] ORC-3; ORC[ServiceRequest] ORC-2
 assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0207"	1: PT[Meta] PT.2
@@ -103,9 +104,8 @@ assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0301"	1: ID[CodeableCon
 assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0443"	2: ORC[Immunization] ORC-12; RXA[Immunization] RXA-10
 assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0912"	2: OBX[Observation-Component] OBX-25; OBX[Observation] OBX-25
 assignment	"x"	"http://terminology.hl7.org/CodeSystem/v3-DataOperation"	1: PID[Provenance-Patient] PID
-assignment	"x"	"http://terminology.hl7.org/CodeSystem/v3-ParticipationType"	7: PV1[Encounter] PV1-7; PV1[Encounter] PV1-8; PV1[Encounter] PV1-8
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/v3-ParticipationType"	6: PV1[Encounter] PV1-7; PV1[Encounter] PV1-8; PV1[Encounter] PV1-9
 assignment	"x"	"http://terminology.hl7.org/CodeSystem/v3-RoleCode"	1: CX[RelatedPerson-Mother] (sort 0)
-assignment	"x"	"http://terminology.hl7.org/ValueSet/v2-0119"	1: ORC[ServiceRequest] ORC-1
 assignment	"x"	"http://unitsofmeasure.org/"	1: NM[Quantity-LengthOfStay] NM.1
 assignment	"x"	"https://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.valueAttachment"	4: OBX[Observation-Component] OBX-5; OBX[Observation-Component] OBX-5; OBX[Observation] OBX-5
 assignment	"x"	"https://hl7.org/fhir/StructureDefinition/alternate-codes"	2: ED[Attachment] ED.2; ED[DocumentReference] ED.2
@@ -200,7 +200,7 @@ attribute	[x].x.x(x[x])	[1].partOf.reference(Location[2])	1: PL[Location] PL.3
 attribute	[x].x.x(x[x])	[2].partOf.reference(Location[3])	1: PL[Location] PL.2
 attribute	[x].x.x(x[x])	[3].partOf.reference(Location[4])	1: PL[Location] PL.8
 attribute	[x].x.x(x[x])	[4].partOf.reference(Location[6])	1: PL[Location] PL.1
-attribute	[x].x.x(x[x])	[5].partOf.reference(Location[5])	1: PL[Location] PL.7
+attribute	[x].x.x(x[x])	[5].partOf.reference(Location[6])	1: PL[Location] PL.7
 attribute	[x].x.x.x	[1].physicalType.coding.code	1: PL[Location] PL.3
 attribute	[x].x.x.x	[1].physicalType.coding.system	1: PL[Location] PL.3
 attribute	[x].x.x.x	[2].physicalType.coding.code	1: PL[Location] PL.2
@@ -475,8 +475,10 @@ attribute	x.x[x].x	family.extension[1].url	1: FN[HumanName] FN.2
 attribute	x.x[x].x	family.extension[1].valueString	1: FN[HumanName] FN.2
 attribute	x.x[x].x	family.extension[2].url	1: FN[HumanName] FN.3
 attribute	x.x[x].x	family.extension[2].valueString	1: FN[HumanName] FN.3
-attribute	x.x[x].x	family.extension[3].url	2: FN[HumanName] FN.4; FN[HumanName] FN.5
-attribute	x.x[x].x	family.extension[3].valueString	2: FN[HumanName] FN.4; FN[HumanName] FN.5
+attribute	x.x[x].x	family.extension[3].url	1: FN[HumanName] FN.4
+attribute	x.x[x].x	family.extension[3].valueString	1: FN[HumanName] FN.4
+attribute	x.x[x].x	family.extension[4].url	1: FN[HumanName] FN.5
+attribute	x.x[x].x	family.extension[4].valueString	1: FN[HumanName] FN.5
 attribute	x.x[x].x	identifier.extension[1].url	1: CX[RelatedPerson-Mother] CX.2
 attribute	x.x[x].x	identifier.extension[1].valueString	1: CX[RelatedPerson-Mother] CX.2
 attribute	x.x[x].x	identifier.extension[2].url	1: CX[RelatedPerson-Mother] CX.3
@@ -534,8 +536,8 @@ attribute	x[x](x.x)	location[1](Location.address)	1: RXA[Immunization] RXA-28
 attribute	x[x](x.x)	performer[2](Organization.address)	2: OBX[Observation-Component] OBX-24; OBX[Observation] OBX-24
 attribute	x[x](x.x.x.x)	performer[1](PractitionerRole.code.coding.code)	2: OBX[Observation-Component] OBX-16; OBX[Observation] OBX-16
 attribute	x[x](x.x.x.x)	performer[1](PractitionerRole.code.coding.system)	2: OBX[Observation-Component] OBX-16; OBX[Observation] OBX-16
+attribute	x[x](x.x.x.x)	performer[2](PractitionerRole.code.coding.code)	1: OBX[Observation-Component] OBX-25
 attribute	x[x](x.x.x.x)	performer[2](PractitionerRole.code.coding.system)	1: OBX[Observation-Component] OBX-25
-attribute	x[x](x.x.x.x)	performer[2](PractitionerRole.code.coding.value)	1: OBX[Observation-Component] OBX-25
 attribute	x[x](x[x].x(x))	performer[2](PractitionerRole[1].organization(Organization))	1: OBX[Observation] OBX-23
 attribute	x[x](x[x].x(x.x))	performer[2](PractitionerRole[1].organization(Organization.address))	1: OBX[Observation] OBX-24
 attribute	x[x](x[x].x)	performer[2](PractitionerRole[1].practitioner)	1: OBX[Observation] OBX-25
@@ -567,8 +569,7 @@ attribute	x[x].x	destination[1].endpoint	1: MSH[MessageHeader] MSH-5
 attribute	x[x].x	destination[1].name	1: MSH[MessageHeader] MSH-5
 attribute	x[x].x	entity[1].role	2: MSH[Provenance-Source] MSH; MSH[Provenance-Transformation] MSH
 attribute	x[x].x	entity[2].role	1: MSH[Provenance-Source] MSH-3
-attribute	x[x].x	extension[1].uri	2: OBX[Observation-Component] OBX-33; OBX[Observation] OBX-33
-attribute	x[x].x	extension[1].url	17: OBX[Observation-Component] OBX-19; OBX[Observation] OBX-5; OBX[Observation] OBX-5
+attribute	x[x].x	extension[1].url	19: OBX[Observation-Component] OBX-19; OBX[Observation-Component] OBX-33; OBX[Observation] OBX-5
 attribute	x[x].x	extension[1].valueAttachment	2: OBX[Observation] OBX-5; OBX[Observation] OBX-5
 attribute	x[x].x	extension[1].valueCode	1: XAD[Address] XAD.7
 attribute	x[x].x	extension[1].valueCodeableConcept	3: PD1[Patient] PD1-6; PV1[Patient] PV1-16; ED[Attachment] ED.2
@@ -576,8 +577,8 @@ attribute	x[x].x	extension[1].valueCoding	1: PV2[Encounter] PV2-38
 attribute	x[x].x	extension[1].valueDateTime	2: OBX[Observation-Component] OBX-19; PV2[Encounter] PV2-8
 attribute	x[x].x	extension[1].valueReference	1: PV1[Basic-EncounterHistory] PV1-43
 attribute	x[x].x	extension[1].valueString	6: PID[Patient] PID-6; CX[Identifier] CX.2; SN[Quantity] (sort 0)
-attribute	x[x].x	extension[2].uri	6: OBX[Observation-Component] OBX-10; OBX[Observation-Component] OBX-33; OBX[Observation] OBX-10
-attribute	x[x].x	extension[2].url	10: OBX[Observation-Component] OBX-30; OBX[Observation] OBX-19; OBX[Observation] OBX-30
+attribute	x[x].x	extension[2].uri	1: XAD[Address] XAD.7
+attribute	x[x].x	extension[2].url	15: OBX[Observation-Component] OBX-10; OBX[Observation-Component] OBX-30; OBX[Observation-Component] OBX-33
 attribute	x[x].x	extension[2].valueCodeableConcept	3: OBX[Observation-Component] OBX-10; OBX[Observation] OBX-10; PID[Patient] PID-17
 attribute	x[x].x	extension[2].valueDateTime	2: OBX[Observation] OBX-19; PV2[Encounter] PV2-9
 attribute	x[x].x	extension[2].valueString	3: PD1[Patient] PD1-14; CX[Identifier] CX.3; XTN[ContactPoint] XTN.6
@@ -704,7 +705,7 @@ attribute	x[x].x[x].x	extension[1].extension[1].url	1: ORC[ServiceRequest] ORC-1
 attribute	x[x].x[x].x	extension[1].valueExtension[1].url	1: PV1[Basic-EncounterHistory] PV1-43
 attribute	x[x].x[x].x	extension[1].valueExtension[1].valueCode	1: PV1[Basic-EncounterHistory] PV1-43
 attribute	x[x].x[x].x	extension[2].extension[1].url	1: ORC[ServiceRequest] ORC-9
-attribute	x[x].x[x].x	extension[2].extension[1].valuedateTime	1: ORC[ServiceRequest] ORC-9
+attribute	x[x].x[x].x	extension[2].extension[1].valueDateTime	1: ORC[ServiceRequest] ORC-9
 attribute	x[x].x[x].x	extension[2].valueExtension[1].url	1: PV1[Basic-EncounterHistory] PV1-43
 attribute	x[x].x[x].x	extension[4].extension[1].url	1: PID[Patient] PID-26
 attribute	x[x].x[x].x	extension[4].extension[1].valueCodeableConcept	1: PID[Patient] PID-26

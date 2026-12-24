@@ -39,10 +39,19 @@ Converted toFhirPrimitive(String text, String type) {
     case 'time':
       return _time(text);
     case 'decimal':
-      final n = num.tryParse(text.trim());
-      return n == null
-          ? Converted.none('"$text" is not a number')
-          : Converted(n);
+      // FHIR R4 decimal's pattern (read 2026-12-24 from
+      // StructureDefinition-decimal.json, 4.0.1): no NaN, no Infinity, which
+      // num.tryParse would accept and JSON cannot carry.
+      final t = text.trim();
+      final n = _decimal.hasMatch(t) ? num.tryParse(t) : null;
+      if (n == null) return Converted.none('"$text" is not a number');
+      // A JSON number cannot keep trailing zeros ("0.50" is written 0.5).
+      return Converted(
+        n,
+        t.contains('.') && t.endsWith('0')
+            ? 'the trailing zeros of "$text" are not kept'
+            : null,
+      );
     case 'integer':
     case 'positiveInt':
     case 'unsignedInt':
@@ -114,6 +123,16 @@ Converted _time(String text) {
   );
 }
 
+final RegExp _decimal = RegExp(
+  r'^-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?$',
+);
+
+/// Seconds a version 2 time leaves out are zero-filled. FHIR R4 dateTime
+/// (read 2026-12-24 from StructureDefinition-dateTime.json, 4.0.1):
+/// "Seconds must be provided due to schema type constraints but may be
+/// zero-filled and may be ignored." instant ("known at least to the
+/// second", StructureDefinition-instant.json) has no such sentence, so
+/// [_instant] refuses a time without seconds instead.
 String _clock(RegExpMatch m) => '${m[4]}:${m[5]}:${m[6] ?? '00'}${m[7] ?? ''}';
 
 String _zone(String z) =>

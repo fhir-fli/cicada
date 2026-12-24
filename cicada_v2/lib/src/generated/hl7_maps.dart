@@ -9870,7 +9870,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '1',
         attribute: 'location[3].extension.valueCodeableConcept.coding.system',
         fhirType: 'uri',
-        assignment: '" http://hl7.org/fhir/ValueSet/subject-location"',
+        assignment: '"http://hl7.org/fhir/subject-locationClassification"',
       ),
       FieldMapRow(
         sortOrder: '12',
@@ -10231,7 +10231,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment: '" http://hl7.org/fhir/ValueSet/subject-location"',
+        assignment: '"http://hl7.org/fhir/subject-locationClassification"',
       ),
       FieldMapRow(
         sortOrder: '44',
@@ -11173,7 +11173,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '1',
         attribute: 'location[3].extension.valueCodeableConcept.coding.system',
         fhirType: 'uri',
-        assignment: '" http://hl7.org/fhir/ValueSet/subject-location"',
+        assignment: '"http://hl7.org/fhir/subject-locationClassification"',
       ),
       FieldMapRow(
         sortOrder: '12',
@@ -18311,6 +18311,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
+        attribute: '[5].partOf.reference(Location[6])',
         fhirType: 'string',
         fhirMin: '0',
         fhirMax: '1',
