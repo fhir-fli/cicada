@@ -69,15 +69,21 @@ from fhirant.
 
 **1. `cicada_v2/lib/v2/` (inside the cicada repo, not published).**
 - Message text is read and written with `hl7v2_parser` (pub.dev 0.1.1, no dependencies).
-- A generator reads HL7's ConceptMaps and writes Dart translators for the VXU message map and
-  every segment, datatype and vocabulary map it reaches. The pattern is the one fhir_generator
-  already uses. The generator reads all 263 maps, so adding a message type later is a list entry.
-- Conditions on the rows the VXU chain reaches: FHIRPath ones run on our fhir_path engine (HL7
-  uses an `element("4.1")` function over version 2 fields, which we add), and ANTLR-only ones
-  are translated by the generator, each translation tested. Every narrative text on those rows
-  becomes a named option, with a default taken from its own text, in a review file; none is
-  dropped or decided silently. (Package-wide there are 43 FHIRPath, 469 ANTLR-only and 70
-  distinct narrative texts; the VXU chain's share is counted in PR 1.)
+- A generator reads HL7's mapping spreadsheets (the CSV files in HL7/v2-to-fhir, tag 1.0.0,
+  copied verbatim into `cicada_v2/third_party/`) and writes the VXU message map and every
+  segment, datatype and vocabulary map it reaches as constant Dart data; a hand-written
+  interpreter applies them. Changed from the ConceptMaps on 2026-12-23: HL7's own converter
+  drops the message map's Segment Map and References columns and the datatype-map column when
+  it writes the ConceptMaps, so the message-to-segment links exist only in the spreadsheets.
+  The published ConceptMaps are the independent check (`tool/check_against_conceptmaps.dart`).
+  Adding a message type later is one more root.
+- Conditions: the ANTLR cell is the one evaluated, by a parser for the loose dialect the
+  spreadsheets actually use (10 named rules, each tested; 8 typo cells corrected in a listed
+  errata file). Every FHIRPath cell has an ANTLR twin; the tests check each pair agrees, and the
+  one that does not (ORC-33: FHIRPath tests OBR-2, ANTLR OBR-53) is recorded. The VXU chain
+  holds 312 rows with a condition: 256 ANTLR, 19 FHIRPath, 76 narrative (139 distinct ANTLR
+  cells). Every narrative text becomes a named option, with a default taken from its own text,
+  in a review file; none is dropped or decided silently.
 - Hand-written: table 0396, from version 2 coding-system names to FHIR system URLs (HL7 Table
   0396, checked against HL7 Terminology).
 - Version note: the maps target FHIR 4.0.1, and our fhir_r4 is R4B (4.3.0). Any element that
@@ -130,8 +136,9 @@ OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/c
 
 ## Order, one PR each
 
-1. Generator, table 0396, and the VXU chain (message, its segments, datatypes, vocabulary) with
-   its tests.
+1a. Generator, the VXU chain's maps as data, the condition parser, table 0396, and the
+   check against HL7's ConceptMaps.
+1b. The interpreter: VXU text to a FHIR Bundle, with the narrative options review file.
 2. Outbound ACK, RSP Z42, RSP Z33.
 3. Read CDC's WSDL; SOAP, the memory store, VXU and QBP handling; proofs 1 and 4.
 4. Proof 2 with AIRA's connector, then the AIRA request.

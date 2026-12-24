@@ -1,0 +1,436 @@
+kind	map	source file	row	identifier	link column	link	resolved to	matched by
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	1	VXU_V04.MSH	Segment Map	MSH[Bundle]	MSH[Bundle]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	2	VXU_V04.MSH	Segment Map	MSH[MessageHeader]	MSH[MessageHeader]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	3	VXU_V04.MSH	Segment Map	MSH[Provenance-Source]	MSH[Provenance-Source]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	4	VXU_V04.MSH	Segment Map	MSH[Provenance-Transformation]	MSH[Provenance-Transformation]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	5	VXU_V04.SFT	Segment Map	SFT[Device]	SFT[Device]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	6	VXU_V04.SFT	Segment Map	SFT[Device]	SFT[Device]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	8	VXU_V04.PID	Segment Map	PID[Patient]	PID[Patient]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	9	VXU_V04.PID	Segment Map	PID[Provenance-Patient]	PID[Provenance-Patient]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	10	VXU_V04.PD1	Segment Map	PD1[Patient]	PD1[Patient]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	11	VXU_V04.PD1	Segment Map	PD1[Observation-LivingWill]	PD1[Observation-LivingWill]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	12	VXU_V04.NK1	Segment Map	NK1[RelatedPerson]	NK1[RelatedPerson]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	13	VXU_V04.NK1	Segment Map	NK1[Patient]	NK1[Patient]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	16	VXU_V04.PATIENT_VISIT.PV1	Segment Map	PV1[Encounter]	PV1[Encounter]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	17	VXU_V04.PATIENT_VISIT.PV1	Segment Map	PV1[Basic-EncounterHistory]	PV1[Basic-EncounterHistory]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	18	VXU_V04.PATIENT_VISIT.PV1	Segment Map	PV1[Patient]	PV1[Patient]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	19	VXU_V04.PATIENT_VISIT.PV1	Segment Map	PV1[Coverage]	PV1[Coverage]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	20	VXU_V04.PATIENT_VISIT.PV2	Segment Map	PV2[Encounter]	PV2[Encounter]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	30	VXU_V04.PERSON_OBSERVATION.OBX	Segment Map	OBX[Observation]	OBX[Observation]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	31	VXU_V04.PERSON_OBSERVATION.OBX	Segment Map	OBX[Observation-Component]	OBX[Observation-Component]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	32	VXU_V04.PERSON_OBSERVATION.PRT	Segment Map	PRT[Device]	PRT[Device]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	33	VXU_V04.PERSON_OBSERVATION.PRT	Segment Map	PRT[Observation-Location]	PRT[Observation-Location]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	34	VXU_V04.PERSON_OBSERVATION.PRT	Segment Map	PRT[PractitionerRole]	PRT[PractitionerRole]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	35	VXU_V04.PERSON_OBSERVATION.NTE	Segment Map	NTE[ServiceRequest]	NTE[ServiceRequest]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	38	VXU_V04.ORDER.ORC	Segment Map	ORC[Immunization]	ORC[Immunization]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	39	VXU_V04.ORDER.ORC	Segment Map	ORC[ServiceRequest]	ORC[ServiceRequest]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	40	VXU_V04.ORDER.PRT	Segment Map	PRT[PractitionerRole]	PRT[PractitionerRole]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	43	VXU_V04.ORDER.PRT	Segment Map	PRT[PractitionerRole]	PRT[PractitionerRole]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	50	VXU_V04.ORDER.RXA	Segment Map	RXA[Immunization]	RXA[Immunization]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	51	VXU_V04.ORDER.RXR	Segment Map	RXR[Immunization]	RXR[Immunization]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	53	VXU_V04.ORDER.OBSERVATION.OBX	Segment Map	OBX[Observation]	OBX[Observation]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	54	VXU_V04.ORDER.OBSERVATION.OBX	Segment Map	OBX[Observation-Component]	OBX[Observation-Component]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	55	VXU_V04.ORDER.OBSERVATION.PRT	Segment Map	PRT[Device]	PRT[Device]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	56	VXU_V04.ORDER.OBSERVATION.PRT	Segment Map	PRT[Observation-Location]	PRT[Observation-Location]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	57	VXU_V04.ORDER.OBSERVATION.PRT	Segment Map	PRT[PractitionerRole]	PRT[PractitionerRole]	exact
+message	VXU_V04	messages/HL7 Message - FHIR R4_ VXU_V04 - Sheet1.csv	58	VXU_V04.ORDER.OBSERVATION.NTE	Segment Map	NTE[ServiceRequest]	NTE[ServiceRequest]	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	3	MSH-3	Data Type Mapping	HD[MessageHeader.source-name]	HD[MessageHeader.source-name]	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	4	MSH-3	Data Type Mapping	HD[MessageHeader.source-endpoint]	HD[MessageHeader.source-endpoint]	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	5	MSH-4	Data Type Mapping	HD[Organization]	HD[Organization]	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	6	MSH-5	Data Type Mapping	HD[Device]	HD[Device]	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	7	MSH-5	Data Type Mapping	HD[MessageHeader.destination-name]	HD[MessageHeader.destination-name]	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	8	MSH-5	Data Type Mapping	HD[MessageHeader.destination-endpoint]	HD[MessageHeader.destination-endpoint]	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	9	MSH-6	Data Type Mapping	HD[Organization]	HD[Organization]	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	13	MSH-9	Data Type Mapping	MSG[Coding]	MSG[Coding]	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	15	MSH-11	Data Type Mapping	PT[Meta]	PT[Meta]	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	21	MSH-17	Vocabulary Mapping	CountryCode	CountryCode	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	23	MSH-19	Data Type Mapping	CWE[Code]	CWE[code]	folded
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	23	MSH-19	Vocabulary Mapping	PrincipalLanguageOfMessage	PrincipalLanguageOfMessage	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	27	MSH-22	Data Type Mapping	XON[Organization]	XON[Organization]	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	28	MSH-23	Data Type Mapping	XON[Organization]	XON[Organization]	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	29	MSH-24	Data Type Mapping	HD[MessageHeader.source-endpoint]	HD[MessageHeader.source-endpoint]	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	32	MSH-25	Data Type Mapping	HD[MessageHeader.destination-endpoint]	HD[MessageHeader.destination-endpoint]	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	35	MSH-26	Data Type Mapping	CWE[Coding]	CWE[Coding]	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	35	MSH-26	Vocabulary Mapping	ConfidentialityClassification	ConfidentialityClassification	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	36	MSH-27	Data Type Mapping	CWE[Coding]	CWE[Coding]	exact
+segment	MSH[MessageHeader]	segments/HL7 Segment - FHIR R4_ MSH[MessageHeader] - R4.csv	36	MSH-27	Vocabulary Mapping	SecurityLabelHandlingInstructions	SecurityLabelHandlingInstructions	exact
+segment	MSH[Provenance-Source]	segments/HL7 Segment - FHIR R4_ MSH[Provenance-Source] - R4.csv	7	MSH-3	Data Type Mapping	HD[Identifier]	HD[Identifier]	exact
+segment	MSH[Provenance-Source]	segments/HL7 Segment - FHIR R4_ MSH[Provenance-Source] - R4.csv	9	MSH-4	Data Type Mapping	HD[Organization]	HD[Organization]	exact
+segment	MSH[Provenance-Source]	segments/HL7 Segment - FHIR R4_ MSH[Provenance-Source] - R4.csv	30	MSH-22	Data Type Mapping	XON[Organization]	XON[Organization]	exact
+segment	SFT[Device]	segments/HL7 Segment - FHIR R4_ SFT[Device] - Sheet1.csv	2	SFT-1	Data Type Mapping	XON[string]	XON[string]	exact
+segment	SFT[Device]	segments/HL7 Segment - FHIR R4_ SFT[Device] - Sheet1.csv	10	SFT-6	Data Type Mapping	DTM[DateTime]	DTM[dateTime]	folded
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	2	PID-2	Data Type Mapping	CX[Identifier]	CX[Identifier]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	3	PID-3	Data Type Mapping	CX[Identifier]	CX[Identifier]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	4	PID-4	Data Type Mapping	CX[Identifier]	CX[Identifier]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	5	PID-5	Data Type Mapping	XPN[HumanName]	XPN[HumanName]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	7	PID-6	Data Type Mapping	XPN[String]	XPN[string]	folded
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	11	PID-8	Data Type Mapping	CWE[code]	CWE[code]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	11	PID-8	Vocabulary Mapping	AdministrativeSex	AdministrativeSex	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	12	PID-9	Data Type Mapping	XPN[HumanName]	XPN[HumanName]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	14	PID-11	Data Type Mapping	XAD[Address]	XAD[Address]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	15	PID-12	Data Type Mapping	ID[String]	ID[string]	folded
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	16	PID-12	Data Type Mapping	ID[String]	ID[string]	folded
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	17	PID-12	Data Type Mapping	ID[String]	ID[string]	folded
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	18	PID-12	Data Type Mapping	ID[String]	ID[string]	folded
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	19	PID-13	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	21	PID-14	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	23	PID-15	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	23	PID-15	Vocabulary Mapping	PrimaryLanguage	PrimaryLanguage	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	24	PID-16	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	24	PID-16	Vocabulary Mapping	MaritalStatus	MaritalStatus	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	26	PID-17	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	26	PID-17	Vocabulary Mapping	Religion	Religion	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	33	PID-20	Data Type Mapping	DLN[Identifier]	DLN[Identifier]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	34	PID-21	Data Type Mapping	CX[RelatedPerson-Mother]	CX[RelatedPerson-Mother]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	38	PID-24	Data Type Mapping	ID[Boolean]	ID[boolean]	folded
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	38	PID-24	Vocabulary Mapping	Yes/NoIndicator	YesNoIndicator	folded
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	42	PID-26	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	43	PID-27	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	46	PID-28	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	48	PID-30	Data Type Mapping	ID[Boolean]	ID[boolean]	folded
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	48	PID-30	Vocabulary Mapping	Yes/NoIndicator	YesNoIndicator	folded
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	49	PID-31	Data Type Mapping	ID[Boolean]	ID[boolean]	folded
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	49	PID-31	Vocabulary Mapping	Yes/NoIndicator	YesNoIndicator	folded
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	55	PID-35	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	58	PID-36	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	63	PID-39	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PID[Patient]	segments/HL7 Segment - FHIR R4_ PID[Patient] - PID.csv	64	PID-40	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	PID[Provenance-Patient]	segments/HL7 Segment - FHIR R4_ PID[Provenance-Patient] - PID.csv	46	PID-34	Data Type Mapping	HD[Organization]	HD[Organization]	exact
+segment	PD1[Patient]	segments/HL7 Segment - FHIR R4_ PD1[Patient] - PD1.csv	3	PD1-3	Data Type Mapping	XON[Organization]	XON[Organization]	exact
+segment	PD1[Patient]	segments/HL7 Segment - FHIR R4_ PD1[Patient] - PD1.csv	4	PD1-4	Data Type Mapping	XCN[Practitioner]	XCN[Practitioner]	exact
+segment	PD1[Patient]	segments/HL7 Segment - FHIR R4_ PD1[Patient] - PD1.csv	7	PD1-6	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PD1[Patient]	segments/HL7 Segment - FHIR R4_ PD1[Patient] - PD1.csv	16	PD1-14	Data Type Mapping	XON[string]	XON[string]	exact
+segment	PD1[Observation-LivingWill]	segments/HL7 Segment - FHIR R4_ PD1[Observation-LivingWill] - PD1.csv	11	PD1-7	Vocabulary Mapping	LivingWillCode	LivingWillCode	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	2	NK1-2	Data Type Mapping	XPN[HumanName]	XPN[HumanName]	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	3	NK1-3	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	3	NK1-3	Vocabulary Mapping	Relationship	Relationship	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	4	NK1-4	Data Type Mapping	XAD[Address]	XAD[Address]	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	5	NK1-5	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	6	NK1-6	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	8	NK1-7	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	8	NK1-7	Vocabulary Mapping	ContactRole	ContactRole	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	13	NK1-12	Data Type Mapping	CX[Identifier]	CX[Identifier]	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	16	NK1-15	Data Type Mapping	CWE[Code]	CWE[code]	folded
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	16	NK1-15	Vocabulary Mapping	AdministrativeSex	AdministrativeSex	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	21	NK1-20	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	21	NK1-20	Vocabulary Mapping	PrimaryLanguage	PrimaryLanguage	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	31	NK1-30	Data Type Mapping	XPN[HumanName]	XPN[HumanName]	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	32	NK1-31	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	33	NK1-32	Data Type Mapping	XAD[Address]	XAD[Address]	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	34	NK1-33	Data Type Mapping	CX[Identifier]	CX[Identifier]	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	44	NK1-40	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	NK1[RelatedPerson]	segments/HL7 Segment - FHIR R4_ NK1[RelatedPerson] - Sheet1.csv	45	NK1-41	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	NK1[Patient]	segments/HL7 Segment - FHIR R4_ NK1[Patient] - Sheet1.csv	2	NK1-2	Data Type Mapping	XPN[HumanName]	XPN[HumanName]	exact
+segment	NK1[Patient]	segments/HL7 Segment - FHIR R4_ NK1[Patient] - Sheet1.csv	3	NK1-3	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	NK1[Patient]	segments/HL7 Segment - FHIR R4_ NK1[Patient] - Sheet1.csv	3	NK1-3	Vocabulary Mapping	Relationship	Relationship	exact
+segment	NK1[Patient]	segments/HL7 Segment - FHIR R4_ NK1[Patient] - Sheet1.csv	4	NK1-4	Data Type Mapping	XAD[Address]	XAD[Address]	exact
+segment	NK1[Patient]	segments/HL7 Segment - FHIR R4_ NK1[Patient] - Sheet1.csv	5	NK1-5	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	NK1[Patient]	segments/HL7 Segment - FHIR R4_ NK1[Patient] - Sheet1.csv	6	NK1-6	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	NK1[Patient]	segments/HL7 Segment - FHIR R4_ NK1[Patient] - Sheet1.csv	8	NK1-7	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	NK1[Patient]	segments/HL7 Segment - FHIR R4_ NK1[Patient] - Sheet1.csv	8	NK1-7	Vocabulary Mapping	Contact Role	ContactRole	folded
+segment	NK1[Patient]	segments/HL7 Segment - FHIR R4_ NK1[Patient] - Sheet1.csv	14	NK1-13	Data Type Mapping	XON[Organization]	XON[Organization]	exact
+segment	NK1[Patient]	segments/HL7 Segment - FHIR R4_ NK1[Patient] - Sheet1.csv	16	NK1-15	Data Type Mapping	CWE[Code]	CWE[code]	folded
+segment	NK1[Patient]	segments/HL7 Segment - FHIR R4_ NK1[Patient] - Sheet1.csv	16	NK1-15	Vocabulary Mapping	AdministrativeSex	AdministrativeSex	exact
+segment	NK1[Patient]	segments/HL7 Segment - FHIR R4_ NK1[Patient] - Sheet1.csv	31	NK1-30	Data Type Mapping	XPN[HumanName]	XPN[HumanName]	exact
+segment	NK1[Patient]	segments/HL7 Segment - FHIR R4_ NK1[Patient] - Sheet1.csv	32	NK1-31	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	NK1[Patient]	segments/HL7 Segment - FHIR R4_ NK1[Patient] - Sheet1.csv	33	NK1-32	Data Type Mapping	XAD[Address]	XAD[Address]	exact
+segment	NK1[Patient]	segments/HL7 Segment - FHIR R4_ NK1[Patient] - Sheet1.csv	41	NK1-40	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	NK1[Patient]	segments/HL7 Segment - FHIR R4_ NK1[Patient] - Sheet1.csv	42	NK1-41	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	2	PV1-2	Data Type Mapping	CWE[Coding]	CWE[Coding]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	2	PV1-2	Vocabulary Mapping	PatientClass[EncounterClass]	PatientClass[EncounterClass]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	3	PV1-2	Data Type Mapping	CWE[code]	CWE[code]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	3	PV1-2	Vocabulary Mapping	PatientClass[EncounterStatus]	PatientClass[EncounterStatus]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	4	PV1-3	Data Type Mapping	PL[location]	PL[Location]	folded
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	7	PV1-4	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	7	PV1-4	Vocabulary Mapping	AdmissionType	AdmissionType	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	8	PV1-5	Data Type Mapping	CX[Identifier]	CX[Identifier]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	9	PV1-6	Data Type Mapping	PL[Location]	PL[Location]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	11	PV1-7	Data Type Mapping	XCN[Practitioner]	XCN[Practitioner]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	15	PV1-8	Data Type Mapping	XCN[Practitioner]	XCN[Practitioner]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	19	PV1-9	Data Type Mapping	XCN[Practitioner]	XCN[Practitioner]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	23	PV1-10	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	23	PV1-10	Vocabulary Mapping	HospitalService	HospitalService	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	24	PV1-11	Data Type Mapping	PL[Location]	PL[Location]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	30	PV1-13	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	30	PV1-13	Vocabulary Mapping	ReadmissionIndicator	ReadmissionIndicator	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	31	PV1-14	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	32	PV1-15	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	32	PV1-15	Vocabulary Mapping	AmbulatoryStatus	AmbulatoryStatus	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	33	PV1-16	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	33	PV1-16	Vocabulary Mapping	VIPIndicator	VIPIndicator	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	34	PV1-17	Data Type Mapping	XCN[Practitioner]	XCN[Practitioner]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	39	PV1-19	Data Type Mapping	CX[Identifier]	CX[Identifier]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	59	PV1-36	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	59	PV1-36	Vocabulary Mapping	DischargeDisposition	DischargeDisposition	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	60	PV1-37	Data Type Mapping	DLD[Location-Discharge]	DLD[Location-Discharge]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	61	PV1-38	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	61	PV1-38	Vocabulary Mapping	DietType	DietType	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	63	PV1-40	Vocabulary Mapping	BedStatus	BedStatus	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	65	PV1-42	Data Type Mapping	PL[Location]	PL[Location]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	75	PV1-50	Data Type Mapping	CX[Identifier]	CX[Identifier]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	77	PV1-52	Data Type Mapping	XCN[Practitioner]	XCN[Practitioner]	exact
+segment	PV1[Encounter]	segments/HL7 Segment - FHIR R4_ PV1[Encounter] - PV1.csv	83	PV1-54	Data Type Mapping	CX[Identifier]	CX[Identifier]	exact
+segment	PV1[Basic-EncounterHistory]	segments/HL7 Segment - FHIR R4_ PV1[Basic-EncounterHistory] - PV1.csv	50	PV1-43	Data Type Mapping	PL[Location]	PL[Location]	exact
+segment	PV1[Patient]	segments/HL7 Segment - FHIR R4_ PV1[Patient] - Sheet1.csv	17	PV1-16	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PV1[Patient]	segments/HL7 Segment - FHIR R4_ PV1[Patient] - Sheet1.csv	17	PV1-16	Vocabulary Mapping	VIPIndicator	VIPIndicator	exact
+segment	PV1[Coverage]	segments/HL7 Segment - FHIR R4_ PV1[Coverage] - PV1.csv	20	PV1-20	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PV1[Coverage]	segments/HL7 Segment - FHIR R4_ PV1[Coverage] - PV1.csv	20	PV1-20	Vocabulary Mapping	FinancialClass	FinancialClass	exact
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	1	PV2-1	Data Type Mapping	PL[Location]	PL[Location]	exact
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	5	PV2-3	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	9	PV2-7	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	9	PV2-7	Vocabulary Mapping	VisitUserCode	VisitUserCode	exact
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	14	PV2-10	Data Type Mapping	NM[Quantity-LengthOfStay]	NM[Quantity-LengthOfStay]	exact
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	15	PV2-11	Data Type Mapping	NM[Quantity-LengthOfStay]	NM[Quantity-LengthOfStay]	exact
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	17	PV2-13	Data Type Mapping	XCN[Practitioner]	XCN[Practitioner]	exact
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	28	PV2-21	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	28	PV2-21	Vocabulary Mapping	PublicityCode	PublicityCode	exact
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	29	PV2-22	Data Type Mapping	ID[Coding]	ID[Coding]	exact
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	29	PV2-22	Vocabulary Mapping	Yes/NoIndicator	YesNoIndicator	folded
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	32	PV2-25	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	32	PV2-25	Vocabulary Mapping	EncounterPriority	EncounterPriority	exact
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	46	PV2-38	Data Type Mapping	CWE[Coding]	CWE[Coding]	exact
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	46	PV2-38	Vocabulary Mapping	ModeOfArrivalCode	ModeOfArrivalCode	exact
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	48	PV2-40	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PV2[Encounter]	segments/HL7 Segment - FHIR R4_ PV2[Encounter] - PV2.csv	48	PV2-40	Vocabulary Mapping	AdmissionLevelOfCareCode	AdmissionLevelOfCareCode	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	3	OBX-3	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	4	OBX-4	Data Type Mapping	OG[Extension-Subidentifier]	OG[Extension-Subidentifier]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	5	OBX-5	Data Type Mapping	NM[Quantity]	NM[Quantity]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	7	OBX-5	Data Type Mapping	CF[CodeableConcept]	CF[CodeableConcept]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	8	OBX-5	Data Type Mapping	CNE[CodeableConcept]	CNE[CodeableConcept]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	9	OBX-5	Data Type Mapping	CE[CodeableConcept]	CE[CodeableConcept]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	10	OBX-5	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	11	OBX-5	Data Type Mapping	IS[CodeableConcept]	IS[CodeableConcept]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	12	OBX-5	Data Type Mapping	DR[Period]	DR[Period]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	14	OBX-5	Data Type Mapping	NR[Range]	NR[Range]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	18	OBX-5	Data Type Mapping	SN[Ratio]	SN[Ratio]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	19	OBX-5	Data Type Mapping	SN[Range]	SN[Range]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	21	OBX-5	Data Type Mapping	SN[Quantity]	SN[Quantity]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	23	OBX-5	Data Type Mapping	NA[SampledData]	NA[SampledData]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	25	OBX-5	Data Type Mapping	ED[Attachment]	ED[Attachment]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	28	OBX-5	Data Type Mapping	ED[Attachment]	ED[Attachment]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	29	OBX-6	Data Type Mapping	CWE[Quantity]	CWE[Quantity]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	30	OBX-6	Data Type Mapping	CWE[Quantity]	CWE[Quantity]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	31	OBX-6	Data Type Mapping	CWE[Quantity]	CWE[Quantity]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	32	OBX-6	Data Type Mapping	CWE[Quantity]	CWE[Quantity]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	33	OBX-6	Data Type Mapping	CWE[Quantity]	CWE[Quantity]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	34	OBX-6	Data Type Mapping	CWE[Quantity]	CWE[Quantity]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	36	OBX-8	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	36	OBX-8	Vocabulary Mapping	InterpretationCodes	InterpretationCodes	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	39	OBX-10	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	39	OBX-10	Vocabulary Mapping	NatureOfAbnormalTesting	NatureOfAbnormalTesting	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	40	OBX-11	Vocabulary Mapping	ObservationResultStatusCodesInterpretation	ObservationResultStatusCodesInterpretation	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	49	OBX-15	Data Type Mapping	CWE[Organization]	CWE[Organization]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	51	OBX-16	Data Type Mapping	XCN[Practitioner]	XCN[Practitioner]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	54	OBX-17	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	55	OBX-18	Data Type Mapping	EI[Identifier-Extension]	EI[Identifier-Extension]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	58	OBX-20	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	59	OBX-21	Data Type Mapping	EI[Identifier-Extension]	EI[Identifier-Extension]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	62	OBX-23	Data Type Mapping	XON[Organization]	XON[Organization]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	63	OBX-23	Data Type Mapping	XON[Organization]	XON[Organization]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	64	OBX-24	Data Type Mapping	XAD[Address]	XAD[Address]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	65	OBX-24	Data Type Mapping	XAD[Address]	XAD[Address]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	66	OBX-25	Data Type Mapping	XCN[PractitionerRole]	XCN[PractitionerRole]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	83	OBX-33	Data Type Mapping	EIP[Identifier-PlacerAssignedIdentifier]	EIP[Identifier-PlacerAssignedIdentifier]	exact
+segment	OBX[Observation]	segments/HL7 Segment - FHIR R4_ OBX[Observation] - OBX.csv	84	OBX-33	Data Type Mapping	EIP[Identifier-FillerAssignedIdentifier]	EIP[Identifier-FillerAssignedIdentifier]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	3	OBX-3	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	4	OBX-3	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	5	OBX-4	Data Type Mapping	OG[Extension-Subidentifier]	OG[Extension-Subidentifier]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	6	OBX-5	Data Type Mapping	NM[Quantity]	NM[Quantity]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	8	OBX-5	Data Type Mapping	CF[CodeableConcept]	CF[CodeableConcept]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	9	OBX-5	Data Type Mapping	CNE[CodeableConcept]	CNE[CodeableConcept]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	10	OBX-5	Data Type Mapping	CE[CodeableConcept]	CE[CodeableConcept]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	11	OBX-5	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	12	OBX-5	Data Type Mapping	IS[CodeableConcept]	IS[CodeableConcept]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	13	OBX-5	Data Type Mapping	DR[Period]	DR[Period]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	15	OBX-5	Data Type Mapping	NR[Range]	NR[Range]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	19	OBX-5	Data Type Mapping	SN[Ratio]	SN[Ratio]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	20	OBX-5	Data Type Mapping	SN[Range]	SN[Range]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	22	OBX-5	Data Type Mapping	SN[Quantity]	SN[Quantity]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	26	OBX-5	Data Type Mapping	ED[Attachment]	ED[Attachment]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	27	OBX-5	Data Type Mapping	ED[DocumentReference]	ED[DocumentReference]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	30	OBX-5	Data Type Mapping	RP[Attachment]	RP[Attachment]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	31	OBX-5	Data Type Mapping	RP[DocumentReference]	RP[DocumentReference]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	32	OBX-6	Data Type Mapping	CWE[Quantity]	CWE[Quantity]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	33	OBX-6	Data Type Mapping	CWE[Quantity]	CWE[Quantity]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	34	OBX-6	Data Type Mapping	CWE[Quantity]	CWE[Quantity]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	35	OBX-6	Data Type Mapping	CWE[Quantity]	CWE[Quantity]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	36	OBX-6	Data Type Mapping	CWE[Quantity]	CWE[Quantity]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	37	OBX-6	Data Type Mapping	CWE[Quantity]	CWE[Quantity]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	39	OBX-8	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	39	OBX-8	Vocabulary Mapping	InterpretationCodes	InterpretationCodes	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	42	OBX-10	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	42	OBX-10	Vocabulary Mapping	NatureOfAbnormalTesting	NatureOfAbnormalTesting	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	43	OBX-11	Vocabulary Mapping	ObservationResultStatusCodesInterpretation	ObservationResultStatusCodesInterpretation	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	52	OBX-15	Data Type Mapping	CWE[Identifier]	CWE[Identifier]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	53	OBX-16	Data Type Mapping	XCN[PractitionerRole]	XCN[PractitionerRole]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	56	OBX-17	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	57	OBX-18	Data Type Mapping	EI[Identifier-Extension]	EI[Identifier-Extension]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	60	OBX-20	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	61	OBX-21	Data Type Mapping	EI[Identifier-Extension]	EI[Identifier-Extension]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	64	OBX-23	Data Type Mapping	XON[Organization]	XON[Organization]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	65	OBX-23	Data Type Mapping	XON[Organization]	XON[Organization]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	66	OBX-24	Data Type Mapping	XAD[Address]	XAD[Address]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	67	OBX-24	Data Type Mapping	XAD[Address]	XAD[Address]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	68	OBX-25	Data Type Mapping	XCN[PractitionerRole]	XCN[PractitionerRole]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	85	OBX-33	Data Type Mapping	EIP[Identifier-PlacerAssignedIdentifier]	EIP[Identifier-PlacerAssignedIdentifier]	exact
+segment	OBX[Observation-Component]	segments/HL7 Segment - FHIR R4_ OBX[Observation-Component] - OBX.csv	86	OBX-33	Data Type Mapping	EIP[Identifier-FillerAssignedIdentifier]	EIP[Identifier-FillerAssignedIdentifier]	exact
+segment	PRT[Device]	segments/HL7 Segment - FHIR R4_ PRT[Device] - Sheet1.csv	11	PRT-10	Data Type Mapping	EI[Device-udiCarrier]	EI[Device-udiCarrier]	exact
+segment	PRT[Device]	segments/HL7 Segment - FHIR R4_ PRT[Device] - Sheet1.csv	12	PRT-10	Data Type Mapping	EI[Identifier-Extension]	EI[Identifier-Extension]	exact
+segment	PRT[Device]	segments/HL7 Segment - FHIR R4_ PRT[Device] - Sheet1.csv	18	PRT-16	Data Type Mapping	EI[Device-udiCarrier]	EI[Device-udiCarrier]	exact
+segment	PRT[Device]	segments/HL7 Segment - FHIR R4_ PRT[Device] - Sheet1.csv	24	PRT-22	Data Type Mapping	CNE[CodeableConcept]	CNE[CodeableConcept]	exact
+segment	PRT[Observation-Location]	segments/HL7 Segment - FHIR R4_ PRT[Observation-Location] - Sheet1.csv	11	PRT-9	Data Type Mapping	PL[Location]	PL[Location]	exact
+segment	PRT[Observation-Location]	segments/HL7 Segment - FHIR R4_ PRT[Observation-Location] - Sheet1.csv	17	PRT-14	Data Type Mapping	XAD[Address]	XAD[Address]	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	5	PRT-4	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	5	PRT-4	Vocabulary Mapping	Participation	Participation	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	6	PRT-5	Data Type Mapping	XCN[Practitioner]	XCN[Practitioner]	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	7	PRT-6	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	8	PRT-7	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	8	PRT-7	Vocabulary Mapping	ParticipantOrganizationUnitType	ParticipantOrganizationUnitType	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	9	PRT-8	Data Type Mapping	XON[Organization]	XON[Organization]	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	10	PRT-9	Data Type Mapping	PL[Location]	PL[Location]	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	15	PRT-14	Data Type Mapping	XAD[Address]	XAD[Address]	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	16	PRT-15	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	17	PRT-15	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	18	PRT-15	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	19	PRT-15	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	20	PRT-15	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	21	PRT-15	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	22	PRT-15	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	PRT[PractitionerRole]	segments/HL7 Segment - FHIR R4_ PRT[PractitionerRole] - Sheet1.csv	42	PRT-24	Data Type Mapping	PLN[Identifier]	PLN[Identifier]	exact
+segment	NTE[ServiceRequest]	segments/HL7 Segment - FHIR R4_ NTE[ServiceRequest] - NTE.csv	4	NTE-4	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	NTE[ServiceRequest]	segments/HL7 Segment - FHIR R4_ NTE[ServiceRequest] - NTE.csv	4	NTE-4	Vocabulary Mapping	CommentType	CommentType	exact
+segment	NTE[ServiceRequest]	segments/HL7 Segment - FHIR R4_ NTE[ServiceRequest] - NTE.csv	5	NTE-5	Data Type Mapping	XCN[Practitioner]	XCN[Practitioner]	exact
+segment	ORC[Immunization]	segments/HL7 Segment - FHIR R4_ ORC[Immunization] - ORC.csv	2	ORC-2	Data Type Mapping	EI[Identifier-Extension]	EI[Identifier-Extension]	exact
+segment	ORC[Immunization]	segments/HL7 Segment - FHIR R4_ ORC[Immunization] - ORC.csv	5	ORC-3	Data Type Mapping	EI[Identifier-Extension]	EI[Identifier-Extension]	exact
+segment	ORC[Immunization]	segments/HL7 Segment - FHIR R4_ ORC[Immunization] - ORC.csv	8	ORC-4	Data Type Mapping	EIP[Identifier-FillerAssignedIdentifier]	EIP[Identifier-FillerAssignedIdentifier]	exact
+segment	ORC[Immunization]	segments/HL7 Segment - FHIR R4_ ORC[Immunization] - ORC.csv	9	ORC-4	Data Type Mapping	EIP[Identifier-PlacerAssignedIdentifier]	EIP[Identifier-PlacerAssignedIdentifier]	exact
+segment	ORC[Immunization]	segments/HL7 Segment - FHIR R4_ ORC[Immunization] - ORC.csv	17	ORC-12	Data Type Mapping	XCN[PractitionerRole]	XCN[PractitionerRole]	exact
+segment	ORC[Immunization]	segments/HL7 Segment - FHIR R4_ ORC[Immunization] - ORC.csv	35	ORC-28	Data Type Mapping	CWE[Coding]	CWE[Coding]	exact
+segment	ORC[Immunization]	segments/HL7 Segment - FHIR R4_ ORC[Immunization] - ORC.csv	35	ORC-28	Vocabulary Mapping	ConfidentialityCode	ConfidentialityCode	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	1	ORC-1	Vocabulary Mapping	OrderControlCode[ServiceRequest.status]	OrderControlCode[ServiceRequest.status]	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	7	ORC-2	Data Type Mapping	EI[Identifier-Extension]	EI[Identifier-Extension]	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	10	ORC-3	Data Type Mapping	EI[Identifier-Extension]	EI[Identifier-Extension]	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	22	ORC-5	Vocabulary Mapping	OrderStatus	OrderStatus	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	24	ORC-7	Data Type Mapping	TQ[ServiceRequest]	TQ[ServiceRequest]	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	32	ORC-12	Data Type Mapping	XCN[Practitioner]	XCN[Practitioner]	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	35	ORC-14	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	38	ORC-16	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	39	ORC-16	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	44	ORC-21	Data Type Mapping	XON[Organization]	XON[Organization]	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	45	ORC-22	Data Type Mapping	XAD[Address]	XAD[Address]	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	46	ORC-23	Data Type Mapping	XTN[ContactPoint]	XTN[ContactPoint]	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	47	ORC-24	Data Type Mapping	XAD[Address]	XAD[Address]	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	48	ORC-25	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	51	ORC-28	Data Type Mapping	CWE[Coding]	CWE[Coding]	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	51	ORC-28	Vocabulary Mapping	ConfidentialityCode	ConfidentialityCode	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	52	ORC-29	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	52	ORC-29	Vocabulary Mapping	OrderType	OrderType	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	54	ORC-31	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	ORC[ServiceRequest]	segments/HL7 Segment - FHIR R4_ ORC[ServiceRequest] - ORC.csv	56	ORC-33	Data Type Mapping	CX[Identifier]	CX[Identifier]	exact
+segment	RXA[Immunization]	segments/HL7 Segment - FHIR R4_ RXA[Immunization] - RXA.csv	5	RXA-5	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	RXA[Immunization]	segments/HL7 Segment - FHIR R4_ RXA[Immunization] - RXA.csv	7	RXA-7	Data Type Mapping	CWE[Quantity]	CWE[Quantity]	exact
+segment	RXA[Immunization]	segments/HL7 Segment - FHIR R4_ RXA[Immunization] - RXA.csv	10	RXA-10	Data Type Mapping	XCN[Practitioner]	XCN[Practitioner]	exact
+segment	RXA[Immunization]	segments/HL7 Segment - FHIR R4_ RXA[Immunization] - RXA.csv	19	RXA-17	Data Type Mapping	CWE[Organization]	CWE[Organization]	exact
+segment	RXA[Immunization]	segments/HL7 Segment - FHIR R4_ RXA[Immunization] - RXA.csv	20	RXA-18	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	RXA[Immunization]	segments/HL7 Segment - FHIR R4_ RXA[Immunization] - RXA.csv	21	RXA-19	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	RXA[Immunization]	segments/HL7 Segment - FHIR R4_ RXA[Immunization] - RXA.csv	22	RXA-20	Vocabulary Mapping	CompletionStatus	CompletionStatus	exact
+segment	RXA[Immunization]	segments/HL7 Segment - FHIR R4_ RXA[Immunization] - RXA.csv	30	RXA-27	Data Type Mapping	PL[Location]	PL[Location]	exact
+segment	RXA[Immunization]	segments/HL7 Segment - FHIR R4_ RXA[Immunization] - RXA.csv	31	RXA-28	Data Type Mapping	XAD[Address]	XAD[Address]	exact
+segment	RXR[Immunization]	segments/HL7 Segment - FHIR R4_ RXR[Immunization] - RXR.csv	1	RXR-1	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	RXR[Immunization]	segments/HL7 Segment - FHIR R4_ RXR[Immunization] - RXR.csv	1	RXR-1	Vocabulary Mapping	RouteOfAdministration	RouteOfAdministration	exact
+segment	RXR[Immunization]	segments/HL7 Segment - FHIR R4_ RXR[Immunization] - RXR.csv	2	RXR-2	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+segment	RXR[Immunization]	segments/HL7 Segment - FHIR R4_ RXR[Immunization] - RXR.csv	2	RXR-2	Vocabulary Mapping	BodyParts	BodyParts	exact
+datatype	HD[Organization]	datatypes/HL7 Data Type - FHIR R4_ HD[Organization] - Sheet1.csv	3	HD.3	Data Type Mapping	ID[CodeableConcept-UniversalID]	ID[CodeableConcept-UniversalID]	exact
+datatype	HD[Organization]	datatypes/HL7 Data Type - FHIR R4_ HD[Organization] - Sheet1.csv	3	HD.3	Vocabulary Mapping	UniversalIDType	UniversalIDType	exact
+datatype	HD[Device]	datatypes/HL7 Data Type - FHIR R4_ HD[Device] - Sheet1.csv	3	HD.3	Data Type Mapping	ID[CodeableConcept-UniversalID]	ID[CodeableConcept-UniversalID]	exact
+datatype	HD[Device]	datatypes/HL7 Data Type - FHIR R4_ HD[Device] - Sheet1.csv	3	HD.3	Vocabulary Mapping	UniversalIDType	UniversalIDType	exact
+datatype	PT[Meta]	datatypes/HL7 Data Type - FHIR R4_ PT[Meta] - Sheet1.csv	1	PT.1	Vocabulary Mapping	ProcessingID	ProcessingID	exact
+datatype	PT[Meta]	datatypes/HL7 Data Type - FHIR R4_ PT[Meta] - Sheet1.csv	3	PT.2	Vocabulary Mapping	ProcessingMode	ProcessingMode	exact
+datatype	XON[Organization]	datatypes/HL7 Data Type - FHIR R4_ XON[Organization] - Sheet1.csv	2	XON.2	Data Type Mapping	CWE[Coding]	CWE[Coding]	exact
+datatype	XON[Organization]	datatypes/HL7 Data Type - FHIR R4_ XON[Organization] - Sheet1.csv	2	XON.2	Vocabulary Mapping	OrganizationalNameType	OrganizationalNameType	exact
+datatype	XON[Organization]	datatypes/HL7 Data Type - FHIR R4_ XON[Organization] - Sheet1.csv	8	XON.6	Data Type Mapping	HD[Organization]	HD[Organization]	exact
+datatype	XON[Organization]	datatypes/HL7 Data Type - FHIR R4_ XON[Organization] - Sheet1.csv	9	XON.6	Data Type Mapping	HD[uri]	HD[uri]	exact
+datatype	XON[Organization]	datatypes/HL7 Data Type - FHIR R4_ XON[Organization] - Sheet1.csv	10	XON.7	Vocabulary Mapping	IdentifierType	IdentifierType	exact
+datatype	XON[Organization]	datatypes/HL7 Data Type - FHIR R4_ XON[Organization] - Sheet1.csv	12	XON.8	Data Type Mapping	HD[Location]	HD[Location]	exact
+datatype	HD[Identifier]	datatypes/HL7 Data Type - FHIR R4_ HD[Identifier] - Sheet1.csv	3	HD.3	Data Type Mapping	ID[CodeableConcept]	ID[CodeableConcept]	exact
+datatype	CX[Identifier]	datatypes/HL7 Data Type - FHIR R4_ CX[Identifier] - Sheet1.csv	6	CX.4	Data Type Mapping	HD[Organization]	HD[Organization]	exact
+datatype	CX[Identifier]	datatypes/HL7 Data Type - FHIR R4_ CX[Identifier] - Sheet1.csv	7	CX.4	Data Type Mapping	HD[uri]	HD[uri]	exact
+datatype	CX[Identifier]	datatypes/HL7 Data Type - FHIR R4_ CX[Identifier] - Sheet1.csv	8	CX.5	Vocabulary Mapping	IdentifierType	IdentifierType	exact
+datatype	CX[Identifier]	datatypes/HL7 Data Type - FHIR R4_ CX[Identifier] - Sheet1.csv	9	CX.6	Data Type Mapping	HD[Organization]	HD[Organization]	exact
+datatype	XPN[HumanName]	datatypes/HL7 Data Type - FHIR R4_ XPN[HumanName] - Sheet1.csv	1	XPN.1	Data Type Mapping	FN[HumanName]	FN[HumanName]	exact
+datatype	XPN[HumanName]	datatypes/HL7 Data Type - FHIR R4_ XPN[HumanName] - Sheet1.csv	7	XPN.7	Vocabulary Mapping	NameType	NameType	exact
+datatype	XPN[HumanName]	datatypes/HL7 Data Type - FHIR R4_ XPN[HumanName] - Sheet1.csv	10	XPN.10	Data Type Mapping	DR[Period]	DR[Period]	exact
+datatype	XPN[HumanName]	datatypes/HL7 Data Type - FHIR R4_ XPN[HumanName] - Sheet1.csv	12	XPN.11	Vocabulary Mapping	NameAssemblyOrder	NameAssemblyOrder	exact
+datatype	XAD[Address]	datatypes/HL7 Data Type - FHIR R4_ XAD[Address] - Sheet1.csv	1	XAD.1	Data Type Mapping	SAD[Address]	SAD[Address]	exact
+datatype	XAD[Address]	datatypes/HL7 Data Type - FHIR R4_ XAD[Address] - Sheet1.csv	7	XAD.7	Vocabulary Mapping	AddressType[Type]	AddressType[Type]	exact
+datatype	XAD[Address]	datatypes/HL7 Data Type - FHIR R4_ XAD[Address] - Sheet1.csv	8	XAD.7	Vocabulary Mapping	AddressType[Use]	AddressType[Use]	exact
+datatype	XAD[Address]	datatypes/HL7 Data Type - FHIR R4_ XAD[Address] - Sheet1.csv	15	XAD.9	Data Type Mapping	CWE[string]	CWE[string]	exact
+datatype	XAD[Address]	datatypes/HL7 Data Type - FHIR R4_ XAD[Address] - Sheet1.csv	17	XAD.10	Data Type Mapping	CWE[string]	CWE[string]	exact
+datatype	XAD[Address]	datatypes/HL7 Data Type - FHIR R4_ XAD[Address] - Sheet1.csv	19	XAD.12	Data Type Mapping	DR[Period]	DR[Period]	exact
+datatype	XTN[ContactPoint]	datatypes/HL7 Data Type - FHIR R4_ XTN[ContactPoint] - Sheet1.csv	2	XTN.2	Data Type Mapping	ID[Code]	ID[code]	folded
+datatype	XTN[ContactPoint]	datatypes/HL7 Data Type - FHIR R4_ XTN[ContactPoint] - Sheet1.csv	2	XTN.2	Vocabulary Mapping	TelecommunicationUseCode	TelecommunicationUseCode	exact
+datatype	XTN[ContactPoint]	datatypes/HL7 Data Type - FHIR R4_ XTN[ContactPoint] - Sheet1.csv	3	XTN.3	Data Type Mapping	ID[Code]	ID[code]	folded
+datatype	XTN[ContactPoint]	datatypes/HL7 Data Type - FHIR R4_ XTN[ContactPoint] - Sheet1.csv	3	XTN.3	Vocabulary Mapping	TelecommunicationEquipmentType	TelecommunicationEquipmentType	exact
+datatype	XTN[ContactPoint]	datatypes/HL7 Data Type - FHIR R4_ XTN[ContactPoint] - Sheet1.csv	4	XTN.3	Data Type Mapping	ID[Code]	ID[code]	folded
+datatype	XTN[ContactPoint]	datatypes/HL7 Data Type - FHIR R4_ XTN[ContactPoint] - Sheet1.csv	5	XTN.3	Data Type Mapping	ID[Code]	ID[code]	folded
+datatype	XTN[ContactPoint]	datatypes/HL7 Data Type - FHIR R4_ XTN[ContactPoint] - Sheet1.csv	23	XTN.13	Data Type Mapping	DTM[DateTime]	DTM[dateTime]	folded
+datatype	XTN[ContactPoint]	datatypes/HL7 Data Type - FHIR R4_ XTN[ContactPoint] - Sheet1.csv	24	XTN.14	Data Type Mapping	DTM[DateTime]	DTM[dateTime]	folded
+datatype	XTN[ContactPoint]	datatypes/HL7 Data Type - FHIR R4_ XTN[ContactPoint] - Sheet1.csv	28	XTN.18	Data Type Mapping	NM[PositiveInt]	NM[positiveInt]	folded
+datatype	DLN[Identifier]	datatypes/HL7 Data Type - FHIR R4_ DLN[Identifier] - Sheet1.csv	4	DLN.2	Data Type Mapping	CWE[uri]	CWE[uri]	exact
+datatype	CX[RelatedPerson-Mother]	datatypes/HL7 Data Type - FHIR R4_ CX[RelatedPerson-Mother] - Sheet1.csv	9	CX.4	Data Type Mapping	HD[Organization]	HD[Organization]	exact
+datatype	CX[RelatedPerson-Mother]	datatypes/HL7 Data Type - FHIR R4_ CX[RelatedPerson-Mother] - Sheet1.csv	10	CX.4	Data Type Mapping	HD[uri]	HD[uri]	exact
+datatype	CX[RelatedPerson-Mother]	datatypes/HL7 Data Type - FHIR R4_ CX[RelatedPerson-Mother] - Sheet1.csv	11	CX.5	Vocabulary Mapping	IdentifierType	IdentifierType	exact
+datatype	CX[RelatedPerson-Mother]	datatypes/HL7 Data Type - FHIR R4_ CX[RelatedPerson-Mother] - Sheet1.csv	12	CX.6	Data Type Mapping	HD[Organization]	HD[Organization]	exact
+datatype	XCN[Practitioner]	datatypes/HL7 Data Type - FHIR R4_ XCN[Practitioner] - Sheet1.csv	2	XCN.2	Data Type Mapping	FN[HumanName]	FN[HumanName]	exact
+datatype	XCN[Practitioner]	datatypes/HL7 Data Type - FHIR R4_ XCN[Practitioner] - Sheet1.csv	7	XCN.7	Data Type Mapping	IS[CodeableConcept]	IS[CodeableConcept]	exact
+datatype	XCN[Practitioner]	datatypes/HL7 Data Type - FHIR R4_ XCN[Practitioner] - Sheet1.csv	7	XCN.7	Vocabulary Mapping	DegreeLicenseCertificate	DegreeLicenseCertificate	exact
+datatype	XCN[Practitioner]	datatypes/HL7 Data Type - FHIR R4_ XCN[Practitioner] - Sheet1.csv	9	XCN.9	Data Type Mapping	HD[Organization]	HD[Organization]	exact
+datatype	XCN[Practitioner]	datatypes/HL7 Data Type - FHIR R4_ XCN[Practitioner] - Sheet1.csv	10	XCN.9	Data Type Mapping	HD[uri]	HD[uri]	exact
+datatype	XCN[Practitioner]	datatypes/HL7 Data Type - FHIR R4_ XCN[Practitioner] - Sheet1.csv	11	XCN.10	Vocabulary Mapping	NameType	NameType	exact
+datatype	XCN[Practitioner]	datatypes/HL7 Data Type - FHIR R4_ XCN[Practitioner] - Sheet1.csv	16	XCN.13	Vocabulary Mapping	IdentifierType	IdentifierType	exact
+datatype	XCN[Practitioner]	datatypes/HL7 Data Type - FHIR R4_ XCN[Practitioner] - Sheet1.csv	17	XCN.14	Data Type Mapping	HD[Location]	HD[Location]	exact
+datatype	XCN[Practitioner]	datatypes/HL7 Data Type - FHIR R4_ XCN[Practitioner] - Sheet1.csv	20	XCN.17	Data Type Mapping	DR[Period]	DR[Period]	exact
+datatype	XCN[Practitioner]	datatypes/HL7 Data Type - FHIR R4_ XCN[Practitioner] - Sheet1.csv	22	XCN.18	Vocabulary Mapping	NameAssemblyOrder	NameAssemblyOrder	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	2	PL.1	Data Type Mapping	HD[Identifier]	HD[Identifier]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	7	PL.2	Data Type Mapping	HD[Identifier]	HD[Identifier]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	12	PL.3	Data Type Mapping	HD[Identifier]	HD[Identifier]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	17	PL.4	Data Type Mapping	HD[Identifier]	HD[Identifier]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	23	PL.7	Data Type Mapping	HD[Identifier]	HD[Identifier]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	28	PL.8	Data Type Mapping	HD[Identifier]	HD[Identifier]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	34	PL.10	Data Type Mapping	EI[Identifier-Organization]	EI[Identifier-Organization]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	35	PL.10	Data Type Mapping	EI[Identifier-Organization]	EI[Identifier-Organization]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	36	PL.10	Data Type Mapping	EI[Identifier-Organization]	EI[Identifier-Organization]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	37	PL.10	Data Type Mapping	EI[Identifier-Organization]	EI[Identifier-Organization]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	38	PL.10	Data Type Mapping	EI[Identifier-Organization]	EI[Identifier-Organization]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	39	PL.10	Data Type Mapping	EI[Identifier-Organization]	EI[Identifier-Organization]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	40	PL.10	Data Type Mapping	EI[Identifier-DefaultAssigner]	EI[Identifier-DefaultAssigner]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	41	PL.10	Data Type Mapping	EI[Identifier-DefaultAssigner]	EI[Identifier-DefaultAssigner]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	42	PL.10	Data Type Mapping	EI[Identifier-DefaultAssigner]	EI[Identifier-DefaultAssigner]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	43	PL.10	Data Type Mapping	EI[Identifier-DefaultAssigner]	EI[Identifier-DefaultAssigner]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	44	PL.10	Data Type Mapping	EI[Identifier-DefaultAssigner]	EI[Identifier-DefaultAssigner]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	45	PL.10	Data Type Mapping	EI[Identifier-DefaultAssigner]	EI[Identifier-DefaultAssigner]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	46	PL.11	Data Type Mapping	HD[Organization]	HD[Organization]	exact
+datatype	PL[Location]	datatypes/HL7 Data Type - FHIR R4_ PL[Location] - Sheet1.csv	47	PL.11	Data Type Mapping	HD[Organization]	HD[Organization]	exact
+datatype	DLD[Location-Discharge]	datatypes/HL7 Data Type - FHIR R4_ DLD[Location-Discharge] - Sheet1.csv	1	DLD.1	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+datatype	DLD[Location-Discharge]	datatypes/HL7 Data Type - FHIR R4_ DLD[Location-Discharge] - Sheet1.csv	1	DLD.1	Vocabulary Mapping	DischargedToLocation	DischargedToLocation	exact
+datatype	DR[Period]	datatypes/HL7 Data Type - FHIR R4_ DR[Period] - Sheet1.csv	1	DR.1	Data Type Mapping	DTM[DateTime]	DTM[dateTime]	folded
+datatype	DR[Period]	datatypes/HL7 Data Type - FHIR R4_ DR[Period] - Sheet1.csv	2	DR.2	Data Type Mapping	DTM[DateTime]	DTM[dateTime]	folded
+datatype	XCN[PractitionerRole]	datatypes/HL7 Data Type - FHIR R4_ XCN[PractitionerRole] - Sheet1.csv	2	XCN.2	Data Type Mapping	FN[HumanName]	FN[HumanName]	exact
+datatype	XCN[PractitionerRole]	datatypes/HL7 Data Type - FHIR R4_ XCN[PractitionerRole] - Sheet1.csv	9	XCN.9	Data Type Mapping	HD[Organization]	HD[Organization]	exact
+datatype	XCN[PractitionerRole]	datatypes/HL7 Data Type - FHIR R4_ XCN[PractitionerRole] - Sheet1.csv	10	XCN.9	Data Type Mapping	HD[uri]	HD[uri]	exact
+datatype	XCN[PractitionerRole]	datatypes/HL7 Data Type - FHIR R4_ XCN[PractitionerRole] - Sheet1.csv	11	XCN.10	Vocabulary Mapping	NameType	NameType	exact
+datatype	XCN[PractitionerRole]	datatypes/HL7 Data Type - FHIR R4_ XCN[PractitionerRole] - Sheet1.csv	16	XCN.13	Vocabulary Mapping	IdentifierType	IdentifierType	exact
+datatype	XCN[PractitionerRole]	datatypes/HL7 Data Type - FHIR R4_ XCN[PractitionerRole] - Sheet1.csv	17	XCN.14	Data Type Mapping	HD[Location]	HD[Location]	exact
+datatype	XCN[PractitionerRole]	datatypes/HL7 Data Type - FHIR R4_ XCN[PractitionerRole] - Sheet1.csv	20	XCN.17	Data Type Mapping	DR[Period]	DR[Period]	exact
+datatype	XCN[PractitionerRole]	datatypes/HL7 Data Type - FHIR R4_ XCN[PractitionerRole] - Sheet1.csv	22	XCN.18	Vocabulary Mapping	NameAssemblyOrder	NameAssemblyOrder	exact
+datatype	PLN[Identifier]	datatypes/HL7 Data Type - FHIR R4_ PLN[Identifier] - Sheet1.csv	2	PLN.2	Data Type Mapping	CWE[CodeableConcept]	CWE[CodeableConcept]	exact
+datatype	PLN[Identifier]	datatypes/HL7 Data Type - FHIR R4_ PLN[Identifier] - Sheet1.csv	2	PLN.2	Vocabulary Mapping	PractitionerIDNumberType	PractitionerIDNumberType	exact
+datatype	TQ[ServiceRequest]	datatypes/HL7 Data Type - FHIR R4_ TQ[ServiceRequest] - Sheet1.csv	1	TQ.1	Data Type Mapping	CQ[Quantity]	CQ[Quantity]	exact
+datatype	TQ[ServiceRequest]	datatypes/HL7 Data Type - FHIR R4_ TQ[ServiceRequest] - Sheet1.csv	2	TQ.2	Data Type Mapping	RI[Timing]	RI[Timing]	exact
+datatype	TQ[ServiceRequest]	datatypes/HL7 Data Type - FHIR R4_ TQ[ServiceRequest] - Sheet1.csv	7	TQ.4	Data Type Mapping	TS[DateTime]	TS[dateTime]	folded
+datatype	TQ[ServiceRequest]	datatypes/HL7 Data Type - FHIR R4_ TQ[ServiceRequest] - Sheet1.csv	8	TQ.5	Data Type Mapping	TS[DateTime]	TS[dateTime]	folded
+datatype	TQ[ServiceRequest]	datatypes/HL7 Data Type - FHIR R4_ TQ[ServiceRequest] - Sheet1.csv	9	TQ.6	Vocabulary Mapping	ExtendedPriorityCodes	ExtendedPriorityCodes	exact
+datatype	EI[Identifier-Organization]	datatypes/HL7 Data Type - FHIR R4_ EI[Identifier-Organization] - Sheet1.csv	4	EI.4	Data Type Mapping	ID[CodeableConcept]	ID[CodeableConcept]	exact
+datatype	CQ[Quantity]	datatypes/HL7 Data Type - FHIR R4_ CQ[Quantity] - Sheet1.csv	2	CQ.2	Data Type Mapping	CWE[string]	CWE[string]	exact
+datatype	RI[Timing]	datatypes/HL7 Data Type - FHIR R4_ RI[Timing] - Sheet1.csv	1	RI-1	Vocabulary Mapping	RepeatPattern	RepeatPattern	exact
+datatype	TS[dateTime]	datatypes/HL7 Data Type - FHIR R4_ TS[dateTime] - Sheet1.csv	1	TS.1	Data Type Mapping	DTM[DateTime]	DTM[dateTime]	folded

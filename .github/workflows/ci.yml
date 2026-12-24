@@ -26,7 +26,7 @@ jobs:
       - name: Format, analyze & test each package
         run: |
           failed=""
-          for d in cicada cicada_generator cicada_ehr cicada_flutter; do
+          for d in cicada cicada_generator cicada_ehr cicada_flutter cicada_v2; do
             echo "::group::$d"
             if grep -q "^  flutter:" "$d/pubspec.yaml"; then bin=flutter; else bin=dart; fi
             if ! (

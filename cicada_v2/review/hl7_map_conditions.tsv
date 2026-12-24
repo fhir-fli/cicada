@@ -1,0 +1,313 @@
+kind	map	identifier	target	computable ANTLR	computable FHIRPath	narrative
+message	VXU_V04	VXU_V04.MSH	Provenance[1]			If there is a source in MSH-4, or known based on the configuration.
+message	VXU_V04	VXU_V04.SFT	Provenance[1].entity.what(Device)			If the software does represent not the original source system
+message	VXU_V04	VXU_V04.SFT	Provenance[1].entity.what(Device)			If the software represents the original source system
+message	VXU_V04	VXU_V04.PID	Provenance[4]	IF PID-33 AND PID-34 VALUED		One  may drop PID-33 from the condition if PID-34 Last Update Facility is still sufficient without a date.
+message	VXU_V04	VXU_V04.PD1	Observation[3]	IF PD1-7 VALUED		
+message	VXU_V04	VXU_V04.PATIENT_VISIT.PV1	Encounter[1]			Only if the system wants to know about the encounter related to the immunization event
+message	VXU_V04	VXU_V04.PATIENT_VISIT.PV1	Basic	IF PV1-43 VALUED		
+message	VXU_V04	VXU_V04.PATIENT_VISIT.PV1	Coverage[1]	IF PV1-20 VALUE		
+message	VXU_V04	VXU_V04.PERSON_OBSERVATION.OBX	Observation[1]	IF OBX-5 LST.count LESS THAN OR EQUALS 1 OR OBX-2 IS "NA"		
+message	VXU_V04	VXU_V04.PERSON_OBSERVATION.OBX	Observation[1]	IF  OBX-5 LST.count GREATER THAN 1 AND OBX-2 IS NOT "NA"		
+message	VXU_V04	VXU_V04.PERSON_OBSERVATION.PRT	Device[1]	IF PRT-10 VALUED		
+message	VXU_V04	VXU_V04.PERSON_OBSERVATION.PRT	Observation[1]	IF PRT-9 VALUED OR IF PRT-14 VALUED		
+message	VXU_V04	VXU_V04.PERSON_OBSERVATION.PRT	PractitionerRole[1]	IF PRT-5 VALUED		
+message	VXU_V04	VXU_V04.ORDER.ORC	ServiceRequest[1]			Only if the system wants to know about the order that lead to the immunization event
+message	VXU_V04	VXU_V04.ORDER.PRT	PractitionerRole[2]	IF PRT-4.1 EQUALS "OP" AND PRT-4.3 EQUALS "HL70443"	(element("4.1")="OP")and(element("4.3")="HL70443")	
+message	VXU_V04	VXU_V04.ORDER.PRT	Immunization[1].performer.function.coding.code="OP'"	IF PRT-4.1 EQUALS "OP" AND PRT-4.3 EQUALS "HL70443"	(element("4.1")="OP")and(element("4.3")="HL70443")	
+message	VXU_V04	VXU_V04.ORDER.PRT	Immunization[1].performer.function.coding.system="http://terminology.hl7.org/CodeSystem/v2-0443"	IF PRT-4.1 EQUALS "OP" AND PRT-4.3 EQUALS "HL70443"	(element("4.1")="OP")and(element("4.3")="HL70443")	
+message	VXU_V04	VXU_V04.ORDER.PRT	PractitionerRole[3]	IF PRT-4.1 EQUALS "AP" AND PRT-4.3 EQUALS "HL70443"	(element("4.1")="AP")and(element("4.3")="HL70443")	
+message	VXU_V04	VXU_V04.ORDER.PRT	Immunization[1].performer.function.coding.code="AP'"	IF PRT-4.1 EQUALS "AP" AND PRT-4.3 EQUALS "HL70443"	(element("4.1")="AP")and(element("4.3")="HL70443")	
+message	VXU_V04	VXU_V04.ORDER.PRT	Immunization[1].performer.function.coding.system="http://terminology.hl7.org/CodeSystem/v2-0443"	IF PRT-4.1 EQUALS "AP" AND PRT-4.3 EQUALS "HL70443"	(element("4.1")="AP")and(element("4.3")="HL70443")	
+message	VXU_V04	VXU_V04.ORDER.OBSERVATION.OBX	Observation[2]	IF OBX-5 LST.count LESS THAN OR EQUALS 1 AND OBX-2 IS "NA"		Some observations about the immunization may map to elements within the Immuniation resource rather than an independent Observation resource. For example, funding source, patient eligibility and educational material are often sent as OBX segments but map to Immunization elements.  Specific guidance on how to map, e.g., the US CDC implementation guide on immunizations, will be provided separately at a future time TBD.
+message	VXU_V04	VXU_V04.ORDER.OBSERVATION.OBX	Observation[2]	IF OBX-5 LST.count GREATER THAN 1 AND OBX-2 IS NOT "NA"		Some observations about the immunization may map to elements within the Immuniation resource rather than an independent Observation resource. For example, funding source, patient eligibility and educational material are often sent as OBX segments but map to Immunization elements.  Specific guidance on how to map, e.g., the US CDC implementation guide on immunizations, will be provided separately at a future time TBD.
+message	VXU_V04	VXU_V04.ORDER.OBSERVATION.PRT	Device[2]	IF PRT-10 VALUED		
+message	VXU_V04	VXU_V04.ORDER.OBSERVATION.PRT	Observation[2]	IF PRT-9 VALUED OR IF PRT-14 VALUED		
+message	VXU_V04	VXU_V04.ORDER.OBSERVATION.PRT	PractitionerRole[4]	IF PRT-5 VALUED		
+segment	MSH[MessageHeader]	MSH-3	source[1].endpoint	IF MSH-24 NOT VALUED		
+segment	MSH[MessageHeader]	MSH-5	destination[1].name	IF MSH-25 VALUED		
+segment	MSH[MessageHeader]	MSH-5	destination[1].endpoint	IF MSH-25 NOT VALUED		
+segment	MSH[MessageHeader]	MSH-6	destination[1].receiver(Organization)	IF MSH-23 NOT VALUED		
+segment	MSH[MessageHeader]	MSH-24	source.endpoint.extension.url	IF MSH-24 NOT VALUED AND MSH-3 NOT VALUED		
+segment	MSH[MessageHeader]	MSH-24	source.endpoint.extension.valueCode	IF MSH-24 NOT VALUED AND MSH-3 NOT VALUED		
+segment	MSH[MessageHeader]	MSH-25	destination[1].endpoint.extension.url	IF MSH-25 NOT VALUED AND MSH-5 NOT VALUED		
+segment	MSH[MessageHeader]	MSH-25	destination[1].endpoint.extension.valueCode	IF MSH-25 NOT VALUED AND MSH-5 NOT VALUED		
+segment	MSH[Provenance-Source]	MSH	entity[1].what(DocumentReference.content.attachment.url)			when you hold on to/persist the v2 message in a data store
+segment	MSH[Provenance-Source]	MSH	entity[1].what(DocumentReference.content.attachment.data)			when you do not hold on to/persist the v2 message in a data store
+segment	MSH[Provenance-Source]	MSH	entity[1].what(DocumentReference.status)			when you do not hold on to/persist the v2 message in a data store
+segment	MSH[Provenance-Source]	MSH-3	entity[2].what(Device.identifier)	IF MSH-3 AND MSH-24 VALUED		
+segment	MSH[Provenance-Source]	MSH-3	entity[2].role	IF MSH-3 AND MSH-24 VALUED		
+segment	MSH[Provenance-Source]	MSH-4	agent[1].who(Organization)	IF MSH-22 NOT VALUED		
+segment	MSH[Provenance-Source]	MSH-4	agent[1].type.coding.code	IF MSH-22 NOT VALUED		
+segment	MSH[Provenance-Source]	MSH-4	agent[1].type.coding.system	IF MSH-22 NOT VALUED		
+segment	MSH[Provenance-Transformation]	MSH	entity[1].what(DocumentReference.content.attachment.url)			when you hold on to/persist the v2 message in a data store
+segment	MSH[Provenance-Transformation]	MSH	entity[1].what(DocumentReference.content.attachment.data)			when you do not hold on to/persist the v2 message in a data store
+segment	NK1[Patient]	NK1-35				Use your local extension, e.g., US = US Core Race Extension, AUS = indiginous extension.
+segment	NK1[RelatedPerson]	NK1-35				Use your local extension, e.g., US = US Core Race Extension, AUS = indiginous extension.
+segment	NK1[RelatedPerson]	NK1-37	identifier[3].type.coding.code			If in the US and various other jurisdictions
+segment	NK1[RelatedPerson]	NK1-37	identifier[3].type.coding.code			If outside the US for certain jurisdictions
+segment	OBX[Observation-Component]	OBX-4	$this			Map to Observation.partOf or Observation.hasMember or Observation.DerivedFrom according to the implementation guidance for the v2 message at hand, otherwise map to the extension-sub-id to enable the final destination to determine how to structure the observations.
+segment	OBX[Observation-Component]	OBX-5	component[each].valueQuantity	IF OBX-2 EQUALS "NM"		
+segment	OBX[Observation-Component]	OBX-5	component[each].valueString	IF OBX-2 IN ("ST", "FT", "TX")		Any markup in ST, FT or TX data may not present properly given that valueString is a string data type
+segment	OBX[Observation-Component]	OBX-5	component[each].valueCodeableConcept	IF OBX-2 EQUALS "CF"		
+segment	OBX[Observation-Component]	OBX-5	component[each].valueCodeableConcept	IF OBX-2 EQUALS "CNE"		
+segment	OBX[Observation-Component]	OBX-5	component[each].valueCodeableConcept	IF OBX-2 EQUALS "CE"		
+segment	OBX[Observation-Component]	OBX-5	component[each].valueCodeableConcept	IF OBX-2 EQUALS "CWE"		
+segment	OBX[Observation-Component]	OBX-5	component[each].valueCodeableConcept	IF OBX-2 EQUALS "IS"		
+segment	OBX[Observation-Component]	OBX-5	component[each].valuePeriod	IF OBX-2 EQUALS "DR"		
+segment	OBX[Observation-Component]	OBX-5	component[each].valueDateTime	IF OBX-2 IN ("DTM", "DT")		
+segment	OBX[Observation-Component]	OBX-5	component[each].valueRange	IF OBX-2 EQUALS "NR"		
+segment	OBX[Observation-Component]	OBX-5	component[each].valueString	IF OBX-2 EQUALS "VR"		
+segment	OBX[Observation-Component]	OBX-5	component[each].valueTime	IF OBX-2 EQUALS "TM"		
+segment	OBX[Observation-Component]	OBX-5	component[each].valueString	IF (OBX-2 EQUALS "SN"  AND OBX-5.1  EQUALS "<>"		
+segment	OBX[Observation-Component]	OBX-5	component[each].valueRatio[1]	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")		
+segment	OBX[Observation-Component]	OBX-5	component[each].valueRange[1]	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"		
+segment	OBX[Observation-Component]	OBX-5	component[each].valueString	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "+"		
+segment	OBX[Observation-Component]	OBX-5	component[each].valueQuantity[1]	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 NOT IN (":", "/", "-", "+")		
+segment	OBX[Observation-Component]	OBX-5	component[each].valueString			If line 19 through 23 all fail while OBX-2 = SN
+segment	OBX[Observation-Component]	OBX-5		IF OBX-2 EQUALS "NA"		
+segment	OBX[Observation-Component]	OBX-5	component[each].extension[1].url	IF OBX-2 EQUALS "ED" AND IF OBX-5.4 EQUALS "Base64"		If none of the other observations in OBX-5 are not derived from the documentation included
+segment	OBX[Observation-Component]	OBX-5	component[each].extension[1].valueAttachment	IF OBX-2 EQUALS "ED" AND IF OBX-5.4 EQUALS "Base64"		If none of the other observations in OBX-5 are not derived from the documentation included
+segment	OBX[Observation-Component]	OBX-5	derivedFrom(DocumentReference)	IF OBX-2 EQUALS "ED" AND IF OBX-5.4 EQUALS "Base64"		And if other observation in OBX-5 are derived from the documentation included
+segment	OBX[Observation-Component]	OBX-5		IF OBX-2 EQUALS "EI"		
+segment	OBX[Observation-Component]	OBX-5	component[each].extension[1].url	IF OBX-2 EQUALS "RP"		If none of the other observations in OBX-5 are not derived from the documentation referenced
+segment	OBX[Observation-Component]	OBX-5	component[each].extension[1].valueAttachment	IF OBX-2 EQUALS "RP"		If none of the other observations in OBX-5 are not derived from the documentation referenced
+segment	OBX[Observation-Component]	OBX-5	derivedFrom(DocumentReference)	IF OBX-2 EQUALS "RP"		And if other observation in OBX-5 are derived from the documentation being referenced
+segment	OBX[Observation-Component]	OBX-6	component[each].valueQuantity	IF OBX-2 IN ("NA", "NM")		
+segment	OBX[Observation-Component]	OBX-6	component[each].valueQuantity[1]	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 NOT IN (":", "/", "-", "+")		
+segment	OBX[Observation-Component]	OBX-6	component[each].valueRange[1].low	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"		
+segment	OBX[Observation-Component]	OBX-6	component[each].valueRange[1].high	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"		
+segment	OBX[Observation-Component]	OBX-6	component[each].valueRatio[1].numerator	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")		
+segment	OBX[Observation-Component]	OBX-6	component[each].valueRatio[1].denominator	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")		
+segment	OBX[Observation-Component]	OBX-11	status.extension[1].url	IF OBX-11 IS "X"		
+segment	OBX[Observation-Component]	OBX-11	status.extension[1].valueCodeableConcept.coding.code	IF OBX-11 IS "X"		
+segment	OBX[Observation-Component]	OBX-11	status.extension[1].valueCodeableConcept.coding.system	IF OBX-11 IS "X"		
+segment	OBX[Observation-Component]	OBX-11	dataAbsentReason.coding[2].code	IF OBX-11 IS "N"		
+segment	OBX[Observation-Component]	OBX-11	dataAbsentReason.coding[2].system	IF OBX-11 IS "N"		
+segment	OBX[Observation-Component]	OBX-23	performer[2](PractitionerRole.organization(Organization))	IF OBX-25 VALUED		
+segment	OBX[Observation-Component]	OBX-24	performer[2](PractitionerRole.organization(Organization.address))	IF OBX-25 VALUED		
+segment	OBX[Observation-Component]	OBX-33	extension[1].uri	IF OBX-33 COUNT>1		
+segment	OBX[Observation-Component]	OBX-33	extension[1].valueReference(Group.member.entity(Specimen.identifier[1])	IF OBX-33 COUNT>1		
+segment	OBX[Observation-Component]	OBX-33	extension[2].uri	IF OBX-33 COUNT>1		
+segment	OBX[Observation-Component]	OBX-33	extension[2].valueReference(Group.member.entity(Specimen.identifier[2]))	IF OBX-33 COUNT>1		
+segment	OBX[Observation-Component]	OBX-33	specimen(Specimen.identifier[1])	IF OBX-33 COUNT=1		
+segment	OBX[Observation-Component]	OBX-33	specimen(Specimen.identifier[2])	IF OBX-33 COUNT=1		
+segment	OBX[Observation]	OBX-4	$this			Map to Observation.partOf or Observation.hasMember or Observation.DerivedFrom according to the implementation guidance for the v2 message at hand, otherwise map to the extension-sub-id to enable the final destination to determine how to structure the observations.
+segment	OBX[Observation]	OBX-5	valueQuantity.value	IF OBX-2 EQUALS "NM"		
+segment	OBX[Observation]	OBX-5	valueString	IF OBX-2 IN ("ST", "FT", "TX")		Any markup in ST, FT or TX data may not present properly given that valueString is a string data type
+segment	OBX[Observation]	OBX-5	valueCodeableConcept[1]	IF OBX-2 EQUALS "CF"		
+segment	OBX[Observation]	OBX-5	valueCodeableConcept	IF OBX-2 EQUALS "CNE"		
+segment	OBX[Observation]	OBX-5	valueCodeableConcept	IF OBX-2 EQUALS "CE"		
+segment	OBX[Observation]	OBX-5	valueCodeableConcept	IF OBX-2 EQUALS "CWE"		
+segment	OBX[Observation]	OBX-5	valueCodeableConcept	IF OBX-2 EQUALS "IS"		
+segment	OBX[Observation]	OBX-5	valuePeriod	IF OBX-2 EQUALS "DR"		
+segment	OBX[Observation]	OBX-5	valueDateTime	IF OBX-2 IN ("DTM", "DT")		
+segment	OBX[Observation]	OBX-5	valueRange	IF OBX-2 EQUALS "NR"		
+segment	OBX[Observation]	OBX-5	valueString	IF OBX-2 EQUALS "VR"		
+segment	OBX[Observation]	OBX-5	valueTime	IF OBX-2 EQUALS "TM"		
+segment	OBX[Observation]	OBX-5	valueString	IF (OBX-2 EQUALS "SN"  AND OBX-5.1  EQUALS "<>"		
+segment	OBX[Observation]	OBX-5	valueRatio[1]	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")		
+segment	OBX[Observation]	OBX-5	valueRange[1]	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"		
+segment	OBX[Observation]	OBX-5	valueString	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "+"		
+segment	OBX[Observation]	OBX-5	valueQuantity[1]	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 NOT IN (":", "/", "-", "+")		
+segment	OBX[Observation]	OBX-5	valueString			If line 19 through 23 all fail while OBX-2 = SN
+segment	OBX[Observation]	OBX-5	valueSampedData	IF OBX-2 EQUALS "NA"		
+segment	OBX[Observation]	OBX-5	extension[1].url	IF OBX-2 EQUALS "ED" AND IF OBX-5.4 EQUALS "Base64"		
+segment	OBX[Observation]	OBX-5	extension[1].valueAttachment	IF OBX-2 EQUALS "ED" AND IF OBX-5.4 EQUALS "Base64"		
+segment	OBX[Observation]	OBX-5		IF OBX-2 EQUALS "EI"		
+segment	OBX[Observation]	OBX-5	extension[1].url	IF OBX-2 EQUALS "RP"		
+segment	OBX[Observation]	OBX-5	extension[1].valueAttachment	IF OBX-2 EQUALS "RP"		
+segment	OBX[Observation]	OBX-6	valueQuantity[1]	IF OBX-2 IN ("NA", "NM")		
+segment	OBX[Observation]	OBX-6	valueQuantity[1]	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 NOT IN (":", "/", "-", "+")		
+segment	OBX[Observation]	OBX-6	valueRange[1].low	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"		
+segment	OBX[Observation]	OBX-6	valueRange[1].high	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"		
+segment	OBX[Observation]	OBX-6	valueRatio[1].numerator	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")		
+segment	OBX[Observation]	OBX-6	valueRatio[1].denominator	IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")		
+segment	OBX[Observation]	OBX-11	status.extension[1].url	IF OBX-11 IS "X"		
+segment	OBX[Observation]	OBX-11	status.extension[1].valueCodeableConcept.coding.code	IF OBX-11 IS "X"		
+segment	OBX[Observation]	OBX-11	status.extension[1].valueCodeableConcept.coding.system	IF OBX-11 IS "X"		
+segment	OBX[Observation]	OBX-11	dataAbsentReason.coding[2].code	IF OBX-11 IS "N"		
+segment	OBX[Observation]	OBX-11	dataAbsentReason.coding[2].system	IF OBX-11 IS "N"		
+segment	OBX[Observation]	OBX-23	performer[2](Organization)	IF OBX-25 NOT VALUED		
+segment	OBX[Observation]	OBX-23	performer[2](PractitionerRole[1].organization(Organization))	IF OBX-25 VALUED		
+segment	OBX[Observation]	OBX-24	performer[2](Organization.address)	IF OBX-25 NOT VALUED		
+segment	OBX[Observation]	OBX-24	performer[2](PractitionerRole[1].organization(Organization.address))	IF OBX-25 VALUED		
+segment	OBX[Observation]	OBX-33	extension[1].uri	IF OBX-33 COUNT>1		
+segment	OBX[Observation]	OBX-33	extension[1].valueReference(Group.member.entity(Specimen.identifier[1])	IF OBX-33 COUNT>1		
+segment	OBX[Observation]	OBX-33	extension[2].uri	IF OBX-33 COUNT>1		
+segment	OBX[Observation]	OBX-33	extension[2].valueReference(Group.member.entity(Specimen.identifier[2]))	IF OBX-33 COUNT>1		
+segment	OBX[Observation]	OBX-33	specimen(Specimen.identifier[1])	IF OBX-33 COUNT=1		
+segment	OBX[Observation]	OBX-33	specimen(Specimen.identifier[2])	IF OBX-33 COUNT=1		
+segment	ORC[ServiceRequest]	ORC-1	status	IF ORC-5 NOT VALUED	ORC.element("5").empty()	
+segment	ORC[ServiceRequest]	ORC-2	identifier[1]	IF OBR-2 NOT VALUED	OBR.element("2").empty()	
+segment	ORC[ServiceRequest]	ORC-2	identifier[1].type.coding.code	IF OBR-2 NOT VALUED	OBR.element("2").empty()	
+segment	ORC[ServiceRequest]	ORC-2	identifier[1].type.coding.system	IF OBR-2 NOT VALUED	OBR.element("2").empty()	
+segment	ORC[ServiceRequest]	ORC-3	identifier[2]	IF OBR-3 NOT VALUED	OBR.element("3").empty()	
+segment	ORC[ServiceRequest]	ORC-3	identifier[2].type.coding.code	IF OBR-3 NOT VALUED	OBR.element("3").empty()	
+segment	ORC[ServiceRequest]	ORC-3	identifier[2].type.coding.system	IF OBR-3 NOT VALUED	OBR.element("3").empty()	
+segment	ORC[ServiceRequest]	ORC-4	requisition[1].value			If ORC-4 data type "EI" is used
+segment	ORC[ServiceRequest]	ORC-4	requisition[1].type.coding.code			If ORC-4 data type "EI" is used
+segment	ORC[ServiceRequest]	ORC-4	requisition[1].type.coding.system			If ORC-4 data type "EI" is used
+segment	ORC[ServiceRequest]	ORC-4	requisition[2].value			If ORC-4 data type "EIP" is used
+segment	ORC[ServiceRequest]	ORC-4	requisition[2].type.coding.code			If ORC-4 data type "EIP" is used
+segment	ORC[ServiceRequest]	ORC-4	requisition[2].type.coding.system			If ORC-4 data type "EIP" is used
+segment	ORC[ServiceRequest]	ORC-4	identifier[3].value	IF ORC-4.2 VALUED AND ORC-38 IS NOT VALUED		If ORC-4 data type "EIP" is used
+segment	ORC[ServiceRequest]	ORC-4	identifier[3].type.coding.code	IF ORC-4.2 VALUED AND ORC-38 IS NOT VALUED		If ORC-4 data type "EIP" is used
+segment	ORC[ServiceRequest]	ORC-4	identifier[3].type.coding.system	IF ORC-4.2 VALUED AND ORC-38 IS NOT VALUED		If ORC-4 data type "EIP" is used
+segment	ORC[ServiceRequest]	ORC-9	authoredOn	IF ORC.1 IS "NW"	ORC.element("1")="NW"	
+segment	ORC[ServiceRequest]	ORC-14	extension[3].url	IF OBR-17 NOT VALUED	OBR.element("17").empty()	
+segment	ORC[ServiceRequest]	ORC-14	extension[3].valueContactPoint	IF OBR-17 NOT VALUED	OBR.element("17").empty()	
+segment	ORC[ServiceRequest]	ORC-16	extension[3].url	IF ORC-5 NOT VALUED		
+segment	ORC[ServiceRequest]	ORC-16	extension[3].valueCodeableConcept	IF ORC-5 NOT VALUED		
+segment	ORC[ServiceRequest]	ORC-33	identifier[4]	IF OBR-53 NOT VALUED	OBR.element("2").empty()	
+segment	ORC[ServiceRequest]	ORC-33	identifier[4].type.coding.code	IF OBR-53 NOT VALUED	OBR.element("2").empty()	
+segment	ORC[ServiceRequest]	ORC-33	identifier[4].type.coding.system	IF OBR-53 NOT VALUED	OBR.element("2").empty()	
+segment	PID[Patient]	PID-7	birthDate.extension[1].url	IF PID-7 LENGTH GREATER THAN 8		
+segment	PID[Patient]	PID-7	birthDate.extension[1].valueDateTime	IF PID-7 LENGTH GREATER THAN 8		
+segment	PID[Patient]	PID-10				PID-10 is may map different based on local requirements and should use the local extension, e.g., US = US Core Race Extension, AUS = indiginous extension.
+segment	PID[Patient]	PID-12	address[1].district	IF PID-11 LST.COUNT EQUALS 1 AND PID-11.9 IS NOT VALUED		
+segment	PID[Patient]	PID-12	address[2].district	IF PID-11 LST.COUNT EQUALS 1 AND PID-11.9 IS VALUED NOT EQUAL PID-12		
+segment	PID[Patient]	PID-12	address[2].district	IF PID-11 LST.COUNT GREATER THAN 1		
+segment	PID[Patient]	PID-12	address[1].district	IF PID-11 IS NOT VALUED		
+segment	PID[Patient]	PID-13	telecom[1].use	IF PID-13.2 IS NOT VALUED		
+segment	PID[Patient]	PID-14	telecom[2].use	IF PID-14.2 IS NOT VALUED		
+segment	PID[Patient]	PID-19	identifier[4].type.coding.code			If in the US and various other jurisdictions
+segment	PID[Patient]	PID-19	identifier[4].type.coding.code			If outside the US for certain jurisdictions
+segment	PID[Patient]	PID-22				If PID-22 is for administrative purposes use, then use your local extension, e.g., for US = US Core Ethnicity.
+segment	PID[Patient]	PID-24	multipleBirthBoolean	IF PID-25 NOT VALUED		
+segment	PID[Patient]	PID-30	deceasedBoolean	IF PID-29 NOT VALUED		
+segment	PRT[Device]	PRT-2		IF PRT-2 IS "D"		inactivate the relationship between the mapped resource that the PRT segment is asociated with in the message with the Device resource.
+segment	PRT[Device]	PRT-2		IF PRT-2 IS IN ("A", "S", "U", X")		activate the relationship between the mapped resource that the PRT segment is asociated with in the message with the Device resource.
+segment	PRT[Device]	PRT-10	udiCarrier[1]			If it represents a HRF or AIDC
+segment	PRT[Device]	PRT-10	identifier			If not an HRF or AIDC
+segment	PRT[Observation-Location]	PRT-2		IF PRT-2 IS "D"		inactivate the relationship between the mapped resource that the PRT segment is asociated with in the message with the location on the Observation resource.
+segment	PRT[Observation-Location]	PRT-2		IF PRT-2 IS IN ("A", "S", "U", X")		activate the relationship between the mapped resource that the PRT segment is asociated with in the message with the location on the Observation resource.
+segment	PRT[PractitionerRole]	PRT-2		IF PRT-2 IS "D"		inactivate the relationship between the mapped resource that the PRT segment is asociated with in the message with the PractitionerRole resource.
+segment	PRT[PractitionerRole]	PRT-2		IF PRT-2 IS IN ("A", "S", "U", X")		activate the relationship between the mapped resource that the PRT segment is asociated with in the message with the PractitionerRole resource.
+segment	PRT[PractitionerRole]	PRT-15	telecom	IF PRT-23 NOT VALUED		
+segment	PRT[PractitionerRole]	PRT-15	telecom[1]	IF PRT-23 IS "B"		
+segment	PRT[PractitionerRole]	PRT-15	telecom[2]	IF PRT-23 IS "C"		
+segment	PRT[PractitionerRole]	PRT-15	telecom[3]	IF PRT-23 IS "E"		
+segment	PRT[PractitionerRole]	PRT-15	telecom[4]	IF PRT-23 IS "F"		
+segment	PRT[PractitionerRole]	PRT-15	telecom[5]	IF PRT-23 IS "H"		
+segment	PRT[PractitionerRole]	PRT-15	telecom[6]	IF PRT-23 IS "O"		
+segment	PRT[PractitionerRole]	PRT-23	telecom[1].extension[1].url	IF PRT-23.1 IS "B"		
+segment	PRT[PractitionerRole]	PRT-23	telecom[1].extension[1].valueBoolean	IF PRT-23.1 IS "B"		
+segment	PRT[PractitionerRole]	PRT-23	telecom[2].extension[1].url	IF PRT-23.1 IS "C"		
+segment	PRT[PractitionerRole]	PRT-23	telecom[2].extension[1].valueBoolean	IF PRT-23.1 IS "C"		
+segment	PRT[PractitionerRole]	PRT-23	telecom[3].extension[1].url	IF PRT-23.1 IS "E"		
+segment	PRT[PractitionerRole]	PRT-23	telecom[3].extension[1].valueBoolean	IF PRT-23.1 IS "E"		
+segment	PRT[PractitionerRole]	PRT-23	telecom[4].extension[1].url	IF PRT-23 IS "F"		
+segment	PRT[PractitionerRole]	PRT-23	telecom[4].extension[1].valueBoolean	IF PRT-23 IS "F"		
+segment	PRT[PractitionerRole]	PRT-23	telecom[5].extension[1].url	IF PRT-23 IS "H"		
+segment	PRT[PractitionerRole]	PRT-23	telecom[5].extension[1].valueBoolean	IF PRT-23 IS "H"		
+segment	PRT[PractitionerRole]	PRT-23	telecom[6].extension[1].url	IF PRT-23 IS "O"		
+segment	PRT[PractitionerRole]	PRT-23	telecom[6].extension[1].valueBoolean	IF PRT-23 IS "O"		
+segment	PV1[Encounter]	PV1-2	status	IF PV1-45 NOT VALUED		
+segment	PV1[Encounter]	PV1-3	location[1].status	IF PV1-2.1 NOT EQUALS "P"		
+segment	PV1[Encounter]	PV1-3	location[1].status	IF PV1-2.1 EQUALS "P"		
+segment	PV1[Encounter]	PV1-40	location[1].location(Location.operationalStatus)	IF PV1-3.2 OR PV1-3.3 VALUED		
+segment	PV1[Encounter]	PV1-45	status="finished"	IF PV1-45 VALUED		
+segment	PV1[Patient]	PV1-16	extension[1].url			If person level VIP
+segment	PV1[Patient]	PV1-16	extension[1].valueCodeableConcept			If person level VIP
+segment	RXA[Immunization]	RXA-20	status	IF RXA-21 NOT EQUALS "D"		
+segment	RXA[Immunization]	RXA-20	status	IF NOT VALUED AND RXA-21 NOT EQUALS "D"		
+segment	RXA[Immunization]	RXA-21	status	IF RXA-21 EQUALS "D"		
+segment	RXA[Immunization]	RXA-22	recorded	IF RXA-21 EQUALS "A"		
+segment	SFT[Device]	SFT-1	manufacturer	If XON.1 IS VALUED AND XON.10 NOT VALUED		
+segment	SFT[Device]	SFT-1		IF XON.10 is valued		
+datatype	CE[CodeableConcept]	CE.1	coding[1].code			If mapped to FHIR, use Code System and Display
+datatype	CF[CodeableConcept]	CWE.1	coding[1].code			If mapped to FHIR, use Code System and Display
+datatype	CWE[CodeableConcept]	CWE.1	coding[1].code			If mapped to FHIR, use Code System and Display
+datatype	CWE[Quantity]	CWE.1	Quantity.code	IF CWE.1 IS VALUED AND CWE.3 IS VALUED		
+datatype	CWE[Quantity]	CWE.1	Quantity.unit	If CWE.2 IS NOT VALUED		
+datatype	CWE[Quantity]	CWE.3	Quantity.system	IF CWE.1 IS VALUED AND CWE.3 IS VALUED		
+datatype	CWE[code]	CWE.4	$value	IF CWE.1 NOT VALUED		
+datatype	CWE[string]	CWE.2	$value	IF CWE.9 NOT VALUED		
+datatype	CWE[uri]	CWE.4	$value	IF CWE.1 NOT VALUED		
+datatype	CX[Identifier]	CX.4	assigner(Organization)			If not in http://hl7.org/implement/standards/fhir/identifier-registry.html then determine whether organization or system
+datatype	CX[Identifier]	CX.4	system	IF CX.4 IN http://hl7.org/implement/standards/fhir/identifier-registry.html		
+datatype	CX[RelatedPerson-Mother]	CX.4	identifier.assigner(Organization)			If not in http://hl7.org/implement/standards/fhir/identifier-registry.html then determine whether organization or system
+datatype	CX[RelatedPerson-Mother]	CX.4	identifier.system	IF CX.4 IN http://hl7.org/implement/standards/fhir/identifier-registry.html		
+datatype	ED[Attachment]	ED.2	extension[1].url	IF ED.3 NOT VALUED		
+datatype	ED[Attachment]	ED.2	extension[1].valueCodeableConcept	IF ED.3 NOT VALUED		
+datatype	ED[DocumentReference]	ED.2	content.attachment.extension[1].url	IF ED.3 NOT VALUED		
+datatype	ED[DocumentReference]	ED.2	content.attachment.extension[1].valueCodeableConcept	IF ED.3 NOT VALUED		
+datatype	HD[Device]	HD.3	identifier[2].system	IF HD.3 IN ("ISO", "UUID")		
+datatype	HD[Location]	HD.2	identifier.value	IF HD.3 IN ("ISO", "UUID")		
+datatype	HD[MessageHeader.destination-endpoint]	HD.2	endpoint	IF HD-3 = "ISO"		
+datatype	HD[MessageHeader.destination-endpoint]	HD.2	endpoint	IF HD-3 = "UUID"		
+datatype	HD[MessageHeader.destination-endpoint]	HD.2	endpoint	IF HD-3 NOT IN ("ISO", "UUID")		
+datatype	HD[MessageHeader.destination-endpoint]	HD.3	endpoint.extension.url	IF NOT VALUED		
+datatype	HD[MessageHeader.destination-endpoint]	HD.3	endpoint.extension.valueCode	IF NOT VALUED		
+datatype	HD[MessageHeader.source-endpoint]	HD.1	name	IF HD.2 NOT VALUED AND (HD-3 NOT IN ("ISO", "UUID", "DNS", "URI"))		
+datatype	HD[MessageHeader.source-endpoint]	HD.2	endpoint	IF HD-3 = "ISO"		
+datatype	HD[MessageHeader.source-endpoint]	HD.2	endpoint	IF HD-3 = "UUID"		
+datatype	HD[MessageHeader.source-endpoint]	HD.2	endpoint	IF HD-3 = "DNS"		
+datatype	HD[MessageHeader.source-endpoint]	HD.2	endpoint	IF HD-3 = "URI"		
+datatype	HD[MessageHeader.source-endpoint]	HD.2	name	IF HD-3 NOT IN ("ISO", "UUID", "DNS", "URI")		
+datatype	HD[MessageHeader.source-endpoint]	HD.3	endpoint.extension[1].url	IF NOT VALUED OR NOT IN ("ISO", "UUID", "DNS", "URI")		
+datatype	HD[MessageHeader.source-endpoint]	HD.3	endpoint.extension[1].valueCode	IF NOT VALUED OR NOT IN ("ISO", "UUID", "DNS", "URI")		
+datatype	HD[Organization]	HD.3	identifier[2].system	IF HD.3 IN ("ISO", "UUID")		
+datatype	HD[uri]	HD.2	$value	IF HD.1 NOT VALUED AND IF HD-3 = "ISO"		
+datatype	HD[uri]	HD.2	$value	IF HD.1 NOT VALUED AND IF HD-3 = "UUID"		
+datatype	HD[uri]	HD.2	$value	IF HD.1 NOT VALUED AND IF HD-3 NOT IN ("ISO", "UUID")		
+datatype	NM[Quantity-LengthOfStay]	NM.1	value			If positive
+datatype	NM[Quantity-LengthOfStay]	NM.1	unit			If positive
+datatype	NM[Quantity-LengthOfStay]	NM.1	system			If positive
+datatype	NM[Quantity-LengthOfStay]	NM.1	code			If positive
+datatype	NM[Quantity-LengthOfStay]	NM.1				If negative raise an error
+datatype	NM[positiveInt]	NM.1	$value			If positive
+datatype	NM[positiveInt]	NM.1				If negative raise an error
+datatype	PL[Location]	PL.10	[1].identifier[2]	IF PL.3 VALUED		
+datatype	PL[Location]	PL.10	[2].identifier[2]	IF PL.2 VALUED AND PL.3 NOT VALUED		
+datatype	PL[Location]	PL.10	[5].identifier[2]	IF PL.1 VALUE AND PL.2 NOT VALUED AND PL.3 NOT VALUED		
+datatype	PL[Location]	PL.10	[3].identifier[2]	IF PL.8 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL3.NOT VALUED		
+datatype	PL[Location]	PL.10	[4].identifier[2]	IF PL.7 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL.3 NOT VALUED AND PL.8 NOT VALUED		
+datatype	PL[Location]	PL.10	[6].identifier[2]	IF PL.4 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL.3 NOT VALUED AND PL.8 NOT VALUED AND PL.7 NOT VALUED		
+datatype	PL[Location]	PL.10	[1].identifier[2]	IF PL.11 VALUED AND IF PL.3 VALUED		
+datatype	PL[Location]	PL.10	[2].identifier[2]	IF PL.11 VALUED AND IF PL.2 VALUED AND PL.3 NOT VALUED		
+datatype	PL[Location]	PL.10	[4].identifier[2]	IF PL.11 VALUED AND IF PL.1 VALUED AND PL.2 NOT VALUED AND PL.3 NOT VALUED		
+datatype	PL[Location]	PL.10	[3].identifier[2]	IF PL.11 VALUED AND IF PL.8 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL3.NOT VALUED		
+datatype	PL[Location]	PL.10	[5].identifier[2]	IF PL.11 VALUED AND IF PL.7 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL.3 NOT VALUED AND PL.8 NOT VALUED		
+datatype	PL[Location]	PL.10	[6].identifier[2]	IF PL.11 VALUED AND IF PL.4 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL.3 NOT VALUED AND PL.8 NOT VALUED AND PL.7 NOT VALUED		
+datatype	SN[Quantity]		extension[1].url	If SN.3 OR SN.4 VALUED		
+datatype	SN[Quantity]		extension[1].valueString	If SN.3 OR SN.4 VALUED		
+datatype	SN[Range]		extension[1].url	If SN.1 OR SN.3 VALUED		
+datatype	SN[Range]		extension[1].valueString	If SN.1 OR SN.3 VALUED		
+datatype	SN[Range]	SN.1		IF NOT EQUAL TO "="		
+datatype	SN[Ratio]		extension[1].url	If SN.3 OR SN.4 VALUED		
+datatype	SN[Ratio]		extension[1].valueString	If SN.3 OR SN.4 VALUED		
+datatype	SN[Ratio]	SN.1	numerator.comparator	IF NOT EQUAL TO "="		
+datatype	TQ[ServiceRequest]	TQ.3	occurenceTiming.repeat.boundsDuration.value			If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.
+datatype	TQ[ServiceRequest]	TQ.3	occurenceTiming.repeat.boundsDuration.unit			If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.
+datatype	TQ[ServiceRequest]	TQ.3	occurenceTiming.repeat.boundsDuration.system			If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.
+datatype	TQ[ServiceRequest]	TQ.3				If TQ.3 cannot be parsed/translated into the duration datatype
+datatype	XAD[Address]	XAD.7	type	IF XAD.7 IN ("M", "SH")		
+datatype	XAD[Address]	XAD.7	use	IF XAD.7 IN ("BA", "BI", "C", "B", "H", "O")		
+datatype	XAD[Address]	XAD.7	extension[1].url	IF XAD.7 EQUALS "HV"		
+datatype	XAD[Address]	XAD.7	extension[1].valueCode	IF XAD.7 EQUALS "HV"		
+datatype	XCN[PractitionerRole]	XCN.9	practitioner(Practioner.identifier[1].assigner(Organization))			If organization
+datatype	XCN[PractitionerRole]	XCN.9	practitioner(Practioner.identifier[1].system)			If system
+datatype	XCN[PractitionerRole]	XCN.17	practitioner(Practitioner.name.period)	IF XCN.19 NOT VALUED XCN.20 NOT VALUED		
+datatype	XCN[Practitioner]	XCN.9	identifier[1].assigner(Organization)			If organization
+datatype	XCN[Practitioner]	XCN.9	identifier[1].system			If system
+datatype	XCN[Practitioner]	XCN.17	name.period	IF XCN.19 DOES NOT EXIST AND IF XCN.20 DOES NOT EXIST		
+datatype	XON[Organization]	XON.3	identifier.value	IF XON-10 NOT VALUED		
+datatype	XON[Organization]	XON.6	identifier[1].assigner(Organization)			If organization
+datatype	XON[Organization]	XON.6	identifier[1].system			If system
+datatype	XON[string]	XON.10	$value	IF XON.1 NOT VALUED		
+datatype	XPN[HumanName]	XPN.10	[1].period	IF XPN.12 NOT VALUED AND XPN.13 NOT VALUED		
+datatype	XPN[HumanName]	XPN.15	[2].given			if the resource attribute using the HumanName datatype allows for multiple names
+datatype	XPN[HumanName]	XPN.15	[2].use			if the resource attribute using the HumanName datatype allows for multiple names
+datatype	XTN[ContactPoint]	XTN.1	value	IF XTN.3 NOT IN ("Internet", "X.400") AND XTN.7 NOT VALUED AND XTN.12 NOT VALUED		
+datatype	XTN[ContactPoint]	XTN.3	system	IF XTN.3 NOT VALUED AND XTN.4 VALUED		
+datatype	XTN[ContactPoint]	XTN.3	system.extension-data-absent-reason	IF XTN.3 NOT VALUED AND XTN.4  NOT VALUED		
+datatype	XTN[ContactPoint]	XTN.4	value	IF XTN.3 IN ("Internet", "X.400")		
+datatype	XTN[ContactPoint]	XTN.7	extension[3].url	IF XTN.3 NOT IN ("Internet", "X.400")		
+datatype	XTN[ContactPoint]	XTN.7	extension[3].valueString	IF XTN.3 NOT IN ("Internet", "X.400")		
+datatype	XTN[ContactPoint]	XTN.7	value	IF XTN.3 NOT IN ("Internet", "X.400") AND XTN.5 NOT VALUED AND XTN.6 VALUED AND XTN.7 VALUED AND XTN.8 NOT VALUED		
+datatype	XTN[ContactPoint]	XTN.7	value	IF XTN.3 NOT IN ("Internet", "X.400") AND XTN.5  VALUED AND XTN.6 VALUED AND XTN.7 VALUED AND XTN.8 NOT VALUED		
+datatype	XTN[ContactPoint]	XTN.7	value	IF XTN.3 NOT IN ("Internet", "X.400") AND XTN.5  VALUED AND XTN.6 VALUED AND XTN.7 VALUED AND XTN.8 VALUED		
+datatype	XTN[ContactPoint]	XTN.7	value	IF XTN.3 NOT IN ("Internet", "X.400") AND XTN.5  NOT VALUED AND XTN.6 VALUED AND XTN.7 VALUED AND XTN.8 VALUED		
+datatype	XTN[ContactPoint]	XTN.12	value	IF XTN.3 NOT IN ("Internet", "X.400")		

@@ -1,0 +1,17 @@
+name	url	in v2-0396	preferred in NamingSystem
+CVX	http://hl7.org/fhir/sid/cvx	true	CVX
+MVX	http://hl7.org/fhir/sid/mvx	true	MVX
+LN	http://loinc.org	true	v3-loinc
+SCT	http://snomed.info/sct	true	v3-snomed-CT
+I10	http://hl7.org/fhir/sid/icd-10	true	icd10
+I10C	http://hl7.org/fhir/sid/icd-10-cm	true	icd10CM
+I9C	http://hl7.org/fhir/sid/icd-9-cm	true	ICD-9CM-procedurecodes
+I9CDX	http://hl7.org/fhir/sid/icd-9-cm	true	ICD-9CM-procedurecodes
+NDC	http://hl7.org/fhir/sid/ndc	true	v3-ndc
+C4	http://www.ama-assn.org/go/cpt	true	CPT
+RXNORM	http://www.nlm.nih.gov/research/umls/rxnorm	true	v3-rxNorm
+NCIT	http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl	true	v3-nciThesaurus
+NPI	http://hl7.org/fhir/sid/us-npi	true	npi
+UCUM	http://unitsofmeasure.org	true	v3-ucum
+CDCREC	urn:oid:2.16.840.1.113883.6.238	true	CDCREC
+CDCPHINVS	https://phinvads.cdc.gov/vads/ViewCodeSystem.action?id=2.16.840.1.114222.4.5.274	true	CDCLocal
