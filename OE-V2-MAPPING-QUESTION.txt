@@ -1,0 +1,291 @@
+FOR OPENEVIDENCE: 1 open question (paste everything below the line as one question)
+
+----------------------------------------------------------------------------------------------
+
+I am converting immunization registry messages (HL7 version 2.5.1 VXU, CDC's Immunization
+Messaging guide Release 1.5) into FHIR R4 for an immunization forecasting engine that implements
+CDC's Clinical Decision Support for Immunization (CDSi). The conversion follows HL7's published
+"Version 2 to FHIR" mappings (release 1.0.0). Where those mappings leave a choice open, or are
+silent, I have made a proposal. The converted record is held in memory only, to produce a
+forecast; nothing is stored. Please check each proposal against FHIR R4, CDC's guide, ACIP
+practice and HL7's mapping guidance. For each numbered line answer yes or no, and give the correct
+choice where the proposal is wrong.
+
+Part A. Choices the mappings do not make
+
+A1. RXA-9 Administration Notes, code 00 "New immunization record" (CDC table NIP001) ->
+    Immunization.primarySource = true, and no Immunization.reportOrigin (FHIR R4 says reportOrigin
+    "Should not be populated if primarySource = True"). Codes 01-08 (historical, from another
+    provider, parent's written record, school record, etc.) -> primarySource = false and
+    reportOrigin coded with the NIP001 code and display. NIP001 has no published FHIR code system
+    address, so the coding carries code and display only.
+A2. RXA-6 Administered Amount 999 -> no Immunization.doseQuantity. CDC's guide: "When the
+    administered amount is unknown, this field should record the value 999". Writing 999 mL
+    would state a dose that was not given.
+A3. PID-22 Ethnic Group sent with HL7 table 0189 codes (which CDC's guide used before release 1.5)
+    -> H becomes CDC race and ethnicity code 2135-2 Hispanic or Latino, N becomes 2186-5 Not
+    Hispanic or Latino, U (unknown) is kept as text only, in the US Core ethnicity extension.
+A4. A phone number whose equipment type (XTN-3) is CP, cellular phone -> ContactPoint.system
+    "phone" and ContactPoint.use "mobile", unless the message gives a use of its own (XTN-2, or
+    the field's own default: home for PID-13, work for PID-14), which wins. HL7's mapping table
+    puts "mobile" for CP, but "mobile" is a FHIR use code, not a system code.
+A5. MSH-7 message date/time sent without seconds (for example 201201130000-0500). For FHIR
+    dateTime, missing seconds are written as :00, since R4 says seconds "may be zero-filled". FHIR
+    instant (Bundle.timestamp, Provenance.recorded) is "known at least to the second" and has no
+    such sentence, so the proposal writes nothing there and reports it. Is zero-filling an instant
+    acceptable instead, since the minute is exact?
+A6. ORC-1 Order Control RE ("observations to follow"), which every CDC VXU sends. HL7's table for
+    ServiceRequest.status gives no status for RE, and status is required. Proposal: write no
+    ServiceRequest status and report it. Would "completed" be correct for an order whose dose is
+    reported as given (RXA-20 CP), and what for a refusal (RXA-20 RE) or not-given (NA)?
+A7. A code sent with a coding system that has no known FHIR address (for example the VIS bar code
+    system cdcgs1vis in OBX-5 under 69764-9, or a local system "L"): keep only its text in
+    CodeableConcept.text and report it. HL7's guidance carries a code over only "If an appropriate
+    uri is known for the code system". The VIS document type is then known only by its name.
+    Should the bar code be kept some other way (for example as an identifier)?
+A8. A code sent with no coding system at all (for example OBX-3 "29769-7" with no "LN"): text
+    only, the same rule. When the value carries no text either, the code itself is kept as the
+    text (for example a contact's language sent as "ara" alone). Should a code that is plainly LOINC by its form be given the LOINC system?
+A9. The same resource reached twice in one message (the sending facility named in MSH-4 and as
+    the administering facility, or the same ordering clinician on two orders): written once when
+    every element is identical, never merged otherwise. HL7's guide asks implementers to be
+    certain it is the same person before merging.
+A10. Pregnancy reported in a VXU as a contraindication/precaution entry (OBX-3 30945-0, OBX-5
+    SNOMED 77386006 "patient currently pregnant") with an observation date but no gestational
+    age. Two earlier rulings conflict. One: any pregnancy record ends no later than
+    42 weeks after its date. Two: 42 weeks from a report date can run about 9 months past delivery
+    and withhold MMR and varicella, so treat it as "pregnant, gestational age unknown" and prompt
+    re-verification. Which applies to a pregnancy reported this way, and for how long should it
+    count before it must be re-verified?
+
+Part B. HL7's narrative conditions
+
+HL7's mapping tables give some rows a condition written in words instead of a testable rule.
+Each is listed with the table and row it belongs to, the target it writes, HL7's text, and my
+proposal. "Applies" means the row is used.
+
+N1. VXU_V04 VXU_V04.MSH -> Provenance[1]
+    HL7 text: "If there is a source in MSH-4, or known based on the configuration."
+    Proposal: applies when MSH-4 is valued. MSH-4 is the sending facility; the configuration knows no other source.
+N2. VXU_V04 VXU_V04.SFT -> Provenance[1].entity.what(Device)
+    HL7 text: "If the software does represent not the original source system"
+    Proposal: does not apply. We cannot tell whether SFT is the original source; the SFT is read as the source system (the next option).
+N3. VXU_V04 VXU_V04.SFT -> Provenance[1].entity.what(Device)
+    HL7 text: "If the software represents the original source system"
+    Proposal: applies. A VXU's SFT names the sending system's software.
+N4. VXU_V04 VXU_V04.PID -> Provenance[4]
+    HL7 text: "One  may drop PID-33 from the condition if PID-34 Last Update Facility is still sufficient without a date."
+    Proposal: applies. The computable condition is kept as written; nothing is dropped.
+N5. VXU_V04 VXU_V04.PATIENT_VISIT.PV1 -> Encounter[1]
+    HL7 text: "Only if the system wants to know about the encounter related to the immunization event"
+    Proposal: applies. Every resource the message carries is kept; the conversion is held in memory only.
+N6. VXU_V04 VXU_V04.ORDER.ORC -> ServiceRequest[1]
+    HL7 text: "Only if the system wants to know about the order that lead to the immunization event"
+    Proposal: applies. Every resource the message carries is kept; the conversion is held in memory only.
+N7. VXU_V04 VXU_V04.ORDER.OBSERVATION.OBX -> Observation[2]
+    HL7 text: "Some observations about the immunization may map to elements within the Immuniation resource rather than an independent Observation resource. For example, funding source, patient eligibility and educational material are often sent as OBX segments but map to Immunization elements.  Specific guidance on how to map, e.g., the US CDC implementation guide on immunizations, will be provided separately at a future time TBD."
+    Proposal: applies. Advice only. Both OBX rows (one value, several values) carry it. The map promises guidance "at a future time TBD" and the engine adds no OBX-to-Immunization rule, so each OBX stays an Observation.
+N8. MSH[Provenance-Source] MSH -> entity[1].what(DocumentReference.content.attachment.url)
+    HL7 text: "when you hold on to/persist the v2 message in a data store"
+    Proposal: does not apply. the engine stores no message.
+N9. MSH[Provenance-Source] MSH -> entity[1].what(DocumentReference.content.attachment.data)
+    HL7 text: "when you do not hold on to/persist the v2 message in a data store"
+    Proposal: applies. the engine stores no message.
+N10. MSH[Provenance-Source] MSH -> entity[1].what(DocumentReference.status)
+    HL7 text: "when you do not hold on to/persist the v2 message in a data store"
+    Proposal: applies. the engine stores no message.
+N11. MSH[Provenance-Transformation] MSH -> entity[1].what(DocumentReference.content.attachment.url)
+    HL7 text: "when you hold on to/persist the v2 message in a data store"
+    Proposal: does not apply. the engine stores no message.
+N12. MSH[Provenance-Transformation] MSH -> entity[1].what(DocumentReference.content.attachment.data)
+    HL7 text: "when you do not hold on to/persist the v2 message in a data store"
+    Proposal: applies. the engine stores no message.
+N13. NK1[Patient] NK1-35
+    HL7 text: "Use your local extension, e.g., US = US Core Race Extension, AUS = indiginous extension."
+    Proposal: applies; the row writes nothing. The contact's race: US Core 8.0.0 allows its race extension on Patient, RelatedPerson, Person, Practitioner and FamilyMemberHistory, not on Patient.contact. NK1[RelatedPerson] carries it.
+N14. NK1[RelatedPerson] NK1-35
+    HL7 text: "Use your local extension, e.g., US = US Core Race Extension, AUS = indiginous extension."
+    Proposal: applies: the US Core race extension. United States: the US Core race extension, the one the text names.
+N15. NK1[RelatedPerson] NK1-37 -> identifier[3].type.coding.code
+    HL7 text: "If in the US and various other jurisdictions"
+    Proposal: applies. the engine forecasts the United States schedule.
+N16. NK1[RelatedPerson] NK1-37 -> identifier[3].type.coding.code
+    HL7 text: "If outside the US for certain jurisdictions"
+    Proposal: does not apply. the engine forecasts the United States schedule.
+N17. OBX[Observation-Component] OBX-4 -> $this
+    HL7 text: "Map to Observation.partOf or Observation.hasMember or Observation.DerivedFrom according to the implementation guidance for the v2 message at hand, otherwise map to the extension-sub-id to enable the final destination to determine how to structure the observations."
+    Proposal: applies. No implementation guidance says otherwise, so the text's own default: the sub-ID extension.
+N18. OBX[Observation-Component] OBX-5 -> component[each].valueString
+    HL7 text: "Any markup in ST, FT or TX data may not present properly given that valueString is a string data type"
+    Proposal: applies. Advice only.
+N19. OBX[Observation-Component] OBX-5 -> component[each].valueString
+    HL7 text: "If line 19 through 23 all fail while OBX-2 = SN"
+    Proposal: applies when OBX-2 is SN and no structured numeric row applied. OBX-2 is SN and none of the structured numeric rows applied.
+N20. OBX[Observation-Component] OBX-5 -> component[each].extension[1].url
+    HL7 text: "If none of the other observations in OBX-5 are not derived from the documentation included"
+    Proposal: applies. One OBX-5 cannot say whether other values derive from it; the per-value extension is used.
+N21. OBX[Observation-Component] OBX-5 -> component[each].extension[1].valueAttachment
+    HL7 text: "If none of the other observations in OBX-5 are not derived from the documentation included"
+    Proposal: applies. One OBX-5 cannot say whether other values derive from it; the per-value extension is used.
+N22. OBX[Observation-Component] OBX-5 -> derivedFrom(DocumentReference)
+    HL7 text: "And if other observation in OBX-5 are derived from the documentation included"
+    Proposal: does not apply. One OBX-5 cannot say whether other values derive from it; the per-value extension is used.
+N23. OBX[Observation-Component] OBX-5 -> component[each].extension[1].url
+    HL7 text: "If none of the other observations in OBX-5 are not derived from the documentation referenced"
+    Proposal: applies. One OBX-5 cannot say whether other values derive from it; the per-value extension is used.
+N24. OBX[Observation-Component] OBX-5 -> component[each].extension[1].valueAttachment
+    HL7 text: "If none of the other observations in OBX-5 are not derived from the documentation referenced"
+    Proposal: applies. One OBX-5 cannot say whether other values derive from it; the per-value extension is used.
+N25. OBX[Observation-Component] OBX-5 -> derivedFrom(DocumentReference)
+    HL7 text: "And if other observation in OBX-5 are derived from the documentation being referenced"
+    Proposal: does not apply. One OBX-5 cannot say whether other values derive from it; the per-value extension is used.
+N26. OBX[Observation] OBX-4 -> $this
+    HL7 text: "Map to Observation.partOf or Observation.hasMember or Observation.DerivedFrom according to the implementation guidance for the v2 message at hand, otherwise map to the extension-sub-id to enable the final destination to determine how to structure the observations."
+    Proposal: applies. No implementation guidance says otherwise, so the text's own default: the sub-ID extension.
+N27. OBX[Observation] OBX-5 -> valueString
+    HL7 text: "Any markup in ST, FT or TX data may not present properly given that valueString is a string data type"
+    Proposal: applies. Advice only.
+N28. OBX[Observation] OBX-5 -> valueString
+    HL7 text: "If line 19 through 23 all fail while OBX-2 = SN"
+    Proposal: applies when OBX-2 is SN and no structured numeric row applied. OBX-2 is SN and none of the structured numeric rows applied.
+N29. ORC[ServiceRequest] ORC-4 -> requisition[1].value
+    HL7 text: "If ORC-4 data type "EI" is used"
+    Proposal: applies when ORC-4 has no subcomponents (EI). ORC-4 is EI when no component carries subcomponents; EIP's components are EIs.
+N30. ORC[ServiceRequest] ORC-4 -> requisition[1].type.coding.code
+    HL7 text: "If ORC-4 data type "EI" is used"
+    Proposal: applies when ORC-4 has no subcomponents (EI). ORC-4 is EI when no component carries subcomponents; EIP's components are EIs.
+N31. ORC[ServiceRequest] ORC-4 -> requisition[1].type.coding.system
+    HL7 text: "If ORC-4 data type "EI" is used"
+    Proposal: applies when ORC-4 has no subcomponents (EI). ORC-4 is EI when no component carries subcomponents; EIP's components are EIs.
+N32. ORC[ServiceRequest] ORC-4 -> requisition[2].value
+    HL7 text: "If ORC-4 data type "EIP" is used"
+    Proposal: applies when ORC-4 has subcomponents (EIP). ORC-4 is EIP when a component carries subcomponents; EIP's components are EIs.
+N33. ORC[ServiceRequest] ORC-4 -> requisition[2].type.coding.code
+    HL7 text: "If ORC-4 data type "EIP" is used"
+    Proposal: applies when ORC-4 has subcomponents (EIP). ORC-4 is EIP when a component carries subcomponents; EIP's components are EIs.
+N34. ORC[ServiceRequest] ORC-4 -> requisition[2].type.coding.system
+    HL7 text: "If ORC-4 data type "EIP" is used"
+    Proposal: applies when ORC-4 has subcomponents (EIP). ORC-4 is EIP when a component carries subcomponents; EIP's components are EIs.
+N35. ORC[ServiceRequest] ORC-4 -> identifier[3].value
+    HL7 text: "If ORC-4 data type "EIP" is used"
+    Proposal: applies when ORC-4 has subcomponents (EIP). ORC-4 is EIP when a component carries subcomponents; EIP's components are EIs.
+N36. ORC[ServiceRequest] ORC-4 -> identifier[3].type.coding.code
+    HL7 text: "If ORC-4 data type "EIP" is used"
+    Proposal: applies when ORC-4 has subcomponents (EIP). ORC-4 is EIP when a component carries subcomponents; EIP's components are EIs.
+N37. ORC[ServiceRequest] ORC-4 -> identifier[3].type.coding.system
+    HL7 text: "If ORC-4 data type "EIP" is used"
+    Proposal: applies when ORC-4 has subcomponents (EIP). ORC-4 is EIP when a component carries subcomponents; EIP's components are EIs.
+N38. PID[Patient] PID-10
+    HL7 text: "PID-10 is may map different based on local requirements and should use the local extension, e.g., US = US Core Race Extension, AUS = indiginous extension."
+    Proposal: applies: the US Core race extension. United States: the US Core race extension, the one the text names.
+N39. PID[Patient] PID-19 -> identifier[4].type.coding.code
+    HL7 text: "If in the US and various other jurisdictions"
+    Proposal: applies. the engine forecasts the United States schedule.
+N40. PID[Patient] PID-19 -> identifier[4].type.coding.code
+    HL7 text: "If outside the US for certain jurisdictions"
+    Proposal: does not apply. the engine forecasts the United States schedule.
+N41. PID[Patient] PID-22
+    HL7 text: "If PID-22 is for administrative purposes use, then use your local extension, e.g., for US = US Core Ethnicity."
+    Proposal: applies: the US Core ethnicity extension. United States: the US Core ethnicity extension, the one the text names.
+N42. PRT[Device] PRT-2
+    HL7 text: "inactivate the relationship between the mapped resource that the PRT segment is asociated with in the message with the Device resource."
+    Proposal: applies; the row writes nothing. The row names no FHIR element; nothing is written.
+N43. PRT[Device] PRT-2
+    HL7 text: "activate the relationship between the mapped resource that the PRT segment is asociated with in the message with the Device resource."
+    Proposal: applies; the row writes nothing. The row names no FHIR element; nothing is written.
+N44. PRT[Device] PRT-10 -> udiCarrier[1]
+    HL7 text: "If it represents a HRF or AIDC"
+    Proposal: does not apply. Nothing in PRT-10 says whether it is a UDI carrier; the identifier row is used.
+N45. PRT[Device] PRT-10 -> identifier
+    HL7 text: "If not an HRF or AIDC"
+    Proposal: applies. Nothing in PRT-10 says whether it is a UDI carrier; the identifier row is used.
+N46. PRT[Observation-Location] PRT-2
+    HL7 text: "inactivate the relationship between the mapped resource that the PRT segment is asociated with in the message with the location on the Observation resource."
+    Proposal: applies; the row writes nothing. The row names no FHIR element; nothing is written.
+N47. PRT[Observation-Location] PRT-2
+    HL7 text: "activate the relationship between the mapped resource that the PRT segment is asociated with in the message with the location on the Observation resource."
+    Proposal: applies; the row writes nothing. The row names no FHIR element; nothing is written.
+N48. PRT[PractitionerRole] PRT-2
+    HL7 text: "inactivate the relationship between the mapped resource that the PRT segment is asociated with in the message with the PractitionerRole resource."
+    Proposal: applies; the row writes nothing. The row names no FHIR element; nothing is written.
+N49. PRT[PractitionerRole] PRT-2
+    HL7 text: "activate the relationship between the mapped resource that the PRT segment is asociated with in the message with the PractitionerRole resource."
+    Proposal: applies; the row writes nothing. The row names no FHIR element; nothing is written.
+N50. PV1[Patient] PV1-16 -> extension[1].url
+    HL7 text: "If person level VIP"
+    Proposal: does not apply. PV1-16 is a visit field; nothing says the indicator belongs to the person.
+N51. PV1[Patient] PV1-16 -> extension[1].valueCodeableConcept
+    HL7 text: "If person level VIP"
+    Proposal: does not apply. PV1-16 is a visit field; nothing says the indicator belongs to the person.
+N52. CE[CodeableConcept] CE.1 -> coding[1].code
+    HL7 text: "If mapped to FHIR, use Code System and Display"
+    Proposal: applies. This is the vocabulary translation itself (Translator Logic).
+N53. CF[CodeableConcept] CWE.1 -> coding[1].code
+    HL7 text: "If mapped to FHIR, use Code System and Display"
+    Proposal: applies. This is the vocabulary translation itself (Translator Logic).
+N54. CWE[CodeableConcept] CWE.1 -> coding[1].code
+    HL7 text: "If mapped to FHIR, use Code System and Display"
+    Proposal: applies. This is the vocabulary translation itself (Translator Logic).
+N55. CX[Identifier] CX.4 -> assigner(Organization)
+    HL7 text: "If not in http://hl7.org/implement/standards/fhir/identifier-registry.html then determine whether organization or system"
+    Proposal: applies. The registry is a web page with no computable list; the assigning authority is read as an organization.
+N56. CX[RelatedPerson-Mother] CX.4 -> identifier.assigner(Organization)
+    HL7 text: "If not in http://hl7.org/implement/standards/fhir/identifier-registry.html then determine whether organization or system"
+    Proposal: applies. The registry is a web page with no computable list; the assigning authority is read as an organization.
+N57. NM[Quantity-LengthOfStay] NM.1 -> value
+    HL7 text: "If positive"
+    Proposal: applies when the number is above zero. The number is greater than zero.
+N58. NM[Quantity-LengthOfStay] NM.1 -> unit
+    HL7 text: "If positive"
+    Proposal: applies when the number is above zero. The number is greater than zero.
+N59. NM[Quantity-LengthOfStay] NM.1 -> system
+    HL7 text: "If positive"
+    Proposal: applies when the number is above zero. The number is greater than zero.
+N60. NM[Quantity-LengthOfStay] NM.1 -> code
+    HL7 text: "If positive"
+    Proposal: applies when the number is above zero. The number is greater than zero.
+N61. NM[Quantity-LengthOfStay] NM.1
+    HL7 text: "If negative raise an error"
+    Proposal: applies when the number is below zero (recorded as an error). The number is below zero; the row names no element, so the conversion records an error.
+N62. NM[positiveInt] NM.1 -> $value
+    HL7 text: "If positive"
+    Proposal: applies when the number is above zero. The number is greater than zero.
+N63. NM[positiveInt] NM.1
+    HL7 text: "If negative raise an error"
+    Proposal: applies when the number is below zero (recorded as an error). The number is below zero; the row names no element, so the conversion records an error.
+N64. TQ[ServiceRequest] TQ.3 -> occurenceTiming.repeat.boundsDuration.value
+    HL7 text: "If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else."
+    Proposal: does not apply. TQ.3 is not parsed; the row that keeps the text is used.
+N65. TQ[ServiceRequest] TQ.3 -> occurenceTiming.repeat.boundsDuration.unit
+    HL7 text: "If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else."
+    Proposal: does not apply. TQ.3 is not parsed; the row that keeps the text is used.
+N66. TQ[ServiceRequest] TQ.3 -> occurenceTiming.repeat.boundsDuration.system
+    HL7 text: "If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else."
+    Proposal: does not apply. TQ.3 is not parsed; the row that keeps the text is used.
+N67. TQ[ServiceRequest] TQ.3
+    HL7 text: "If TQ.3 cannot be parsed/translated into the duration datatype"
+    Proposal: applies. TQ.3 is not parsed; the row that keeps the text is used.
+N68. XCN[PractitionerRole] XCN.9 -> practitioner(Practitioner.identifier[1].assigner(Organization))
+    HL7 text: "If organization"
+    Proposal: applies. An assigning authority is read as an organization unless known to be a system.
+N69. XCN[PractitionerRole] XCN.9 -> practitioner(Practitioner.identifier[1].system)
+    HL7 text: "If system"
+    Proposal: does not apply. An assigning authority is read as an organization unless known to be a system.
+N70. XCN[Practitioner] XCN.9 -> identifier[1].assigner(Organization)
+    HL7 text: "If organization"
+    Proposal: applies. An assigning authority is read as an organization unless known to be a system.
+N71. XCN[Practitioner] XCN.9 -> identifier[1].system
+    HL7 text: "If system"
+    Proposal: does not apply. An assigning authority is read as an organization unless known to be a system.
+N72. XON[Organization] XON.6 -> identifier[1].assigner(Organization)
+    HL7 text: "If organization"
+    Proposal: applies. An assigning authority is read as an organization unless known to be a system.
+N73. XON[Organization] XON.6 -> identifier[1].system
+    HL7 text: "If system"
+    Proposal: does not apply. An assigning authority is read as an organization unless known to be a system.
+N74. XPN[HumanName] XPN.15 -> [2].given
+    HL7 text: "if the resource attribute using the HumanName datatype allows for multiple names"
+    Proposal: applies when the target FHIR element repeats. Read from the FHIR element the name is written to.
+N75. XPN[HumanName] XPN.15 -> [2].use
+    HL7 text: "if the resource attribute using the HumanName datatype allows for multiple names"
+    Proposal: applies when the target FHIR element repeats. Read from the FHIR element the name is written to.

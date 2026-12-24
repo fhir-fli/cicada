@@ -14,10 +14,10 @@ message	VXU_V04	VXU_V04.PERSON_OBSERVATION.PRT	Observation[1]	IF PRT-9 VALUED OR
 message	VXU_V04	VXU_V04.PERSON_OBSERVATION.PRT	PractitionerRole[1]	IF PRT-5 VALUED		
 message	VXU_V04	VXU_V04.ORDER.ORC	ServiceRequest[1]			Only if the system wants to know about the order that lead to the immunization event
 message	VXU_V04	VXU_V04.ORDER.PRT	PractitionerRole[2]	IF PRT-4.1 EQUALS "OP" AND PRT-4.3 EQUALS "HL70443"	(element("4.1")="OP")and(element("4.3")="HL70443")	
-message	VXU_V04	VXU_V04.ORDER.PRT	Immunization[1].performer.function.coding.code="OP'"	IF PRT-4.1 EQUALS "OP" AND PRT-4.3 EQUALS "HL70443"	(element("4.1")="OP")and(element("4.3")="HL70443")	
+message	VXU_V04	VXU_V04.ORDER.PRT	Immunization[1].performer.function.coding.code="OP"	IF PRT-4.1 EQUALS "OP" AND PRT-4.3 EQUALS "HL70443"	(element("4.1")="OP")and(element("4.3")="HL70443")	
 message	VXU_V04	VXU_V04.ORDER.PRT	Immunization[1].performer.function.coding.system="http://terminology.hl7.org/CodeSystem/v2-0443"	IF PRT-4.1 EQUALS "OP" AND PRT-4.3 EQUALS "HL70443"	(element("4.1")="OP")and(element("4.3")="HL70443")	
 message	VXU_V04	VXU_V04.ORDER.PRT	PractitionerRole[3]	IF PRT-4.1 EQUALS "AP" AND PRT-4.3 EQUALS "HL70443"	(element("4.1")="AP")and(element("4.3")="HL70443")	
-message	VXU_V04	VXU_V04.ORDER.PRT	Immunization[1].performer.function.coding.code="AP'"	IF PRT-4.1 EQUALS "AP" AND PRT-4.3 EQUALS "HL70443"	(element("4.1")="AP")and(element("4.3")="HL70443")	
+message	VXU_V04	VXU_V04.ORDER.PRT	Immunization[1].performer.function.coding.code="AP"	IF PRT-4.1 EQUALS "AP" AND PRT-4.3 EQUALS "HL70443"	(element("4.1")="AP")and(element("4.3")="HL70443")	
 message	VXU_V04	VXU_V04.ORDER.PRT	Immunization[1].performer.function.coding.system="http://terminology.hl7.org/CodeSystem/v2-0443"	IF PRT-4.1 EQUALS "AP" AND PRT-4.3 EQUALS "HL70443"	(element("4.1")="AP")and(element("4.3")="HL70443")	
 message	VXU_V04	VXU_V04.ORDER.OBSERVATION.OBX	Observation[2]	IF OBX-5 LST.count LESS THAN OR EQUALS 1 AND OBX-2 IS "NA"		Some observations about the immunization may map to elements within the Immuniation resource rather than an independent Observation resource. For example, funding source, patient eligibility and educational material are often sent as OBX segments but map to Immunization elements.  Specific guidance on how to map, e.g., the US CDC implementation guide on immunizations, will be provided separately at a future time TBD.
 message	VXU_V04	VXU_V04.ORDER.OBSERVATION.OBX	Observation[2]	IF OBX-5 LST.count GREATER THAN 1 AND OBX-2 IS NOT "NA"		Some observations about the immunization may map to elements within the Immuniation resource rather than an independent Observation resource. For example, funding source, patient eligibility and educational material are often sent as OBX segments but map to Immunization elements.  Specific guidance on how to map, e.g., the US CDC implementation guide on immunizations, will be provided separately at a future time TBD.
@@ -87,7 +87,7 @@ segment	OBX[Observation-Component]	OBX-11	dataAbsentReason.coding[2].system	IF O
 segment	OBX[Observation-Component]	OBX-23	performer[2](PractitionerRole.organization(Organization))	IF OBX-25 VALUED		
 segment	OBX[Observation-Component]	OBX-24	performer[2](PractitionerRole.organization(Organization.address))	IF OBX-25 VALUED		
 segment	OBX[Observation-Component]	OBX-33	extension[1].uri	IF OBX-33 COUNT>1		
-segment	OBX[Observation-Component]	OBX-33	extension[1].valueReference(Group.member.entity(Specimen.identifier[1])	IF OBX-33 COUNT>1		
+segment	OBX[Observation-Component]	OBX-33	extension[1].valueReference(Group.member.entity(Specimen.identifier[1]))	IF OBX-33 COUNT>1		
 segment	OBX[Observation-Component]	OBX-33	extension[2].uri	IF OBX-33 COUNT>1		
 segment	OBX[Observation-Component]	OBX-33	extension[2].valueReference(Group.member.entity(Specimen.identifier[2]))	IF OBX-33 COUNT>1		
 segment	OBX[Observation-Component]	OBX-33	specimen(Specimen.identifier[1])	IF OBX-33 COUNT=1		
@@ -133,7 +133,7 @@ segment	OBX[Observation]	OBX-23	performer[2](PractitionerRole[1].organization(Or
 segment	OBX[Observation]	OBX-24	performer[2](Organization.address)	IF OBX-25 NOT VALUED		
 segment	OBX[Observation]	OBX-24	performer[2](PractitionerRole[1].organization(Organization.address))	IF OBX-25 VALUED		
 segment	OBX[Observation]	OBX-33	extension[1].uri	IF OBX-33 COUNT>1		
-segment	OBX[Observation]	OBX-33	extension[1].valueReference(Group.member.entity(Specimen.identifier[1])	IF OBX-33 COUNT>1		
+segment	OBX[Observation]	OBX-33	extension[1].valueReference(Group.member.entity(Specimen.identifier[1]))	IF OBX-33 COUNT>1		
 segment	OBX[Observation]	OBX-33	extension[2].uri	IF OBX-33 COUNT>1		
 segment	OBX[Observation]	OBX-33	extension[2].valueReference(Group.member.entity(Specimen.identifier[2]))	IF OBX-33 COUNT>1		
 segment	OBX[Observation]	OBX-33	specimen(Specimen.identifier[1])	IF OBX-33 COUNT=1		
@@ -287,8 +287,8 @@ datatype	XAD[Address]	XAD.7	type	IF XAD.7 IN ("M", "SH")
 datatype	XAD[Address]	XAD.7	use	IF XAD.7 IN ("BA", "BI", "C", "B", "H", "O")		
 datatype	XAD[Address]	XAD.7	extension[1].url	IF XAD.7 EQUALS "HV"		
 datatype	XAD[Address]	XAD.7	extension[1].valueCode	IF XAD.7 EQUALS "HV"		
-datatype	XCN[PractitionerRole]	XCN.9	practitioner(Practioner.identifier[1].assigner(Organization))			If organization
-datatype	XCN[PractitionerRole]	XCN.9	practitioner(Practioner.identifier[1].system)			If system
+datatype	XCN[PractitionerRole]	XCN.9	practitioner(Practitioner.identifier[1].assigner(Organization))			If organization
+datatype	XCN[PractitionerRole]	XCN.9	practitioner(Practitioner.identifier[1].system)			If system
 datatype	XCN[PractitionerRole]	XCN.17	practitioner(Practitioner.name.period)	IF XCN.19 NOT VALUED XCN.20 NOT VALUED		
 datatype	XCN[Practitioner]	XCN.9	identifier[1].assigner(Organization)			If organization
 datatype	XCN[Practitioner]	XCN.9	identifier[1].system			If system

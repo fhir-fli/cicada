@@ -1,0 +1,979 @@
+column	shape	cell	where
+assignment	"x"	"75320-2"	1: PD1[Observation-LivingWill] (sort 0)
+assignment	"x"	"ADM"	1: PV1[Encounter] PV1-17
+assignment	"x"	"AP"	1: RXA[Immunization] RXA-10
+assignment	"x"	"ATND"	1: PV1[Encounter] PV1-7
+assignment	"x"	"CON"	1: PV1[Encounter] PV1-9
+assignment	"x"	"DL"	1: DLN[Identifier] DLN.1
+assignment	"x"	"EncounterHistory"	1: PV1[Basic-EncounterHistory] (sort 0)
+assignment	"x"	"FGN"	3: ORC[ServiceRequest] ORC-4; ORC[ServiceRequest] ORC-38; EIP[Identifier-FillerAssignedIdentifier] EIP.2
+assignment	"x"	"FILL"	4: OBX[Observation-Component] OBX-21; OBX[Observation] OBX-21; ORC[Immunization] ORC-3
+assignment	"x"	"MDIR"	2: OBX[Observation-Component] OBX-25; OBX[Observation] OBX-25
+assignment	"x"	"OP"	1: ORC[Immunization] ORC-12
+assignment	"x"	"PART"	1: PV1[Encounter] PV1-52
+assignment	"x"	"PGN"	3: ORC[ServiceRequest] ORC-4; ORC[ServiceRequest] ORC-4; EIP[Identifier-PlacerAssignedIdentifier] EIP.1
+assignment	"x"	"PLAC"	3: ORC[Immunization] ORC-2; ORC[ServiceRequest] ORC-2; ORC[ServiceRequest] ORC-33
+assignment	"x"	"Participation"	1: PV1[Encounter] PV1-52
+assignment	"x"	"REF"	2: PV1[Encounter] PV1-8; PV2[Encounter] PV2-13
+assignment	"x"	"SB"	2: NK1[RelatedPerson] NK1-37; PID[Patient] PID-19
+assignment	"x"	"SS"	2: NK1[RelatedPerson] NK1-37; PID[Patient] PID-19
+assignment	"x"	"UCUM"	1: TQ[ServiceRequest] TQ.3
+assignment	"x"	"UPDATE"	1: PID[Provenance-Patient] PID
+assignment	"x"	"VN"	1: PV1[Encounter] PV1-19
+assignment	"x"	"X"	2: OBX[Observation-Component] OBX-11; OBX[Observation] OBX-11
+assignment	"x"	"active"	2: PV1[Encounter] PV1-3; PV1[Encounter] PV1-11
+assignment	"x"	"admitter"	1: PV1[Encounter] PV1-17
+assignment	"x"	"assembler"	1: MSH[Provenance-Transformation] MSH
+assignment	"x"	"attender"	1: PV1[Encounter] PV1-7
+assignment	"x"	"author"	2: MSH[Provenance-Source] MSH-4; MSH[Provenance-Source] MSH-22
+assignment	"x"	"bd"	1: PL[Location] PL.3
+assignment	"x"	"breed"	1: PID[Patient] PID-36
+assignment	"x"	"bu"	1: PL[Location] PL.7
+assignment	"x"	"code"	3: PID[Patient] PID-26; PID[Patient] PID-28; PID[Patient] PID-39
+assignment	"x"	"complete"	1: PV1[Basic-EncounterHistory] PV1-43
+assignment	"x"	"completed"	2: PV1[Encounter] PV1-6; RXA[Immunization] RXA-20
+assignment	"x"	"consultant"	1: PV1[Encounter] PV1-9
+assignment	"x"	"current"	3: MSH[Provenance-Source] MSH; MSH[Provenance-Transformation] MSH; ED[DocumentReference] (sort 0)
+assignment	"x"	"d"	1: NM[Quantity-LengthOfStay] NM.1
+assignment	"x"	"date"	1: ORC[ServiceRequest] ORC-9
+assignment	"x"	"days"	1: NM[Quantity-LengthOfStay] NM.1
+assignment	"x"	"email"	1: XTN[ContactPoint] XTN.3
+assignment	"x"	"entered-in-error"	1: RXA[Immunization] RXA-21
+assignment	"x"	"false"	1: PV2[Encounter] PV2-1
+assignment	"x"	"final"	1: PD1[Observation-LivingWill] (sort 0)
+assignment	"x"	"home"	1: PID[Patient] PID-13
+assignment	"x"	"http://hl7.org/fhir/5.0/StructureDefinition/extension-Device.version.installDate"	1: SFT[Device] SFT-6
+assignment	"x"	"http://hl7.org/fhir/5.0/StructureDefinition/extension-Encounter.plannedEndDate"	1: PV2[Encounter] PV2-9
+assignment	"x"	"http://hl7.org/fhir/5.0/StructureDefinition/extension-Encounter.plannedStartDate"	1: PV2[Encounter] PV2-8
+assignment	"x"	"http://hl7.org/fhir/5.0/StructureDefinition/extension-EncounterHistory.location.location.status"	1: PV1[Basic-EncounterHistory] PV1-43
+assignment	"x"	"http://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.specimen"	4: OBX[Observation-Component] OBX-33; OBX[Observation-Component] OBX-33; OBX[Observation] OBX-33
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/alternate-codes"	2: OBX[Observation-Component] OBX-11; OBX[Observation] OBX-11
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/businessEvent"	2: ORC[ServiceRequest] ORC-1; ORC[ServiceRequest] ORC-9
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/contactpoint-area"	1: XTN[ContactPoint] XTN.6
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/contactpoint-country"	1: XTN[ContactPoint] XTN.5
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/contactpoint-extension"	1: XTN[ContactPoint] XTN.8
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/contactpoint-local"	1: XTN[ContactPoint] XTN.7
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/data-absent-reason"	4: MSH[MessageHeader] MSH-24; MSH[MessageHeader] MSH-25; HD[MessageHeader.destination-endpoint] HD.3
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/encounter-modeOfArrival"	1: PV2[Encounter] PV2-38
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/event-location"	2: PRT[Observation-Location] PRT-9; PRT[Observation-Location] PRT-14
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/humanname-assembly-order"	3: XCN[PractitionerRole] XCN.18; XCN[Practitioner] XCN.18; XPN[HumanName] XPN.11
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/humanname-own-name"	1: FN[HumanName] FN.3
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/humanname-own-prefix"	1: FN[HumanName] FN.2
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/humanname-partner-name"	1: FN[HumanName] FN.5
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/humanname-partner-prefix"	1: FN[HumanName] FN.4
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/identifier-checkDigit"	5: CX[Identifier] CX.2; CX[RelatedPerson-Mother] CX.2; XCN[PractitionerRole] XCN.11
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/iso21090-AD-use"	1: XAD[Address] XAD.7
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-censusTract"	1: XAD[Address] XAD.10
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/iso21090-preferred"	6: PRT[PractitionerRole] PRT-23; PRT[PractitionerRole] PRT-23; PRT[PractitionerRole] PRT-23
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/namingsystem-checkDigit"	5: CX[Identifier] CX.3; CX[RelatedPerson-Mother] CX.3; XCN[PractitionerRole] XCN.12
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/observation-nature-of-abnormal-test"	2: OBX[Observation-Component] OBX-10; OBX[Observation] OBX-10
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/observation-structure-type"	4: OBX[Observation-Component] OBX-30; OBX[Observation-Component] OBX-30; OBX[Observation] OBX-30
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/observation-v2-subid"	4: OG[Extension-Subidentifier] OG.1; OG[Extension-Subidentifier] OG.2; OG[Extension-Subidentifier] OG.3
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/originalText"	3: SN[Quantity] (sort 0); SN[Range] (sort 0); SN[Ratio] (sort 0)
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/patient-animal"	2: PID[Patient] PID-35; PID[Patient] PID-36
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/patient-birthPlace"	1: PID[Patient] PID-23
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/patient-birthTime"	1: PID[Patient] PID-7
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/patient-citizenship"	2: PID[Patient] PID-26; PID[Patient] PID-39
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/patient-congregation"	1: PD1[Patient] PD1-14
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/patient-disability"	1: PD1[Patient] PD1-6
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/patient-importance"	1: PV1[Patient] PV1-16
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName"	1: PID[Patient] PID-6
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/patient-nationality"	1: PID[Patient] PID-28
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/patient-religion"	1: PID[Patient] PID-17
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/request-statusReason"	1: ORC[ServiceRequest] ORC-16
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/resource-instance-description"	1: PV1[Encounter] PV1-53
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/servicerequest-order-callback-phone-number"	1: ORC[ServiceRequest] ORC-14
+assignment	"x"	"http://hl7.org/fhir/StructureDefinition/subject-locationClassification"	3: PV1[Basic-EncounterHistory] PV1-11; PV1[Basic-EncounterHistory] PV1-43; PV1[Encounter] PV1-11
+assignment	"x"	"http://hl7.org/fhir/fhir-types"	1: PV1[Basic-EncounterHistory] (sort 0)
+assignment	"x"	"http://hl7.org/fhir/sid/us-ssn"	2: NK1[RelatedPerson] NK1-37; PID[Patient] PID-19
+assignment	"x"	"http://hl7.org/fhir/subject-locationClassification"	3: PV1[Basic-EncounterHistory] PV1-11; PV1[Basic-EncounterHistory] PV1-43; PV1[Encounter] PV1-11
+assignment	"x"	"http://hl7.org/fhir/uv/v2mappings/CodeSystem/provenance-activity-type-v2-to-fhir"	1: MSH[Provenance-Transformation] MSH
+assignment	"x"	"http://loinc.org"	1: PD1[Observation-LivingWill] (sort 0)
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/data-absent-reason"	2: OBX[Observation-Component] OBX-11; OBX[Observation] OBX-11
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/location-physical-type"	7: HD[Location] HD.2; PL[Location] PL.1; PL[Location] PL.2
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/practitioner-role"	2: OBX[Observation-Component] OBX-16; OBX[Observation] OBX-16
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/provenance-participant-type"	4: MSH[Provenance-Source] MSH-4; MSH[Provenance-Source] MSH-22; MSH[Provenance-Transformation] MSH
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0003"	1: MSG[Coding] MSG.2
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0085"	2: OBX[Observation-Component] OBX-11; OBX[Observation] OBX-11
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0103"	1: PT[Meta] PT.1
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0119"	1: ORC[ServiceRequest] ORC-1
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0190"	1: XAD[Address] XAD.7
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0203"	15: ORC[Immunization] ORC-2; ORC[Immunization] ORC-3; ORC[ServiceRequest] ORC-2
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0207"	1: PT[Meta] PT.2
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0301"	1: ID[CodeableConcept-UniversalID] ID.1
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0443"	2: ORC[Immunization] ORC-12; RXA[Immunization] RXA-10
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/v2-0912"	2: OBX[Observation-Component] OBX-25; OBX[Observation] OBX-25
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/v3-DataOperation"	1: PID[Provenance-Patient] PID
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/v3-ParticipationType"	6: PV1[Encounter] PV1-7; PV1[Encounter] PV1-8; PV1[Encounter] PV1-9
+assignment	"x"	"http://terminology.hl7.org/CodeSystem/v3-RoleCode"	1: CX[RelatedPerson-Mother] (sort 0)
+assignment	"x"	"http://unitsofmeasure.org/"	1: NM[Quantity-LengthOfStay] NM.1
+assignment	"x"	"https://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.valueAttachment"	4: OBX[Observation-Component] OBX-5; OBX[Observation-Component] OBX-5; OBX[Observation] OBX-5
+assignment	"x"	"https://hl7.org/fhir/StructureDefinition/alternate-codes"	2: ED[Attachment] ED.2; ED[DocumentReference] ED.2
+assignment	"x"	"instance"	6: PL[Location] PL.1; PL[Location] PL.2; PL[Location] PL.3
+assignment	"x"	"lvl"	1: PL[Location] PL.8
+assignment	"x"	"manufacturer-name"	1: SFT[Device] SFT-3
+assignment	"x"	"message"	1: MSH[Bundle] MSH
+assignment	"x"	"nickname"	1: XPN[HumanName] XPN.15
+assignment	"x"	"not-asked"	2: OBX[Observation-Component] OBX-11; OBX[Observation] OBX-11
+assignment	"x"	"order"	1: ORC[ServiceRequest] ORC-1
+assignment	"x"	"performer"	1: PID[Provenance-Patient] PID-34
+assignment	"x"	"planned"	2: PV1[Encounter] PV1-3; PV2[Encounter] PV2-1
+assignment	"x"	"referrer"	2: PV1[Encounter] PV1-8; PV2[Encounter] PV2-13
+assignment	"x"	"reserved"	1: PV1[Encounter] PV1-42
+assignment	"x"	"responsibleObserver"	2: OBX[Observation-Component] OBX-16; OBX[Observation] OBX-16
+assignment	"x"	"ro"	1: PL[Location] PL.2
+assignment	"x"	"si"	2: HD[Location] HD.2; PL[Location] PL.4
+assignment	"x"	"source"	3: MSH[Provenance-Source] MSH; MSH[Provenance-Source] MSH-3; MSH[Provenance-Transformation] MSH
+assignment	"x"	"species"	1: PID[Patient] PID-35
+assignment	"x"	"temporary"	3: PV1[Basic-EncounterHistory] PV1-11; PV1[Basic-EncounterHistory] PV1-43; PV1[Encounter] PV1-11
+assignment	"x"	"true"	6: PRT[PractitionerRole] PRT-23; PRT[PractitionerRole] PRT-23; PRT[PractitionerRole] PRT-23
+assignment	"x"	"unknown"	5: MSH[MessageHeader] MSH-24; MSH[MessageHeader] MSH-25; HD[MessageHeader.destination-endpoint] HD.3
+assignment	"x"	"urn:ietf:rfc:3986"	2: HD[Device] HD.3; HD[Organization] HD.3
+assignment	"x"	"v2-fhir-transformation"	1: MSH[Provenance-Transformation] MSH
+assignment	"x"	"value"	1: ORC[ServiceRequest] ORC-1
+assignment	"x"	"visit number"	1: PV1[Encounter] PV1-19
+assignment	"x"	"work"	3: NK1[Patient] NK1-6; NK1[RelatedPerson] NK1-6; PID[Patient] PID-14
+assignment	"x"+x.x	"urn:dns:"+HD.2	1: HD[MessageHeader.source-endpoint] HD.2
+assignment	"x"+x.x	"urn:oid:"+HD.2	3: HD[MessageHeader.destination-endpoint] HD.2; HD[MessageHeader.source-endpoint] HD.2; HD[uri] HD.2
+assignment	"x"+x.x	"urn:uri:"+HD.2	1: HD[MessageHeader.source-endpoint] HD.2
+assignment	"x"+x.x	"urn:uuid:"+HD.2	3: HD[MessageHeader.destination-endpoint] HD.2; HD[MessageHeader.source-endpoint] HD.2; HD[uri] HD.2
+assignment	"x"+x.x+"x"+x.x+"x"+x.x	"+"+XTN.5+" "+XTN.6+" "+XTN.7	1: XTN[ContactPoint] XTN.7
+assignment	"x"+x.x+"x"+x.x+"x"+x.x	"message - "+MSG.1+"^"+MSG.2+"^"+MSG.3	1: MSH[Provenance-Source] MSH-9
+assignment	"x"+x.x+"x"+x.x+"x"+x.x+"x"+x.x	"+"+XTN.5+" "+XTN.6+" "+XTN.7+" X"+XTN.8	1: XTN[ContactPoint] XTN.7
+assignment	"x://x.x/x/x.x/x/x.x	"http://hl7.org/fhir/5.0/StructureDefinition/extension-EncounterHistory.location	1: PV1[Basic-EncounterHistory] PV1-43
+assignment	"x://x.x/x/x.x/x/x.x.x	"http://hl7.org/fhir/5.0/StructureDefinition/extension-EncounterHistory.location.location	1: PV1[Basic-EncounterHistory] PV1-43
+assignment	/x x "x" x x x x x/	/code for "software" has yet to be identified/	1: SFT[Device] (sort 0)
+assignment	/x x x x x "x" x x x x "x" x x x x x x x x, x x x "x", "x", "x", "x", "x" x x x x x.	/a relationship type that represents "mother" should be populated with "MTH" as default if no further context is known, or either of "AOPTM", "GESTM", "NMTH", "NMTHF", "STPMTH" if the context is known.	1: CX[RelatedPerson-Mother] (sort 0)
+assignment	/x x x x x x x x x x x x x x x x x/x x x://x.x.x/x.x#x /	/must convert v2 date time format to FHIR date time format before populating according to FHIR date/time format https://build.fhir.org/datatypes.html#dateTime /	2: DTM[dateTime] DTM.1; TS[dateTime] TS.1
+assignment	/x x x x x x x x x x x x x x x'x x x x x x x x./	/one of the PID-3 or other available identifiers that uniquely links to the patient who's mother is represented in this RelatedPerson instance./	1: CX[RelatedPerson-Mother] (sort 0)
+assignment	/x x x x x x x x x x x x/	/the organization owning or device performing the transformation by the mapping tool/	1: MSH[Provenance-Transformation] MSH
+assignment	/x x x x x x x x x x x/	/uri of the policy governing transformation of the v2 to FHIR/	1: MSH[Provenance-Transformation] MSH
+assignment	/x x x x x x x/	/convert from A or HEX to binary64/	2: ED[Attachment] ED.5; ED[DocumentReference] ED.5
+assignment	/x x x x x x/	/to be determined by the implementer/	1: MSH[Bundle] MSH-10
+assignment	/x x x x.x/	/concatenate according to XPN.11/	1: XPN[string] XPN.1
+assignment	/x x x/	/time of transformation/	1: PID[Provenance-Patient] PID
+assignment	/x x x/	/timestamp of tranformation/	1: MSH[Provenance-Transformation] MSH
+assignment	/x.x x x.x x x x/	/v2.txt or v2.xml into base 64/	2: MSH[Provenance-Source] MSH; MSH[Provenance-Transformation] MSH
+assignment	/x.x.x.x=x[x].x/	/Encounter.hospitalization.destination.reference=Location[n].id/	1: PV1[Encounter] PV1-37
+assignment	/x??-x/	/extension??-poc/	1: PL[Location] PL.1
+assignment	x.x	NA.1	1: NA[SampledData] NA.1
+assignment	x.x + "x" + x.x	NA.1 + "^" + NA.2	1: NA[SampledData] NA.2
+assignment	x.x + "x" + x.x + "x" + x.x	NA.1 + "^" + NA.2 + "^" + NA.3	1: NA[SampledData] NA.3
+assignment	x.x + "x" + x.x + "x" + x.x + "x" x.x	NA.1 + "^" + NA.2 + "^" + NA.3 + "^" NA.4	1: NA[SampledData] NA.4
+assignment	x.x"x"x.x	RP.3"/"RP.4	2: RP[Attachment] RP.3; RP[DocumentReference] RP.3
+assignment	x.x+"x"+x.x	OBX-5.1+"-"+OBX-5.2	2: OBX[Observation-Component] OBX-5; OBX[Observation] OBX-5
+assignment	x.x+"x"+x.x	XTN.6+" "+XTN.7	1: XTN[ContactPoint] XTN.7
+assignment	x.x+"x"+x.x+"x"+x.x	HD.1+" - "+HD.3+":"+HD.2	1: HD[MessageHeader.source-endpoint] HD.2
+assignment	x.x+"x"+x.x+"x"+x.x	MSG.1+"^"+MSG.2+"^"+MSG.3	1: MSG[Coding] MSG
+assignment	x.x+"x"+x.x+"x"+x.x	XTN.6+" "+XTN.7+" X"+XTN.8	1: XTN[ContactPoint] XTN.7
+assignment	x.x+"x"+x.x+"x"+x.x+"x"+x.x	SN.1+" "+SN.2+" "+SN.3+" "+SN.4	3: SN[Quantity] (sort 0); SN[Range] (sort 0); SN[Ratio] (sort 0)
+assignment	x.x+"x"+x.x+"x"+x.x+"x"+x.x"x"x"	OBX-5.1+" "+OBX-5.2+" "+OBX-5.3+" "+OBX-5.4" "OBX-6"	6: OBX[Observation-Component] OBX-5; OBX[Observation-Component] OBX-5; OBX[Observation-Component] OBX-5
+attribute	[x].x	[1].family	1: XPN[HumanName] XPN.1
+attribute	[x].x	[1].mode	1: PL[Location] PL.3
+attribute	[x].x	[1].name	1: CWE[Identifier] CWE.2
+attribute	[x].x	[1].period	1: XPN[HumanName] XPN.10
+attribute	[x].x	[1].prefix	1: XPN[HumanName] XPN.5
+attribute	[x].x	[1].system	1: CWE[Identifier] CWE.3
+attribute	[x].x	[1].use	1: XPN[HumanName] XPN.7
+attribute	[x].x	[1].value	1: CWE[Identifier] CWE.1
+attribute	[x].x	[2].given	1: XPN[HumanName] XPN.15
+attribute	[x].x	[2].mode	1: PL[Location] PL.2
+attribute	[x].x	[2].name	1: CWE[Identifier] CWE.5
+attribute	[x].x	[2].system	1: CWE[Identifier] CWE.6
+attribute	[x].x	[2].use	1: XPN[HumanName] XPN.15
+attribute	[x].x	[2].value	1: CWE[Identifier] CWE.4
+attribute	[x].x	[3].mode	1: PL[Location] PL.8
+attribute	[x].x	[3].name	1: CWE[Identifier] CWE.11
+attribute	[x].x	[3].system	1: CWE[Identifier] CWE.13
+attribute	[x].x	[3].value	1: CWE[Identifier] CWE.10
+attribute	[x].x	[5].mode	1: PL[Location] PL.7
+attribute	[x].x	[6].mode	1: PL[Location] PL.4
+attribute	[x].x(x.x)	[1].location(Location.description)	1: PL[Location] PL.9
+attribute	[x].x(x.x)	[4].location(Location.mode)	1: PL[Location] PL.1
+attribute	[x].x(x.x.x.x)	[4].location(Location.physicalType.coding.code)	1: PL[Location] PL.1
+attribute	[x].x(x.x.x.x)	[4].location(Location.physicalType.coding.system)	1: PL[Location] PL.1
+attribute	[x].x.x	[1].extension.url	1: XPN[HumanName] XPN.11
+attribute	[x].x.x	[1].extension.valueCode	1: XPN[HumanName] XPN.11
+attribute	[x].x.x	[1].period.end	1: XPN[HumanName] XPN.13
+attribute	[x].x.x	[1].period.start	1: XPN[HumanName] XPN.12
+attribute	[x].x.x(x[x])	[1].partOf.reference(Location[2])	1: PL[Location] PL.3
+attribute	[x].x.x(x[x])	[2].partOf.reference(Location[3])	1: PL[Location] PL.2
+attribute	[x].x.x(x[x])	[3].partOf.reference(Location[4])	1: PL[Location] PL.8
+attribute	[x].x.x(x[x])	[4].partOf.reference(Location[6])	1: PL[Location] PL.1
+attribute	[x].x.x(x[x])	[5].partOf.reference(Location[6])	1: PL[Location] PL.7
+attribute	[x].x.x.x	[1].physicalType.coding.code	1: PL[Location] PL.3
+attribute	[x].x.x.x	[1].physicalType.coding.system	1: PL[Location] PL.3
+attribute	[x].x.x.x	[2].physicalType.coding.code	1: PL[Location] PL.2
+attribute	[x].x.x.x	[2].physicalType.coding.system	1: PL[Location] PL.2
+attribute	[x].x.x.x	[3].physicalType.coding.code	1: PL[Location] PL.8
+attribute	[x].x.x.x	[3].physicalType.coding.system	1: PL[Location] PL.8
+attribute	[x].x.x.x	[5].physicalType.coding.code	1: PL[Location] PL.7
+attribute	[x].x.x.x	[5].physicalType.coding.system	1: PL[Location] PL.7
+attribute	[x].x.x.x	[6].physicalType.coding.code	1: PL[Location] PL.4
+attribute	[x].x.x.x	[6].physicalType.coding.system	1: PL[Location] PL.4
+attribute	[x].x[x]	[1].given[1]	1: XPN[HumanName] XPN.2
+attribute	[x].x[x]	[1].given[2]	1: XPN[HumanName] XPN.3
+attribute	[x].x[x]	[1].identifier[1]	1: PL[Location] PL.3
+attribute	[x].x[x]	[1].identifier[2]	2: PL[Location] PL.10; PL[Location] PL.10
+attribute	[x].x[x]	[1].suffix[1]	1: XPN[HumanName] XPN.4
+attribute	[x].x[x]	[1].suffix[2]	1: XPN[HumanName] XPN.6
+attribute	[x].x[x]	[1].suffix[3]	1: XPN[HumanName] XPN.14
+attribute	[x].x[x]	[2].identifier[1]	1: PL[Location] PL.2
+attribute	[x].x[x]	[2].identifier[2]	2: PL[Location] PL.10; PL[Location] PL.10
+attribute	[x].x[x]	[3].identifier[1]	1: PL[Location] PL.8
+attribute	[x].x[x]	[3].identifier[2]	2: PL[Location] PL.10; PL[Location] PL.10
+attribute	[x].x[x]	[4].identifier[1]	1: PL[Location] PL.1
+attribute	[x].x[x]	[4].identifier[2]	2: PL[Location] PL.10; PL[Location] PL.10
+attribute	[x].x[x]	[5].identifier[1]	1: PL[Location] PL.7
+attribute	[x].x[x]	[5].identifier[2]	2: PL[Location] PL.10; PL[Location] PL.10
+attribute	[x].x[x]	[6].identifier[1]	1: PL[Location] PL.4
+attribute	[x].x[x]	[6].identifier[2]	2: PL[Location] PL.10; PL[Location] PL.10
+attribute	[x].x[x].x(x)	[1-6].identifier[1].assigner(Organization)	1: PL[Location] PL.11
+attribute	[x].x[x].x(x)	[1-6].identifier[2].assigner(Organization)	1: PL[Location] PL.11
+attribute	x	$this	5: OBX[Observation-Component] OBX-4; OBX[Observation] OBX-4; ORC[ServiceRequest] ORC-7
+attribute	x	$value	19: CWE[code] CWE.1; CWE[code] CWE.4; CWE[string] CWE.2
+attribute	x	authoredOn	1: ORC[ServiceRequest] ORC-9
+attribute	x	birthDate	2: NK1[RelatedPerson] NK1-16; PID[Patient] PID-7
+attribute	x	bodySite	2: OBX[Observation-Component] OBX-20; OBX[Observation] OBX-20
+attribute	x	city	1: XAD[Address] XAD.3
+attribute	x	class	1: PV1[Encounter] PV1-2
+attribute	x	code	8: OBX[Observation-Component] OBX-3; OBX[Observation] OBX-3; PRT[PractitionerRole] PRT-4
+attribute	x	comparator	1: SN[Quantity] SN.1
+attribute	x	contentType	2: ED[Attachment] ED.3; RP[Attachment] RP.3
+attribute	x	country	1: XAD[Address] XAD.6
+attribute	x	data	5: ED[Attachment] ED.5; NA[SampledData] NA.1; NA[SampledData] NA.2
+attribute	x	deceasedBoolean	1: PID[Patient] PID-30
+attribute	x	deceasedDateTime	1: PID[Patient] PID-29
+attribute	x	dimensions	1: NA[SampledData] (sort 0)
+attribute	x	display	2: CWE[Coding] CWE.2; MSG[Coding] MSG
+attribute	x	distinctIdentifier	1: PRT[Device] PRT-21
+attribute	x	district	1: XAD[Address] XAD.9
+attribute	x	doseQuantity	1: RXA[Immunization] RXA-7
+attribute	x	effectiveDateTime	2: OBX[Observation-Component] OBX-14; OBX[Observation] OBX-14
+attribute	x	end	1: DR[Period] DR.2
+attribute	x	endpoint	7: HD[MessageHeader.destination-endpoint] HD.2; HD[MessageHeader.destination-endpoint] HD.2; HD[MessageHeader.destination-endpoint] HD.2
+attribute	x	eventCoding	1: MSH[MessageHeader] MSH-9
+attribute	x	expirationDate	2: PRT[Device] PRT-18; RXA[Immunization] RXA-16
+attribute	x	family	1: FN[HumanName] FN.1
+attribute	x	gender	2: NK1[RelatedPerson] NK1-15; PID[Patient] PID-8
+attribute	x	identifier	3: OBX[Observation-Component] OBX-21; OBX[Observation] OBX-21; PRT[Device] PRT-10
+attribute	x	intent	1: ORC[ServiceRequest] ORC-1
+attribute	x	interpretation	2: OBX[Observation-Component] OBX-8; OBX[Observation] OBX-8
+attribute	x	language	1: MSH[MessageHeader] MSH-19
+attribute	x	length	1: PV2[Encounter] PV2-11
+attribute	x	locationCode	1: ORC[ServiceRequest] ORC-29
+attribute	x	lotNumber	2: PRT[Device] PRT-19; RXA[Immunization] RXA-15
+attribute	x	manufactureDate	1: PRT[Device] PRT-17
+attribute	x	manufacturer	1: SFT[Device] SFT-1
+attribute	x	maritalStatus	1: PID[Patient] PID-16
+attribute	x	meta	1: MSH[MessageHeader] MSH-11
+attribute	x	method	2: OBX[Observation-Component] OBX-17; OBX[Observation] OBX-17
+attribute	x	modelNumber	1: SFT[Device] SFT-4
+attribute	x	multipleBirthBoolean	1: PID[Patient] PID-24
+attribute	x	multipleBirthInteger	1: PID[Patient] PID-25
+attribute	x	name	10: CWE[Organization] CWE.2; CWE[Organization] CWE.9; HD[Location] HD.1
+attribute	x	occurred	1: MSH[Provenance-Source] MSH-7
+attribute	x	occurredDateTime	1: PID[Provenance-Patient] PID-33
+attribute	x	occurrenceDateTime	1: RXA[Immunization] RXA-3
+attribute	x	occurrenceTiming	1: TQ[ServiceRequest] TQ.2
+attribute	x	period	1: XAD[Address] XAD.12
+attribute	x	policy	1: MSH[Provenance-Transformation] MSH
+attribute	x	postalCode	1: XAD[Address] XAD.5
+attribute	x	priority	2: PV2[Encounter] PV2-25; TQ[ServiceRequest] TQ.6
+attribute	x	quantityQuantity	1: TQ[ServiceRequest] TQ.1
+attribute	x	rank	1: XTN[ContactPoint] XTN.18
+attribute	x	reasonCode	1: RXA[Immunization] RXA-19
+attribute	x	recorded	5: MSH[Provenance-Source] MSH-7; MSH[Provenance-Transformation] MSH; ORC[Immunization] ORC-9
+attribute	x	route	1: RXR[Immunization] RXR-1
+attribute	x	serialNumber	1: PRT[Device] PRT-20
+attribute	x	serviceType	1: PV1[Encounter] PV1-10
+attribute	x	site	1: RXR[Immunization] RXR-2
+attribute	x	software	1: HD[MessageHeader.source-name] HD.2
+attribute	x	source	1: MSH[MessageHeader] MSH-24
+attribute	x	specialty	1: PRT[PractitionerRole] PRT-6
+attribute	x	start	1: DR[Period] DR.1
+attribute	x	state	1: XAD[Address] XAD.4
+attribute	x	status	10: OBX[Observation-Component] OBX-11; OBX[Observation] OBX-11; ORC[ServiceRequest] ORC-1
+attribute	x	statusReason	1: RXA[Immunization] RXA-18
+attribute	x	system	7: CWE[Coding] CWE.3; CX[Identifier] CX.4; DLN[Identifier] DLN.2
+attribute	x	telecom	1: PRT[PractitionerRole] PRT-15
+attribute	x	text	3: CF[CodeableConcept] CWE.9; CNE[CodeableConcept] CNE.9; CWE[CodeableConcept] CWE.9
+attribute	x	timestamp	1: MSH[Bundle] MSH-7
+attribute	x	type	8: MSH[Bundle] MSH; PRT[Device] PRT-22; PV1[Coverage] PV1-20
+attribute	x	unit	2: CQ[Quantity] CQ.2; NM[Quantity-LengthOfStay] NM.1
+attribute	x	url	1: RP[Attachment] RP.1
+attribute	x	use	2: XAD[Address] XAD.7; XTN[ContactPoint] XTN.2
+attribute	x	vaccineCode	1: RXA[Immunization] RXA-5
+attribute	x	value	18: CQ[Quantity] CQ.1; CX[Identifier] CX.1; DLN[Identifier] DLN.1
+attribute	x	valueCodeableConcept	5: OBX[Observation] OBX-5; OBX[Observation] OBX-5; OBX[Observation] OBX-5
+attribute	x	valueDateTime	1: OBX[Observation] OBX-5
+attribute	x	valuePeriod	1: OBX[Observation] OBX-5
+attribute	x	valueRange	1: OBX[Observation] OBX-5
+attribute	x	valueSampedData	1: OBX[Observation] OBX-5
+attribute	x	valueString	5: OBX[Observation] OBX-5; OBX[Observation] OBX-5; OBX[Observation] OBX-5
+attribute	x	valueTime	1: OBX[Observation] OBX-5
+attribute	x	version	1: CWE[Coding] CWE.7
+attribute	x(x)	assigner(Organization)	1: CX[Identifier] CX.4
+attribute	x(x)	derivedFrom(DocumentReference)	2: OBX[Observation-Component] OBX-5; OBX[Observation-Component] OBX-5
+attribute	x(x)	location(Location)	1: PRT[PractitionerRole] PRT-9
+attribute	x(x)	manufacturer(Organization)	1: RXA[Immunization] RXA-17
+attribute	x(x)	organization(Organization)	1: PRT[PractitionerRole] PRT-8
+attribute	x(x)	practitioner(Practitioner)	1: PRT[PractitionerRole] PRT-5
+attribute	x(x)	responsible(Organization)	1: MSH[MessageHeader] MSH-22
+attribute	x(x)	sender(Organization)	1: MSH[MessageHeader] MSH-4
+attribute	x(x.x(x))	requester(PractitionerRole.organization(Organization))	1: ORC[ServiceRequest] ORC-21
+attribute	x(x.x(x.x))	requester(PractitionerRole.organization(Organization.address))	1: ORC[ServiceRequest] ORC-22
+attribute	x(x.x(x.x))	requester(PractitionerRole.organization(Organization.telecom))	1: ORC[ServiceRequest] ORC-23
+attribute	x(x.x(x.x))	requester(PractitionerRole.practitioner(Practitioner.address))	1: ORC[ServiceRequest] ORC-24
+attribute	x(x.x)	device(Device.identifier)	2: OBX[Observation-Component] OBX-18; OBX[Observation] OBX-18
+attribute	x(x.x)	note(Annotation.text)	1: TQ[ServiceRequest] TQ.8
+attribute	x(x.x)	organization(Organization.type)	1: PRT[PractitionerRole] PRT-7
+attribute	x(x.x)	patient(Patient.identifier)	1: CX[RelatedPerson-Mother] (sort 0)
+attribute	x(x.x)	practitioner(Practitioner.address)	1: PRT[PractitionerRole] PRT-14
+attribute	x(x.x)	practitioner(Practitioner.name)	1: XCN[PractitionerRole] XCN.2
+attribute	x(x.x)	requester(PractitionerRole.practitioner)	1: ORC[ServiceRequest] ORC-12
+attribute	x(x.x.x)	practitioner(Practitioner.name.given)	2: XCN[PractitionerRole] XCN.3; XCN[PractitionerRole] XCN.4
+attribute	x(x.x.x)	practitioner(Practitioner.name.period)	1: XCN[PractitionerRole] XCN.17
+attribute	x(x.x.x)	practitioner(Practitioner.name.prefix)	1: XCN[PractitionerRole] XCN.6
+attribute	x(x.x.x)	practitioner(Practitioner.name.suffix)	3: XCN[PractitionerRole] XCN.5; XCN[PractitionerRole] XCN.7; XCN[PractitionerRole] XCN.21
+attribute	x(x.x.x)	practitioner(Practitioner.name.use)	1: XCN[PractitionerRole] XCN.10
+attribute	x(x.x.x)	sender(Organization.address.country)	1: MSH[MessageHeader] MSH-17
+attribute	x(x.x.x.x)	practitioner(Practitioner.name.period.end)	1: XCN[PractitionerRole] XCN.20
+attribute	x(x.x.x.x)	practitioner(Practitioner.name.period.start)	1: XCN[PractitionerRole] XCN.19
+attribute	x(x.x.x.x.x)	practitioner(Practitioner.identifier.type.coding.code)	1: XCN[PractitionerRole] XCN.13
+attribute	x(x.x.x.x.x)	practitioner(Practitioner.name.family.extension.url)	1: XCN[PractitionerRole] XCN.18
+attribute	x(x.x.x.x.x)	practitioner(Practitioner.name.family.extension.valueCode)	1: XCN[PractitionerRole] XCN.18
+attribute	x(x.x.x[x].x)	practitioner(Practitioner.identifier.extension[1].url)	1: XCN[PractitionerRole] XCN.11
+attribute	x(x.x.x[x].x)	practitioner(Practitioner.identifier.extension[1].valueString)	1: XCN[PractitionerRole] XCN.11
+attribute	x(x.x.x[x].x)	practitioner(Practitioner.identifier.extension[2].url)	1: XCN[PractitionerRole] XCN.12
+attribute	x(x.x.x[x].x)	practitioner(Practitioner.identifier.extension[2].valueString)	1: XCN[PractitionerRole] XCN.12
+attribute	x(x.x[x])	specimen(Specimen.identifier[1])	2: OBX[Observation-Component] OBX-33; OBX[Observation] OBX-33
+attribute	x(x.x[x])	specimen(Specimen.identifier[2])	2: OBX[Observation-Component] OBX-33; OBX[Observation] OBX-33
+attribute	x(x.x[x].x(x))	practitioner(Practitioner.identifier[1].assigner(Organization))	1: XCN[PractitionerRole] XCN.9
+attribute	x(x.x[x].x)	practitioner(Practitioner.identifier[1].system)	1: XCN[PractitionerRole] XCN.9
+attribute	x(x.x[x].x)	practitioner(Practitioner.identifier[1].value)	1: XCN[PractitionerRole] XCN.1
+attribute	x(x[x].x)	episodeOfCare(EpisodeOfCare[1].identifier)	1: PV1[Encounter] PV1-54
+attribute	x(x[x].x.x)	episodeOfCare(EpisodeOfCare[1].extension.url)	1: PV1[Encounter] PV1-53
+attribute	x(x[x].x.x)	episodeOfCare(EpisodeOfCare[1].extension.valueString)	1: PV1[Encounter] PV1-53
+attribute	x(x[x].x[x].x)	assigner(Organization[1].identifier[1].value)	1: EI[Identifier-Organization] EI.2
+attribute	x(x[x].x[x].x)	assigner(Organization[1].identifier[2].type)	1: EI[Identifier-Organization] EI.4
+attribute	x(x[x].x[x].x)	assigner(Organization[1].identifier[2].value)	1: EI[Identifier-Organization] EI.3
+attribute	x.x	Quantity.code	1: CWE[Quantity] CWE.1
+attribute	x.x	Quantity.system	1: CWE[Quantity] CWE.3
+attribute	x.x	Quantity.unit	2: CWE[Quantity] CWE.1; CWE[Quantity] CWE.2
+attribute	x.x	coding.code	3: ID[CodeableConcept-UniversalID] ID.1; ID[CodeableConcept] ID.1; IS[CodeableConcept] IS.1
+attribute	x.x	coding.system	1: ID[CodeableConcept-UniversalID] ID.1
+attribute	x.x	communication.language	2: NK1[RelatedPerson] NK1-20; PID[Patient] PID-15
+attribute	x.x	contact.address	1: NK1[Patient] NK1-4
+attribute	x.x	contact.gender	1: NK1[Patient] NK1-15
+attribute	x.x	contact.name	1: NK1[Patient] NK1-2
+attribute	x.x	denominator.value	1: SN[Ratio] SN.4
+attribute	x.x	deviceName.name	1: SFT[Device] SFT-3
+attribute	x.x	deviceName.type	1: SFT[Device] SFT-3
+attribute	x.x	doseQuantity.value	1: RXA[Immunization] RXA-6
+attribute	x.x	extension.url	1: ORC[ServiceRequest] ORC-1
+attribute	x.x	high.value	2: NR[Range] NR.2; SN[Range] SN.4
+attribute	x.x	hospitalization.admitSource	1: PV1[Encounter] PV1-14
+attribute	x.x	hospitalization.dietPreference	1: PV1[Encounter] PV1-38
+attribute	x.x	hospitalization.dischargeDisposition	1: PV1[Encounter] PV1-36
+attribute	x.x	hospitalization.preAdmissionIdentifier	1: PV1[Encounter] PV1-5
+attribute	x.x	hospitalization.reAdmission	1: PV1[Encounter] PV1-13
+attribute	x.x	hospitalization.specialArrangement	1: PV1[Encounter] PV1-15
+attribute	x.x	hospitalization.specialCourtesy	1: PV1[Encounter] PV1-16
+attribute	x.x	identifier.system	3: MSH[Bundle] MSH-10; CWE[Organization] CWE.3; CX[RelatedPerson-Mother] CX.4
+attribute	x.x	identifier.value	6: MSH[Bundle] MSH-10; CWE[Organization] CWE.1; CX[RelatedPerson-Mother] CX.1
+attribute	x.x	low.value	2: NR[Range] NR.1; SN[Range] SN.2
+attribute	x.x	meta.security	4: MSH[MessageHeader] MSH-8; ORC[Immunization] ORC-28; ORC[ServiceRequest] ORC-28
+attribute	x.x	name.period	1: XCN[Practitioner] XCN.17
+attribute	x.x	name.prefix	1: XCN[Practitioner] XCN.6
+attribute	x.x	name.use	1: XCN[Practitioner] XCN.10
+attribute	x.x	note.text	2: NTE[ServiceRequest] NTE-3; SFT[Device] SFT-5
+attribute	x.x	note.time	1: NTE[ServiceRequest] NTE-6
+attribute	x.x	numerator.comparator	1: SN[Ratio] SN.1
+attribute	x.x	numerator.value	1: SN[Ratio] SN.2
+attribute	x.x	period.end	8: NK1[RelatedPerson] NK1-9; PRT[PractitionerRole] PRT-12; PV1[Encounter] PV1-45
+attribute	x.x	period.start	6: NK1[RelatedPerson] NK1-8; PRT[PractitionerRole] PRT-11; PV1[Encounter] PV1-44
+attribute	x.x	qualification.code	1: XCN[Practitioner] XCN.7
+attribute	x.x	referenceRange.text	1: OBX[Observation] OBX-7
+attribute	x.x	repeat.timeOfDay	1: RI[Timing] RI-2
+attribute	x.x	system.extension-data-absent-reason	1: XTN[ContactPoint] XTN.3
+attribute	x.x	text.div	1: PV2[Encounter] PV2-12
+attribute	x.x	udiCarrier.deviceIdentifier	1: EI[Device-udiCarrier] EI.1
+attribute	x.x	valueQuantity.value	1: OBX[Observation] OBX-5
+attribute	x.x	version.value	1: SFT[Device] SFT-2
+attribute	x.x(x)	agent.who(Organization)	1: PID[Provenance-Patient] PID-34
+attribute	x.x(x)	hospitalization.destination(Location)	1: PV1[Encounter] PV1-37
+attribute	x.x(x)	identifier.assigner(Organization)	1: CX[RelatedPerson-Mother] CX.4
+attribute	x.x(x)	note.authorReference(Practitioner)	1: NTE[ServiceRequest] NTE-5
+attribute	x.x(x)	participant.individual(Practitioner)	1: PV2[Encounter] PV2-13
+attribute	x.x(x)	performer.actor(Practitioner)	1: RXA[Immunization] RXA-10
+attribute	x.x(x)	performer.actor(PractitionerRole)	1: ORC[Immunization] ORC-12
+attribute	x.x.x	activity.coding.code	2: MSH[Provenance-Transformation] MSH; PID[Provenance-Patient] PID
+attribute	x.x.x	activity.coding.display	1: MSH[Provenance-Source] MSH-9
+attribute	x.x.x	activity.coding.system	2: MSH[Provenance-Transformation] MSH; PID[Provenance-Patient] PID
+attribute	x.x.x	code.coding.code	2: PD1[Observation-LivingWill] (sort 0); PV1[Basic-EncounterHistory] (sort 0)
+attribute	x.x.x	code.coding.system	2: PD1[Observation-LivingWill] (sort 0); PV1[Basic-EncounterHistory] (sort 0)
+attribute	x.x.x	contact.period.end	1: NK1[Patient] NK1-9
+attribute	x.x.x	contact.period.start	1: NK1[Patient] NK1-8
+attribute	x.x.x	content.attachment.contentType	2: ED[DocumentReference] ED.3; RP[DocumentReference] RP.3
+attribute	x.x.x	content.attachment.data	1: ED[DocumentReference] ED.5
+attribute	x.x.x	content.attachment.url	1: RP[DocumentReference] RP.1
+attribute	x.x.x	endpoint.extension.url	1: HD[MessageHeader.destination-endpoint] HD.3
+attribute	x.x.x	endpoint.extension.valueCode	1: HD[MessageHeader.destination-endpoint] HD.3
+attribute	x.x.x	identifier.period.end	1: CX[RelatedPerson-Mother] CX.8
+attribute	x.x.x	identifier.period.start	1: CX[RelatedPerson-Mother] CX.7
+attribute	x.x.x	name.period.end	1: XCN[Practitioner] XCN.20
+attribute	x.x.x	name.period.start	1: XCN[Practitioner] XCN.19
+attribute	x.x.x	occurrenceTiming.repeat.count	1: TQ[ServiceRequest] TQ.12
+attribute	x.x.x	participant.type.text	1: PV2[Encounter] PV2-13
+attribute	x.x.x	physicalType.coding.code	1: HD[Location] HD.2
+attribute	x.x.x	physicalType.coding.system	1: HD[Location] HD.2
+attribute	x.x.x	type.coding.code	4: CX[Identifier] CX.5; DLN[Identifier] DLN.1; EIP[Identifier-FillerAssignedIdentifier] EIP.2
+attribute	x.x.x	type.coding.system	3: DLN[Identifier] DLN.1; EIP[Identifier-FillerAssignedIdentifier] EIP.2; EIP[Identifier-PlacerAssignedIdentifier] EIP.1
+attribute	x.x.x.x	agent.type.coding.code	1: PID[Provenance-Patient] PID-34
+attribute	x.x.x.x	agent.type.coding.system	1: PID[Provenance-Patient] PID-34
+attribute	x.x.x.x	identifier.type.coding.code	4: OBX[Observation-Component] OBX-21; OBX[Observation] OBX-21; CX[RelatedPerson-Mother] CX.5
+attribute	x.x.x.x	identifier.type.coding.system	1: XON[Organization] XON.7
+attribute	x.x.x.x	name.family.extension.url	1: XCN[Practitioner] XCN.18
+attribute	x.x.x.x	name.family.extension.valueCode	1: XCN[Practitioner] XCN.18
+attribute	x.x.x.x	occurenceTiming.repeat.boundsDuration.system	1: TQ[ServiceRequest] TQ.3
+attribute	x.x.x.x	occurenceTiming.repeat.boundsDuration.unit	1: TQ[ServiceRequest] TQ.3
+attribute	x.x.x.x	occurenceTiming.repeat.boundsDuration.value	1: TQ[ServiceRequest] TQ.3
+attribute	x.x.x.x	occurrenceTiming.repeat.boundsPeriod.end	1: TQ[ServiceRequest] TQ.5
+attribute	x.x.x.x	occurrenceTiming.repeat.boundsPeriod.start	1: TQ[ServiceRequest] TQ.4
+attribute	x.x.x.x	participant.type.coding.code	1: PV2[Encounter] PV2-13
+attribute	x.x.x.x	participant.type.coding.system	1: PV2[Encounter] PV2-13
+attribute	x.x.x.x	performer.function.coding.code	2: ORC[Immunization] ORC-12; RXA[Immunization] RXA-10
+attribute	x.x.x.x	performer.function.coding.system	2: ORC[Immunization] ORC-12; RXA[Immunization] RXA-10
+attribute	x.x.x.x	source.endpoint.extension.url	1: MSH[MessageHeader] MSH-24
+attribute	x.x.x.x	source.endpoint.extension.valueCode	1: MSH[MessageHeader] MSH-24
+attribute	x.x.x[x].x	content.attachment.extension[1].url	1: ED[DocumentReference] ED.2
+attribute	x.x.x[x].x	content.attachment.extension[1].valueCodeableConcept	1: ED[DocumentReference] ED.2
+attribute	x.x[x]	contact.relationship[1]	1: NK1[Patient] NK1-3
+attribute	x.x[x]	contact.relationship[2]	1: NK1[Patient] NK1-7
+attribute	x.x[x]	contact.telecom[1]	1: NK1[Patient] NK1-5
+attribute	x.x[x]	contact.telecom[2]	1: NK1[Patient] NK1-6
+attribute	x.x[x]	contact.telecom[3]	1: NK1[Patient] NK1-40
+attribute	x.x[x]	contact.telecom[4]	1: NK1[Patient] NK1-41
+attribute	x.x[x]	meta.security[2]	2: MSH[MessageHeader] MSH-26; MSH[MessageHeader] MSH-27
+attribute	x.x[x]	name.given[1]	1: XCN[Practitioner] XCN.3
+attribute	x.x[x]	name.given[2]	1: XCN[Practitioner] XCN.4
+attribute	x.x[x]	name.suffix[1]	1: XCN[Practitioner] XCN.5
+attribute	x.x[x]	name.suffix[2]	1: XCN[Practitioner] XCN.21
+attribute	x.x[x](x)	contact.organization[1](Organization)	1: NK1[Patient] NK1-13
+attribute	x.x[x](x.x.x)	contact.organization[1](Organization.contact.address)	1: NK1[Patient] NK1-32
+attribute	x.x[x](x.x.x)	contact.organization[1](Organization.contact.name)	1: NK1[Patient] NK1-30
+attribute	x.x[x](x.x.x)	contact.organization[1](Organization.contact.telecom)	1: NK1[Patient] NK1-31
+attribute	x.x[x].x	birthDate.extension[1].url	1: PID[Patient] PID-7
+attribute	x.x[x].x	birthDate.extension[1].valueDateTime	1: PID[Patient] PID-7
+attribute	x.x[x].x	contact.telecom[2].use	1: NK1[Patient] NK1-6
+attribute	x.x[x].x	dataAbsentReason.coding[2].code	2: OBX[Observation-Component] OBX-11; OBX[Observation] OBX-11
+attribute	x.x[x].x	dataAbsentReason.coding[2].system	2: OBX[Observation-Component] OBX-11; OBX[Observation] OBX-11
+attribute	x.x[x].x	endpoint.extension[1].url	1: HD[MessageHeader.source-endpoint] HD.3
+attribute	x.x[x].x	endpoint.extension[1].valueCode	1: HD[MessageHeader.source-endpoint] HD.3
+attribute	x.x[x].x	family.extension[1].url	1: FN[HumanName] FN.2
+attribute	x.x[x].x	family.extension[1].valueString	1: FN[HumanName] FN.2
+attribute	x.x[x].x	family.extension[2].url	1: FN[HumanName] FN.3
+attribute	x.x[x].x	family.extension[2].valueString	1: FN[HumanName] FN.3
+attribute	x.x[x].x	family.extension[3].url	1: FN[HumanName] FN.4
+attribute	x.x[x].x	family.extension[3].valueString	1: FN[HumanName] FN.4
+attribute	x.x[x].x	family.extension[4].url	1: FN[HumanName] FN.5
+attribute	x.x[x].x	family.extension[4].valueString	1: FN[HumanName] FN.5
+attribute	x.x[x].x	identifier.extension[1].url	1: CX[RelatedPerson-Mother] CX.2
+attribute	x.x[x].x	identifier.extension[1].valueString	1: CX[RelatedPerson-Mother] CX.2
+attribute	x.x[x].x	identifier.extension[2].url	1: CX[RelatedPerson-Mother] CX.3
+attribute	x.x[x].x	identifier.extension[2].valueString	1: CX[RelatedPerson-Mother] CX.3
+attribute	x.x[x].x	status.extension[1].url	2: OBX[Observation-Component] OBX-11; OBX[Observation] OBX-11
+attribute	x.x[x].x	version.extension[1].url	1: SFT[Device] SFT-6
+attribute	x.x[x].x	version.extension[1].valueDateTime	1: SFT[Device] SFT-6
+attribute	x.x[x].x.x.x	status.extension[1].valueCodeableConcept.coding.code	2: OBX[Observation-Component] OBX-11; OBX[Observation] OBX-11
+attribute	x.x[x].x.x.x	status.extension[1].valueCodeableConcept.coding.system	2: OBX[Observation-Component] OBX-11; OBX[Observation] OBX-11
+attribute	x="x"	status="finished"	1: PV1[Encounter] PV1-45
+attribute	x[x]	address[1]	2: NK1[RelatedPerson] NK1-4; PID[Patient] PID-11
+attribute	x[x]	address[2]	1: NK1[RelatedPerson] NK1-32
+attribute	x[x]	destination[1]	1: MSH[MessageHeader] MSH-25
+attribute	x[x]	identifier[1]	5: NK1[RelatedPerson] NK1-12; ORC[Immunization] ORC-2; ORC[ServiceRequest] ORC-2
+attribute	x[x]	identifier[2]	6: NK1[RelatedPerson] NK1-33; ORC[Immunization] ORC-3; ORC[ServiceRequest] ORC-3
+attribute	x[x]	identifier[3]	2: ORC[Immunization] ORC-4; PID[Patient] PID-4
+attribute	x[x]	identifier[4]	2: ORC[Immunization] ORC-4; ORC[ServiceRequest] ORC-33
+attribute	x[x]	identifier[5]	1: PID[Patient] PID-20
+attribute	x[x]	line[1-3]	1: XAD[Address] XAD.1
+attribute	x[x]	line[1]	1: SAD[Address] SAD.1
+attribute	x[x]	line[2]	1: SAD[Address] SAD.2
+attribute	x[x]	line[3]	1: SAD[Address] SAD.3
+attribute	x[x]	line[4]	1: XAD[Address] XAD.2
+attribute	x[x]	line[5]	1: XAD[Address] XAD.19
+attribute	x[x]	name[1]	2: NK1[RelatedPerson] NK1-2; PID[Patient] PID-5
+attribute	x[x]	name[2]	2: NK1[RelatedPerson] NK1-30; PID[Patient] PID-9
+attribute	x[x]	reasonCode[1]	1: PV2[Encounter] PV2-3
+attribute	x[x]	relationship[1]	1: NK1[RelatedPerson] NK1-3
+attribute	x[x]	relationship[2]	1: NK1[RelatedPerson] NK1-7
+attribute	x[x]	source[1]	1: MSH[MessageHeader] MSH-3
+attribute	x[x]	telecom[1]	3: NK1[RelatedPerson] NK1-5; PID[Patient] PID-13; PRT[PractitionerRole] PRT-15
+attribute	x[x]	telecom[2]	3: NK1[RelatedPerson] NK1-6; PID[Patient] PID-14; PRT[PractitionerRole] PRT-15
+attribute	x[x]	telecom[3]	3: NK1[RelatedPerson] NK1-31; PID[Patient] PID-40; PRT[PractitionerRole] PRT-15
+attribute	x[x]	telecom[4]	2: NK1[RelatedPerson] NK1-40; PRT[PractitionerRole] PRT-15
+attribute	x[x]	telecom[5]	2: NK1[RelatedPerson] NK1-41; PRT[PractitionerRole] PRT-15
+attribute	x[x]	telecom[6]	1: PRT[PractitionerRole] PRT-15
+attribute	x[x]	type[2]	1: HD[Identifier] HD.3
+attribute	x[x]	udiCarrier[1]	1: PRT[Device] PRT-10
+attribute	x[x]	udiCarrier[2]	1: PRT[Device] PRT-16
+attribute	x[x]	valueCodeableConcept[1]	1: OBX[Observation] OBX-5
+attribute	x[x]	valueQuantity[1]	3: OBX[Observation] OBX-5; OBX[Observation] OBX-6; OBX[Observation] OBX-6
+attribute	x[x]	valueRange[1]	1: OBX[Observation] OBX-5
+attribute	x[x]	valueRatio[1]	1: OBX[Observation] OBX-5
+attribute	x[x]	value[1]	1: HD[Identifier] HD.1
+attribute	x[x]	value[2]	1: HD[Identifier] HD.2
+attribute	x[x](x)	generalPractitioner[1](Organization)	1: PD1[Patient] PD1-3
+attribute	x[x](x)	generalPractitioner[2](Practitioner)	1: PD1[Patient] PD1-4
+attribute	x[x](x)	location[1](Location)	1: RXA[Immunization] RXA-27
+attribute	x[x](x)	performer[2](Organization)	3: OBX[Observation-Component] OBX-23; OBX[Observation] OBX-15; OBX[Observation] OBX-23
+attribute	x[x](x)	performer[2](PractitionerRole)	2: OBX[Observation-Component] OBX-25; OBX[Observation] OBX-15
+attribute	x[x](x.x(x))	performer[1](PractitionerRole.practitioner(Practitioner))	2: OBX[Observation-Component] OBX-16; OBX[Observation] OBX-16
+attribute	x[x](x.x(x))	performer[2](PractitionerRole.organization(Organization))	1: OBX[Observation-Component] OBX-23
+attribute	x[x](x.x(x.x))	performer[2](PractitionerRole.organization(Organization.address))	1: OBX[Observation-Component] OBX-24
+attribute	x[x](x.x)	location[1](Location.address)	1: RXA[Immunization] RXA-28
+attribute	x[x](x.x)	performer[2](Organization.address)	2: OBX[Observation-Component] OBX-24; OBX[Observation] OBX-24
+attribute	x[x](x.x.x.x)	performer[1](PractitionerRole.code.coding.code)	2: OBX[Observation-Component] OBX-16; OBX[Observation] OBX-16
+attribute	x[x](x.x.x.x)	performer[1](PractitionerRole.code.coding.system)	2: OBX[Observation-Component] OBX-16; OBX[Observation] OBX-16
+attribute	x[x](x.x.x.x)	performer[2](PractitionerRole.code.coding.code)	1: OBX[Observation-Component] OBX-25
+attribute	x[x](x.x.x.x)	performer[2](PractitionerRole.code.coding.system)	1: OBX[Observation-Component] OBX-25
+attribute	x[x](x[x].x(x))	performer[2](PractitionerRole[1].organization(Organization))	1: OBX[Observation] OBX-23
+attribute	x[x](x[x].x(x.x))	performer[2](PractitionerRole[1].organization(Organization.address))	1: OBX[Observation] OBX-24
+attribute	x[x](x[x].x)	performer[2](PractitionerRole[1].practitioner)	1: OBX[Observation] OBX-25
+attribute	x[x](x[x].x.x.x)	performer[2](PractitionerRole[1].code.coding.code)	1: OBX[Observation] OBX-25
+attribute	x[x](x[x].x.x.x)	performer[2](PractitionerRole[1].code.coding.system)	1: OBX[Observation] OBX-25
+attribute	x[x].x	address[1].district	2: PID[Patient] PID-12; PID[Patient] PID-12
+attribute	x[x].x	address[2].district	2: PID[Patient] PID-12; PID[Patient] PID-12
+attribute	x[x].x	coding[1].code	4: CE[CodeableConcept] CE.1; CF[CodeableConcept] CWE.1; CNE[CodeableConcept] CNE.1
+attribute	x[x].x	coding[1].display	4: CE[CodeableConcept] CE.2; CF[CodeableConcept] CWE.2; CNE[CodeableConcept] CNE.2
+attribute	x[x].x	coding[1].system	4: CE[CodeableConcept] CE.3; CF[CodeableConcept] CWE.3; CNE[CodeableConcept] CNE.3
+attribute	x[x].x	coding[1].version	3: CF[CodeableConcept] CWE.7; CNE[CodeableConcept] CNE.7; CWE[CodeableConcept] CWE.7
+attribute	x[x].x	coding[2].code	4: CE[CodeableConcept] CE.4; CF[CodeableConcept] CWE.4; CNE[CodeableConcept] CNE.4
+attribute	x[x].x	coding[2].display	4: CE[CodeableConcept] CE.5; CF[CodeableConcept] CWE.5; CNE[CodeableConcept] CNE.5
+attribute	x[x].x	coding[2].system	4: CE[CodeableConcept] CE.6; CF[CodeableConcept] CWE.6; CNE[CodeableConcept] CNE.6
+attribute	x[x].x	coding[2].version	3: CF[CodeableConcept] CWE.8; CNE[CodeableConcept] CNE.8; CWE[CodeableConcept] CWE.8
+attribute	x[x].x	coding[3].code	3: CF[CodeableConcept] CWE.10; CNE[CodeableConcept] CNE.10; CWE[CodeableConcept] CWE.10
+attribute	x[x].x	coding[3].display	3: CF[CodeableConcept] CWE.11; CNE[CodeableConcept] CNE.11; CWE[CodeableConcept] CWE.11
+attribute	x[x].x	coding[3].system	3: CF[CodeableConcept] CWE.12; CNE[CodeableConcept] CNE.12; CWE[CodeableConcept] CWE.12
+attribute	x[x].x	coding[3].version	3: CF[CodeableConcept] CWE.13; CNE[CodeableConcept] CNE.13; CWE[CodeableConcept] CWE.13
+attribute	x[x].x	component[each].code	1: OBX[Observation-Component] OBX-3
+attribute	x[x].x	component[each].valueCodeableConcept	5: OBX[Observation-Component] OBX-5; OBX[Observation-Component] OBX-5; OBX[Observation-Component] OBX-5
+attribute	x[x].x	component[each].valueDateTime	1: OBX[Observation-Component] OBX-5
+attribute	x[x].x	component[each].valuePeriod	1: OBX[Observation-Component] OBX-5
+attribute	x[x].x	component[each].valueQuantity	2: OBX[Observation-Component] OBX-5; OBX[Observation-Component] OBX-6
+attribute	x[x].x	component[each].valueRange	1: OBX[Observation-Component] OBX-5
+attribute	x[x].x	component[each].valueString	5: OBX[Observation-Component] OBX-5; OBX[Observation-Component] OBX-5; OBX[Observation-Component] OBX-5
+attribute	x[x].x	component[each].valueTime	1: OBX[Observation-Component] OBX-5
+attribute	x[x].x	destination[1].endpoint	1: MSH[MessageHeader] MSH-5
+attribute	x[x].x	destination[1].name	1: MSH[MessageHeader] MSH-5
+attribute	x[x].x	entity[1].role	2: MSH[Provenance-Source] MSH; MSH[Provenance-Transformation] MSH
+attribute	x[x].x	entity[2].role	1: MSH[Provenance-Source] MSH-3
+attribute	x[x].x	extension[1].url	19: OBX[Observation-Component] OBX-19; OBX[Observation-Component] OBX-33; OBX[Observation] OBX-5
+attribute	x[x].x	extension[1].valueAttachment	2: OBX[Observation] OBX-5; OBX[Observation] OBX-5
+attribute	x[x].x	extension[1].valueCode	1: XAD[Address] XAD.7
+attribute	x[x].x	extension[1].valueCodeableConcept	3: PD1[Patient] PD1-6; PV1[Patient] PV1-16; ED[Attachment] ED.2
+attribute	x[x].x	extension[1].valueCoding	1: PV2[Encounter] PV2-38
+attribute	x[x].x	extension[1].valueDateTime	2: OBX[Observation-Component] OBX-19; PV2[Encounter] PV2-8
+attribute	x[x].x	extension[1].valueReference	1: PV1[Basic-EncounterHistory] PV1-43
+attribute	x[x].x	extension[1].valueString	6: PID[Patient] PID-6; CX[Identifier] CX.2; SN[Quantity] (sort 0)
+attribute	x[x].x	extension[2].uri	1: XAD[Address] XAD.7
+attribute	x[x].x	extension[2].url	15: OBX[Observation-Component] OBX-10; OBX[Observation-Component] OBX-30; OBX[Observation-Component] OBX-33
+attribute	x[x].x	extension[2].valueCodeableConcept	3: OBX[Observation-Component] OBX-10; OBX[Observation] OBX-10; PID[Patient] PID-17
+attribute	x[x].x	extension[2].valueDateTime	2: OBX[Observation] OBX-19; PV2[Encounter] PV2-9
+attribute	x[x].x	extension[2].valueString	3: PD1[Patient] PD1-14; CX[Identifier] CX.3; XTN[ContactPoint] XTN.6
+attribute	x[x].x	extension[3].url	5: ORC[ServiceRequest] ORC-14; ORC[ServiceRequest] ORC-16; PID[Patient] PID-23
+attribute	x[x].x	extension[3].valueCode	1: XAD[Address] XAD.10
+attribute	x[x].x	extension[3].valueCodeableConcept	1: ORC[ServiceRequest] ORC-16
+attribute	x[x].x	extension[3].valueContactPoint	1: ORC[ServiceRequest] ORC-14
+attribute	x[x].x	extension[3].valueString	1: XTN[ContactPoint] XTN.7
+attribute	x[x].x	extension[4].url	2: PID[Patient] PID-26; XTN[ContactPoint] XTN.8
+attribute	x[x].x	extension[4].valueString	1: XTN[ContactPoint] XTN.8
+attribute	x[x].x	extension[5].url	1: PID[Patient] PID-28
+attribute	x[x].x	extension[6].url	2: PID[Patient] PID-35; PID[Patient] PID-36
+attribute	x[x].x	extension[7].url	1: PID[Patient] PID-39
+attribute	x[x].x	identifier[1].system	2: XCN[Practitioner] XCN.9; XON[Organization] XON.6
+attribute	x[x].x	identifier[1].value	3: HD[Device] HD.1; HD[Organization] HD.1; XCN[Practitioner] XCN.1
+attribute	x[x].x	identifier[2].system	2: HD[Device] HD.3; HD[Organization] HD.3
+attribute	x[x].x	identifier[2].type	2: HD[Device] HD.3; HD[Organization] HD.3
+attribute	x[x].x	identifier[2].value	2: HD[Device] HD.2; HD[Organization] HD.2
+attribute	x[x].x	identifier[3].system	1: NK1[RelatedPerson] NK1-37
+attribute	x[x].x	identifier[3].value	2: NK1[RelatedPerson] NK1-37; ORC[ServiceRequest] ORC-4
+attribute	x[x].x	identifier[4].system	1: PID[Patient] PID-19
+attribute	x[x].x	identifier[4].value	1: PID[Patient] PID-19
+attribute	x[x].x	identifier[5].value	1: ORC[ServiceRequest] ORC-38
+attribute	x[x].x	location[1].status	2: PV1[Encounter] PV1-3; PV1[Encounter] PV1-3
+attribute	x[x].x	location[2].status	1: PV1[Encounter] PV1-6
+attribute	x[x].x	location[3].status	1: PV1[Encounter] PV1-11
+attribute	x[x].x	location[4].status	1: PV1[Encounter] PV1-42
+attribute	x[x].x	location[5].status	1: PV2[Encounter] PV2-1
+attribute	x[x].x	requisition[1].value	1: ORC[ServiceRequest] ORC-4
+attribute	x[x].x	requisition[2].value	1: ORC[ServiceRequest] ORC-4
+attribute	x[x].x	source[1].endpoint	1: MSH[MessageHeader] MSH-3
+attribute	x[x].x	tag[1].code	1: PT[Meta] PT.1
+attribute	x[x].x	tag[1].system	1: PT[Meta] PT.1
+attribute	x[x].x	tag[2].code	1: PT[Meta] PT.2
+attribute	x[x].x	tag[2].system	1: PT[Meta] PT.2
+attribute	x[x].x	telecom[1].use	1: PID[Patient] PID-13
+attribute	x[x].x	telecom[2].use	2: NK1[RelatedPerson] NK1-6; PID[Patient] PID-14
+attribute	x[x].x	valueRange[1].high	1: OBX[Observation] OBX-6
+attribute	x[x].x	valueRange[1].low	1: OBX[Observation] OBX-6
+attribute	x[x].x	valueRatio[1].denominator	1: OBX[Observation] OBX-6
+attribute	x[x].x	valueRatio[1].numerator	1: OBX[Observation] OBX-6
+attribute	x[x].x(x)	agent[1].who(Organization)	1: MSH[Provenance-Source] MSH-4
+attribute	x[x].x(x)	agent[2].who(Organization)	1: MSH[Provenance-Source] MSH-22
+attribute	x[x].x(x)	destination[1].receiver(Organization)	2: MSH[MessageHeader] MSH-6; MSH[MessageHeader] MSH-23
+attribute	x[x].x(x)	destination[1].target(Device)	1: MSH[MessageHeader] MSH-5
+attribute	x[x].x(x)	extension[1].valueReference(Location)	1: PRT[Observation-Location] PRT-9
+attribute	x[x].x(x)	extension[2].valueReference(Location)	1: PRT[Observation-Location] PRT-14
+attribute	x[x].x(x)	identifier[1].assigner(Organization)	2: XCN[Practitioner] XCN.9; XON[Organization] XON.6
+attribute	x[x].x(x)	location[1].location(Location)	1: PV1[Encounter] PV1-3
+attribute	x[x].x(x)	location[2].location(Location)	1: PV1[Encounter] PV1-6
+attribute	x[x].x(x)	location[3].location(Location)	1: PV1[Encounter] PV1-11
+attribute	x[x].x(x)	location[4].location(Location)	1: PV1[Encounter] PV1-42
+attribute	x[x].x(x)	location[5].location(Location)	1: PV2[Encounter] PV2-1
+attribute	x[x].x(x)	participant[1].individual(Practitioner)	1: PV1[Encounter] PV1-7
+attribute	x[x].x(x)	participant[2].individual(Practitioner)	1: PV1[Encounter] PV1-8
+attribute	x[x].x(x)	participant[3].individual(Practitioner)	1: PV1[Encounter] PV1-9
+attribute	x[x].x(x)	participant[4].individual(Practitioner)	1: PV1[Encounter] PV1-17
+attribute	x[x].x(x)	participant[5].individual(Practitioner)	1: PV1[Encounter] PV1-52
+attribute	x[x].x(x.x)	entity[1].what(DocumentReference.status)	2: MSH[Provenance-Source] MSH; MSH[Provenance-Transformation] MSH
+attribute	x[x].x(x.x)	entity[2].what(Device.identifier)	1: MSH[Provenance-Source] MSH-3
+attribute	x[x].x(x.x)	location[1].location(Location.operationalStatus)	1: PV1[Encounter] PV1-40
+attribute	x[x].x(x.x.x(x.x[x]))	extension[1].valueReference(Group.member.entity(Specimen.identifier[1]))	2: OBX[Observation-Component] OBX-33; OBX[Observation] OBX-33
+attribute	x[x].x(x.x.x(x.x[x]))	extension[2].valueReference(Group.member.entity(Specimen.identifier[2]))	2: OBX[Observation-Component] OBX-33; OBX[Observation] OBX-33
+attribute	x[x].x(x.x.x.x)	entity[1].what(DocumentReference.content.attachment.data)	2: MSH[Provenance-Source] MSH; MSH[Provenance-Transformation] MSH
+attribute	x[x].x(x.x.x.x)	entity[1].what(DocumentReference.content.attachment.url)	2: MSH[Provenance-Source] MSH; MSH[Provenance-Transformation] MSH
+attribute	x[x].x(x|x)	agent[1].who(Organization|Device)	1: MSH[Provenance-Transformation] MSH
+attribute	x[x].x.x	category[1].coding.code	2: OBX[Observation-Component] OBX-29; OBX[Observation] OBX-29
+attribute	x[x].x.x	category[1].coding.system	2: OBX[Observation-Component] OBX-29; OBX[Observation] OBX-29
+attribute	x[x].x.x	component[each].referenceRange.text	1: OBX[Observation-Component] OBX-7
+attribute	x[x].x.x	extension[3].valueAddress.text	1: PID[Patient] PID-23
+attribute	x[x].x.x	identifier[1].type.text	1: PV1[Encounter] PV1-19
+attribute	x[x].x.x	location[3].extension.url	2: PV1[Basic-EncounterHistory] PV1-11; PV1[Encounter] PV1-11
+attribute	x[x].x.x	participant[2].type.text	1: PV1[Encounter] PV1-8
+attribute	x[x].x.x	participant[3].type.text	1: PV1[Encounter] PV1-9
+attribute	x[x].x.x	participant[4].type.text	1: PV1[Encounter] PV1-17
+attribute	x[x].x.x.x	agent[1].type.coding.code	2: MSH[Provenance-Source] MSH-4; MSH[Provenance-Transformation] MSH
+attribute	x[x].x.x.x	agent[1].type.coding.system	2: MSH[Provenance-Source] MSH-4; MSH[Provenance-Transformation] MSH
+attribute	x[x].x.x.x	agent[2].type.coding.code	1: MSH[Provenance-Source] MSH-22
+attribute	x[x].x.x.x	agent[2].type.coding.system	1: MSH[Provenance-Source] MSH-22
+attribute	x[x].x.x.x	destination[1].endpoint.extension.url	1: MSH[MessageHeader] MSH-25
+attribute	x[x].x.x.x	destination[1].endpoint.extension.valueCode	1: MSH[MessageHeader] MSH-25
+attribute	x[x].x.x.x	extension[2].valueCodeableConcept.coding.code	2: OBX[Observation-Component] OBX-30; OBX[Observation] OBX-30
+attribute	x[x].x.x.x	extension[2].valueCodeableConcept.coding.system	3: OBX[Observation-Component] OBX-30; OBX[Observation] OBX-30; XAD[Address] XAD.7
+attribute	x[x].x.x.x	extension[2].valueCodeableConcept.coding.value	1: XAD[Address] XAD.7
+attribute	x[x].x.x.x	identifier[1].type.coding.code	3: ORC[ServiceRequest] ORC-2; PV1[Encounter] PV1-19; XCN[Practitioner] XCN.13
+attribute	x[x].x.x.x	identifier[1].type.coding.system	3: ORC[Immunization] ORC-2; ORC[ServiceRequest] ORC-2; PV1[Encounter] PV1-19
+attribute	x[x].x.x.x	identifier[2].type.coding.code	2: ORC[Immunization] ORC-3; ORC[ServiceRequest] ORC-3
+attribute	x[x].x.x.x	identifier[2].type.coding.system	2: ORC[Immunization] ORC-3; ORC[ServiceRequest] ORC-3
+attribute	x[x].x.x.x	identifier[3].type.coding.code	3: NK1[RelatedPerson] NK1-37; NK1[RelatedPerson] NK1-37; ORC[ServiceRequest] ORC-4
+attribute	x[x].x.x.x	identifier[3].type.coding.system	1: ORC[ServiceRequest] ORC-4
+attribute	x[x].x.x.x	identifier[4].type.coding.code	3: ORC[ServiceRequest] ORC-33; PID[Patient] PID-19; PID[Patient] PID-19
+attribute	x[x].x.x.x	identifier[4].type.coding.system	2: ORC[ServiceRequest] ORC-33; PID[Patient] PID-19
+attribute	x[x].x.x.x	identifier[5].type.coding.code	1: ORC[ServiceRequest] ORC-38
+attribute	x[x].x.x.x	identifier[5].type.coding.system	1: ORC[ServiceRequest] ORC-38
+attribute	x[x].x.x.x	participant[1].type.coding.code	1: PV1[Encounter] PV1-7
+attribute	x[x].x.x.x	participant[1].type.coding.display	1: PV1[Encounter] PV1-7
+attribute	x[x].x.x.x	participant[1].type.coding.system	1: PV1[Encounter] PV1-7
+attribute	x[x].x.x.x	participant[2].type.coding.code	1: PV1[Encounter] PV1-8
+attribute	x[x].x.x.x	participant[2].type.coding.system	1: PV1[Encounter] PV1-8
+attribute	x[x].x.x.x	participant[3].type.coding.code	1: PV1[Encounter] PV1-9
+attribute	x[x].x.x.x	participant[3].type.coding.system	1: PV1[Encounter] PV1-9
+attribute	x[x].x.x.x	participant[4].type.coding.code	1: PV1[Encounter] PV1-17
+attribute	x[x].x.x.x	participant[4].type.coding.system	1: PV1[Encounter] PV1-17
+attribute	x[x].x.x.x	participant[5].type.coding.system	1: PV1[Encounter] PV1-52
+attribute	x[x].x.x.x	requisition[1].type.coding.code	1: ORC[ServiceRequest] ORC-4
+attribute	x[x].x.x.x	requisition[1].type.coding.system	1: ORC[ServiceRequest] ORC-4
+attribute	x[x].x.x.x	requisition[2].type.coding.code	1: ORC[ServiceRequest] ORC-4
+attribute	x[x].x.x.x	requisition[2].type.coding.system	1: ORC[ServiceRequest] ORC-4
+attribute	x[x].x.x.x.x	location[3].extension.valueCodeableConcept.coding.code	2: PV1[Basic-EncounterHistory] PV1-11; PV1[Encounter] PV1-11
+attribute	x[x].x.x.x.x	location[3].extension.valueCodeableConcept.coding.system	2: PV1[Basic-EncounterHistory] PV1-11; PV1[Encounter] PV1-11
+attribute	x[x].x.x.x="x"	identifier[1].type.coding.code="PLAC"	1: ORC[Immunization] ORC-2
+attribute	x[x].x.x.x="x"	participant[5].type.coding.code="PART"	1: PV1[Encounter] PV1-52
+attribute	x[x].x.x="x"	participant[5].type.text="Participation"	1: PV1[Encounter] PV1-52
+attribute	x[x].x[x]	component[each].valueQuantity[1]	2: OBX[Observation-Component] OBX-5; OBX[Observation-Component] OBX-6
+attribute	x[x].x[x]	component[each].valueRange[1]	1: OBX[Observation-Component] OBX-5
+attribute	x[x].x[x]	component[each].valueRatio[1]	1: OBX[Observation-Component] OBX-5
+attribute	x[x].x[x].x	component[each].extension[1].url	2: OBX[Observation-Component] OBX-5; OBX[Observation-Component] OBX-5
+attribute	x[x].x[x].x	component[each].extension[1].valueAttachment	2: OBX[Observation-Component] OBX-5; OBX[Observation-Component] OBX-5
+attribute	x[x].x[x].x	component[each].valueRange[1].high	1: OBX[Observation-Component] OBX-6
+attribute	x[x].x[x].x	component[each].valueRange[1].low	1: OBX[Observation-Component] OBX-6
+attribute	x[x].x[x].x	component[each].valueRatio[1].denominator	1: OBX[Observation-Component] OBX-6
+attribute	x[x].x[x].x	component[each].valueRatio[1].numerator	1: OBX[Observation-Component] OBX-6
+attribute	x[x].x[x].x	extension[1].extension[1].url	1: ORC[ServiceRequest] ORC-1
+attribute	x[x].x[x].x	extension[1].valueExtension[1].url	1: PV1[Basic-EncounterHistory] PV1-43
+attribute	x[x].x[x].x	extension[1].valueExtension[1].valueCode	1: PV1[Basic-EncounterHistory] PV1-43
+attribute	x[x].x[x].x	extension[2].extension[1].url	1: ORC[ServiceRequest] ORC-9
+attribute	x[x].x[x].x	extension[2].extension[1].valueDateTime	1: ORC[ServiceRequest] ORC-9
+attribute	x[x].x[x].x	extension[2].valueExtension[1].url	1: PV1[Basic-EncounterHistory] PV1-43
+attribute	x[x].x[x].x	extension[4].extension[1].url	1: PID[Patient] PID-26
+attribute	x[x].x[x].x	extension[4].extension[1].valueCodeableConcept	1: PID[Patient] PID-26
+attribute	x[x].x[x].x	extension[5].extension[1].url	1: PID[Patient] PID-28
+attribute	x[x].x[x].x	extension[5].extension[1].valueCodeableConcept	1: PID[Patient] PID-28
+attribute	x[x].x[x].x	extension[6].extension[1].url	1: PID[Patient] PID-35
+attribute	x[x].x[x].x	extension[6].extension[1].valueCodeableConcept	1: PID[Patient] PID-35
+attribute	x[x].x[x].x	extension[6].extension[2].url	1: PID[Patient] PID-36
+attribute	x[x].x[x].x	extension[6].extension[2].valueCodeableConcept	1: PID[Patient] PID-36
+attribute	x[x].x[x].x	extension[7].extension[1].url	1: PID[Patient] PID-39
+attribute	x[x].x[x].x	extension[7].extension[1].valueCodeableConcept	1: PID[Patient] PID-39
+attribute	x[x].x[x].x	identifier[1].extension[1].url	2: XCN[Practitioner] XCN.11; XON[Organization] XON.4
+attribute	x[x].x[x].x	identifier[1].extension[1].valueString	2: XCN[Practitioner] XCN.11; XON[Organization] XON.4
+attribute	x[x].x[x].x	identifier[1].extension[2].url	2: XCN[Practitioner] XCN.12; XON[Organization] XON.5
+attribute	x[x].x[x].x	identifier[1].extension[2].valueString	2: XCN[Practitioner] XCN.12; XON[Organization] XON.5
+attribute	x[x].x[x].x	relationship[1].coding[1].code	1: CX[RelatedPerson-Mother] (sort 0)
+attribute	x[x].x[x].x	relationship[1].coding[1].system	1: CX[RelatedPerson-Mother] (sort 0)
+attribute	x[x].x[x].x	telecom[1].extension[1].url	1: PRT[PractitionerRole] PRT-23
+attribute	x[x].x[x].x	telecom[1].extension[1].valueBoolean	1: PRT[PractitionerRole] PRT-23
+attribute	x[x].x[x].x	telecom[2].extension[1].url	1: PRT[PractitionerRole] PRT-23
+attribute	x[x].x[x].x	telecom[2].extension[1].valueBoolean	1: PRT[PractitionerRole] PRT-23
+attribute	x[x].x[x].x	telecom[3].extension[1].url	1: PRT[PractitionerRole] PRT-23
+attribute	x[x].x[x].x	telecom[3].extension[1].valueBoolean	1: PRT[PractitionerRole] PRT-23
+attribute	x[x].x[x].x	telecom[4].extension[1].url	1: PRT[PractitionerRole] PRT-23
+attribute	x[x].x[x].x	telecom[4].extension[1].valueBoolean	1: PRT[PractitionerRole] PRT-23
+attribute	x[x].x[x].x	telecom[5].extension[1].url	1: PRT[PractitionerRole] PRT-23
+attribute	x[x].x[x].x	telecom[5].extension[1].valueBoolean	1: PRT[PractitionerRole] PRT-23
+attribute	x[x].x[x].x	telecom[6].extension[1].url	1: PRT[PractitionerRole] PRT-23
+attribute	x[x].x[x].x	telecom[6].extension[1].valueBoolean	1: PRT[PractitionerRole] PRT-23
+attribute	x[x].x[x].x.x.x	extension[1].extension[1].valueCodeableConcept.coding.code	1: ORC[ServiceRequest] ORC-1
+attribute	x[x].x[x].x.x.x	extension[1].extension[1].valueCodeableConcept.coding.system	1: ORC[ServiceRequest] ORC-1
+attribute	x[x].x[x].x[x].x.x	extension[2].valueExtension[1].valueCodeableConcept[1].coding.code	1: PV1[Basic-EncounterHistory] PV1-43
+attribute	x[x].x[x].x[x].x.x	extension[2].valueExtension[1].valueCodeableConcept[1].coding.system	1: PV1[Basic-EncounterHistory] PV1-43
+attribute	x[x]:x.x	extension[1]:group.url	4: OG[Extension-Subidentifier] OG.1; OG[Extension-Subidentifier] OG.2; OG[Extension-Subidentifier] OG.3
+attribute	x[x]:x.x	extension[1]:group.valueDecimal	2: OG[Extension-Subidentifier] OG.2; OG[Extension-Subidentifier] OG.3
+attribute	x[x]:x.x	extension[1]:identifier.valueString	1: OG[Extension-Subidentifier] OG.4
+attribute	x[x]:x.x	extension[1]:orginal-sub-identiier.valueString	1: OG[Extension-Subidentifier] OG.1
+data type map	x[x.x]	HD[MessageHeader.destination-endpoint]	2: MSH[MessageHeader] MSH-5; MSH[MessageHeader] MSH-25
+data type map	x[x.x]	HD[MessageHeader.destination-name]	1: MSH[MessageHeader] MSH-5
+data type map	x[x.x]	HD[MessageHeader.source-endpoint]	2: MSH[MessageHeader] MSH-3; MSH[MessageHeader] MSH-24
+data type map	x[x.x]	HD[MessageHeader.source-name]	1: MSH[MessageHeader] MSH-3
+data type map	x[x]	CE[CodeableConcept]	2: OBX[Observation-Component] OBX-5; OBX[Observation] OBX-5
+data type map	x[x]	CF[CodeableConcept]	2: OBX[Observation-Component] OBX-5; OBX[Observation] OBX-5
+data type map	x[x]	CNE[CodeableConcept]	3: OBX[Observation-Component] OBX-5; OBX[Observation] OBX-5; PRT[Device] PRT-22
+data type map	x[x]	CQ[Quantity]	1: TQ[ServiceRequest] TQ.1
+data type map	x[x]	CWE[Code]	3: MSH[MessageHeader] MSH-19; NK1[Patient] NK1-15; NK1[RelatedPerson] NK1-15
+data type map	x[x]	CWE[CodeableConcept]	59: NK1[Patient] NK1-3; NK1[Patient] NK1-7; NK1[RelatedPerson] NK1-3
+data type map	x[x]	CWE[Coding]	7: MSH[MessageHeader] MSH-26; MSH[MessageHeader] MSH-27; ORC[Immunization] ORC-28
+data type map	x[x]	CWE[Identifier]	1: OBX[Observation-Component] OBX-15
+data type map	x[x]	CWE[Organization]	2: OBX[Observation] OBX-15; RXA[Immunization] RXA-17
+data type map	x[x]	CWE[Quantity]	13: OBX[Observation-Component] OBX-6; OBX[Observation-Component] OBX-6; OBX[Observation-Component] OBX-6
+data type map	x[x]	CWE[code]	2: PID[Patient] PID-8; PV1[Encounter] PV1-2
+data type map	x[x]	CWE[string]	3: CQ[Quantity] CQ.2; XAD[Address] XAD.9; XAD[Address] XAD.10
+data type map	x[x]	CWE[uri]	1: DLN[Identifier] DLN.2
+data type map	x[x]	CX[Identifier]	10: NK1[RelatedPerson] NK1-12; NK1[RelatedPerson] NK1-33; ORC[ServiceRequest] ORC-33
+data type map	x[x]	CX[RelatedPerson-Mother]	1: PID[Patient] PID-21
+data type map	x[x]	DLD[Location-Discharge]	1: PV1[Encounter] PV1-37
+data type map	x[x]	DLN[Identifier]	1: PID[Patient] PID-20
+data type map	x[x]	DR[Period]	6: OBX[Observation-Component] OBX-5; OBX[Observation] OBX-5; XAD[Address] XAD.12
+data type map	x[x]	DTM[DateTime]	6: SFT[Device] SFT-6; DR[Period] DR.1; DR[Period] DR.2
+data type map	x[x]	ED[Attachment]	3: OBX[Observation-Component] OBX-5; OBX[Observation] OBX-5; OBX[Observation] OBX-5
+data type map	x[x]	ED[DocumentReference]	1: OBX[Observation-Component] OBX-5
+data type map	x[x]	EIP[Identifier-FillerAssignedIdentifier]	3: OBX[Observation-Component] OBX-33; OBX[Observation] OBX-33; ORC[Immunization] ORC-4
+data type map	x[x]	EIP[Identifier-PlacerAssignedIdentifier]	3: OBX[Observation-Component] OBX-33; OBX[Observation] OBX-33; ORC[Immunization] ORC-4
+data type map	x[x]	EI[Device-udiCarrier]	2: PRT[Device] PRT-10; PRT[Device] PRT-16
+data type map	x[x]	EI[Identifier-DefaultAssigner]	6: PL[Location] PL.10; PL[Location] PL.10; PL[Location] PL.10
+data type map	x[x]	EI[Identifier-Extension]	9: OBX[Observation-Component] OBX-18; OBX[Observation-Component] OBX-21; OBX[Observation] OBX-18
+data type map	x[x]	EI[Identifier-Organization]	6: PL[Location] PL.10; PL[Location] PL.10; PL[Location] PL.10
+data type map	x[x]	FN[HumanName]	3: XCN[PractitionerRole] XCN.2; XCN[Practitioner] XCN.2; XPN[HumanName] XPN.1
+data type map	x[x]	HD[Device]	1: MSH[MessageHeader] MSH-5
+data type map	x[x]	HD[Identifier]	7: MSH[Provenance-Source] MSH-3; PL[Location] PL.1; PL[Location] PL.2
+data type map	x[x]	HD[Location]	3: XCN[PractitionerRole] XCN.14; XCN[Practitioner] XCN.14; XON[Organization] XON.8
+data type map	x[x]	HD[Organization]	13: MSH[MessageHeader] MSH-4; MSH[MessageHeader] MSH-6; MSH[Provenance-Source] MSH-4
+data type map	x[x]	HD[uri]	5: CX[Identifier] CX.4; CX[RelatedPerson-Mother] CX.4; XCN[PractitionerRole] XCN.9
+data type map	x[x]	ID[Boolean]	3: PID[Patient] PID-24; PID[Patient] PID-30; PID[Patient] PID-31
+data type map	x[x]	ID[Code]	4: XTN[ContactPoint] XTN.2; XTN[ContactPoint] XTN.3; XTN[ContactPoint] XTN.3
+data type map	x[x]	ID[CodeableConcept-UniversalID]	2: HD[Device] HD.3; HD[Organization] HD.3
+data type map	x[x]	ID[CodeableConcept]	2: EI[Identifier-Organization] EI.4; HD[Identifier] HD.3
+data type map	x[x]	ID[Coding]	1: PV2[Encounter] PV2-22
+data type map	x[x]	ID[String]	4: PID[Patient] PID-12; PID[Patient] PID-12; PID[Patient] PID-12
+data type map	x[x]	IS[CodeableConcept]	3: OBX[Observation-Component] OBX-5; OBX[Observation] OBX-5; XCN[Practitioner] XCN.7
+data type map	x[x]	MSG[Coding]	1: MSH[MessageHeader] MSH-9
+data type map	x[x]	NA[SampledData]	1: OBX[Observation] OBX-5
+data type map	x[x]	NM[PositiveInt]	1: XTN[ContactPoint] XTN.18
+data type map	x[x]	NM[Quantity-LengthOfStay]	2: PV2[Encounter] PV2-10; PV2[Encounter] PV2-11
+data type map	x[x]	NM[Quantity]	2: OBX[Observation-Component] OBX-5; OBX[Observation] OBX-5
+data type map	x[x]	NR[Range]	2: OBX[Observation-Component] OBX-5; OBX[Observation] OBX-5
+data type map	x[x]	OG[Extension-Subidentifier]	2: OBX[Observation-Component] OBX-4; OBX[Observation] OBX-4
+data type map	x[x]	PLN[Identifier]	1: PRT[PractitionerRole] PRT-24
+data type map	x[x]	PL[Location]	8: PRT[Observation-Location] PRT-9; PRT[PractitionerRole] PRT-9; PV1[Basic-EncounterHistory] PV1-43
+data type map	x[x]	PL[location]	1: PV1[Encounter] PV1-3
+data type map	x[x]	PT[Meta]	1: MSH[MessageHeader] MSH-11
+data type map	x[x]	RI[Timing]	1: TQ[ServiceRequest] TQ.2
+data type map	x[x]	RP[Attachment]	1: OBX[Observation-Component] OBX-5
+data type map	x[x]	RP[DocumentReference]	1: OBX[Observation-Component] OBX-5
+data type map	x[x]	SAD[Address]	1: XAD[Address] XAD.1
+data type map	x[x]	SN[Quantity]	2: OBX[Observation-Component] OBX-5; OBX[Observation] OBX-5
+data type map	x[x]	SN[Range]	2: OBX[Observation-Component] OBX-5; OBX[Observation] OBX-5
+data type map	x[x]	SN[Ratio]	2: OBX[Observation-Component] OBX-5; OBX[Observation] OBX-5
+data type map	x[x]	TQ[ServiceRequest]	1: ORC[ServiceRequest] ORC-7
+data type map	x[x]	TS[DateTime]	2: TQ[ServiceRequest] TQ.4; TQ[ServiceRequest] TQ.5
+data type map	x[x]	XAD[Address]	14: NK1[Patient] NK1-4; NK1[Patient] NK1-32; NK1[RelatedPerson] NK1-4
+data type map	x[x]	XCN[PractitionerRole]	4: OBX[Observation-Component] OBX-16; OBX[Observation-Component] OBX-25; OBX[Observation] OBX-25
+data type map	x[x]	XCN[Practitioner]	12: NTE[ServiceRequest] NTE-5; OBX[Observation] OBX-16; ORC[ServiceRequest] ORC-12
+data type map	x[x]	XON[Organization]	11: MSH[MessageHeader] MSH-22; MSH[MessageHeader] MSH-23; MSH[Provenance-Source] MSH-22
+data type map	x[x]	XON[string]	2: PD1[Patient] PD1-14; SFT[Device] SFT-1
+data type map	x[x]	XPN[HumanName]	6: NK1[Patient] NK1-2; NK1[Patient] NK1-30; NK1[RelatedPerson] NK1-2
+data type map	x[x]	XPN[String]	1: PID[Patient] PID-6
+data type map	x[x]	XTN[ContactPoint]	22: NK1[Patient] NK1-5; NK1[Patient] NK1-6; NK1[Patient] NK1-31
+primary target	x	Basic	1: VXU_V04 VXU_V04.PATIENT_VISIT.PV1
+primary target	x	Bundle	1: VXU_V04 VXU_V04.MSH
+primary target	x[x]	Coverage[1]	1: VXU_V04 VXU_V04.PATIENT_VISIT.PV1
+primary target	x[x]	Device[1]	1: VXU_V04 VXU_V04.PERSON_OBSERVATION.PRT
+primary target	x[x]	Device[2]	1: VXU_V04 VXU_V04.ORDER.OBSERVATION.PRT
+primary target	x[x]	Encounter[1]	2: VXU_V04 VXU_V04.PATIENT_VISIT.PV1; VXU_V04 VXU_V04.PATIENT_VISIT.PV2
+primary target	x[x]	Immunization[1]	3: VXU_V04 VXU_V04.ORDER.ORC; VXU_V04 VXU_V04.ORDER.RXA; VXU_V04 VXU_V04.ORDER.RXR
+primary target	x[x]	MessageHeader[1]	1: VXU_V04 VXU_V04.MSH
+primary target	x[x]	Observation[1]	3: VXU_V04 VXU_V04.PERSON_OBSERVATION.OBX; VXU_V04 VXU_V04.PERSON_OBSERVATION.OBX; VXU_V04 VXU_V04.PERSON_OBSERVATION.PRT
+primary target	x[x]	Observation[2]	3: VXU_V04 VXU_V04.ORDER.OBSERVATION.OBX; VXU_V04 VXU_V04.ORDER.OBSERVATION.OBX; VXU_V04 VXU_V04.ORDER.OBSERVATION.PRT
+primary target	x[x]	Observation[3]	1: VXU_V04 VXU_V04.PD1
+primary target	x[x]	Patient[1]	4: VXU_V04 VXU_V04.PID; VXU_V04 VXU_V04.PD1; VXU_V04 VXU_V04.NK1
+primary target	x[x]	PractitionerRole[1]	1: VXU_V04 VXU_V04.PERSON_OBSERVATION.PRT
+primary target	x[x]	PractitionerRole[2]	1: VXU_V04 VXU_V04.ORDER.PRT
+primary target	x[x]	PractitionerRole[3]	1: VXU_V04 VXU_V04.ORDER.PRT
+primary target	x[x]	PractitionerRole[4]	1: VXU_V04 VXU_V04.ORDER.OBSERVATION.PRT
+primary target	x[x]	Provenance[1]	1: VXU_V04 VXU_V04.MSH
+primary target	x[x]	Provenance[2]	1: VXU_V04 VXU_V04.MSH
+primary target	x[x]	Provenance[4]	1: VXU_V04 VXU_V04.PID
+primary target	x[x]	RelatedPerson[1]	1: VXU_V04 VXU_V04.NK1
+primary target	x[x]	ServiceRequest[1]	1: VXU_V04 VXU_V04.ORDER.ORC
+primary target	x[x].x	Observation[1].note	1: VXU_V04 VXU_V04.PERSON_OBSERVATION.NTE
+primary target	x[x].x	Observation[2].note	1: VXU_V04 VXU_V04.ORDER.OBSERVATION.NTE
+primary target	x[x].x.x(x)	Provenance[1].entity.what(Device)	2: VXU_V04 VXU_V04.SFT; VXU_V04 VXU_V04.SFT
+primary target	x[x].x.x.x.x="x"	Immunization[1].performer.function.coding.code="AP"	1: VXU_V04 VXU_V04.ORDER.PRT
+primary target	x[x].x.x.x.x="x"	Immunization[1].performer.function.coding.code="OP"	1: VXU_V04 VXU_V04.ORDER.PRT
+primary target	x[x].x.x.x.x="x"	Immunization[1].performer.function.coding.system="http://terminology.hl7.org/CodeSystem/v2-0443"	2: VXU_V04 VXU_V04.ORDER.PRT; VXU_V04 VXU_V04.ORDER.PRT
+proposed extension	x x	local implementation	2: PID[Patient] PID-10; PID[Patient] PID-22
+proposed extension	x(x.x.x)	practitioner(Practitioner.identifier.extension-assigningFacility)	1: XCN[PractitionerRole] XCN.14
+proposed extension	x.x.x	udiCarrier.extension-assigningauthority.univeralIDType	1: EI[Device-udiCarrier] EI.4
+proposed extension	x.x.x??-x	occurrenceTiming.repeat.extension??-duration	1: TQ[ServiceRequest] TQ.3
+proposed extension	x.x??-x	identifier.extension??-assigningFacility	1: XCN[Practitioner] XCN.14
+proposed extension	x.x??-x	identifier.extension??-location	1: XON[Organization] XON.8
+proposed extension	x.x??-x.x	udiCarrier.extension??-assigningauthority.nameSpaceID	1: EI[Device-udiCarrier] EI.2
+proposed extension	x.x??-x.x	udiCarrier.extension??-assigningauthority.universalID	1: EI[Device-udiCarrier] EI.3
+proposed extension	x?-x	extension?-admissionLevelOfCare	1: PV2[Encounter] PV2-40
+proposed extension	x?-x	extension?-estimatedLength	1: PV2[Encounter] PV2-10
+proposed extension	x?-x	extension?-publicityCode	1: PV2[Encounter] PV2-21
+proposed extension	x?-x	extension?-text	1: XTN[ContactPoint] XTN.9
+proposed extension	x?-x	extension?-visitUserCode	1: PV2[Encounter] PV2-7
+proposed extension	x??-x	extension??-assigningFacility	2: CX[Identifier] CX.6; CX[RelatedPerson-Mother] CX.6
+proposed extension	x??-x	extension??-characterSet	1: MSH[MessageHeader] MSH-18
+proposed extension	x??-x	extension??-comment	1: PLN[Identifier] PLN.3
+proposed extension	x??-x	extension??-condition	1: TQ[ServiceRequest] TQ.7
+proposed extension	x??-x	extension??-identityUnknown	1: PID[Patient] PID-31
+proposed extension	x??-x	extension??-nameType	1: XON[Organization] XON.2
+proposed extension	x??-x	extension??-noteType	1: NTE[ServiceRequest] NTE-4
+proposed extension	x??-x	extension??-orderControlCodeReason	1: ORC[ServiceRequest] ORC-16
+proposed extension	x??-x	extension??-producerIdentifier	1: OBX[Observation-Component] OBX-15
+proposed extension	x??-x	extension??-statusModifier	1: ORC[ServiceRequest] ORC-25
+proposed extension	x??-x	extension??-veteranMilitaryStatus	1: PID[Patient] PID-27
+proposed extension	x??-x.x	extension??-assigningauthority.nameSpaceID	1: EI[Identifier-Extension] EI.2
+proposed extension	x??-x.x	extension??-assigningauthority.univeralIDType	1: EI[Identifier-Extension] EI.4
+proposed extension	x??-x.x	extension??-v2ProfileID.uri	1: MSH[MessageHeader] MSH-21
+proposed extension	x??-x.x	extension??-v2ProfileID.valueString	1: MSH[MessageHeader] MSH-21
+proposed extension	x??-x.x	extention??-assigningauthority.universalID	1: EI[Identifier-Extension] EI.3
+proposed extension	x[x].x?-x	location[5].extension?-temporaryLocation	1: PV2[Encounter] PV2-1
+proposed extension	x[x].x??-x.x	basedOn[1].extension??-parent.service	1: ORC[ServiceRequest] ORC-31
+references	x.x.x.x=x[x].x	Basic.extension-EncounterHistory.subject.reference=Patient[1].id	1: VXU_V04 VXU_V04.PATIENT_VISIT.PV1
+references	x.x.x.x=x[x].x	Immunization.performer.actor.reference=PractitionerRole[2].id	1: VXU_V04 VXU_V04.ORDER.PRT
+references	x.x.x.x=x[x].x	Immunization.performer.actor.reference=PractitionerRole[3].id	1: VXU_V04 VXU_V04.ORDER.PRT
+references	x.x.x=x[x].x	Coverage.beneficiary.reference=Patient[1].id	1: VXU_V04 VXU_V04.PATIENT_VISIT.PV1
+references	x.x.x=x[x].x	Encounter.subject.reference=Patient[1].id	1: VXU_V04 VXU_V04.PATIENT_VISIT.PV1
+references	x.x.x=x[x].x	Observation.performer.reference=PractitionerRole[1].id	1: VXU_V04 VXU_V04.PERSON_OBSERVATION.PRT
+references	x.x.x=x[x].x	Provenance.target.reference=Patient[1].id	1: VXU_V04 VXU_V04.PID
+references	x.x.x=x[x].x	RelatedPerson.patient.reference=Patient[1].id	1: VXU_V04 VXU_V04.NK1
+references	x.x.x=x[x].x	ServiceRequest.subject.reference=Patient[1].id	1: VXU_V04 VXU_V04.ORDER.ORC
+references	x[x].x.x.x=x.x \n x[x].x.x="x"	Provenance[1].entity.what.reference=Device.id \n Provenance[1].entity.role="derivation"	1: VXU_V04 VXU_V04.SFT
+references	x[x].x.x.x=x.x \n x[x].x.x="x"	Provenance[1].entity.what.reference=Device.id \n Provenance[1].entity.role="source"	1: VXU_V04 VXU_V04.SFT
+references	x[x].x.x=x.x	Observation[1].device.reference=Device.id	1: VXU_V04 VXU_V04.PERSON_OBSERVATION.PRT
+references	x[x].x.x=x.x	Provenance[2].target.reference=Bundle.id	1: VXU_V04 VXU_V04.MSH
+references	x[x].x.x=x.x; x[x].x.x=x[x].x	Provenance[1].target.reference=Bundle.id; Provenance[1].target.reference=MessageHeader[1].id	1: VXU_V04 VXU_V04.MSH
+references	x[x].x.x=x[x].x	Immunization[1].patient.reference=Patient[1].id	1: VXU_V04 VXU_V04.ORDER.ORC
+references	x[x].x.x=x[x].x	Observation[1].subject.reference=Patient[1].id	2: VXU_V04 VXU_V04.PERSON_OBSERVATION.OBX; VXU_V04 VXU_V04.PERSON_OBSERVATION.OBX
+references	x[x].x.x=x[x].x	Observation[2].device.reference=Device[2].id	1: VXU_V04 VXU_V04.ORDER.OBSERVATION.PRT
+references	x[x].x.x=x[x].x	Observation[2].performer.reference=PractitionerRole[4].id	1: VXU_V04 VXU_V04.ORDER.OBSERVATION.PRT
+references	x[x].x.x=x[x].x	Observation[3].subject.reference=Patient[1].id	1: VXU_V04 VXU_V04.PD1
+references	x[x].x.x=x[x].x; x[x].x.x=x[x].x	Observation[2].subject.reference=Patient[1].id; Observation[2].partOf.reference=Immunization[1].id	2: VXU_V04 VXU_V04.ORDER.OBSERVATION.OBX; VXU_V04 VXU_V04.ORDER.OBSERVATION.OBX
+segment map	x[x]	MSH[Bundle]	1: VXU_V04 VXU_V04.MSH
+segment map	x[x]	MSH[MessageHeader]	1: VXU_V04 VXU_V04.MSH
+segment map	x[x]	MSH[Provenance-Source]	1: VXU_V04 VXU_V04.MSH
+segment map	x[x]	MSH[Provenance-Transformation]	1: VXU_V04 VXU_V04.MSH
+segment map	x[x]	NK1[Patient]	1: VXU_V04 VXU_V04.NK1
+segment map	x[x]	NK1[RelatedPerson]	1: VXU_V04 VXU_V04.NK1
+segment map	x[x]	NTE[ServiceRequest]	2: VXU_V04 VXU_V04.PERSON_OBSERVATION.NTE; VXU_V04 VXU_V04.ORDER.OBSERVATION.NTE
+segment map	x[x]	OBX[Observation-Component]	2: VXU_V04 VXU_V04.PERSON_OBSERVATION.OBX; VXU_V04 VXU_V04.ORDER.OBSERVATION.OBX
+segment map	x[x]	OBX[Observation]	2: VXU_V04 VXU_V04.PERSON_OBSERVATION.OBX; VXU_V04 VXU_V04.ORDER.OBSERVATION.OBX
+segment map	x[x]	ORC[Immunization]	1: VXU_V04 VXU_V04.ORDER.ORC
+segment map	x[x]	ORC[ServiceRequest]	1: VXU_V04 VXU_V04.ORDER.ORC
+segment map	x[x]	PD1[Observation-LivingWill]	1: VXU_V04 VXU_V04.PD1
+segment map	x[x]	PD1[Patient]	1: VXU_V04 VXU_V04.PD1
+segment map	x[x]	PID[Patient]	1: VXU_V04 VXU_V04.PID
+segment map	x[x]	PID[Provenance-Patient]	1: VXU_V04 VXU_V04.PID
+segment map	x[x]	PRT[Device]	2: VXU_V04 VXU_V04.PERSON_OBSERVATION.PRT; VXU_V04 VXU_V04.ORDER.OBSERVATION.PRT
+segment map	x[x]	PRT[Observation-Location]	2: VXU_V04 VXU_V04.PERSON_OBSERVATION.PRT; VXU_V04 VXU_V04.ORDER.OBSERVATION.PRT
+segment map	x[x]	PRT[PractitionerRole]	4: VXU_V04 VXU_V04.PERSON_OBSERVATION.PRT; VXU_V04 VXU_V04.ORDER.PRT; VXU_V04 VXU_V04.ORDER.PRT
+segment map	x[x]	PV1[Basic-EncounterHistory]	1: VXU_V04 VXU_V04.PATIENT_VISIT.PV1
+segment map	x[x]	PV1[Coverage]	1: VXU_V04 VXU_V04.PATIENT_VISIT.PV1
+segment map	x[x]	PV1[Encounter]	1: VXU_V04 VXU_V04.PATIENT_VISIT.PV1
+segment map	x[x]	PV1[Patient]	1: VXU_V04 VXU_V04.PATIENT_VISIT.PV1
+segment map	x[x]	PV2[Encounter]	1: VXU_V04 VXU_V04.PATIENT_VISIT.PV2
+segment map	x[x]	RXA[Immunization]	1: VXU_V04 VXU_V04.ORDER.RXA
+segment map	x[x]	RXR[Immunization]	1: VXU_V04 VXU_V04.ORDER.RXR
+segment map	x[x]	SFT[Device]	2: VXU_V04 VXU_V04.SFT; VXU_V04 VXU_V04.SFT
+vocabulary map	x	AdministrativeSex	3: NK1[Patient] NK1-15; NK1[RelatedPerson] NK1-15; PID[Patient] PID-8
+vocabulary map	x	AdmissionLevelOfCareCode	1: PV2[Encounter] PV2-40
+vocabulary map	x	AdmissionType	1: PV1[Encounter] PV1-4
+vocabulary map	x	AmbulatoryStatus	1: PV1[Encounter] PV1-15
+vocabulary map	x	BedStatus	1: PV1[Encounter] PV1-40
+vocabulary map	x	BodyParts	1: RXR[Immunization] RXR-2
+vocabulary map	x	CommentType	1: NTE[ServiceRequest] NTE-4
+vocabulary map	x	CompletionStatus	1: RXA[Immunization] RXA-20
+vocabulary map	x	ConfidentialityClassification	1: MSH[MessageHeader] MSH-26
+vocabulary map	x	ConfidentialityCode	2: ORC[Immunization] ORC-28; ORC[ServiceRequest] ORC-28
+vocabulary map	x	ContactRole	1: NK1[RelatedPerson] NK1-7
+vocabulary map	x	CountryCode	1: MSH[MessageHeader] MSH-17
+vocabulary map	x	DegreeLicenseCertificate	1: XCN[Practitioner] XCN.7
+vocabulary map	x	DietType	1: PV1[Encounter] PV1-38
+vocabulary map	x	DischargeDisposition	1: PV1[Encounter] PV1-36
+vocabulary map	x	DischargedToLocation	1: DLD[Location-Discharge] DLD.1
+vocabulary map	x	EncounterPriority	1: PV2[Encounter] PV2-25
+vocabulary map	x	ExtendedPriorityCodes	1: TQ[ServiceRequest] TQ.6
+vocabulary map	x	FinancialClass	1: PV1[Coverage] PV1-20
+vocabulary map	x	HospitalService	1: PV1[Encounter] PV1-10
+vocabulary map	x	IdentifierType	5: CX[Identifier] CX.5; CX[RelatedPerson-Mother] CX.5; XCN[PractitionerRole] XCN.13
+vocabulary map	x	InterpretationCodes	2: OBX[Observation-Component] OBX-8; OBX[Observation] OBX-8
+vocabulary map	x	LivingWillCode	1: PD1[Observation-LivingWill] PD1-7
+vocabulary map	x	MaritalStatus	1: PID[Patient] PID-16
+vocabulary map	x	ModeOfArrivalCode	1: PV2[Encounter] PV2-38
+vocabulary map	x	NameAssemblyOrder	3: XCN[PractitionerRole] XCN.18; XCN[Practitioner] XCN.18; XPN[HumanName] XPN.11
+vocabulary map	x	NameType	3: XCN[PractitionerRole] XCN.10; XCN[Practitioner] XCN.10; XPN[HumanName] XPN.7
+vocabulary map	x	NatureOfAbnormalTesting	2: OBX[Observation-Component] OBX-10; OBX[Observation] OBX-10
+vocabulary map	x	ObservationResultStatusCodesInterpretation	2: OBX[Observation-Component] OBX-11; OBX[Observation] OBX-11
+vocabulary map	x	OrderStatus	1: ORC[ServiceRequest] ORC-5
+vocabulary map	x	OrderType	1: ORC[ServiceRequest] ORC-29
+vocabulary map	x	OrganizationalNameType	1: XON[Organization] XON.2
+vocabulary map	x	ParticipantOrganizationUnitType	1: PRT[PractitionerRole] PRT-7
+vocabulary map	x	Participation	1: PRT[PractitionerRole] PRT-4
+vocabulary map	x	PractitionerIDNumberType	1: PLN[Identifier] PLN.2
+vocabulary map	x	PrimaryLanguage	2: NK1[RelatedPerson] NK1-20; PID[Patient] PID-15
+vocabulary map	x	PrincipalLanguageOfMessage	1: MSH[MessageHeader] MSH-19
+vocabulary map	x	ProcessingID	1: PT[Meta] PT.1
+vocabulary map	x	ProcessingMode	1: PT[Meta] PT.2
+vocabulary map	x	PublicityCode	1: PV2[Encounter] PV2-21
+vocabulary map	x	ReadmissionIndicator	1: PV1[Encounter] PV1-13
+vocabulary map	x	Relationship	2: NK1[Patient] NK1-3; NK1[RelatedPerson] NK1-3
+vocabulary map	x	Religion	1: PID[Patient] PID-17
+vocabulary map	x	RepeatPattern	1: RI[Timing] RI-1
+vocabulary map	x	RouteOfAdministration	1: RXR[Immunization] RXR-1
+vocabulary map	x	SecurityLabelHandlingInstructions	1: MSH[MessageHeader] MSH-27
+vocabulary map	x	TelecommunicationEquipmentType	1: XTN[ContactPoint] XTN.3
+vocabulary map	x	TelecommunicationUseCode	1: XTN[ContactPoint] XTN.2
+vocabulary map	x	UniversalIDType	2: HD[Device] HD.3; HD[Organization] HD.3
+vocabulary map	x	VIPIndicator	2: PV1[Encounter] PV1-16; PV1[Patient] PV1-16
+vocabulary map	x	VisitUserCode	1: PV2[Encounter] PV2-7
+vocabulary map	x x	Contact Role	1: NK1[Patient] NK1-7
+vocabulary map	x/x	Yes/NoIndicator	4: PID[Patient] PID-24; PID[Patient] PID-30; PID[Patient] PID-31
+vocabulary map	x[x.x]	OrderControlCode[ServiceRequest.status]	1: ORC[ServiceRequest] ORC-1
+vocabulary map	x[x]	AddressType[Type]	1: XAD[Address] XAD.7
+vocabulary map	x[x]	AddressType[Use]	1: XAD[Address] XAD.7
+vocabulary map	x[x]	PatientClass[EncounterClass]	1: PV1[Encounter] PV1-2
+vocabulary map	x[x]	PatientClass[EncounterStatus]	1: PV1[Encounter] PV1-2
