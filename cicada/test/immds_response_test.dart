@@ -535,7 +535,7 @@ void main() {
                   .resource!
               as ImmunizationRecommendation;
 
-      // The known group CVX codes from the _vaccineGroupCvx map
+      // The known group CVX codes from the vaccineGroupCvx map
       // (CDC official: https://www2a.cdc.gov/vaccines/iis/iisstandards/vaccines.asp?rpt=vg)
       final knownGroupCvx = <String>{
         '26',

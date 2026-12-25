@@ -105,7 +105,7 @@ from fhirant.
   writes RSP Z42. A miss writes RSP Z33.
 - RSP Z42 follows Table 12-1 and Appendix B:
   - Each past dose: its ORC, RXA and RXR as the VXU carried them, then OBX 30956-7, 59779-9
-    (VXC16 ACIP), 59780-7, 30973-2, 59782-3, 59781-5 and 30982-3, one set per vaccine group (per
+    (VXC16 ACIP), 59780-7, 30973-2, 59781-5 and 30982-3 (59782-3 left out: CDSi counts boosters, the guide's count is primary doses only), one set per vaccine group (per
     antigen where a group's antigens disagree).
   - The forecast: one ORC (ORC-3 9999, IZ-45) and one RXA with CVX 998, then one OBX set per
     recommendation, grouped by OBX-4 (Appendix B, "Sending Multiple Recommendations"; changed
@@ -175,7 +175,7 @@ OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/c
    dose's notes with that dose, pregnancy-dating notes with the Tdap and RSV sets (OBX 30982-3
    ST), the rest in the one ERR as information. Tests: test/outbound_test.dart, from the
    guide's tables, conformance statements and Appendix B examples (where an example disagrees
-   with a field definition, the definition). The twelve choices the guide leaves local, or
+   with a field definition, the definition). The thirteen choices the guide leaves local, or
    where its examples and tables disagree, went to OpenEvidence as OE-V2-REPLY-QUESTION.txt.
 3. Read CDC's WSDL; SOAP, the memory store, VXU and QBP handling; proofs 1 and 4.
 4. Proof 2 with AIRA's connector, then the AIRA request.

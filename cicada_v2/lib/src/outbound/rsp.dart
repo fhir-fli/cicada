@@ -108,10 +108,11 @@ const _localCicada = '99CICADA';
 ///   schedule (VXC16 ACIP), which "is a required element in a message that is
 ///   carrying evaluation or recommendation information";
 /// - evaluation: 59780-7 series, 30973-2 dose number ("empty for ... doses
-///   which are not valid"), 59782-3 doses in series, 59781-5 validity (Y, N),
-///   30982-3 reason;
-/// - forecast: 30973-2, 30981-5 earliest, 30980-7 recommended, 59778-1
-///   overdue, 59777-3 latest, 59783-1 series status, 30982-3 reason.
+///   which are not valid"), 59781-5 validity (Y, N), 30982-3 reason
+///   (59782-3 is left out; see _writeEvaluation);
+/// - forecast: 30981-5 earliest, 30980-7 recommended, 59778-1 overdue,
+///   59777-3 latest, 59783-1 series status, 30982-3 reason, and the next
+///   dose number (see _writeRecommendation).
 /// "When sending multiple recommendations ... the recommendations are sent
 /// using a single ORC/RXA pair followed by multiple sets of related OBX
 /// segments (grouped via the Sub-ID in OBX-4)" (Appendix B, "Sending Multiple
@@ -168,7 +169,15 @@ String buildRspZ42(
       _writeEvaluation(out, set);
     }
     if (notes.isNotEmpty) {
-      if (sets.isEmpty) out.nextSubId();
+      if (sets.isEmpty) {
+        // No evaluation: the set still names the vaccine group and the
+        // schedule ("Schedule is a required element in a message that is
+        // carrying evaluation or recommendation information", Appendix B).
+        // The group comes from the dose's own CVX (RXA-5.1) through CDSi's
+        // CVX-to-antigen map; the first group when it covers several.
+        out.nextSubId();
+        _writeGroupAndSchedule(out, _groupOfCvx(_rxaCvx(dose.rxa)));
+      }
       for (final n in notes) {
         out.st('30982-3', 'Reason applied by forecast logic', _issueText(n));
       }
@@ -260,12 +269,24 @@ String? _clinicalCheckCode(OperationOutcomeIssue i) {
   return null;
 }
 
+/// The Immunizations an issue names, as `Immunization/<id>`. The engine
+/// writes either a reference ('Immunization/x', or a path into it,
+/// 'Immunization/x.occurrence') or a FHIRPath into the request
+/// ("Parameters.parameter.where(name='immunization').resource
+/// .ofType(Immunization).where(id='x')", immds_response.dart
+/// _immunizationPath).
 Set<String> _expressions(OperationOutcomeIssue i) => {
   for (final e in i.expression ?? const <FhirString>[])
-    if (e.valueString != null)
-      // 'Immunization/x' or a path into it ('Immunization/x.occurrence').
-      e.valueString!.split('.').first,
+    if (e.valueString != null) ...[
+      if (e.valueString!.startsWith('Immunization/'))
+        e.valueString!.split('.').first,
+      if (e.valueString!.contains('ofType(Immunization)'))
+        for (final m in _whereId.allMatches(e.valueString!))
+          'Immunization/${m.group(1)}',
+    ],
 };
+
+final _whereId = RegExp(r"ofType\(Immunization\)\.where\(id='([^']*)'\)");
 
 String _issueText(OperationOutcomeIssue i) =>
     i.details?.text?.valueString ??
@@ -340,10 +361,20 @@ String? _valid(ImmunizationEvaluation e) {
   return null;
 }
 
-void _writeEvaluation(_ObxWriter out, List<ImmunizationEvaluation> set) {
-  final first = set.first;
-  final antigen = first.targetDisease.text?.valueString ?? '';
-  final group = _antigenGroup[antigen];
+String? _rxaCvx(String rxa) {
+  final f = rxa.split('|');
+  return f.length > 5 ? f[5].split('^').first : null;
+}
+
+String? _groupOfCvx(String? cvx) {
+  for (final antigen in antigensFromCvx(cvx)) {
+    final g = _antigenGroup[antigen];
+    if (g != null) return g;
+  }
+  return null;
+}
+
+void _writeGroupAndSchedule(_ObxWriter out, String? group) {
   final groupCvx = vaccineGroupCvx[group];
   if (groupCvx != null) {
     out.ce('30956-7', 'Vaccine type', [groupCvx.$1, groupCvx.$2, _cvx]);
@@ -353,6 +384,12 @@ void _writeEvaluation(_ObxWriter out, List<ImmunizationEvaluation> set) {
     'ACIP',
     'CDCPHINVS',
   ]);
+}
+
+void _writeEvaluation(_ObxWriter out, List<ImmunizationEvaluation> set) {
+  final first = set.first;
+  final antigen = first.targetDisease.text?.valueString ?? '';
+  _writeGroupAndSchedule(out, _antigenGroup[antigen]);
   if (set.length == 1 && first.series != null) {
     out.ce('59780-7', 'Immunization series name', [
       null,
@@ -367,13 +404,13 @@ void _writeEvaluation(_ObxWriter out, List<ImmunizationEvaluation> set) {
       first.doseNumberPositiveInt!.valueString!,
     );
   }
-  if (first.seriesDosesPositiveInt != null) {
-    out.nm(
-      '59782-3',
-      'Number of doses in primary series',
-      first.seriesDosesPositiveInt!.valueString!,
-    );
-  }
+  // 59782-3 is left out. It is "the number of doses required to meet the
+  // goals of the primary series ... It would be empty for a booster dose"
+  // (Appendix B, "Reporting the Number of Doses in a Series"), and boosters
+  // "do not increase the number of doses in the primary series". A CDSi series
+  // counts every target dose, boosters included (DTaP/Tdap/Td: 11), and marks
+  // none as primary, so its count is not this number. Table B-3 makes 59782-3
+  // optional.
   if (valid != null) out.id('59781-5', 'Dose validity', valid);
   for (final r in first.doseStatusReason ?? const <CodeableConcept>[]) {
     final c = r.coding?.first;
@@ -409,6 +446,11 @@ void _writeRecommendation(
       rec.series!.valueString,
     ]);
   }
+  // The next dose's number. Appendix B says "There is a different code to be
+  // used for indicating the number of the next dose due" and names none, and
+  // its forecast examples send no dose number. 30973-2 is the code AIRA's
+  // forecast reader takes it from (VaccineForecastConnector IISConnector,
+  // read 2026-12-22). Our choice, asked of OpenEvidence.
   final doseNumber = rec.doseNumberString?.valueString;
   if (doseNumber != null && int.tryParse(doseNumber) != null) {
     out.nm('30973-2', 'Dose number in series', doseNumber);
@@ -440,10 +482,14 @@ void _writeRecommendation(
     }
   }
   for (final r in rec.forecastReason ?? const <CodeableConcept>[]) {
-    final c = r.coding?.firstWhere(
-      (x) => x.system?.valueString?.contains('fhirfli.dev') ?? false,
-      orElse: () => r.coding!.first,
-    );
+    final codings = r.coding ?? const <Coding>[];
+    final c =
+        codings.isEmpty
+            ? null
+            : codings.firstWhere(
+              (x) => x.system?.valueString?.contains('fhirfli.dev') ?? false,
+              orElse: () => codings.first,
+            );
     out.ce('30982-3', 'Reason applied by forecast logic', [
       c?.code?.valueString,
       c?.display?.valueString ?? r.text?.valueString,
@@ -476,30 +522,43 @@ class _ObxWriter {
     return t;
   }
 
-  void _obx(String type, String loinc, String name, String value) =>
-      _pending.add(
-        v2Segment('OBX', [
-          (++_setId).toString(),
-          type,
-          v2Components([loinc, name, _loinc]),
-          _subId.toString(),
-          value,
-          '',
-          '',
-          '',
-          '',
-          '',
-          'F',
-          '',
-          '',
-          assessed,
-        ]),
-      );
+  void _obx(
+    String type,
+    String loinc,
+    String name,
+    String value, {
+    String units = '',
+  }) => _pending.add(
+    v2Segment('OBX', [
+      (++_setId).toString(),
+      type,
+      v2Components([loinc, name, _loinc]),
+      _subId.toString(),
+      value,
+      units,
+      '',
+      '',
+      '',
+      '',
+      'F',
+      '',
+      '',
+      assessed,
+    ]),
+  );
 
   void ce(String loinc, String name, List<String?> value) =>
       _obx('CE', loinc, name, v2Components(value));
-  void nm(String loinc, String name, String value) =>
-      _obx('NM', loinc, name, v2Escape(value));
+  // OBX-6 is required when OBX-2 is NM; "If there is not a unit of measure
+  // available ... the value "NA" SHALL be used in CE.1 and "HL70353" in CE.3"
+  // (Table 12-3). A dose number has no unit.
+  void nm(String loinc, String name, String value) => _obx(
+    'NM',
+    loinc,
+    name,
+    v2Escape(value),
+    units: v2Components(['NA', null, 'HL70353']),
+  );
   void dt(String loinc, String name, String value) =>
       _obx('DT', loinc, name, v2Escape(value));
   void id(String loinc, String name, String value) =>

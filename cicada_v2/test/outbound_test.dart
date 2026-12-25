@@ -444,6 +444,18 @@ void main() {
       }
     });
 
+    test('NM observations carry OBX-6 NA^^HL70353 (Table 12-3)', () {
+      final nm = obx.where((l) => _f(l, 2) == 'NM').toList();
+      expect(nm, isNotEmpty);
+      for (final l in nm) {
+        expect(_f(l, 6), 'NA^^HL70353', reason: l);
+      }
+    });
+
+    test('59782-3 is left out: CDSi counts boosters (Appendix B)', () {
+      expect(obx.where((l) => _f(l, 3).startsWith('59782-3')), isEmpty);
+    });
+
     test('the reply parses back', () {
       final m = V2Message.parse(text);
       expect(m.segments.first.name, 'MSH');
@@ -528,6 +540,13 @@ void main() {
               ),
               issue('confirm-gestational-age', 'Confirm gestational age.'),
               issue('allergy-to-verify', 'Verify the allergy.'),
+              // The engine's FHIRPath form, and a line break in the text.
+              issue(
+                'recalled-dose-not-counted',
+                'Recalled MMR\nnot counted.',
+                "Parameters.parameter.where(name='immunization').resource"
+                    ".ofType(Immunization).where(id='r1')",
+              ),
             ],
           },
         },
@@ -542,6 +561,11 @@ void main() {
             immunizationId: 'd1',
             orc: 'ORC|RE||1^A',
             rxa: 'RXA|0|1|20261001||20^DTaP^CVX|0.5|mL^^UCUM',
+          ),
+          HistoryDose(
+            immunizationId: 'r1',
+            orc: 'ORC|RE||2^A',
+            rxa: 'RXA|0|1|20250101||03^MMR^CVX|999',
           ),
         ],
         response: response,
@@ -587,6 +611,94 @@ void main() {
       expect(_f(err.single, 4), 'I');
       expect(_f(err.single, 8), 'Verify the allergy.');
       expect(s.indexOf(err.single), 2);
+    });
+
+    test(
+      'a FHIRPath note finds its dose; the set names group and schedule',
+      () {
+        // A dose with a note and no evaluation keeps its ORC/RXA, and its set
+        // still carries 30956-7 and 59779-9 ("Schedule is a required element",
+        // Appendix B). CVX 03 MMR is vaccine group 03.
+        final i = s.indexOf('ORC|RE||2^A');
+        expect(i, greaterThan(0));
+        final set = s.sublist(i + 2, s.indexOf('ORC|RE||9999'));
+        expect(set.map((l) => _f(l, 3).split('^').first).toList(), [
+          '30956-7',
+          '59779-9',
+          '30982-3',
+        ]);
+        expect(_f(set.first, 5), startsWith('03^'));
+        // A line break would end the segment; it becomes a space.
+        expect(_f(set.last, 5), 'Recalled MMR not counted.');
+        expect(s.where((l) => l.startsWith('not counted')), isEmpty);
+      },
+    );
+  });
+
+  group('RSP Z42, a dose dated before birth', () {
+    // The engine flags it with a FHIRPath naming the dose; the dose must stay
+    // in the history with its note (Table 0533 code 1, "Before birth
+    // immunization date"), not fall into the ERR.
+    final response = forecastFromParameters(
+      Parameters.fromJson({
+        'resourceType': 'Parameters',
+        'parameter': [
+          {'name': 'assessmentDate', 'valueDate': '2026-05-01'},
+          {
+            'name': 'patient',
+            'resource': {
+              'resourceType': 'Patient',
+              'id': '1',
+              'birthDate': '2026-01-01',
+              'gender': 'female',
+            },
+          },
+          {
+            'name': 'immunization',
+            'resource': {
+              'resourceType': 'Immunization',
+              'id': 'b1',
+              'status': 'completed',
+              'vaccineCode': {
+                'coding': [
+                  {'system': 'http://hl7.org/fhir/sid/cvx', 'code': '08'},
+                ],
+              },
+              'patient': {'reference': 'Patient/1'},
+              'occurrenceDateTime': '2025-12-01',
+            },
+          },
+        ],
+      }),
+    );
+    final s = _segs(
+      buildRspZ42(
+        qbp,
+        pid: 'PID|1||1^^^A^MR||Doe^Jane||20260101|F',
+        history: const [
+          HistoryDose(
+            immunizationId: 'b1',
+            orc: 'ORC|RE||9^A',
+            rxa: 'RXA|0|1|20251201||08^Hep B Peds^CVX|999',
+          ),
+        ],
+        response: response,
+        assessmentDate: DateTime(2026, 5),
+        sender: _sender,
+        now: _now,
+        controlId: 'c',
+      ),
+    );
+    test('the dose keeps its ORC/RXA and its note', () {
+      final i = s.indexOf('ORC|RE||9^A');
+      expect(i, greaterThan(0));
+      final mine = s.sublist(i, s.indexOf('ORC|RE||9999'));
+      expect(
+        mine.where((l) => _f(l, 3).startsWith('30982-3')),
+        isNotEmpty,
+      );
+      expect(mine.where((l) => _f(l, 3).startsWith('30956-7')), isNotEmpty);
+      expect(mine.where((l) => _f(l, 3).startsWith('59779-9')), isNotEmpty);
     });
   });
 

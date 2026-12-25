@@ -11,9 +11,16 @@ import 'package:hl7v2_parser/hl7v2_parser.dart';
 /// (\F\ \S\ \R\ \E\ \T\).
 const Separators v2Separators = Separators.standard;
 
-/// One value escaped for ER7 text; null is empty.
+/// One value escaped for ER7 text; null is empty. A line break would end the
+/// segment, and ST and its kin allow only printable characters, so line
+/// breaks and other control characters become spaces.
 String v2Escape(String? value) =>
-    value == null ? '' : Hl7Escape.escape(value, v2Separators);
+    value == null
+        ? ''
+        : Hl7Escape.escape(
+          value.replaceAll(RegExp(r'[\x00-\x1F\x7F]+'), ' '),
+          v2Separators,
+        );
 
 /// Components joined by '^', each escaped, trailing empty components dropped.
 String v2Components(List<String?> parts) {

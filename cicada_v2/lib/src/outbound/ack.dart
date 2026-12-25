@@ -115,7 +115,9 @@ class ReplySender {
 /// - MSH-3/4 are ours; MSH-5/6 are the sender's MSH-3/4, as the guide's
 ///   examples do (Appendix B, "Acknowledging Query That Returns No
 ///   Clients/Patients").
-/// - MSH-11 echoes the received processing ID ('P' when it is empty).
+/// - MSH-11 echoes the received processing ID. A message with none breaks
+///   MSH-11's usage R; the guide gives no rule for the reply's MSH-11 then,
+///   and 'P' is our choice (asked of OpenEvidence).
 /// - MSH-12 '2.5.1' (IZ-15); MSH-15 and MSH-16 'NE' (IZ-52, IZ-53).
 /// - MSH-22 is "The initiator of this message" (us) and MSH-23 "The final
 ///   recipient of this message", which is the sender's MSH-22 (Table 6-4).
