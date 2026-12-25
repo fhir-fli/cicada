@@ -406,11 +406,15 @@ PregnancyDating? pregnancyDating({
     if (odd.isNotEmpty) {
       // The source the chosen dates came from: for Z3A codes combined by
       // the median, the one whose week 0 it is.
-      final topLabel =
-          top.where((x) => x.latest == latest).firstOrNull?.label ??
-          top.map((x) => x.label).toSet().join(', ');
+      final chosen = top.firstWhere((x) => x.latest == latest);
       final other =
-          odd.where((x) => x.label != topLabel).firstOrNull ?? odd.first;
+          odd.where((x) => x.label != chosen.label).firstOrNull ?? odd.first;
+      // Two sources with the same code are told apart by their dates.
+      final same = other.label == chosen.label;
+      final topLabel =
+          same ? '${chosen.label} of ${chosen.recorded}' : chosen.label;
+      final otherLabel =
+          same ? '${other.label} of ${other.recorded}' : other.label;
       final otherStates = states(other.earliest, other.latest);
       // One state reads as OpenEvidence worded it ("suggests under 32
       // weeks"); a range spanning two states reads as its gestational ages
@@ -431,7 +435,7 @@ PregnancyDating? pregnancyDating({
       final closing =
           every.contains(_RsvState.inside) && every.contains(_RsvState.after);
       rsvNote =
-          'RSV ${topState.byTop} by $topLabel; ${other.label} suggests '
+          'RSV ${topState.byTop} by $topLabel; $otherLabel suggests '
           '$suggests. Confirm gestational age before giving.'
           '${closing ? ' Confirm today: waiting can forfeit the dose; infant '
                   'RSV antibody is the fallback.' : ''}';

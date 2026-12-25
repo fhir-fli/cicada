@@ -459,15 +459,28 @@ void main() {
     expect(notes(r), contains('Confirm today'));
   });
 
-  test('no RSV note out of season', () {
+  test('the RSV note waits for the season (2026-09-01)', () {
+    // The series owes (timing unknown) on both days; only the season moves.
+    String on(String day) =>
+        buildImmdsResponse(
+          _forecast([
+            _dueDate('11778-8', '2026-12-20', day),
+            _condition('p', 'Z3A.33', day),
+          ], assessed: day),
+        ).toJson().toString();
+    expect(on('2026-08-25'), isNot(contains('confirm-gestational-age')));
+    expect(on('2026-09-01'), contains('confirm-gestational-age'));
+  });
+
+  test('two sources with the same code are told apart by date', () {
     final r = _forecast([
-      _dueDate('11778-8', '2026-08-20', '2026-07-01'),
-      _condition('p', 'Z3A.31', '2026-07-01'),
-    ], assessed: '2026-07-01');
-    expect(
-      buildImmdsResponse(r).toJson().toString(),
-      isNot(contains('confirm-gestational-age')),
-    );
+      _condition('a', 'Z3A.32', '2026-09-10'),
+      _condition('b', 'Z3A.32', '2026-10-22'),
+      _condition('c', 'Z3A.31', '2026-10-22'),
+    ], assessed: '2026-10-25');
+    final note = r.patient.observations.pregnancyDating!.rsvNote!;
+    expect(note, contains('ICD-10-CM Z3A.32 of 2026/10/22'));
+    expect(note, contains('ICD-10-CM Z3A.32 of 2026/09/10 suggests'));
   });
 
   test('the note names the Z3A code the median chose', () {

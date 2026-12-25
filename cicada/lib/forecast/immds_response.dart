@@ -359,7 +359,9 @@ List<OperationOutcomeIssue> _clinicalNoteIssues(ForecastResult result) => [
     if (switch (note.code) {
       'tdap-in-pregnancy' => _pregnancySeriesOwes(result, 'Pertussis'),
       // "Season: show it only when RSV vaccine is in season" (OpenEvidence
-      // 2026-12-25).
+      // 2026-12-25). The same code carries 1c's third-trimester note, which
+      // also asks for confirmation "before giving RSV vaccine"; out of season
+      // no RSV vaccine is given, so it is hidden too (our reading).
       'confirm-gestational-age' =>
         _pregnancySeriesOwes(result, 'RSV') && _rsvInSeason(result),
       _ => true,
