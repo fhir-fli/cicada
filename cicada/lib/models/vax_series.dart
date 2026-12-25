@@ -327,6 +327,7 @@ class VaxSeries {
         currentTargetDose = targetDose;
         evaluateConditionalSkip(assessmentDate: candidateEarliestDate);
       }
+      _applyPregnancyTiming();
       ForecastTrace.current?.log(
         '7 forecast dates',
         '$targetDisease / ${series.seriesName}',
@@ -334,6 +335,58 @@ class VaxSeries {
             'recommended=$adjustedRecommendedDate '
             'pastDue=$adjustedPastDueDate',
       );
+    }
+  }
+
+  /// A target dose whose interval counts from the onset of pregnancy, CDSi
+  /// observation 170 (CALCDTINT-9; the Tdap and maternal RSV series).
+  ///
+  /// 🛑 DELIBERATE DEVIATION FROM CDSi (CALCDTINT-9, FORECASTDT-3),
+  /// OpenEvidence 2026-12-24:
+  /// - no date for observation 170: "Show as indicated, timing unknown, not
+  ///   due" (oe_answers/v2-followup-2026-12-24.md 1g). CALCDTINT-9 skipped
+  ///   the interval and the Tdap series fell due at birth;
+  /// - RSV, dated by a completed-weeks code: "RSV end: yes, use the earliest
+  ///   possible week 0" (engine-pregnancy-dating-recall-2026-12-24.md 1a),
+  ///   so the past due date moves back by the range;
+  /// - RSV past that date: "From 37 weeks 0 days show 'window closed; plan
+  ///   infant RSV antibody', never 'overdue'" (1b).
+  void _applyPregnancyTiming() {
+    if (!shouldRecieveAnotherDose) return;
+    final seriesDose = series.seriesDose?.elementAtOrNull(targetDose);
+    final fromOnset = seriesDose?.preferableInterval?.firstWhereOrNull(
+      (i) => i.fromRelevantObs?.code == onsetOfPregnancyObservation,
+    );
+    if (fromOnset == null) return;
+    if (_getObservationDateForForecast(fromOnset.fromRelevantObs) == null) {
+      candidateEarliestDate = null;
+      adjustedRecommendedDate = null;
+      adjustedPastDueDate = null;
+      latestDate = null;
+      forecastReason = ForecastReason.pregnancyTimingUnknown;
+      return;
+    }
+    if (targetDisease != 'RSV') return;
+    // The window's last day: FORECASTDT-3's latest recommended interval date
+    // minus one day, less the dating range.
+    final shift = observations.pregnancyDating?.rsvEndShiftDays ?? 0;
+    final windowEnd = latestRecommendedIntervalDate
+        ?.change('-1 day')
+        .change('-$shift days');
+    if (windowEnd == null) return;
+    // Closed when the assessment date is past it, or when the earliest date
+    // (the season's start, CDSi's seasonal recommendation) falls after it:
+    // "RSV also needs its seasonal limit: September through January" (1).
+    final earliest = candidateEarliestDate;
+    if (assessmentDate > windowEnd ||
+        (earliest != null && earliest > windowEnd)) {
+      shouldRecieveAnotherDose = false;
+      seriesStatus = SeriesStatus.notRecommended;
+      forecastReason = ForecastReason.pregnancyWindowClosed;
+      return;
+    }
+    if (adjustedPastDueDate != null && adjustedPastDueDate! > windowEnd) {
+      adjustedPastDueDate = windowEnd;
     }
   }
 

@@ -1428,6 +1428,16 @@ CodeableConcept _mapForecastReason(ForecastReason reason) {
       null,
       null,
     ),
+    ForecastReason.pregnancyTimingUnknown => (
+      'pregnancy-timing-unknown',
+      null,
+      null,
+    ),
+    ForecastReason.pregnancyWindowClosed => (
+      'pregnancy-window-closed',
+      null,
+      null,
+    ),
   };
 
   return CodeableConcept(

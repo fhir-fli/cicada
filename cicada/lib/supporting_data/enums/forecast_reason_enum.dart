@@ -57,7 +57,25 @@ enum ForecastReason {
   /// Emitted with a cicada code: neither CDSi nor the ImmDS ForecastReason
   /// code system has a concept for it. ICE calls it
   /// CLINICAL_PATIENT_DISCRETION.
-  sharedClinicalDecisionMaking;
+  sharedClinicalDecisionMaking,
+
+  /// The patient is pregnant and the series counts from the onset of
+  /// pregnancy (CDSi observation 170), but nothing in the chart dates the
+  /// pregnancy. The series is indicated and not due: no dates are forecast.
+  ///
+  /// 🛑 DELIBERATE DEVIATION FROM CDSi, OpenEvidence 2026-12-24
+  /// (oe_answers/v2-followup-2026-12-24.md 1g, "Show as indicated, timing
+  /// unknown, not due"; engine-pregnancy-dating-recall-2026-12-24.md 1c).
+  /// Without it CALCDTINT-9 had no date and the Tdap series fell due at
+  /// birth.
+  pregnancyTimingUnknown,
+
+  /// The maternal RSV vaccine window, through 36 weeks 6 days, has passed.
+  ///
+  /// 🛑 DELIBERATE DEVIATION FROM CDSi, OpenEvidence 2026-12-24
+  /// (engine-pregnancy-dating-recall-2026-12-24.md 1b): "From 37 weeks 0
+  /// days show 'window closed; plan infant RSV antibody', never 'overdue'."
+  pregnancyWindowClosed;
 
   static ForecastReason? fromString(String? string) {
     switch (string) {
@@ -83,6 +101,10 @@ enum ForecastReason {
         return ForecastReason.completeForTheSeason;
       case 'Recommended by shared clinical decision-making':
         return ForecastReason.sharedClinicalDecisionMaking;
+      case 'Indicated in pregnancy; timing unknown':
+        return ForecastReason.pregnancyTimingUnknown;
+      case 'Pregnancy window closed':
+        return ForecastReason.pregnancyWindowClosed;
       default:
         return null;
     }
@@ -115,6 +137,10 @@ enum ForecastReason {
         return 'Patient is complete for the season';
       case sharedClinicalDecisionMaking:
         return 'Recommended by shared clinical decision-making';
+      case pregnancyTimingUnknown:
+        return 'Indicated in pregnancy; timing unknown';
+      case pregnancyWindowClosed:
+        return 'Pregnancy window closed';
     }
   }
 

@@ -25,6 +25,9 @@ class PatientForAssessment extends _$PatientForAssessment {
     final immunizations = <Immunization>[];
     final conditions = <Condition>[];
     final allergies = <AllergyIntolerance>[];
+    // Chart Observations, kept whole for their values: a due date or a
+    // gestational age dates a pregnancy ([pregnancyDating]).
+    final chartObservations = <Observation>[];
     final pastDoses = <VaxDose>[];
     final implausibleDoses = <ImplausibleDose>[];
     final dosesAfterAssessment = <VaxDose>[];
@@ -107,6 +110,7 @@ class PatientForAssessment extends _$PatientForAssessment {
           case Observation _:
             {
               final observation = parameter.resource! as Observation;
+              chartObservations.add(observation);
               final code = _observationConcept(observation);
               if (code != null) {
                 otherResourceCodes.add((
@@ -321,6 +325,7 @@ class PatientForAssessment extends _$PatientForAssessment {
         plannedProcedures,
         implausibleDoses,
         dosesAfterAssessment,
+        chartObservations,
       );
     }
   }
@@ -346,6 +351,7 @@ class PatientForAssessment extends _$PatientForAssessment {
     plannedProcedures,
     List<ImplausibleDose> implausibleDoses,
     List<VaxDose> dosesAfterAssessment,
+    List<Observation> chartObservations,
   ) {
     final bd = birthdate ?? VaxDate(1900, 01, 01);
     // Which resource asserted each CDSi observation, so a risk-driven
@@ -511,17 +517,40 @@ class PatientForAssessment extends _$PatientForAssessment {
         ));
       }
     }
+    // Observation 170, Onset of pregnancy, from the chart's dating sources
+    // when the patient is pregnant on the assessment date and none was sent
+    // (OpenEvidence 2026-12-24, [pregnancyDating]).
+    final assessedOn =
+        assessmentDate == null
+            ? VaxDate.now()
+            : VaxDate.fromDateTime(assessmentDate);
+    final pregnantNow = observations.any(
+      (o) =>
+          o.observationCode == pregnantObservation && o.isCurrentOn(assessedOn),
+    );
+    final onsetSent = observations.any(
+      (o) => o.observationCode == onsetOfPregnancyObservation,
+    );
+    final dating =
+        pregnantNow && !onsetSent
+            ? pregnancyDating(
+              conditions: conditions,
+              observations: chartObservations,
+              endDates: pregnancyEnds,
+              assessmentDate: assessedOn,
+            )
+            : null;
     return VaxPatient(
-      assessmentDate:
-          assessmentDate == null
-              ? VaxDate.now()
-              : VaxDate.fromDateTime(assessmentDate),
+      assessmentDate: assessedOn,
       birthdate: birthdate ?? VaxDate(1900, 01, 01),
       patient: patient,
       gender: genderFromPatient(patient),
       conditions: conditions,
       immunizations: immunizations,
-      observations: VaxObservations(observation: observations),
+      observations: VaxObservations(
+        observation: observations,
+        pregnancyDating: dating,
+      ),
       allergies: allergies,
       pastDoses: pastDoses,
       observationSources: observationSources,

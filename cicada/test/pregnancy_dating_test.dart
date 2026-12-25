@@ -1,0 +1,176 @@
+import 'package:cicada/cicada.dart';
+import 'package:fhir_r4/fhir_r4.dart';
+import 'package:test/test.dart';
+
+/// OpenEvidence 2026-12-24 (cicada_generator/lib/crosswalk/oe_answers/
+/// engine-pregnancy-dating-recall-2026-12-24.md and v2-followup-2026-12-24.md
+/// 1g): CDSi observation 170, Onset of pregnancy, is gestational week 0, dated
+/// from the chart; with nothing to date it the Tdap and RSV series are
+/// indicated, timing unknown, not due. Measured before: a pregnant woman with
+/// Z34.90 got the Tdap risk series due from her birth date.
+const _icd = 'http://hl7.org/fhir/sid/icd-10-cm';
+const _loinc = 'http://loinc.org';
+
+Map<String, dynamic> _condition(String id, String code, String onset) => {
+  'name': 'condition',
+  'resource': {
+    'resourceType': 'Condition',
+    'id': id,
+    'clinicalStatus': {
+      'coding': [
+        {
+          'system': 'http://terminology.hl7.org/CodeSystem/condition-clinical',
+          'code': 'active',
+        },
+      ],
+    },
+    'subject': {'reference': 'Patient/1'},
+    'code': {
+      'coding': [
+        {'system': _icd, 'code': code},
+      ],
+    },
+    'onsetDateTime': onset,
+  },
+};
+
+Map<String, dynamic> _dueDate(String code, String due, String recorded) => {
+  'name': 'observation',
+  'resource': {
+    'resourceType': 'Observation',
+    'id': 'edd-$code',
+    'status': 'final',
+    'subject': {'reference': 'Patient/1'},
+    'code': {
+      'coding': [
+        {'system': _loinc, 'code': code},
+      ],
+    },
+    'effectiveDateTime': recorded,
+    'valueDateTime': due,
+  },
+};
+
+ForecastResult _forecast(
+  List<Map<String, dynamic>> resources, {
+  String assessed = '2026-10-15',
+}) => evaluateForForecast(
+  Parameters.fromJson(<String, dynamic>{
+    'resourceType': 'Parameters',
+    'parameter': [
+      {'name': 'assessmentDate', 'valueDate': assessed},
+      {
+        'name': 'patient',
+        'resource': {
+          'resourceType': 'Patient',
+          'id': '1',
+          'birthDate': '2000-01-01',
+          'gender': 'female',
+        },
+      },
+      ...resources,
+    ],
+  }),
+);
+
+/// The series in [disease] that counts from observation 170.
+VaxSeries _pregnancySeries(ForecastResult r, String disease) => r
+    .agMap[disease]!
+    .groups
+    .values
+    .expand((g) => g.series)
+    .firstWhere(
+      (s) =>
+          s.series.seriesDose?.first.preferableInterval?.any(
+            (i) => i.fromRelevantObs?.code == '170',
+          ) ??
+          false,
+    );
+
+String? _d(VaxDate? d) => d?.toString().substring(0, 10).replaceAll('/', '-');
+
+void main() {
+  test('no gestational age: Tdap and RSV indicated, timing unknown', () {
+    final r = _forecast([_condition('p', 'Z34.90', '2026-10-10')]);
+    for (final disease in ['Pertussis', 'RSV']) {
+      final s = _pregnancySeries(r, disease);
+      expect(
+        s.forecastReason,
+        ForecastReason.pregnancyTimingUnknown,
+        reason: disease,
+      );
+      expect(s.candidateEarliestDate, isNull, reason: disease);
+      expect(s.adjustedPastDueDate, isNull, reason: disease);
+    }
+  });
+
+  test('Z3A.30 dates week 0; RSV runs day 14 through day 42 (1a)', () {
+    // Recorded 2026-10-10 at 30 completed weeks: week 0 2026-03-14 at the
+    // latest. OpenEvidence's example: "RSV runs from day 14 through day 42
+    // after the record."
+    final r = _forecast([_condition('p', 'Z3A.30', '2026-10-10')]);
+    final tdap = _pregnancySeries(r, 'Pertussis');
+    expect(_d(tdap.candidateEarliestDate), '2026-09-19'); // week 0 + 27 weeks
+    final rsv = _pregnancySeries(r, 'RSV');
+    expect(_d(rsv.candidateEarliestDate), '2026-10-24');
+    expect(_d(rsv.adjustedPastDueDate), '2026-11-21');
+  });
+
+  test('third trimester: Tdap due now, RSV timing unknown (1c)', () {
+    final r = _forecast([_condition('p', 'O09.893', '2026-10-10')]);
+    final tdap = _pregnancySeries(r, 'Pertussis');
+    expect(_d(tdap.candidateEarliestDate), '2026-10-03');
+    final rsv = _pregnancySeries(r, 'RSV');
+    expect(rsv.forecastReason, ForecastReason.pregnancyTimingUnknown);
+    expect(
+      r.patient.observations.pregnancyDating?.confirmGestationalAge,
+      isTrue,
+    );
+  });
+
+  test('second trimester: Tdap due no later than 91 days after (1c)', () {
+    final r = _forecast([_condition('p', 'O09.892', '2026-10-10')]);
+    final tdap = _pregnancySeries(r, 'Pertussis');
+    expect(_d(tdap.candidateEarliestDate), '2027-01-09');
+  });
+
+  test('a due date dates week 0 exactly (1d)', () {
+    // Due 2026-12-01: week 0 = 280 days earlier, 2026-02-24.
+    final r = _forecast([
+      _condition('p', 'Z34.90', '2026-10-05'),
+      _dueDate('11778-8', '2026-12-01', '2026-10-05'),
+    ]);
+    final rsv = _pregnancySeries(r, 'RSV');
+    expect(_d(rsv.candidateEarliestDate), '2026-10-06');
+    expect(_d(rsv.adjustedPastDueDate), '2026-11-09');
+    expect(r.patient.observations.pregnancyDating?.datesDisagree, isFalse);
+  });
+
+  test('sources more than 7 days apart: the due date wins, flagged (1e)', () {
+    final r = _forecast([
+      _condition('p', 'Z3A.30', '2026-10-10'),
+      _dueDate('11778-8', '2026-12-01', '2026-10-05'),
+    ]);
+    final dating = r.patient.observations.pregnancyDating!;
+    expect(dating.datesDisagree, isTrue);
+    expect(_d(dating.tdapWeek0), '2026-02-24');
+  });
+
+  test('past 36 weeks 6 days the RSV window has closed (1b)', () {
+    // Z3A.38 on 2026-10-10: week 0 2026-01-17 at the latest.
+    final r = _forecast([_condition('p', 'Z3A.38', '2026-10-10')]);
+    final rsv = _pregnancySeries(r, 'RSV');
+    expect(rsv.seriesStatus, SeriesStatus.notRecommended);
+    expect(rsv.forecastReason, ForecastReason.pregnancyWindowClosed);
+  });
+
+  test('a window that ends before the RSV season starts is closed (1)', () {
+    // Z3A.34 on 2026-08-10: the window ends 2026-08-24; CDC's maternal
+    // season starts 2026-09-01.
+    final r = _forecast([
+      _condition('p', 'Z3A.34', '2026-08-10'),
+    ], assessed: '2026-08-15');
+    final rsv = _pregnancySeries(r, 'RSV');
+    expect(rsv.forecastReason, ForecastReason.pregnancyWindowClosed);
+  });
+}

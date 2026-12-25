@@ -30,6 +30,8 @@ Description: "Why the engine forecast what it did. The ImmDS ForecastReason code
 * #cannot-finish-before-maximum-age "Patient is unable to finish the series prior to the maximum age" "No ImmDS concept."
 * #below-minimum-age-to-start "Patient has not reached the minimum age to start" "No ImmDS concept."
 * #shared-clinical-decision-making "Recommended by shared clinical decision-making" "ACIP recommends this series by shared clinical decision-making rather than routinely, so it is not a care gap. Read from CDC's own marking in the series name, and for HPV from the 27-45 year band CDC states in its guidance. No CDSi or ImmDS concept; ICE calls it CLINICAL_PATIENT_DISCRETION."
+* #pregnancy-timing-unknown "Indicated in pregnancy; timing unknown" "The patient is pregnant and the series counts from the onset of pregnancy (CDSi observation 170), but nothing in the chart dates the pregnancy. Indicated, not due; no dates are forecast. Enter a due date or gestational age."
+* #pregnancy-window-closed "Pregnancy window closed" "The maternal RSV vaccine window, 32 weeks 0 days through 36 weeks 6 days of gestation, has passed. Plan RSV monoclonal antibody for the infant."
 
 ValueSet: CicadaForecastReasonVS
 Id: forecast-reason-vs
