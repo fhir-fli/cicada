@@ -1065,7 +1065,11 @@ ForecastResult evaluateForForecast(
         for (final series in group.series) {
           series
             ..allPatientDoses = patient.pastDoses
-            ..observations = patient.observations
+            // Observation 170 dated for this disease's series when the chart
+            // dates the pregnancy (OpenEvidence 2026-12-24, [pregnancyDating]).
+            ..observations = patient.observations.forDisease(
+              series.targetDisease,
+            )
             ..seriesGroupKey = key
             ..seriesGroupCompletion = seriesGroupCompletion
             ..seriesGroupCompletionDate = seriesGroupCompletionDate;

@@ -70,8 +70,12 @@ enum EvalReason {
 
   static EvalReason? fromJson(String? json) => fromString(json);
 
+  /// immunization-subpotent-reason codes. R4 4.0.1 and R4B 4.3.0 name a
+  /// partial dose "partial" (CodeSystem-immunization-subpotent-reason.json,
+  /// read 2026-12-24); HL7 Terminology 7.5.0 renames it "partialdose".
   static EvalReason? fromCode(String? code) {
     switch (code) {
+      case 'partial':
       case 'partialdose':
         return EvalReason.partialDose;
       case 'coldchainbreak':

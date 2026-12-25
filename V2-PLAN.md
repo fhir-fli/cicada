@@ -160,7 +160,12 @@ OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/c
 1d. The forecaster's part (cicada engine): undated pregnancy held up to 42 weeks with a prompt,
    Tdap and maternal RSV "indicated, timing unknown", recalled doses counted only for influenza,
    COVID-19, PPSV23 and adult polio, partial doses not counted except rotavirus and LAIV, same-day partial
-   doses combined only under OpenEvidence's five tests.
+   doses combined only under OpenEvidence's five tests. Built 2026-12-24 (engine-oe-ruling
+   branch): pregnancy to 42 weeks 6 days with end codes measured from week 0; observation 170
+   dated from due dates, gestational age, Z3A and trimester codes (utils/pregnancy_dating.dart);
+   recalled doses (utils/recalled_dose.dart); partial doses (utils/partial_dose.dart); clinician
+   notes as outcome issues (clinical-check codes). Tests: pregnancy_dating_test,
+   recalled_dose_test, partial_dose_test.
 2. Outbound ACK, RSP Z42, RSP Z33.
 3. Read CDC's WSDL; SOAP, the memory store, VXU and QBP handling; proofs 1 and 4.
 4. Proof 2 with AIRA's connector, then the AIRA request.

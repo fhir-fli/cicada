@@ -152,12 +152,13 @@ EvalReason? subpotentReason(Immunization immunization) {
       if (evalReason != null) {
         return evalReason;
       } else {
+        // A code this list does not know, with no display, is no reason.
         return EvalReason.fromJson(
           immunization
               .subpotentReason![subpotentIndex]
               .coding![codingIndex!]
-              .display!
-              .valueString,
+              .display
+              ?.valueString,
         );
       }
     } else {

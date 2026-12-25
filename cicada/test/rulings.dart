@@ -271,11 +271,19 @@ const rulings = <String, Ruling>{
     citation:
         'CDC-REPORT.md §5: the shipped RSV pregnancy series opens on the '
         "current season's start (2026-09-01 in data 4.66); the row expects "
-        'the 2023 season',
+        'the 2023 season. Since 2026-12-24 the maternal window (2023-10-11 '
+        'through 2023-11-14) has no day in that season, so the series is '
+        'not recommended, "window closed" (OpenEvidence 2026-12-24, '
+        'oe_answers/engine-pregnancy-dating-recall-2026-12-24.md 1b and '
+        '"RSV also needs its seasonal limit"), and the group aggregates to '
+        'aged out with no dates; before, it forecast a dose on 2026-09-01, '
+        'three years after the pregnancy',
     mismatches: [
-      '[RSV] earliest: expected=2023/10/11 actual=2026/09/01',
-      '[RSV] recommended: expected=2023/10/11 actual=2026/09/01',
-      '[RSV] pastDue: expected=2023/11/14 actual=2026/09/01',
+      '[RSV] status: expected=not complete actual=aged out',
+      '[RSV] doseNum: expected=1 actual=',
+      '[RSV] earliest: expected=2023/10/11 actual=',
+      '[RSV] recommended: expected=2023/10/11 actual=',
+      '[RSV] pastDue: expected=2023/11/14 actual=',
     ],
   ),
   '2025-UC-0010': Ruling(

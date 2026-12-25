@@ -138,22 +138,22 @@ void main() {
   group('pregnancyPeriods', () {
     test('Z3A.10 counts the 32 weeks left to 42', () {
       final p = pregnancyPeriods([_rec('Z3A.10', onset: '2025-01-01')], []);
-      expect(_end(p.single), '2025-08-13');
+      expect(_end(p.single), '2025-08-19');
     });
 
     test('a code with no weeks counts 42 weeks', () {
       final p = pregnancyPeriods([_rec('Z34.90', onset: '2025-01-01')], []);
-      expect(_end(p.single), '2025-10-22');
+      expect(_end(p.single), '2025-10-28');
     });
 
     test('second trimester counts 28 weeks', () {
       final p = pregnancyPeriods([_rec('O26.892', onset: '2025-01-01')], []);
-      expect(_end(p.single), '2025-07-16');
+      expect(_end(p.single), '2025-07-22');
     });
 
     test('Z3A.49, past 42 weeks, counts a 2-week grace', () {
       final p = pregnancyPeriods([_rec('Z3A.49', onset: '2025-01-01')], []);
-      expect(_end(p.single), '2025-01-15');
+      expect(_end(p.single), '2025-01-21');
     });
 
     test('ectopic without intrauterine pregnancy counts 6 weeks', () {
@@ -163,7 +163,7 @@ void main() {
 
     test('ectopic with intrauterine pregnancy counts as continuing', () {
       final p = pregnancyPeriods([_rec('O00.111', onset: '2025-01-01')], []);
-      expect(_end(p.single), '2025-10-22');
+      expect(_end(p.single), '2025-10-28');
     });
 
     test('spontaneous abortion counts 6 weeks', () {
@@ -176,7 +176,7 @@ void main() {
         _rec('Z3A.10', recorded: '2025-01-01'),
       ], []);
       expect(p.single.start, isNull);
-      expect(_end(p.single), '2025-08-13');
+      expect(_end(p.single), '2025-08-19');
     });
 
     test('an undated record keeps its open period', () {
@@ -192,12 +192,62 @@ void main() {
       expect(_end(p.single), '2025-06-01');
     });
 
+    test('a delivery code the same day as Z3A.30 ends it that day', () {
+      // OpenEvidence 2026-12-24 (1f): an end code counts when it falls 4 or
+      // more weeks after week 0; Z3A.30 puts week 0 30 weeks earlier.
+      final p = pregnancyPeriods(
+        [_rec('Z3A.30', onset: '2025-06-01')],
+        [VaxDate(2025, 6, 1)],
+      );
+      expect(_end(p.single), '2025-06-01');
+    });
+
+    test('an end code under 4 weeks after week 0 ends nothing', () {
+      // Z3A.08 recorded 2025-03-01 puts week 0 at 2025-01-04 at the latest;
+      // an end code on 2025-01-20 is under 4 weeks after it (1f), so it
+      // belongs to no pregnancy this record dates.
+      final p = pregnancyPeriods(
+        [_rec('Z3A.08', onset: '2025-03-01')],
+        [VaxDate(2025, 1, 20)],
+      );
+      expect(_end(p.single), '2025-10-31');
+    });
+
+    test('a code with no gestational age ends at a later delivery', () {
+      // Z34.90 sets no week 0; a delivery 19 days later ends it then. Measured
+      // from the record's own date it ended nothing and ran to 2027-05-28.
+      final p = pregnancyPeriods(
+        [_rec('Z34.90', onset: '2026-08-01')],
+        [VaxDate(2026, 8, 20)],
+      );
+      expect(_end(p.single), '2026-08-20');
+    });
+
+    test('a code with no gestational age ignores an earlier delivery', () {
+      final p = pregnancyPeriods(
+        [_rec('Z34.90', onset: '2026-08-01')],
+        [VaxDate(2026, 7, 20)],
+      );
+      expect(_end(p.single), '2027-05-28');
+    });
+
+    test('an end code recorded before a late dating record ends it', () {
+      // Z3A.30 recorded 2025-06-01 puts week 0 at 2024-11-03; a delivery
+      // dated 2025-05-25 is well over 4 weeks after week 0 (1f: "due dates
+      // entered late").
+      final p = pregnancyPeriods(
+        [_rec('Z3A.30', onset: '2025-06-01')],
+        [VaxDate(2025, 5, 25)],
+      );
+      expect(_end(p.single), '2025-05-25');
+    });
+
     test('an earlier delivery code ends nothing', () {
       final p = pregnancyPeriods(
         [_rec('Z3A.10', onset: '2025-01-01')],
         [VaxDate(2024, 6, 1)],
       );
-      expect(_end(p.single), '2025-08-13');
+      expect(_end(p.single), '2025-08-19');
     });
 
     test('records of one pregnancy share the earliest ceiling', () {
@@ -207,7 +257,7 @@ void main() {
         _rec('Z3A.10', onset: '2025-01-01'),
         _rec('O26.892', onset: '2025-03-12'),
       ], []);
-      expect(p.map(_end), ['2025-08-13', '2025-08-13']);
+      expect(p.map(_end), ['2025-08-19', '2025-08-19']);
     });
 
     test('Z3A.36 (6 weeks left) is grouped like any continuing code', () {
@@ -215,17 +265,17 @@ void main() {
         _rec('Z3A.30', onset: '2025-06-01'),
         _rec('Z3A.36', onset: '2025-07-01'),
       ], []);
-      expect(p.map(_end), ['2025-08-12', '2025-08-12']);
+      expect(p.map(_end), ['2025-08-18', '2025-08-18']);
     });
 
     test('prolonged pregnancy (O48.1) counts a 2-week grace', () {
       final p = pregnancyPeriods([_rec('O48.1', onset: '2025-01-01')], []);
-      expect(_end(p.single), '2025-01-15');
+      expect(_end(p.single), '2025-01-21');
     });
 
     test('false labor at or after 37 weeks (O47.1) counts 5 weeks', () {
       final p = pregnancyPeriods([_rec('O47.1', onset: '2025-01-01')], []);
-      expect(_end(p.single), '2025-02-05');
+      expect(_end(p.single), '2025-02-11');
     });
 
     test('a group is measured from its first record, not chained', () {
@@ -234,7 +284,7 @@ void main() {
         _rec('Z34.90', onset: '2025-02-05'),
         _rec('Z34.90', onset: '2025-03-12'),
       ], []);
-      expect(p.map(_end), ['2025-10-22', '2025-10-22', '2025-12-31']);
+      expect(p.map(_end), ['2025-10-28', '2025-10-28', '2026-01-06']);
     });
 
     test('a short code is not ended by its own date', () {
@@ -250,7 +300,7 @@ void main() {
         _rec('Z3A.10', onset: '2025-01-01'),
         _rec('Z3A.10', onset: '2026-01-01'),
       ], []);
-      expect(p.map(_end), ['2025-08-13', '2026-08-13']);
+      expect(p.map(_end), ['2025-08-19', '2026-08-19']);
     });
   });
 

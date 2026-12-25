@@ -205,6 +205,7 @@ OperationOutcome? _implausibleDoseOutcome(ForecastResult result) {
     ..._sameDayIssues(result),
     ..._afterAssessmentIssues(result),
     ..._allergyToVerifyIssues(result),
+    ..._clinicalNoteIssues(result),
   ];
   if (bad.isEmpty && issues.isEmpty) return null;
 
@@ -343,6 +344,62 @@ List<SupportingResource> _allergiesToVerify(
 ///
 /// Severity `information` with code `informational`, as the published R4
 /// example operationoutcome-example-allok.json pairs them.
+/// The engine's notes for the clinician ([VaxPatient.clinicalNotes]): doses
+/// not counted, pregnancy dating, partial doses to review. Each is a warning
+/// with a code in the cicada clinical-check code system and the sentence in
+/// details.text, as the allergy-to-verify issues are; `expression` names the
+/// record when there is one.
+///
+/// The Tdap and RSV pregnancy notes are shown only while the series that
+/// counts from observation 170 still owes a dose: after a dose, or once RSV
+/// is not recommended (an earlier maternal dose, 1f "one-time dose"), the
+/// reminder says nothing a clinician can act on.
+List<OperationOutcomeIssue> _clinicalNoteIssues(ForecastResult result) => [
+  for (final note in result.patient.clinicalNotes)
+    if (switch (note.code) {
+      'tdap-in-pregnancy' => _pregnancySeriesOwes(result, 'Pertussis'),
+      'confirm-gestational-age' => _pregnancySeriesOwes(result, 'RSV'),
+      _ => true,
+    })
+      OperationOutcomeIssue(
+        severity: IssueSeverity.warning,
+        code: IssueType.informational,
+        details: CodeableConcept(
+          coding: <Coding>[
+            Coding(
+              system: '$_cicadaCs/clinical-check'.toFhirUri,
+              code: note.code.toFhirCode,
+            ),
+          ],
+          text: note.text.toFhirString,
+        ),
+        expression:
+            note.reference == null
+                ? null
+                : <FhirString>[note.reference!.toFhirString],
+      ),
+];
+
+/// Whether a [disease] series that counts from observation 170 still owes
+/// a dose.
+bool _pregnancySeriesOwes(ForecastResult result, String disease) =>
+    result.agMap[disease]?.groups.values
+        .expand((g) => g.series)
+        .any(
+          (s) =>
+              s.shouldRecieveAnotherDose &&
+              (s.series.seriesDose
+                      ?.elementAtOrNull(s.targetDose)
+                      ?.preferableInterval
+                      ?.any(
+                        (i) =>
+                            i.fromRelevantObs?.code ==
+                            onsetOfPregnancyObservation,
+                      ) ??
+                  false),
+        ) ??
+    false;
+
 List<OperationOutcomeIssue> _afterAssessmentIssues(ForecastResult result) {
   final assessment = result.patient.assessmentDate;
   return result.patient.dosesAfterAssessment
@@ -1425,6 +1482,16 @@ CodeableConcept _mapForecastReason(ForecastReason reason) {
     ),
     ForecastReason.sharedClinicalDecisionMaking => (
       'shared-clinical-decision-making',
+      null,
+      null,
+    ),
+    ForecastReason.pregnancyTimingUnknown => (
+      'pregnancy-timing-unknown',
+      null,
+      null,
+    ),
+    ForecastReason.pregnancyWindowClosed => (
+      'pregnancy-window-closed',
       null,
       null,
     ),

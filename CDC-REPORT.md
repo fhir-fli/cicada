@@ -1,4 +1,4 @@
-# Nine defects to report to CDC — CDSi 4.66-508
+# Ten defects to report to CDC — CDSi 4.66-508
 
 Found on 4.65-508. All nine were checked again on 2026-11-28 against 4.66-508
 (published 2026-10-09), in its Excel and its XML, and all nine are still there.
@@ -341,6 +341,35 @@ built from these coded values (19 "filter code is inactive" warnings), then
 checked over every SNOMED coded value by
 `cicada_generator/tool/check_inactive_snomed.py`, whose per-code results are
 `cicada_generator/results/inactive_snomed.tsv`.
+
+---
+
+## 10. Tdap in pregnancy falls past due a week before ACIP's window closes
+
+Added 2026-12-24, after the first nine were sent.
+
+**Series:** `Pertussis risk 1-dose series` (Tdap in pregnancy), dose 1, interval
+from observation 170 (Onset of pregnancy): minimum and earliest recommended
+**27 weeks**, latest recommended **36 weeks**.
+
+FORECASTDT-3 makes the past due date the latest recommended interval date minus
+one day, so this series' past due date is **35 weeks 6 days**. ACIP gives Tdap
+at 27–36 weeks' gestation (MMWR 2020;69(3):77-83), and a range written that way
+runs through 36 weeks 6 days (OpenEvidence 2026-12-24, which judged the 36-week
+value "about a week short" and worth reporting to CDC).
+
+The maternal RSV series in the same release reads its range the other way:
+ACIP's 32–36 weeks is coded as earliest recommended **32 weeks** and latest
+recommended **37 weeks**, so its past due date is **36 weeks 6 days**, the last
+day of its window. Tdap's past due date is a week before the last day of its
+own.
+
+**Fix:** latest recommended interval **37 weeks** for the Tdap pregnancy dose,
+matching RSV.
+
+Cicada keeps CDC's 36 weeks in its forecast and adds a note beside it: "Tdap:
+recommended through 36 weeks 6 days of pregnancy; may still be given until
+delivery."
 
 ---
 

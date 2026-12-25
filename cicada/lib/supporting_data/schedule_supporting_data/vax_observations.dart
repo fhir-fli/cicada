@@ -2,7 +2,7 @@ import 'package:cicada/cicada.dart';
 import 'package:fhir_r4/fhir_r4.dart';
 
 class VaxObservations {
-  VaxObservations({this.observation});
+  VaxObservations({this.observation, this.pregnancyDating});
 
   factory VaxObservations.fromJson(Map<String, dynamic> json) {
     return VaxObservations(
@@ -15,11 +15,42 @@ class VaxObservations {
 
   final List<VaxObservation>? observation;
 
+  /// The current pregnancy's dating from chart codes, when the patient is
+  /// pregnant on the assessment date and no observation 170 was sent
+  /// ([pregnancyDating]).
+  final PregnancyDating? pregnancyDating;
+
   VaxObservations copyWith({
     List<VaxObservation>? observation,
+    PregnancyDating? pregnancyDating,
   }) {
     return VaxObservations(
       observation: observation ?? this.observation,
+      pregnancyDating: pregnancyDating ?? this.pregnancyDating,
+    );
+  }
+
+  /// The observations [targetDisease]'s series read: with observation 170,
+  /// Onset of pregnancy, dated from the chart when none was sent
+  /// ([PregnancyDating.week0For]; OpenEvidence 2026-12-24, 1a-1c). Without a
+  /// week 0 for that disease, observation 170 is absent and the series'
+  /// interval from it is unknown (CALCDTINT-9 has no date to read).
+  VaxObservations forDisease(String targetDisease) {
+    final dating = pregnancyDating;
+    if (dating == null) return this;
+    final week0 = dating.week0For(targetDisease);
+    if (week0 == null) return this;
+    final template =
+        activeScheduleData.observations?.observation
+            ?.where((o) => o.observationCode == onsetOfPregnancyObservation)
+            .firstOrNull;
+    if (template == null) return this;
+    return VaxObservations(
+      observation: [
+        ...?observation,
+        template.copyWith(period: Period(start: week0.toFhirDateTime())),
+      ],
+      pregnancyDating: dating,
     );
   }
 
