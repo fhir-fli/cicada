@@ -359,9 +359,11 @@ void main() {
     });
 
     test('each history dose is its ORC, RXA, RXR as received, then OBX', () {
+      // RXA-21 (action code A) is cleared: "Clear RXA-21 on the others"
+      // (OpenEvidence 2026-12-25, v2-reply-2026-12-25.md, 9).
       final i = s.indexOf(history[1].orc);
       expect(i, greaterThan(4));
-      expect(s[i + 1], history[1].rxa);
+      expect(s[i + 1], history[1].rxa.substring(0, history[1].rxa.length - 2));
       expect(s[i + 2], history[1].rxr);
       expect(s[i + 3].startsWith('OBX|'), isTrue);
     });
@@ -450,6 +452,37 @@ void main() {
       for (final l in nm) {
         expect(_f(l, 6), 'NA^^HL70353', reason: l);
       }
+    });
+
+    test('reason codes use the 3-character local names (OpenEvidence '
+        '2026-12-25, 6)', () {
+      final systems =
+          obx
+              .where((l) => _f(l, 3).startsWith('30982-3'))
+              .map((l) => _f(l, 5).split('^').last)
+              .toSet();
+      expect(systems, isNotEmpty);
+      expect(systems.difference({'99IMD', '99CIC'}), isEmpty);
+    });
+
+    test('the DTaP group, answered by three series, still gets its next '
+        'dose number (OpenEvidence 2026-12-25, 11)', () {
+      // The engine sends this group with no series and "Recurring" in its
+      // doses-remaining extension; its three series are at dose 2 of 11.
+      final forecast = s.sublist(s.indexOf('ORC|RE||9999'));
+      final sub = _f(
+        forecast.firstWhere(
+          (l) => _f(l, 3).startsWith('30956-7') && _f(l, 5).startsWith('107^'),
+        ),
+        4,
+      );
+      expect(
+        forecast
+            .where((l) => _f(l, 4) == sub && _f(l, 3).startsWith('30973-2'))
+            .map((l) => _f(l, 5))
+            .toList(),
+        ['2'],
+      );
     });
 
     test('59782-3 is left out: CDSi counts boosters (Appendix B)', () {
@@ -595,13 +628,21 @@ void main() {
       final notes = s
           .sublist(i, j)
           .where((l) => _f(l, 3).startsWith('30982-3'));
-      expect(notes.map((l) => _f(l, 5)), contains('Dose note.'));
+      // CE, the note's code, the sentence, 99CIC (OpenEvidence 2026-12-25, 7).
+      expect(notes.map((l) => _f(l, 2)).toSet(), {'CE'});
+      expect(
+        notes.map((l) => _f(l, 5)),
+        contains('recalled-dose-not-counted^Dose note.^99CIC'),
+      );
     });
 
     test('a pregnancy-dating note goes with the RSV recommendation', () {
       final j = s.indexOf('ORC|RE||9999');
       final notes = s.sublist(j).where((l) => _f(l, 3).startsWith('30982-3'));
-      expect(notes.map((l) => _f(l, 5)), contains('Confirm gestational age.'));
+      expect(
+        notes.map((l) => _f(l, 5)),
+        contains('confirm-gestational-age^Confirm gestational age.^99CIC'),
+      );
     });
 
     test('a note about neither goes in the one ERR, as information', () {
@@ -629,7 +670,10 @@ void main() {
         ]);
         expect(_f(set.first, 5), startsWith('03^'));
         // A line break would end the segment; it becomes a space.
-        expect(_f(set.last, 5), 'Recalled MMR not counted.');
+        expect(
+          _f(set.last, 5),
+          'recalled-dose-not-counted^Recalled MMR not counted.^99CIC',
+        );
         expect(s.where((l) => l.startsWith('not counted')), isEmpty);
       },
     );
@@ -700,7 +744,428 @@ void main() {
       expect(mine.where((l) => _f(l, 3).startsWith('30956-7')), isNotEmpty);
       expect(mine.where((l) => _f(l, 3).startsWith('59779-9')), isNotEmpty);
     });
+    test('it is marked not valid (OpenEvidence 2026-12-25, 8)', () {
+      final i = s.indexOf('ORC|RE||9^A');
+      final mine = s.sublist(i, s.indexOf('ORC|RE||9999'));
+      expect(
+        mine
+            .where((l) => _f(l, 3).startsWith('59781-5'))
+            .map((l) => _f(l, 5))
+            .toList(),
+        ['N'],
+      );
+    });
   });
+
+  group('OpenEvidence 2026-12-25 ruling (v2-reply-2026-12-25.md)', () {
+    const thoStatus =
+        'http://terminology.hl7.org/CodeSystem/immunization-evaluation-dose-status';
+    Map<String, dynamic> eval(
+      String dose,
+      String antigen,
+      String status, {
+      String? series,
+      int? doseNumber,
+      int? seriesDoses,
+      bool extraneous = false,
+      List<(String, String)> reasons = const [],
+    }) => {
+      'name': 'evaluation',
+      'resource': {
+        'resourceType': 'ImmunizationEvaluation',
+        'status': 'completed',
+        'patient': {'reference': 'Patient/1'},
+        'targetDisease': {'text': antigen},
+        'immunizationEvent': {'reference': 'Immunization/$dose'},
+        'doseStatus': {
+          'coding': [
+            {'system': thoStatus, 'code': status},
+            if (extraneous)
+              {
+                'system':
+                    'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/EvalStatus',
+                'code': 'extraneous',
+              },
+          ],
+        },
+        if (reasons.isNotEmpty)
+          'doseStatusReason': [
+            for (final (code, display) in reasons)
+              {
+                'coding': [
+                  {
+                    'system':
+                        'http://hl7.org/fhir/us/immds/CodeSystem/StatusReason',
+                    'code': code,
+                    'display': display,
+                  },
+                ],
+              },
+          ],
+        if (series != null) 'series': series,
+        if (doseNumber != null) 'doseNumberPositiveInt': doseNumber,
+        if (seriesDoses != null) 'seriesDosesPositiveInt': seriesDoses,
+      },
+    };
+    Map<String, dynamic> rec(
+      String cvx, {
+      String? series,
+      String? doseNumber,
+      bool recurringExt = false,
+      List<String> detailSeries = const [],
+    }) => {
+      'targetDisease': {'text': 'x'},
+      'vaccineCode': [
+        {
+          'coding': [
+            {'system': 'http://hl7.org/fhir/sid/cvx', 'code': cvx},
+          ],
+        },
+      ],
+      'forecastStatus': {'text': 'Not Complete'},
+      if (series != null) 'series': series,
+      if (doseNumber != null) 'doseNumberString': doseNumber,
+      'extension': [
+        if (recurringExt)
+          {
+            'url':
+                'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/doses-remaining-ext',
+            'valueString': 'Recurring',
+          },
+        // The engine's per-series detail (immds_response.dart
+        // _seriesDetailExt), one per contributing series, as it writes them
+        // for a DTaP forecast.
+        for (final name in detailSeries)
+          {
+            'url':
+                'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/series-detail-ext',
+            'extension': [
+              {'url': 'seriesName', 'valueString': name},
+            ],
+          },
+      ],
+    };
+    const dtapSeries = [
+      'Diphtheria standard series',
+      'Pertussis standard series',
+      'Tetanus standard series',
+    ];
+    final response = Parameters.fromJson({
+      'resourceType': 'Parameters',
+      'parameter': [
+        // d1: the antigens disagree, given out of CDSi's order.
+        eval('d1', 'Tetanus', 'valid', series: 'Tetanus standard series'),
+        eval(
+          'd1',
+          'Pertussis',
+          'notvalid',
+          series: 'Pertussis standard series',
+          reasons: [('tooyoung', 'Too Young')],
+        ),
+        eval('d1', 'Diphtheria', 'valid', series: 'Diphtheria standard series'),
+        // d2: same answer, different number of doses.
+        eval('d2', 'Diphtheria', 'valid', doseNumber: 1, seriesDoses: 5),
+        eval('d2', 'Tetanus', 'valid', doseNumber: 1, seriesDoses: 6),
+        // d3: extraneous.
+        eval('d3', 'HepB', 'notvalid', doseNumber: 4, extraneous: true),
+        // d4: deleted by the VXU.
+        eval('d4', 'HepB', 'valid', doseNumber: 1),
+        {
+          'name': 'outcome',
+          'resource': {
+            'resourceType': 'OperationOutcome',
+            'issue': [
+              {
+                'severity': 'warning',
+                'code': 'informational',
+                'details': {'text': 'Deleted dose note.'},
+                'expression': ['Immunization/d4'],
+              },
+            ],
+          },
+        },
+        {
+          'name': 'recommendation',
+          'resource': {
+            'resourceType': 'ImmunizationRecommendation',
+            'patient': {'reference': 'Patient/1'},
+            'date': '2026-10-10',
+            'recommendation': [
+              rec('09', series: 'Tetanus standard series', doseNumber: '11'),
+              rec('88', series: 'Influenza standard series', doseNumber: '1'),
+              rec('213', doseNumber: '3', recurringExt: true),
+              rec('141', series: 'Influenza standard series', doseNumber: '2'),
+              rec('115', doseNumber: '12', detailSeries: dtapSeries),
+              rec('107', doseNumber: '1', detailSeries: dtapSeries),
+            ],
+          },
+        },
+      ],
+    });
+    final s = _segs(
+      buildRspZ42(
+        qbp,
+        pid: 'PID|1||1^^^A^MR||Doe^Jane||19900101|F',
+        history: const [
+          HistoryDose(
+            immunizationId: 'd1',
+            orc: 'ORC|RE||1^A',
+            rxa: 'RXA|0|1|20261001||20^DTaP^CVX|0.5|mL^^UCUM',
+          ),
+          HistoryDose(
+            immunizationId: 'd2',
+            orc: 'ORC|RE||2^A',
+            rxa: 'RXA|0|1|20261002||09^Td^CVX|0.5|mL^^UCUM',
+          ),
+          HistoryDose(
+            immunizationId: 'd3',
+            orc: 'ORC|RE||3^A',
+            rxa: 'RXA|0|1|20261003||08^Hep B^CVX|0.5|mL^^UCUM',
+          ),
+          HistoryDose(
+            immunizationId: 'd4',
+            orc: 'ORC|RE||4^A',
+            rxa: 'RXA|0|1|20261004||08^Hep B^CVX|0.5|mL^^UCUM|||||||||||||CP|D',
+          ),
+        ],
+        response: response,
+        assessmentDate: DateTime(2026, 10, 10),
+        sender: _sender,
+        now: _now,
+        controlId: 'c',
+        warning: processingIdProblem(
+          V2Inbound.parse(_qbp.replaceFirst('|793543|P|', '|793543||')),
+        ),
+      ),
+    );
+    List<String> block(String orc) {
+      final i = s.indexOf(orc);
+      final j = s.indexWhere((l) => l.startsWith('ORC|'), i + 1);
+      return s.sublist(i, j < 0 ? s.length : j);
+    }
+
+    List<String> obx(List<String> lines, String loinc) =>
+        lines
+            .where((l) => l.startsWith('OBX|') && _f(l, 3).startsWith(loinc))
+            .toList();
+
+    test(
+      "2: split antigens come in CDSi's order, each named in its reason",
+      () {
+        final d1 = block('ORC|RE||1^A');
+        expect(obx(d1, '59780-7').map((l) => _f(l, 5)).toList(), [
+          '^Diphtheria standard series',
+          '^Pertussis standard series',
+          '^Tetanus standard series',
+        ]);
+        expect(obx(d1, '30982-3').map((l) => _f(l, 5)).toList(), [
+          'tooyoung^Pertussis: Too Young^99IMD',
+        ]);
+      },
+    );
+
+    test('2: a different number of doses does not split a group', () {
+      final d2 = block('ORC|RE||2^A');
+      expect(obx(d2, '59781-5'), hasLength(1));
+      expect(obx(d2, '59780-7'), isEmpty);
+    });
+
+    test('4: an extraneous dose is N, says do not repeat, has no number', () {
+      final d3 = block('ORC|RE||3^A');
+      expect(obx(d3, '59781-5').map((l) => _f(l, 5)).toList(), ['N']);
+      expect(obx(d3, '30982-3').map((l) => _f(l, 5)).toList(), [
+        'extraneous^Extra dose, not needed; do not repeat^99CIC',
+      ]);
+      expect(obx(d3, '30973-2'), isEmpty);
+    });
+
+    test('9: a dose the VXU deleted (RXA-21 D) is not echoed', () {
+      expect(s.indexOf('ORC|RE||4^A'), -1);
+      // Its note goes with it, not into ERR.
+      expect(s.where((l) => l.contains('Deleted dose note')), isEmpty);
+      expect(s.where((l) => l.startsWith('RXA|') && l.endsWith('|D')), isEmpty);
+    });
+
+    test('11: no next-dose number at or past a recurring dose', () {
+      final forecast = block('ORC|RE||9999');
+      final numbered =
+          obx(
+            forecast,
+            '30973-2',
+          ).map((l) => '${_f(l, 4)}=${_f(l, 5)}').toList();
+      // Sub-ID 1: Tetanus dose 11, the recurring booster. 2: influenza dose 1,
+      // before its recurring dose 2. 3: no series named; "Recurring" in the
+      // doses-remaining extension says only that the series ends in a
+      // recurring dose, so the number is sent. 4: influenza dose 2. 5: the
+      // DTaP group's three series at dose 12. 6: the same at dose 1.
+      expect(numbered, ['2=1', '3=3', '6=1']);
+    });
+
+    test('12: Z42 (MSA AA) refuses an error ERR (Table 0008)', () {
+      expect(
+        () => buildRspZ42(
+          qbp,
+          pid: 'PID|1',
+          history: const [],
+          response: const Parameters(),
+          assessmentDate: DateTime(2026, 10, 10),
+          sender: _sender,
+          now: _now,
+          controlId: 'c',
+          warning: processingIdProblem(
+            V2Inbound.parse(_qbp.replaceFirst('|793543|P|', '|793543|X|')),
+          ),
+        ),
+        throwsArgumentError,
+      );
+    });
+
+    test('12: a missing MSH-11 is reported in the one ERR as 101', () {
+      final err = s.where((l) => l.startsWith('ERR|')).toList();
+      expect(err, hasLength(1));
+      expect(s.indexOf(err.single), 2);
+      expect(_f(err.single, 2), 'MSH^1^11');
+      expect(_f(err.single, 3), '101^Required field missing^HL70357');
+      expect(_f(err.single, 4), 'W');
+    });
+  });
+
+  group('processing ID (OpenEvidence 2026-12-25, 12)', () {
+    V2Inbound withId(String id) =>
+        V2Inbound.parse(_qbp.replaceFirst('|793543|P|', '|793543|$id|'));
+    String replyId(V2Inbound m) => _f(
+      _segs(buildRspZ33(m, sender: _sender, now: _now, controlId: 'c')).first,
+      11,
+    );
+
+    test('D, P and T are echoed with no problem (Table 0103)', () {
+      for (final id in ['D', 'P', 'T']) {
+        expect(processingIdProblem(withId(id)), isNull);
+        expect(replyId(withId(id)), id);
+      }
+    });
+    test('missing: P, with 101 at MSH-11 as a warning', () {
+      final e = processingIdProblem(withId(''))!;
+      expect(replyId(withId('')), 'P');
+      expect(e.hl7Code, 101);
+      expect(e.severity, ErrSeverity.warning);
+      expect(e.location, ['MSH', '1', '11']);
+    });
+    test('not in Table 0103: P, not the received value, with 202', () {
+      final e = processingIdProblem(withId('X'))!;
+      expect(replyId(withId('X')), 'P');
+      expect(e.hl7Code, 202);
+      expect(e.severity, ErrSeverity.error);
+    });
+  });
+
+  group(
+    'allergy note with the vaccines it affects (OpenEvidence 2026-12-25, 7)',
+    () {
+      // A tobramycin allergy (RxNorm 10627) with anaphylaxis is "verify" for
+      // 106 gentamicin and 107 neomycin (OpenEvidence 2026-12-13: a named
+      // non-vaccine aminoglycoside with anaphylaxis). Each observation's note
+      // goes only to the groups it contraindicates.
+      final response = forecastFromParameters(
+        Parameters.fromJson({
+          'resourceType': 'Parameters',
+          'parameter': [
+            {'name': 'assessmentDate', 'valueDate': '2026-10-15'},
+            {
+              'name': 'patient',
+              'resource': {
+                'resourceType': 'Patient',
+                'id': 'p1',
+                'birthDate': '2024-10-01',
+              },
+            },
+            {
+              'name': 'allergy',
+              'resource': {
+                'resourceType': 'AllergyIntolerance',
+                'id': 'tob',
+                'patient': {'reference': 'Patient/p1'},
+                'code': {
+                  'coding': [
+                    {
+                      'system': 'http://www.nlm.nih.gov/research/umls/rxnorm',
+                      'code': '10627',
+                    },
+                  ],
+                },
+                'reaction': [
+                  {
+                    'manifestation': [
+                      {
+                        'coding': [
+                          {
+                            'system': 'http://snomed.info/sct',
+                            'code': '39579001',
+                          },
+                        ],
+                      },
+                    ],
+                    'severity': 'severe',
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+      );
+      final s = _segs(
+        buildRspZ42(
+          qbp,
+          pid: 'PID|1||1^^^A^MR||Doe^Jane||20241001|F',
+          history: const [],
+          response: response,
+          assessmentDate: DateTime(2026, 10, 15),
+          sender: _sender,
+          now: _now,
+          controlId: 'c',
+        ),
+      );
+
+      final obx = s.where((l) => l.startsWith('OBX|')).toList();
+      List<String> notesOf(String groupCvx) {
+        final sub = _f(
+          obx.firstWhere(
+            (l) =>
+                _f(l, 3).startsWith('30956-7') &&
+                _f(l, 5).startsWith('$groupCvx^'),
+          ),
+          4,
+        );
+        return obx
+            .where(
+              (l) =>
+                  _f(l, 4) == sub &&
+                  _f(l, 3).startsWith('30982-3') &&
+                  _f(l, 5).startsWith('allergy-to-verify^'),
+            )
+            .map((l) => _f(l, 5))
+            .toList();
+      }
+
+      test('MMR carries the neomycin note only', () {
+        final notes = notesOf('03');
+        expect(notes, hasLength(1));
+        expect(notes.single, contains('observation 107'));
+        expect(notes.single, endsWith('^99CIC'));
+      });
+      test('influenza carries the gentamicin note only', () {
+        final notes = notesOf('88');
+        expect(notes, hasLength(1));
+        expect(notes.single, contains('observation 106'));
+      });
+      test('neither note is in ERR', () {
+        expect(
+          s.where((l) => l.startsWith('ERR|') && l.contains('tob')),
+          isEmpty,
+        );
+      });
+    },
+  );
 
   group('text', () {
     test('values are escaped with HL7 sequences', () {

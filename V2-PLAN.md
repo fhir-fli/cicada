@@ -176,6 +176,40 @@ OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/c
    ST), the rest in the one ERR as information. Tests: test/outbound_test.dart, from the
    guide's tables, conformance statements and Appendix B examples (where an example disagrees
    with a field definition, the definition). The thirteen choices the guide leaves local, or
-   where its examples and tables disagree, went to OpenEvidence as OE-V2-REPLY-QUESTION.txt.
+   where its examples and tables disagree, went to OpenEvidence; its ruling of 2026-12-25 is
+   `cicada_generator/lib/crosswalk/oe_answers/v2-reply-2026-12-25.md`, applied the same day
+   (Grey "yes"):
+   - Notes are OBX 30982-3 CE (note code, sentence, 99CIC) in the dose's or the
+     recommendation's set; an allergy-to-verify note goes with each recommendation that lists
+     the record and whose antigens have the note's CDSi observation as a contraindication (the
+     engine now gives the issue the observation code and a FHIRPath to the record). ERR keeps only what has no set,
+     and a message problem (MSH-11) takes it first.
+   - A dose dated before birth: 59781-5 N with its note. Recalled-from-memory, refused and
+     not-given doses: no 59781-5. A dose deleted by the VXU (RXA-21 D) is not echoed; RXA-21 is
+     cleared on the others.
+   - Extraneous: N, reason "Extra dose, not needed; do not repeat", no 30973-2.
+   - Split groups: the number of doses is not compared; antigens in CDSi's order, each named in
+     its reasons.
+   - The next dose number is left out when every series answering the recommendation (its
+     `series`, or the engine's series-detail extensions) is at or past its recurring dose; with
+     no series named it is sent. A Z42 refuses an error-severity ERR (MSA is AA).
+   - MSH-11 missing: reply P and ERR 101 (W) at MSH-11; not D, P or T: reply P and 202 (E)
+     (`processingIdProblem`).
+   - Tdap note: 27 weeks 0 days through 36 weeks 6 days, as early as possible; RSV note: 32
+     weeks 0 days through 36 weeks 6 days, September through January.
+   Not taken (Grey 2026-12-25): leaving out the group's next dose number when its antigens
+   differ (CDSi's FORECASTDN-2 number is sent, the one the FHIR reply carries); leaving out the
+   validity of a dose dated after the assessment date (the engine evaluates and counts it);
+   trimming Not Recommended sets (0 of 48 forecasts for a 4-month-old, a 40-year-old and a
+   70-year-old were Not Recommended; the engine sets it only for a closed season, a closed
+   pregnancy window, the dose history or an age below the series' start). OpenEvidence's CE.2
+   limit of 199 characters is not the guide's: Table 4-2 gives CE.2 1..999.
+
+   Local coding systems (HL7 Table 0396 "99zzz"):
+
+   | Name | Meaning | Code list |
+   |---|---|---|
+   | 99IMD | HL7 US ImmDS dose status reasons | http://hl7.org/fhir/us/immds/CodeSystem/StatusReason (hl7.fhir.us.immds 1.0.0) |
+   | 99CIC | The forecaster's own codes | http://fhirfli.dev/fhir/ig/cicada/CodeSystem: forecast reasons, clinical-check and data-integrity notes, EvalStatus extraneous (cicada_ig) |
 3. Read CDC's WSDL; SOAP, the memory store, VXU and QBP handling; proofs 1 and 4.
 4. Proof 2 with AIRA's connector, then the AIRA request.

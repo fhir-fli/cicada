@@ -398,6 +398,48 @@ void main() {
       expect(json, isNot(contains('allergy-to-verify')));
     });
 
+    test('the allergy-to-verify issue names the record in expression', () {
+      // OpenEvidence 2026-12-25 (v2-reply-2026-12-25.md, 7): the note goes
+      // with every recommendation the allergy affects, so a reader must be
+      // able to match the issue to supportingPatientInformation.
+      final result = evaluateForForecast(request(neomycin()));
+      final issues = <OperationOutcomeIssue>[
+        for (final p in buildImmdsResponse(result).parameter ?? [])
+          if (p.resource is OperationOutcome)
+            ...(p.resource! as OperationOutcome).issue,
+      ];
+      final verify = issues.where(
+        (i) =>
+            i.details?.coding?.first.code?.valueString == 'allergy-to-verify',
+      );
+      expect(verify, isNotEmpty);
+      // R4 issue.expression is "A simple subset of FHIRPath".
+      expect(
+        verify.every(
+          (i) =>
+              i.expression?.map((e) => e.valueString).toList().toString() ==
+              "[Parameters.parameter.resource.ofType(AllergyIntolerance)"
+                  ".where(id='neo')]",
+        ),
+        isTrue,
+      );
+      // And the observation it may meet: 107, neomycin.
+      expect(
+        verify.every(
+          (i) =>
+              i.details?.coding?.any(
+                (c) =>
+                    (c.system?.valueString ?? '').endsWith(
+                      '/cdsi-observation-codes',
+                    ) &&
+                    c.code?.valueString == '107',
+              ) ??
+              false,
+        ),
+        isTrue,
+      );
+    });
+
     test('an unqualified neomycin allergy is not reported when another '
         'record already meets 107', () {
       final params = request(neomycin(anaphylaxis: true)).toJson();
