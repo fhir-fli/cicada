@@ -111,7 +111,7 @@ from fhirant.
     included).
 - The engine is not changed.
 
-OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/crosswalk/oe_answers/v2-condition-codes-2026-12-22.md`. OpenEvidence ruled on the pregnancy-date conflict (R4), the 10 open mapping choices and the 75 HL7 narrative options 2026-12-24: `cicada_generator/lib/crosswalk/oe_answers/v2-mapping-2026-12-24.md`, with a follow-up the same day (`v2-followup-2026-12-24.md`). The converter's part is applied (1c); the forecaster's part (undated pregnancy, recalled doses, partial-dose exceptions, same-day partial doses) is step 1d.
+OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/crosswalk/oe_answers/v2-condition-codes-2026-12-22.md`. OpenEvidence ruled on the pregnancy-date conflict (R4), the 10 open mapping choices and the 75 HL7 narrative options 2026-12-24: `cicada_generator/lib/crosswalk/oe_answers/v2-mapping-2026-12-24.md`, with a follow-up the same day (`v2-followup-2026-12-24.md`). A second follow-up the same day ruled on dating a pregnancy for Tdap and RSV and on recalled live doses (`engine-pregnancy-dating-recall-2026-12-24.md`). The converter's part is applied (1c); the forecaster's part (undated pregnancy, recalled doses, partial-dose exceptions, same-day partial doses) is step 1d.
 
 ## How it is proved
 
