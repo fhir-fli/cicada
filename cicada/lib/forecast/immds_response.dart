@@ -5,8 +5,10 @@ import 'package:fhir_r4/fhir_r4.dart';
 ///
 /// Source: https://www2a.cdc.gov/vaccines/iis/iisstandards/vaccines.asp?rpt=vg
 /// These are the "CVX for Vaccine Group" codes used in HL7 messages to identify
-/// the vaccine group a forecast recommendation applies to.
-const _vaccineGroupCvx = <String, (String cvx, String display)>{
+/// the vaccine group a forecast recommendation applies to. Public because the
+/// HL7 version 2 reply (cicada_v2) names the vaccine group of each evaluated
+/// dose with the same code (OBX 30956-7).
+const vaccineGroupCvx = <String, (String cvx, String display)>{
   'Cholera': ('26', 'cholera, unspecified formulation'),
   'COVID-19': ('213', 'SARS-COV-2 (COVID-19) vaccine, unspecified'),
   'Dengue': ('330', 'Dengue Fever, unspecified'),
@@ -928,7 +930,7 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
     // reports anything else as "Wrong Display Name". CDC's short product name
     // ("PCV15") and the hand-written group name go in CodeableConcept.text.
     final vaccineCodeList = <CodeableConcept>[];
-    final groupCvx = _vaccineGroupCvx[vgf.vaccineGroupName];
+    final groupCvx = vaccineGroupCvx[vgf.vaccineGroupName];
     if (groupCvx != null) {
       vaccineCodeList.add(_cvxConcept(groupCvx.$1, groupCvx.$2));
     }
