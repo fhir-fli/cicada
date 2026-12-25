@@ -530,7 +530,7 @@ void main() {
           },
         },
       }, '107');
-      expect(t, contains('records no severity of severe'));
+      expect(t, contains('carries no coded severity of severe'));
       expect(t, isNot(contains('records no severe allergic reaction')));
     });
 
@@ -568,6 +568,86 @@ void main() {
         '188',
       );
       expect(t, contains('every reaction it lists is non-allergic'));
+    });
+
+    test('AGEP marked severe is named as such', () {
+      final t = warning(
+        allergy(
+          _allergy(_rx, '7299', reactions: ['702617007'], severity: 'severe'),
+        ),
+        '107',
+      );
+      expect(t, contains('acute generalized exanthematous pustulosis'));
+    });
+
+    test('a Condition with severity only as text says no coded severity', () {
+      final t = warning({
+        'name': 'condition',
+        'resource': {
+          'resourceType': 'Condition',
+          'id': 'c',
+          'subject': {'reference': 'Patient/p1'},
+          'code': {
+            'coding': [
+              {'system': _sct, 'code': '294468006'},
+            ],
+          },
+          'severity': {'text': 'Severe'},
+        },
+      }, '107');
+      expect(t, contains('no coded severity of severe (SNOMED CT 24484000)'));
+    });
+
+    test('two records with no id and one display give both reasons, in '
+        'either order', () {
+      Map<String, dynamic> noId(AllergyIntolerance a) {
+        final json =
+            a.toJson()
+              ..remove('id')
+              ..['code'] = {
+                ...(a.code!.toJson()),
+                'text': 'Neomycin',
+              };
+        return {'name': 'allergy', 'resource': json};
+      }
+
+      final plain = noId(_allergy(_rx, '7299'));
+      final sjs = noId(
+        _allergy(_rx, '7299', reactions: [_sjs], severity: 'severe'),
+      );
+      String both(List<Map<String, dynamic>> records) {
+        final params = Parameters.fromJson(<String, dynamic>{
+          'resourceType': 'Parameters',
+          'parameter': [
+            {'name': 'assessmentDate', 'valueDate': '2026-10-15'},
+            {
+              'name': 'patient',
+              'resource': {
+                'resourceType': 'Patient',
+                'id': 'p1',
+                'birthDate': '2024-10-01',
+              },
+            },
+            ...records,
+          ],
+        });
+        return [
+          for (final p
+              in buildImmdsResponse(evaluateForForecast(params)).parameter ??
+                  const <ParametersParameter>[])
+            if (p.resource is OperationOutcome)
+              for (final i in (p.resource! as OperationOutcome).issue)
+                if ((i.details?.text?.valueString ?? '').contains(
+                  'observation 107 ',
+                ))
+                  i.details!.text!.valueString!,
+        ].single;
+      }
+
+      final a = both([plain, sjs]);
+      expect(a, both([sjs, plain]));
+      expect(a, contains('records no severe allergic reaction'));
+      expect(a, contains('severe delayed reaction'));
     });
 
     test('no type and an unrecognised reaction', () {

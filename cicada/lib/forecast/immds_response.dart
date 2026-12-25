@@ -302,7 +302,7 @@ List<OperationOutcomeIssue> _allergyToVerifyIssues(ForecastResult result) {
             text:
                 '${source.reference ?? source.display} may meet CDSi '
                         'observation ${entry.key} "${titles[entry.key]}", but '
-                        '${_verifyReasonText(reasons[(entry.key, source)])}. '
+                        '${_verifyReasonsText(reasons[(entry.key, source)])}. '
                         'It was treated as not met. Check it before giving a '
                         'vaccine it would contraindicate.'
                     .toFhirString,
@@ -323,19 +323,35 @@ List<OperationOutcomeIssue> _allergyToVerifyIssues(ForecastResult result) {
 
 /// Why the record was left to verify, as the warning says it
 /// ([VerifyReason]; each path is OpenEvidence's, 2026-12-13, cicada/CLAUDE.md).
-/// Until 2026-12-25 every warning gave the first reason below, which was false
-/// for four of the six paths (a tobramycin allergy with anaphylaxis read
-/// "records no severe allergic reaction").
+/// Until 2026-12-25 every warning gave the first reason below: false for a
+/// severe delayed reaction marked severe and for another aminoglycoside with
+/// anaphylaxis ("records no severe allergic reaction"), and beside the point
+/// for three more paths.
+/// Several records with no id and the same display are one source; each of
+/// their reasons is given, in the enum's order, so the warning does not
+/// depend on the order the records arrived in.
+String _verifyReasonsText(Set<VerifyReason>? reasons) {
+  final sorted = [...?reasons]..sort((a, b) => a.index.compareTo(b.index));
+  if (sorted.isEmpty) return _verifyReasonText(null);
+  return sorted.map(_verifyReasonText).join('; or ');
+}
+
 String _verifyReasonText(VerifyReason? reason) => switch (reason) {
   VerifyReason.noSevereReaction =>
     'records no severe allergic reaction (anaphylaxis or an equivalent '
         'reaction, severity severe, or criticality high)',
+  // Only the SNOMED CT code 24484000 counts as severe (codedRecordDecision);
+  // a severity sent as text alone does not.
   VerifyReason.noSeverity =>
-    'its code is not a severe reaction and it records no severity of severe',
+    'its code is not a severe reaction and it carries no coded severity of '
+        'severe (SNOMED CT 24484000)',
+  // The set is allergy_rules.dart severeDelayedReactions (policy
+  // severe_delayed), each code with its SNOMED subtypes.
   VerifyReason.severeDelayedReaction =>
     'records a severe delayed reaction (Stevens-Johnson syndrome, toxic '
-        'epidermal necrolysis or DRESS), which neither meets nor rules out '
-        'this allergy',
+        'epidermal necrolysis, DRESS, acute generalized exanthematous '
+        'pustulosis or vasculitis), which neither meets nor rules out this '
+        'allergy',
   VerifyReason.otherAminoglycoside =>
     'records a severe reaction to an aminoglycoside no vaccine contains; a '
         'cross-reaction with this one is possible',

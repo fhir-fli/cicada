@@ -459,7 +459,7 @@ class PatientForAssessment extends _$PatientForAssessment {
     // severe reaction (OpenEvidence 2026-12-13): forecast as not met, and
     // reported so a clinician can check them.
     final observationsToVerify = <String, Set<SupportingResource>>{};
-    final verifyReasons = <(String, SupportingResource), VerifyReason>{};
+    final verifyReasons = <(String, SupportingResource), Set<VerifyReason>>{};
     final observations = <VaxObservation>[];
     final metAllergyCodes = <String>{};
     void apply(
@@ -488,10 +488,8 @@ class PatientForAssessment extends _$PatientForAssessment {
             (observationsToVerify[observationCode] ??= <SupportingResource>{})
                 .add(source);
             if (verdict.reason != null) {
-              verifyReasons.putIfAbsent(
-                (observationCode, source),
-                () => verdict.reason!,
-              );
+              (verifyReasons[(observationCode, source)] ??= <VerifyReason>{})
+                  .add(verdict.reason!);
             }
           }
         case AllergyAssertion.notMet:

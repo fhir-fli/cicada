@@ -45,7 +45,8 @@ class VaxPatient {
     required this.pastDoses,
     this.observationSources = const <String, Set<SupportingResource>>{},
     this.observationsToVerify = const <String, Set<SupportingResource>>{},
-    this.verifyReasons = const <(String, SupportingResource), VerifyReason>{},
+    this.verifyReasons =
+        const <(String, SupportingResource), Set<VerifyReason>>{},
     this.implausibleDoses = const <ImplausibleDose>[],
     this.dosesAfterAssessment = const <VaxDose>[],
     this.clinicalNotes = const <ClinicalNote>[],
@@ -63,7 +64,7 @@ class VaxPatient {
     List<VaxDose>? pastDoses,
     Map<String, Set<SupportingResource>>? observationSources,
     Map<String, Set<SupportingResource>>? observationsToVerify,
-    Map<(String, SupportingResource), VerifyReason>? verifyReasons,
+    Map<(String, SupportingResource), Set<VerifyReason>>? verifyReasons,
     List<ImplausibleDose>? implausibleDoses,
     List<VaxDose>? dosesAfterAssessment,
     List<ClinicalNote>? clinicalNotes,
@@ -110,8 +111,9 @@ class VaxPatient {
   final Map<String, Set<SupportingResource>> observationsToVerify;
 
   /// Why each (observation code, record) in [observationsToVerify] was left
-  /// to verify ([VerifyReason]), for the warning's wording.
-  final Map<(String, SupportingResource), VerifyReason> verifyReasons;
+  /// to verify ([VerifyReason]), for the warning's wording. A set: records
+  /// with no id and the same display are one record here.
+  final Map<(String, SupportingResource), Set<VerifyReason>> verifyReasons;
 
   /// Doses excluded from evaluation because their dates are impossible.
   final List<ImplausibleDose> implausibleDoses;
