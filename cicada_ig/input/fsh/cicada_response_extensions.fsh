@@ -31,7 +31,7 @@ Description: "Why the engine forecast what it did. The ImmDS ForecastReason code
 * #below-minimum-age-to-start "Patient has not reached the minimum age to start" "No ImmDS concept."
 * #shared-clinical-decision-making "Recommended by shared clinical decision-making" "ACIP recommends this series by shared clinical decision-making rather than routinely, so it is not a care gap. Read from CDC's own marking in the series name, and for HPV from the 27-45 year band CDC states in its guidance. No CDSi or ImmDS concept; ICE calls it CLINICAL_PATIENT_DISCRETION."
 * #pregnancy-timing-unknown "Indicated in pregnancy; timing unknown" "The patient is pregnant and the series counts from the onset of pregnancy (CDSi observation 170), but nothing in the chart dates the pregnancy. Indicated, not due; no dates are forecast. Enter a due date or gestational age."
-* #pregnancy-window-closed "Pregnancy window closed" "The maternal RSV vaccine window, 32 weeks 0 days through 36 weeks 6 days of gestation, has passed. Plan RSV monoclonal antibody for the infant."
+* #pregnancy-window-closed "Window closed; plan infant RSV antibody" "The maternal RSV vaccine window, 32 weeks 0 days through 36 weeks 6 days of gestation, has passed or falls wholly outside CDC's maternal RSV season. Never shown as overdue (OpenEvidence 2026-12-24). Plan RSV monoclonal antibody for the infant."
 
 ValueSet: CicadaForecastReasonVS
 Id: forecast-reason-vs
@@ -110,6 +110,8 @@ Description: "Records a clinician should check, reported as warnings in the outc
 * #recalled-live-dose "Recalled live dose near a live vaccine" "A live vaccine reported from memory within 28 days, or a documented live dose that followed one by under 28 days. Not used for spacing; verify before giving a live vaccine."
 * #confirm-gestational-age "Confirm gestational age" "The pregnancy is dated only by a trimester code, or its dating sources disagree by more than 7 days. Confirm gestational age before giving RSV vaccine."
 * #pregnancy-timing-unknown "Pregnancy timing unknown" "Pregnant, with no due date or gestational age in the record: Tdap and RSV vaccine are indicated, timing unknown."
+* #tdap-in-pregnancy "Tdap in pregnancy" "Tdap is recommended through 36 weeks 6 days of gestation and may still be given until delivery (OpenEvidence 2026-12-24)."
+* #partial-doses-combined "Two partial doses combined" "Two partially administered doses of one product, manufacturer and route on one day, each below and together at least the full volume; counted as one dose (OpenEvidence 2026-12-24)."
 * #partial-doses-to-review "Two partial doses to review" "Two partially administered doses on one day that do not meet every test for combining into one dose; neither is counted."
 
 ValueSet: ClinicalCheckVS

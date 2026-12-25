@@ -103,7 +103,7 @@ enum ForecastReason {
         return ForecastReason.sharedClinicalDecisionMaking;
       case 'Indicated in pregnancy; timing unknown':
         return ForecastReason.pregnancyTimingUnknown;
-      case 'Pregnancy window closed':
+      case 'Window closed; plan infant RSV antibody':
         return ForecastReason.pregnancyWindowClosed;
       default:
         return null;
@@ -140,7 +140,7 @@ enum ForecastReason {
       case pregnancyTimingUnknown:
         return 'Indicated in pregnancy; timing unknown';
       case pregnancyWindowClosed:
-        return 'Pregnancy window closed';
+        return 'Window closed; plan infant RSV antibody';
     }
   }
 

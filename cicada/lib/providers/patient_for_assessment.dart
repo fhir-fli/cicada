@@ -281,6 +281,9 @@ class PatientForAssessment extends _$PatientForAssessment {
     // evaluation" (OpenEvidence 2026-12-24, [recalledDoseCounts]).
     final ageYears = _ageInYears(effectiveDob, effectiveAssessment);
     final recalledOut = <(VaxDate, String?)>[];
+    // Partial doses (RXA-20 PA): rotavirus and LAIV count; two on one day
+    // may combine (OpenEvidence 2026-12-24, [combinePartialDoses]).
+    final partials = <(Immunization, VaxDose)>[];
     for (final immunization in immunizations) {
       final dose = VaxDose.fromImmunization(
         immunization,
@@ -309,6 +312,15 @@ class PatientForAssessment extends _$PatientForAssessment {
           ),
         );
       }
+      if (isPartialDose(immunization)) {
+        if (partialDoseCounts(dose.cvx)) {
+          dose
+            ..evalStatus = null
+            ..evalReason = null;
+        } else {
+          partials.add((immunization, dose));
+        }
+      }
       if (birthdate != null && dose.dateGiven < birthdate!) {
         implausibleDoses.add((
           dose: dose,
@@ -319,6 +331,20 @@ class PatientForAssessment extends _$PatientForAssessment {
           dosesAfterAssessment.add(dose);
         }
         pastDoses.add(dose);
+      }
+    }
+    final combined = <String>{};
+    final droppedPartials = combinePartialDoses(
+      partials,
+      combined,
+      clinicalNotes,
+    );
+    pastDoses.removeWhere((d) => droppedPartials.contains(d.doseId));
+    for (final dose in pastDoses) {
+      if (combined.contains(dose.doseId)) {
+        dose
+          ..evalStatus = null
+          ..evalReason = null;
       }
     }
     // Correction 2 (OpenEvidence 2026-12-24, question 2): "If a documented
@@ -612,6 +638,16 @@ class PatientForAssessment extends _$PatientForAssessment {
         ...clinicalNotes,
         // OpenEvidence 2026-12-24 (engine-pregnancy-dating-recall-2026-12-24.md
         // 1c, 1e): "show 'confirm gestational age before giving'" beside RSV.
+        // OpenEvidence 2026-12-24 (1b): Tdap "recommended through 36w6d; may
+        // still be given until delivery".
+        if (dating != null)
+          (
+            code: 'tdap-in-pregnancy',
+            text:
+                'Tdap: recommended through 36 weeks 6 days of pregnancy; may '
+                'still be given until delivery.',
+            reference: null,
+          ),
         if (dating != null && dating.confirmGestationalAge)
           (
             code: 'confirm-gestational-age',
