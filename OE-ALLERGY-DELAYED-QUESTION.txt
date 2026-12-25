@@ -1,0 +1,11 @@
+Open questions: 2 (one paste, answer each by number)
+
+I run an immunization forecaster that implements CDC's Clinical Decision Support for Immunization (CDSi). It reads allergy records (FHIR AllergyIntolerance) against CDSi's vaccine-component contraindications, such as "Severe allergic reaction to neomycin" (a contraindication to MMR, varicella, IPV and others) and "Severe allergic reaction after previous dose of [vaccine]". Each record gets one of three verdicts: met (treated as the contraindication), not met (ignored), or verify (forecast as not met, with a warning asking a clinician to check the record before giving the vaccine).
+
+You ruled earlier: for the severe contraindications, a record is not met when every recorded reaction is delayed-type (contact dermatitis, injection-site reaction), immune-complex, dose toxicity, vasovagal or non-allergic, even if it is marked severe or high criticality. Stevens-Johnson syndrome, toxic epidermal necrolysis and DRESS go to verify instead.
+
+The forecaster also sends these two to verify, a choice made without a ruling:
+
+1. Acute generalized exanthematous pustulosis (AGEP, SNOMED CT 702617007 and its subtypes), for example "neomycin allergy, reaction AGEP, severity severe". AGEP is a severe cutaneous adverse reaction, like SJS, TEN and DRESS, but it is delayed-type. Should it go to verify, like SJS/TEN/DRESS, or be not met, like other delayed-type reactions?
+
+2. Vasculitis (SNOMED CT 31996006 and its subtypes), for example "neomycin allergy, reaction vasculitis". Drug-induced vasculitis is usually immune-complex mediated, which your ruling makes not met. Should it be not met, or verify? Does the answer change for specific subtypes (for example IgA vasculitis, or hypersensitivity vasculitis)?

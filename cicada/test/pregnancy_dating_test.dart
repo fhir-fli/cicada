@@ -185,7 +185,7 @@ void main() {
     expect(rsv.forecastReason, ForecastReason.pregnancyWindowClosed);
   });
 
-  test("an old Z3A.49 says nothing about this pregnancy (1c, 1f)", () {
+  test('an old Z3A.49 says nothing about this pregnancy (1c, 1f)', () {
     final r = _forecast([
       _condition('old', 'Z3A.49', '2024-06-01'),
       _condition('born', 'Z37.0', '2024-06-05'),

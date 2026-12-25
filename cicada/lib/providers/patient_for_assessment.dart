@@ -459,6 +459,7 @@ class PatientForAssessment extends _$PatientForAssessment {
     // severe reaction (OpenEvidence 2026-12-13): forecast as not met, and
     // reported so a clinician can check them.
     final observationsToVerify = <String, Set<SupportingResource>>{};
+    final verifyReasons = <(String, SupportingResource), Set<VerifyReason>>{};
     final observations = <VaxObservation>[];
     final metAllergyCodes = <String>{};
     void apply(
@@ -486,6 +487,10 @@ class PatientForAssessment extends _$PatientForAssessment {
           if (known) {
             (observationsToVerify[observationCode] ??= <SupportingResource>{})
                 .add(source);
+            if (verdict.reason != null) {
+              (verifyReasons[(observationCode, source)] ??= <VerifyReason>{})
+                  .add(verdict.reason!);
+            }
           }
         case AllergyAssertion.notMet:
           break;
@@ -556,6 +561,13 @@ class PatientForAssessment extends _$PatientForAssessment {
                       pair.code,
                       obs.observationCode ?? '',
                     ),
+            reason:
+                isDirectCdsiCode(pair.code)
+                    ? null
+                    : codedRecordDecision(
+                      pair.code,
+                      obs.observationCode ?? '',
+                    ).reason,
           ),
           pair.reference,
           pair.code,
@@ -652,6 +664,7 @@ class PatientForAssessment extends _$PatientForAssessment {
       pastDoses: pastDoses,
       observationSources: observationSources,
       observationsToVerify: observationsToVerify,
+      verifyReasons: verifyReasons,
       implausibleDoses: implausibleDoses,
       dosesAfterAssessment: dosesAfterAssessment,
       clinicalNotes: [
@@ -910,9 +923,9 @@ CodeableConcept? _observationConcept(Observation observation) {
 /// they arrive on an Observation, Procedure or medication record rather
 /// than as a Condition's onset.
 Period? _periodOf(dynamic value) => switch (value) {
-  FhirDateTime d => Period(start: d),
-  FhirInstant i => Period(start: FhirDateTime.tryParse(i.valueString)),
-  Period p => p,
+  final FhirDateTime d => Period(start: d),
+  final FhirInstant i => Period(start: FhirDateTime.tryParse(i.valueString)),
+  final Period p => p,
   _ => null,
 };
 

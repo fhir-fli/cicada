@@ -293,7 +293,10 @@ test cases send CDSi observation codes directly and never reach this path**;
   `cicada/lib/generated_files/allergy_rules.dart` by `tool/build_allergy_rules.py`; the
   verdict in `cicada/lib/utils/allergy_assertion.dart`. A verify record is forecast as not
   met, listed in the `outcome` parameter (clinical-check#allergy-to-verify) and on every
-  recommendation it would contraindicate (supportingPatientInformation). No UNII: no US Core
+  recommendation it would contraindicate (supportingPatientInformation). Each warning states its own
+  reason (`VerifyReason`, one per path above: no severe reaction, coded record with no
+  severity, SJS/TEN/DRESS, other aminoglycoside, typed allergy with only non-allergic
+  reactions, no type with an unclassed reaction); until 2026-12-25 all six printed the first. No UNII: no US Core
   binding of AllergyIntolerance.code includes it. A direct CDSi observation code is met as
   stated, and WHO mode's own observation numbers are untouched. CDC's test cases send CDC's
   own codes, not CDSi codes, so `test_case_generator.dart` gives a severe-tier case's

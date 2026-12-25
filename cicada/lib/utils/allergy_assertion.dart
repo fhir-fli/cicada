@@ -21,6 +21,53 @@ enum AllergyAssertion {
   notMet,
 }
 
+/// Why a record was left to verify ([AllergyAssertion.verify]): each path
+/// that leads there in OpenEvidence's 2026-12-13 answers (cicada/CLAUDE.md),
+/// so the warning a clinician reads gives the record's actual reason.
+enum VerifyReason {
+  /// A severe-tier observation, and the allergy record has no severe allergic
+  /// reaction, no reaction severity "severe" and no criticality "high".
+  noSevereReaction,
+
+  /// A severe-tier observation from a Condition or other coded record, whose
+  /// code is not a severe reaction and whose severity is not severe.
+  noSeverity,
+
+  /// Stevens-Johnson syndrome, toxic epidermal necrolysis or DRESS: "SJS/TEN/
+  /// DRESS go to verify", even when marked severe.
+  severeDelayedReaction,
+
+  /// A severe reaction to an aminoglycoside no vaccine contains (tobramycin,
+  /// amikacin, ...): "verify for neomycin and gentamicin".
+  otherAminoglycoside,
+
+  /// Typed allergy, but every recorded reaction is non-allergic: "type
+  /// allergy with only non-allergic manifestations is verify".
+  onlyNonAllergicReactions,
+
+  /// No type, and a reaction that is neither clearly allergic nor clearly
+  /// non-allergic (unrecognised, free text, or vomiting after egg).
+  unclassifiedReaction,
+}
+
+/// A verdict, with its reason when it is [AllergyAssertion.verify].
+typedef AllergyDecision = ({AllergyAssertion assertion, VerifyReason? reason});
+
+const AllergyDecision _met = (assertion: AllergyAssertion.met, reason: null);
+const AllergyDecision _notMet = (
+  assertion: AllergyAssertion.notMet,
+  reason: null,
+);
+AllergyDecision _verify(VerifyReason why) => (
+  assertion: AllergyAssertion.verify,
+  reason: why,
+);
+
+/// The stronger of two decisions ([strongerAssertion]); between two verify
+/// decisions, the first.
+AllergyDecision strongerDecision(AllergyDecision a, AllergyDecision b) =>
+    a.assertion.index <= b.assertion.index ? a : b;
+
 /// The stronger of two verdicts: met over verify over notMet.
 AllergyAssertion strongerAssertion(AllergyAssertion a, AllergyAssertion b) =>
     a.index <= b.index ? a : b;
@@ -107,26 +154,33 @@ AllergyAssertion allergyRecordAssertion(
   AllergyIntolerance allergy,
   String observationCode,
   List<CodeableConcept> recordCodes,
+) => allergyRecordDecision(allergy, observationCode, recordCodes).assertion;
+
+/// [allergyRecordAssertion], with the reason for a verify.
+AllergyDecision allergyRecordDecision(
+  AllergyIntolerance allergy,
+  String observationCode,
+  List<CodeableConcept> recordCodes,
 ) {
   final reactions = _Reactions(allergy);
   // A code that is itself anaphylaxis ("Anaphylaxis due to latex") is the
   // severe reaction.
   final codeSevere = recordCodes.any((c) => _anyIn(c, severeAloneReactions));
   if (severeAllergyObservations.contains(observationCode)) {
-    return _severeAssertion(reactions, codeSevere);
+    return _severeDecision(reactions, codeSevere);
   }
   if (!nonSevereAllergyObservations.contains(observationCode)) {
-    return AllergyAssertion.met;
+    return _met;
   }
-  if (codeSevere || reactions.severeAllergic) return AllergyAssertion.met;
+  if (codeSevere || reactions.severeAllergic) return _met;
   // Latex: ACIP says people with contact allergy to latex may receive vaccines
   // packaged with natural rubber. Alum: injection-site nodules are delayed
   // hypersensitivity, not a contraindication.
   if (observationCode == '104' && reactions.allIn(latexNotCountedReactions)) {
-    return AllergyAssertion.notMet;
+    return _notMet;
   }
   if (observationCode == '112' && reactions.allIn(alumNotCountedReactions)) {
-    return AllergyAssertion.notMet;
+    return _notMet;
   }
   // Vomiting after egg can be allergic; only non-specific complaints clear it.
   final nonAllergic =
@@ -137,32 +191,34 @@ AllergyAssertion allergyRecordAssertion(
     // or another symptom that can be allergic after egg: verify; any
     // allergic one, however mild: as type allergy, met; an unrecognised
     // or free-text one: verify.
-    if (reactions.allIn(nonAllergic)) return AllergyAssertion.notMet;
-    if (reactions.anyAllergic) return AllergyAssertion.met;
-    return AllergyAssertion.verify;
+    if (reactions.allIn(nonAllergic)) return _notMet;
+    if (reactions.anyAllergic) return _met;
+    return _verify(VerifyReason.unclassifiedReaction);
   }
   if (reactions.allIn(nonAllergic)) {
     // The recorder asserted allergy, and manifestation fields are often
     // incomplete, so an allergy-typed record goes to verification
     // (OpenEvidence 2026-12-13, second answer, section 4).
     return reactions.intolerance
-        ? AllergyAssertion.notMet
-        : AllergyAssertion.verify;
+        ? _notMet
+        : _verify(VerifyReason.onlyNonAllergicReactions);
   }
   // An intolerance with no recorded reaction counts: absent information is
   // not evidence of a non-allergic reaction.
-  return AllergyAssertion.met;
+  return _met;
 }
 
-AllergyAssertion _severeAssertion(_Reactions reactions, bool codeSevere) {
-  if (codeSevere || reactions.severeAllergic) return AllergyAssertion.met;
-  if (reactions.severeDelayed) return AllergyAssertion.verify;
-  if (reactions.allOverride) return AllergyAssertion.notMet;
+AllergyDecision _severeDecision(_Reactions reactions, bool codeSevere) {
+  if (codeSevere || reactions.severeAllergic) return _met;
+  if (reactions.severeDelayed) {
+    return _verify(VerifyReason.severeDelayedReaction);
+  }
+  if (reactions.allOverride) return _notMet;
   // Type intolerance neither qualifies nor disqualifies.
   if (reactions.anySevere || reactions.criticalityHigh) {
-    return AllergyAssertion.met;
+    return _met;
   }
-  return AllergyAssertion.verify;
+  return _verify(VerifyReason.noSevereReaction);
 }
 
 /// Verdicts from codes the map leaves out: an aminoglycoside class record
@@ -170,6 +226,15 @@ AllergyAssertion _severeAssertion(_Reactions reactions, bool codeSevere) {
 /// non-vaccine aminoglycoside (tobramycin, amikacin, ...) with a severe
 /// reaction flags 106 and 107 for verification (OpenEvidence 2026-12-13).
 Map<String, AllergyAssertion> aminoglycosideAssertions(
+  AllergyIntolerance allergy,
+  List<CodeableConcept> recordCodes,
+) => aminoglycosideDecisions(
+  allergy,
+  recordCodes,
+).map((k, v) => MapEntry(k, v.assertion));
+
+/// [aminoglycosideAssertions], with the reason for a verify.
+Map<String, AllergyDecision> aminoglycosideDecisions(
   AllergyIntolerance allergy,
   List<CodeableConcept> recordCodes,
 ) {
@@ -186,16 +251,16 @@ Map<String, AllergyAssertion> aminoglycosideAssertions(
   final severeReaction =
       codeSevere || reactions.severeAllergic || reactions.anySevere;
   if (!severeReaction ||
-      _severeAssertion(reactions, codeSevere) != AllergyAssertion.met) {
-    return const <String, AllergyAssertion>{};
+      _severeDecision(reactions, codeSevere).assertion !=
+          AllergyAssertion.met) {
+    return const <String, AllergyDecision>{};
   }
-  return <String, AllergyAssertion>{
+  return <String, AllergyDecision>{
     if (reaches(otherAminoglycosideCodes))
       for (final obs in otherAminoglycosideObservations)
-        obs: AllergyAssertion.verify,
+        obs: _verify(VerifyReason.otherAminoglycoside),
     if (reaches(aminoglycosideClassCodes))
-      for (final obs in aminoglycosideClassObservations)
-        obs: AllergyAssertion.met,
+      for (final obs in aminoglycosideClassObservations) obs: _met,
   };
 }
 
@@ -209,13 +274,20 @@ AllergyAssertion codedRecordAssertion(
   CodeableConcept? code,
   String observationCode, {
   CodeableConcept? severity,
+}) => codedRecordDecision(code, observationCode, severity: severity).assertion;
+
+/// [codedRecordAssertion], with the reason for a verify.
+AllergyDecision codedRecordDecision(
+  CodeableConcept? code,
+  String observationCode, {
+  CodeableConcept? severity,
 }) {
   if (!severeAllergyObservations.contains(observationCode)) {
-    return AllergyAssertion.met;
+    return _met;
   }
   if (_anyIn(code, severeAloneReactions) ||
       _snomedCodes(severity).contains(_severeSeverity)) {
-    return AllergyAssertion.met;
+    return _met;
   }
-  return AllergyAssertion.verify;
+  return _verify(VerifyReason.noSeverity);
 }
