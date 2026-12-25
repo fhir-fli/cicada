@@ -324,4 +324,40 @@ void main() {
   test('an earlier adult RSV vaccine that leaves RSV due keeps the note', () {
     expect(confirmNote(_forecast([rsvDose('307'), ...straddle()])), isTrue);
   });
+
+  test('no Tdap note after a Tdap dose in this pregnancy', () {
+    bool tdapNote(ForecastResult r) => buildImmdsResponse(
+      r,
+    ).toJson().toString().contains('tdap-in-pregnancy');
+    final dated = [_condition('p', 'Z3A.30', '2026-10-10')];
+    expect(tdapNote(_forecast(dated)), isTrue);
+    final tdap = {
+      'name': 'immunization',
+      'resource': {
+        'resourceType': 'Immunization',
+        'id': 'tdap',
+        'status': 'completed',
+        'patient': {'reference': 'Patient/1'},
+        'vaccineCode': {
+          'coding': [
+            {'system': 'http://hl7.org/fhir/sid/cvx', 'code': '115'},
+          ],
+        },
+        'occurrenceDateTime': '2026-09-20',
+      },
+    };
+    expect(tdapNote(_forecast([tdap, ...dated])), isFalse);
+  });
+
+  test('no RSV note once the window has closed', () {
+    // The straddling sources, assessed after both windows end.
+    final r = _forecast([
+      _condition('p', 'Z3A.28', '2026-10-10'),
+      _dueDate('11778-8', '2026-12-01', '2026-10-05'),
+    ], assessed: '2026-11-25');
+    expect(
+      buildImmdsResponse(r).toJson().toString(),
+      isNot(contains('confirm-gestational-age')),
+    );
+  });
 }
