@@ -104,11 +104,14 @@ from fhirant.
 - A hit builds the same FHIR Parameters cicada takes today, runs `forecastFromParameters`, and
   writes RSP Z42. A miss writes RSP Z33.
 - RSP Z42 follows Table 12-1 and Appendix B:
-  - Each past dose: ORC, RXA, then OBX 30956-7, 59779-9 (VXC16 ACIP), 30973-2, 59782-3 and
-    59781-5.
-  - Each forecast: ORC, RXA with CVX 998, then OBX 30956-7, 59779-9, 30973-2, 30981-5, 30980-7,
-    59778-1, 59777-3 and 59783-1 (the engine's LOINC codes, Immune and Contraindicated
-    included).
+  - Each past dose: its ORC, RXA and RXR as the VXU carried them, then OBX 30956-7, 59779-9
+    (VXC16 ACIP), 59780-7, 30973-2, 59782-3, 59781-5 and 30982-3, one set per vaccine group (per
+    antigen where a group's antigens disagree).
+  - The forecast: one ORC (ORC-3 9999, IZ-45) and one RXA with CVX 998, then one OBX set per
+    recommendation, grouped by OBX-4 (Appendix B, "Sending Multiple Recommendations"; changed
+    2026-12-25 from one ORC/RXA per recommendation): 30956-7, 59779-9, 59780-7, 30973-2,
+    30981-5, 30980-7, 59778-1, 59777-3, 59783-1 (LOINC LL940-8, all seven statuses) and
+    30982-3.
 - The engine is not changed.
 
 OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/crosswalk/oe_answers/v2-condition-codes-2026-12-22.md`. OpenEvidence ruled on the pregnancy-date conflict (R4), the 10 open mapping choices and the 75 HL7 narrative options 2026-12-24: `cicada_generator/lib/crosswalk/oe_answers/v2-mapping-2026-12-24.md`, with a follow-up the same day (`v2-followup-2026-12-24.md`). A second follow-up the same day ruled on dating a pregnancy for Tdap and RSV and on recalled live doses (`engine-pregnancy-dating-recall-2026-12-24.md`). The converter's part is applied (1c); the forecaster's part (undated pregnancy, recalled doses, partial-dose exceptions, same-day partial doses) is step 1d.
@@ -166,6 +169,13 @@ OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/c
    recalled doses (utils/recalled_dose.dart); partial doses (utils/partial_dose.dart); clinician
    notes as outcome issues (clinical-check codes). Tests: pregnancy_dating_test,
    recalled_dose_test, partial_dose_test.
-2. Outbound ACK, RSP Z42, RSP Z33.
+2. Outbound ACK, RSP Z42, RSP Z33. Built 2026-12-25 (cicada_v2/lib/src/outbound/): ACK Z23
+   (one ERR per error; ACK^V04^ACK or ACK^Q11^ACK), RSP Z33 (no match AA/NF, query error
+   AE/AE with ERR), RSP Z42 written from the forecaster's FHIR response. Clinician notes: a
+   dose's notes with that dose, pregnancy-dating notes with the Tdap and RSV sets (OBX 30982-3
+   ST), the rest in the one ERR as information. Tests: test/outbound_test.dart, from the
+   guide's tables, conformance statements and Appendix B examples (where an example disagrees
+   with a field definition, the definition). The twelve choices the guide leaves local, or
+   where its examples and tables disagree, went to OpenEvidence as OE-V2-REPLY-QUESTION.txt.
 3. Read CDC's WSDL; SOAP, the memory store, VXU and QBP handling; proofs 1 and 4.
 4. Proof 2 with AIRA's connector, then the AIRA request.
