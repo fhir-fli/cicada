@@ -57,7 +57,9 @@ void main() {
     // checked on that row below; its text may rightly appear elsewhere.
     // A map outside the VXU closure (PR1[Procedure]) is not generated; the
     // generator itself fails on an erratum matching no cell of any file.
-    for (final e in cellErrata.where((e) => e.row == null && e.from != '')) {
+    for (final e in cellErrata.where(
+      (e) => e.row == null && e.rowHas == null && e.from != '',
+    )) {
       if (cellsOf(e.file).isEmpty) continue;
       expect(cellsOf(e.file), isNot(contains(e.from)), reason: e.file);
       expect(
@@ -65,6 +67,23 @@ void main() {
         contains(e.to.isEmpty ? null : e.to),
         reason: '${e.file}: "${e.to}" not found',
       );
+    }
+  });
+
+  test('identifier errata changed the identifier of their own rows', () {
+    // An erratum on the identifier column (1), tied to the rows holding
+    // rowHas: every such row now has the corrected identifier.
+    final idErrata = cellErrata.where((e) => e.column == 1 && e.rowHas != null);
+    expect(idErrata, isNotEmpty);
+    for (final e in idErrata) {
+      final rows = [
+        for (final r in {...hl7SegmentMaps, ...hl7DatatypeMaps}[e.file]!.rows)
+          if (r.attribute == e.rowHas) r,
+      ];
+      expect(rows, isNotEmpty, reason: '${e.file} ${e.rowHas}');
+      for (final r in rows) {
+        expect(r.identifier, e.to, reason: '${e.file} ${e.rowHas}');
+      }
     }
   });
 

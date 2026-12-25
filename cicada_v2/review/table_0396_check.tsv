@@ -15,3 +15,6 @@ NPI	http://hl7.org/fhir/sid/us-npi	true	npi
 UCUM	http://unitsofmeasure.org	true	v3-ucum
 CDCREC	urn:oid:2.16.840.1.113883.6.238	true	CDCREC
 CDCPHINVS	https://phinvads.cdc.gov/vads/ViewCodeSystem.action?id=2.16.840.1.114222.4.5.274	true	CDCLocal
+NIP001	urn:oid:2.16.840.1.114222.4.5.293	true	PHIN VADS 2.16.840.1.114222.4.11.7450
+NIP002	urn:oid:2.16.840.1.114222.4.5.294	true	PHIN VADS 2.16.840.1.113883.3.2074.1.1.4
+cdcgs1vis	urn:oid:2.16.840.1.114222.4.5.307	true	PHIN VADS 2.16.840.1.114222.4.11.6041

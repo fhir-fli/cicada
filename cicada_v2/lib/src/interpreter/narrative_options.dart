@@ -50,6 +50,36 @@ enum NarrativeRule {
 
   /// Holds, and the US Core ethnicity extension is written (a local rule).
   usCoreEthnicity,
+
+  /// The converter reads SFT as the original source system
+  /// (V2ToFhir.sftIsOriginalSource, the default).
+  sftIsSource,
+
+  /// The converter reads SFT as software passing the record on.
+  sftIsNotSource,
+
+  /// The ORDER's RXA records a dose the sender gave: RXA-9 is not one of
+  /// NIP001's historical codes 01 to 08.
+  newlyAdministered,
+
+  /// PRT-10 starts with "(01)" (GS1 human readable form) or "+" (HIBCC).
+  udiCarrier,
+
+  /// PRT-10 is valued and is not [udiCarrier].
+  notUdiCarrier,
+
+  /// The assigning authority (HD) names an identifier system: a typed
+  /// universal ID, or a name the configuration or table 0396 maps to a URI.
+  authorityIsSystem,
+
+  /// The assigning authority is valued and is not [authorityIsSystem].
+  authorityIsOrganization,
+
+  /// TQ.3 is S, M, H, D, W or L followed by a whole number.
+  tq3Duration,
+
+  /// TQ.3 is valued and is not [tq3Duration].
+  tq3NotDuration,
 }
 
 /// One narrative condition and how it is decided.
@@ -98,8 +128,8 @@ const List<NarrativeOption> narrativeOptions = [
     'VXU_V04.SFT',
     'Provenance[1].entity.what(Device)',
     'If the software does represent not the original source system',
-    NarrativeRule.never,
-    'We cannot tell whether SFT is the original source; the SFT is read as the source system (the next option).',
+    NarrativeRule.sftIsNotSource,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N2: a per-sender setting; holds when the converter is told SFT is software passing the record on, and the entity role is then derivation.',
   ),
   NarrativeOption(
     'message',
@@ -107,8 +137,8 @@ const List<NarrativeOption> narrativeOptions = [
     'VXU_V04.SFT',
     'Provenance[1].entity.what(Device)',
     'If the software represents the original source system',
-    NarrativeRule.always,
-    'A VXU\'s SFT names the sending system\'s software.',
+    NarrativeRule.sftIsSource,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N3: the default, as a per-sender setting; a registry or interface engine may send its own software here.',
   ),
   NarrativeOption(
     'message',
@@ -126,7 +156,7 @@ const List<NarrativeOption> narrativeOptions = [
     'Encounter[1]',
     'Only if the system wants to know about the encounter related to the immunization event',
     NarrativeRule.always,
-    'Every resource the message carries is kept; the conversion is held in memory only.',
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N5: yes, when the Encounter\'s required status and class can be filled; an Encounter lacking either is not written.',
   ),
   NarrativeOption(
     'message',
@@ -134,8 +164,8 @@ const List<NarrativeOption> narrativeOptions = [
     'VXU_V04.ORDER.ORC',
     'ServiceRequest[1]',
     'Only if the system wants to know about the order that lead to the immunization event',
-    NarrativeRule.always,
-    'Every resource the message carries is kept; the conversion is held in memory only.',
+    NarrativeRule.newlyAdministered,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N6: yes for a dose the sender gave; no for a historical one (RXA-9 01 to 08), where a ServiceRequest would invent an order.',
   ),
   NarrativeOption(
     'message',
@@ -144,7 +174,7 @@ const List<NarrativeOption> narrativeOptions = [
     'Observation[2]',
     'Some observations about the immunization may map to elements within the Immuniation resource rather than an independent Observation resource. For example, funding source, patient eligibility and educational material are often sent as OBX segments but map to Immunization elements.  Specific guidance on how to map, e.g., the US CDC implementation guide on immunizations, will be provided separately at a future time TBD.',
     NarrativeRule.always,
-    'Advice only. Both OBX rows (one value, several values) carry it. The map promises guidance "at a future time TBD" and cicada adds no OBX-to-Immunization rule, so each OBX stays an Observation.',
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N7: keep each OBX as an Observation; which ones the forecaster trusts is decided where the forecast is requested.',
   ),
   NarrativeOption(
     'segment',
@@ -218,8 +248,8 @@ const List<NarrativeOption> narrativeOptions = [
     'NK1-37',
     'identifier[3].type.coding.code',
     'If in the US and various other jurisdictions',
-    NarrativeRule.always,
-    'cicada forecasts the United States schedule.',
+    NarrativeRule.never,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N15, N39: the Social Security number may be left out; a forecaster needs no SSN, so NK1-37 is not converted at all.',
   ),
   NarrativeOption(
     'segment',
@@ -395,7 +425,7 @@ const List<NarrativeOption> narrativeOptions = [
   NarrativeOption(
     'segment',
     'ORC[ServiceRequest]',
-    'ORC-4',
+    'ORC-4.2',
     'identifier[3].value',
     'If ORC-4 data type "EIP" is used',
     NarrativeRule.orc4IsEip,
@@ -404,7 +434,7 @@ const List<NarrativeOption> narrativeOptions = [
   NarrativeOption(
     'segment',
     'ORC[ServiceRequest]',
-    'ORC-4',
+    'ORC-4.2',
     'identifier[3].type.coding.code',
     'If ORC-4 data type "EIP" is used',
     NarrativeRule.orc4IsEip,
@@ -413,7 +443,7 @@ const List<NarrativeOption> narrativeOptions = [
   NarrativeOption(
     'segment',
     'ORC[ServiceRequest]',
-    'ORC-4',
+    'ORC-4.2',
     'identifier[3].type.coding.system',
     'If ORC-4 data type "EIP" is used',
     NarrativeRule.orc4IsEip,
@@ -434,8 +464,8 @@ const List<NarrativeOption> narrativeOptions = [
     'PID-19',
     'identifier[4].type.coding.code',
     'If in the US and various other jurisdictions',
-    NarrativeRule.always,
-    'cicada forecasts the United States schedule.',
+    NarrativeRule.never,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N15: the Social Security number may be left out; a forecaster needs no SSN, so PID-19 is not converted at all.',
   ),
   NarrativeOption(
     'segment',
@@ -479,8 +509,8 @@ const List<NarrativeOption> narrativeOptions = [
     'PRT-10',
     'udiCarrier[1]',
     'If it represents a HRF or AIDC',
-    NarrativeRule.never,
-    'Nothing in PRT-10 says whether it is a UDI carrier; the identifier row is used.',
+    NarrativeRule.udiCarrier,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N44: a UDI carrier when the text starts with "(01)" or "+".',
   ),
   NarrativeOption(
     'segment',
@@ -488,8 +518,8 @@ const List<NarrativeOption> narrativeOptions = [
     'PRT-10',
     'identifier',
     'If not an HRF or AIDC',
-    NarrativeRule.always,
-    'Nothing in PRT-10 says whether it is a UDI carrier; the identifier row is used.',
+    NarrativeRule.notUdiCarrier,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N44: any other PRT-10 text is a device identifier.',
   ),
   NarrativeOption(
     'segment',
@@ -578,8 +608,8 @@ const List<NarrativeOption> narrativeOptions = [
     'CX.4',
     'assigner(Organization)',
     'If not in http://hl7.org/implement/standards/fhir/identifier-registry.html then determine whether organization or system',
-    NarrativeRule.always,
-    'The registry is a web page with no computable list; the assigning authority is read as an organization.',
+    NarrativeRule.authorityIsOrganization,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N55, N56: a name alone is an organization; a typed universal ID or a configured name is the system (the next row).',
   ),
   NarrativeOption(
     'datatype',
@@ -587,8 +617,8 @@ const List<NarrativeOption> narrativeOptions = [
     'CX.4',
     'identifier.assigner(Organization)',
     'If not in http://hl7.org/implement/standards/fhir/identifier-registry.html then determine whether organization or system',
-    NarrativeRule.always,
-    'The registry is a web page with no computable list; the assigning authority is read as an organization.',
+    NarrativeRule.authorityIsOrganization,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N55, N56: a name alone is an organization; a typed universal ID or a configured name is the system.',
   ),
   NarrativeOption(
     'datatype',
@@ -657,28 +687,28 @@ const List<NarrativeOption> narrativeOptions = [
     'datatype',
     'TQ[ServiceRequest]',
     'TQ.3',
-    'occurenceTiming.repeat.boundsDuration.value',
+    'occurrenceTiming.repeat.boundsDuration.value',
     'If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.',
-    NarrativeRule.never,
-    'TQ.3 is not parsed; the row that keeps the text is used.',
+    NarrativeRule.tq3Duration,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N64-N66: parse S, M, H, D, W or L followed by a count (HL7 v2.5.1 2.A.1.76.3).',
   ),
   NarrativeOption(
     'datatype',
     'TQ[ServiceRequest]',
     'TQ.3',
-    'occurenceTiming.repeat.boundsDuration.unit',
+    'occurrenceTiming.repeat.boundsDuration.unit',
     'If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.',
-    NarrativeRule.never,
-    'TQ.3 is not parsed; the row that keeps the text is used.',
+    NarrativeRule.tq3Duration,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N64-N66: the unit as UCUM s, min, h, d, wk or mo.',
   ),
   NarrativeOption(
     'datatype',
     'TQ[ServiceRequest]',
     'TQ.3',
-    'occurenceTiming.repeat.boundsDuration.system',
+    'occurrenceTiming.repeat.boundsDuration.system',
     'If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.',
-    NarrativeRule.never,
-    'TQ.3 is not parsed; the row that keeps the text is used.',
+    NarrativeRule.tq3Duration,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N64-N66: UCUM.',
   ),
   NarrativeOption(
     'datatype',
@@ -686,8 +716,8 @@ const List<NarrativeOption> narrativeOptions = [
     'TQ.3',
     '',
     'If TQ.3 cannot be parsed/translated into the duration datatype',
-    NarrativeRule.always,
-    'TQ.3 is not parsed; the row that keeps the text is used.',
+    NarrativeRule.tq3NotDuration,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N67: keep the text when TQ.3 is not a duration. The row\'s target cell is a broken path (source_defects.tsv), so nothing is written and a note says so.',
   ),
   NarrativeOption(
     'datatype',
@@ -695,8 +725,8 @@ const List<NarrativeOption> narrativeOptions = [
     'XCN.9',
     'practitioner(Practitioner.identifier[1].assigner(Organization))',
     'If organization',
-    NarrativeRule.always,
-    'An assigning authority is read as an organization unless known to be a system.',
+    NarrativeRule.authorityIsOrganization,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N68-N73: a name alone is an organization.',
   ),
   NarrativeOption(
     'datatype',
@@ -704,8 +734,8 @@ const List<NarrativeOption> narrativeOptions = [
     'XCN.9',
     'practitioner(Practitioner.identifier[1].system)',
     'If system',
-    NarrativeRule.never,
-    'An assigning authority is read as an organization unless known to be a system.',
+    NarrativeRule.authorityIsSystem,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N68-N73: a typed universal ID (ISO, UUID, URI) or a name the configuration maps to a known system, such as NPI or SSN.',
   ),
   NarrativeOption(
     'datatype',
@@ -713,8 +743,8 @@ const List<NarrativeOption> narrativeOptions = [
     'XCN.9',
     'identifier[1].assigner(Organization)',
     'If organization',
-    NarrativeRule.always,
-    'An assigning authority is read as an organization unless known to be a system.',
+    NarrativeRule.authorityIsOrganization,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N68-N73: a name alone is an organization.',
   ),
   NarrativeOption(
     'datatype',
@@ -722,8 +752,8 @@ const List<NarrativeOption> narrativeOptions = [
     'XCN.9',
     'identifier[1].system',
     'If system',
-    NarrativeRule.never,
-    'An assigning authority is read as an organization unless known to be a system.',
+    NarrativeRule.authorityIsSystem,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N68-N73: a typed universal ID (ISO, UUID, URI) or a name the configuration maps to a known system, such as NPI or SSN.',
   ),
   NarrativeOption(
     'datatype',
@@ -731,8 +761,8 @@ const List<NarrativeOption> narrativeOptions = [
     'XON.6',
     'identifier[1].assigner(Organization)',
     'If organization',
-    NarrativeRule.always,
-    'An assigning authority is read as an organization unless known to be a system.',
+    NarrativeRule.authorityIsOrganization,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N68-N73: a name alone is an organization.',
   ),
   NarrativeOption(
     'datatype',
@@ -740,8 +770,8 @@ const List<NarrativeOption> narrativeOptions = [
     'XON.6',
     'identifier[1].system',
     'If system',
-    NarrativeRule.never,
-    'An assigning authority is read as an organization unless known to be a system.',
+    NarrativeRule.authorityIsSystem,
+    'OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N68-N73: a typed universal ID (ISO, UUID, URI) or a name the configuration maps to a known system.',
   ),
   NarrativeOption(
     'datatype',

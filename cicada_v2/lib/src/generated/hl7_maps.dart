@@ -6275,7 +6275,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
       ),
       FieldMapRow(
         sortOrder: '4',
-        identifier: 'ORC-4',
+        identifier: 'ORC-4.2',
         name: 'Placer Group Number',
         v2Type: 'EIP',
         v2Min: '0',
@@ -6291,7 +6291,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
       ),
       FieldMapRow(
         sortOrder: '4',
-        identifier: 'ORC-4',
+        identifier: 'ORC-4.2',
         name: 'Placer Group Number',
         v2Type: 'EIP',
         v2Min: '0',
@@ -6308,7 +6308,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
       ),
       FieldMapRow(
         sortOrder: '4',
-        identifier: 'ORC-4',
+        identifier: 'ORC-4.2',
         name: 'Placer Group Number',
         v2Type: 'EIP',
         v2Min: '0',
@@ -19062,7 +19062,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
           narrative:
               'If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.',
         ),
-        attribute: 'occurenceTiming.repeat.boundsDuration.value',
+        attribute: 'occurrenceTiming.repeat.boundsDuration.value',
         fhirType: 'decimal',
         fhirMin: '0',
         fhirMax: '1',
@@ -19080,7 +19080,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
           narrative:
               'If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.',
         ),
-        attribute: 'occurenceTiming.repeat.boundsDuration.unit',
+        attribute: 'occurrenceTiming.repeat.boundsDuration.unit',
         fhirType: 'string',
         fhirMin: '0',
         fhirMax: '1',
@@ -19098,7 +19098,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
           narrative:
               'If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.',
         ),
-        attribute: 'occurenceTiming.repeat.boundsDuration.system',
+        attribute: 'occurrenceTiming.repeat.boundsDuration.system',
         fhirMin: '0',
         fhirMax: '1',
         assignment: '"UCUM"',

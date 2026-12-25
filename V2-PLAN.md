@@ -111,7 +111,7 @@ from fhirant.
     included).
 - The engine is not changed.
 
-OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/crosswalk/oe_answers/v2-condition-codes-2026-12-22.md`. The pregnancy-date conflict (R4) and the HL7 narrative options are in OE-V2-MAPPING-QUESTION.txt (2026-12-24).
+OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/crosswalk/oe_answers/v2-condition-codes-2026-12-22.md`. OpenEvidence ruled on the pregnancy-date conflict (R4), the 10 open mapping choices and the 75 HL7 narrative options 2026-12-24: `cicada_generator/lib/crosswalk/oe_answers/v2-mapping-2026-12-24.md`, with a follow-up the same day (`v2-followup-2026-12-24.md`). The converter's part is applied (1c); the forecaster's part (undated pregnancy, recalled doses, partial-dose exceptions, same-day partial doses) is step 1d.
 
 ## How it is proved
 
@@ -147,8 +147,20 @@ OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/c
    review/source_defects.tsv; corrected ones in lib/src/maps/errata.dart. Narrative options:
    review/narrative_options.tsv (76 cells, 75 options). FHIR 4.0.1 against R4B:
    review/r4b_differences.tsv (158 differences, 3 in types the chain writes, none affecting what
-   is written). The open choices and all 75 narrative options are in OE-V2-MAPPING-QUESTION.txt
-   (repo root) for OpenEvidence.
+   is written). OpenEvidence's ruling on the open choices and all 75 narrative options:
+   cicada_generator/lib/crosswalk/oe_answers/v2-mapping-2026-12-24.md.
+1c. The converter's part of that ruling, built 2026-12-24: NIP001 and NIP002 PHIN VADS systems
+   and the VIS bar code system; RXA-20 PA subpotent; ServiceRequest status from RXA-20 and none
+   for historical doses; Provenance.recorded without seconds; a cellular phone's mobile over a
+   field default; local codes scoped to the sender; a VIS bar code in its PHIN VADS system; OBX-3 LOINC inferred from the CDC list; no
+   merging of doses or of clinicians without an identifier; SFT as a per-sender setting;
+   Encounter only with status and class; no SSN; ORC-4 by version; PRT-2 D; UDI carriers;
+   assigning authority as system or organization; zero reported; TQ.3 durations. Tests:
+   test/oe_rulings_test.dart. Microsoft comparison now 410 differences.
+1d. The forecaster's part (cicada engine): undated pregnancy held up to 42 weeks with a prompt,
+   Tdap and maternal RSV "indicated, timing unknown", recalled doses counted only for influenza,
+   COVID-19, PPSV23 and adult polio, partial doses not counted except rotavirus and LAIV, same-day partial
+   doses combined only under OpenEvidence's five tests.
 2. Outbound ACK, RSP Z42, RSP Z33.
 3. Read CDC's WSDL; SOAP, the memory store, VXU and QBP handling; proofs 1 and 4.
 4. Proof 2 with AIRA's connector, then the AIRA request.
