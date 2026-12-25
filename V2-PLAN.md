@@ -111,7 +111,7 @@ from fhirant.
     included).
 - The engine is not changed.
 
-OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/crosswalk/oe_answers/v2-condition-codes-2026-12-22.md`. The pregnancy-date conflict (R4) and the HL7 narrative options are in OE-V2-MAPPING-QUESTION.txt (2026-12-24).
+OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/crosswalk/oe_answers/v2-condition-codes-2026-12-22.md`. OpenEvidence ruled on the pregnancy-date conflict (R4), the 10 open mapping choices and the 75 HL7 narrative options 2026-12-24: `cicada_generator/lib/crosswalk/oe_answers/v2-mapping-2026-12-24.md` (not yet applied).
 
 ## How it is proved
 
@@ -147,8 +147,8 @@ OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/c
    review/source_defects.tsv; corrected ones in lib/src/maps/errata.dart. Narrative options:
    review/narrative_options.tsv (76 cells, 75 options). FHIR 4.0.1 against R4B:
    review/r4b_differences.tsv (158 differences, 3 in types the chain writes, none affecting what
-   is written). The open choices and all 75 narrative options are in OE-V2-MAPPING-QUESTION.txt
-   (repo root) for OpenEvidence.
+   is written). OpenEvidence's ruling on the open choices and all 75 narrative options:
+   cicada_generator/lib/crosswalk/oe_answers/v2-mapping-2026-12-24.md (not yet applied).
 2. Outbound ACK, RSP Z42, RSP Z33.
 3. Read CDC's WSDL; SOAP, the memory store, VXU and QBP handling; proofs 1 and 4.
 4. Proof 2 with AIRA's connector, then the AIRA request.

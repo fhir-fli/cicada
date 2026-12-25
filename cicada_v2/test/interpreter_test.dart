@@ -1,9 +1,11 @@
 // The interpreter on the CDC guide's example VXU and on small messages, each
 // assertion taken from the guide, HL7 Version 2 to FHIR 1.0.0 or FHIR R4,
-// never from what the code happens to write. Five assert our own proposals,
-// which await OpenEvidence (OE-V2-MAPPING-QUESTION.txt at the repo root):
-// XPN.11 empty gives order G, a cellular phone's use mobile, Narrative status
-// additional, RXA-6 999 gives no doseQuantity, RXA-9 sets primarySource.
+// never from what the code happens to write. Five assert our own proposals.
+// OpenEvidence ruled on three 2026-12-24 (cicada_generator/lib/crosswalk/
+// oe_answers/v2-mapping-2026-12-24.md, not yet applied): a cellular phone's
+// use mobile (A4), RXA-6 999 gives no doseQuantity (A2), RXA-9 sets
+// primarySource (A1). Two were not asked: XPN.11 empty gives order G, and
+// Narrative status additional.
 // The tests walk decoded Bundle JSON, whose values are dynamic.
 // ignore_for_file: avoid_dynamic_calls
 
