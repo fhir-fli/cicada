@@ -309,6 +309,11 @@ PregnancyDating? pregnancyDating({
     final split = <_Source>[];
     for (final src in exact) {
       if (gap(src, newest) <= 42) continue;
+      // Gestational-age observations and Z3A codes "describe the patient on
+      // that day". A last menstrual period (8665-2) and a conception date
+      // (248986005) are entered dates that persist like a due date (week 0
+      // and week 0 + 14 days of the same pregnancy), so they take the
+      // due-date rules: our reading; the ruling names only due dates.
       final observedThatDay = src.tier == 3 || src.tier == 4;
       final samePregnancy =
           observedThatDay
@@ -399,35 +404,51 @@ PregnancyDating? pregnancyDating({
     var rsvStart = latest;
     var rsvShift = latest.difference(earliest).inDays;
     if (odd.isNotEmpty) {
-      final other = odd.first;
-      final otherState = stateAt(other.latest);
+      // The source the chosen dates came from: for Z3A codes combined by
+      // the median, the one whose week 0 it is.
+      final topLabel =
+          top.where((x) => x.latest == latest).firstOrNull?.label ??
+          top.map((x) => x.label).toSet().join(', ');
+      final other =
+          odd.where((x) => x.label != topLabel).firstOrNull ?? odd.first;
+      final otherStates = states(other.earliest, other.latest);
+      // One state reads as OpenEvidence worded it ("suggests under 32
+      // weeks"); a range spanning two states reads as its gestational ages
+      // today.
+      final suggests =
+          otherStates.length == 1
+              ? otherStates.single.suggests
+              : '${_age(assessmentDate, other.latest)} to '
+                  '${_age(assessmentDate, other.earliest)}';
       // "At the closing edge: mark it for same-day confirmation, since
-      // waiting can forfeit the dose. Infant antibody is the fallback."
+      // waiting can forfeit the dose. Infant antibody is the fallback." The
+      // edge is reached when one source puts today inside the window and
+      // another after it, whichever is top-ranked.
+      final every = {
+        topState,
+        for (final x in exact) ...states(x.earliest, x.latest),
+      };
       final closing =
-          topState == _RsvState.inside &&
-          odd.any((src) => stateAt(src.earliest) == _RsvState.after);
+          every.contains(_RsvState.inside) && every.contains(_RsvState.after);
       rsvNote =
-          'RSV ${topState.byTop} by ${top.first.label}; ${other.label} '
-          'suggests ${otherState.suggests}. Confirm gestational age before '
-          'giving.${closing ? ' Confirm today: waiting can forfeit the '
-                  'dose; infant RSV antibody is the fallback.' : ''}';
+          'RSV ${topState.byTop} by $topLabel; ${other.label} suggests '
+          '$suggests. Confirm gestational age before giving.'
+          '${closing ? ' Confirm today: waiting can forfeit the dose; infant '
+                  'RSV antibody is the fallback.' : ''}';
       // "if dating cannot be confirmed, offer the dates on which all sources
       // agree": open on the latest week 0 of any source, close on the
-      // earliest. None agree (Case A): "show neither 'due' nor 'too late'",
-      // so no RSV week 0 and the series is timing unknown.
+      // earliest. None agree, or the agreed days are past: "show neither
+      // 'due' nor 'too late'", so no RSV week 0 and the series is timing
+      // unknown.
       final hi = exact.map((x) => x.latest).reduce((a, b) => a > b ? a : b);
       final lo = exact.map((x) => x.earliest).reduce((a, b) => a < b ? a : b);
       rsvStart = hi;
       rsvShift = hi.difference(lo).inDays;
     }
+    final agreedEnd = rsvStart.change('258 days').change('-$rsvShift days');
     final agreedEmpty =
         rsvNote != null &&
-        rsvStart.change('224 days') >
-            rsvStart
-                .change('258 days')
-                .change(
-                  '-$rsvShift days',
-                );
+        (rsvStart.change('224 days') > agreedEnd || assessmentDate > agreedEnd);
     return PregnancyDating(
       tdapWeek0: latest,
       rsvStartWeek0: agreedEmpty ? null : rsvStart,
@@ -503,4 +524,10 @@ enum _RsvState {
 
   /// How another source's state reads: "... suggests under 32 weeks".
   final String suggests;
+}
+
+/// Gestational age on [on] from [week0], as "31 weeks 3 days".
+String _age(VaxDate on, VaxDate week0) {
+  final days = on.difference(week0).inDays;
+  return '${days ~/ 7} weeks ${days % 7} days';
 }
