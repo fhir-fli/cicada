@@ -671,23 +671,34 @@ class PatientForAssessment extends _$PatientForAssessment {
         if (dating != null && dating.confirmGestationalAge)
           (
             code: 'confirm-gestational-age',
+            // OpenEvidence 2026-12-25 (Question 2) wording, or 1c's third
+            // trimester.
             text:
-                dating.datesDisagree
-                    ? 'Pregnancy dates disagree by more than 7 days; dated '
-                        'from ${dating.source}. Confirm gestational age before '
-                        'giving RSV vaccine.'
-                    : 'Pregnancy dated only by ${dating.source}. Confirm '
-                        'gestational age before giving RSV vaccine.',
+                dating.rsvNote ??
+                'Pregnancy dated only by ${dating.source}. Confirm '
+                    'gestational age before giving RSV vaccine.',
+            reference: null,
+          ),
+        // OpenEvidence 2026-12-25: "Keep the 7-day flag as a separate,
+        // general dating alert."
+        if (dating != null && dating.datesDisagree)
+          (
+            code: 'pregnancy-dates-disagree',
+            text:
+                'Pregnancy dating sources disagree by more than 7 days; '
+                'dated from ${dating.source}. Confirm the due date.',
             reference: null,
           ),
         // 1f: "flag the missing outcome".
         if (dating != null && dating.missingOutcome)
           (
             code: 'pregnancy-outcome-missing',
+            // OpenEvidence 2026-12-25 (Question 1): "Confirm the pregnancy
+            // due 2026-08-08 ended".
             text:
-                'The record dates an earlier pregnancy more than 6 weeks '
-                'before this one and records no delivery or loss for it. '
-                'Dated from the latest. Record the outcome.',
+                'Confirm the pregnancy due ${dating.missingOutcomeDue} ended: '
+                'no delivery or loss is recorded. This pregnancy is dated '
+                'from ${dating.source}.',
             reference: null,
           ),
         if (pregnantNow && !onsetSent && dating == null)

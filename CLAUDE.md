@@ -524,6 +524,13 @@ test cases send CDSi observation codes directly and never reach this path**;
   (clinical-check: recalled-dose-not-counted, recalled-live-dose, confirm-gestational-age,
   pregnancy-timing-unknown, tdap-in-pregnancy, partial-doses-combined, partial-doses-to-review).
   Moved 2023-UC-0051 (already ruled) to window closed.
+  OpenEvidence 2026-12-25 (`oe_answers/engine-pregnancy-split-rsv-note-2026-12-25.md`): sources more
+  than 6 weeks apart are one pregnancy in conflict when the older is a gestational-age or Z3A
+  record made after the newer pregnancy's conception (week 0 + 14 days), or a due date entered at
+  14 weeks or later; otherwise two pregnancies ("Confirm the pregnancy due X ended"). The RSV note
+  drops the 7-day gate: it fires when a source's range never gives the top source's state today
+  (before, inside, after the window); RSV is then forecast only on the dates all sources allow, or
+  with no dates when none do. The 7-day disagreement is its own note (pregnancy-dates-disagree).
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,

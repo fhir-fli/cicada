@@ -23,6 +23,8 @@ class PregnancyDating {
     this.confirmGestationalAge = false,
     this.datesDisagree = false,
     this.missingOutcome = false,
+    this.missingOutcomeDue,
+    this.rsvNote,
     this.earliestWeek0,
     this.source,
   });
@@ -56,6 +58,14 @@ class PregnancyDating {
   /// week 0 dates more than 6 weeks apart as two pregnancies and flag the
   /// missing outcome").
   final bool missingOutcome;
+
+  /// The due date (week 0 plus 280 days) of the earlier pregnancy whose
+  /// outcome is missing: "Confirm the pregnancy due 2026-08-08 ended".
+  final VaxDate? missingOutcomeDue;
+
+  /// The RSV confirm note's sentence, when the sources disagree on the RSV
+  /// window today (OpenEvidence 2026-12-25, Question 2).
+  final String? rsvNote;
 
   /// The earliest week 0 this pregnancy can have: the earliest possible week
   /// 0 of the best source, or for a lower bound the record date less 42 weeks
@@ -267,16 +277,60 @@ PregnancyDating? pregnancyDating({
           ? b.earliest.difference(a.latest).inDays
           : 0;
 
-  // 1f: "treat week 0 dates more than 6 weeks apart as two pregnancies and
-  // flag the missing outcome". The current pregnancy is the one with the
-  // latest week 0; an older source more than 6 weeks (42 days) from it,
-  // ranges allowed for, had no end record.
+  // Two pregnancies or one with conflicting dates. OpenEvidence 2026-12-25
+  // (oe_answers/engine-pregnancy-split-rsv-note-2026-12-25.md, Question 1)
+  // narrows 1f's 6-week rule: "a gap over 6 weeks makes two pregnancies
+  // possible, not proven". The newest source (latest week 0) belongs to the
+  // current pregnancy; for an older source more than 6 weeks (42 days) away,
+  // ranges allowed for:
+  // 1. a gestational-age observation or Z3A code "recorded after the later
+  //    pregnancy's conception (its week 0 + 14 days): one pregnancy, dates
+  //    in conflict";
+  // 2. a due date "first entered before that conception: two pregnancies;
+  //    flag the missing outcome";
+  // 3. a due date "first entered after conception but before 14 weeks 0
+  //    days of the later pregnancy: two pregnancies, provisionally";
+  // 4. a due date "first entered at 14 weeks 0 days or later: one pregnancy,
+  //    dates in conflict".
+  // "Age at entry: use the earliest possible week 0 for the Z3A code". A
+  // gestational-age observation or Z3A code recorded before conception is an
+  // earlier pregnancy's. "A later independent observation that matches the
+  // set-aside due date should reverse a split": a split source within 7 days
+  // of a kept older source is kept. The entry date is the observation's
+  // effective date; nothing on a FHIR Observation says the value was first
+  // entered then, which the ruling asks for (an import date: "treat the
+  // sources as in conflict").
   var missingOutcome = false;
+  VaxDate? missingOutcomeDue;
   if (exact.isNotEmpty) {
     final newest = exact.reduce((a, b) => a.latest > b.latest ? a : b);
-    final before = exact.length;
-    exact.removeWhere((s) => gap(s, newest) > 42);
-    missingOutcome = exact.length < before;
+    final conception = newest.earliest.change('14 days');
+    final fourteenWeeks = newest.earliest.change('14 weeks');
+    final split = <_Source>[];
+    for (final src in exact) {
+      if (gap(src, newest) <= 42) continue;
+      // Gestational-age observations and Z3A codes "describe the patient on
+      // that day". A last menstrual period (8665-2) and a conception date
+      // (248986005) are entered dates that persist like a due date (week 0
+      // and week 0 + 14 days of the same pregnancy), so they take the
+      // due-date rules: our reading; the ruling names only due dates.
+      final observedThatDay = src.tier == 3 || src.tier == 4;
+      final samePregnancy =
+          observedThatDay
+              ? src.recorded >= conception
+              : src.recorded >= fourteenWeeks;
+      if (!samePregnancy) split.add(src);
+    }
+    final keptOlder = exact.where(
+      (src) => gap(src, newest) > 42 && !split.contains(src),
+    );
+    split.removeWhere((src) => keptOlder.any((k) => gap(src, k) <= 7));
+    if (split.isNotEmpty) {
+      missingOutcome = true;
+      final last = split.reduce((a, b) => a.latest > b.latest ? a : b);
+      missingOutcomeDue = last.latest.change('280 days');
+    }
+    exact.removeWhere(split.contains);
   }
 
   if (exact.isNotEmpty) {
@@ -321,23 +375,93 @@ PregnancyDating? pregnancyDating({
       code: '',
     );
     final disagree = exact.any((s) => gap(s, chosen) > 7);
-    // 1e: "if credible sources disagree on whether today is inside the
-    // window, show 'confirm gestational age before giving'". Each source
-    // puts today inside the RSV window (32 weeks 0 days through 36 weeks 6
-    // days) when today is on or after its latest week 0 plus 224 days and on
-    // or before its earliest week 0 plus 258 days, the dates the forecast
-    // itself uses (1a).
-    bool inWindow(_Source s) =>
-        assessmentDate >= s.latest.change('224 days') &&
-        assessmentDate <= s.earliest.change('258 days');
-    final verdicts = exact.map(inWindow).toSet();
+    // OpenEvidence 2026-12-25 (Question 2): "drop the 7-day gate"; "Compare
+    // three states (before, inside, after)"; "Show the note when no week 0
+    // in a source's range gives the same state ... as the top-ranked
+    // source." The window is 32 weeks 0 days (224 days) through 36 weeks 6
+    // days (258 days) from week 0.
+    _RsvState stateAt(VaxDate week0) =>
+        assessmentDate < week0.change('224 days')
+            ? _RsvState.before
+            : assessmentDate > week0.change('258 days')
+            ? _RsvState.after
+            : _RsvState.inside;
+    Set<_RsvState> states(VaxDate from, VaxDate to) => {
+      for (var w = from; w <= to; w = w.change('1 day')) stateAt(w),
+    };
+    // The top-ranked source's state, by the dates the forecast uses (1a):
+    // open on its latest week 0, close on its earliest.
+    final topState =
+        assessmentDate < latest.change('224 days')
+            ? _RsvState.before
+            : assessmentDate > earliest.change('258 days')
+            ? _RsvState.after
+            : _RsvState.inside;
+    final odd = exact.where(
+      (src) => !states(src.earliest, src.latest).contains(topState),
+    );
+    String? rsvNote;
+    var rsvStart = latest;
+    var rsvShift = latest.difference(earliest).inDays;
+    if (odd.isNotEmpty) {
+      // The source the chosen dates came from: for Z3A codes combined by
+      // the median, the one whose week 0 it is.
+      final chosen = top.firstWhere((x) => x.latest == latest);
+      final other =
+          odd.where((x) => x.label != chosen.label).firstOrNull ?? odd.first;
+      // Two sources with the same code are told apart by their dates.
+      final same = other.label == chosen.label;
+      final topLabel =
+          same ? '${chosen.label} of ${chosen.recorded}' : chosen.label;
+      final otherLabel =
+          same ? '${other.label} of ${other.recorded}' : other.label;
+      final otherStates = states(other.earliest, other.latest);
+      // One state reads as OpenEvidence worded it ("suggests under 32
+      // weeks"); a range spanning two states reads as its gestational ages
+      // today.
+      final suggests =
+          otherStates.length == 1
+              ? otherStates.single.suggests
+              : '${_age(assessmentDate, other.latest)} to '
+                  '${_age(assessmentDate, other.earliest)}';
+      // "At the closing edge: mark it for same-day confirmation, since
+      // waiting can forfeit the dose. Infant antibody is the fallback." The
+      // edge is reached when one source puts today inside the window and
+      // another after it, whichever is top-ranked.
+      final every = {
+        topState,
+        for (final x in exact) ...states(x.earliest, x.latest),
+      };
+      final closing =
+          every.contains(_RsvState.inside) && every.contains(_RsvState.after);
+      rsvNote =
+          'RSV ${topState.byTop} by $topLabel; $otherLabel suggests '
+          '$suggests. Confirm gestational age before giving.'
+          '${closing ? ' Confirm today: waiting can forfeit the dose; infant '
+                  'RSV antibody is the fallback.' : ''}';
+      // "if dating cannot be confirmed, offer the dates on which all sources
+      // agree": open on the latest week 0 of any source, close on the
+      // earliest. None agree, or the agreed days are past: "show neither
+      // 'due' nor 'too late'", so no RSV week 0 and the series is timing
+      // unknown.
+      final hi = exact.map((x) => x.latest).reduce((a, b) => a > b ? a : b);
+      final lo = exact.map((x) => x.earliest).reduce((a, b) => a < b ? a : b);
+      rsvStart = hi;
+      rsvShift = hi.difference(lo).inDays;
+    }
+    final agreedEnd = rsvStart.change('258 days').change('-$rsvShift days');
+    final agreedEmpty =
+        rsvNote != null &&
+        (rsvStart.change('224 days') > agreedEnd || assessmentDate > agreedEnd);
     return PregnancyDating(
       tdapWeek0: latest,
-      rsvStartWeek0: latest,
-      rsvEndShiftDays: latest.difference(earliest).inDays,
-      confirmGestationalAge: disagree && verdicts.length > 1,
+      rsvStartWeek0: agreedEmpty ? null : rsvStart,
+      rsvEndShiftDays: rsvShift,
+      confirmGestationalAge: rsvNote != null,
+      rsvNote: rsvNote,
       datesDisagree: disagree,
       missingOutcome: missingOutcome,
+      missingOutcomeDue: missingOutcomeDue,
       earliestWeek0: earliest,
       source: top.map((s) => s.label).toSet().join(', '),
     );
@@ -349,6 +473,7 @@ PregnancyDating? pregnancyDating({
   return PregnancyDating(
     earliestWeek0: week0.change('$weeks weeks').change('-42 weeks 6 days'),
     missingOutcome: missingOutcome,
+    missingOutcomeDue: missingOutcomeDue,
     tdapWeek0: week0,
     // 1c: past 37 weeks the RSV window has closed; a dated week 0 lets the
     // series say so.
@@ -388,4 +513,25 @@ VaxDate? _effective(Observation o) =>
   }
   if (const {'d', 'day', 'days'}.contains(unit)) return (value.round(), 0);
   return null;
+}
+
+/// Where today falls against a week 0's RSV window (OpenEvidence 2026-12-25).
+enum _RsvState {
+  before('not yet due', 'under 32 weeks'),
+  inside('due', '32 weeks 0 days to 36 weeks 6 days'),
+  after('window closed', '37 weeks or more');
+
+  const _RsvState(this.byTop, this.suggests);
+
+  /// How the top-ranked source's state reads: "RSV due by ...".
+  final String byTop;
+
+  /// How another source's state reads: "... suggests under 32 weeks".
+  final String suggests;
+}
+
+/// Gestational age on [on] from [week0], as "31 weeks 3 days".
+String _age(VaxDate on, VaxDate week0) {
+  final days = on.difference(week0).inDays;
+  return '${days ~/ 7} weeks ${days % 7} days';
 }

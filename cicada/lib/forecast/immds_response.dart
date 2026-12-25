@@ -358,7 +358,12 @@ List<OperationOutcomeIssue> _clinicalNoteIssues(ForecastResult result) => [
   for (final note in result.patient.clinicalNotes)
     if (switch (note.code) {
       'tdap-in-pregnancy' => _pregnancySeriesOwes(result, 'Pertussis'),
-      'confirm-gestational-age' => _pregnancySeriesOwes(result, 'RSV'),
+      // "Season: show it only when RSV vaccine is in season" (OpenEvidence
+      // 2026-12-25). The same code carries 1c's third-trimester note, which
+      // also asks for confirmation "before giving RSV vaccine"; out of season
+      // no RSV vaccine is given, so it is hidden too (our reading).
+      'confirm-gestational-age' =>
+        _pregnancySeriesOwes(result, 'RSV') && _rsvInSeason(result),
       _ => true,
     })
       OperationOutcomeIssue(
@@ -379,6 +384,29 @@ List<OperationOutcomeIssue> _clinicalNoteIssues(ForecastResult result) => [
                 : <FhirString>[note.reference!.toFhirString],
       ),
 ];
+
+/// Whether the assessment date falls in the maternal RSV series' season, CDSi's
+/// seasonal recommendation on the dose counting from observation 170.
+bool _rsvInSeason(ForecastResult result) {
+  final on = result.patient.assessmentDate;
+  for (final s
+      in result.agMap['RSV']?.groups.values.expand((g) => g.series) ??
+          const <VaxSeries>[]) {
+    for (final dose in s.series.seriesDose ?? const <SeriesDose>[]) {
+      final fromOnset =
+          dose.preferableInterval?.any(
+            (i) => i.fromRelevantObs?.code == onsetOfPregnancyObservation,
+          ) ??
+          false;
+      final season = dose.seasonalRecommendation;
+      if (!fromOnset || season == null) continue;
+      final start = VaxDate.fromNullableString(season.startDate);
+      final end = VaxDate.fromNullableString(season.endDate, true);
+      return on >= start && on <= end;
+    }
+  }
+  return true;
+}
 
 /// Whether a [disease] series that counts from observation 170 still owes
 /// a dose.

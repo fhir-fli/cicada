@@ -276,16 +276,20 @@ void main() {
     expect(_d(dating.tdapWeek0), '2026-02-20');
   });
 
-  test('sources both outside the window, on either side: no note (1e)', () {
-    // Z3A.30: before 32 weeks today; the due date: 37 weeks or more.
+  test('sources on either side of the window: note, no RSV dates (Q2)', () {
+    // Z3A.30: before 32 weeks today; the due date: 37 weeks or more. The
+    // states differ and no date suits both, so RSV shows neither "due" nor
+    // "too late" (OpenEvidence 2026-12-25).
     final r = _forecast([
       _condition('p', 'Z3A.30', '2026-10-10'),
       _dueDate('11778-8', '2026-11-07', '2026-10-05'),
     ], assessed: '2026-10-17');
     expect(
       r.patient.observations.pregnancyDating!.confirmGestationalAge,
-      isFalse,
+      isTrue,
     );
+    final rsv = _pregnancySeries(r, 'RSV');
+    expect(rsv.forecastReason, ForecastReason.pregnancyTimingUnknown);
   });
 
   Map<String, dynamic> rsvDose(String cvx) => {
@@ -350,14 +354,188 @@ void main() {
   });
 
   test('no RSV note once the window has closed', () {
-    // The straddling sources, assessed after both windows end.
+    // The straddling sources, assessed after both windows end (on
+    // 2026-11-25 the Z3A range still said inside: that is the closing
+    // edge, which keeps the note).
     final r = _forecast([
       _condition('p', 'Z3A.28', '2026-10-10'),
       _dueDate('11778-8', '2026-12-01', '2026-10-05'),
-    ], assessed: '2026-11-25');
+    ], assessed: '2026-12-10');
     expect(
       buildImmdsResponse(r).toJson().toString(),
       isNot(contains('confirm-gestational-age')),
     );
+  });
+
+  // OpenEvidence 2026-12-25 regression set: "Case A on 2026-10-10 (before
+  // versus after, note shows), Case B, this case on 2026-10-10 and
+  // 2026-10-11, and the matching Z3A.31 example on 2026-10-09 (no note)."
+  test(
+    'Case A: one pregnancy, dates in conflict, RSV neither due nor late',
+    () {
+      final r = _forecast([
+        _dueDate('11778-8', '2026-10-29', '2026-10-05'),
+        _condition('p', 'Z3A.30', '2026-10-10'),
+      ], assessed: '2026-10-10');
+      final dating = r.patient.observations.pregnancyDating!;
+      expect(dating.missingOutcome, isFalse);
+      expect(dating.confirmGestationalAge, isTrue);
+      expect(dating.rsvNote, contains('window closed by LOINC 11778-8'));
+      expect(dating.rsvNote, contains('suggests under 32 weeks'));
+      final rsv = _pregnancySeries(r, 'RSV');
+      expect(rsv.forecastReason, ForecastReason.pregnancyTimingUnknown);
+      expect(rsv.seriesStatus, isNot(SeriesStatus.notRecommended));
+    },
+  );
+
+  test('Case B: two pregnancies, confirm the earlier one ended', () {
+    final r = _forecast([
+      _dueDate('11778-8', '2026-08-08', '2026-05-01'),
+      _condition('p', 'Z3A.10', '2026-05-01'),
+    ], assessed: '2026-05-05');
+    final dating = r.patient.observations.pregnancyDating!;
+    expect(_d(dating.missingOutcomeDue), '2026-08-08');
+    final rsv = _pregnancySeries(r, 'RSV');
+    expect(_d(rsv.candidateEarliestDate), '2026-10-02');
+    expect(_d(rsv.adjustedPastDueDate), '2026-10-30');
+    expect(
+      r.patient.clinicalNotes.map((n) => n.text).join(),
+      contains('Confirm the pregnancy due 2026/08/08 ended'),
+    );
+  });
+
+  List<Map<String, dynamic>> q2(String z3a, String recorded) => [
+    _dueDate('11778-8', '2026-12-04', '2026-10-10'),
+    _condition('p', z3a, recorded),
+  ];
+
+  test('Q2 on 2026-10-10: note, RSV only on the dates both allow', () {
+    final r = _forecast(q2('Z3A.31', '2026-10-10'), assessed: '2026-10-10');
+    expect(
+      r.patient.observations.pregnancyDating!.confirmGestationalAge,
+      isTrue,
+    );
+    final rsv = _pregnancySeries(r, 'RSV');
+    expect(_d(rsv.candidateEarliestDate), '2026-10-17');
+    expect(_d(rsv.adjustedPastDueDate), '2026-11-12');
+  });
+
+  test('Q2 on 2026-10-11: the Z3A range reaches 32 weeks, no note', () {
+    final r = _forecast(q2('Z3A.31', '2026-10-10'), assessed: '2026-10-11');
+    expect(
+      r.patient.observations.pregnancyDating!.confirmGestationalAge,
+      isFalse,
+    );
+  });
+
+  test('a Z3A.31 that matches the due date gives no note (Q2)', () {
+    final r = _forecast(q2('Z3A.31', '2026-10-08'), assessed: '2026-10-09');
+    expect(
+      r.patient.observations.pregnancyDating!.confirmGestationalAge,
+      isFalse,
+    );
+  });
+
+  String notes(ForecastResult r) =>
+      r.patient.clinicalNotes.map((n) => '${n.code}: ${n.text}').join('\n');
+
+  test('agreed days already past: neither due nor too late, same-day line', () {
+    // Due date: 34w1d today; Z3A.38: past 36w6d. The agreed days were
+    // 2026-09-25 to 2026-09-26.
+    final r = _forecast([
+      _dueDate('11778-8', '2026-11-20', '2026-10-01'),
+      _condition('p', 'Z3A.38', '2026-10-10'),
+    ], assessed: '2026-10-10');
+    final rsv = _pregnancySeries(r, 'RSV');
+    expect(rsv.forecastReason, ForecastReason.pregnancyTimingUnknown);
+    expect(notes(r), contains('Confirm today'));
+  });
+
+  test('same-day line when the top source says closed and another due', () {
+    final r = _forecast([
+      _dueDate('11778-8', '2026-10-20', '2026-10-01'),
+      _condition('p', 'Z3A.36', '2026-10-10'),
+    ], assessed: '2026-10-10');
+    expect(notes(r), contains('Confirm today'));
+  });
+
+  test('the RSV note waits for the season (2026-09-01)', () {
+    // The series owes (timing unknown) on both days; only the season moves.
+    String on(String day) =>
+        buildImmdsResponse(
+          _forecast([
+            _dueDate('11778-8', '2026-12-20', day),
+            _condition('p', 'Z3A.33', day),
+          ], assessed: day),
+        ).toJson().toString();
+    expect(on('2026-08-25'), isNot(contains('confirm-gestational-age')));
+    expect(on('2026-09-01'), contains('confirm-gestational-age'));
+  });
+
+  test('two sources with the same code are told apart by date', () {
+    final r = _forecast([
+      _condition('a', 'Z3A.32', '2026-09-10'),
+      _condition('b', 'Z3A.32', '2026-10-22'),
+      _condition('c', 'Z3A.31', '2026-10-22'),
+    ], assessed: '2026-10-25');
+    final note = r.patient.observations.pregnancyDating!.rsvNote!;
+    expect(note, contains('ICD-10-CM Z3A.32 of 2026/10/22'));
+    expect(note, contains('ICD-10-CM Z3A.32 of 2026/09/10 suggests'));
+  });
+
+  test('the note names the Z3A code the median chose', () {
+    final r = _forecast([
+      _condition('a', 'Z3A.32', '2026-10-02'),
+      _condition('b', 'Z3A.30', '2026-10-03'),
+    ], assessed: '2026-10-10');
+    expect(
+      r.patient.observations.pregnancyDating!.rsvNote,
+      startsWith(
+        'RSV not yet due by ICD-10-CM Z3A.30; ICD-10-CM Z3A.32 suggests',
+      ),
+    );
+  });
+
+  test('a range spanning two states reads as gestational ages', () {
+    final r = _forecast([
+      _dueDate('11778-8', '2026-12-20', '2026-10-06'),
+      _condition('p', 'Z3A.36', '2026-10-06'),
+    ], assessed: '2026-10-10');
+    expect(
+      r.patient.observations.pregnancyDating!.rsvNote,
+      contains('suggests 36 weeks 4 days to 37 weeks 3 days'),
+    );
+  });
+
+  test('more than 7 days apart is its own alert', () {
+    final r = _forecast([
+      _condition('p', 'Z3A.30', '2026-10-10'),
+      _dueDate('11778-8', '2026-12-01', '2026-10-05'),
+    ]);
+    expect(notes(r), contains('pregnancy-dates-disagree'));
+  });
+
+  test(
+    'an older Z3A code written in this pregnancy is in conflict (rule 1)',
+    () {
+      final r = _forecast([
+        _dueDate('11778-8', '2027-01-29', '2026-10-01'),
+        _condition('p', 'Z3A.32', '2026-10-10'),
+      ], assessed: '2026-10-12');
+      final dating = r.patient.observations.pregnancyDating!;
+      expect(dating.missingOutcome, isFalse);
+      expect(dating.datesDisagree, isTrue);
+    },
+  );
+
+  test('a matching later observation reverses a split', () {
+    // Case B, plus Z3A.25 recorded 2026-04-25 (week 0 2025-10-26 to
+    // 2025-11-01), which matches the set-aside due date.
+    final r = _forecast([
+      _dueDate('11778-8', '2026-08-08', '2026-05-01'),
+      _condition('old', 'Z3A.25', '2026-04-25'),
+      _condition('p', 'Z3A.10', '2026-05-01'),
+    ], assessed: '2026-05-05');
+    expect(r.patient.observations.pregnancyDating!.missingOutcome, isFalse);
   });
 }
