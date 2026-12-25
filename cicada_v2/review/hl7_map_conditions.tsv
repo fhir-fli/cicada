@@ -153,9 +153,9 @@ segment	ORC[ServiceRequest]	ORC-4	requisition[1].type.coding.system			If ORC-4 d
 segment	ORC[ServiceRequest]	ORC-4	requisition[2].value			If ORC-4 data type "EIP" is used
 segment	ORC[ServiceRequest]	ORC-4	requisition[2].type.coding.code			If ORC-4 data type "EIP" is used
 segment	ORC[ServiceRequest]	ORC-4	requisition[2].type.coding.system			If ORC-4 data type "EIP" is used
-segment	ORC[ServiceRequest]	ORC-4	identifier[3].value	IF ORC-4.2 VALUED AND ORC-38 IS NOT VALUED		If ORC-4 data type "EIP" is used
-segment	ORC[ServiceRequest]	ORC-4	identifier[3].type.coding.code	IF ORC-4.2 VALUED AND ORC-38 IS NOT VALUED		If ORC-4 data type "EIP" is used
-segment	ORC[ServiceRequest]	ORC-4	identifier[3].type.coding.system	IF ORC-4.2 VALUED AND ORC-38 IS NOT VALUED		If ORC-4 data type "EIP" is used
+segment	ORC[ServiceRequest]	ORC-4.2	identifier[3].value	IF ORC-4.2 VALUED AND ORC-38 IS NOT VALUED		If ORC-4 data type "EIP" is used
+segment	ORC[ServiceRequest]	ORC-4.2	identifier[3].type.coding.code	IF ORC-4.2 VALUED AND ORC-38 IS NOT VALUED		If ORC-4 data type "EIP" is used
+segment	ORC[ServiceRequest]	ORC-4.2	identifier[3].type.coding.system	IF ORC-4.2 VALUED AND ORC-38 IS NOT VALUED		If ORC-4 data type "EIP" is used
 segment	ORC[ServiceRequest]	ORC-9	authoredOn	IF ORC.1 IS "NW"	ORC.element("1")="NW"	
 segment	ORC[ServiceRequest]	ORC-14	extension[3].url	IF OBR-17 NOT VALUED	OBR.element("17").empty()	
 segment	ORC[ServiceRequest]	ORC-14	extension[3].valueContactPoint	IF OBR-17 NOT VALUED	OBR.element("17").empty()	

@@ -6275,7 +6275,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
       ),
       FieldMapRow(
         sortOrder: '4',
-        identifier: 'ORC-4',
+        identifier: 'ORC-4.2',
         name: 'Placer Group Number',
         v2Type: 'EIP',
         v2Min: '0',
@@ -6291,7 +6291,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
       ),
       FieldMapRow(
         sortOrder: '4',
-        identifier: 'ORC-4',
+        identifier: 'ORC-4.2',
         name: 'Placer Group Number',
         v2Type: 'EIP',
         v2Min: '0',
@@ -6308,7 +6308,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
       ),
       FieldMapRow(
         sortOrder: '4',
-        identifier: 'ORC-4',
+        identifier: 'ORC-4.2',
         name: 'Placer Group Number',
         v2Type: 'EIP',
         v2Min: '0',

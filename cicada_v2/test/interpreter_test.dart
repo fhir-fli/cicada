@@ -158,16 +158,18 @@ void main() {
         'code': 'V02',
         'display': 'Medicaid',
       });
-      // cdcgs1vis is HL7 Terminology 7.5.0 NamingSystem CDCVIS, preferred
-      // URI https://www.cdc.gov/vaccines/hcp/vis/index.html. OpenEvidence
-      // (A7): keep the VIS bar code as a coding.
+      // cdcgs1vis codes are PHIN VADS value set 2.16.840.1.114222.4.11.6041
+      // "VIS Bar Codes (IIS)", system urn:oid:2.16.840.1.114222.4.5.307
+      // (read 2026-12-24 in us.cdc.phinvads 0.12.0). OpenEvidence A7: keep
+      // the VIS bar code as a coding, its system by the A1 rule (a PHIN
+      // VADS OID).
       final vis = obs.firstWhere(
         (o) => o['code']['coding'][0]['code'] == '69764-9',
       );
       expect(vis['valueCodeableConcept'], {
         'coding': [
           {
-            'system': 'https://www.cdc.gov/vaccines/hcp/vis/index.html',
+            'system': 'urn:oid:2.16.840.1.114222.4.5.307',
             'code': '253088698300026411121116',
             'display': 'Multivaccine VIS',
           },
@@ -175,12 +177,21 @@ void main() {
       });
     });
 
-    test('the gaps are reported, not filled', () {
+    test('a malformed MSH-7 leaves recorded absent with a reason', () {
       // MSH-7 201201130000-500 has a three-digit zone, which DTM's +/-ZZZZ
-      // does not allow, so Provenance.recorded has nothing to hold.
+      // does not allow. OpenEvidence A5: Provenance.recorded is required, so
+      // it carries a data-absent-reason; "error" is ours for a value that is
+      // not a version 2 date at all.
       final issues = _issues(r);
       expect(issues, contains(contains('MSH-7')));
-      expect(issues, contains(contains('Provenance.recorded is required')));
+      expect(
+        issues,
+        isNot(contains(contains('Provenance.recorded is required'))),
+      );
+      final source = _all(r, 'Provenance').firstWhere(
+        (p) => p.containsKey('_recorded'),
+      );
+      expect(source['_recorded']['extension'][0]['valueCode'], 'error');
     });
 
     test('historical doses get no order; given doses a completed one', () {
@@ -240,8 +251,8 @@ void main() {
 
     test('an explicit XTN-2 use wins over the cellular default', () {
       // XTN-2 PRN, Primary Residence Number; HL7's
-      // TelecommunicationUseCode map gives home. A4: "If XTN-2 is present,
-      // keep that use."
+      // TelecommunicationUseCode map gives home. A4: "An explicit XTN-2 may
+      // win as a local policy"; ours keeps the sender's use.
       final r = _convert(
         _vxu(
           pid:

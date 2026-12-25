@@ -34,9 +34,9 @@ segment	ORC[ServiceRequest]	ORC-4	requisition[1].type.coding.system	If ORC-4 dat
 segment	ORC[ServiceRequest]	ORC-4	requisition[2].value	If ORC-4 data type "EIP" is used	orc4IsEip	ORC-4 is EIP when a component carries subcomponents; EIP's components are EIs.
 segment	ORC[ServiceRequest]	ORC-4	requisition[2].type.coding.code	If ORC-4 data type "EIP" is used	orc4IsEip	ORC-4 is EIP when a component carries subcomponents; EIP's components are EIs.
 segment	ORC[ServiceRequest]	ORC-4	requisition[2].type.coding.system	If ORC-4 data type "EIP" is used	orc4IsEip	ORC-4 is EIP when a component carries subcomponents; EIP's components are EIs.
-segment	ORC[ServiceRequest]	ORC-4	identifier[3].value	If ORC-4 data type "EIP" is used	orc4IsEip	ORC-4 is EIP when a component carries subcomponents; EIP's components are EIs.
-segment	ORC[ServiceRequest]	ORC-4	identifier[3].type.coding.code	If ORC-4 data type "EIP" is used	orc4IsEip	ORC-4 is EIP when a component carries subcomponents; EIP's components are EIs.
-segment	ORC[ServiceRequest]	ORC-4	identifier[3].type.coding.system	If ORC-4 data type "EIP" is used	orc4IsEip	ORC-4 is EIP when a component carries subcomponents; EIP's components are EIs.
+segment	ORC[ServiceRequest]	ORC-4.2	identifier[3].value	If ORC-4 data type "EIP" is used	orc4IsEip	ORC-4 is EIP when a component carries subcomponents; EIP's components are EIs.
+segment	ORC[ServiceRequest]	ORC-4.2	identifier[3].type.coding.code	If ORC-4 data type "EIP" is used	orc4IsEip	ORC-4 is EIP when a component carries subcomponents; EIP's components are EIs.
+segment	ORC[ServiceRequest]	ORC-4.2	identifier[3].type.coding.system	If ORC-4 data type "EIP" is used	orc4IsEip	ORC-4 is EIP when a component carries subcomponents; EIP's components are EIs.
 segment	PID[Patient]	PID-10		PID-10 is may map different based on local requirements and should use the local extension, e.g., US = US Core Race Extension, AUS = indiginous extension.	usCoreRace	United States: the US Core race extension, the one the text names.
 segment	PID[Patient]	PID-19	identifier[4].type.coding.code	If in the US and various other jurisdictions	never	OpenEvidence 2026-12-24 (oe_answers/v2-mapping-2026-12-24.md), N15: the Social Security number may be left out; a forecaster needs no SSN, so PID-19 is not converted at all.
 segment	PID[Patient]	PID-19	identifier[4].type.coding.code	If outside the US for certain jurisdictions	never	cicada forecasts the United States schedule.

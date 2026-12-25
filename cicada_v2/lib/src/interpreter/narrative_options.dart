@@ -425,7 +425,7 @@ const List<NarrativeOption> narrativeOptions = [
   NarrativeOption(
     'segment',
     'ORC[ServiceRequest]',
-    'ORC-4',
+    'ORC-4.2',
     'identifier[3].value',
     'If ORC-4 data type "EIP" is used',
     NarrativeRule.orc4IsEip,
@@ -434,7 +434,7 @@ const List<NarrativeOption> narrativeOptions = [
   NarrativeOption(
     'segment',
     'ORC[ServiceRequest]',
-    'ORC-4',
+    'ORC-4.2',
     'identifier[3].type.coding.code',
     'If ORC-4 data type "EIP" is used',
     NarrativeRule.orc4IsEip,
@@ -443,7 +443,7 @@ const List<NarrativeOption> narrativeOptions = [
   NarrativeOption(
     'segment',
     'ORC[ServiceRequest]',
-    'ORC-4',
+    'ORC-4.2',
     'identifier[3].type.coding.system',
     'If ORC-4 data type "EIP" is used',
     NarrativeRule.orc4IsEip,

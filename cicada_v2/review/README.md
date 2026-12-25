@@ -34,12 +34,12 @@ files or the errata.
   both ways with Microsoft's expected Bundles. Every unpaired resource and
   every differing leaf has a class and a reason from
   `msconv_difference_rules.tsv`; the script fails if a row has no rule or a
-  rule no row. 2026-12-24, after OpenEvidence's rulings were applied: 412
+  rule no row. 2026-12-24, after OpenEvidence's rulings were applied: 410
   rows; 247 HL7 map (ours follows a row Microsoft does not), 31 Microsoft
-  scope (IN1, IN2, GT1, TQ1, outside the HL7 VXU map), 26 OE ruling, 26
-  placeholder systems, 24 text only, 13 time zone, 10 local rule, 10 source
-  defect, 7 pairing, 6 Microsoft CDC layer, 4 Microsoft extension, 3 source
-  gap, 3 R4, 1 CDC rule, 1 Microsoft default.
+  scope (IN1, IN2, GT1, TQ1, outside the HL7 VXU map), 26 placeholder
+  systems, 24 OE ruling, 24 text only, 13 time zone, 10 local rule, 10
+  source defect, 7 pairing, 6 Microsoft CDC layer, 4 Microsoft extension, 3
+  source gap, 3 R4, 1 CDC rule, 1 Microsoft default.
 - `source_defects.tsv` (by hand): defects in HL7's maps that cicada reports
   and does not correct, each with why; the corrected ones are in
   lib/src/maps/errata.dart.

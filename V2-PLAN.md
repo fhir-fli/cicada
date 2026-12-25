@@ -152,11 +152,11 @@ OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/c
 1c. The converter's part of that ruling, built 2026-12-24: NIP001 and NIP002 PHIN VADS systems
    and the VIS bar code system; RXA-20 PA subpotent; ServiceRequest status from RXA-20 and none
    for historical doses; Provenance.recorded without seconds; a cellular phone's mobile over a
-   field default; local codes scoped to the sender; OBX-3 LOINC inferred from the CDC list; no
+   field default; local codes scoped to the sender; a VIS bar code in its PHIN VADS system; OBX-3 LOINC inferred from the CDC list; no
    merging of doses or of clinicians without an identifier; SFT as a per-sender setting;
    Encounter only with status and class; no SSN; ORC-4 by version; PRT-2 D; UDI carriers;
    assigning authority as system or organization; zero reported; TQ.3 durations. Tests:
-   test/oe_rulings_test.dart. Microsoft comparison now 412 differences.
+   test/oe_rulings_test.dart. Microsoft comparison now 410 differences.
 1d. The forecaster's part (cicada engine): undated pregnancy held up to 42 weeks with a prompt,
    Tdap and maternal RSV "indicated, timing unknown", recalled doses counted only for influenza,
    COVID-19, PPSV23 and adult polio, partial doses not counted except rotavirus and LAIV, same-day partial

@@ -180,6 +180,37 @@ void main() {
     });
   });
 
+  group('A5 Provenance.recorded for other times', () {
+    for (final (msh7, occurred) in const [
+      ('20200101', '2020-01-01'),
+      // No zone: R4 dateTime needs one with a time, so the date is kept.
+      ('20200101123045', '2020-01-01'),
+      ('2020010112+0000', '2020-01-01'),
+    ]) {
+      test('MSH-7 $msh7 gives occurredDateTime $occurred', () {
+        final r = _convert(
+          _msg([
+            'MSH|^~\\&|A|B|C|D|$msh7||VXU^V04^VXU_V04|1|P|2.5.1',
+            _pid,
+            ..._order(),
+          ]),
+        );
+        final source = _all(r, 'Provenance').firstWhere(
+          (p) => p.containsKey('_recorded'),
+        );
+        expect(source['occurredDateTime'], occurred);
+        expect(
+          source['_recorded']['extension'][0]['valueCode'],
+          'not-permitted',
+        );
+        expect(
+          _issues(r),
+          isNot(contains(contains('Provenance.recorded is required'))),
+        );
+      });
+    }
+  });
+
   group('A6 ServiceRequest.status from RXA-20', () {
     for (final (rxa20, status) in const [
       ('CP', 'completed'),
@@ -347,7 +378,35 @@ void main() {
     });
   });
 
+  group('N15 Social Security number in an identifier list', () {
+    test('a PID-3 repetition typed SS is not converted', () {
+      final r = _convert(
+        _msg([
+          _msh,
+          'PID|1||1^^^X^MR~123456789^^^SSA^SS||Doe^Jane||20200101|F',
+          ..._order(),
+        ]),
+      );
+      expect(r.bundle.toString(), isNot(contains('123456789')));
+      final ids = _all(r, 'Patient').single['identifier'] as List;
+      expect([for (final i in ids) (i as Map)['value']], ['1']);
+    });
+  });
+
   group('N29-N37 ORC-4 by version', () {
+    test('from 2.8 ORC-4 is EIP even without subcomponents', () {
+      // HL7 v2.8 chapter 4, read 2026-12-24 at hl7.eu: "4.5.1.4 ORC-4
+      // Placer Group Number (EIP)". EIP.2 is the filler's identifier.
+      final r = _convert(
+        _msg([
+          r'MSH|^~\&|A|B|C|D|20200101120000+0000||VXU^V04^VXU_V04|1|P|2.8',
+          _pid,
+          ..._order(orc: 'ORC|RE||1^X|G1^SYS'),
+        ]),
+      );
+      expect(_all(r, 'ServiceRequest').single.toString(), contains('SYS'));
+    });
+
     test('in 2.5.1 a subcomponent in ORC-4 is malformed', () {
       final r = _convert(
         _msg([
@@ -366,6 +425,19 @@ void main() {
   group('N42, N46, N48 PRT-2', () {
     String prt(String action) =>
         'PRT||$action||AP^Administering Provider^HL70443|77^Nurse^Ann';
+
+    for (final code in const ['DE', 'UN']) {
+      test('PRT-2 $code (table 0287) writes no participation', () {
+        final r = _convert(
+          _msg([
+            _msh,
+            _pid,
+            ..._order(between: [prt(code)]),
+          ]),
+        );
+        expect(_all(r, 'PractitionerRole'), isEmpty);
+      });
+    }
 
     test('PRT-2 D writes no participation', () {
       final add = _convert(
@@ -418,6 +490,23 @@ void main() {
       expect(d.containsKey('identifier'), isFalse);
     });
 
+    test('a UDI issuer as the EI assigning authority is a UDI carrier', () {
+      // R4 Device.udiCarrier.issuer names GS1, HIBCC and ICCBBA.
+      final r = _convert(
+        _msg([
+          _msh,
+          _pid,
+          ..._order(
+            after: [
+              'OBX|1|CE|30945-0^Contraindication^LN|1|91930004^x^SCT',
+              device('00312345678901^GS1'),
+            ],
+          ),
+        ]),
+      );
+      expect(prtDevice(r).containsKey('udiCarrier'), isTrue);
+    });
+
     test('other text is an identifier', () {
       final r = _convert(
         _msg([
@@ -462,6 +551,22 @@ void main() {
       final id = nurse(r)['identifier'][0] as Map;
       expect(id['system'], 'urn:oid:2.16.840.1.113883.4.6');
       expect(id.containsKey('assigner'), isFalse);
+    });
+
+    test('a name with a typed universal ID is both', () {
+      // N55: "Both may be written".
+      final r = _convert(
+        _msg([
+          _msh,
+          'PID|1||1^^^MYREG&2.16.840.1.113883.19&ISO^MR||Doe^Jane||20200101|F',
+          ..._order(),
+        ]),
+      );
+      final id = (_all(r, 'Patient').single['identifier'] as List)
+          .cast<Map<dynamic, dynamic>>()
+          .firstWhere((i) => i['value'] == '1');
+      expect(id['system'], 'urn:oid:2.16.840.1.113883.19');
+      expect(id.containsKey('assigner'), isTrue);
     });
 
     test('a configured name is the system', () {
@@ -514,10 +619,12 @@ void main() {
         ]),
       );
       final sr = _all(r, 'ServiceRequest').single;
+      // R4 drt-1: "There SHALL be a code if there is a value".
       expect(sr['occurrenceTiming']['repeat']['boundsDuration'], {
         'value': 5,
         'unit': 'd',
         'system': 'http://unitsofmeasure.org',
+        'code': 'd',
       });
     });
 

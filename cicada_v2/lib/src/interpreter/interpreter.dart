@@ -171,11 +171,11 @@ class V2ToFhir {
 
   /// Assigning authority names (HD.1 namespace IDs) this sender uses for an
   /// identifier system, with that system's URI: {'NPI':
-  /// 'http://hl7.org/fhir/sid/us-npi'}. OpenEvidence 2026-12-24 (N55, N56,
-  /// N68-N73): an authority "the configuration maps to a known system, such
-  /// as NPI or SSN" is a system; any other name is an organization. CDC's
-  /// guide leaves table 0363 to each registry, so no name is known by
-  /// default beyond table 0396's.
+  /// 'http://hl7.org/fhir/sid/us-npi'}. OpenEvidence 2026-12-24 (N55, N56):
+  /// "The common US identifier URIs (SSN, NPI) are few enough to list in
+  /// configuration"; N69-N73 apply when "the authority is known, such as
+  /// NPI". CDC's guide leaves table 0363 to each registry, so no name is
+  /// known by default beyond table 0396's.
   final Map<String, String> assigningAuthoritySystems;
 
   /// Converts [text], whose message structure must have a message map
@@ -344,11 +344,16 @@ class _Run {
     for (final row in occ.node.rows) {
       if (row.primaryTarget == null) continue;
       final where = '$mapName ${row.identifier} -> ${row.primaryTarget}';
-      // PRT-2 D, "Delete". OpenEvidence 2026-12-24 (N42, N46, N48): the
-      // participation is withdrawn, so the resource and its relationship
-      // are not written. HL7's PRT maps leave PRT-2 to the implementer.
-      if (seg.name == 'PRT' && seg.field(2).first.component(1).text == 'D') {
-        note(where, 'PRT-2 D: the participation is withdrawn; not written');
+      // PRT-2 delete or unlink. OpenEvidence 2026-12-24 (N42, N46, N48):
+      // "When PRT-2 means delete or unlink, the relationship must be
+      // suppressed." PRT-2 is HL7 table 0287 (v2.8 chapter 7, 7.4.4.2:
+      // "Refer to HL7 Table 0287 - Problem/goal action code", read
+      // 2026-12-24 at hl7.eu): DE DELETE, UN UNLINK (CodeSystem v2-0287,
+      // hl7.terminology 7.5.0). HL7's PRT maps test table 0206's D Delete.
+      final prt2 =
+          seg.name == 'PRT' ? seg.field(2).first.component(1).text : null;
+      if (const {'D', 'DE', 'UN'}.contains(prt2)) {
+        note(where, 'PRT-2 $prt2: the participation is withdrawn; not written');
         continue;
       }
       final ctx = _Ctx(this, seg, null, null, occurrence: occ);
@@ -677,6 +682,19 @@ class _Run {
       for (var r = 0; r < reps.length; r++) {
         final v = reps[r];
         if (v != null && !v.isValued) continue;
+        // An identifier typed SS (HL7 table 0203 "Social Security number")
+        // in any CX field: not converted, as PID-19 is not (_notConverted).
+        if (row.v2Type == 'CX' && v?.component(5).text == 'SS') {
+          if (written['ssn ${row.identifier} $r'] == null) {
+            written['ssn ${row.identifier} $r'] = 1;
+            note(
+              where,
+              'an identifier typed SS, a Social Security number, '
+              'is not converted',
+            );
+          }
+          continue;
+        }
         final ctx = _Ctx(this, seg, v, row.v2Type);
         if (!_holds(
           row.condition,
@@ -848,6 +866,10 @@ class _Run {
     final coded =
         (_tripletTypes.contains(base) && _codedFlavours.contains(flavour)) ||
         ((base == 'ID' || base == 'IS') && vocab != null);
+    if (name == 'HD[uri]') {
+      _hdSystem(into, value, where);
+      return;
+    }
     final map = _fieldMap(hl7DatatypeMaps, name);
     var slot = into;
     if (coded) {
@@ -1485,8 +1507,12 @@ class _Run {
         switch (t.element.jsonName) {
           case 'value':
             value = '${d.$1}';
-          case 'unit' || 'code':
+          case 'unit':
+            // R4 drt-1: "There SHALL be a code if there is a value and it
+            // SHALL be an expression of time" (Duration, 4.0.1 package). HL7's
+            // TQ map has no code row; the UCUM unit is the code.
             value = d.$2;
+            entryFor(t.parent, 'code', 0, repeats: false).value ??= d.$2;
           case 'system':
             _put(t, 'http://unitsofmeasure.org', where);
             return;
@@ -1534,42 +1560,54 @@ class _Run {
     final c = toFhirPrimitive(value, type);
     if (c.value == null &&
         type == 'instant' &&
-        t.element.path == 'Provenance.recorded' &&
-        _recordedWithoutSeconds(t, value, where)) {
+        t.element.path == 'Provenance.recorded') {
+      if (c.note != null) note(where, c.note!);
+      _absentRecorded(t, value, where);
       return;
     }
     if (c.note != null) note(where, c.note!);
     if (c.value != null) _put(t, c.value!, where);
   }
 
-  /// A version 2 time without seconds for Provenance.recorded, an instant R4
-  /// requires (MSH-7 in MSH[Provenance-Source], PID-33 in
-  /// PID[Provenance-Patient]). OpenEvidence 2026-12-24 (A5, N4): do not
-  /// zero-fill an instant; put the zero-filled time in occurredDateTime (R4
-  /// dateTime: seconds "may be zero-filled") and a data-absent-reason
-  /// extension on recorded. The reason is "not-permitted", "The value is not
+  /// A version 2 time that is not an instant, for Provenance.recorded, which
+  /// R4 requires (MSH-7 in MSH[Provenance-Source]; PID[Provenance-Patient]
+  /// sends PID-33 to occurredDateTime and recorded is the conversion's
+  /// clock). OpenEvidence 2026-12-24 (A5): "ServiceRequest.status and
+  /// Provenance.recorded are both required, so leaving them empty produces
+  /// invalid resources"; for the source Provenance "put the zero-filled
+  /// MSH-7 in occurredDateTime, and put a data-absent-reason extension on
+  /// recorded". occurredDateTime takes what R4 dateTime can hold of the
+  /// text (seconds "may be zero-filled"; a time needs a zone, so a time
+  /// without one keeps its date). The reason (CodeSystem data-absent-reason,
+  /// 4.0.1 package, read 2026-12-24) is "not-permitted", "The value is not
   /// permitted in this context (e.g. due to profiles, or the base data
-  /// types)" (CodeSystem data-absent-reason, 4.0.1 package, read 2026-12-24):
-  /// a time to the minute is not an instant. False when the text is not a
-  /// time at all.
-  bool _recordedWithoutSeconds(_SlotTarget t, String text, String where) {
+  /// types)", when the text is a date or time an instant cannot hold; and
+  /// "error", "Some system or workflow process error means that the
+  /// information is not available", when the text is not a version 2 date
+  /// at all (a local choice: the sender's value is malformed).
+  void _absentRecorded(_SlotTarget t, String text, String where) {
     final dt = toFhirPrimitive(text, 'dateTime').value;
-    if (dt is! String || !dt.contains('T')) return false;
-    entryFor(t.parent, 'occurredDateTime', 0, repeats: false).value ??= dt;
+    final readable = dt is String;
+    if (readable) {
+      entryFor(t.parent, 'occurredDateTime', 0, repeats: false).value ??= dt;
+    }
     final ext = _objectOf(t, 'extension', where);
-    if (ext == null) return false;
+    if (ext == null) return;
     final e = entryFor(ext, 'extension', 'dar', repeats: true);
     final n = FNode(FhirScope.root('Extension'));
     e.value = n;
+    final reason = readable ? 'not-permitted' : 'error';
     entryFor(n, 'url', 0, repeats: false).value =
         'http://hl7.org/fhir/StructureDefinition/data-absent-reason';
-    entryFor(n, 'valueCode', 0, repeats: false).value = 'not-permitted';
+    entryFor(n, 'valueCode', 0, repeats: false).value = reason;
     note(
       where,
-      '"$text" has no seconds: written to Provenance.occurredDateTime as '
-      '$dt; recorded carries data-absent-reason not-permitted',
+      readable
+          ? '"$text" is not an instant: written to Provenance.occurredDateTime '
+              'as $dt; recorded carries data-absent-reason $reason'
+          : '"$text" is not a version 2 date/time; recorded carries '
+              'data-absent-reason $reason',
     );
-    return true;
   }
 
   /// Text written to Narrative.div (PV2-12 to Encounter.text.div). R4
@@ -1846,7 +1884,10 @@ class _Run {
     }
     final msh4 = message.segments.first.field(4).first;
     final facility = msh4.component(1).text ?? msh4.component(2).text;
-    if (facility == null) return null;
+    if (facility == null) {
+      note('MSH-4', 'a local "$system" code cannot be scoped: MSH-4 is empty');
+      return null;
+    }
     return '$localCodeSystemBase/${Uri.encodeComponent(facility)}/'
         '${Uri.encodeComponent(system)}';
   }
@@ -2140,7 +2181,7 @@ class _Run {
       case NarrativeRule.authorityIsSystem:
         return _authorityIsSystem(value);
       case NarrativeRule.authorityIsOrganization:
-        return value != null && value.isValued && !_authorityIsSystem(value);
+        return _authorityIsOrganization(value);
       case NarrativeRule.tq3Duration:
         return _tq3Duration(value) != null;
       case NarrativeRule.tq3NotDuration:
@@ -2167,13 +2208,15 @@ class _Run {
   /// decide by MSH-12. ORC-4 is EI in versions 2.5.1, 2.6 and 2.7 (each
   /// version's chapter 4, "ORC-4 Placer Group Number (EI)", read 2026-12-24
   /// at hl7.eu), so through 2.7 it is EI and a subcomponent is reported as
-  /// malformed. In a later version a subcomponent means EIP.
+  /// malformed. From 2.8 it is EIP (v2.8 chapter 4, "4.5.1.4 ORC-4 Placer
+  /// Group Number (EIP) 00218", read 2026-12-24 at hl7.eu); "An EIP without
+  /// subcomponents would also be misread as EI" (N32-N37).
   bool _orc4IsEip(V2Segment orc, String where) {
     final sub = orc.field(4).first.parts.any((p) => p.contains('\u0002'));
     final version = message.segments.first.field(12).first.component(1).text;
     final m = RegExp(r'^2\.(\d+)').firstMatch(version ?? '');
     final upTo27 = m == null || int.parse(m[1]!) <= 7;
-    if (!upTo27) return sub;
+    if (!upTo27) return true;
     if (sub) {
       note(
         where,
@@ -2185,32 +2228,91 @@ class _Run {
     return false;
   }
 
-  /// PRT-10 as a UDI carrier. OpenEvidence 2026-12-24 (N44): "Treat PRT-10
-  /// as a UDI carrier when its text starts with "(01)" (the GS1 human
-  /// readable form) or "+" (HIBCC)."
-  static bool _isUdiCarrier(V2Value? v) {
-    final t = v?.text;
-    return t != null && (t.startsWith('(01)') || t.startsWith('+'));
+  /// Whether an assigning authority (HD) names an identifier system.
+  /// OpenEvidence 2026-12-24 (N55, N56, N68-N73).
+  bool _authorityIsSystem(V2Value? hd) => _authoritySystem(hd) != null;
+
+  /// Whether the authority's namespace ID (HD.1) is a name with no known
+  /// system: N55, N56 "A namespace name alone goes to assigner"; N68, N70,
+  /// N72 "Yes only when the authority is a name without a universal ID". A
+  /// name beside a typed universal ID goes to both ("Both may be written").
+  bool _authorityIsOrganization(V2Value? hd) {
+    final name = hd?.component(1).text;
+    return name != null && _knownAuthority(name) == null;
   }
 
-  /// Whether an assigning authority (HD) names an identifier system rather
-  /// than an organization. OpenEvidence 2026-12-24 (N55, N56, N68-N73): a
-  /// system when the authority is a typed universal ID (HD.2 with HD.3 ISO,
-  /// UUID or URI), or a name the configuration or table 0396 maps to a known
-  /// system; a name alone is an organization. HL7's HD[uri] map writes the
-  /// universal ID only when HD.1 is empty, so a name with a universal ID
-  /// whose name is unknown stays an organization (its HD[Organization] map
-  /// keeps the universal ID as the organization's identifier).
-  bool _authorityIsSystem(V2Value? hd) {
-    if (hd == null || !hd.isValued) return false;
+  String? _knownAuthority(String name) =>
+      systemForCodingSystem(name) ?? owner.assigningAuthoritySystems[name];
+
+  /// The identifier system an assigning authority (HD) names, or null: a
+  /// known name, else a universal ID typed ISO (urn:oid:), UUID (urn:uuid:)
+  /// or URI (as sent). OpenEvidence 2026-12-24, N55, N56: "A universal ID
+  /// typed ISO, UUID or URI goes to identifier.system"; "The common US
+  /// identifier URIs (SSN, NPI) are few enough to list in configuration".
+  String? _authoritySystem(V2Value? hd) {
+    if (hd == null || !hd.isValued) return null;
     final name = hd.component(1).text;
-    if (name != null) {
-      return systemForCodingSystem(name) != null ||
-          owner.assigningAuthoritySystems.containsKey(name);
+    final known = name == null ? null : _knownAuthority(name);
+    if (known != null) return known;
+    final id = hd.component(2).text;
+    if (id == null) return null;
+    return switch (hd.component(3).text?.toUpperCase()) {
+      'ISO' => 'urn:oid:$id',
+      'UUID' => 'urn:uuid:$id',
+      'URI' => id,
+      _ => null,
+    };
+  }
+
+  /// HD[uri], used only for an identifier's system from an assigning
+  /// authority (CX.4, XCN.9, XON.6). HL7's rows write HD.1 itself, and HD.2
+  /// only when HD.1 is empty, so a name beside a typed universal ID would
+  /// lose the universal ID the ruling sends to the system
+  /// ([_authoritySystem]).
+  void _hdSystem(_Target into, V2Value hd, String where) {
+    final uri = _authoritySystem(hd);
+    if (uri == null) {
+      note(
+        where,
+        'no system known for assigning authority "${hd.leaves.join('&')}"',
+      );
+      return;
     }
-    final type = hd.component(3).text?.toUpperCase();
-    return hd.component(2).text != null &&
-        const {'ISO', 'UUID', 'URI'}.contains(type);
+    if (into is _SlotTarget) {
+      _put(into, uri, where);
+    } else {
+      note(where, 'a system "$uri" with no element to hold it');
+    }
+  }
+
+  /// PRT-10 as a UDI carrier. OpenEvidence 2026-12-24 (N44): "A UDI can
+  /// often be recognized by its prefix, such as "(01)" for GS1 or "+" for
+  /// HIBCC, or by its assigning authority. Use udiCarrier then."
+  static bool _isUdiCarrier(V2Value? v) {
+    final t = v?.text;
+    if (t == null) return false;
+    return t.startsWith('(01)') || t.startsWith('+') || _udiAuthority(v!);
+  }
+
+  /// PRT-10 is EI; its assigning authority (EI.2 namespace, EI.3 universal
+  /// ID) names a UDI issuer: R4 Device.udiCarrier.issuer (4.0.1 package,
+  /// read 2026-12-24) lists the US FDA issuers GS1, HIBCC and ICCBBA, with
+  /// NamingSystem URIs http://hl7.org/fhir/NamingSystem/gs1-di, hibcc-dI,
+  /// iccbba-blood-di and iccbba-other-di.
+  static bool _udiAuthority(V2Value ei) {
+    for (final c in [ei.component(2).text, ei.component(3).text]) {
+      if (c == null) continue;
+      final u = c.toUpperCase();
+      if (const {'GS1', 'HIBCC', 'ICCBBA'}.contains(u)) return true;
+      if (u.startsWith('HTTP://HL7.ORG/FHIR/NAMINGSYSTEM/') &&
+          (u.endsWith('GS1-DI') ||
+              u.endsWith('HIBCC-DI') ||
+              u.endsWith('ICCBBA-BLOOD-DI') ||
+              u.endsWith('ICCBBA-OTHER-DI'))) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /// TQ.3 as a value and UCUM unit, or null. HL7 v2.5.1 Chapter 2A,
