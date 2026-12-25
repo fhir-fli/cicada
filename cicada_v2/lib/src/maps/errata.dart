@@ -118,6 +118,25 @@ class CellErratum {
 /// (on row [CellErratum.row] when given) equal to [CellErratum.from] and
 /// stops if an entry matches no cell.
 const List<CellErratum> cellErrata = [
+  // TQ[ServiceRequest], TQ.3: three rows write "occurenceTiming", one r
+  // short of ServiceRequest.occurrenceTiming, which TQ.2, TQ.4, TQ.5 and
+  // TQ.12 in the same file spell right. Still misspelt on HL7 master
+  // 2026-12-24.
+  CellErratum(
+    'TQ[ServiceRequest]',
+    'occurenceTiming.repeat.boundsDuration.value',
+    'occurrenceTiming.repeat.boundsDuration.value',
+  ),
+  CellErratum(
+    'TQ[ServiceRequest]',
+    'occurenceTiming.repeat.boundsDuration.unit',
+    'occurrenceTiming.repeat.boundsDuration.unit',
+  ),
+  CellErratum(
+    'TQ[ServiceRequest]',
+    'occurenceTiming.repeat.boundsDuration.system',
+    'occurrenceTiming.repeat.boundsDuration.system',
+  ),
   // PV1[Encounter], PV1-42 Pending Location: the assignment "reserved" sits
   // on the location row and the status row has none in its assignment
   // column (only "reserved" in its Comments column), so the status row

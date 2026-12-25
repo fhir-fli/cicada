@@ -84,11 +84,13 @@ segment	OBX[Observation-Component]	OBX-11	status.extension[1].valueCodeableConce
 segment	OBX[Observation-Component]	OBX-11	status.extension[1].valueCodeableConcept.coding.system	IF OBX-11 IS "X"		
 segment	OBX[Observation-Component]	OBX-11	dataAbsentReason.coding[2].code	IF OBX-11 IS "N"		
 segment	OBX[Observation-Component]	OBX-11	dataAbsentReason.coding[2].system	IF OBX-11 IS "N"		
+segment	OBX[Observation-Component]	OBX-23	performer[2](Organization)	IF OBX-25 NOT VALUED		
 segment	OBX[Observation-Component]	OBX-23	performer[2](PractitionerRole.organization(Organization))	IF OBX-25 VALUED		
+segment	OBX[Observation-Component]	OBX-24	performer[2](Organization.address)	IF OBX-25 NOT VALUED		
 segment	OBX[Observation-Component]	OBX-24	performer[2](PractitionerRole.organization(Organization.address))	IF OBX-25 VALUED		
-segment	OBX[Observation-Component]	OBX-33	extension[1].uri	IF OBX-33 COUNT>1		
+segment	OBX[Observation-Component]	OBX-33	extension[1].url	IF OBX-33 COUNT>1		
 segment	OBX[Observation-Component]	OBX-33	extension[1].valueReference(Group.member.entity(Specimen.identifier[1]))	IF OBX-33 COUNT>1		
-segment	OBX[Observation-Component]	OBX-33	extension[2].uri	IF OBX-33 COUNT>1		
+segment	OBX[Observation-Component]	OBX-33	extension[2].url	IF OBX-33 COUNT>1		
 segment	OBX[Observation-Component]	OBX-33	extension[2].valueReference(Group.member.entity(Specimen.identifier[2]))	IF OBX-33 COUNT>1		
 segment	OBX[Observation-Component]	OBX-33	specimen(Specimen.identifier[1])	IF OBX-33 COUNT=1		
 segment	OBX[Observation-Component]	OBX-33	specimen(Specimen.identifier[2])	IF OBX-33 COUNT=1		
@@ -132,9 +134,9 @@ segment	OBX[Observation]	OBX-23	performer[2](Organization)	IF OBX-25 NOT VALUED
 segment	OBX[Observation]	OBX-23	performer[2](PractitionerRole[1].organization(Organization))	IF OBX-25 VALUED		
 segment	OBX[Observation]	OBX-24	performer[2](Organization.address)	IF OBX-25 NOT VALUED		
 segment	OBX[Observation]	OBX-24	performer[2](PractitionerRole[1].organization(Organization.address))	IF OBX-25 VALUED		
-segment	OBX[Observation]	OBX-33	extension[1].uri	IF OBX-33 COUNT>1		
+segment	OBX[Observation]	OBX-33	extension[1].url	IF OBX-33 COUNT>1		
 segment	OBX[Observation]	OBX-33	extension[1].valueReference(Group.member.entity(Specimen.identifier[1]))	IF OBX-33 COUNT>1		
-segment	OBX[Observation]	OBX-33	extension[2].uri	IF OBX-33 COUNT>1		
+segment	OBX[Observation]	OBX-33	extension[2].url	IF OBX-33 COUNT>1		
 segment	OBX[Observation]	OBX-33	extension[2].valueReference(Group.member.entity(Specimen.identifier[2]))	IF OBX-33 COUNT>1		
 segment	OBX[Observation]	OBX-33	specimen(Specimen.identifier[1])	IF OBX-33 COUNT=1		
 segment	OBX[Observation]	OBX-33	specimen(Specimen.identifier[2])	IF OBX-33 COUNT=1		
@@ -279,9 +281,9 @@ datatype	SN[Range]	SN.1		IF NOT EQUAL TO "="
 datatype	SN[Ratio]		extension[1].url	If SN.3 OR SN.4 VALUED		
 datatype	SN[Ratio]		extension[1].valueString	If SN.3 OR SN.4 VALUED		
 datatype	SN[Ratio]	SN.1	numerator.comparator	IF NOT EQUAL TO "="		
-datatype	TQ[ServiceRequest]	TQ.3	occurenceTiming.repeat.boundsDuration.value			If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.
-datatype	TQ[ServiceRequest]	TQ.3	occurenceTiming.repeat.boundsDuration.unit			If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.
-datatype	TQ[ServiceRequest]	TQ.3	occurenceTiming.repeat.boundsDuration.system			If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.
+datatype	TQ[ServiceRequest]	TQ.3	occurrenceTiming.repeat.boundsDuration.value			If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.
+datatype	TQ[ServiceRequest]	TQ.3	occurrenceTiming.repeat.boundsDuration.unit			If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.
+datatype	TQ[ServiceRequest]	TQ.3	occurrenceTiming.repeat.boundsDuration.system			If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.
 datatype	TQ[ServiceRequest]	TQ.3				If TQ.3 cannot be parsed/translated into the duration datatype
 datatype	XAD[Address]	XAD.7	type	IF XAD.7 IN ("M", "SH")		
 datatype	XAD[Address]	XAD.7	use	IF XAD.7 IN ("BA", "BI", "C", "B", "H", "O")		

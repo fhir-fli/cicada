@@ -16,7 +16,9 @@ files or the errata.
   copy does not, and table 0301 code `L,M,N` is a real v2-0301 code that
   HL7's converter cut to `L`.
 - `table_0396_check.tsv` (`check_table_0396.dart`): each table 0396 entry is a
-  code of CodeSystem v2-0396 and its URL a preferred NamingSystem address.
+  code of CodeSystem v2-0396 and its URL a preferred NamingSystem address;
+  each PHIN VADS entry (NIP001, NIP002) a v2-0396 code whose OID is the
+  system of a PHIN VADS value set.
 - `narrative_options.tsv` (`list_narrative_options.dart`): every narrative
   condition in the VXU chain (76 cells, 75 options on 2026-12-24) with the
   option cicada takes and why; the tool fails if a cell has no option or an
@@ -32,12 +34,12 @@ files or the errata.
   both ways with Microsoft's expected Bundles. Every unpaired resource and
   every differing leaf has a class and a reason from
   `msconv_difference_rules.tsv`; the script fails if a row has no rule or a
-  rule no row. 2026-12-24: 401 rows; 246 HL7 map (ours follows a row
-  Microsoft does not), 32 Microsoft scope (IN1, IN2, GT1, TQ1, outside the
-  HL7 VXU map), 26 placeholder systems, 24 text only, 17 narrative default,
-  13 time zone, 10 source defect, 10 local rule, 6 Microsoft CDC layer, 5
-  pairing, 4 Microsoft extension, 3 source gap, 3 R4, 1 Microsoft default,
-  1 CDC rule.
+  rule no row. 2026-12-24, after OpenEvidence's rulings were applied: 412
+  rows; 247 HL7 map (ours follows a row Microsoft does not), 31 Microsoft
+  scope (IN1, IN2, GT1, TQ1, outside the HL7 VXU map), 26 OE ruling, 26
+  placeholder systems, 24 text only, 13 time zone, 10 local rule, 10 source
+  defect, 7 pairing, 6 Microsoft CDC layer, 4 Microsoft extension, 3 source
+  gap, 3 R4, 1 CDC rule, 1 Microsoft default.
 - `source_defects.tsv` (by hand): defects in HL7's maps that cicada reports
   and does not correct, each with why; the corrected ones are in
   lib/src/maps/errata.dart.

@@ -1,11 +1,9 @@
 // The interpreter on the CDC guide's example VXU and on small messages, each
 // assertion taken from the guide, HL7 Version 2 to FHIR 1.0.0 or FHIR R4,
-// never from what the code happens to write. Five assert our own proposals.
-// OpenEvidence ruled on three 2026-12-24 (cicada_generator/lib/crosswalk/
-// oe_answers/v2-mapping-2026-12-24.md, not yet applied): a cellular phone's
-// use mobile (A4), RXA-6 999 gives no doseQuantity (A2), RXA-9 sets
-// primarySource (A1). Two were not asked: XPN.11 empty gives order G, and
-// Narrative status additional.
+// never from what the code happens to write. Where those leave a choice,
+// OpenEvidence ruled 2026-12-24 (cicada_generator/lib/crosswalk/oe_answers/
+// v2-mapping-2026-12-24.md and v2-followup-2026-12-24.md), cited by item.
+// test/oe_rulings_test.dart holds the rest of those rulings.
 // The tests walk decoded Bundle JSON, whose values are dynamic.
 // ignore_for_file: avoid_dynamic_calls
 
@@ -149,7 +147,7 @@ void main() {
       );
     });
 
-    test('OBX stay Observations; a VIS code with no URI keeps its text', () {
+    test('OBX stay Observations; the VIS bar code is coded', () {
       final obs = _all(r, 'Observation');
       expect(obs, hasLength(6));
       final elig = obs.firstWhere(
@@ -160,19 +158,37 @@ void main() {
         'code': 'V02',
         'display': 'Medicaid',
       });
-      // cdcgs1vis has no URI in HL7 Terminology 7.5.0; the guide carries a
-      // code over only "If an appropriate uri is known for the code system"
-      // (read 2026-12-24 from implementation_considerations.md).
+      // cdcgs1vis is HL7 Terminology 7.5.0 NamingSystem CDCVIS, preferred
+      // URI https://www.cdc.gov/vaccines/hcp/vis/index.html. OpenEvidence
+      // (A7): keep the VIS bar code as a coding.
       final vis = obs.firstWhere(
         (o) => o['code']['coding'][0]['code'] == '69764-9',
       );
-      expect(vis['valueCodeableConcept'], {'text': 'Multivaccine VIS'});
+      expect(vis['valueCodeableConcept'], {
+        'coding': [
+          {
+            'system': 'https://www.cdc.gov/vaccines/hcp/vis/index.html',
+            'code': '253088698300026411121116',
+            'display': 'Multivaccine VIS',
+          },
+        ],
+      });
     });
 
     test('the gaps are reported, not filled', () {
+      // MSH-7 201201130000-500 has a three-digit zone, which DTM's +/-ZZZZ
+      // does not allow, so Provenance.recorded has nothing to hold.
       final issues = _issues(r);
-      expect(issues, contains(contains('ServiceRequest.status is required')));
       expect(issues, contains(contains('MSH-7')));
+      expect(issues, contains(contains('Provenance.recorded is required')));
+    });
+
+    test('historical doses get no order; given doses a completed one', () {
+      // OpenEvidence N6: no ServiceRequest for RXA-9 01 to 08. A6: RXA-20 CP
+      // gives ServiceRequest.status completed. The first ORDER is 01.
+      final orders = _all(r, 'ServiceRequest');
+      expect(orders, hasLength(2));
+      expect([for (final o in orders) o['status']], ['completed', 'completed']);
     });
   });
 
@@ -209,16 +225,32 @@ void main() {
       expect(t['use'], 'mobile');
     });
 
-    test('a field-level use wins over the cellular default', () {
-      // PID-14 Phone Number - Business: "IF PID-14.2 IS NOT VALUED" its row
-      // assigns use work.
+    test('a cellular phone is mobile over the field default', () {
+      // PID-14 Phone Number - Business assigns use work "IF PID-14.2 IS NOT
+      // VALUED". OpenEvidence A4: "A default inferred from the field should
+      // not override an explicit CP."
       final r = _convert(
         _vxu(
           pid: 'PID|1||1^^^X^MR||Doe^Jane||20200101|F||||||^^CP^^^404^5551234',
         ),
       );
       final t = _all(r, 'Patient').single['telecom'][0] as Map;
-      expect(t['use'], 'work');
+      expect(t['use'], 'mobile');
+    });
+
+    test('an explicit XTN-2 use wins over the cellular default', () {
+      // XTN-2 PRN, Primary Residence Number; HL7's
+      // TelecommunicationUseCode map gives home. A4: "If XTN-2 is present,
+      // keep that use."
+      final r = _convert(
+        _vxu(
+          pid:
+              'PID|1||1^^^X^MR||Doe^Jane||20200101|F|||||^PRN^CP^^^404^5551234',
+        ),
+      );
+      final t = _all(r, 'Patient').single['telecom'][0] as Map;
+      expect(t['system'], 'phone');
+      expect(t['use'], 'home');
     });
 
     test('Narrative.div is escaped XHTML, with a status', () {
@@ -266,11 +298,37 @@ void main() {
       },
     );
 
-    test('a code whose system has no URI is kept as text only', () {
+    test('a local code is scoped to the sending facility', () {
+      // Table 0396 L, "Local general code". OpenEvidence A7: "Scope local
+      // "L" codes to the sending facility"; A1: a system with no registered
+      // OID gets a URI the engine owns. MSH-4 is B.
       final r = _convert(
         _vxu(
           extra:
               'PV1|1|O||||||||||||||||||||||||||||||||||||Vegan^Vegan diet^L',
+        ),
+      );
+      final enc = _all(r, 'Encounter').single;
+      expect(enc['hospitalization']['dietPreference'][0], {
+        'coding': [
+          {
+            'system':
+                'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/v2-local/B/L',
+            'code': 'Vegan',
+            'display': 'Vegan diet',
+          },
+        ],
+      });
+    });
+
+    test('a code whose system has no URI is kept as text only', () {
+      // A table 0396 name that is neither known nor local: the guide
+      // carries a code over only "If an appropriate uri is known for the
+      // code system" (implementation_considerations.md, read 2026-12-24).
+      final r = _convert(
+        _vxu(
+          extra:
+              'PV1|1|O||||||||||||||||||||||||||||||||||||Vegan^Vegan diet^ZZZ',
         ),
       );
       final enc = _all(r, 'Encounter').single;

@@ -41,6 +41,26 @@ const Map<String, String> table0396 = {
   // system as urn:oid:2.16.840.1.114222.4.5.274.
   'CDCPHINVS':
       'https://phinvads.cdc.gov/vads/ViewCodeSystem.action?id=2.16.840.1.114222.4.5.274',
+  // cdcgs1vis, the VIS bar codes (OBX-5 under 69764-9; a table 0396 code in
+  // HL7 Terminology 7.5.0, not in the CDC selection): NamingSystem CDCVIS,
+  // whose preferred URI this is; its description points to CDC's VIS bar
+  // code lookup table, the codes the guide sends.
+  'cdcgs1vis': 'https://www.cdc.gov/vaccines/hcp/vis/index.html',
+};
+
+/// Table 0396 names HL7 Terminology gives no URI for, whose code system PHIN
+/// VADS registers with an OID. OpenEvidence 2026-12-24 (A1): "a registered
+/// OID as urn:oid: if PHIN VADS lists one". Each OID is the system of the
+/// PHIN VADS value set named beside it, whose codes are the CDC guide's
+/// table (read 2026-12-24 in us.cdc.phinvads 0.12.0; checked by
+/// tool/check_table_0396.dart).
+const Map<String, String> phinVadsSystems = {
+  // NIP001 Immunization information source (RXA-9), codes 00 to 08: value
+  // set 2.16.840.1.113883.3.88.12.80.39 "Immunization Information Source".
+  'NIP001': 'urn:oid:2.16.840.1.114222.4.5.293',
+  // NIP002 Substance refusal reason (RXA-18), codes 00 to 03: value set
+  // 2.16.840.1.114222.4.11.3380 "Substance Refusal Reason (IIS)".
+  'NIP002': 'urn:oid:2.16.840.1.114222.4.5.294',
 };
 
 final _hl7Table = RegExp(r'^HL7(\d{4})$');
@@ -53,5 +73,5 @@ final _hl7Table = RegExp(r'^HL7(\d{4})$');
 String? systemForCodingSystem(String name) {
   final t = _hl7Table.firstMatch(name);
   if (t != null) return v2TableSystems[t[1]];
-  return table0396[name];
+  return table0396[name] ?? phinVadsSystems[name];
 }
