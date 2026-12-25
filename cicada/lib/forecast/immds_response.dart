@@ -291,6 +291,12 @@ List<OperationOutcomeIssue> _allergyToVerifyIssues(ForecastResult result) {
                 system: '$_cicadaCs/clinical-check'.toFhirUri,
                 code: 'allergy-to-verify'.toFhirCode,
               ),
+              // The CDSi observation the record may meet, in the system the
+              // observation ConceptMap targets.
+              Coding(
+                system: '$_cicadaCs/cdsi-observation-codes'.toFhirUri,
+                code: entry.key.toFhirCode,
+              ),
             ],
             text:
                 '${source.reference ?? source.display} may meet CDSi '
@@ -301,15 +307,16 @@ List<OperationOutcomeIssue> _allergyToVerifyIssues(ForecastResult result) {
                         'it before giving a vaccine it would contraindicate.'
                     .toFhirString,
           ),
-          // The record at fault, as the dose issues name theirs, so a reader
-          // can put the note beside each recommendation listing the same
-          // record in supportingPatientInformation (OpenEvidence 2026-12-25,
-          // v2-reply-2026-12-25.md, 7: "Put 'verify this allergy record' in
-          // every recommendation set the allergy affects").
-          expression:
-              source.reference == null
-                  ? null
-                  : <FhirString>[source.reference!.toFhirString],
+          // The record at fault, as a FHIRPath into the request (R4
+          // OperationOutcome.issue.expression is "A simple subset of
+          // FHIRPath"), as the dose issues name theirs ([_immunizationPath]).
+          // With the observation coding above, a reader can put the note
+          // beside each recommendation it bears on, the ones listing the
+          // same record in supportingPatientInformation for this observation
+          // (OpenEvidence 2026-12-25, v2-reply-2026-12-25.md, 7: "Put 'verify
+          // this allergy record' in every recommendation set the allergy
+          // affects").
+          expression: _requestPath(source.reference),
         ),
   ];
 }
@@ -464,6 +471,20 @@ List<OperationOutcomeIssue> _afterAssessmentIssues(ForecastResult result) {
         ),
       )
       .toList();
+}
+
+/// A FHIRPath naming the resource a `Type/id` reference points at in the
+/// request, or null for any other reference.
+List<FhirString>? _requestPath(String? reference) {
+  final m = RegExp(r'^([A-Za-z]+)/([A-Za-z0-9\-.]{1,64})$').firstMatch(
+    reference ?? '',
+  );
+  if (m == null) return null;
+  return <FhirString>[
+    'Parameters.parameter.resource.ofType(${m.group(1)})'
+            ".where(id='${m.group(2)}')"
+        .toFhirString,
+  ];
 }
 
 /// A FHIRPath naming one Immunization in the request.

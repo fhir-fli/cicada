@@ -163,9 +163,13 @@ String buildRspZ42(
   // The evaluated history. A dose the VXU deleted (RXA-21 D) is never
   // echoed (OpenEvidence 2026-12-25, v2-reply-2026-12-25.md, 9).
   for (final dose in history) {
-    final rxa = _echoRxa(dose.rxa);
-    if (rxa == null) continue;
     final ref = 'Immunization/${dose.immunizationId}';
+    final rxa = _echoRxa(dose.rxa);
+    if (rxa == null) {
+      // A deleted dose's notes go with it, not into ERR.
+      usedIssues.addAll(issues.where((i) => _expressions(i).contains(ref)));
+      continue;
+    }
     final evals =
         evaluations
             .where((e) => e.immunizationEvent.reference?.valueString == ref)
@@ -243,9 +247,7 @@ String buildRspZ42(
                     // 2026-12-25, 7): the engine lists the record on each
                     // recommendation it would contraindicate.
                     (_issueCode(i) == 'allergy-to-verify' &&
-                        (i.expression ?? const <FhirString>[]).any(
-                          (e) => supporting.contains(e.valueString),
-                        )),
+                        _allergyBearsOn(i, group, supporting)),
               )
               .toList();
       usedIssues.addAll(notes);
@@ -262,6 +264,11 @@ String buildRspZ42(
   // missing MSH-11) takes it and these sentences follow in its ERR-8;
   // otherwise they travel as information (ERR-3 0 "Message accepted",
   // ERR-4 I).
+  if (warning != null && warning.severity == ErrSeverity.error) {
+    // MSA-1 is AA here, "Message was accepted without error" (Table 0008);
+    // a message with an error is answered with an ACK, AR or AE, instead.
+    throw ArgumentError('Z42 is MSA AA; an error ERR needs an ACK instead.');
+  }
   final rest =
       issues.where((i) => !usedIssues.contains(i)).map(_issueText).toList();
   final err = switch ((warning, rest.isEmpty)) {
@@ -363,13 +370,53 @@ Set<String> _expressions(OperationOutcomeIssue i) => {
     if (e.valueString != null) ...[
       if (e.valueString!.startsWith('Immunization/'))
         e.valueString!.split('.').first,
-      if (e.valueString!.contains('ofType(Immunization)'))
-        for (final m in _whereId.allMatches(e.valueString!))
-          'Immunization/${m.group(1)}',
+      for (final m in _whereId.allMatches(e.valueString!))
+        '${m.group(1)}/${m.group(2)}',
     ],
 };
 
-final _whereId = RegExp(r"ofType\(Immunization\)\.where\(id='([^']*)'\)");
+/// `ofType(Type).where(id='x')` in a FHIRPath into the request.
+final _whereId = RegExp(r"ofType\((\w+)\)\.where\(id='([^']*)'\)");
+
+/// Whether an allergy-to-verify note bears on the recommendation for
+/// [group]: the recommendation lists the record (supportingPatientInformation,
+/// which the engine fills with the records whose observation contraindicates
+/// one of the group's series), and the note's CDSi observation is a
+/// contraindication of an antigen in the group. One record can be a
+/// candidate for several observations (a tobramycin allergy for 106
+/// gentamicin and 107 neomycin), each its own note, and each goes only where
+/// its observation applies.
+bool _allergyBearsOn(
+  OperationOutcomeIssue i,
+  String? group,
+  Set<String> supporting,
+) {
+  if (!_expressions(i).any(supporting.contains)) return false;
+  final observation =
+      i.details?.coding
+          ?.where(
+            (c) =>
+                c.system?.valueString?.endsWith('/cdsi-observation-codes') ??
+                false,
+          )
+          .map((c) => c.code?.valueString)
+          .firstOrNull;
+  if (observation == null) return true;
+  for (final antigen in _groupAntigens[group] ?? const <String>[]) {
+    final ci = antigenSupportingDataMap[antigen]?.contraindications;
+    final codes = <String?>{
+      for (final c
+          in ci?.vaccineGroup?.contraindication ??
+              const <GroupContraindication>[])
+        c.observationCode,
+      for (final c
+          in ci?.vaccine?.contraindication ?? const <VaccineContraindication>[])
+        c.observationCode,
+    };
+    if (codes.contains(observation)) return true;
+  }
+  return false;
+}
 
 String _issueText(OperationOutcomeIssue i) =>
     i.details?.text?.valueString ??
@@ -453,6 +500,7 @@ int _antigenRank(ImmunizationEvaluation e) {
 
 String _evaluationKey(ImmunizationEvaluation e) => [
   _valid(e),
+  _extraneous(e),
   e.doseNumberPositiveInt?.valueString,
   for (final r in e.doseStatusReason ?? const <CodeableConcept>[])
     r.coding?.first.code?.valueString,
@@ -640,27 +688,43 @@ void _writeRecommendation(
 /// Whether dose [n] of [rec]'s series is, or comes after, the series'
 /// recurring dose (CDSi seriesDose recurringDose "Yes"): a Td booster every
 /// 10 years, a yearly influenza dose. Its number counts repeats, not a place
-/// in a series. The series is looked up by name; with none, the FHIR reply's
-/// doses-remaining extension, "Recurring" when the series ends in a recurring
-/// dose, decides.
+/// in a series. The series are the recommendation's own (`series`) or, for a
+/// group several series answer together (DTaP/Tdap/Td), the contributing
+/// series the engine names in the recommendation's detail extension
+/// (`seriesName`); the number is left out only when every one of them is at
+/// or past its recurring dose. With no series named, it is sent.
 bool _nextDoseRecurs(ImmunizationRecommendationRecommendation rec, int n) {
-  final name = rec.series?.valueString;
-  if (name != null) {
-    for (final antigen in antigenSupportingDataMap.values) {
-      for (final series in antigen.series ?? const <Series>[]) {
-        if (series.seriesName != name) continue;
-        final doses = series.seriesDose ?? const <SeriesDose>[];
-        final k = doses.indexWhere((d) => d.recurringDose?.toString() == 'Yes');
-        return k >= 0 && n >= k + 1;
-      }
-    }
+  final names = {
+    if (rec.series?.valueString != null) rec.series!.valueString!,
+    if (rec.series == null) ..._nestedSeriesNames(rec.extension_),
+  };
+  if (names.isEmpty) return false;
+  for (final name in names) {
+    final series = _seriesByName[name];
+    if (series == null) return false;
+    final doses = series.seriesDose ?? const <SeriesDose>[];
+    final k = doses.indexWhere((d) => d.recurringDose?.toString() == 'Yes');
+    if (k < 0 || n < k + 1) return false;
   }
-  return (rec.extension_ ?? const <FhirExtension>[]).any(
-    (e) =>
-        (e.url.valueString?.endsWith('/doses-remaining-ext') ?? false) &&
-        e.valueString?.valueString == 'Recurring',
-  );
+  return true;
 }
+
+Iterable<String> _nestedSeriesNames(List<FhirExtension>? extensions) sync* {
+  for (final e in extensions ?? const <FhirExtension>[]) {
+    if (e.url.valueString == 'seriesName' &&
+        e.valueString?.valueString != null) {
+      yield e.valueString!.valueString!;
+    }
+    yield* _nestedSeriesNames(e.extension_);
+  }
+}
+
+/// CDSi series by name (names are unique across antigens).
+final Map<String, Series> _seriesByName = {
+  for (final antigen in antigenSupportingDataMap.values)
+    for (final series in antigen.series ?? const <Series>[])
+      if (series.seriesName != null) series.seriesName!: series,
+};
 
 /// OBX numbering: OBX-1 through the message, OBX-4 per order group.
 class _ObxWriter {

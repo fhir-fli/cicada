@@ -465,6 +465,26 @@ void main() {
       expect(systems.difference({'99IMD', '99CIC'}), isEmpty);
     });
 
+    test('the DTaP group, answered by three series, still gets its next '
+        'dose number (OpenEvidence 2026-12-25, 11)', () {
+      // The engine sends this group with no series and "Recurring" in its
+      // doses-remaining extension; its three series are at dose 2 of 11.
+      final forecast = s.sublist(s.indexOf('ORC|RE||9999'));
+      final sub = _f(
+        forecast.firstWhere(
+          (l) => _f(l, 3).startsWith('30956-7') && _f(l, 5).startsWith('107^'),
+        ),
+        4,
+      );
+      expect(
+        forecast
+            .where((l) => _f(l, 4) == sub && _f(l, 3).startsWith('30973-2'))
+            .map((l) => _f(l, 5))
+            .toList(),
+        ['2'],
+      );
+    });
+
     test('59782-3 is left out: CDSi counts boosters (Appendix B)', () {
       expect(obx.where((l) => _f(l, 3).startsWith('59782-3')), isEmpty);
     });
@@ -792,6 +812,7 @@ void main() {
       String? series,
       String? doseNumber,
       bool recurringExt = false,
+      List<String> detailSeries = const [],
     }) => {
       'targetDisease': {'text': 'x'},
       'vaccineCode': [
@@ -804,15 +825,31 @@ void main() {
       'forecastStatus': {'text': 'Not Complete'},
       if (series != null) 'series': series,
       if (doseNumber != null) 'doseNumberString': doseNumber,
-      if (recurringExt)
-        'extension': [
+      'extension': [
+        if (recurringExt)
           {
             'url':
                 'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/doses-remaining-ext',
             'valueString': 'Recurring',
           },
-        ],
+        // The engine's per-series detail (immds_response.dart
+        // _seriesDetailExt), one per contributing series, as it writes them
+        // for a DTaP forecast.
+        for (final name in detailSeries)
+          {
+            'url':
+                'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/series-detail-ext',
+            'extension': [
+              {'url': 'seriesName', 'valueString': name},
+            ],
+          },
+      ],
     };
+    const dtapSeries = [
+      'Diphtheria standard series',
+      'Pertussis standard series',
+      'Tetanus standard series',
+    ];
     final response = Parameters.fromJson({
       'resourceType': 'Parameters',
       'parameter': [
@@ -834,6 +871,20 @@ void main() {
         // d4: deleted by the VXU.
         eval('d4', 'HepB', 'valid', doseNumber: 1),
         {
+          'name': 'outcome',
+          'resource': {
+            'resourceType': 'OperationOutcome',
+            'issue': [
+              {
+                'severity': 'warning',
+                'code': 'informational',
+                'details': {'text': 'Deleted dose note.'},
+                'expression': ['Immunization/d4'],
+              },
+            ],
+          },
+        },
+        {
           'name': 'recommendation',
           'resource': {
             'resourceType': 'ImmunizationRecommendation',
@@ -844,6 +895,8 @@ void main() {
               rec('88', series: 'Influenza standard series', doseNumber: '1'),
               rec('213', doseNumber: '3', recurringExt: true),
               rec('141', series: 'Influenza standard series', doseNumber: '2'),
+              rec('115', doseNumber: '12', detailSeries: dtapSeries),
+              rec('107', doseNumber: '1', detailSeries: dtapSeries),
             ],
           },
         },
@@ -928,6 +981,8 @@ void main() {
 
     test('9: a dose the VXU deleted (RXA-21 D) is not echoed', () {
       expect(s.indexOf('ORC|RE||4^A'), -1);
+      // Its note goes with it, not into ERR.
+      expect(s.where((l) => l.contains('Deleted dose note')), isEmpty);
       expect(s.where((l) => l.startsWith('RXA|') && l.endsWith('|D')), isEmpty);
     });
 
@@ -939,9 +994,30 @@ void main() {
             '30973-2',
           ).map((l) => '${_f(l, 4)}=${_f(l, 5)}').toList();
       // Sub-ID 1: Tetanus dose 11, the recurring booster. 2: influenza dose 1,
-      // before its recurring dose 2. 3: no series, "Recurring". 4: influenza
-      // dose 2.
-      expect(numbered, ['2=1']);
+      // before its recurring dose 2. 3: no series named; "Recurring" in the
+      // doses-remaining extension says only that the series ends in a
+      // recurring dose, so the number is sent. 4: influenza dose 2. 5: the
+      // DTaP group's three series at dose 12. 6: the same at dose 1.
+      expect(numbered, ['2=1', '3=3', '6=1']);
+    });
+
+    test('12: Z42 (MSA AA) refuses an error ERR (Table 0008)', () {
+      expect(
+        () => buildRspZ42(
+          qbp,
+          pid: 'PID|1',
+          history: const [],
+          response: const Parameters(),
+          assessmentDate: DateTime(2026, 10, 10),
+          sender: _sender,
+          now: _now,
+          controlId: 'c',
+          warning: processingIdProblem(
+            V2Inbound.parse(_qbp.replaceFirst('|793543|P|', '|793543|X|')),
+          ),
+        ),
+        throwsArgumentError,
+      );
     });
 
     test('12: a missing MSH-11 is reported in the one ERR as 101', () {
@@ -986,8 +1062,10 @@ void main() {
   group(
     'allergy note with the vaccines it affects (OpenEvidence 2026-12-25, 7)',
     () {
-      // An unqualified neomycin allergy (RxNorm 7299) is "verify": MMR is still
-      // forecast and the engine lists the record on the MMR recommendation.
+      // A tobramycin allergy (RxNorm 10627) with anaphylaxis is "verify" for
+      // 106 gentamicin and 107 neomycin (OpenEvidence 2026-12-13: a named
+      // non-vaccine aminoglycoside with anaphylaxis). Each observation's note
+      // goes only to the groups it contraindicates.
       final response = forecastFromParameters(
         Parameters.fromJson({
           'resourceType': 'Parameters',
@@ -1005,16 +1083,31 @@ void main() {
               'name': 'allergy',
               'resource': {
                 'resourceType': 'AllergyIntolerance',
-                'id': 'neo',
+                'id': 'tob',
                 'patient': {'reference': 'Patient/p1'},
                 'code': {
                   'coding': [
                     {
                       'system': 'http://www.nlm.nih.gov/research/umls/rxnorm',
-                      'code': '7299',
+                      'code': '10627',
                     },
                   ],
                 },
+                'reaction': [
+                  {
+                    'manifestation': [
+                      {
+                        'coding': [
+                          {
+                            'system': 'http://snomed.info/sct',
+                            'code': '39579001',
+                          },
+                        ],
+                      },
+                    ],
+                    'severity': 'severe',
+                  },
+                ],
               },
             },
           ],
@@ -1033,24 +1126,41 @@ void main() {
         ),
       );
 
-      test('the note is in the MMR set, and not in ERR', () {
-        final obx = s.where((l) => l.startsWith('OBX|')).toList();
-        final mmrSub = _f(
+      final obx = s.where((l) => l.startsWith('OBX|')).toList();
+      List<String> notesOf(String groupCvx) {
+        final sub = _f(
           obx.firstWhere(
-            (l) => _f(l, 3).startsWith('30956-7') && _f(l, 5).startsWith('03^'),
+            (l) =>
+                _f(l, 3).startsWith('30956-7') &&
+                _f(l, 5).startsWith('$groupCvx^'),
           ),
           4,
         );
-        final mmrNotes = obx.where(
-          (l) =>
-              _f(l, 4) == mmrSub &&
-              _f(l, 3).startsWith('30982-3') &&
-              _f(l, 5).startsWith('allergy-to-verify^'),
-        );
-        expect(mmrNotes, isNotEmpty);
-        expect(mmrNotes.every((l) => _f(l, 5).endsWith('^99CIC')), isTrue);
+        return obx
+            .where(
+              (l) =>
+                  _f(l, 4) == sub &&
+                  _f(l, 3).startsWith('30982-3') &&
+                  _f(l, 5).startsWith('allergy-to-verify^'),
+            )
+            .map((l) => _f(l, 5))
+            .toList();
+      }
+
+      test('MMR carries the neomycin note only', () {
+        final notes = notesOf('03');
+        expect(notes, hasLength(1));
+        expect(notes.single, contains('observation 107'));
+        expect(notes.single, endsWith('^99CIC'));
+      });
+      test('influenza carries the gentamicin note only', () {
+        final notes = notesOf('88');
+        expect(notes, hasLength(1));
+        expect(notes.single, contains('observation 106'));
+      });
+      test('neither note is in ERR', () {
         expect(
-          s.where((l) => l.startsWith('ERR|') && l.contains('neo')),
+          s.where((l) => l.startsWith('ERR|') && l.contains('tob')),
           isEmpty,
         );
       });

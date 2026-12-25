@@ -413,11 +413,28 @@ void main() {
             i.details?.coding?.first.code?.valueString == 'allergy-to-verify',
       );
       expect(verify, isNotEmpty);
+      // R4 issue.expression is "A simple subset of FHIRPath".
       expect(
         verify.every(
           (i) =>
               i.expression?.map((e) => e.valueString).toList().toString() ==
-              '[AllergyIntolerance/neo]',
+              "[Parameters.parameter.resource.ofType(AllergyIntolerance)"
+                  ".where(id='neo')]",
+        ),
+        isTrue,
+      );
+      // And the observation it may meet: 107, neomycin.
+      expect(
+        verify.every(
+          (i) =>
+              i.details?.coding?.any(
+                (c) =>
+                    (c.system?.valueString ?? '').endsWith(
+                      '/cdsi-observation-codes',
+                    ) &&
+                    c.code?.valueString == '107',
+              ) ??
+              false,
         ),
         isTrue,
       );
