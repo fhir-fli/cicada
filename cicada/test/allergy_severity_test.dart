@@ -404,7 +404,9 @@ void main() {
       // able to match the issue to supportingPatientInformation.
       final result = evaluateForForecast(request(neomycin()));
       final issues = <OperationOutcomeIssue>[
-        for (final p in buildImmdsResponse(result).parameter ?? [])
+        for (final p
+            in buildImmdsResponse(result).parameter ??
+                const <ParametersParameter>[])
           if (p.resource is OperationOutcome)
             ...(p.resource! as OperationOutcome).issue,
       ];
@@ -418,7 +420,7 @@ void main() {
         verify.every(
           (i) =>
               i.expression?.map((e) => e.valueString).toList().toString() ==
-              "[Parameters.parameter.resource.ofType(AllergyIntolerance)"
+              '[Parameters.parameter.resource.ofType(AllergyIntolerance)'
                   ".where(id='neo')]",
         ),
         isTrue,
@@ -465,6 +467,115 @@ void main() {
       );
       final json = buildImmdsResponse(result).toJson().toString();
       expect(json, isNot(contains('allergy-to-verify')));
+    });
+  });
+
+  group('the warning gives the record its real reason (2026-12-25)', () {
+    // Until 2026-12-25 every warning said "records no severe allergic
+    // reaction", false for four of the six paths to verify.
+    String warning(Map<String, dynamic> record, String observation) {
+      final params = Parameters.fromJson(<String, dynamic>{
+        'resourceType': 'Parameters',
+        'parameter': [
+          {'name': 'assessmentDate', 'valueDate': '2026-10-15'},
+          {
+            'name': 'patient',
+            'resource': {
+              'resourceType': 'Patient',
+              'id': 'p1',
+              'birthDate': '2024-10-01',
+            },
+          },
+          record,
+        ],
+      });
+      final texts = <String>[
+        for (final p
+            in buildImmdsResponse(evaluateForForecast(params)).parameter ??
+                const <ParametersParameter>[])
+          if (p.resource is OperationOutcome)
+            for (final i in (p.resource! as OperationOutcome).issue)
+              if (i.details?.coding?.first.code?.valueString ==
+                      'allergy-to-verify' &&
+                  (i.details?.text?.valueString ?? '').contains(
+                    'observation $observation ',
+                  ))
+                i.details!.text!.valueString!,
+      ];
+      expect(texts, hasLength(1), reason: texts.toString());
+      return texts.single;
+    }
+
+    Map<String, dynamic> allergy(AllergyIntolerance a) => {
+      'name': 'allergy',
+      'resource': a.toJson(),
+    };
+
+    test('no severe reaction recorded', () {
+      final t = warning(allergy(_allergy(_rx, '7299', id: 'n')), '107');
+      expect(t, contains('records no severe allergic reaction'));
+    });
+
+    test('a Condition with no severity', () {
+      final t = warning({
+        'name': 'condition',
+        'resource': {
+          'resourceType': 'Condition',
+          'id': 'c',
+          'subject': {'reference': 'Patient/p1'},
+          'code': {
+            'coding': [
+              {'system': _sct, 'code': '294468006'},
+            ],
+          },
+        },
+      }, '107');
+      expect(t, contains('records no severity of severe'));
+      expect(t, isNot(contains('records no severe allergic reaction')));
+    });
+
+    test('Stevens-Johnson syndrome marked severe', () {
+      final t = warning(
+        allergy(_allergy(_rx, '7299', reactions: [_sjs], severity: 'severe')),
+        '107',
+      );
+      expect(t, contains('severe delayed reaction (Stevens-Johnson'));
+      expect(t, isNot(contains('records no severe allergic reaction')));
+    });
+
+    test('tobramycin with anaphylaxis, for neomycin and gentamicin', () {
+      final record = allergy(
+        _allergy(
+          _rx,
+          '10627',
+          reactions: [_anaphylaxis],
+          severity: 'severe',
+          id: 'tob',
+        ),
+      );
+      for (final obs in ['106', '107']) {
+        final t = warning(record, obs);
+        expect(t, contains('aminoglycoside no vaccine contains'));
+        expect(t, isNot(contains('records no severe allergic reaction')));
+      }
+    });
+
+    test('typed allergy with only non-allergic reactions', () {
+      final t = warning(
+        allergy(
+          _allergy(_rx, '221147', type: 'allergy', reactions: [_diarrhea]),
+        ),
+        '188',
+      );
+      expect(t, contains('every reaction it lists is non-allergic'));
+    });
+
+    test('no type and an unrecognised reaction', () {
+      final t = warning(
+        allergy(_allergy(_rx, '221147', reactions: ['271737000'])),
+        '188',
+      );
+      expect(t, contains('no allergy or intolerance type'));
     });
   });
 }
