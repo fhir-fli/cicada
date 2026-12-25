@@ -105,6 +105,12 @@ Description: "Records a clinician should check, reported as warnings in the outc
 * ^caseSensitive = true
 * ^content = #complete
 * #allergy-to-verify "Allergy record to verify" "An allergy record names a vaccine component or vaccine, but records no severe allergic reaction: no anaphylaxis or equivalent reaction, no severe reaction severity, no high criticality. CDC's 'Severe allergic reaction' contraindications need one (OpenEvidence 2026-12-13), so the engine treats the record as not met and lists it on each recommendation it would contraindicate. Check it before vaccinating."
+* #recalled-dose-not-counted "Recalled dose not counted" "A dose known only from the patient's or parent's memory (immunization-origin recall, NIP001 04) of a vaccine other than influenza, COVID-19, PPSV23 or, from age 18, polio. Left out of evaluation and spacing (OpenEvidence 2026-12-24). Request the record."
+* #recalled-dose-counted "Recalled dose counted; confirm" "A recalled influenza dose from an earlier season in a child under 9: it decides 1 versus 2 doses."
+* #recalled-live-dose "Recalled live dose near a live vaccine" "A live vaccine reported from memory within 28 days, or a documented live dose that followed one by under 28 days. Not used for spacing; verify before giving a live vaccine."
+* #confirm-gestational-age "Confirm gestational age" "The pregnancy is dated only by a trimester code, or its dating sources disagree by more than 7 days. Confirm gestational age before giving RSV vaccine."
+* #pregnancy-timing-unknown "Pregnancy timing unknown" "Pregnant, with no due date or gestational age in the record: Tdap and RSV vaccine are indicated, timing unknown."
+* #partial-doses-to-review "Two partial doses to review" "Two partially administered doses on one day that do not meet every test for combining into one dose; neither is counted."
 
 ValueSet: ClinicalCheckVS
 Id: clinical-check-vs

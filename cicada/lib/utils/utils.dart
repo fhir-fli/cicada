@@ -12,5 +12,6 @@ export 'parameters_from_bundle.dart';
 export 'period_of_condition.dart';
 export 'pregnancy_dating.dart';
 export 'pregnancy_period.dart';
+export 'recalled_dose.dart';
 export 'relevant_series.dart';
 export 'string_to_list.dart';

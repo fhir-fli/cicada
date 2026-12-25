@@ -205,6 +205,7 @@ OperationOutcome? _implausibleDoseOutcome(ForecastResult result) {
     ..._sameDayIssues(result),
     ..._afterAssessmentIssues(result),
     ..._allergyToVerifyIssues(result),
+    ..._clinicalNoteIssues(result),
   ];
   if (bad.isEmpty && issues.isEmpty) return null;
 
@@ -343,6 +344,32 @@ List<SupportingResource> _allergiesToVerify(
 ///
 /// Severity `information` with code `informational`, as the published R4
 /// example operationoutcome-example-allok.json pairs them.
+/// The engine's notes for the clinician ([VaxPatient.clinicalNotes]): doses
+/// not counted, pregnancy dating, partial doses to review. Each is a warning
+/// with a code in the cicada clinical-check code system and the sentence in
+/// details.text, as the allergy-to-verify issues are; `expression` names the
+/// record when there is one.
+List<OperationOutcomeIssue> _clinicalNoteIssues(ForecastResult result) => [
+  for (final note in result.patient.clinicalNotes)
+    OperationOutcomeIssue(
+      severity: IssueSeverity.warning,
+      code: IssueType.informational,
+      details: CodeableConcept(
+        coding: <Coding>[
+          Coding(
+            system: '$_cicadaCs/clinical-check'.toFhirUri,
+            code: note.code.toFhirCode,
+          ),
+        ],
+        text: note.text.toFhirString,
+      ),
+      expression:
+          note.reference == null
+              ? null
+              : <FhirString>[note.reference!.toFhirString],
+    ),
+];
+
 List<OperationOutcomeIssue> _afterAssessmentIssues(ForecastResult result) {
   final assessment = result.patient.assessmentDate;
   return result.patient.dosesAfterAssessment

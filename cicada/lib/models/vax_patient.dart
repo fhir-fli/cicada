@@ -27,6 +27,11 @@ enum ImplausibleDoseReason {
 /// impossible, kept so the response can say so rather than dropping it.
 typedef ImplausibleDose = ({VaxDose dose, ImplausibleDoseReason reason});
 
+/// A note for the clinician beside the forecast: a code in the cicada
+/// clinical-check code system, the sentence to show, and the record it is
+/// about.
+typedef ClinicalNote = ({String code, String text, String? reference});
+
 class VaxPatient {
   VaxPatient({
     required this.assessmentDate,
@@ -42,6 +47,7 @@ class VaxPatient {
     this.observationsToVerify = const <String, Set<SupportingResource>>{},
     this.implausibleDoses = const <ImplausibleDose>[],
     this.dosesAfterAssessment = const <VaxDose>[],
+    this.clinicalNotes = const <ClinicalNote>[],
   });
 
   VaxPatient copyWith({
@@ -58,6 +64,7 @@ class VaxPatient {
     Map<String, Set<SupportingResource>>? observationsToVerify,
     List<ImplausibleDose>? implausibleDoses,
     List<VaxDose>? dosesAfterAssessment,
+    List<ClinicalNote>? clinicalNotes,
   }) => VaxPatient(
     assessmentDate: assessmentDate ?? this.assessmentDate,
     birthdate: birthdate ?? this.birthdate,
@@ -72,6 +79,7 @@ class VaxPatient {
     observationsToVerify: observationsToVerify ?? this.observationsToVerify,
     implausibleDoses: implausibleDoses ?? this.implausibleDoses,
     dosesAfterAssessment: dosesAfterAssessment ?? this.dosesAfterAssessment,
+    clinicalNotes: clinicalNotes ?? this.clinicalNotes,
   );
 
   final VaxDate assessmentDate;
@@ -105,4 +113,8 @@ class VaxPatient {
   /// evaluated like any other; this list only lets the response note the
   /// date, since a forecast "as of" a date before a recorded dose is unusual.
   final List<VaxDose> dosesAfterAssessment;
+
+  /// Notes for the clinician: doses not counted, pregnancy dating, partial
+  /// doses to review. Each becomes an `outcome` issue.
+  final List<ClinicalNote> clinicalNotes;
 }

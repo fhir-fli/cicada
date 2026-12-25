@@ -31,6 +31,7 @@ class PatientForAssessment extends _$PatientForAssessment {
     final pastDoses = <VaxDose>[];
     final implausibleDoses = <ImplausibleDose>[];
     final dosesAfterAssessment = <VaxDose>[];
+    final clinicalNotes = <ClinicalNote>[];
     // The code alone is not enough: `supportingPatientInformation` has to
     // reference the resource that carried it, so keep the reference with it.
     final otherResourceCodes =
@@ -274,12 +275,40 @@ class PatientForAssessment extends _$PatientForAssessment {
         assessmentDate == null
             ? VaxDate.now()
             : VaxDate.fromDateTime(assessmentDate!);
+    // A dose known only from memory counts only for influenza, COVID-19,
+    // PPSV23 and adult polio; any other is left out before evaluation, "so it
+    // cannot affect interval rules" and is absent from "vaccine conflict
+    // evaluation" (OpenEvidence 2026-12-24, [recalledDoseCounts]).
+    final ageYears = _ageInYears(effectiveDob, effectiveAssessment);
+    final recalledOut = <(VaxDate, String?)>[];
     for (final immunization in immunizations) {
       final dose = VaxDose.fromImmunization(
         immunization,
         effectiveDob,
         organizations: organizations,
       );
+      if (isRecalledDose(immunization)) {
+        final cvx = cvxFromImmunization(immunization);
+        if (!recalledDoseCounts(cvx, ageYears)) {
+          clinicalNotes.addAll(
+            recalledDoseNotes(
+              immunization,
+              dose.dateGiven,
+              effectiveAssessment,
+            ),
+          );
+          recalledOut.add((dose.dateGiven, cvx));
+          continue;
+        }
+        clinicalNotes.addAll(
+          _countedRecallNotes(
+            immunization,
+            dose,
+            effectiveAssessment,
+            ageYears,
+          ),
+        );
+      }
       if (birthdate != null && dose.dateGiven < birthdate!) {
         implausibleDoses.add((
           dose: dose,
@@ -290,6 +319,26 @@ class PatientForAssessment extends _$PatientForAssessment {
           dosesAfterAssessment.add(dose);
         }
         pastDoses.add(dose);
+      }
+    }
+    // Correction 2 (OpenEvidence 2026-12-24, question 2): "If a documented
+    // live dose already followed the recalled one within 28 days, keep it
+    // valid and flag it for review."
+    for (final (recalled, cvx) in recalledOut) {
+      if (!isLiveForSpacing(cvx)) continue;
+      for (final dose in pastDoses) {
+        if (isLiveForSpacing(dose.cvx) &&
+            recalled < dose.dateGiven &&
+            dose.dateGiven < recalled.change('28 days')) {
+          clinicalNotes.add((
+            code: 'recalled-live-dose',
+            text:
+                'Immunization/${dose.doseId} (CVX ${dose.cvx}) on '
+                '${dose.dateGiven} follows a live dose reported from memory '
+                'on $recalled by under 28 days. Counted; review.',
+            reference: 'Immunization/${dose.doseId}',
+          ));
+        }
       }
     }
 
@@ -326,6 +375,7 @@ class PatientForAssessment extends _$PatientForAssessment {
         implausibleDoses,
         dosesAfterAssessment,
         chartObservations,
+        clinicalNotes,
       );
     }
   }
@@ -352,6 +402,7 @@ class PatientForAssessment extends _$PatientForAssessment {
     List<ImplausibleDose> implausibleDoses,
     List<VaxDose> dosesAfterAssessment,
     List<Observation> chartObservations,
+    List<ClinicalNote> clinicalNotes,
   ) {
     final bd = birthdate ?? VaxDate(1900, 01, 01);
     // Which resource asserted each CDSi observation, so a risk-driven
@@ -557,9 +608,95 @@ class PatientForAssessment extends _$PatientForAssessment {
       observationsToVerify: observationsToVerify,
       implausibleDoses: implausibleDoses,
       dosesAfterAssessment: dosesAfterAssessment,
+      clinicalNotes: [
+        ...clinicalNotes,
+        // OpenEvidence 2026-12-24 (engine-pregnancy-dating-recall-2026-12-24.md
+        // 1c, 1e): "show 'confirm gestational age before giving'" beside RSV.
+        if (dating != null && dating.confirmGestationalAge)
+          (
+            code: 'confirm-gestational-age',
+            text:
+                dating.datesDisagree
+                    ? 'Pregnancy dates disagree by more than 7 days; dated '
+                        'from ${dating.source}. Confirm gestational age before '
+                        'giving RSV vaccine.'
+                    : 'Pregnancy dated only by ${dating.source}. Confirm '
+                        'gestational age before giving RSV vaccine.',
+            reference: null,
+          ),
+        if (pregnantNow && !onsetSent && dating == null)
+          (
+            code: 'pregnancy-timing-unknown',
+            text:
+                'Pregnant, with no due date or gestational age in the record: '
+                'Tdap and RSV vaccine are indicated, timing unknown. Enter a '
+                'due date or gestational age.',
+            reference: null,
+          ),
+      ],
     );
   }
 }
+
+/// Whole years from [dob] to [on].
+int _ageInYears(VaxDate dob, VaxDate on) {
+  var years = on.year - dob.year;
+  if (on.month < dob.month || (on.month == dob.month && on.day < dob.day)) {
+    years--;
+  }
+  return years;
+}
+
+/// Notes on a recalled dose that counts (OpenEvidence 2026-12-24): v2-followup
+/// 2a, influenza, "Flag prior-season doses in children under 9. They decide 1
+/// versus 2 doses"; engine-pregnancy-dating-recall-2026-12-24.md question 2,
+/// correction 3, a recalled influenza dose of unknown type: "do not delay, but
+/// show the alert".
+List<ClinicalNote> _countedRecallNotes(
+  Immunization immunization,
+  VaxDose dose,
+  VaxDate assessment,
+  int ageYears,
+) {
+  final reference =
+      immunization.id == null ? null : 'Immunization/${immunization.id}';
+  final influenza = antigensFromCvx(dose.cvx).contains('Influenza');
+  if (!influenza) return const <ClinicalNote>[];
+  // The influenza season starts 1 July (CDSi influenza seasonal
+  // recommendation start dates, generated_files/influenza.dart).
+  final seasonStart = VaxDate(
+    assessment.month >= 7 ? assessment.year : assessment.year - 1,
+    7,
+    1,
+  );
+  return [
+    if (ageYears < 9 && dose.dateGiven < seasonStart)
+      (
+        code: 'recalled-dose-counted',
+        text:
+            'Influenza on ${dose.dateGiven} is reported from memory and '
+            'counted; it is from an earlier season and decides 1 versus 2 '
+            'doses. Confirm it.',
+        reference: reference,
+      ),
+    if (!isLiveForSpacing(dose.cvx) &&
+        !_typedInfluenza(dose.cvx) &&
+        dose.dateGiven < assessment &&
+        assessment < dose.dateGiven.change('28 days'))
+      (
+        code: 'recalled-live-dose',
+        text:
+            'Influenza of unknown type on ${dose.dateGiven} is reported from '
+            'memory. If it was the nasal (live) vaccine, wait until '
+            '${dose.dateGiven.change('28 days')} before another live vaccine.',
+        reference: reference,
+      ),
+  ];
+}
+
+/// CVX 88, influenza unspecified formulation, names no type; every other
+/// influenza CVX names inactivated, recombinant or live vaccine.
+bool _typedInfluenza(String? cvx) => cvx != '88';
 
 /// Human-readable name for a coded concept, for a Reference that has no target.
 String? _displayOf(CodeableConcept? code) {
