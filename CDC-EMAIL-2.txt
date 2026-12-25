@@ -1,0 +1,20 @@
+To: IISinfo@cdc.gov
+Subject: CDSi 4.66 supporting data: one more problem (Tdap in pregnancy)
+
+Good day,
+
+Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found one more.
+
+Finding 10: Tdap in pregnancy is past due a week before ACIP's window closes.
+
+The "Pertussis risk 1-dose series" counts from observation 170 (Onset of pregnancy) with a latest recommended interval of 36 weeks. By FORECASTDT-3 the past due date is that date minus one day, so the dose is past due at 35 weeks 6 days. ACIP gives Tdap at 27-36 weeks' gestation, which runs through 36 weeks 6 days.
+
+The maternal RSV series in the same release reads its range the other way: ACIP's 32-36 weeks is coded as 32 weeks to a latest recommended interval of 37 weeks, so it is past due after 36 weeks 6 days.
+
+Fix: a latest recommended interval of 37 weeks for the Tdap pregnancy dose, matching RSV.
+
+The full report, now with this finding as number 10, is public:
+https://github.com/fhir-fli/cicada/blob/main/CDC-REPORT.md
+
+Thank you,
+J. Grey Faulkenberry, MD MPH

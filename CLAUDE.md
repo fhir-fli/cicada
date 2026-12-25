@@ -507,6 +507,23 @@ test cases send CDSi observation codes directly and never reach this path**;
   lists; from Conditions, Procedures and Observations (a Procedure dated by its period's end, since
   a global obstetric code can span the whole pregnancy). Not done: a miscarriage or molar pregnancy
   coded only in SNOMED CT asserts no 6-week Pregnant window, where O01-O03 do.
+- OpenEvidence 2026-12-24, built the same day (`oe_answers/engine-pregnancy-dating-recall-2026-12-24.md`,
+  `v2-followup-2026-12-24.md`). Pregnancy counts to 42 weeks 6 days; an end code counts only 4 or
+  more weeks after week 0. Observation 170 (onset of pregnancy) is gestational week 0, dated when
+  not sent by `utils/pregnancy_dating.dart`: due dates (LOINC 11778-8, 11781-2, 11780-4, 53692-0 over
+  11779-6), last menstrual period 8665-2, gestational age, Z3A (6-day range: RSV start uses the
+  latest week 0, RSV end the earliest), SNOMED 248986005 less 14 days; trimester codes give only a
+  lower bound (third: Tdap now, RSV confirm; second: Tdap within 91 days). Without a week 0, Tdap and
+  RSV are "indicated, timing unknown" with no dates (before: Tdap fell due at birth). RSV past its
+  window, or with a window wholly before CDC's maternal season, is not recommended, "Window closed;
+  plan infant RSV antibody". Tdap keeps CDC's 36 weeks (CDC-REPORT.md finding 10) with a note.
+  Recalled doses (immunization-origin recall, NIP001 04) count only for influenza, COVID-19 (not CVX
+  213), PPSV23 and polio from 18; others are left out before evaluation. Partial doses
+  (subpotent reason partial/partialdose) count only for rotavirus and LAIV; two same-day partials
+  combine under five tests. Notes for the clinician travel as `outcome` warnings
+  (clinical-check: recalled-dose-not-counted, recalled-live-dose, confirm-gestational-age,
+  pregnancy-timing-unknown, tdap-in-pregnancy, partial-doses-combined, partial-doses-to-review).
+  Moved 2023-UC-0051 (already ruled) to window closed.
 - OpenEvidence 2026-10-21, transplant codes: the three transplant observations are nested.
   Every billable T86/Z94 code (91) is ruled: bone marrow / stem cell -> 004 + 269; named
   solid organ, incl. Z94.83 pancreas (islet counts) -> 157 + 269; unspecified (T86.9x,
