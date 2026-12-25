@@ -111,6 +111,7 @@ Description: "Records a clinician should check, reported as warnings in the outc
 * #confirm-gestational-age "Confirm gestational age" "The pregnancy is dated only by a trimester code, or its dating sources disagree by more than 7 days. Confirm gestational age before giving RSV vaccine."
 * #pregnancy-timing-unknown "Pregnancy timing unknown" "Pregnant, with no due date or gestational age in the record: Tdap and RSV vaccine are indicated, timing unknown."
 * #tdap-in-pregnancy "Tdap in pregnancy" "Tdap is recommended through 36 weeks 6 days of gestation and may still be given until delivery (OpenEvidence 2026-12-24)."
+* #pregnancy-outcome-missing "Pregnancy outcome missing" "The record dates an earlier pregnancy more than 6 weeks before the current one and records no delivery or loss for it (OpenEvidence 2026-12-24). Dated from the latest."
 * #partial-doses-combined "Two partial doses combined" "Two partially administered doses of one product, manufacturer and route on one day, each below and together at least the full volume; counted as one dose (OpenEvidence 2026-12-24)."
 * #partial-doses-to-review "Two partial doses to review" "Two partially administered doses on one day that do not meet every test for combining into one dose; neither is counted."
 

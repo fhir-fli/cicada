@@ -344,7 +344,7 @@ checked over every SNOMED coded value by
 
 ---
 
-## 10. Tdap in pregnancy is past due a week before ACIP's window closes
+## 10. Tdap in pregnancy falls past due a week before ACIP's window closes
 
 Added 2026-12-24, after the first nine were sent.
 
@@ -353,15 +353,16 @@ from observation 170 (Onset of pregnancy): minimum and earliest recommended
 **27 weeks**, latest recommended **36 weeks**.
 
 FORECASTDT-3 makes the past due date the latest recommended interval date minus
-one day, so this series is past due at **35 weeks 6 days**. ACIP gives Tdap at
-27–36 weeks' gestation (MMWR 2020;69(3):77-83), and a range written that way
+one day, so this series' past due date is **35 weeks 6 days**. ACIP gives Tdap
+at 27–36 weeks' gestation (MMWR 2020;69(3):77-83), and a range written that way
 runs through 36 weeks 6 days (OpenEvidence 2026-12-24, which judged the 36-week
 value "about a week short" and worth reporting to CDC).
 
-The maternal RSV series in the same release uses the other reading: ACIP's
-32–36 weeks is coded as earliest recommended **32 weeks** and latest
-recommended **37 weeks**, so it is past due after 36 weeks 6 days. The two
-series read the same kind of range two ways.
+The maternal RSV series in the same release reads its range the other way:
+ACIP's 32–36 weeks is coded as earliest recommended **32 weeks** and latest
+recommended **37 weeks**, so its past due date is **36 weeks 6 days**, the last
+day of its window. Tdap's past due date is a week before the last day of its
+own.
 
 **Fix:** latest recommended interval **37 weeks** for the Tdap pregnancy dose,
 matching RSV.

@@ -24,14 +24,20 @@ bool isPartialDose(Immunization immunization) {
       );
 }
 
-/// Whether a partial dose of [cvx] still counts. OpenEvidence 2026-12-24
-/// (oe_answers/v2-followup-2026-12-24.md 3): "Count a partial rotavirus
-/// dose. Count a partial nasal influenza (LAIV) dose." Every other partial
-/// dose stays sub-standard (Table 6-3).
-bool partialDoseCounts(String? cvx) {
+/// Whether a partial dose of [cvx], [volume] mL given, still counts.
+/// OpenEvidence 2026-12-24 (oe_answers/v2-followup-2026-12-24.md 3a):
+/// rotavirus, "count it"; LAIV, "count it if the vaccine was sneezed out or
+/// otherwise expelled. If only one nostril was sprayed, treat it as
+/// subpotent": a recorded volume below the full one says only part was
+/// sprayed. Every other partial dose stays sub-standard (Table 6-3).
+bool partialDoseCounts(String? cvx, [double? volume]) {
   final antigens = antigensFromCvx(cvx);
   if (antigens.contains('Rotavirus')) return true;
-  return antigens.contains('Influenza') && isLiveForSpacing(cvx);
+  if (!(antigens.contains('Influenza') && isLiveForSpacing(cvx))) {
+    return false;
+  }
+  final full = cvx == null ? null : fullVolume(cvx);
+  return volume == null || full == null || volume >= full;
 }
 
 // Intradermal: HL7 v2 table 0162 "ID", HL7 v3 RouteOfAdministration
@@ -67,26 +73,27 @@ double? fullVolume(String cvx) {
 /// preferable vaccine volume first). "Otherwise show 'Two partial doses same
 /// day; review.'"
 ///
-/// Returns the dose ids to leave out (the second of a combined pair) and
-/// writes into [counted] the ids that now count, and into [notes].
-Set<String> combinePartialDoses(
+/// Returns the doses to leave out (a duplicate, the second of a combined
+/// pair) and writes into [counted] the doses that now count, and into
+/// [notes].
+Set<VaxDose> combinePartialDoses(
   List<(Immunization, VaxDose)> partials,
-  Set<String> counted,
+  Set<VaxDose> counted,
   List<ClinicalNote> notes,
 ) {
-  final dropped = <String>{};
+  final dropped = <VaxDose>{};
   final groups = <String, List<(Immunization, VaxDose)>>{};
   final seen = <String>{};
   for (final p in partials) {
     final (imm, dose) = p;
-    if (partialDoseCounts(dose.cvx)) continue;
+    if (partialDoseCounts(dose.cvx, dose.volume)) continue;
     // (1) deduplication: one record sent twice is one administration.
     final key =
         imm.id?.valueString ??
         '${dose.dateGiven}|${dose.cvx}|'
             '${dose.mvx}|${dose.volume}|${_route(imm)}';
     if (!seen.add(key)) {
-      dropped.add(dose.doseId);
+      dropped.add(dose);
       continue;
     }
     (groups['${dose.dateGiven}'] ??= []).add(p);
@@ -107,8 +114,8 @@ Set<String> combinePartialDoses(
         day.every((p) => p.$2.volume != null && p.$2.volume! < full) &&
         day.fold<double>(0, (s, p) => s + p.$2.volume!) >= full;
     if (ok) {
-      counted.add(day.first.$2.doseId);
-      dropped.add(day.last.$2.doseId);
+      counted.add(day.first.$2);
+      dropped.add(day.last.$2);
       notes.add((
         code: 'partial-doses-combined',
         text:

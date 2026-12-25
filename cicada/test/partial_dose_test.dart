@@ -150,4 +150,27 @@ void main() {
       expect(evaluated['b'], EvalStatus.valid);
     },
   );
+
+  test('a partial dose that is also expired stays sub-standard', () {
+    final dose = _dose('rv', '116', '2025-09-01', partial: true);
+    (dose['resource']! as Map<String, dynamic>)['expirationDate'] =
+        '2025-08-01';
+    final r = _forecast([dose]);
+    expect(_status(r, 'rv'), EvalStatus.subStandard);
+  });
+
+  test('LAIV with half the volume (one nostril) is not counted (3a)', () {
+    final r = _forecast([
+      _dose('laiv', '111', '2025-10-01', partial: true, ml: 0.1),
+    ]);
+    expect(_status(r, 'laiv'), EvalStatus.subStandard);
+  });
+
+  test('a partial dose sent twice is kept once', () {
+    final r = _forecast([
+      _dose('hb', '08', '2025-09-01', partial: true, ml: 0.25),
+      _dose('hb', '08', '2025-09-01', partial: true, ml: 0.25),
+    ]);
+    expect(r.patient.pastDoses.where((d) => d.doseId == 'hb'), hasLength(1));
+  });
 }

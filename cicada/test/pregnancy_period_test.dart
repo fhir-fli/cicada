@@ -203,13 +203,32 @@ void main() {
     });
 
     test('an end code under 4 weeks after week 0 ends nothing', () {
-      // A code with no weeks puts week 0 at its own date (2025-01-01); an end
-      // code a week later is under 4 weeks after week 0 (1f).
+      // Z3A.08 recorded 2025-03-01 puts week 0 at 2025-01-04 at the latest;
+      // an end code on 2025-01-20 is under 4 weeks after it (1f), so it
+      // belongs to no pregnancy this record dates.
       final p = pregnancyPeriods(
-        [_rec('O26.899', onset: '2025-01-01')],
-        [VaxDate(2025, 1, 8)],
+        [_rec('Z3A.08', onset: '2025-03-01')],
+        [VaxDate(2025, 1, 20)],
       );
-      expect(_end(p.single), '2025-10-28');
+      expect(_end(p.single), '2025-10-31');
+    });
+
+    test('a code with no gestational age ends at a later delivery', () {
+      // Z34.90 sets no week 0; a delivery 19 days later ends it then. Measured
+      // from the record's own date it ended nothing and ran to 2027-05-28.
+      final p = pregnancyPeriods(
+        [_rec('Z34.90', onset: '2026-08-01')],
+        [VaxDate(2026, 8, 20)],
+      );
+      expect(_end(p.single), '2026-08-20');
+    });
+
+    test('a code with no gestational age ignores an earlier delivery', () {
+      final p = pregnancyPeriods(
+        [_rec('Z34.90', onset: '2026-08-01')],
+        [VaxDate(2026, 7, 20)],
+      );
+      expect(_end(p.single), '2027-05-28');
     });
 
     test('an end code recorded before a late dating record ends it', () {

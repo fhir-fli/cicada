@@ -285,14 +285,15 @@ class PatientForAssessment extends _$PatientForAssessment {
     // may combine (OpenEvidence 2026-12-24, [combinePartialDoses]).
     final partials = <(Immunization, VaxDose)>[];
     for (final immunization in immunizations) {
-      final dose = VaxDose.fromImmunization(
+      var dose = VaxDose.fromImmunization(
         immunization,
         effectiveDob,
         organizations: organizations,
       );
       if (isRecalledDose(immunization)) {
         final cvx = cvxFromImmunization(immunization);
-        if (!recalledDoseCounts(cvx, ageYears)) {
+        final countsFor = recalledDoseCounts(cvx, ageYears);
+        if (countsFor.isEmpty) {
           clinicalNotes.addAll(
             recalledDoseNotes(
               immunization,
@@ -303,6 +304,21 @@ class PatientForAssessment extends _$PatientForAssessment {
           recalledOut.add((dose.dateGiven, cvx));
           continue;
         }
+        if (countsFor.length < dose.antigens.length) {
+          // Counted only for the accepted antigens; the rest are listed.
+          dose = dose.copyWith(antigens: countsFor);
+          clinicalNotes.add((
+            code: 'recalled-dose-not-counted',
+            text:
+                'CVX $cvx on ${dose.dateGiven}: reported from memory, no '
+                'written record; counted for ${countsFor.join(', ')} only. '
+                'Request the record.',
+            reference:
+                immunization.id == null
+                    ? null
+                    : 'Immunization/${immunization.id}',
+          ));
+        }
         clinicalNotes.addAll(
           _countedRecallNotes(
             immunization,
@@ -312,8 +328,11 @@ class PatientForAssessment extends _$PatientForAssessment {
           ),
         );
       }
-      if (isPartialDose(immunization)) {
-        if (partialDoseCounts(dose.cvx)) {
+      // Only a dose sub-standard for being partial is cleared; one that is
+      // also expired stays sub-standard (Table 6-3; expiry is read first).
+      if (isPartialDose(immunization) &&
+          dose.evalReason == EvalReason.partialDose) {
+        if (partialDoseCounts(dose.cvx, dose.volume)) {
           dose
             ..evalStatus = null
             ..evalReason = null;
@@ -333,15 +352,16 @@ class PatientForAssessment extends _$PatientForAssessment {
         pastDoses.add(dose);
       }
     }
-    final combined = <String>{};
+    final combined = <VaxDose>{};
     final droppedPartials = combinePartialDoses(
       partials,
       combined,
       clinicalNotes,
     );
-    pastDoses.removeWhere((d) => droppedPartials.contains(d.doseId));
+    // By identity: a record sent twice carries one id twice.
+    pastDoses.removeWhere((d) => droppedPartials.any((x) => identical(x, d)));
     for (final dose in pastDoses) {
-      if (combined.contains(dose.doseId)) {
+      if (combined.any((x) => identical(x, dose))) {
         dose
           ..evalStatus = null
           ..evalReason = null;
@@ -617,6 +637,19 @@ class PatientForAssessment extends _$PatientForAssessment {
               assessmentDate: assessedOn,
             )
             : null;
+    // A dose of [antigen] on or after the earliest week 0 may already be this
+    // pregnancy's; the reminder beside it is then noise.
+    bool givenThisPregnancy(PregnancyDating d, String antigen) {
+      final from = d.earliestWeek0;
+      return from != null &&
+          pastDoses.any(
+            (dose) =>
+                dose.antigens.contains(antigen) &&
+                dose.dateGiven >= from &&
+                dose.evalStatus != EvalStatus.subStandard,
+          );
+    }
+
     return VaxPatient(
       assessmentDate: assessedOn,
       birthdate: birthdate ?? VaxDate(1900, 01, 01),
@@ -640,7 +673,7 @@ class PatientForAssessment extends _$PatientForAssessment {
         // 1c, 1e): "show 'confirm gestational age before giving'" beside RSV.
         // OpenEvidence 2026-12-24 (1b): Tdap "recommended through 36w6d; may
         // still be given until delivery".
-        if (dating != null)
+        if (dating != null && !givenThisPregnancy(dating, 'Pertussis'))
           (
             code: 'tdap-in-pregnancy',
             text:
@@ -648,7 +681,9 @@ class PatientForAssessment extends _$PatientForAssessment {
                 'still be given until delivery.',
             reference: null,
           ),
-        if (dating != null && dating.confirmGestationalAge)
+        if (dating != null &&
+            dating.confirmGestationalAge &&
+            !givenThisPregnancy(dating, 'RSV'))
           (
             code: 'confirm-gestational-age',
             text:
@@ -658,6 +693,16 @@ class PatientForAssessment extends _$PatientForAssessment {
                         'giving RSV vaccine.'
                     : 'Pregnancy dated only by ${dating.source}. Confirm '
                         'gestational age before giving RSV vaccine.',
+            reference: null,
+          ),
+        // 1f: "flag the missing outcome".
+        if (dating != null && dating.missingOutcome)
+          (
+            code: 'pregnancy-outcome-missing',
+            text:
+                'The record dates an earlier pregnancy more than 6 weeks '
+                'before this one and records no delivery or loss for it. '
+                'Dated from the latest. Record the outcome.',
             reference: null,
           ),
         if (pregnantNow && !onsetSent && dating == null)

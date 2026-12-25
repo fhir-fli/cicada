@@ -370,13 +370,20 @@ class VaxSeries {
     // The window's last day: FORECASTDT-3's latest recommended interval date
     // minus one day, less the dating range.
     final shift = observations.pregnancyDating?.rsvEndShiftDays ?? 0;
-    final windowEnd = latestRecommendedIntervalDate
+    var windowEnd = latestRecommendedIntervalDate
         ?.change('-1 day')
         .change('-$shift days');
     if (windowEnd == null) return;
+    // "RSV also needs its seasonal limit: September through January" (1):
+    // the window ends no later than CDSi's seasonal recommendation end date.
+    final seasonEnd = seriesDose?.seasonalRecommendation?.endDate;
+    if (seasonEnd != null && seasonEnd.isNotEmpty) {
+      final end = VaxDate.fromString(seasonEnd, true);
+      if (end < windowEnd) windowEnd = end;
+    }
     // Closed when the assessment date is past it, or when the earliest date
-    // (the season's start, CDSi's seasonal recommendation) falls after it:
-    // "RSV also needs its seasonal limit: September through January" (1).
+    // (no earlier than the season's start, CDSi's seasonal recommendation)
+    // falls after it.
     final earliest = candidateEarliestDate;
     if (assessmentDate > windowEnd ||
         (earliest != null && earliest > windowEnd)) {

@@ -139,4 +139,15 @@ void main() {
     ]);
     expect(_varicellaEarliest(recorded), VaxDate(2026, 2, 2));
   });
+
+  test('a recalled DTaP-IPV at 26 counts for polio only', () {
+    final r = _forecast(
+      [_dose('dtap-ipv', '130', '2020-01-01', originCode: 'recall')],
+      birthDate: '2000-01-01',
+    );
+    final dose = r.patient.pastDoses.singleWhere(
+      (d) => d.doseId == 'dtap-ipv',
+    );
+    expect(dose.antigens, ['Polio']);
+  });
 }

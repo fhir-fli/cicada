@@ -31,14 +31,21 @@ bool isRecalledDose(Immunization immunization) =>
 /// and product to evaluate" (CVX 213, SARS-COV-2 unspecified, names no
 /// product); PPSV23 yes, "Must be identified as PPSV23" (CVX 33 only); polio
 /// "Only if the patient is now 18 or older"; all others no.
-bool recalledDoseCounts(String? cvx, int ageYears) {
-  if (cvx == null) return false;
-  if (cvx == '33') return true;
+///
+/// Returns the antigens the dose counts for: a combination vaccine counts
+/// only for the accepted antigen (recalled DTaP-IPV at 26 counts for polio,
+/// not for diphtheria, tetanus or pertussis). Empty: left out.
+List<String> recalledDoseCounts(String? cvx, int ageYears) {
+  if (cvx == null) return const <String>[];
   final antigens = antigensFromCvx(cvx);
-  if (antigens.contains('Influenza')) return true;
-  if (antigens.contains('COVID-19')) return cvx != '213';
-  if (antigens.contains('Polio')) return ageYears >= 18;
-  return false;
+  if (cvx == '33') return antigens;
+  return [
+    for (final a in antigens)
+      if (a == 'Influenza' ||
+          (a == 'COVID-19' && cvx != '213') ||
+          (a == 'Polio' && ageYears >= 18))
+        a,
+  ];
 }
 
 /// Whether [cvx] is a live vaccine for the 28-day spacing rule: a "previous"

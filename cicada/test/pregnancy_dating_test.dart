@@ -173,4 +173,80 @@ void main() {
     final rsv = _pregnancySeries(r, 'RSV');
     expect(rsv.forecastReason, ForecastReason.pregnancyWindowClosed);
   });
+
+  test('a window that opens after the RSV season ends is closed (1)', () {
+    // Due 2027-04-16: week 0 2026-07-10, window from 2027-02-19; CDC's
+    // maternal season ends 2027-01-31.
+    final r = _forecast([
+      _condition('p', 'Z34.90', '2026-11-01'),
+      _dueDate('11778-8', '2027-04-16', '2026-11-01'),
+    ], assessed: '2026-12-01');
+    final rsv = _pregnancySeries(r, 'RSV');
+    expect(rsv.forecastReason, ForecastReason.pregnancyWindowClosed);
+  });
+
+  test("an old Z3A.49 says nothing about this pregnancy (1c, 1f)", () {
+    final r = _forecast([
+      _condition('old', 'Z3A.49', '2024-06-01'),
+      _condition('born', 'Z37.0', '2024-06-05'),
+      _condition('p', 'Z34.90', '2026-10-01'),
+    ]);
+    final rsv = _pregnancySeries(r, 'RSV');
+    expect(rsv.forecastReason, ForecastReason.pregnancyTimingUnknown);
+    expect(r.patient.observations.pregnancyDating, isNull);
+  });
+
+  test('after a delivery the woman is no longer pregnant (1f)', () {
+    // Z34.90 sets no week 0; the delivery 19 days later ends it.
+    final r = _forecast([
+      _condition('p', 'Z34.90', '2026-08-01'),
+      _condition('born', 'Z37.0', '2026-08-20'),
+    ]);
+    expect(
+      r.patient.clinicalNotes.map((n) => n.code),
+      isNot(contains('pregnancy-timing-unknown')),
+    );
+  });
+
+  test(
+    'sources that agree on today being outside the window: no note (1e)',
+    () {
+      // Z3A.10 and a due date 3 weeks apart; both put RSV months away.
+      final r = _forecast([
+        _condition('p', 'Z3A.10', '2026-10-10'),
+        _dueDate('11778-8', '2027-05-20', '2026-10-10'),
+      ]);
+      final dating = r.patient.observations.pregnancyDating!;
+      expect(dating.datesDisagree, isTrue);
+      expect(dating.confirmGestationalAge, isFalse);
+    },
+  );
+
+  test('an earlier ultrasound due date stands over a later scan (1d)', () {
+    final r = _forecast([
+      _condition('p', 'Z34.90', '2026-03-01'),
+      _dueDate('11781-2', '2026-12-01', '2026-03-01'),
+      _dueDate('11781-2', '2026-12-15', '2026-06-01'),
+    ]);
+    expect(
+      _d(r.patient.observations.pregnancyDating!.tdapWeek0),
+      '2026-02-24',
+    );
+  });
+
+  test('an older pregnancy with no outcome is flagged (1f)', () {
+    // A due date implying week 0 2025-09-24 and Z3A.10 implying 2026-05-01:
+    // over 6 weeks apart, no delivery or loss between.
+    final r = _forecast([
+      _dueDate('11778-8', '2026-07-01', '2026-01-05'),
+      _condition('p', 'Z3A.10', '2026-07-10'),
+    ], assessed: '2026-07-15');
+    final dating = r.patient.observations.pregnancyDating!;
+    expect(dating.missingOutcome, isTrue);
+    expect(_d(dating.tdapWeek0), '2026-05-01');
+    expect(
+      r.patient.clinicalNotes.map((n) => n.code),
+      contains('pregnancy-outcome-missing'),
+    );
+  });
 }

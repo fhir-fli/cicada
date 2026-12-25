@@ -58,7 +58,13 @@ typedef PregnancyRecord =
 ///   delivery or loss date with week 0, not with the dating record's date.
 ///   Close the pregnancy if the event falls 4 or more weeks after week 0 (a
 ///   practical cutoff, not a guideline one)." A Z3A code and Z37.0 recorded
-///   the same day then end the pregnancy that day;
+///   the same day then end the pregnancy that day. A record that sets no
+///   gestational age of at least 4 weeks (Z34.90, O26.899, Z3A.01) has no
+///   week 0 to measure from; it ends at the first end code on or after its
+///   own date, the rule before (OpenEvidence 2026-12-19: "a later delivery,
+///   postpartum or loss code ends it on its date"). Measured from its latest
+///   possible week 0, its own date, a delivery 3 weeks later ended nothing
+///   and kept the woman pregnant for 10 months;
 /// - until its own abatement, when the record has one.
 /// A record with no date at all keeps its period: there is nothing to count
 /// from.
@@ -75,6 +81,8 @@ List<Period> pregnancyPeriods(
   final short = List<bool>.filled(records.length, false);
   // Each record's implied week 0 (last menstrual period).
   final week0 = List<VaxDate?>.filled(records.length, null);
+  // Whether the record sets a gestational age of 4 weeks or more.
+  final dated = List<bool>.filled(records.length, false);
   for (var i = 0; i < records.length; i++) {
     final anchor = anchors[i];
     if (anchor == null) continue;
@@ -89,6 +97,7 @@ List<Period> pregnancyPeriods(
       short[i] ? '$weeks weeks' : '$weeks weeks 6 days',
     );
     week0[i] = anchor.change('-${pregnancyFullWeeks - weeks} weeks');
+    dated[i] = pregnancyFullWeeks - weeks >= 4;
     if (!short[i]) {
       continuing.add((
         i,
@@ -137,7 +146,10 @@ List<Period> pregnancyPeriods(
                 ceilings[i]!,
                 if (!short[i])
                   ...endDates.where(
-                    (d) => week0[i]!.change('4 weeks') <= d,
+                    (d) =>
+                        dated[i]
+                            ? week0[i]!.change('4 weeks') <= d
+                            : anchors[i]! <= d,
                   ),
                 if (records[i].period.end?.valueDateTime != null)
                   VaxDate.fromDateTime(records[i].period.end!.valueDateTime!),

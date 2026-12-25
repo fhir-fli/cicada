@@ -22,6 +22,8 @@ class PregnancyDating {
     this.rsvEndShiftDays = 0,
     this.confirmGestationalAge = false,
     this.datesDisagree = false,
+    this.missingOutcome = false,
+    this.earliestWeek0,
     this.source,
   });
 
@@ -49,6 +51,17 @@ class PregnancyDating {
   /// Two dating sources disagree by more than 7 days (1e).
   final bool datesDisagree;
 
+  /// The chart holds dating from an earlier pregnancy, more than 6 weeks
+  /// apart in week 0, and no delivery or loss record ends it (1f: "treat
+  /// week 0 dates more than 6 weeks apart as two pregnancies and flag the
+  /// missing outcome").
+  final bool missingOutcome;
+
+  /// The earliest week 0 this pregnancy can have: the earliest possible week
+  /// 0 of the best source, or for a lower bound the record date less 42 weeks
+  /// 6 days. A dose given on or after it may belong to this pregnancy.
+  final VaxDate? earliestWeek0;
+
   /// What dated the pregnancy, for the note shown beside the forecast.
   final String? source;
 
@@ -64,6 +77,7 @@ typedef _Source =
       VaxDate latest,
       VaxDate earliest,
       String label,
+      String code,
     });
 
 const _loinc = {'http://loinc.org', 'urn:oid:2.16.840.1.113883.6.1'};
@@ -116,8 +130,9 @@ PregnancyDating? pregnancyDating({
     VaxDate recorded,
     VaxDate week0,
     int rangeDays,
-    String label,
-  ) {
+    String label, {
+    String code = '',
+  }) {
     if (assessmentDate < recorded) return;
     final earliest = week0.change('-$rangeDays days');
     if (!current(week0, earliest)) return;
@@ -127,7 +142,24 @@ PregnancyDating? pregnancyDating({
       latest: week0,
       earliest: earliest,
       label: label,
+      code: code,
     ));
+  }
+
+  // A lower bound counts only while its own pregnancy can still last: to the
+  // ceiling pregnancy_period.dart gives the code (date plus the weeks
+  // pregnancy_rules.dart leaves it, plus 6 days, 1f), and until an end record
+  // 4 or more weeks after its latest week 0. Without this a Z3A.49 from a
+  // pregnancy two years earlier closed RSV in the current one.
+  void addBound(VaxDate date, int weeks, int remaining, String label) {
+    final week0 = date.change('-$weeks weeks');
+    if (assessmentDate > date.change('$remaining weeks 6 days')) return;
+    if (endDates.any(
+      (d) => week0.change('4 weeks') <= d && d <= assessmentDate,
+    )) {
+      return;
+    }
+    bounds.add((week0, weeks, label));
   }
 
   for (final c in conditions) {
@@ -154,7 +186,12 @@ PregnancyDating? pregnancyDating({
         } else if (n == 49) {
           // 1c: "Z3A.49 | Beyond 42 weeks | Due now if not given | Window
           // closed": at least 43 weeks.
-          bounds.add((date.change('-43 weeks'), 43, 'ICD-10-CM Z3A.49'));
+          addBound(
+            date,
+            43,
+            pregnancyWeeksByCode['Z3A49'] ?? 2,
+            'ICD-10-CM Z3A.49',
+          );
         }
         // Z3A.00, Z3A.01: "Timing unknown".
         continue;
@@ -165,13 +202,7 @@ PregnancyDating? pregnancyDating({
       if (remaining == null || pregnancyShortCodes.contains(code)) continue;
       final weeks = pregnancyFullWeeks - remaining;
       if (weeks <= 0) continue;
-      if (current(date.change('-$weeks weeks'), date.change('-$weeks weeks'))) {
-        bounds.add((
-          date.change('-$weeks weeks'),
-          weeks,
-          'ICD-10-CM ${coding.code}',
-        ));
-      }
+      addBound(date, weeks, remaining, 'ICD-10-CM ${coding.code}');
     }
   }
 
@@ -188,7 +219,14 @@ PregnancyDating? pregnancyDating({
         final value =
             o.valueX is FhirDateTime ? _date(o.valueX! as FhirDateTime) : null;
         if (_dueDateTier1.contains(code) && value != null) {
-          addExact(1, recorded, value.change('-280 days'), 0, 'LOINC $code');
+          addExact(
+            1,
+            recorded,
+            value.change('-280 days'),
+            0,
+            'LOINC $code',
+            code: code,
+          );
         } else if (_dueDateTier2.contains(code) && value != null) {
           addExact(2, recorded, value.change('-280 days'), 0, 'LOINC $code');
         } else if (code == _lastMenstrualPeriod && value != null) {
@@ -220,9 +258,29 @@ PregnancyDating? pregnancyDating({
 
   if (exact.isEmpty && bounds.isEmpty) return null;
 
+  // 1f: "treat week 0 dates more than 6 weeks apart as two pregnancies and
+  // flag the missing outcome". The current pregnancy is the one with the
+  // latest week 0; an older one still here had no end record.
+  var missingOutcome = false;
+  if (exact.isNotEmpty) {
+    final newest = exact.map((s) => s.latest).reduce((a, b) => a > b ? a : b);
+    final before = exact.length;
+    exact.removeWhere((s) => s.latest.change('6 weeks') < newest);
+    missingOutcome = exact.length < before;
+  }
+
   if (exact.isNotEmpty) {
     final best = exact.map((s) => s.tier).reduce((a, b) => a < b ? a : b);
     final top = exact.where((s) => s.tier == best).toList();
+    // 1d: "Exception: keep a due date set by earlier reliable ultrasound over
+    // one from a later scan." Of several ultrasound due dates (LOINC 11781-2)
+    // only the first recorded stays.
+    final scans =
+        top.where((s) => s.code == '11781-2').toList()
+          ..sort((a, b) => a.recorded.compareTo(b.recorded));
+    if (scans.length > 1) {
+      top.removeWhere((s) => scans.skip(1).contains(s));
+    }
     late VaxDate latest;
     late VaxDate earliest;
     if (best == 4) {
@@ -253,12 +311,26 @@ PregnancyDating? pregnancyDating({
               : 0;
       return gap > 7;
     });
+    // 1e: "if credible sources disagree on whether today is inside the
+    // window, show 'confirm gestational age before giving'". Today is inside
+    // the RSV window (32 weeks 0 days through 36 weeks 6 days) for week 0
+    // from today less 258 days to today less 224 days; the sources span
+    // [lo, hi]. They disagree when that span meets the range and is not
+    // inside it.
+    final lo = exact.map((s) => s.earliest).reduce((a, b) => a < b ? a : b);
+    final hi = exact.map((s) => s.latest).reduce((a, b) => a > b ? a : b);
+    final from = assessmentDate.change('-258 days');
+    final to = assessmentDate.change('-224 days');
+    final meets = lo <= to && hi >= from;
+    final inside = lo >= from && hi <= to;
     return PregnancyDating(
       tdapWeek0: latest,
       rsvStartWeek0: latest,
       rsvEndShiftDays: latest.difference(earliest).inDays,
-      confirmGestationalAge: disagree,
+      confirmGestationalAge: disagree && meets && !inside,
       datesDisagree: disagree,
+      missingOutcome: missingOutcome,
+      earliestWeek0: earliest,
       source: top.map((s) => s.label).toSet().join(', '),
     );
   }
@@ -267,6 +339,8 @@ PregnancyDating? pregnancyDating({
   bounds.sort((a, b) => a.$1.compareTo(b.$1));
   final (week0, weeks, label) = bounds.first;
   return PregnancyDating(
+    earliestWeek0: week0.change('$weeks weeks').change('-42 weeks 6 days'),
+    missingOutcome: missingOutcome,
     tdapWeek0: week0,
     // 1c: past 37 weeks the RSV window has closed; a dated week 0 lets the
     // series say so.
