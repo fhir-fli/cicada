@@ -2232,13 +2232,18 @@ class _Run {
   /// OpenEvidence 2026-12-24 (N55, N56, N68-N73).
   bool _authorityIsSystem(V2Value? hd) => _authoritySystem(hd) != null;
 
-  /// Whether the authority's namespace ID (HD.1) is a name with no known
-  /// system: N55, N56 "A namespace name alone goes to assigner"; N68, N70,
-  /// N72 "Yes only when the authority is a name without a universal ID". A
-  /// name beside a typed universal ID goes to both ("Both may be written").
+  /// Whether the authority goes to an assigner Organization: its namespace
+  /// ID (HD.1) is a name with no known system (N55, N56 "A namespace name
+  /// alone goes to assigner"; a name beside a typed universal ID goes to
+  /// both, "Both may be written"), or it names no system at all, as a
+  /// universal ID typed DNS or L or untyped. The ruling sends only typed
+  /// ISO, UUID and URI IDs to the system; an authority it does not place is
+  /// kept as the assigner HL7's organization rows build, not dropped.
   bool _authorityIsOrganization(V2Value? hd) {
-    final name = hd?.component(1).text;
-    return name != null && _knownAuthority(name) == null;
+    if (hd == null || !hd.isValued) return false;
+    final name = hd.component(1).text;
+    if (name != null) return _knownAuthority(name) == null;
+    return _authoritySystem(hd) == null;
   }
 
   String? _knownAuthority(String name) =>
@@ -2253,8 +2258,17 @@ class _Run {
     if (hd == null || !hd.isValued) return null;
     final name = hd.component(1).text;
     final known = name == null ? null : _knownAuthority(name);
-    if (known != null) return known;
     final id = hd.component(2).text;
+    if (known != null) {
+      if (id != null) {
+        note(
+          'HD',
+          'assigning authority "$name" is known as $known; its '
+              'universal ID "$id" is not kept',
+        );
+      }
+      return known;
+    }
     if (id == null) return null;
     return switch (hd.component(3).text?.toUpperCase()) {
       'ISO' => 'urn:oid:$id',

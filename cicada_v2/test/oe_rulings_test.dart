@@ -404,7 +404,13 @@ void main() {
           ..._order(orc: 'ORC|RE||1^X|G1^SYS'),
         ]),
       );
-      expect(_all(r, 'ServiceRequest').single.toString(), contains('SYS'));
+      final ids =
+          (_all(r, 'ServiceRequest').single['identifier'] as List)
+              .cast<Map<dynamic, dynamic>>();
+      final fgn = ids.where(
+        (i) => i['type']['coding'][0]['code'] == 'FGN',
+      );
+      expect([for (final i in fgn) i['value']], ['SYS']);
     });
 
     test('in 2.5.1 a subcomponent in ORC-4 is malformed', () {
@@ -568,6 +574,30 @@ void main() {
       expect(id['system'], 'urn:oid:2.16.840.1.113883.19');
       expect(id.containsKey('assigner'), isTrue);
     });
+
+    for (final hd in const [
+      '&reg.example.org&DNS',
+      '&ABC123',
+      '&2.16.840.1.113883.19&L',
+    ]) {
+      test(
+        'a universal ID the ruling does not place ($hd) is the assigner',
+        () {
+          final r = _convert(
+            _msg([
+              _msh,
+              'PID|1||1^^^$hd^MR||Doe^Jane||20200101|F',
+              ..._order(),
+            ]),
+          );
+          final id = (_all(r, 'Patient').single['identifier'] as List)
+              .cast<Map<dynamic, dynamic>>()
+              .firstWhere((i) => i['value'] == '1');
+          expect(id.containsKey('system'), isFalse);
+          expect(id.containsKey('assigner'), isTrue);
+        },
+      );
+    }
 
     test('a configured name is the system', () {
       final r = _convert(
