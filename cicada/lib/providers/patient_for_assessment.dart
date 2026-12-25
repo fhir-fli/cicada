@@ -638,9 +638,11 @@ class PatientForAssessment extends _$PatientForAssessment {
             )
             : null;
     // A dose of [antigen] on or after the earliest week 0 may already be this
-    // pregnancy's; the reminder beside it is then noise.
+    // pregnancy's; the reminder beside it is then noise. RSV vaccine is one
+    // dose for life: "Do not reset RSV this way. ACIP recommended a one-time
+    // dose" (1f), so any earlier dose counts.
     bool givenThisPregnancy(PregnancyDating d, String antigen) {
-      final from = d.earliestWeek0;
+      final from = antigen == 'RSV' ? VaxDate.min() : d.earliestWeek0;
       return from != null &&
           pastDoses.any(
             (dose) =>

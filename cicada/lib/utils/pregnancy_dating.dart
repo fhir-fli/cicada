@@ -258,14 +258,29 @@ PregnancyDating? pregnancyDating({
 
   if (exact.isEmpty && bounds.isEmpty) return null;
 
+  // Days between two week 0 ranges, 0 when they overlap ("after allowing
+  // for the Z3A range", 1e).
+  int gap(_Source a, _Source b) =>
+      a.earliest > b.latest
+          ? a.earliest.difference(b.latest).inDays
+          : b.earliest > a.latest
+          ? b.earliest.difference(a.latest).inDays
+          : 0;
+
   // 1f: "treat week 0 dates more than 6 weeks apart as two pregnancies and
   // flag the missing outcome". The current pregnancy is the one with the
-  // latest week 0; an older one still here had no end record.
+  // latest week 0; an older source more than 6 weeks (42 days) from it,
+  // ranges allowed for, had no end record. A source recorded on or after the
+  // current pregnancy's earliest week 0 cannot be an earlier pregnancy, which
+  // would have had to end before that week 0; it stays as a disagreeing
+  // source of this one.
   var missingOutcome = false;
   if (exact.isNotEmpty) {
-    final newest = exact.map((s) => s.latest).reduce((a, b) => a > b ? a : b);
+    final newest = exact.reduce((a, b) => a.latest > b.latest ? a : b);
     final before = exact.length;
-    exact.removeWhere((s) => s.latest.change('6 weeks') < newest);
+    exact.removeWhere(
+      (s) => gap(s, newest) > 42 && s.recorded < newest.earliest,
+    );
     missingOutcome = exact.length < before;
   }
 
@@ -302,32 +317,30 @@ PregnancyDating? pregnancyDating({
     }
     // 1e: "Lower the threshold to more than 7 days, after allowing for the
     // Z3A range."
-    final disagree = exact.any((s) {
-      final gap =
-          s.earliest > latest
-              ? s.earliest.difference(latest).inDays
-              : earliest > s.latest
-              ? earliest.difference(s.latest).inDays
-              : 0;
-      return gap > 7;
-    });
+    final chosen = (
+      tier: best,
+      recorded: assessmentDate,
+      latest: latest,
+      earliest: earliest,
+      label: '',
+      code: '',
+    );
+    final disagree = exact.any((s) => gap(s, chosen) > 7);
     // 1e: "if credible sources disagree on whether today is inside the
-    // window, show 'confirm gestational age before giving'". Today is inside
-    // the RSV window (32 weeks 0 days through 36 weeks 6 days) for week 0
-    // from today less 258 days to today less 224 days; the sources span
-    // [lo, hi]. They disagree when that span meets the range and is not
-    // inside it.
-    final lo = exact.map((s) => s.earliest).reduce((a, b) => a < b ? a : b);
-    final hi = exact.map((s) => s.latest).reduce((a, b) => a > b ? a : b);
-    final from = assessmentDate.change('-258 days');
-    final to = assessmentDate.change('-224 days');
-    final meets = lo <= to && hi >= from;
-    final inside = lo >= from && hi <= to;
+    // window, show 'confirm gestational age before giving'". Each source
+    // puts today inside the RSV window (32 weeks 0 days through 36 weeks 6
+    // days) when today is on or after its latest week 0 plus 224 days and on
+    // or before its earliest week 0 plus 258 days, the dates the forecast
+    // itself uses (1a).
+    bool inWindow(_Source s) =>
+        assessmentDate >= s.latest.change('224 days') &&
+        assessmentDate <= s.earliest.change('258 days');
+    final verdicts = exact.map(inWindow).toSet();
     return PregnancyDating(
       tdapWeek0: latest,
       rsvStartWeek0: latest,
       rsvEndShiftDays: latest.difference(earliest).inDays,
-      confirmGestationalAge: disagree && meets && !inside,
+      confirmGestationalAge: disagree && verdicts.length > 1,
       datesDisagree: disagree,
       missingOutcome: missingOutcome,
       earliestWeek0: earliest,

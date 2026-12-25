@@ -249,4 +249,69 @@ void main() {
       contains('pregnancy-outcome-missing'),
     );
   });
+
+  test('ranges within 6 weeks are one pregnancy (1e, 1f)', () {
+    // Z3A.20 puts week 0 at 2026-02-14..20; the due date at 2026-01-08:
+    // 37 days apart, one pregnancy, dated from the due date.
+    final r = _forecast([
+      _dueDate('11778-8', '2026-10-15', '2026-03-01'),
+      _condition('p', 'Z3A.20', '2026-07-10'),
+    ], assessed: '2026-07-15');
+    final dating = r.patient.observations.pregnancyDating!;
+    expect(dating.missingOutcome, isFalse);
+    expect(dating.datesDisagree, isTrue);
+    expect(_d(dating.tdapWeek0), '2026-01-08');
+  });
+
+  test('a source written during this pregnancy is not an earlier one', () {
+    // The due date (week 0 2026-01-22) was recorded 2026-10-05, after the
+    // Z3A.30 pregnancy began (2026-03-08): it disagrees, it is not a past
+    // pregnancy.
+    final r = _forecast([
+      _dueDate('11778-8', '2026-10-29', '2026-10-05'),
+      _condition('p', 'Z3A.30', '2026-10-10'),
+    ]);
+    final dating = r.patient.observations.pregnancyDating!;
+    expect(dating.missingOutcome, isFalse);
+    expect(dating.datesDisagree, isTrue);
+    expect(_d(dating.tdapWeek0), '2026-01-22');
+  });
+
+  test('sources both outside the window, on either side: no note (1e)', () {
+    // Z3A.30: before 32 weeks today; the due date: 37 weeks or more.
+    final r = _forecast([
+      _condition('p', 'Z3A.30', '2026-10-10'),
+      _dueDate('11778-8', '2026-11-07', '2026-10-05'),
+    ], assessed: '2026-10-17');
+    expect(
+      r.patient.observations.pregnancyDating!.confirmGestationalAge,
+      isFalse,
+    );
+  });
+
+  test('no RSV note after an RSV vaccine in an earlier pregnancy (1f)', () {
+    final r = _forecast([
+      {
+        'name': 'immunization',
+        'resource': {
+          'resourceType': 'Immunization',
+          'id': 'rsv',
+          'status': 'completed',
+          'patient': {'reference': 'Patient/1'},
+          'vaccineCode': {
+            'coding': [
+              {'system': 'http://hl7.org/fhir/sid/cvx', 'code': '303'},
+            ],
+          },
+          'occurrenceDateTime': '2024-10-01',
+        },
+      },
+      _condition('p', 'Z3A.33', '2026-10-10'),
+      _dueDate('11778-8', '2026-11-05', '2026-10-10'),
+    ]);
+    expect(
+      r.patient.clinicalNotes.map((n) => n.code),
+      isNot(contains('confirm-gestational-age')),
+    );
+  });
 }

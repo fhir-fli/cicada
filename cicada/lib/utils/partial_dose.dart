@@ -36,8 +36,31 @@ bool partialDoseCounts(String? cvx, [double? volume]) {
   if (!(antigens.contains('Influenza') && isLiveForSpacing(cvx))) {
     return false;
   }
-  final full = cvx == null ? null : fullVolume(cvx);
+  final full = cvx == null ? null : (fullVolume(cvx) ?? _laivFullVolume());
   return volume == null || full == null || volume >= full;
+}
+
+/// The full LAIV volume for a live influenza CVX CDSi lists without one
+/// (149 is only an allowable vaccine): the largest volume CDSi gives any
+/// live influenza vaccine (0.2 mL for CVX 111 in 4.66).
+double? _laivFullVolume() {
+  double? most;
+  for (final antigen in activeAntigenMap.values) {
+    for (final series in antigen.series ?? const <Series>[]) {
+      for (final dose in series.seriesDose ?? const <SeriesDose>[]) {
+        for (final v in dose.preferableVaccine ?? const <Vaccine>[]) {
+          final ml = double.tryParse(v.volume ?? '');
+          if (ml != null &&
+              isLiveForSpacing(v.cvx) &&
+              antigensFromCvx(v.cvx).contains('Influenza') &&
+              (most == null || ml > most)) {
+            most = ml;
+          }
+        }
+      }
+    }
+  }
+  return most;
 }
 
 // Intradermal: HL7 v2 table 0162 "ID", HL7 v3 RouteOfAdministration
@@ -109,6 +132,13 @@ Set<VaxDose> combinePartialDoses(
         {for (final (_, d) in day) d.mvx}.length == 1 &&
         day.first.$2.mvx != null &&
         routes.length == 1 &&
+        // (2) "not rotavirus, LAIV or intradermal": a rotavirus partial
+        // always counts (3a) and never reaches here; LAIV goes to review.
+        !day.any(
+          (p) =>
+              antigensFromCvx(p.$2.cvx).contains('Influenza') &&
+              isLiveForSpacing(p.$2.cvx),
+        ) &&
         !_intradermal.contains(routes.single) &&
         full != null &&
         day.every((p) => p.$2.volume != null && p.$2.volume! < full) &&

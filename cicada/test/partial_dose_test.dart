@@ -173,4 +173,38 @@ void main() {
     ]);
     expect(r.patient.pastDoses.where((d) => d.doseId == 'hb'), hasLength(1));
   });
+
+  test('two half LAIV doses are never combined (3c)', () {
+    final r = _forecast([
+      _dose(
+        'a',
+        '111',
+        '2025-10-01',
+        partial: true,
+        ml: 0.1,
+        mvx: 'MED',
+        route: 'NS',
+      ),
+      _dose(
+        'b',
+        '111',
+        '2025-10-01',
+        partial: true,
+        ml: 0.1,
+        mvx: 'MED',
+        route: 'NS',
+      ),
+    ]);
+    expect(_status(r, 'a'), EvalStatus.subStandard);
+    expect(_status(r, 'b'), EvalStatus.subStandard);
+    expect(_notes(r), contains('partial-doses-to-review'));
+  });
+
+  test('one nostril of CVX 149 is not counted (3a)', () {
+    // CDSi gives CVX 149 no volume; the LAIV volume it gives is 0.2 mL.
+    final r = _forecast([
+      _dose('laiv', '149', '2025-10-01', partial: true, ml: 0.1),
+    ]);
+    expect(_status(r, 'laiv'), EvalStatus.subStandard);
+  });
 }
