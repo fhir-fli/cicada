@@ -398,6 +398,31 @@ void main() {
       expect(json, isNot(contains('allergy-to-verify')));
     });
 
+    test('the allergy-to-verify issue names the record in expression', () {
+      // OpenEvidence 2026-12-25 (v2-reply-2026-12-25.md, 7): the note goes
+      // with every recommendation the allergy affects, so a reader must be
+      // able to match the issue to supportingPatientInformation.
+      final result = evaluateForForecast(request(neomycin()));
+      final issues = <OperationOutcomeIssue>[
+        for (final p in buildImmdsResponse(result).parameter ?? [])
+          if (p.resource is OperationOutcome)
+            ...(p.resource! as OperationOutcome).issue,
+      ];
+      final verify = issues.where(
+        (i) =>
+            i.details?.coding?.first.code?.valueString == 'allergy-to-verify',
+      );
+      expect(verify, isNotEmpty);
+      expect(
+        verify.every(
+          (i) =>
+              i.expression?.map((e) => e.valueString).toList().toString() ==
+              '[AllergyIntolerance/neo]',
+        ),
+        isTrue,
+      );
+    });
+
     test('an unqualified neomycin allergy is not reported when another '
         'record already meets 107', () {
       final params = request(neomycin(anaphylaxis: true)).toJson();

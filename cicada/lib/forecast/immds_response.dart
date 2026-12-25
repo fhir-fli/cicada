@@ -301,6 +301,15 @@ List<OperationOutcomeIssue> _allergyToVerifyIssues(ForecastResult result) {
                         'it before giving a vaccine it would contraindicate.'
                     .toFhirString,
           ),
+          // The record at fault, as the dose issues name theirs, so a reader
+          // can put the note beside each recommendation listing the same
+          // record in supportingPatientInformation (OpenEvidence 2026-12-25,
+          // v2-reply-2026-12-25.md, 7: "Put 'verify this allergy record' in
+          // every recommendation set the allergy affects").
+          expression:
+              source.reference == null
+                  ? null
+                  : <FhirString>[source.reference!.toFhirString],
         ),
   ];
 }

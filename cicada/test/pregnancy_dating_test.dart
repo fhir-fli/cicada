@@ -321,6 +321,28 @@ void main() {
     expect(confirmNote(_forecast(straddle())), isTrue);
   });
 
+  test('the notes state the full Tdap and RSV windows (OpenEvidence '
+      '2026-12-25, v2-reply-2026-12-25.md, 7)', () {
+    final text =
+        buildImmdsResponse(
+          _forecast(straddle()),
+        ).toJson().toString();
+    expect(
+      text,
+      contains(
+        'Tdap: recommended from 27 weeks 0 days through 36 weeks 6 days of '
+        'pregnancy, as early in that window as possible',
+      ),
+    );
+    expect(
+      text,
+      contains(
+        'RSV vaccine is given at 32 weeks 0 days through 36 weeks 6 days of '
+        'pregnancy, September through January',
+      ),
+    );
+  });
+
   test('no RSV note after an earlier maternal RSV vaccine (1f)', () {
     expect(confirmNote(_forecast([rsvDose('305'), ...straddle()])), isFalse);
   });

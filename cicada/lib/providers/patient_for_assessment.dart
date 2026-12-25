@@ -659,12 +659,16 @@ class PatientForAssessment extends _$PatientForAssessment {
         // OpenEvidence 2026-12-24 (engine-pregnancy-dating-recall-2026-12-24.md
         // 1c, 1e): "show 'confirm gestational age before giving'" beside RSV.
         // OpenEvidence 2026-12-24 (1b): Tdap "recommended through 36w6d; may
-        // still be given until delivery".
+        // still be given until delivery". OpenEvidence 2026-12-25
+        // (v2-reply-2026-12-25.md, 7): "State the full window. ACOG advises
+        // Tdap as early as possible within 27-36 weeks, so 'through 36 weeks
+        // 6 days' alone may encourage delay."
         if (dating != null)
           (
             code: 'tdap-in-pregnancy',
             text:
-                'Tdap: recommended through 36 weeks 6 days of pregnancy; may '
+                'Tdap: recommended from 27 weeks 0 days through 36 weeks 6 '
+                'days of pregnancy, as early in that window as possible; may '
                 'still be given until delivery.',
             reference: null,
           ),
@@ -673,10 +677,15 @@ class PatientForAssessment extends _$PatientForAssessment {
             code: 'confirm-gestational-age',
             // OpenEvidence 2026-12-25 (Question 2) wording, or 1c's third
             // trimester.
+            // OpenEvidence 2026-12-25 (v2-reply-2026-12-25.md, 7): "For RSV,
+            // give 32 weeks 0 days through 36 weeks 6 days, plus the season,
+            // which is September-January in most of the continental US". The
+            // season is CDSi 4.66's maternal RSV seasonal recommendation
+            // (2026-09-01 to 2027-01-31, rsv.dart).
             text:
-                dating.rsvNote ??
-                'Pregnancy dated only by ${dating.source}. Confirm '
-                    'gestational age before giving RSV vaccine.',
+                '${dating.rsvNote ?? 'Pregnancy dated only by '
+                        '${dating.source}. Confirm gestational age before '
+                        'giving RSV vaccine.'} $rsvMaternalWindow',
             reference: null,
           ),
         // OpenEvidence 2026-12-25: "Keep the 7-day flag as a separate,
@@ -906,3 +915,10 @@ Period? _periodOf(dynamic value) => switch (value) {
   Period p => p,
   _ => null,
 };
+
+/// The maternal RSV vaccine window, appended to the confirm-gestational-age
+/// note (OpenEvidence 2026-12-25, v2-reply-2026-12-25.md, 7).
+const rsvMaternalWindow =
+    'RSV vaccine is given at 32 weeks 0 days through 36 weeks 6 days of '
+    'pregnancy, September through January in most of the continental '
+    'United States.';

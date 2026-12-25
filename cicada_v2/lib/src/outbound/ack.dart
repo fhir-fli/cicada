@@ -115,9 +115,10 @@ class ReplySender {
 /// - MSH-3/4 are ours; MSH-5/6 are the sender's MSH-3/4, as the guide's
 ///   examples do (Appendix B, "Acknowledging Query That Returns No
 ///   Clients/Patients").
-/// - MSH-11 echoes the received processing ID. A message with none breaks
-///   MSH-11's usage R; the guide gives no rule for the reply's MSH-11 then,
-///   and 'P' is our choice (asked of OpenEvidence).
+/// - MSH-11 echoes the received processing ID when it is one of Table 0103's
+///   (D, P, T). Missing or not in the table, the reply says 'P' and the
+///   problem is reported ([processingIdProblem]; OpenEvidence 2026-12-25,
+///   v2-reply-2026-12-25.md, 12).
 /// - MSH-12 '2.5.1' (IZ-15); MSH-15 and MSH-16 'NE' (IZ-52, IZ-53).
 /// - MSH-22 is "The initiator of this message" (us) and MSH-23 "The final
 ///   recipient of this message", which is the sender's MSH-22 (Table 6-4).
@@ -129,7 +130,8 @@ String replyMsh(
   required String messageType,
   required String profile,
 }) {
-  final processing = inbound.msh(11).isEmpty ? 'P' : inbound.msh(11);
+  final processing =
+      processingIdProblem(inbound) == null ? inbound.msh(11) : 'P';
   return [
     'MSH',
     r'^~\&',
@@ -155,6 +157,42 @@ String replyMsh(
     v2Escape(sender.organization),
     inbound.msh(22),
   ].join('|').replaceFirst(RegExp(r'\|+$'), '');
+}
+
+/// HL7 Table 0103, processing ID (Appendix A, "HL7-defined Table 0103 -
+/// Processing ID"; read 2026-12-25).
+const table0103 = <String, String>{
+  'D': 'Debugging',
+  'P': 'Production',
+  'T': 'Training',
+};
+
+/// What is wrong with the received MSH-11, if anything. OpenEvidence
+/// 2026-12-25 (v2-reply-2026-12-25.md, 12): "Missing MSH-11: Replying with P
+/// is reasonable, but also report ERR-3 101 (required field missing) at
+/// MSH-11. Do not default silently. Invalid MSH-11: Do not copy it. Reply
+/// with P and error 202." A missing one is a warning (the message is still
+/// handled); one not in Table 0103 is an error: 202 "Unsupported processing
+/// ID" is a reason Table 0008 gives for AR.
+V2Error? processingIdProblem(V2Inbound inbound) {
+  final id = inbound.msh(11);
+  if (id.isEmpty) {
+    return const V2Error(
+      hl7Code: 101,
+      severity: ErrSeverity.warning,
+      location: ['MSH', '1', '11'],
+      userMessage: 'MSH-11 (processing ID) is missing; the reply uses P.',
+    );
+  }
+  if (!table0103.containsKey(id.split('^').first)) {
+    return const V2Error(
+      hl7Code: 202,
+      severity: ErrSeverity.error,
+      location: ['MSH', '1', '11'],
+      userMessage: 'MSH-11 (processing ID) is not D, P or T.',
+    );
+  }
+  return null;
 }
 
 /// The acknowledgement codes of HL7 Table 0008.

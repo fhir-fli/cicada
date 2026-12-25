@@ -91,11 +91,22 @@ class HistoryDose {
 
 /// The coding system names CDC's guide uses (HL7 Table 0396), and for codes
 /// with no name there, local names: "99zzz" is the form Table 0396 reserves
-/// for local coding systems.
+/// for local coding systems, one alphanumeric character per z (OpenEvidence
+/// 2026-12-25, v2-reply-2026-12-25.md, 6: "Use three characters, for example
+/// 99IMD and 99CIC"). The code lists behind both are in V2-PLAN.md.
 const _cvx = 'CVX';
 const _loinc = 'LN';
-const _localImmds = '99IMMDS';
-const _localCicada = '99CICADA';
+
+/// HL7 US ImmDS StatusReason codes
+/// (http://hl7.org/fhir/us/immds/CodeSystem/StatusReason).
+const _localImmds = '99IMD';
+
+/// The forecaster's own codes (http://fhirfli.dev/fhir/ig/cicada/CodeSystem):
+/// forecast reasons, clinical-check and data-integrity notes, extraneous.
+const _localCicada = '99CIC';
+
+/// CE.2 "Text" is ST 1..999 (Table 4-2, Coded Element; read 2026-12-25).
+const _ceTextMax = 999;
 
 /// RSP^K11^RSP_K11, Profile Z42 (chapter 12): the evaluated history and
 /// forecast, written from the forecaster's FHIR response.
@@ -130,6 +141,7 @@ String buildRspZ42(
   required ReplySender sender,
   required DateTime now,
   required String controlId,
+  V2Error? warning,
 }) {
   final assessed = v2Date(assessmentDate.toIso8601String());
   final evaluations = <ImmunizationEvaluation>[];
@@ -148,8 +160,11 @@ String buildRspZ42(
   final body = <String>[];
   final usedIssues = <OperationOutcomeIssue>{};
 
-  // The evaluated history.
+  // The evaluated history. A dose the VXU deleted (RXA-21 D) is never
+  // echoed (OpenEvidence 2026-12-25, v2-reply-2026-12-25.md, 9).
   for (final dose in history) {
+    final rxa = _echoRxa(dose.rxa);
+    if (rxa == null) continue;
     final ref = 'Immunization/${dose.immunizationId}';
     final evals =
         evaluations
@@ -160,13 +175,13 @@ String buildRspZ42(
     if (evals.isEmpty && notes.isEmpty) continue;
     body
       ..add(dose.orc)
-      ..add(dose.rxa);
+      ..add(rxa);
     if (dose.rxr != null) body.add(dose.rxr!);
     out.startOrder();
     final sets = _evaluationSets(evals);
     for (final set in sets) {
       out.nextSubId();
-      _writeEvaluation(out, set);
+      _writeEvaluation(out, set.evals, split: set.split);
     }
     if (notes.isNotEmpty) {
       if (sets.isEmpty) {
@@ -177,9 +192,18 @@ String buildRspZ42(
         // CVX-to-antigen map; the first group when it covers several.
         out.nextSubId();
         _writeGroupAndSchedule(out, _groupOfCvx(_rxaCvx(dose.rxa)));
+        // A dose dated before birth is not evaluated by the engine; the reply
+        // marks it not valid (OpenEvidence 2026-12-25, v2-reply-2026-12-25.md,
+        // 8: "Dated before birth | Always | N, with 'verify date'"). Other
+        // doses with only a note (from memory, not counted; refused) carry
+        // no 59781-5: "Omit the 59781-5 segment rather than sending it with
+        // an empty OBX-5".
+        if (notes.any((n) => _issueCode(n) == 'dose-before-birth')) {
+          out.id('59781-5', 'Dose validity', 'N');
+        }
       }
       for (final n in notes) {
-        out.st('30982-3', 'Reason applied by forecast logic', _issueText(n));
+        _writeNote(out, n);
       }
     }
     body.addAll(out.take());
@@ -205,11 +229,23 @@ String buildRspZ42(
     for (final rec in recommendations) {
       out.nextSubId();
       final group = rec.targetDisease?.text?.valueString;
+      final supporting = {
+        for (final s in rec.supportingPatientInformation ?? const <Reference>[])
+          if (s.reference?.valueString != null) s.reference!.valueString!,
+      };
       final notes =
           issues
               .where(
-                (i) => (_noteGroups[_clinicalCheckCode(i)] ?? const {})
-                    .contains(group),
+                (i) =>
+                    (_noteGroups[_issueCode(i)] ?? const {}).contains(group) ||
+                    // "Put 'verify this allergy record' in every
+                    // recommendation set the allergy affects" (OpenEvidence
+                    // 2026-12-25, 7): the engine lists the record on each
+                    // recommendation it would contraindicate.
+                    (_issueCode(i) == 'allergy-to-verify' &&
+                        (i.expression ?? const <FhirString>[]).any(
+                          (e) => supporting.contains(e.valueString),
+                        )),
               )
               .toList();
       usedIssues.addAll(notes);
@@ -218,18 +254,34 @@ String buildRspZ42(
     body.addAll(out.take());
   }
 
-  // Anything left concerns the request as a whole. ERR is [0..1] in this
-  // reply (Table 12-1), so the sentences travel together in one ERR-8, as
-  // information (ERR-3 0 "Message accepted", ERR-4 I).
-  final rest = issues.where((i) => !usedIssues.contains(i)).toList();
-  final err =
-      rest.isEmpty
-          ? null
-          : V2Error(
-            hl7Code: 0,
-            severity: ErrSeverity.information,
-            userMessage: rest.map(_issueText).join(' | '),
-          );
+  // Anything left names no dose and no vaccine group in the reply. Clinical
+  // notes belong in the dose or recommendation set, "Keep ERR (0, I) for
+  // processing facts" (OpenEvidence 2026-12-25, 7); a note with no set to go
+  // in is still sent rather than dropped. ERR is [0..1] in this reply (Table
+  // 12-1), so [warning] (a problem with the message itself, such as a
+  // missing MSH-11) takes it and these sentences follow in its ERR-8;
+  // otherwise they travel as information (ERR-3 0 "Message accepted",
+  // ERR-4 I).
+  final rest =
+      issues.where((i) => !usedIssues.contains(i)).map(_issueText).toList();
+  final err = switch ((warning, rest.isEmpty)) {
+    (null, true) => null,
+    (null, false) => V2Error(
+      hl7Code: 0,
+      severity: ErrSeverity.information,
+      userMessage: rest.join(' | '),
+    ),
+    (final V2Error w, _) => V2Error(
+      hl7Code: w.hl7Code,
+      severity: w.severity,
+      location: w.location,
+      applicationCode: w.applicationCode,
+      userMessage: [
+        if (w.userMessage != null) w.userMessage!,
+        ...rest,
+      ].join(' | '),
+    ),
+  };
 
   return [
     replyMsh(
@@ -260,13 +312,44 @@ const _noteGroups = <String, Set<String>>{
   'pregnancy-dates-disagree': {'DTaP/Tdap/Td', 'RSV'},
 };
 
-String? _clinicalCheckCode(OperationOutcomeIssue i) {
+/// The issue's code in the forecaster's clinical-check or data-integrity
+/// code system.
+String? _issueCode(OperationOutcomeIssue i) {
   for (final c in i.details?.coding ?? const <Coding>[]) {
-    if (c.system?.valueString?.endsWith('/clinical-check') ?? false) {
+    final system = c.system?.valueString ?? '';
+    if (system.endsWith('/clinical-check') ||
+        system.endsWith('/data-integrity')) {
       return c.code?.valueString;
     }
   }
   return null;
+}
+
+/// A note as OBX 30982-3, value type CE: the note's code, the sentence, 99CIC.
+/// "The same observation should not switch between CE and ST. Send a note
+/// code with the sentence as its text" (OpenEvidence 2026-12-25, 7). CE.1 is
+/// required (Table 4-2), so a note with no code is sent as "note".
+void _writeNote(_ObxWriter out, OperationOutcomeIssue n) {
+  var text = _issueText(n);
+  if (text.length > _ceTextMax) text = text.substring(0, _ceTextMax);
+  out.ce('30982-3', 'Reason applied by forecast logic', [
+    _issueCode(n) ?? 'note',
+    text,
+    _localCicada,
+  ]);
+}
+
+/// RXA as echoed in the evaluated history, or null for a deleted dose.
+/// "Never return a dose sent with RXA-21 = D (delete). Clear RXA-21 on the
+/// others" (OpenEvidence 2026-12-25, 9); RXA-21 is usage O in Z42 (Table
+/// 12-1's RXA, read 2026-12-25). The rest is the VXU's own text: V2Inbound
+/// accepts only the standard delimiters, so nothing needs re-escaping.
+String? _echoRxa(String rxa) {
+  final f = rxa.split('|');
+  if (f.length <= 21) return rxa;
+  if (f[21] == 'D') return null;
+  f[21] = '';
+  return f.join('|').replaceFirst(RegExp(r'\|+$'), '');
 }
 
 /// The Immunizations an issue names, as `Immunization/<id>`. The engine
@@ -291,7 +374,7 @@ final _whereId = RegExp(r"ofType\(Immunization\)\.where\(id='([^']*)'\)");
 String _issueText(OperationOutcomeIssue i) =>
     i.details?.text?.valueString ??
     i.diagnostics?.valueString ??
-    _clinicalCheckCode(i) ??
+    _issueCode(i) ??
     'See the FHIR response.';
 
 /// PID for Z42: "PID-1 (Set ID) SHALL have the literal value '1'" (IZ-46);
@@ -309,6 +392,14 @@ String _pidForZ42(String pid) {
   return v2Segment('PID', f.sublist(1));
 }
 
+/// CDSi vaccine group name to its antigens, in CDSi's order.
+final Map<String, List<String>> _groupAntigens = {
+  for (final g
+      in scheduleSupportingData.vaccineGroupToAntigenMap?.vaccineGroupMap ??
+          const <VaccineGroupMap>[])
+    g.name ?? '': g.antigen ?? const <String>[],
+};
+
 /// Antigen name to its CDSi vaccine group name.
 final Map<String, String> _antigenGroup = {
   for (final g
@@ -321,37 +412,55 @@ final Map<String, String> _antigenGroup = {
 ///
 /// The guide reports evaluation "by vaccine group", one OBX set per group
 /// (Appendix B, "Indicating Vaccine Group associated"). CDSi evaluates each
-/// antigen. A group whose antigens all give the same answer (validity, dose
-/// number, doses in series, reasons) is one set; otherwise each antigen is
-/// its own set, named by its series (59780-7), so no antigen's answer is
-/// lost.
-List<List<ImmunizationEvaluation>> _evaluationSets(
+/// antigen, and only the antigens the dose contains. A group whose antigens
+/// all give the same answer (validity, dose number, reasons; not the number
+/// of doses, which the reply leaves out) is one set; otherwise each antigen
+/// is its own set, named by its series (59780-7) and in its reason text, in
+/// the order CDSi lists the group's antigens, so no antigen's answer is lost
+/// (OpenEvidence 2026-12-25, v2-reply-2026-12-25.md, 2).
+List<({List<ImmunizationEvaluation> evals, bool split})> _evaluationSets(
   List<ImmunizationEvaluation> evals,
 ) {
   final byGroup = <String, List<ImmunizationEvaluation>>{};
   for (final e in evals) {
-    final antigen = e.targetDisease.text?.valueString ?? '';
+    final antigen = _antigenOf(e);
     byGroup.putIfAbsent(_antigenGroup[antigen] ?? antigen, () => []).add(e);
   }
-  final sets = <List<ImmunizationEvaluation>>[];
+  final sets = <({List<ImmunizationEvaluation> evals, bool split})>[];
   for (final group in byGroup.values) {
     final keys = group.map(_evaluationKey).toSet();
     if (keys.length == 1) {
-      sets.add(group);
+      sets.add((evals: group, split: false));
     } else {
-      sets.addAll(group.map((e) => [e]));
+      final ordered = [...group]
+        ..sort((a, b) => _antigenRank(a).compareTo(_antigenRank(b)));
+      sets.addAll(ordered.map((e) => (evals: [e], split: true)));
     }
   }
   return sets;
 }
 
+String _antigenOf(ImmunizationEvaluation e) =>
+    e.targetDisease.text?.valueString ?? '';
+
+/// The antigen's place in its CDSi vaccine group's antigen list.
+int _antigenRank(ImmunizationEvaluation e) {
+  final antigen = _antigenOf(e);
+  final i = (_groupAntigens[_antigenGroup[antigen]] ?? const <String>[])
+      .indexOf(antigen);
+  return i < 0 ? 1 << 20 : i;
+}
+
 String _evaluationKey(ImmunizationEvaluation e) => [
   _valid(e),
   e.doseNumberPositiveInt?.valueString,
-  e.seriesDosesPositiveInt?.valueString,
   for (final r in e.doseStatusReason ?? const <CodeableConcept>[])
     r.coding?.first.code?.valueString,
 ].join('|');
+
+bool _extraneous(ImmunizationEvaluation e) =>
+    e.doseStatus.coding?.any((c) => c.code?.valueString == 'extraneous') ??
+    false;
 
 String? _valid(ImmunizationEvaluation e) {
   for (final c in e.doseStatus.coding ?? const <Coding>[]) {
@@ -386,9 +495,13 @@ void _writeGroupAndSchedule(_ObxWriter out, String? group) {
   ]);
 }
 
-void _writeEvaluation(_ObxWriter out, List<ImmunizationEvaluation> set) {
+void _writeEvaluation(
+  _ObxWriter out,
+  List<ImmunizationEvaluation> set, {
+  required bool split,
+}) {
   final first = set.first;
-  final antigen = first.targetDisease.text?.valueString ?? '';
+  final antigen = _antigenOf(first);
   _writeGroupAndSchedule(out, _antigenGroup[antigen]);
   if (set.length == 1 && first.series != null) {
     out.ce('59780-7', 'Immunization series name', [
@@ -412,11 +525,25 @@ void _writeEvaluation(_ObxWriter out, List<ImmunizationEvaluation> set) {
   // none as primary, so its count is not this number. Table B-3 makes 59782-3
   // optional.
   if (valid != null) out.id('59781-5', 'Dose validity', valid);
+  // When the set is one antigen of a split group, its reasons name it.
+  final prefix = split ? '$antigen: ' : '';
+  // An extraneous dose is N, and "N usually means 'repeat' ... Make the
+  // reason mandatory and explicit: 'Extra dose, not needed; do not repeat'"
+  // (OpenEvidence 2026-12-25, 4). It fills no target dose, so it has no
+  // 30973-2 (sent only for Y above).
+  if (_extraneous(first)) {
+    out.ce('30982-3', 'Reason applied by forecast logic', [
+      'extraneous',
+      '${prefix}Extra dose, not needed; do not repeat',
+      _localCicada,
+    ]);
+  }
   for (final r in first.doseStatusReason ?? const <CodeableConcept>[]) {
     final c = r.coding?.first;
+    final text = c?.display?.valueString ?? r.text?.valueString;
     out.ce('30982-3', 'Reason applied by forecast logic', [
       c?.code?.valueString,
-      c?.display?.valueString ?? r.text?.valueString,
+      if (text == null) null else '$prefix$text',
       _localImmds,
     ]);
   }
@@ -451,9 +578,15 @@ void _writeRecommendation(
   // its forecast examples send no dose number. 30973-2 is the code AIRA's
   // forecast reader takes it from (VaccineForecastConnector IISConnector,
   // read 2026-12-22). Our choice, asked of OpenEvidence.
+  // OpenEvidence 2026-12-25 (v2-reply-2026-12-25.md, 11) agreed, and said to
+  // omit it when "the dose is recurring, such as a Td booster". When the
+  // antigens of a group need different numbers, the number sent is CDSi's
+  // own for the group (FORECASTDN-2), the one the FHIR reply carries; we did
+  // not take OpenEvidence's "omit" there (decided with Grey 2026-12-25).
   final doseNumber = rec.doseNumberString?.valueString;
-  if (doseNumber != null && int.tryParse(doseNumber) != null) {
-    out.nm('30973-2', 'Dose number in series', doseNumber);
+  final n = doseNumber == null ? null : int.tryParse(doseNumber);
+  if (n != null && !_nextDoseRecurs(rec, n)) {
+    out.nm('30973-2', 'Dose number in series', doseNumber!);
   }
   const dates = {
     '30981-5': 'Earliest date to give',
@@ -500,8 +633,33 @@ void _writeRecommendation(
     ]);
   }
   for (final n in notes) {
-    out.st('30982-3', 'Reason applied by forecast logic', _issueText(n));
+    _writeNote(out, n);
   }
+}
+
+/// Whether dose [n] of [rec]'s series is, or comes after, the series'
+/// recurring dose (CDSi seriesDose recurringDose "Yes"): a Td booster every
+/// 10 years, a yearly influenza dose. Its number counts repeats, not a place
+/// in a series. The series is looked up by name; with none, the FHIR reply's
+/// doses-remaining extension, "Recurring" when the series ends in a recurring
+/// dose, decides.
+bool _nextDoseRecurs(ImmunizationRecommendationRecommendation rec, int n) {
+  final name = rec.series?.valueString;
+  if (name != null) {
+    for (final antigen in antigenSupportingDataMap.values) {
+      for (final series in antigen.series ?? const <Series>[]) {
+        if (series.seriesName != name) continue;
+        final doses = series.seriesDose ?? const <SeriesDose>[];
+        final k = doses.indexWhere((d) => d.recurringDose?.toString() == 'Yes');
+        return k >= 0 && n >= k + 1;
+      }
+    }
+  }
+  return (rec.extension_ ?? const <FhirExtension>[]).any(
+    (e) =>
+        (e.url.valueString?.endsWith('/doses-remaining-ext') ?? false) &&
+        e.valueString?.valueString == 'Recurring',
+  );
 }
 
 /// OBX numbering: OBX-1 through the message, OBX-4 per order group.
