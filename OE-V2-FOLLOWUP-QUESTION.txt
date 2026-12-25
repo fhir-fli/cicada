@@ -4,84 +4,123 @@ FOR OPENEVIDENCE: 1 open question (paste everything below the line as one questi
 
 I build an immunization forecasting engine that implements CDC's Clinical Decision Support for
 Immunization (CDSi, logic specification 4.6, supporting data 4.66). It reads FHIR R4 records, and
-HL7 version 2.5.1 vaccine messages converted to FHIR. You answered an earlier question on this
-conversion. Five points need a decision. Please answer each one and give your reasons.
+HL7 version 2.5.1 vaccine messages converted to FHIR. Five points need a decision. Please answer
+each one and give your reasons.
 
 1. How long a pregnancy record with no gestational age should count
 
-The record says only "pregnant" and gives a date. Examples: a v2 message with a
-contraindication entry (OBX-3 LOINC 30945-0) whose value is SNOMED CT 77386006 "patient currently
-pregnant"; a FHIR Condition coded Z33.1 or 77386006; a pregnancy status Observation whose value
-is "pregnant". There is no due date, gestational age, delivery record or end date.
+The record says only "pregnant" and gives a date. Examples: a v2 message with a contraindication
+entry (OBX-3 LOINC 30945-0) whose value is SNOMED CT 77386006 "patient currently pregnant"; a
+FHIR Condition coded Z33.1 or 77386006; a pregnancy status Observation whose value is "pregnant".
+There is no due date, gestational age, delivery record, end date, or contraindication expiration
+date (the v2 guide's OBX-3 30944-3).
 
 What CDSi does with it:
-- A patient observation has exactly one date (logic specification 4.6, DEFPATIENT-012). The
-  specification never says when an observation stops applying.
-- "Pregnant" is a contraindication for MMR, varicella, live attenuated influenza and other live
-  vaccines. It is also the indication for the Tdap pregnancy dose. CDSi times that Tdap dose at
-  27 to 36 weeks after a separate observation, "onset of pregnancy". A record like this one
-  does not give an onset date.
+- A patient observation has exactly one date (DEFPATIENT-012). The specification defines an
+  "active patient observation" but never says when one stops applying.
+- "Pregnant" is a contraindication for MMR, varicella, live attenuated influenza, vaccinia
+  smallpox vaccine, and HPV vaccine (not live).
+- "Pregnant" is also the indication for the Tdap pregnancy dose and the maternal RSV vaccine.
+  CDSi times them from a separate observation, "onset of pregnancy": Tdap at 27 to 36 weeks,
+  maternal RSV at 32 to 37 weeks. A record like this one gives no onset date.
 
 What other decision support does:
-- AHRQ's CDS Connect artifacts (USPSTF statins for primary prevention, USPSTF diabetes screening,
-  chronic pain management summary, colorectal cancer screening, alcohol screening with AUDIT)
-  treat a pregnancy Condition, or a pregnancy status Observation saying pregnant, as current
-  for 42 weeks after its date. They use it to exclude the patient. They give no prompt.
-- An academic hypertension CDS (OHSU) treats a pregnancy Condition as active for 42 weeks after
-  onset or recorded date, unless it has an end date.
-- WHO's SMART Guidelines for immunization (DTP in pregnancy) ask "client is currently pregnant"
-  at the current visit. A past record is not used.
+- Two AHRQ CDS Connect artifacts (USPSTF statins for primary prevention; chronic pain management
+  summary) and three published by their authors on GitHub (USPSTF diabetes screening, colorectal
+  cancer screening, alcohol screening with AUDIT) count only a confirmed Condition or a verified
+  Observation:
+  - All five count a pregnancy status Observation saying pregnant for 42 weeks after its date.
+  - For a pregnancy Condition, statins and diabetes screening apply no time limit. The other
+    three count it for 42 weeks.
+  - In colorectal screening, a pregnancy episode of care overrides both: active means pregnant,
+    finished means not.
+  - Statins and diabetes screening use pregnancy to exclude the patient. The pain summary shows
+    it to the clinician as a risk factor. AUDIT uses it to shorten its look-back. None prompts
+    re-verification.
+- An academic hypertension CDS (OHSU) counts an active pregnancy Condition for 42 weeks after its
+  onset or recorded date, unless it has an end date. A Condition with no dates counts
+  indefinitely.
+- WHO's SMART Guidelines for immunization (contraindication check, used by DTP in pregnancy)
+  count three things as "the client is pregnant":
+  - a contraindication Observation of "currently pregnant" from this visit, or from the last 9
+    months;
+  - a Condition whose period includes today;
+  - any final pregnancy status Observation saying pregnant, with no date limit.
 - The US Core Pregnancy Status profile gives no duration.
 - ACIP: screen for contraindications before every dose. Asking about pregnancy is enough, and
   routine pregnancy testing is not recommended.
 
-Your earlier answer was: contraindicate live vaccines on the record's date. From then up to 42
-weeks, hold them provisionally and show "Pregnancy reported [date]; confirm current status".
-After 42 weeks, the record stops counting.
+You answered this earlier:
+- Contraindicate live vaccines on the record's date.
+- From then up to 42 weeks (294 days), hold them provisionally and show "Pregnancy reported
+  [date]; confirm current status".
+- After 42 weeks, the record stops counting.
+- A later "not pregnant" or delivery record, a due date, a gestational age, or an expiration date
+  ends it sooner.
+- Do not trigger gestation-timed vaccines (Tdap, maternal RSV) from this record.
+- The 42 weeks and the prompt are design choices, not ACIP numbers.
 
-Choose one, or give another:
-  (a) The record counts in full for 42 weeks, with no prompt (the CDS Connect practice).
-  (b) Your earlier answer: in full on its date, provisional with a prompt up to 42 weeks.
-  (c) Only on its date. After that the clinician's routine screening question decides (the WHO
-      SMART practice).
-  (d) Something else.
-And:
-  (e) While the hold is provisional, should the engine report the live vaccine as contraindicated,
-      with the prompt? Or as due, with a warning to confirm pregnancy status first?
-  (f) Should this record trigger the Tdap pregnancy recommendation? CDSi cannot time it without
-      an onset date. If it should, when is the Tdap due: now, or not until an onset date or
-      gestational age is known?
+Given what the other systems do, please confirm or change that answer. Choose one:
+  (a) The record counts in full for 42 weeks, with no prompt (the CDS Connect practice for
+      Observations).
+  (b) Your earlier answer: in full on its date, then provisional with a prompt up to 42 weeks.
+  (c) The record counts in full for 9 months (the WHO SMART practice for contraindication
+      Observations).
+  (d) Only on its date. After that the clinician's routine screening question decides.
+  (e) Something else.
+Then three follow-ups:
+  (f) While the hold is provisional, should the engine report a contraindicated vaccine as
+      contraindicated, with the prompt? Or as due, with a warning to confirm pregnancy status
+      first? Does HPV vaccine (not live) follow the same rule as the live vaccines?
+  (g) CDSi uses this same "Pregnant" observation as the indication for Tdap and maternal RSV.
+      Does "do not trigger" mean the engine should show neither as due until an onset date or
+      gestational age is known? Or show them as indicated, with the timing left to the clinician?
+  (h) Does the answer change when the record is a confirmed diagnosis (a Condition) rather than a
+      reported status (an Observation, or a v2 contraindication entry)?
 
 2. Vaccine doses recorded from a parent's recall
 
 The v2 information source code NIP001 04 means "Historical information - from parent's recall".
-FHIR Immunization.reportOrigin can carry the same code. CDC's Timing and Spacing of
-Immunobiologics page (updated 2024-07-24, section "Unknown or uncertain vaccination status")
-says: "With the exception of influenza vaccine and PPSV23, providers should only accept written,
-dated records as evidence of vaccination". CDC's polio recommendations page (2024-09-06) adds
-that for adults, "verbal reports of previous polio vaccination administered outside the United
-States can be accepted". Your earlier answer also named COVID-19 vaccine as exempt. I found no
-current CDC page that says so.
+FHIR Immunization.reportOrigin can carry the same code.
+- CDC's Timing and Spacing of Immunobiologics page (updated 2024-07-24, section "Unknown or
+  uncertain vaccination status") says: "With the exception of influenza vaccine and PPSV23,
+  providers should only accept written, dated records as evidence of vaccination".
+- CDC's polio recommendations page (2024-09-06) says that for adults, "verbal reports of
+  previous polio vaccination administered outside the United States can be accepted".
+- Your earlier answer also named COVID-19 vaccine as exempt. I found no current CDC page that
+  says so.
+Two questions:
   (a) Which vaccines may a recalled dose count for? Is COVID-19 one of them, and if so, by which
       source?
   (b) For any other vaccine, should a recalled dose not count, and be listed for the clinician as
       undocumented? Or should it count, with a flag?
 
-3. Partial doses
+3. Partially administered doses
 
-CDSi has no rule that combines partial doses. A dose marked subpotent is not valid. Your earlier
-answer said a partially administered dose (v2 RXA-20 PA) does not count, "unless the remainder
-was given the same clinic day". Should the engine go beyond CDSi and treat two partial doses of
-the same vaccine, given the same day, as one valid dose? If yes, how should it know that the
-amounts add up to a full dose? The message gives each amount in mL. The amount can be unknown
-(999), and the full volume depends on the product and the patient's age.
+You said a partially administered dose (v2 RXA-20 PA) should be recorded as subpotent, and does
+not count "unless the remainder was given the same clinic day". Two CDSi rules bear on this:
+- A dose with a known dose condition (expired, sub-potent, recalled) is "sub-standard" and must
+  be repeated.
+- "Volume will not be used to evaluate the validity of a vaccine dose administered." A low volume
+  is only reported as an evaluation reason ("volume administered is less than recommended
+  volume"), and the dose stays valid.
+CDSi has no rule that combines two doses into one. The message gives each amount with a unit
+(UCUM preferred, usually mL). The amount can also be unknown (999).
+Three questions:
+  (a) Should RXA-20 PA mark the dose subpotent, which makes it sub-standard in CDSi?
+  (b) Should the engine go beyond CDSi and count two partial doses of the same vaccine, given the
+      same day, as one valid dose?
+  (c) If (b) is yes, how should the engine know that the amounts add up to a full dose? The full
+      volume depends on the product and the patient's age.
 
-4. Order of the name parts when the message does not say
+4. Order of the name parts in the mother's maiden name
 
-HL7's mapping builds HumanName.text by "concatenate according to XPN.11", the name assembly order
-(HL7 table 0444). XPN.11 is almost always empty in immunization messages. The proposal is to
-use table 0444's code G, "Prefix Given Middle Family Suffix". Is that the right default for a
-United States registry, or should HumanName.text be left out when XPN.11 is empty?
+HL7's mapping writes PID-6, the mother's maiden name, as one string (the patient-mothersMaidenName
+extension). It builds that string by "concatenate according to XPN.11", the name assembly order
+(HL7 table 0444). XPN.11 is almost always empty in immunization messages. The proposal is
+table 0444's code G, "Prefix Given Middle Family Suffix", as the default. Is that right for a
+United States registry? Or should the string hold the family name alone, the name a maiden name
+usually means?
 
 5. Status of free text written into a FHIR narrative
 
