@@ -270,17 +270,12 @@ PregnancyDating? pregnancyDating({
   // 1f: "treat week 0 dates more than 6 weeks apart as two pregnancies and
   // flag the missing outcome". The current pregnancy is the one with the
   // latest week 0; an older source more than 6 weeks (42 days) from it,
-  // ranges allowed for, had no end record. A source recorded on or after the
-  // current pregnancy's earliest week 0 cannot be an earlier pregnancy, which
-  // would have had to end before that week 0; it stays as a disagreeing
-  // source of this one.
+  // ranges allowed for, had no end record.
   var missingOutcome = false;
   if (exact.isNotEmpty) {
     final newest = exact.reduce((a, b) => a.latest > b.latest ? a : b);
     final before = exact.length;
-    exact.removeWhere(
-      (s) => gap(s, newest) > 42 && s.recorded < newest.earliest,
-    );
+    exact.removeWhere((s) => gap(s, newest) > 42);
     missingOutcome = exact.length < before;
   }
 

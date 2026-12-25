@@ -637,21 +637,6 @@ class PatientForAssessment extends _$PatientForAssessment {
               assessmentDate: assessedOn,
             )
             : null;
-    // A dose of [antigen] on or after the earliest week 0 may already be this
-    // pregnancy's; the reminder beside it is then noise. RSV vaccine is one
-    // dose for life: "Do not reset RSV this way. ACIP recommended a one-time
-    // dose" (1f), so any earlier dose counts.
-    bool givenThisPregnancy(PregnancyDating d, String antigen) {
-      final from = antigen == 'RSV' ? VaxDate.min() : d.earliestWeek0;
-      return from != null &&
-          pastDoses.any(
-            (dose) =>
-                dose.antigens.contains(antigen) &&
-                dose.dateGiven >= from &&
-                dose.evalStatus != EvalStatus.subStandard,
-          );
-    }
-
     return VaxPatient(
       assessmentDate: assessedOn,
       birthdate: birthdate ?? VaxDate(1900, 01, 01),
@@ -675,7 +660,7 @@ class PatientForAssessment extends _$PatientForAssessment {
         // 1c, 1e): "show 'confirm gestational age before giving'" beside RSV.
         // OpenEvidence 2026-12-24 (1b): Tdap "recommended through 36w6d; may
         // still be given until delivery".
-        if (dating != null && !givenThisPregnancy(dating, 'Pertussis'))
+        if (dating != null)
           (
             code: 'tdap-in-pregnancy',
             text:
@@ -683,9 +668,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                 'still be given until delivery.',
             reference: null,
           ),
-        if (dating != null &&
-            dating.confirmGestationalAge &&
-            !givenThisPregnancy(dating, 'RSV'))
+        if (dating != null && dating.confirmGestationalAge)
           (
             code: 'confirm-gestational-age',
             text:

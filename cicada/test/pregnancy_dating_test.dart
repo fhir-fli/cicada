@@ -263,18 +263,17 @@ void main() {
     expect(_d(dating.tdapWeek0), '2026-01-08');
   });
 
-  test('a source written during this pregnancy is not an earlier one', () {
-    // The due date (week 0 2026-01-22) was recorded 2026-10-05, after the
-    // Z3A.30 pregnancy began (2026-03-08): it disagrees, it is not a past
-    // pregnancy.
+  test('week 0 dates more than 6 weeks apart are two pregnancies (1f)', () {
+    // An obstetric-history due date (week 0 2025-11-01) entered the same day
+    // as Z3A.10 (week 0 2026-02-20): 16 weeks apart, two pregnancies; the
+    // current one is dated from Z3A.10 and the older outcome is missing.
     final r = _forecast([
-      _dueDate('11778-8', '2026-10-29', '2026-10-05'),
-      _condition('p', 'Z3A.30', '2026-10-10'),
-    ]);
+      _dueDate('11778-8', '2026-08-08', '2026-05-01'),
+      _condition('p', 'Z3A.10', '2026-05-01'),
+    ], assessed: '2026-05-05');
     final dating = r.patient.observations.pregnancyDating!;
-    expect(dating.missingOutcome, isFalse);
-    expect(dating.datesDisagree, isTrue);
-    expect(_d(dating.tdapWeek0), '2026-01-22');
+    expect(dating.missingOutcome, isTrue);
+    expect(_d(dating.tdapWeek0), '2026-02-20');
   });
 
   test('sources both outside the window, on either side: no note (1e)', () {
@@ -289,29 +288,40 @@ void main() {
     );
   });
 
-  test('no RSV note after an RSV vaccine in an earlier pregnancy (1f)', () {
-    final r = _forecast([
-      {
-        'name': 'immunization',
-        'resource': {
-          'resourceType': 'Immunization',
-          'id': 'rsv',
-          'status': 'completed',
-          'patient': {'reference': 'Patient/1'},
-          'vaccineCode': {
-            'coding': [
-              {'system': 'http://hl7.org/fhir/sid/cvx', 'code': '303'},
-            ],
-          },
-          'occurrenceDateTime': '2024-10-01',
-        },
+  Map<String, dynamic> rsvDose(String cvx) => {
+    'name': 'immunization',
+    'resource': {
+      'resourceType': 'Immunization',
+      'id': 'rsv',
+      'status': 'completed',
+      'patient': {'reference': 'Patient/1'},
+      'vaccineCode': {
+        'coding': [
+          {'system': 'http://hl7.org/fhir/sid/cvx', 'code': cvx},
+        ],
       },
-      _condition('p', 'Z3A.33', '2026-10-10'),
-      _dueDate('11778-8', '2026-11-05', '2026-10-10'),
-    ]);
-    expect(
-      r.patient.clinicalNotes.map((n) => n.code),
-      isNot(contains('confirm-gestational-age')),
-    );
+      'occurrenceDateTime': '2024-10-01',
+    },
+  };
+  bool confirmNote(ForecastResult r) => buildImmdsResponse(
+    r,
+  ).toJson().toString().contains('confirm-gestational-age');
+  // Z3A.28 and a due date 3 weeks apart put today on both sides of the RSV
+  // window's start.
+  List<Map<String, dynamic>> straddle() => [
+    _condition('p', 'Z3A.28', '2026-10-10'),
+    _dueDate('11778-8', '2026-12-01', '2026-10-05'),
+  ];
+
+  test('the RSV note shows while RSV is due', () {
+    expect(confirmNote(_forecast(straddle())), isTrue);
+  });
+
+  test('no RSV note after an earlier maternal RSV vaccine (1f)', () {
+    expect(confirmNote(_forecast([rsvDose('305'), ...straddle()])), isFalse);
+  });
+
+  test('an earlier adult RSV vaccine that leaves RSV due keeps the note', () {
+    expect(confirmNote(_forecast([rsvDose('307'), ...straddle()])), isTrue);
   });
 }

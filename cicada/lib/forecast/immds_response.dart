@@ -349,26 +349,56 @@ List<SupportingResource> _allergiesToVerify(
 /// with a code in the cicada clinical-check code system and the sentence in
 /// details.text, as the allergy-to-verify issues are; `expression` names the
 /// record when there is one.
+///
+/// The Tdap and RSV pregnancy notes are shown only while the series that
+/// counts from observation 170 still owes a dose: after a dose, or once RSV
+/// is not recommended (an earlier maternal dose, 1f "one-time dose"), the
+/// reminder says nothing a clinician can act on.
 List<OperationOutcomeIssue> _clinicalNoteIssues(ForecastResult result) => [
   for (final note in result.patient.clinicalNotes)
-    OperationOutcomeIssue(
-      severity: IssueSeverity.warning,
-      code: IssueType.informational,
-      details: CodeableConcept(
-        coding: <Coding>[
-          Coding(
-            system: '$_cicadaCs/clinical-check'.toFhirUri,
-            code: note.code.toFhirCode,
-          ),
-        ],
-        text: note.text.toFhirString,
+    if (switch (note.code) {
+      'tdap-in-pregnancy' => _pregnancySeriesOwes(result, 'Pertussis'),
+      'confirm-gestational-age' => _pregnancySeriesOwes(result, 'RSV'),
+      _ => true,
+    })
+      OperationOutcomeIssue(
+        severity: IssueSeverity.warning,
+        code: IssueType.informational,
+        details: CodeableConcept(
+          coding: <Coding>[
+            Coding(
+              system: '$_cicadaCs/clinical-check'.toFhirUri,
+              code: note.code.toFhirCode,
+            ),
+          ],
+          text: note.text.toFhirString,
+        ),
+        expression:
+            note.reference == null
+                ? null
+                : <FhirString>[note.reference!.toFhirString],
       ),
-      expression:
-          note.reference == null
-              ? null
-              : <FhirString>[note.reference!.toFhirString],
-    ),
 ];
+
+/// Whether a [disease] series that counts from observation 170 still owes
+/// a dose.
+bool _pregnancySeriesOwes(ForecastResult result, String disease) =>
+    result.agMap[disease]?.groups.values
+        .expand((g) => g.series)
+        .any(
+          (s) =>
+              s.shouldRecieveAnotherDose &&
+              (s.series.seriesDose
+                      ?.elementAtOrNull(s.targetDose)
+                      ?.preferableInterval
+                      ?.any(
+                        (i) =>
+                            i.fromRelevantObs?.code ==
+                            onsetOfPregnancyObservation,
+                      ) ??
+                  false),
+        ) ??
+    false;
 
 List<OperationOutcomeIssue> _afterAssessmentIssues(ForecastResult result) {
   final assessment = result.patient.assessmentDate;
