@@ -79,8 +79,12 @@ void _generateCdc() {
       try {
         if (filePath.contains('AntigenSupportingData')) {
           // Parse as an antigen
-          final antigenData = antigenParser.parseFile(filePath);
-          _assertParsedNotHeaders(antigenData, filePath);
+          final parsed = antigenParser.parseFile(filePath);
+          _assertParsedNotHeaders(parsed, filePath);
+          // Correct CDC's own omissions before anything downstream reads them.
+          final antigenData = AntigenSupportingData.fromJson(
+            _correctCdcContraindications(parsed.toJson()),
+          );
           allAntigenData.add(antigenData);
 
           // Write JSON
@@ -685,5 +689,70 @@ Map<String, dynamic> _correctCdcCodes(Map<String, dynamic> json) {
     }
   }
   stdout.writeln('Applied $corrected CDC code correction(s).');
+  return json;
+}
+
+/// Products CDC leaves off a vaccine-level contraindication's blocked list,
+/// keyed target disease -> observation -> (CVX, CDC's own vaccine type text).
+/// Applied in the generator rather than by hand so a regeneration cannot
+/// quietly drop them. Every one is also reported to CDC (CDC-REPORT.md).
+///
+/// Influenza 194, "Severe allergic reaction after previous dose of any RIV
+/// influenza vaccine": its text says do not give RIV, egg-based IIV or LAIV,
+/// but CDSi 4.66 blocks only 111, 135, 140 and 333, so a patient who reacted
+/// to recombinant vaccine was forecast recombinant vaccine. OpenEvidence
+/// 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md), from
+/// CDC's 2026-27 influenza Table 3: the list should be 111, 135, 140, 141,
+/// 155, 168, 333. 141 and 168 take the vaccine type text CDC gives them
+/// under 192 and 193; 155 the text of its CVX.
+const Map<String, Map<String, List<(String, String)>>>
+_cdcContraindicationAdditions = {
+  'Influenza': {
+    '194': [
+      ('141', 'Influenza, split virus, trivalent, preservative'),
+      ('155', 'Influenza, recombinant, trivalent, PF'),
+      ('168', 'Influenza, adjuvanted, trivalent, PF'),
+    ],
+  },
+};
+
+/// Applies [_cdcContraindicationAdditions] to one antigen's JSON. Stops if a
+/// named observation is missing or already lists an added product, so a CDC
+/// release that fixes it is noticed.
+Map<String, dynamic> _correctCdcContraindications(Map<String, dynamic> json) {
+  final additions = _cdcContraindicationAdditions[json['targetDisease']];
+  if (additions == null) return json;
+  final vaccine =
+      ((json['contraindications'] as Map<String, dynamic>?)?['vaccine']
+              as Map<String, dynamic>?)?['contraindication']
+          as List<dynamic>? ??
+      <dynamic>[];
+  for (final entry in additions.entries) {
+    final matches = vaccine
+        .cast<Map<String, dynamic>>()
+        .where((c) => c['observationCode'] == entry.key)
+        .toList();
+    if (matches.length != 1) {
+      throw StateError(
+        '${json['targetDisease']} ${entry.key}: expected one vaccine-level '
+        'contraindication, found ${matches.length}',
+      );
+    }
+    final listed = (matches.single['contraindicatedVaccine'] as List<dynamic>)
+        .cast<Map<String, dynamic>>();
+    for (final (cvx, type) in entry.value) {
+      if (listed.any((v) => v['cvx'] == cvx)) {
+        throw StateError(
+          '${json['targetDisease']} ${entry.key} already lists CVX $cvx: '
+          'CDC fixed it; remove the correction',
+        );
+      }
+      listed.add(<String, dynamic>{'vaccineType': type, 'cvx': cvx});
+      stdout.writeln(
+        '  adding CVX $cvx to ${json['targetDisease']} ${entry.key} '
+        "(CDC's blocked list omits it)",
+      );
+    }
+  }
   return json;
 }

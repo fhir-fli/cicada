@@ -14592,6 +14592,33 @@ const Set<String> arthusCarrierCvx = <String>{
   '48',
 };
 
+/// CVX codes of COVID-19 vaccines of a known type that is neither mRNA nor
+/// Novavax: a severe reaction to one blocks nothing and is noted for allergist
+/// review (OpenEvidence 2026-12-26).
+const Set<String> covidOtherTypeCvx = <String>{
+  '210',
+  '212',
+  '501',
+  '502',
+  '503',
+  '504',
+  '505',
+  '506',
+  '507',
+  '508',
+  '509',
+  '510',
+  '511',
+  '512',
+  '513',
+  '514',
+  '515',
+  '516',
+  '517',
+  '518',
+  '521',
+};
+
 /// Observations of a previous rabies vaccine dose.
 const Set<String> rabiesAllergyObservations = <String>{'113'};
 

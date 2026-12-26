@@ -1,11 +1,11 @@
-# Eleven defects to report to CDC — CDSi 4.66-508
+# Fourteen defects to report to CDC — CDSi 4.66-508
 
 Found on 4.65-508. All nine were checked again on 2026-11-28 against 4.66-508
 (published 2026-10-09), in its Excel and its XML, and all nine are still there.
 Its release notes mention none of them.
 
 Found while running cicada against the published test cases. Findings 1-3 and
-7-11 are defects in the **supporting data**, 4 is a defective **test
+7-14 are defects in the **supporting data**, 4 is a defective **test
 expectation**, 6 is an indication asked for by a test and carried by no series
 that could apply to that patient, and 5 is the underlying-conditions workbook as
 a whole being older than the data it is tested against. Each was
@@ -394,6 +394,72 @@ fever vaccine by its CVX reads as nothing.
 **Fix:** under 099, replace CVX 25 with 37, 183 and 184.
 
 Cicada does not assert 099 from CVX 25 and asserts it from 37, 183 and 184.
+
+---
+
+## 12. Observation 194 (reaction to RIV) does not block recombinant influenza vaccine
+
+Added 2026-12-26.
+
+**Observation:** `194` Severe allergic reaction after previous dose of any RIV
+influenza vaccine (Influenza antigen data, vaccine-level contraindication).
+Its text: "Do not vaccinate with any RIV or egg-based IIV or LAIV influenza
+vaccine". Its blocked list is CVX **111, 135, 140, 333**: no recombinant
+product, and two egg-based products (141, 168) that 192 and 193 both block are
+missing.
+
+So a patient who had a severe reaction to recombinant influenza vaccine is
+forecast recombinant vaccine (155) again. CDC's 2026-27 influenza clinical
+considerations (Table 3) contraindicate RIV after a severe reaction to any RIV.
+
+**Fix:** blocked list **111, 135, 140, 141, 155, 168, 333** (not 153 or 320:
+ccIIV is a precaution after an RIV reaction).
+
+Cicada adds 141, 155 and 168 to 194 in its generator and stops if CDC's data
+already lists any of them.
+
+## 13. Typed influenza products trigger 085, and 192–194 have no triggers
+
+Added 2026-12-26.
+
+Observation `085` (Severe allergic reaction after previous dose of Influenza)
+blocks every influenza vaccine; its guidance says an allergist consultation is
+needed "if the specific type of influenza vaccine is unknown". Its CVX list
+holds products whose type is known: egg-based **15, 16, 111, 135, 140, 141,
+144, 149, 150, 158, 161, 166**, cell-culture **153** and recombinant **155**.
+Observations `192`, `193` and `194` (egg-based, ccIIV, RIV), which block only
+some types, list no CVX at all.
+
+So a severe reaction to a known type blocks every type, turning the
+precautions in CDC's Table 3 into contraindications.
+
+**Fix:** list the egg-based products under 192, cell-culture under 193 and
+recombinant under 194; keep 085 for unknown types (88). Also say how 338
+(mRNA influenza), the Southern Hemisphere codes and 151 (nasal, unspecified)
+should be handled.
+
+Cicada maps them by type (OpenEvidence 2026-12-26) and adds a precaution note
+for the types still allowed.
+
+## 14. CVX 208 (Pfizer mRNA) triggers 122, which blocks every COVID-19 vaccine
+
+Added 2026-12-26.
+
+Observation `122` (Severe allergic reaction after previous dose of COVID-19)
+blocks every COVID-19 vaccine. Its one CVX is **208**, an mRNA vaccine.
+Observations `287` (mRNA) and `288` (Novavax) block only their own type, and
+no other mRNA product is listed under 122.
+
+So a reaction to 208 blocks Novavax. CDC's Interim Clinical Considerations for
+Use of COVID-19 Vaccines (2025-11-04) say "Do not vaccinate with the same
+COVID-19 vaccine type" and that the alternate type may be given.
+
+**Fix:** list 208 under 287; list the CVX meant to trigger 122 (unspecified,
+213), 287 and 288; say how known non-US products of other types should be
+handled.
+
+Cicada maps 208 to 287 only, 213 and 500 to 122, and other known types to an
+allergist-review note.
 
 ---
 

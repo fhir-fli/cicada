@@ -71,6 +71,12 @@ enum AllergyNote {
   /// count. Verify is a reasonable policy choice."
   arthusCarrierVerify,
 
+  /// A reaction to a COVID-19 vaccine of a known type that is neither mRNA
+  /// nor Novavax: it meets neither type-specific contraindication (287, 288)
+  /// and blocks nothing, but is noted for allergist review (OpenEvidence
+  /// 2026-12-26: "Non-blocking alert with allergist referral").
+  covidOtherType,
+
   /// Any other immune-complex reaction or vasculitis after a previous dose:
   /// "Not a contraindication ... clinical review before the next dose".
   immuneComplexAfterDose,
@@ -111,11 +117,37 @@ bool arthusAfterToxoidCarrier(AllergyIntolerance allergy) =>
     _recordCvx(allergy).any(arthusCarrierCvx.contains) &&
     _Reactions(allergy).manifestations.any((m) => _anyIn(m, arthusReactions));
 
-/// The CVX codes of an allergy record's code.
+/// Whether [allergy] records a reaction, not ruled out by its manifestations,
+/// to a COVID-19 vaccine of a known type that is neither mRNA nor Novavax
+/// (policy covid_other_type_cvx). OpenEvidence 2026-12-26
+/// (oe_answers/previous-dose-influenza-covid-2026-12-26.md): neither
+/// type-specific contraindication is met by the prior dose alone, "but a
+/// shared component may matter" (polysorbate 80); "Nothing is the wrong
+/// fallback". The severity rules of 122 decide whether it is ruled out.
+bool covidOtherTypeReaction(AllergyIntolerance allergy) =>
+    _recordCvx(allergy).any(covidOtherTypeCvx.contains) &&
+    allergyRecordDecision(allergy, '122', [
+          ?allergy.code,
+          for (final r
+              in allergy.reaction ?? const <AllergyIntoleranceReaction>[])
+            ?r.substance,
+        ]).assertion !=
+        AllergyAssertion.notMet;
+
+/// The CVX codes of an allergy record's code and of each reaction's
+/// substance, the two places [allergyObservationVerdicts] reads (review
+/// 2026-12-26: a record coded generically with the vaccine only as the
+/// reaction substance got no note).
 Set<String> _recordCvx(AllergyIntolerance allergy) => {
-  for (final c in allergy.code?.coding ?? const <Coding>[])
-    if (c.system?.toString() == 'http://hl7.org/fhir/sid/cvx' && c.code != null)
-      c.code.toString(),
+  for (final concept in [
+    allergy.code,
+    for (final r in allergy.reaction ?? const <AllergyIntoleranceReaction>[])
+      r.substance,
+  ])
+    for (final c in concept?.coding ?? const <Coding>[])
+      if (c.system?.toString() == 'http://hl7.org/fhir/sid/cvx' &&
+          c.code != null)
+        c.code.toString(),
 };
 
 /// A verdict, with its reason when it is [AllergyAssertion.verify].

@@ -547,6 +547,20 @@ class PatientForAssessment extends _$PatientForAssessment {
                 <AllergyNote, Set<String>>{})[AllergyNote.arthusCarrierVerify] =
             <String>{};
       }
+      // A COVID-19 vaccine of another type: it reaches no observation.
+      if (covidOtherTypeReaction(allergy)) {
+        final source = (
+          reference: allergy.id == null
+              ? null
+              : 'AllergyIntolerance/${allergy.id}',
+          display: _displayOf(
+            allergy.code ?? allergy.reaction?.firstOrNull?.substance,
+          ),
+        );
+        (allergyNotes[source] ??=
+                <AllergyNote, Set<String>>{})[AllergyNote.covidOtherType] =
+            <String>{};
+      }
     }
     for (final allergy in allergies) {
       for (final v in allergyObservationVerdicts(allergy)) {
@@ -729,6 +743,10 @@ class PatientForAssessment extends _$PatientForAssessment {
       clinicalNotes: [
         ...clinicalNotes,
         ...immuneComplexNotes,
+        ...influenzaTypePrecautionNotes(
+          metCodes,
+          mrnaAllowed: _mrnaInfluenzaAllowed(bd, assessedOn),
+        ),
         // OpenEvidence 2026-12-24 (engine-pregnancy-dating-recall-2026-12-24.md
         // 1c, 1e): "show 'confirm gestational age before giving'" beside RSV.
         // OpenEvidence 2026-12-24 (1b): Tdap "recommended through 36w6d; may
@@ -1043,6 +1061,7 @@ List<ClinicalNote> _allergyNoteTexts(
     final byNote = <AllergyNote, List<String>>{
       for (final e in notes[source]!.entries)
         if (e.key == AllergyNote.arthusCarrierVerify ||
+            e.key == AllergyNote.covidOtherType ||
             e.value.any((c) => !metCodes.contains(c)))
           e.key: [
             for (final c in e.value)
@@ -1080,6 +1099,21 @@ List<ClinicalNote> _allergyNoteTexts(
             'health department advice.',
         reference: source.reference,
         observations: rabies,
+      ));
+    }
+    // Not when another record blocks every COVID-19 vaccine (122).
+    if (byNote.containsKey(AllergyNote.covidOtherType) &&
+        !metCodes.contains('122')) {
+      out.add((
+        code: 'covid-allergist-review',
+        text:
+            'Allergic reaction recorded after a COVID-19 vaccine that is '
+            'neither mRNA nor Novavax ($record). Not a contraindication to '
+            'either type: refer to an allergist before the next COVID-19 '
+            'dose. A confirmed severe allergy to a shared component, such as '
+            'polysorbate 80, contraindicates any vaccine containing it.',
+        reference: source.reference,
+        observations: const <String>[],
       ));
     }
     final general = byNote[AllergyNote.immuneComplexAfterDose];
@@ -1172,4 +1206,83 @@ String _arthusCarrierText(
       'diphtheria-toxoid carrier ($record): verify whether the ACIP Arthus '
       'precaution for DTaP, Tdap, DT and Td applies; ACIP does not say. If it '
       'does, $when. $_arthusConfirm';
+}
+
+/// The influenza vaccine types each type-specific allergy observation blocks
+/// (CDSi 4.66, with 194's list corrected in the generator): 192 egg-based IIV
+/// or LAIV, 193 ccIIV, 194 RIV.
+const Map<String, Set<String>> _influenzaTypesBlocked = {
+  '192': {'egg-based IIV or LAIV'},
+  '193': {'egg-based IIV or LAIV', 'cell-culture (ccIIV)'},
+  '194': {'egg-based IIV or LAIV', 'recombinant (RIV)'},
+};
+
+/// Whether the patient is old enough on [assessedOn] for mRNA influenza
+/// vaccine (CVX 338), by CDC's own allowable-vaccine begin age (4.66: 50
+/// years less 4 days). Table 3 has no mRNA row (review 2026-12-26).
+bool _mrnaInfluenzaAllowed(VaxDate birthDate, VaxDate assessedOn) {
+  for (final series
+      in activeAntigenMap['Influenza']?.series ?? const <Series>[]) {
+    for (final dose in series.seriesDose ?? const <SeriesDose>[]) {
+      for (final v in [...?dose.preferableVaccine, ...?dose.allowableVaccine]) {
+        if (v.cvx == '338') {
+          return birthDate.changeNullableOrElse(v.beginAge, VaxDate.min()) <=
+              assessedOn;
+        }
+      }
+    }
+  }
+  return false;
+}
+
+/// The influenza vaccine type each type-specific observation is a reaction to.
+const Map<String, String> _influenzaTypeOf = {
+  '192': 'egg-based IIV or LAIV',
+  '193': 'cell-culture (ccIIV)',
+  '194': 'recombinant (RIV)',
+};
+
+/// The precaution after a severe reaction to one influenza vaccine type: the
+/// types its observation does not block are not simply due. OpenEvidence
+/// 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md), from
+/// CDC's 2026-27 influenza Table 3: "vaccination should generally be
+/// deferred, but can be considered in a supervised medical setting able to
+/// manage severe allergic reactions"; with reactions to more than one type
+/// "apply the union of the blocks". Nothing when 085 (every type) holds.
+List<ClinicalNote> influenzaTypePrecautionNotes(
+  Set<String?> metCodes, {
+  bool mrnaAllowed = true,
+}) {
+  if (metCodes.contains('085')) return const <ClinicalNote>[];
+  final met = [
+    for (final o in _influenzaTypesBlocked.keys)
+      if (metCodes.contains(o)) o,
+  ];
+  if (met.isEmpty) return const <ClinicalNote>[];
+  final blocked = {for (final o in met) ..._influenzaTypesBlocked[o]!};
+  // mRNA influenza (CVX 338) has no row in Table 3 and none of 192-194
+  // blocks it, so it is among the types left when the patient is old
+  // enough for it (review 2026-12-26).
+  final left = [
+    for (final t in [
+      'cell-culture (ccIIV)',
+      'recombinant (RIV)',
+      if (mrnaAllowed) 'mRNA',
+    ])
+      if (!blocked.contains(t)) t,
+  ];
+  final reacted = [for (final o in met) _influenzaTypeOf[o]].join(' and ');
+  return [
+    (
+      code: 'influenza-type-precaution',
+      text:
+          'Severe allergic reaction recorded after a previous dose of '
+          '$reacted influenza '
+          'vaccine. ${left.join(', ')} influenza vaccine is a precaution, '
+          'not routinely due: generally defer, or give in a supervised '
+          'setting able to manage severe allergic reactions.',
+      reference: null,
+      observations: met,
+    ),
+  ];
 }

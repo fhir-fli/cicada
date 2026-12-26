@@ -197,6 +197,15 @@ def main(meta, policy_path, schedule_path, out_path):
                         'CVX codes of conjugate vaccines with a tetanus- or diphtheria-toxoid '
                         'carrier: an Arthus reaction after one is verify (OpenEvidence 2026-12-25).',
                         set(rules['arthus_carrier_cvx'])))
+    covid_antigen = {m['cvx'] for m in schedule['cvxToAntigenMap']['cvxMap']
+                     if any(a['antigen'] == 'COVID-19' for a in m.get('association', []))}
+    other_covid = set(rules['covid_other_type_cvx'])
+    if not other_covid <= covid_antigen:
+        raise SystemExit(f'allergy_rules covid_other_type_cvx: not COVID-19 CVX {sorted(other_covid - covid_antigen)}')
+    out.append(dart_set('covidOtherTypeCvx',
+                        'CVX codes of COVID-19 vaccines of a known type that is neither mRNA nor '
+                        'Novavax: a severe reaction to one blocks nothing and is noted for '
+                        'allergist review (OpenEvidence 2026-12-26).', other_covid))
     out.append(dart_set('rabiesAllergyObservations',
                         'Observations of a previous rabies vaccine dose.', set(rules['rabies_observations'])))
     out.append(dart_set('nonSevereAllergyObservations',

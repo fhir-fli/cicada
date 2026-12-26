@@ -139,21 +139,36 @@ void main() {
       expect(_codes(_cvx, '167'), ['095']);
     });
 
-    // A generic observation (122) blocks the whole vaccine group; a
-    // formulation's own observation (287, 288) blocks only its type. A
-    // product with its own observation must not reach the generic one
-    // (review 2026-12-26). Influenza's types (192-194) wait for a ruling, so
-    // only CDC's own influenza codes reach anything.
+    // A generic observation (122, 085) blocks the whole vaccine group; a
+    // formulation's own observation (287, 288, 192, 193, 194) blocks only
+    // its type. Only an unknown type reaches the generic one (OpenEvidence
+    // 2026-12-26, previous-dose-influenza-covid-2026-12-26.md).
     test('a formulation observation takes only its formulation', () {
-      // Moderna 207: mRNA (287) only; Novavax 211 and 313: 288 only.
+      // Moderna 207 and CDC's own Pfizer 208: mRNA (287) only.
       expect(_codes(_cvx, '207'), ['287']);
+      expect(_codes(_cvx, '208'), ['287']);
+      // Novavax 211 and 313: 288 only.
       expect(_codes(_cvx, '211'), ['288']);
       expect(_codes(_cvx, '313'), ['288']);
-      // Flucelvax (320), Flublok (185), Fluad (168): not listed by CDC.
-      for (final flu in ['320', '185', '168']) {
-        expect(_codes(_cvx, flu), isEmpty, reason: flu);
+      // Unspecified COVID-19 products: 122. Janssen (212): nothing.
+      expect(_codes(_cvx, '213'), ['122']);
+      expect(_codes(_cvx, '500'), ['122']);
+      expect(_codes(_cvx, '212'), isEmpty);
+      // Influenza by type: egg-based 192 (CDC's own 150 and 111 moved off
+      // 085; nasal 151; high-dose Southern Hemisphere 231), cell-culture
+      // 193 (CDC's 153), recombinant 194 (CDC's 155); unknown 085.
+      for (final egg in ['150', '111', '151', '168', '231', '333']) {
+        expect(_codes(_cvx, egg), ['192'], reason: egg);
       }
-      expect(_codes(_cvx, '150'), ['085']);
+      for (final cc in ['153', '320']) {
+        expect(_codes(_cvx, cc), ['193'], reason: cc);
+      }
+      for (final riv in ['155', '185']) {
+        expect(_codes(_cvx, riv), ['194'], reason: riv);
+      }
+      for (final unknown in ['88', '201', '338']) {
+        expect(_codes(_cvx, unknown), ['085'], reason: unknown);
+      }
       // Recombinant zoster is not live zoster (100); unspecified zoster
       // reaches neither formulation.
       expect(_codes(_cvx, '187'), ['172']);
