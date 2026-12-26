@@ -1,7 +1,7 @@
 class Exclusion {
-  Exclusion({this.exclusionCode, this.exclusionTitle});
+  new({this.exclusionCode, this.exclusionTitle});
 
-  factory Exclusion.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return Exclusion(
       exclusionCode: json['exclusionCode'] as String?,
       exclusionTitle: json['exclusionTitle'] as String?,

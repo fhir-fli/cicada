@@ -70,8 +70,9 @@ List<ClinicalNote> recalledDoseNotes(
   VaxDate assessmentDate,
 ) {
   final cvx = cvxFromImmunization(immunization);
-  final reference =
-      immunization.id == null ? null : 'Immunization/${immunization.id}';
+  final reference = immunization.id == null
+      ? null
+      : 'Immunization/${immunization.id}';
   final name =
       immunization.vaccineCode.text?.valueString ??
       (cvx == null ? 'A vaccine' : 'CVX $cvx');

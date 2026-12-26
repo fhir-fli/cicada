@@ -31,14 +31,14 @@ Map<String, dynamic> _order(
   'id': 'order-$cpt-$status-$intent',
   'status': status,
   'intent': intent,
-  if (doNotPerform != null) 'doNotPerform': doNotPerform,
+  'doNotPerform': ?doNotPerform,
   'code': {
     'coding': [
       {'system': 'http://www.ama-assn.org/go/cpt', 'code': cpt},
     ],
   },
   'subject': {'reference': 'Patient/p1'},
-  if (occurrence != null) 'occurrenceDateTime': occurrence,
+  'occurrenceDateTime': ?occurrence,
 };
 
 Map<String, dynamic> _completedSplenectomy() => {
@@ -132,10 +132,10 @@ void main() {
   });
 
   test('the occurrence date starts the observation period', () {
-    final obs =
-        _run([
-          _order('38100', occurrence: '2026-12-01'),
-        ]).observations.observation!.single;
+    final obs = _run([_order('38100', occurrence: '2026-12-01')])
+        .observations
+        .observation!
+        .single;
     expect(obs.period?.start?.valueString, '2026-12-01');
   });
 

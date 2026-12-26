@@ -2,20 +2,16 @@ import 'package:cicada/supporting_data/antigen_supporting_data/clinical_history.
 import 'package:cicada/supporting_data/antigen_supporting_data/date_of_birth.dart';
 
 class Immunity {
-  Immunity({this.clinicalHistory, this.dateOfBirth});
+  new({this.clinicalHistory, this.dateOfBirth});
 
-  factory Immunity.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return Immunity(
-      clinicalHistory:
-          (json['clinicalHistory'] as List<dynamic>?)
-              ?.map((e) => ClinicalHistory.fromJson(e as Map<String, dynamic>))
-              .toList(),
-      dateOfBirth:
-          json['dateOfBirth'] == null
-              ? null
-              : DateOfBirth.fromJson(
-                json['dateOfBirth'] as Map<String, dynamic>,
-              ),
+      clinicalHistory: (json['clinicalHistory'] as List<dynamic>?)
+          ?.map((e) => ClinicalHistory.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      dateOfBirth: json['dateOfBirth'] == null
+          ? null
+          : DateOfBirth.fromJson(json['dateOfBirth'] as Map<String, dynamic>),
     );
   }
 

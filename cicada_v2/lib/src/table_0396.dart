@@ -39,8 +39,7 @@ const Map<String, String> table0396 = {
   // local coding system the guide's VXC codes come from. Its preferred URI
   // is this PHIN VADS address; cicada's observation map writes the same
   // system as urn:oid:2.16.840.1.114222.4.5.274.
-  'CDCPHINVS':
-      'https://phinvads.cdc.gov/vads/ViewCodeSystem.action?id=2.16.840.1.114222.4.5.274',
+  'CDCPHINVS': 'https://phinvads.cdc.gov/vads/ViewCodeSystem.action?id=2.16.840.1.114222.4.5.274',
 };
 
 /// Table 0396 names HL7 Terminology gives no URI for, whose code system PHIN

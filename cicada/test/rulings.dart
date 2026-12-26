@@ -19,7 +19,7 @@
 /// One ruled case: where the ruling is written, and the exact lines the
 /// suite must produce for it.
 class Ruling {
-  const Ruling({required this.citation, required this.mismatches});
+  const new({required this.citation, required this.mismatches});
 
   /// The document and section that records the decision.
   final String citation;

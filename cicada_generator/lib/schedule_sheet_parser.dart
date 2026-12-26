@@ -116,14 +116,12 @@ class ScheduleSheetParser {
   List<List<String>> _sheetToRows(Sheet sheet) {
     return sheet.rows
         .map(
-          (row) =>
-              row
-                  .map(
-                    (cell) =>
-                        cell?.value?.toString().replaceAll('\n', ' ').trim() ??
-                        '',
-                  )
-                  .toList(),
+          (row) => row
+              .map(
+                (cell) =>
+                    cell?.value?.toString().replaceAll('\n', ' ').trim() ?? '',
+              )
+              .toList(),
         )
         .toList();
   }
@@ -194,15 +192,16 @@ class ScheduleSheetParser {
       final observation = VaxObservation(
         observationCode: obsCode,
         observationTitle: obsTitle,
-        indicationText:
-            indication.isNotEmpty && indication != 'n/a' ? indication : null,
-        contraindicationText:
-            contra.isNotEmpty && contra != 'n/a' ? contra : null,
+        indicationText: indication.isNotEmpty && indication != 'n/a'
+            ? indication
+            : null,
+        contraindicationText: contra.isNotEmpty && contra != 'n/a'
+            ? contra
+            : null,
         clarifyingText: clarify.isNotEmpty && clarify != 'n/a' ? clarify : null,
-        codedValues:
-            codedValues.isNotEmpty
-                ? CodedValues(codedValue: codedValues)
-                : null,
+        codedValues: codedValues.isNotEmpty
+            ? CodedValues(codedValue: codedValues)
+            : null,
       );
 
       obsList.add(observation);
@@ -240,10 +239,12 @@ class ScheduleSheetParser {
         final assoc = <Association>[
           Association(
             antigen: antigenVal,
-            associationBeginAge:
-                beginAge == null || beginAge == 'n/a' ? null : beginAge,
-            associationEndAge:
-                endAge == null || endAge == 'n/a' ? null : endAge,
+            associationBeginAge: beginAge == null || beginAge == 'n/a'
+                ? null
+                : beginAge,
+            associationEndAge: endAge == null || endAge == 'n/a'
+                ? null
+                : endAge,
           ),
         ];
 
@@ -252,16 +253,18 @@ class ScheduleSheetParser {
         );
       } else {
         final existing = cvxList[cvxIndex];
-        final assoc =
-            (existing.association?.toList() ?? <Association>[])..add(
-              Association(
-                antigen: antigenVal,
-                associationBeginAge:
-                    beginAge == null || beginAge == 'n/a' ? null : beginAge,
-                associationEndAge:
-                    endAge == null || endAge == 'n/a' ? null : endAge,
-              ),
-            );
+        final assoc = (existing.association?.toList() ?? <Association>[])
+          ..add(
+            Association(
+              antigen: antigenVal,
+              associationBeginAge: beginAge == null || beginAge == 'n/a'
+                  ? null
+                  : beginAge,
+              associationEndAge: endAge == null || endAge == 'n/a'
+                  ? null
+                  : endAge,
+            ),
+          );
 
         final updated = existing.copyWith(association: assoc);
         cvxList[cvxIndex] = updated;
@@ -289,22 +292,22 @@ class ScheduleSheetParser {
       if (row.isEmpty) continue;
 
       final (previousCvx, previousType) = _extractCodeAndText(row[0].trim());
-      final (currentCvx, currentType) =
-          row.length > 1 ? _extractCodeAndText(row[1].trim()) : (null, null);
+      final (currentCvx, currentType) = row.length > 1
+          ? _extractCodeAndText(row[1].trim())
+          : (null, null);
       final beginInt = row.length > 2 ? row[2].trim() : '';
       final minEnd = row.length > 3 ? row[3].trim() : '';
       final endInt = row.length > 4 ? row[4].trim() : '';
 
-      final previousVac =
-          previousType.isEmpty && previousCvx.isEmpty
-              ? null
-              : Vaccine(vaccineType: previousType, cvx: previousCvx);
+      final previousVac = previousType.isEmpty && previousCvx.isEmpty
+          ? null
+          : Vaccine(vaccineType: previousType, cvx: previousCvx);
       Vaccine(vaccineType: previousType, cvx: previousCvx);
       final currentVac =
           (currentType == null || currentType.isEmpty) &&
-                  (currentCvx == null || currentCvx.isEmpty)
-              ? null
-              : Vaccine(vaccineType: currentType, cvx: currentCvx);
+              (currentCvx == null || currentCvx.isEmpty)
+          ? null
+          : Vaccine(vaccineType: currentType, cvx: currentCvx);
 
       list.add(
         LiveVirusConflict(

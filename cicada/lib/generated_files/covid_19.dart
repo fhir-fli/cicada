@@ -9617,8 +9617,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/covid/hcp/vaccine-considerations/routine-guidance.html',
+      'additionalMaterial': 'https://www.cdc.gov/covid/hcp/vaccine-considerations/routine-guidance.html',
     },
     {
       'worksheetName': 'Start at 6mo-23mo',
@@ -9629,8 +9628,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/covid/hcp/vaccine-considerations/routine-guidance.html',
+      'additionalMaterial': 'https://www.cdc.gov/covid/hcp/vaccine-considerations/routine-guidance.html',
     },
     {
       'worksheetName': 'Start at 2 years+',
@@ -9641,8 +9639,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/covid/hcp/vaccine-considerations/routine-guidance.html',
+      'additionalMaterial': 'https://www.cdc.gov/covid/hcp/vaccine-considerations/routine-guidance.html',
     },
     {
       'worksheetName': 'Start at 2 years+',
@@ -9653,8 +9650,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/covid/hcp/vaccine-considerations/routine-guidance.html',
+      'additionalMaterial': 'https://www.cdc.gov/covid/hcp/vaccine-considerations/routine-guidance.html',
     },
     {
       'worksheetName': 'Risk IC 6 mo+ Moderna',
@@ -9665,8 +9661,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/covid/hcp/vaccine-considerations/immunocompromised.html',
+      'additionalMaterial': 'https://www.cdc.gov/covid/hcp/vaccine-considerations/immunocompromised.html',
     },
     {
       'worksheetName': 'Risk IC 5 yrs+ Pfizer',
@@ -9678,8 +9673,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/covid/hcp/vaccine-considerations/immunocompromised.html',
+      'additionalMaterial': 'https://www.cdc.gov/covid/hcp/vaccine-considerations/immunocompromised.html',
     },
     {
       'worksheetName': 'Risk IC 12 yrs+ Novavax',
@@ -9690,8 +9684,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/covid/hcp/vaccine-considerations/immunocompromised.html',
+      'additionalMaterial': 'https://www.cdc.gov/covid/hcp/vaccine-considerations/immunocompromised.html',
     },
     {
       'worksheetName': 'Risk IC 18 yrs+ Janssen',
@@ -9702,8 +9695,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/covid/hcp/vaccine-considerations/immunocompromised.html',
+      'additionalMaterial': 'https://www.cdc.gov/covid/hcp/vaccine-considerations/immunocompromised.html',
     },
     {
       'worksheetName': 'Risk IC 6mo-4yrs Mixed Product',
@@ -9716,8 +9708,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/covid/hcp/vaccine-considerations/immunocompromised.html',
+      'additionalMaterial': 'https://www.cdc.gov/covid/hcp/vaccine-considerations/immunocompromised.html',
     },
     {
       'worksheetName': 'Risk IC 5 yrs+ Mixed Product',
@@ -9730,8 +9721,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/covid/hcp/vaccine-considerations/immunocompromised.html',
+      'additionalMaterial': 'https://www.cdc.gov/covid/hcp/vaccine-considerations/immunocompromised.html',
     },
     {
       'worksheetName': 'Risk IC WHO-Authorized',
@@ -9742,8 +9732,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/covid/hcp/vaccine-considerations/immunocompromised.html',
+      'additionalMaterial': 'https://www.cdc.gov/covid/hcp/vaccine-considerations/immunocompromised.html',
     },
     {
       'worksheetName': 'Risk IC Medicago Clinical Trial',
@@ -9756,8 +9745,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/covid/hcp/vaccine-considerations/immunocompromised.html',
+      'additionalMaterial': 'https://www.cdc.gov/covid/hcp/vaccine-considerations/immunocompromised.html',
     },
   ],
 });

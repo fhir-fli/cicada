@@ -25,13 +25,12 @@ List<String> _codes(
   String system,
   String code, {
   Set<(String, String)> results = const <(String, String)>{},
-}) =>
-    observationsFromCodeableConcept(
-      CodeableConcept(
-        coding: [Coding(system: FhirUri(system), code: FhirCode(code))],
-      ),
-      results: results,
-    ).map((o) => o.observationCode ?? '').toList();
+}) => observationsFromCodeableConcept(
+  CodeableConcept(
+    coding: [Coding(system: FhirUri(system), code: FhirCode(code))],
+  ),
+  results: results,
+).map((o) => o.observationCode ?? '').toList();
 
 Observation _lab(String loinc, String status, String interpretation) =>
     Observation.fromJson(<String, dynamic>{
@@ -332,11 +331,10 @@ void main() {
           };
           expect(expected, hasLength(91));
           for (final MapEntry(key: code, value: want) in expected.entries) {
-            final found =
-                _codes(
-                  _icd10,
-                  code,
-                ).where(const {'004', '157', '269'}.contains).toSet();
+            final found = _codes(
+              _icd10,
+              code,
+            ).where(const {'004', '157', '269'}.contains).toSet();
             expect(found, want, reason: code);
           }
         },

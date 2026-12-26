@@ -11,7 +11,7 @@
 /// or a semicolon list of "text (code)" indications. The engine does not yet
 /// apply these rows; nothing in the forecast reads them.
 class VaccineRecommendationCategory {
-  VaccineRecommendationCategory({
+  new({
     this.worksheetName,
     this.seriesName,
     this.patientBeginAge,
@@ -23,18 +23,17 @@ class VaccineRecommendationCategory {
     this.additionalMaterial,
   });
 
-  factory VaccineRecommendationCategory.fromJson(Map<String, dynamic> json) =>
-      VaccineRecommendationCategory(
-        worksheetName: json['worksheetName'] as String?,
-        seriesName: json['seriesName'] as String?,
-        patientBeginAge: json['patientBeginAge'] as String?,
-        patientEndAge: json['patientEndAge'] as String?,
-        forecastTargetDose: json['forecastTargetDose'] as String?,
-        includedIndication: json['includedIndication'] as String?,
-        excludedIndication: json['excludedIndication'] as String?,
-        category: json['category'] as String?,
-        additionalMaterial: json['additionalMaterial'] as String?,
-      );
+  factory fromJson(Map<String, dynamic> json) => VaccineRecommendationCategory(
+    worksheetName: json['worksheetName'] as String?,
+    seriesName: json['seriesName'] as String?,
+    patientBeginAge: json['patientBeginAge'] as String?,
+    patientEndAge: json['patientEndAge'] as String?,
+    forecastTargetDose: json['forecastTargetDose'] as String?,
+    includedIndication: json['includedIndication'] as String?,
+    excludedIndication: json['excludedIndication'] as String?,
+    category: json['category'] as String?,
+    additionalMaterial: json['additionalMaterial'] as String?,
+  );
 
   /// "Excel Worksheet Name": the series worksheet this row is about.
   final String? worksheetName;

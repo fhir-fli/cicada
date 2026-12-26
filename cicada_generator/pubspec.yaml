@@ -3,7 +3,7 @@ description: Pulling the data from the cloud to make supporting data for Cicada
 publish_to: "none"
 
 environment:
-  sdk: ^3.7.0
+  sdk: ^3.13.0
   
 dependencies:
   cicada:

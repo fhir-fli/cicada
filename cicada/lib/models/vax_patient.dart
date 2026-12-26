@@ -33,7 +33,7 @@ typedef ImplausibleDose = ({VaxDose dose, ImplausibleDoseReason reason});
 typedef ClinicalNote = ({String code, String text, String? reference});
 
 class VaxPatient {
-  VaxPatient({
+  new({
     required this.assessmentDate,
     required this.birthdate,
     required this.patient,

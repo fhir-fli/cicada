@@ -1,7 +1,7 @@
 import 'package:cicada/supporting_data/antigen_supporting_data/observation_code.dart';
 
 class Indication {
-  Indication({
+  new({
     this.observationCode,
     this.description,
     this.beginAge,
@@ -9,14 +9,13 @@ class Indication {
     this.guidance,
   });
 
-  factory Indication.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return Indication(
-      observationCode:
-          json['observationCode'] == null
-              ? null
-              : ObservationCode.fromJson(
-                json['observationCode'] as Map<String, dynamic>,
-              ),
+      observationCode: json['observationCode'] == null
+          ? null
+          : ObservationCode.fromJson(
+              json['observationCode'] as Map<String, dynamic>,
+            ),
       description: json['description'] as String?,
       beginAge: json['beginAge'] as String?,
       endAge: json['endAge'] as String?,

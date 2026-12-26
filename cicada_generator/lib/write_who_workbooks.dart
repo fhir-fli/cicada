@@ -44,11 +44,9 @@ Future<void> main(List<String> args) async {
   final outDir = Directory(
     repoPath('cicada_generator/results/${mode}_roundtrip'),
   )..createSync(recursive: true);
-  final tsv =
-      File(
-          repoPath('cicada_generator/results/${mode}_roundtrip.tsv'),
-        ).openWrite()
-        ..writeln('workbook\tstatus\tdifferences\tfirst');
+  final tsv = File(
+    repoPath('cicada_generator/results/${mode}_roundtrip.tsv'),
+  ).openWrite()..writeln('workbook\tstatus\tdifferences\tfirst');
   final parser = AntigenSheetParser();
   final writer = AntigenWorkbookWriter();
   var failures = 0;
@@ -151,13 +149,13 @@ void _schedule(List<String> args) {
     after = parser.parseFile(path, after);
   }
   final diffs = jsonDiff(before.toJson(), after.toJson());
-  final tsv = File(
-    repoPath('cicada_generator/results/${mode}_schedule_roundtrip.tsv'),
-  )..writeAsStringSync(
-    'workbooks\tstatus\tdifferences\tfirst\n'
-    '${files.length}\t${diffs.isEmpty ? 'MATCH' : 'DIFFERS'}\t'
-    '${diffs.length}\t${diffs.isEmpty ? '' : diffs.first}\n',
-  );
+  final tsv =
+      File(repoPath('cicada_generator/results/${mode}_schedule_roundtrip.tsv'))
+        ..writeAsStringSync(
+          'workbooks\tstatus\tdifferences\tfirst\n'
+          '${files.length}\t${diffs.isEmpty ? 'MATCH' : 'DIFFERS'}\t'
+          '${diffs.length}\t${diffs.isEmpty ? '' : diffs.first}\n',
+        );
   stdout.writeln(
     '${files.length} schedule workbooks: '
     '${diffs.isEmpty ? 'MATCH' : 'DIFFERS (${diffs.length})'}',

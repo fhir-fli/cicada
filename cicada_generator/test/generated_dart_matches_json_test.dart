@@ -31,10 +31,9 @@ List<File> _jsonFiles(String dir) =>
 
 void main() {
   group('CDC', () {
-    final files =
-        _jsonFiles(
-          'cicada_generator/lib/generated_files',
-        ).where((f) => !f.path.contains('schedule')).toList();
+    final files = _jsonFiles('cicada_generator/lib/generated_files')
+        .where((f) => !f.path.contains('schedule'))
+        .toList();
     test('there is one JSON file per generated antigen', () {
       expect(files, isNotEmpty);
       expect(files.length, antigenSupportingDataMap.length);
@@ -68,10 +67,9 @@ void main() {
   });
 
   group('WHO', () {
-    final files =
-        _jsonFiles(
-          'cicada_generator/lib/generated_files/who',
-        ).where((f) => !f.path.contains('schedule')).toList();
+    final files = _jsonFiles('cicada_generator/lib/generated_files/who')
+        .where((f) => !f.path.contains('schedule'))
+        .toList();
     test('there is one JSON file per generated antigen', () {
       expect(files, isNotEmpty);
       expect(files.length, whoAntigenSupportingDataMap.length);

@@ -1293,8 +1293,7 @@ final AntigenSupportingData influenza = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/flu/hcp/vax-summary/seasonal-influenza-vaccines.html',
+      'additionalMaterial': 'https://www.cdc.gov/flu/hcp/vax-summary/seasonal-influenza-vaccines.html',
     },
   ],
 });

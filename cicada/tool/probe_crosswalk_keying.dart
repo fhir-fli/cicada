@@ -40,12 +40,11 @@ void main() {
         coding: [Coding(system: FhirUri(system), code: FhirCode(code))],
       ),
     );
-    final names =
-        found.isEmpty
-            ? 'none'
-            : found
-                .map((o) => '${o.observationCode} ${o.observationTitle}')
-                .join(' | ');
+    final names = found.isEmpty
+        ? 'none'
+        : found
+              .map((o) => '${o.observationCode} ${o.observationTitle}')
+              .join(' | ');
     stdout.writeln('$label ($code) -> $names');
   }
 }

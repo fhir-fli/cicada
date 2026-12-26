@@ -2449,8 +2449,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Adult 2-dose',
@@ -2461,8 +2460,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Adult Twinrix 3-dose',
@@ -2473,8 +2471,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Adult Twinrix secondary 3-dose',
@@ -2485,8 +2482,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Adult Twinrix tertiary 3-dose',
@@ -2497,8 +2493,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Adult Twinrix 4-dose',
@@ -2509,8 +2504,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Risk 2-dose',
@@ -2521,8 +2515,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Risk Twinrix 3-dose',
@@ -2533,8 +2526,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Risk Twinrix secondary 3-dose',
@@ -2545,8 +2537,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Risk Twinrix tertiary 3-dose',
@@ -2557,8 +2548,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Risk Twinrix 4-dose',
@@ -2569,8 +2559,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Risk 1-dose',
@@ -2581,8 +2570,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
   ],
 });

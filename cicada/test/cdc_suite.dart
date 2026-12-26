@@ -155,8 +155,9 @@ List<String> cdcMismatches({
             // against series of that type.
             if (expectedSeriesType != null &&
                 series.series.seriesType != null) {
-              final actualType =
-                  series.series.seriesType.toString().toLowerCase();
+              final actualType = series.series.seriesType
+                  .toString()
+                  .toLowerCase();
               if (actualType != expectedSeriesType) continue;
             }
 
@@ -192,8 +193,9 @@ List<String> cdcMismatches({
         });
       });
 
-      final seriesTypeNote =
-          expectedSeriesType == null ? '' : 'seriesType=$expectedSeriesType';
+      final seriesTypeNote = expectedSeriesType == null
+          ? ''
+          : 'seriesType=$expectedSeriesType';
       if (!foundAnyEval && expectedDose.evalStatus != null) {
         mismatches.add(
           'dose ${expectedDose.doseId}: '
@@ -362,10 +364,9 @@ void runCdcSuite({
         // row in exactly the recorded way. Matching the row now means the
         // ruling is stale and must be deleted; differing in a new way is a
         // regression against the ruling. Either is a failure someone reads.
-        final now =
-            mismatches.isEmpty
-                ? 'It now matches the row: delete the ruling.'
-                : 'It now differs as:\n${mismatches.join('\n')}';
+        final now = mismatches.isEmpty
+            ? 'It now matches the row: delete the ruling.'
+            : 'It now differs as:\n${mismatches.join('\n')}';
         expect(
           mismatches,
           ruling.mismatches,

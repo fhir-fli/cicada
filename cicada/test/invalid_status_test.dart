@@ -59,8 +59,7 @@ Map<String, dynamic> _mmrAllergy(String verification) => {
   'verificationStatus': {
     'coding': [
       {
-        'system':
-            'http://terminology.hl7.org/CodeSystem/allergyintolerance-verification',
+        'system': 'http://terminology.hl7.org/CodeSystem/allergyintolerance-verification',
         'code': verification,
       },
     ],

@@ -20,12 +20,12 @@ library;
 
 /// Which instance of a repeating element.
 sealed class Index {
-  const Index();
+  const new();
 }
 
 /// `[n]`: the instance named n.
 class NumberedIndex extends Index {
-  const NumberedIndex(this.n);
+  const new(this.n);
   final int n;
   @override
   String toString() => '[$n]';
@@ -33,7 +33,7 @@ class NumberedIndex extends Index {
 
 /// `[n-m]`: each of the instances n through m.
 class RangeIndex extends Index {
-  const RangeIndex(this.from, this.to);
+  const new(this.from, this.to);
   final int from;
   final int to;
   @override
@@ -42,7 +42,7 @@ class RangeIndex extends Index {
 
 /// `[each]`: one instance for each repetition of the value being mapped.
 class EachIndex extends Index {
-  const EachIndex();
+  const new();
   @override
   String toString() => '[each]';
 }
@@ -50,7 +50,7 @@ class EachIndex extends Index {
 /// What a step references: `(Organization)`, `(Organization|Device)`,
 /// `(Location[2])`, `(Location.address)`.
 class RefTarget {
-  const RefTarget(this.types, this.index, this.inner);
+  const new(this.types, this.index, this.inner);
 
   /// The resource type, or the alternatives HL7 lists.
   final List<String> types;
@@ -69,7 +69,7 @@ class RefTarget {
 
 /// One step of a path.
 class Step {
-  const Step(this.name, {this.slice, this.index, this.ref});
+  const new(this.name, {this.slice, this.index, this.ref});
 
   /// Element name, or `$this` / `$value`.
   final String name;
@@ -86,7 +86,7 @@ class Step {
 
 /// A parsed attribute cell.
 class FhirPath {
-  const FhirPath(this.prefix, this.steps, this.assigned);
+  const new(this.prefix, this.steps, this.assigned);
 
   /// The leading `[n]` of a data type map row.
   final Index? prefix;
@@ -102,7 +102,7 @@ class FhirPath {
 }
 
 class FhirPathSyntaxError implements Exception {
-  const FhirPathSyntaxError(this.text, this.message);
+  const new(this.text, this.message);
   final String text;
   final String message;
   @override
@@ -113,7 +113,7 @@ class FhirPathSyntaxError implements Exception {
 FhirPath parseFhirPath(String text) => _P(text.trim()).parse();
 
 class _P {
-  _P(this.s);
+  new(this.s);
   final String s;
   int i = 0;
 

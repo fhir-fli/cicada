@@ -2246,8 +2246,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/isd-job-aid-scdm-hpv-shared-clinical-decision-making-hpv.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/isd-job-aid-scdm-hpv-shared-clinical-decision-making-hpv.pdf',
     },
     {
       'worksheetName': '3-dose start under 15',
@@ -2270,8 +2269,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/isd-job-aid-scdm-hpv-shared-clinical-decision-making-hpv.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/isd-job-aid-scdm-hpv-shared-clinical-decision-making-hpv.pdf',
     },
     {
       'worksheetName': '3-dose',
@@ -2294,8 +2292,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/isd-job-aid-scdm-hpv-shared-clinical-decision-making-hpv.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/isd-job-aid-scdm-hpv-shared-clinical-decision-making-hpv.pdf',
     },
     {
       'worksheetName': 'Male 2-dose',
@@ -2318,8 +2315,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/isd-job-aid-scdm-hpv-shared-clinical-decision-making-hpv.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/isd-job-aid-scdm-hpv-shared-clinical-decision-making-hpv.pdf',
     },
     {
       'worksheetName': 'Male 3-dose start under 15',
@@ -2342,8 +2338,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/isd-job-aid-scdm-hpv-shared-clinical-decision-making-hpv.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/isd-job-aid-scdm-hpv-shared-clinical-decision-making-hpv.pdf',
     },
     {
       'worksheetName': 'Male 3-dose',
@@ -2366,8 +2361,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/isd-job-aid-scdm-hpv-shared-clinical-decision-making-hpv.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/isd-job-aid-scdm-hpv-shared-clinical-decision-making-hpv.pdf',
     },
     {
       'worksheetName': 'Risk 2-dose',
@@ -2414,8 +2408,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/isd-job-aid-scdm-hpv-shared-clinical-decision-making-hpv.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/isd-job-aid-scdm-hpv-shared-clinical-decision-making-hpv.pdf',
     },
     {
       'worksheetName': 'Risk male 3-dose',
@@ -2438,8 +2431,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/isd-job-aid-scdm-hpv-shared-clinical-decision-making-hpv.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/isd-job-aid-scdm-hpv-shared-clinical-decision-making-hpv.pdf',
     },
   ],
 });

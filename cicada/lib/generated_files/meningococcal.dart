@@ -2367,8 +2367,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
+      'additionalMaterial': 'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
     },
     {
       'worksheetName': 'Risk Start 2-23 months',
@@ -2379,8 +2378,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
+      'additionalMaterial': 'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
     },
     {
       'worksheetName': 'Risk Hib-MenCY-TT 4-dose',
@@ -2391,8 +2389,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
+      'additionalMaterial': 'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
     },
     {
       'worksheetName': 'Risk 2-dose',
@@ -2403,8 +2400,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
+      'additionalMaterial': 'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
     },
     {
       'worksheetName': 'Risk 1-dose',
@@ -2415,8 +2411,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
+      'additionalMaterial': 'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
     },
   ],
 });

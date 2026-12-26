@@ -13,7 +13,7 @@ const _defaultOverview =
     'PHIN VS codes a patient record may carry for it.';
 
 class ScheduleWorkbookWriter {
-  ScheduleWorkbookWriter({this.overview = const []});
+  new({this.overview = const []});
 
   /// Overview lines for the Coded Observations workbook.
   final List<String> overview;

@@ -9589,8 +9589,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-infants-and-children',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-infants-and-children',
     },
     {
       'worksheetName': 'Dose 2 at 7 months',
@@ -9601,8 +9600,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-infants-and-children',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-infants-and-children',
     },
     {
       'worksheetName': 'Start at 12 months',
@@ -9613,8 +9611,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-infants-and-children',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-infants-and-children',
     },
     {
       'worksheetName': 'Start at 24 months',
@@ -9625,8 +9622,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-infants-and-children',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-infants-and-children',
     },
     {
       'worksheetName': 'Risk 2-5 years CMC PCV-PCV-PPSV',
@@ -9639,8 +9635,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_2-children-2-through-5-years-old',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_2-children-2-through-5-years-old',
     },
     {
       'worksheetName': 'Risk 2-5 years CMC PCV-PPSV-PCV',
@@ -9653,8 +9648,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_2-children-2-through-5-years-old',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_2-children-2-through-5-years-old',
     },
     {
       'worksheetName': 'Risk 2-5 years CMC PPSV-PCV-PCV',
@@ -9667,8 +9661,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_2-children-2-through-5-years-old',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_2-children-2-through-5-years-old',
     },
     {
       'worksheetName': 'Risk 2-5 years 4-dose',
@@ -9679,8 +9672,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_2-children-2-through-5-years-old',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_2-children-2-through-5-years-old',
     },
     {
       'worksheetName': 'Risk 6-18 yrs 2-dose PCV-PPSV',
@@ -9691,8 +9683,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_3-children-6-through-18-years-old',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_3-children-6-through-18-years-old',
     },
     {
       'worksheetName': 'Risk 6-18 yrs 2-dose PPSV-PCV',
@@ -9703,8 +9694,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_3-children-6-through-18-years-old',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_3-children-6-through-18-years-old',
     },
     {
       'worksheetName': 'Risk 6-18 yrs IC PCV-PPSV-PPSV',
@@ -9716,8 +9706,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_3-children-6-through-18-years-old',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_3-children-6-through-18-years-old',
     },
     {
       'worksheetName': 'Risk 6-18 yrs IC PPSV-PCV-PPSV',
@@ -9730,8 +9719,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_3-children-6-through-18-years-old',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_3-children-6-through-18-years-old',
     },
     {
       'worksheetName': 'Risk 6-18 yrs IC PPSV-PPSV-PCV',
@@ -9744,8 +9732,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_3-children-6-through-18-years-old',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_3-children-6-through-18-years-old',
     },
     {
       'worksheetName': 'Risk 19+ yrs CMC PCV-PPSV',
@@ -9757,8 +9744,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_4-adults-19-through-49-years-old',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_4-adults-19-through-49-years-old',
     },
     {
       'worksheetName': 'Risk 19+ yrs CMC PCV-PPSV',
@@ -9770,8 +9756,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
     },
     {
       'worksheetName': 'Risk 19+ yrs CMC PPSV-PCV',
@@ -9784,8 +9769,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_4-adults-19-through-49-years-old',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_4-adults-19-through-49-years-old',
     },
     {
       'worksheetName': 'Risk 19+ yrs CMC PPSV-PCV',
@@ -9798,8 +9782,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
     },
     {
       'worksheetName': 'Risk 19+ yrs CSF CI PCV-PPSV',
@@ -9812,8 +9795,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_4-adults-19-through-49-years-old',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_4-adults-19-through-49-years-old',
     },
     {
       'worksheetName': 'Risk 19+ yrs CSF CI PCV-PPSV',
@@ -9826,8 +9808,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
     },
     {
       'worksheetName': 'Risk 19+ yrs CSF CI PPSV-PCV',
@@ -9840,8 +9821,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_4-adults-19-through-49-years-old',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_4-adults-19-through-49-years-old',
     },
     {
       'worksheetName': 'Risk 19+ yrs CSF CI PPSV-PCV',
@@ -9854,8 +9834,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
     },
     {
       'worksheetName': 'Risk 19+ yrs IC PCV-PPSV-PPSV',
@@ -9868,8 +9847,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_4-adults-19-through-49-years-old',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_4-adults-19-through-49-years-old',
     },
     {
       'worksheetName': 'Risk 19+ yrs IC PCV-PPSV-PPSV',
@@ -9882,8 +9860,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
     },
     {
       'worksheetName': 'Risk 19+ yrs IC PPSV-PCV-PPSV',
@@ -9896,8 +9873,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_4-adults-19-through-49-years-old',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_4-adults-19-through-49-years-old',
     },
     {
       'worksheetName': 'Risk 19+ yrs IC PPSV-PCV-PPSV',
@@ -9910,8 +9886,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
     },
     {
       'worksheetName': 'Risk 19+ yrs IC PPSV-PPSV-PCV',
@@ -9924,8 +9899,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_4-adults-19-through-49-years-old',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html#cdc_generic_section_4-adults-19-through-49-years-old',
     },
     {
       'worksheetName': 'Risk 19+ yrs IC PPSV-PPSV-PCV',
@@ -9938,8 +9912,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
     },
     {
       'worksheetName': '50+ 1-dose PCV',
@@ -9950,8 +9923,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_3-adults-50-years-or-older',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_3-adults-50-years-or-older',
     },
     {
       'worksheetName': '50+ 2-dose PCV13',
@@ -9962,8 +9934,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_3-adults-50-years-or-older',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_3-adults-50-years-or-older',
     },
     {
       'worksheetName': '50+ 2-dose PCV13',
@@ -9974,8 +9945,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
     },
     {
       'worksheetName': '50+ 2-dose PPSV23-PCV',
@@ -9986,8 +9956,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_3-adults-50-years-or-older',
+      'additionalMaterial': 'https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_3-adults-50-years-or-older',
     },
     {
       'worksheetName': '50+ 2-dose PPSV23-PCV',
@@ -9998,8 +9967,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/admin/downloads/job-aid-SCDM-pneumococcal-508.pdf',
     },
   ],
 });

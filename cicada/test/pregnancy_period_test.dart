@@ -47,7 +47,7 @@ Map<String, dynamic> _condition(
       ],
     },
     'onsetDateTime': onset,
-    if (abatement != null) 'abatementDateTime': abatement,
+    'abatementDateTime': ?abatement,
   },
 };
 
@@ -69,7 +69,7 @@ Map<String, dynamic> _procedure(
       ],
     },
     if (period == null) 'performedDateTime': '2026-01-01',
-    if (period != null) 'performedPeriod': period,
+    'performedPeriod': ?period,
   },
 };
 

@@ -8,26 +8,26 @@ import 'package:fhir_r4/fhir_r4.dart';
 /// stopped building DateTimes (VM profiler, 2026-11-23). The calendar
 /// fields are the ones the caller gave, whatever its own zone.
 class VaxDate extends DateTime {
-  VaxDate(super.year, super.month, super.day) : super.utc();
+  new(super.year, super.month, super.day) : super.utc();
 
   // JSON constructor with format validation and error handling
-  VaxDate.fromJson(String date)
+  new fromJson(String date)
     : this.fromDateTime(DateTime.tryParse(date) ?? VaxDate.fromYYYYMMDD(date));
 
   // Creating a VaxDate from a nullable string with default min or max dates
-  VaxDate.fromNullableString(String? date, [bool useMax = false])
+  new fromNullableString(String? date, [bool useMax = false])
     : this.fromString(date ?? (useMax ? '2999-12-31' : '1900-01-01'), useMax);
 
   // Now and boundary dates constructors
   /// Today's date where the engine runs.
-  VaxDate.now() : this.fromDateTime(DateTime.now());
-  VaxDate.min() : super.utc(1900);
-  VaxDate.max() : super.utc(2999, 12, 31);
+  new now() : this.fromDateTime(DateTime.now());
+  new min() : super.utc(1900);
+  new max() : super.utc(2999, 12, 31);
 
-  VaxDate.fromDateTime(DateTime dateTime)
+  new fromDateTime(DateTime dateTime)
     : super.utc(dateTime.year, dateTime.month, dateTime.day);
 
-  VaxDate.fromNullableDateTime(DateTime? dateTime, bool useMax)
+  new fromNullableDateTime(DateTime? dateTime, bool useMax)
     : super.utc(
         dateTime?.year ?? (useMax ? 2999 : 1900),
         dateTime?.month ?? (useMax ? 12 : 1),
@@ -36,13 +36,13 @@ class VaxDate extends DateTime {
 
   // Constructors for creating VaxDate with maximum or minimum values based on
   // a string input
-  VaxDate.fromString(String date, [bool useMax = false])
+  new fromString(String date, [bool useMax = false])
     : this._fromParsed(VaxDate._parse(date, useMax));
 
-  VaxDate._fromParsed(VaxDate parsed)
+  new _fromParsed(VaxDate parsed)
     : super.utc(parsed.year, parsed.month, parsed.day);
 
-  factory VaxDate._parse(String date, bool useMax) {
+  factory _parse(String date, bool useMax) {
     final m = _plainDate.firstMatch(date);
     if (m != null) {
       return VaxDate(
@@ -56,7 +56,7 @@ class VaxDate extends DateTime {
     return VaxDate.fromYYYYMMDD(date, useMax);
   }
 
-  factory VaxDate.fromYYYYMMDD(String date, [bool useMax = false]) {
+  factory fromYYYYMMDD(String date, [bool useMax = false]) {
     var parts = date.split('/');
     if (parts.length != 3) {
       parts = date.split('-');
@@ -170,8 +170,11 @@ class VaxDate extends DateTime {
     // time, without a time-zone lookup per step.
     // Step 1: add years and months (use day=1 to let Dart normalize month)
     final target = DateTime.utc(year + years, month + months);
-    final daysInTargetMonth =
-        DateTime.utc(target.year, target.month + 1, 0).day;
+    final daysInTargetMonth = DateTime.utc(
+      target.year,
+      target.month + 1,
+      0,
+    ).day;
 
     // Step 2: CALCDT-5 — if the original day exceeds the target month's
     // length, the date doesn't exist; move to first day of next month

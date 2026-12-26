@@ -6,14 +6,14 @@ import 'package:cicada/cicada.dart';
 /// relevant only when one of the indications that drives it applies to the
 /// patient (Table 5-4).
 List<Series> relevantSeries(VaxPatient patient, List<Series> oldSeries) {
-  final series =
-      oldSeries.toList()..retainWhere(
-        (element) =>
-            element.requiredGender == null ||
-            element.requiredGender!.isEmpty ||
-            element.requiredGender!.contains(patient.gender) ||
-            _pregnancyOutranksGender(element, patient),
-      );
+  final series = oldSeries.toList()
+    ..retainWhere(
+      (element) =>
+          element.requiredGender == null ||
+          element.requiredGender!.isEmpty ||
+          element.requiredGender!.contains(patient.gender) ||
+          _pregnancyOutranksGender(element, patient),
+    );
 
   List<Indication> applicable(Series s, {required bool requireBeginAge}) =>
       applicableIndications(patient, s, requireBeginAge: requireBeginAge);

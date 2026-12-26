@@ -986,8 +986,7 @@ final AntigenSupportingData rabies = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/rabies/hcp/clinical-care/pre-exposure-prophylaxis.html',
+      'additionalMaterial': 'https://www.cdc.gov/rabies/hcp/clinical-care/pre-exposure-prophylaxis.html',
     },
     {
       'worksheetName': 'Risk frequent exposure',
@@ -998,8 +997,7 @@ final AntigenSupportingData rabies = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/rabies/hcp/clinical-care/pre-exposure-prophylaxis.html',
+      'additionalMaterial': 'https://www.cdc.gov/rabies/hcp/clinical-care/pre-exposure-prophylaxis.html',
     },
     {
       'worksheetName': 'Risk infrequent exposure',
@@ -1010,8 +1008,7 @@ final AntigenSupportingData rabies = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/rabies/hcp/clinical-care/pre-exposure-prophylaxis.html',
+      'additionalMaterial': 'https://www.cdc.gov/rabies/hcp/clinical-care/pre-exposure-prophylaxis.html',
     },
   ],
 });

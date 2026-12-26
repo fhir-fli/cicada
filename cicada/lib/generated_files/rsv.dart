@@ -1454,8 +1454,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/infants-young-children.html',
+      'additionalMaterial': 'https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/infants-young-children.html',
     },
     {
       'worksheetName': 'Risk under 20 months',
@@ -1466,8 +1465,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/infants-young-children.html',
+      'additionalMaterial': 'https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/infants-young-children.html',
     },
     {
       'worksheetName': 'Risk Pregnant 1-dose',
@@ -1478,8 +1476,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/pregnant-people.html',
+      'additionalMaterial': 'https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/pregnant-people.html',
     },
     {
       'worksheetName': 'Risk 50-74 years 1-dose',

@@ -12,7 +12,7 @@ import 'package:hl7v2_parser/hl7v2_parser.dart';
 
 /// One value: a field repetition, a component or a subcomponent.
 class V2Value {
-  V2Value._(this.parts, this.depth);
+  new _(this.parts, this.depth);
 
   /// A value with no content.
   static final V2Value empty = V2Value._(const [''], 3);
@@ -64,7 +64,7 @@ class V2Value {
 
 /// One segment: its name and each field's repetitions.
 class V2Segment {
-  V2Segment(this.name, this.fields);
+  new(this.name, this.fields);
 
   final String name;
 
@@ -81,10 +81,10 @@ class V2Segment {
 
 /// A parsed message.
 class V2Message {
-  V2Message(this.text, this.segments);
+  new(this.text, this.segments);
 
   /// Parses ER7 text. Segment breaks may be CR, LF or CRLF.
-  factory V2Message.parse(String text) {
+  factory parse(String text) {
     final clean = text.startsWith('﻿') ? text.substring(1) : text;
     final normalised = clean
         .replaceAll('\r\n', '\r')

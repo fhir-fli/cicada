@@ -4610,8 +4610,7 @@ final AntigenSupportingData diphtheria = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/diphtheria/hcp/vaccine-recommendations/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/diphtheria/hcp/vaccine-recommendations/index.html',
     },
     {
       'worksheetName': 'Start at 12 months',
@@ -4622,8 +4621,7 @@ final AntigenSupportingData diphtheria = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/diphtheria/hcp/vaccine-recommendations/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/diphtheria/hcp/vaccine-recommendations/index.html',
     },
   ],
 });

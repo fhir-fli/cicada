@@ -170,8 +170,9 @@ bool disagrees(
       antigen.groups.forEach((_, group) {
         for (final series in group.series) {
           if (expectedSeriesType != null && series.series.seriesType != null) {
-            final actualType =
-                series.series.seriesType.toString().toLowerCase();
+            final actualType = series.series.seriesType
+                .toString()
+                .toLowerCase();
             if (actualType != expectedSeriesType) continue;
           }
           final actual = series.doses.firstWhereOrNull(
@@ -249,13 +250,10 @@ List<String> disagreeingIds(
   Map<String, Parameters> cases,
   Map<String, List<Map<String, String>>> expectedForecasts,
   Map<String, List<Map<String, Object>>> expectedDoses,
-) =>
-    cases.entries
-        .where(
-          (e) => disagrees(e.key, e.value, expectedForecasts, expectedDoses),
-        )
-        .map((e) => e.key)
-        .toList();
+) => cases.entries
+    .where((e) => disagrees(e.key, e.value, expectedForecasts, expectedDoses))
+    .map((e) => e.key)
+    .toList();
 
 void emit(
   String title,
@@ -267,8 +265,9 @@ void emit(
 ) {
   final excel = Excel.decodeBytes(File(xlsxPath).readAsBytesSync());
   final sheet = excel.tables[sheetName]!;
-  final headers =
-      sheet.rows.first.map((c) => (c?.value?.toString() ?? '').trim()).toList();
+  final headers = sheet.rows.first
+      .map((c) => (c?.value?.toString() ?? '').trim())
+      .toList();
   final rows = <String, List<Data?>>{};
   for (final row in sheet.rows.skip(1)) {
     final id = cell(row, 0);

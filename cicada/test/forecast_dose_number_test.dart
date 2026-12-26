@@ -46,11 +46,10 @@ void main() {
           },
       ],
     });
-    final rec =
-        out.parameter!
-            .map((p) => p.resource)
-            .whereType<ImmunizationRecommendation>()
-            .single;
+    final rec = out.parameter!
+        .map((p) => p.resource)
+        .whereType<ImmunizationRecommendation>()
+        .single;
     return rec.recommendation
         .singleWhere(
           (r) =>

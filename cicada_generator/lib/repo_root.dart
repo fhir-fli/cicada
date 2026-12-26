@@ -39,10 +39,9 @@ String repoPath(String relative) => '$repoRoot/$relative';
     r'^cdsi-healthy-childhood-and-adult-test-cases-v([\d.]+)\.xlsx$',
   );
   final found = [
-    for (final f
-        in Directory(
-          repoPath('cicada_generator/lib/test_cases'),
-        ).listSync().whereType<File>())
+    for (final f in Directory(
+      repoPath('cicada_generator/lib/test_cases'),
+    ).listSync().whereType<File>())
       if (pattern.firstMatch(f.uri.pathSegments.last) case final m?)
         (path: f.path, version: m.group(1)!),
   ];

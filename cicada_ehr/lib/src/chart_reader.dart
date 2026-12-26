@@ -6,11 +6,7 @@ import 'package:http/http.dart' as http;
 /// One search the reader made, for the console report. It holds counts only,
 /// never patient data.
 class ChartSearchReport {
-  const ChartSearchReport({
-    required this.search,
-    required this.pages,
-    required this.kept,
-  });
+  const new({required this.search, required this.pages, required this.kept});
 
   /// The search, as `Type?param=value` without the patient.
   final String search;
@@ -27,7 +23,7 @@ class ChartSearchReport {
 
 /// A chart read that could not finish.
 class ChartReadException implements Exception {
-  const ChartReadException(this.message);
+  const new(this.message);
 
   final String message;
 
@@ -38,7 +34,7 @@ class ChartReadException implements Exception {
 /// What the reader gives the forecast: the engine's input and how it was
 /// gathered.
 class ChartRead {
-  const ChartRead({
+  const new({
     required this.parameters,
     required this.patient,
     required this.reports,
@@ -52,7 +48,7 @@ class ChartRead {
 /// Reads one patient's chart from a FHIR R4 server into the `Parameters`
 /// the cicada engine takes.
 class ChartReader {
-  ChartReader({required this.client, required this.fhirBase});
+  new({required this.client, required this.fhirBase});
 
   /// An HTTP client that signs each request (a signed-in `SmartFhirClient`).
   final http.Client client;
@@ -163,9 +159,8 @@ class ChartReader {
     final label = query.isEmpty
         ? type
         : '$type?${query.entries.map((e) => '${e.key}=${e.value}').join('&')}';
-    Uri? next = _url(
-      type,
-    ).replace(queryParameters: {'patient': patientId, ...query});
+    Uri? next = _url(type)
+        .replace(queryParameters: {'patient': patientId, ...query});
     var pages = 0;
     while (next != null) {
       if (!seen.add(next.toString()) || pages == maxPages) {

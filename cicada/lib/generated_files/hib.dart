@@ -2725,8 +2725,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/hi-disease/hcp/vaccine-recommendations/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hi-disease/hcp/vaccine-recommendations/index.html',
     },
     {
       'worksheetName': 'Start at 7 months 3-dose',
@@ -2737,8 +2736,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/hi-disease/hcp/vaccine-recommendations/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hi-disease/hcp/vaccine-recommendations/index.html',
     },
     {
       'worksheetName': 'Start at 12 months 2-dose',
@@ -2749,8 +2747,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/hi-disease/hcp/vaccine-recommendations/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hi-disease/hcp/vaccine-recommendations/index.html',
     },
     {
       'worksheetName': 'Start at 15 months 1-dose',
@@ -2761,8 +2758,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/hi-disease/hcp/vaccine-recommendations/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hi-disease/hcp/vaccine-recommendations/index.html',
     },
     {
       'worksheetName': 'PRP-OMP 3-dose',
@@ -2773,8 +2769,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/hi-disease/hcp/vaccine-recommendations/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hi-disease/hcp/vaccine-recommendations/index.html',
     },
     {
       'worksheetName': 'Risk child 2-dose',
@@ -2785,8 +2780,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hi-disease/hcp/vaccine-recommendations/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hi-disease/hcp/vaccine-recommendations/index.html',
     },
     {
       'worksheetName': 'Risk 1-dose',
@@ -2797,8 +2791,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hi-disease/hcp/vaccine-recommendations/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hi-disease/hcp/vaccine-recommendations/index.html',
     },
     {
       'worksheetName': 'Risk 3-dose',
@@ -2809,8 +2802,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hi-disease/hcp/vaccine-recommendations/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hi-disease/hcp/vaccine-recommendations/index.html',
     },
   ],
 });

@@ -3,7 +3,7 @@ import 'package:collection/collection.dart';
 import 'package:fhir_r4/fhir_r4.dart';
 
 class VaxDose {
-  VaxDose({
+  new({
     required this.doseId,
     this.volume,
     required this.dateGiven,
@@ -16,7 +16,7 @@ class VaxDose {
     this.evalReason,
   });
 
-  factory VaxDose.fromImmunization(
+  factory fromImmunization(
     Immunization immunization,
     VaxDate dob, {
     Map<String, Organization> organizations = const {},
@@ -52,7 +52,7 @@ class VaxDose {
     );
   }
 
-  factory VaxDose.fromJson(Map<String, dynamic> json) =>
+  factory fromJson(Map<String, dynamic> json) =>
       VaxDose(
           doseId: json['doseId'] as String,
           volume: json['volume'] as double?,
@@ -192,32 +192,33 @@ class VaxDose {
     PreferredAllowedReason? allowedVaccineReason,
     EvalStatus? evalStatus,
     EvalReason? evalReason,
-  }) => VaxDose(
-    doseId: doseId ?? this.doseId,
-    volume: volume ?? this.volume,
-    dateGiven: dateGiven ?? this.dateGiven,
-    cvx: cvx ?? this.cvx,
-    mvx: mvx ?? this.mvx,
-    antigens: antigens ?? this.antigens,
-    dob: dob ?? this.dob,
-    targetDisease: targetDisease ?? this.targetDisease,
-    evalStatus: evalStatus ?? this.evalStatus,
-    evalReason: evalReason ?? this.evalReason,
-  )..setOptionalProperties(
-    index,
-    inadvertent,
-    validAgeReason,
-    preferredInterval,
-    preferredIntervalReason,
-    allowedInterval,
-    allowedIntervalReason,
-    conflict,
-    conflictReason,
-    preferredVaccine,
-    preferredVaccineReason,
-    allowedVaccine,
-    allowedVaccineReason,
-  );
+  }) =>
+      VaxDose(
+        doseId: doseId ?? this.doseId,
+        volume: volume ?? this.volume,
+        dateGiven: dateGiven ?? this.dateGiven,
+        cvx: cvx ?? this.cvx,
+        mvx: mvx ?? this.mvx,
+        antigens: antigens ?? this.antigens,
+        dob: dob ?? this.dob,
+        targetDisease: targetDisease ?? this.targetDisease,
+        evalStatus: evalStatus ?? this.evalStatus,
+        evalReason: evalReason ?? this.evalReason,
+      )..setOptionalProperties(
+        index,
+        inadvertent,
+        validAgeReason,
+        preferredInterval,
+        preferredIntervalReason,
+        allowedInterval,
+        allowedIntervalReason,
+        conflict,
+        conflictReason,
+        preferredVaccine,
+        preferredVaccineReason,
+        allowedVaccine,
+        allowedVaccineReason,
+      );
 
   void setOptionalProperties(
     int? index,
@@ -258,8 +259,8 @@ class VaxDose {
 
   static double? parseVolume(Quantity? doseQuantity) =>
       doseQuantity?.code?.toString().toLowerCase() == 'ml'
-          ? doseQuantity?.value?.valueDouble
-          : null;
+      ? doseQuantity?.value?.valueDouble
+      : null;
 
   /// Section 6.1 / Table 6-3: does a condition on the dose administered prevent
   /// it being evaluated at all? A dose given after the lot expiration date, or
@@ -271,32 +272,30 @@ class VaxDose {
     String? cvx,
     bool expired,
     Immunization immunization,
-  ) =>
-      dateGiven.year == 2999
-          ? EvalStatus.notValid
-          : cvx == null
-          ? EvalStatus.notValid
-          : expired
-          ? EvalStatus.subStandard
-          : immunization.isSubpotent?.valueBoolean ?? false
-          ? EvalStatus.subStandard
-          : null;
+  ) => dateGiven.year == 2999
+      ? EvalStatus.notValid
+      : cvx == null
+      ? EvalStatus.notValid
+      : expired
+      ? EvalStatus.subStandard
+      : immunization.isSubpotent?.valueBoolean ?? false
+      ? EvalStatus.subStandard
+      : null;
 
   static EvalReason? immunizationEvalReason(
     VaxDate dateGiven,
     String? cvx,
     bool expired,
     Immunization immunization,
-  ) =>
-      dateGiven.year == 2999
-          ? EvalReason.noDateGiven
-          : cvx == null
-          ? EvalReason.noCvx
-          : expired
-          ? EvalReason.expired
-          : immunization.isSubpotent?.valueBoolean ?? false
-          ? subpotentReason(immunization)
-          : null;
+  ) => dateGiven.year == 2999
+      ? EvalReason.noDateGiven
+      : cvx == null
+      ? EvalReason.noCvx
+      : expired
+      ? EvalReason.expired
+      : immunization.isSubpotent?.valueBoolean ?? false
+      ? subpotentReason(immunization)
+      : null;
 
   /// Section 6.3: was the vaccine dose administered an inadvertent vaccine for
   /// the target dose?
@@ -363,34 +362,36 @@ class VaxDose {
     return vaxAge.length == 1
         ? 0
         : vaxAge.indexWhere(
-          (element) =>
-              VaxDate.fromNullableString(element.effectiveDate) <= dateGiven &&
-              VaxDate.fromNullableString(element.cessationDate, true) >=
-                  dateGiven,
-        );
+            (element) =>
+                VaxDate.fromNullableString(element.effectiveDate) <=
+                    dateGiven &&
+                VaxDate.fromNullableString(element.cessationDate, true) >=
+                    dateGiven,
+          );
   }
 
   bool isDoseGivenAtValidAge(VaxAge age) {
-    final absoluteMinimumAgeDate =
-        age.absMinAge == null
-            ? VaxDate(1900, 01, 01)
-            : dob.change(age.absMinAge!);
+    final absoluteMinimumAgeDate = age.absMinAge == null
+        ? VaxDate(1900, 01, 01)
+        : dob.change(age.absMinAge!);
     return !(dateGiven < absoluteMinimumAgeDate);
   }
 
   /// Table 6-15 column 2: at or after the absolute minimum age but before the
   /// minimum age — the grace period.
   bool isDoseWithinMinimumAge(VaxAge age) {
-    final minimumAgeDate =
-        age.minAge == null ? VaxDate(1900, 01, 01) : dob.change(age.minAge!);
+    final minimumAgeDate = age.minAge == null
+        ? VaxDate(1900, 01, 01)
+        : dob.change(age.minAge!);
     return dateGiven < minimumAgeDate;
   }
 
   /// Table 6-15 columns 3-4: before the maximum age date is a valid age; at or
   /// after it the dose is extraneous, 'Too old'.
   bool isDoseGivenWithinMaximumAge(VaxAge age) {
-    final maximumAgeDate =
-        age.maxAge == null ? VaxDate(2999, 12, 31) : dob.change(age.maxAge!);
+    final maximumAgeDate = age.maxAge == null
+        ? VaxDate(2999, 12, 31)
+        : dob.change(age.maxAge!);
     if (dateGiven < maximumAgeDate) {
       setAgeReason(ValidAgeReason.gracePeriod);
       return true;
@@ -457,8 +458,10 @@ class VaxDose {
         continue;
       }
 
-      final absoluteMinimum =
-          referenceDate.changeNullable(interval.absMinInt, false)!;
+      final absoluteMinimum = referenceDate.changeNullable(
+        interval.absMinInt,
+        false,
+      )!;
       final minimumDate = referenceDate.changeNullable(interval.minInt, false)!;
 
       if (dateGiven < absoluteMinimum) {
@@ -499,8 +502,10 @@ class VaxDose {
       return false;
     }
 
-    final absoluteMinimum =
-        referenceDate.changeNullable(interval.absMinInt, false)!;
+    final absoluteMinimum = referenceDate.changeNullable(
+      interval.absMinInt,
+      false,
+    )!;
 
     if (dateGiven < absoluteMinimum) {
       updateAllowedInterval(valid: false, reason: IntervalReason.tooShort);
@@ -549,12 +554,11 @@ class VaxDose {
   /// Per CALCDTINT-2: Find the date of the dose satisfying the specified
   /// target dose number.
   VaxDate? getTargetDoseDate(int targetDoseNumber, List<VaxDose> doses) {
-    final referenceDate =
-        doses
-            .firstWhereOrNull(
-              (dose) => dose.targetDoseSatisfied == targetDoseNumber - 1,
-            )
-            ?.dateGiven;
+    final referenceDate = doses
+        .firstWhereOrNull(
+          (dose) => dose.targetDoseSatisfied == targetDoseNumber - 1,
+        )
+        ?.dateGiven;
     return referenceDate;
   }
 
@@ -601,10 +605,11 @@ class VaxDose {
   }) {
     /// Look to see if the current cvx type is one of the conflict types listed
     /// in the supporting data
-    final liveVirusConflicts =
-        activeScheduleData.liveVirusConflicts?.liveVirusConflict
-            ?.where((element) => element.current?.cvxAsInt == cvxAsInt)
-            .toList();
+    final liveVirusConflicts = activeScheduleData
+        .liveVirusConflicts
+        ?.liveVirusConflict
+        ?.where((element) => element.current?.cvxAsInt == cvxAsInt)
+        .toList();
 
     /// If it is not, then there can be no conflicts, and we return false
     if (liveVirusConflicts?.isEmpty ?? true) {
@@ -627,22 +632,23 @@ class VaxDose {
       for (final lvc in liveVirusConflicts!) {
         if (lvc.previous?.cvxAsInt != previousDose.cvxAsInt) continue;
 
-        final conflictBeginDate =
-            previousDose.dateGiven.changeNullable(
-              lvc.conflictBeginInterval,
-              false,
-            )!;
+        final conflictBeginDate = previousDose.dateGiven.changeNullable(
+          lvc.conflictBeginInterval,
+          false,
+        )!;
 
         /// Per CALCDTCONFLICT-2: use minConflictEndInterval when previous
         /// is Valid or has no eval status; use conflictEndInterval otherwise
         final endInterval =
             (previousDose.evalStatus == null ||
-                    previousDose.evalStatus == EvalStatus.valid)
-                ? lvc.minConflictEndInterval
-                : lvc.conflictEndInterval;
+                previousDose.evalStatus == EvalStatus.valid)
+            ? lvc.minConflictEndInterval
+            : lvc.conflictEndInterval;
 
-        final conflictEndDate =
-            previousDose.dateGiven.changeNullable(endInterval, true)!;
+        final conflictEndDate = previousDose.dateGiven.changeNullable(
+          endInterval,
+          true,
+        )!;
 
         if (conflictBeginDate <= dateGiven && dateGiven < conflictEndDate) {
           conflict = true;
@@ -665,10 +671,9 @@ class VaxDose {
       return false;
     }
 
-    final preferredList =
-        vaccines
-            .where((element) => element.cvxAsInt == int.tryParse(cvx))
-            .toList();
+    final preferredList = vaccines
+        .where((element) => element.cvxAsInt == int.tryParse(cvx))
+        .toList();
     if (preferredList.isEmpty) {
       preferredVaccine = false;
       preferredVaccineReason =
@@ -685,14 +690,13 @@ class VaxDose {
     // series never completed (`2016-UC-0131`). Real records carry MVX far more
     // often than these test cases do, so this was silently discarding valid
     // doses.
-    final tradeNameMatches =
-        preferredList
-            .where(
-              (element) =>
-                  element.mvx == null ||
-                  element.mvx!.toLowerCase() == mvx?.toLowerCase(),
-            )
-            .toList();
+    final tradeNameMatches = preferredList
+        .where(
+          (element) =>
+              element.mvx == null ||
+              element.mvx!.toLowerCase() == mvx?.toLowerCase(),
+        )
+        .toList();
     if (tradeNameMatches.isEmpty) {
       preferredVaccine = false;
       preferredVaccineReason = PreferredAllowedReason.wrongTradeName;
@@ -703,23 +707,20 @@ class VaxDose {
     // in [isAllowedType] — take the first entry whose age range covers the
     // date administered rather than assuming there is only one candidate.
     for (final preferredVax in tradeNameMatches) {
-      final preferableVaccineTypeBeginAgeDate =
-          preferredVax.beginAge == null
-              ? VaxDate.min()
-              : birthdate.changeNullable(preferredVax.beginAge, false)!;
-      final preferableVaccineTypeEndAgeDate =
-          preferredVax.endAge == null
-              ? VaxDate.max()
-              : birthdate.changeNullable(preferredVax.endAge, true)!;
+      final preferableVaccineTypeBeginAgeDate = preferredVax.beginAge == null
+          ? VaxDate.min()
+          : birthdate.changeNullable(preferredVax.beginAge, false)!;
+      final preferableVaccineTypeEndAgeDate = preferredVax.endAge == null
+          ? VaxDate.max()
+          : birthdate.changeNullable(preferredVax.endAge, true)!;
       if (!(preferableVaccineTypeBeginAgeDate <= dateGiven &&
           dateGiven < preferableVaccineTypeEndAgeDate)) {
         continue;
       }
 
-      final preferableVaccineVolume =
-          preferredVax.volume == null
-              ? null
-              : double.tryParse(preferredVax.volume!);
+      final preferableVaccineVolume = preferredVax.volume == null
+          ? null
+          : double.tryParse(preferredVax.volume!);
       preferredVaccine = true;
       if (preferableVaccineVolume != null &&
           volume != null &&
@@ -746,9 +747,8 @@ class VaxDose {
       evalReason = EvalReason.notPreferableOrAllowable;
       return false;
     } else {
-      final allowedList =
-          vaccines.toList()
-            ..retainWhere((element) => element.cvxAsInt == int.tryParse(cvx));
+      final allowedList = vaccines.toList()
+        ..retainWhere((element) => element.cvxAsInt == int.tryParse(cvx));
       if (allowedList.isEmpty) {
         allowedVaccine = false;
         allowedVaccineReason =
@@ -761,14 +761,12 @@ class VaxDose {
         // with different age ranges.
         var beforeEveryRange = true;
         for (final allowedVax in allowedList) {
-          final allowableVaccineTypeBeginAgeDate =
-              allowedVax.beginAge == null
-                  ? VaxDate.min()
-                  : birthdate.changeNullable(allowedVax.beginAge, false)!;
-          final allowableVaccineTypeEndAgeDate =
-              allowedVax.endAge == null
-                  ? VaxDate.max()
-                  : birthdate.changeNullable(allowedVax.endAge, true)!;
+          final allowableVaccineTypeBeginAgeDate = allowedVax.beginAge == null
+              ? VaxDate.min()
+              : birthdate.changeNullable(allowedVax.beginAge, false)!;
+          final allowableVaccineTypeEndAgeDate = allowedVax.endAge == null
+              ? VaxDate.max()
+              : birthdate.changeNullable(allowedVax.endAge, true)!;
           if (allowableVaccineTypeBeginAgeDate <= dateGiven &&
               dateGiven < allowableVaccineTypeEndAgeDate) {
             allowedVaccine = true;
@@ -783,10 +781,9 @@ class VaxDose {
         // vaccine"; which side of the range it fell is kept so the dose can
         // report the age (evalReasons).
         allowedVaccine = false;
-        allowedVaccineReason =
-            beforeEveryRange
-                ? PreferredAllowedReason.administeredBeforeAllowableAgeRange
-                : PreferredAllowedReason.administeredAfterAllowableAgeRange;
+        allowedVaccineReason = beforeEveryRange
+            ? PreferredAllowedReason.administeredBeforeAllowableAgeRange
+            : PreferredAllowedReason.administeredAfterAllowableAgeRange;
         evalStatus = EvalStatus.notValid;
         evalReason = EvalReason.notPreferableOrAllowable;
         return false;

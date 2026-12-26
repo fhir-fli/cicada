@@ -6518,8 +6518,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html#note-hepb',
     },
     {
       'worksheetName': '4-dose',
@@ -6530,8 +6529,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Adolescent 2-dose',
@@ -6542,8 +6540,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html#note-hepb',
     },
     {
       'worksheetName': '19+ 3-dose',
@@ -6554,8 +6551,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': '19+ 3-dose',
@@ -6566,8 +6562,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': '19+ 4-dose',
@@ -6578,8 +6573,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': '19+ 4-dose',
@@ -6590,8 +6584,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'CpG 2-dose',
@@ -6602,8 +6595,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'CpG 2-dose',
@@ -6614,8 +6606,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'HepB-CpG 4-dose Mixed Use',
@@ -6626,8 +6617,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'HepB-CpG 4-dose Mixed Use',
@@ -6638,8 +6628,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'CpG-HepB 4-dose Mixed Use',
@@ -6650,8 +6639,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'CpG-HepB 4-dose Mixed Use',
@@ -6662,8 +6650,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Twinrix 3-dose',
@@ -6674,8 +6661,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Twinrix 3-dose',
@@ -6686,8 +6672,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Twinrix 4-dose',
@@ -6698,8 +6683,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Twinrix 4-dose',
@@ -6710,8 +6694,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk 3-dose',
@@ -6722,8 +6705,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'Diabetes (014)',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk 3-dose',
@@ -6734,8 +6716,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Diabetes (014)',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk CpG 2-dose',
@@ -6746,8 +6727,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'Diabetes (014)',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk CpG 2-dose',
@@ -6758,8 +6738,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Diabetes (014)',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk HepB-CpG 4-dose Mixed Use',
@@ -6770,8 +6749,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'Diabetes (014)',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk HepB-CpG 4-dose Mixed Use',
@@ -6782,8 +6760,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Diabetes (014)',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk CpG-HepB 4-dose Mixed Use',
@@ -6794,8 +6771,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'Diabetes (014)',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk CpG-HepB 4-dose Mixed Use',
@@ -6806,8 +6782,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Diabetes (014)',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk Twinrix 3-dose',
@@ -6818,8 +6793,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'Diabetes (014)',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk Twinrix 3-dose',
@@ -6830,8 +6804,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Diabetes (014)',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk Twinrix 4-dose',
@@ -6842,8 +6815,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'Diabetes (014)',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk Twinrix 4-dose',
@@ -6854,8 +6826,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Diabetes (014)',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk Dialysis 4-dose',
@@ -6866,8 +6837,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk Recombivax 3-dose',
@@ -6878,8 +6848,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
   ],
 });

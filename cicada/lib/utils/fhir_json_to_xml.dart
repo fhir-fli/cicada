@@ -51,10 +51,9 @@ void _addChildren(
       final underscoreList = underscoreValue is List ? underscoreValue : null;
       for (var i = 0; i < value.length; i++) {
         final item = value[i];
-        final usItem =
-            underscoreList != null && i < underscoreList.length
-                ? underscoreList[i]
-                : null;
+        final usItem = underscoreList != null && i < underscoreList.length
+            ? underscoreList[i]
+            : null;
         _addElement(parent, key, item, fieldDef, underscoreValue: usItem);
       }
     } else {

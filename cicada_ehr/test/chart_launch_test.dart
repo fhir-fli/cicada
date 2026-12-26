@@ -106,7 +106,7 @@ MockClientHandler _answer(List<Uri> asked) => (request) async {
 };
 
 class _FakeWindow implements BrowserWindow {
-  _FakeWindow(this.location);
+  new(this.location);
 
   @override
   Uri location;

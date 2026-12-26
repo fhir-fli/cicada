@@ -636,8 +636,7 @@ final AntigenSupportingData varicella = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/chickenpox/hcp/vaccine-considerations/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/chickenpox/hcp/vaccine-considerations/index.html',
     },
     {
       'worksheetName': '13+ 2-dose',
@@ -648,8 +647,7 @@ final AntigenSupportingData varicella = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/chickenpox/hcp/vaccine-considerations/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/chickenpox/hcp/vaccine-considerations/index.html',
     },
   ],
 });

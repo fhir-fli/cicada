@@ -29,17 +29,13 @@ class AntigenSheetParser {
       final rows = _fillLabels(
         sheet.rows
             .map(
-              (row) =>
-                  row
-                      .map(
-                        (cell) =>
-                            cell?.value
-                                ?.toString()
-                                .replaceAll('\n', ' ')
-                                .trim() ??
-                            '',
-                      )
-                      .toList(),
+              (row) => row
+                  .map(
+                    (cell) =>
+                        cell?.value?.toString().replaceAll('\n', ' ').trim() ??
+                        '',
+                  )
+                  .toList(),
             )
             .toList(),
         sheetName,
@@ -94,8 +90,8 @@ class AntigenSheetParser {
         final singleSeries = _parseSeriesRows(rows);
 
         // Combine with any existing series
-        final existingSeries =
-            (data.series?.toList() ?? <Series>[])..add(singleSeries);
+        final existingSeries = (data.series?.toList() ?? <Series>[])
+          ..add(singleSeries);
 
         data = data.copyWith(series: existingSeries);
 
@@ -244,8 +240,9 @@ class AntigenSheetParser {
         var dob = imm.dateOfBirth?.copyWith();
         dob ??= DateOfBirth(
           immunityBirthDate: date,
-          birthCountry:
-              country.contains('n/a') || country.isEmpty ? null : country,
+          birthCountry: country.contains('n/a') || country.isEmpty
+              ? null
+              : country,
           exclusion: const [],
         );
 
@@ -255,13 +252,13 @@ class AntigenSheetParser {
             !row[3].contains('n/a') &&
             !row[3].contains('Immunity Exclusion Condition')) {
           final (exclusionCode, exclusionTitle) = _extractCodeAndText(row[3]);
-          final exclusions =
-              (dob.exclusion?.toList() ?? <Exclusion>[])..add(
-                Exclusion(
-                  exclusionCode: exclusionCode,
-                  exclusionTitle: exclusionTitle,
-                ),
-              );
+          final exclusions = (dob.exclusion?.toList() ?? <Exclusion>[])
+            ..add(
+              Exclusion(
+                exclusionCode: exclusionCode,
+                exclusionTitle: exclusionTitle,
+              ),
+            );
           dob = dob.copyWith(exclusion: exclusions);
           imm = imm.copyWith(dateOfBirth: dob);
         }
@@ -307,8 +304,9 @@ class AntigenSheetParser {
               observationCode: code,
               observationTitle: text,
               contraindicationText: desc,
-              contraindicationGuidance:
-                  guidance == null || guidance.isEmpty ? null : guidance,
+              contraindicationGuidance: guidance == null || guidance.isEmpty
+                  ? null
+                  : guidance,
               beginAge: beginAge,
               endAge: endAge,
             ),
@@ -326,8 +324,9 @@ class AntigenSheetParser {
 
         // If you store "vaccineType" and "cvx" in columns [4] and [5], for
         // example:
-        final (cvx, vaccineType) =
-            row.length > 4 ? _extractCodeAndText(row[4].trim()) : (null, null);
+        final (cvx, vaccineType) = row.length > 4
+            ? _extractCodeAndText(row[4].trim())
+            : (null, null);
 
         // Retrieve any existing 'VaccineContraindication' with the same code
         var existingContra = vaccineContraMap[code];
@@ -335,8 +334,9 @@ class AntigenSheetParser {
           observationCode: code,
           observationTitle: text,
           contraindicationText: desc,
-          contraindicationGuidance:
-              guidance == null || guidance.isEmpty ? null : guidance,
+          contraindicationGuidance: guidance == null || guidance.isEmpty
+              ? null
+              : guidance,
           contraindicatedVaccine: const [],
         );
 
@@ -373,14 +373,12 @@ class AntigenSheetParser {
 
     // Combine them back into 'contras'
     return contras.copyWith(
-      vaccineGroup:
-          antigenList.isEmpty
-              ? null
-              : VaccineGroupContraindications(contraindication: antigenList),
-      vaccine:
-          vaccineContraList.isEmpty
-              ? null
-              : VaccineContraindications(contraindication: vaccineContraList),
+      vaccineGroup: antigenList.isEmpty
+          ? null
+          : VaccineGroupContraindications(contraindication: antigenList),
+      vaccine: vaccineContraList.isEmpty
+          ? null
+          : VaccineContraindications(contraindication: vaccineContraList),
     );
   }
 
@@ -430,10 +428,9 @@ class AntigenSheetParser {
         series = series.copyWith(vaccineGroup: row[1]);
       } else if (firstCell == 'Series Type' && row.length > 1) {
         // Example: standard, risk, etc. Adjust as needed
-        final st =
-            row[1].isNotEmpty && !row[1].contains('n/a')
-                ? SeriesType.fromString(row[1])
-                : null;
+        final st = row[1].isNotEmpty && !row[1].contains('n/a')
+            ? SeriesType.fromString(row[1])
+            : null;
         series = series.copyWith(seriesType: st);
       } else if (firstCell == 'Equivalent Series Groups' && row.length > 1) {
         if (!row[1].contains('n/a')) {
@@ -534,10 +531,10 @@ class AntigenSheetParser {
             earliestRecAge: _nullIfNA(row[3]),
             latestRecAge: _nullIfNA(row[4]),
             maxAge: _nullIfNA(row[5]),
-            effectiveDate:
-                _nullIfNA(row.length > 6 ? row[6] : '')?.simplifyDate,
-            cessationDate:
-                _nullIfNA(row.length > 7 ? row[7] : '')?.simplifyDate,
+            effectiveDate: _nullIfNA(row.length > 6 ? row[6] : '')
+                ?.simplifyDate,
+            cessationDate: _nullIfNA(row.length > 7 ? row[7] : '')
+                ?.simplifyDate,
           );
           // Replace the current dose with an updated copy
           final updatedAges = currentDose.age?.toList() ?? <VaxAge>[];
@@ -552,32 +549,29 @@ class AntigenSheetParser {
       else if (firstCell.contains('Preferable Interval') &&
           currentDose != null) {
         if (row.length > 1 &&
-            !(_nullIfNA(
-                  row[1],
-                )?.contains('From Immediate Previous Dose Administered?') ??
+            !(_nullIfNA(row[1])
+                    ?.contains('From Immediate Previous Dose Administered?') ??
                 false)) {
           final obsString = _nullIfNA(row.length > 4 ? row[4] : '');
-          final (code, text) =
-              obsString == null || obsString.isEmpty
-                  ? (null, null)
-                  : _extractCodeAndText(obsString);
+          final (code, text) = obsString == null || obsString.isEmpty
+              ? (null, null)
+              : _extractCodeAndText(obsString);
           final newInterval = Interval(
             fromPrevious: _nullIfNA(row[1]),
             fromTargetDose: int.tryParse(row[2]),
             fromMostRecent: _nullIfNA(row[3]),
-            fromRelevantObs:
-                code == null && text == null
-                    ? null
-                    : ObservationCode(code: code, text: text),
+            fromRelevantObs: code == null && text == null
+                ? null
+                : ObservationCode(code: code, text: text),
             absMinInt: _nullIfNA(row.length > 5 ? row[5] : ''),
             minInt: _nullIfNA(row.length > 6 ? row[6] : ''),
             earliestRecInt: _nullIfNA(row.length > 7 ? row[7] : ''),
             latestRecInt: _nullIfNA(row.length > 8 ? row[8] : ''),
             intervalPriority: _nullIfNA(row.length > 9 ? row[9] : ''),
-            effectiveDate:
-                _nullIfNA(row.length > 10 ? row[10] : '')?.simplifyDate,
-            cessationDate:
-                _nullIfNA(row.length > 11 ? row[11] : '')?.simplifyDate,
+            effectiveDate: _nullIfNA(row.length > 10 ? row[10] : '')
+                ?.simplifyDate,
+            cessationDate: _nullIfNA(row.length > 11 ? row[11] : '')
+                ?.simplifyDate,
           );
           if (!newInterval.isEmpty()) {
             final updatedPrefInt =
@@ -593,9 +587,8 @@ class AntigenSheetParser {
       // 4.i) Allowable Interval
       else if (firstCell.contains('Allowable Interval') &&
           currentDose != null &&
-          !(_nullIfNA(
-                row[1],
-              )?.contains('From Immediate Previous Dose Administered?') ??
+          !(_nullIfNA(row[1])
+                  ?.contains('From Immediate Previous Dose Administered?') ??
               false)) {
         final newInterval = Interval(
           fromPrevious: _nullIfNA(row[1]),
@@ -614,8 +607,9 @@ class AntigenSheetParser {
           currentDose != null &&
           row.length > 1) {
         final (cvxCode, vaccineType) = _extractCodeAndText(row[1]);
-        final (mvxCode, tradeName) =
-            row.length > 4 ? _extractCodeAndText(row[4]) : (null, null);
+        final (mvxCode, tradeName) = row.length > 4
+            ? _extractCodeAndText(row[4])
+            : (null, null);
         if (!vaccineType.contains('Vaccine Type') &&
             !vaccineType.contains('n/a')) {
           final vac = Vaccine(
@@ -625,14 +619,13 @@ class AntigenSheetParser {
             endAge: _nullIfNA(row.length > 3 ? row[3] : ''),
             tradeName:
                 tradeName == null ||
-                        tradeName.isEmpty ||
-                        tradeName.contains('n/a')
-                    ? null
-                    : tradeName,
-            mvx:
-                mvxCode == null || mvxCode.isEmpty || mvxCode.contains('n/a')
-                    ? null
-                    : mvxCode,
+                    tradeName.isEmpty ||
+                    tradeName.contains('n/a')
+                ? null
+                : tradeName,
+            mvx: mvxCode == null || mvxCode.isEmpty || mvxCode.contains('n/a')
+                ? null
+                : mvxCode,
             volume: _nullIfNA(row.length > 5 ? row[5] : ''),
             forecastVaccineType: _nullIfNA(row.length > 6 ? row[6] : ''),
           );
@@ -708,72 +701,72 @@ class AntigenSheetParser {
             // Condition-level fields
             final condID =
                 (row.length > 8 && row[8].isNotEmpty && !row[8].contains('n/a'))
-                    ? row[8]
-                    : null;
+                ? row[8]
+                : null;
             final condType =
                 (row.length > 9 && row[9].isNotEmpty && !row[9].contains('n/a'))
-                    ? row[9]
-                    : null;
+                ? row[9]
+                : null;
             final startDate =
                 (row.length > 10 &&
-                        row[10].isNotEmpty &&
-                        !row[10].contains('n/a'))
-                    ? row[10]
-                    : null;
+                    row[10].isNotEmpty &&
+                    !row[10].contains('n/a'))
+                ? row[10]
+                : null;
             final endDate =
                 (row.length > 11 &&
-                        row[11].isNotEmpty &&
-                        !row[11].contains('n/a'))
-                    ? row[11]
-                    : null;
+                    row[11].isNotEmpty &&
+                    !row[11].contains('n/a'))
+                ? row[11]
+                : null;
             final beginAge =
                 (row.length > 12 &&
-                        row[12].isNotEmpty &&
-                        !row[12].contains('n/a'))
-                    ? row[12]
-                    : null;
+                    row[12].isNotEmpty &&
+                    !row[12].contains('n/a'))
+                ? row[12]
+                : null;
             final endAge =
                 (row.length > 13 &&
-                        row[13].isNotEmpty &&
-                        !row[13].contains('n/a'))
-                    ? row[13]
-                    : null;
+                    row[13].isNotEmpty &&
+                    !row[13].contains('n/a'))
+                ? row[13]
+                : null;
             final interval =
                 (row.length > 14 &&
-                        row[14].isNotEmpty &&
-                        !row[14].contains('n/a'))
-                    ? row[14]
-                    : null;
+                    row[14].isNotEmpty &&
+                    !row[14].contains('n/a'))
+                ? row[14]
+                : null;
             final doseCount =
                 (row.length > 15 &&
-                        row[15].isNotEmpty &&
-                        !row[15].contains('n/a'))
-                    ? row[15]
-                    : null;
+                    row[15].isNotEmpty &&
+                    !row[15].contains('n/a'))
+                ? row[15]
+                : null;
             final doseType =
                 (row.length > 16 &&
-                        row[16].isNotEmpty &&
-                        !row[16].contains('n/a'))
-                    ? DoseType.fromJson(row[16])
-                    : null;
+                    row[16].isNotEmpty &&
+                    !row[16].contains('n/a'))
+                ? DoseType.fromJson(row[16])
+                : null;
             final doseCountLogic =
                 (row.length > 17 &&
-                        row[17].isNotEmpty &&
-                        !row[17].contains('n/a'))
-                    ? row[17]
-                    : null;
+                    row[17].isNotEmpty &&
+                    !row[17].contains('n/a'))
+                ? row[17]
+                : null;
             final vaccineTypes =
                 (row.length > 18 &&
-                        row[18].isNotEmpty &&
-                        !row[18].contains('n/a'))
-                    ? row[18]
-                    : null;
+                    row[18].isNotEmpty &&
+                    !row[18].contains('n/a'))
+                ? row[18]
+                : null;
             final seriesGroups =
                 (row.length > 19 &&
-                        row[19].isNotEmpty &&
-                        !row[19].contains('n/a'))
-                    ? row[19]
-                    : null;
+                    row[19].isNotEmpty &&
+                    !row[19].contains('n/a'))
+                ? row[19]
+                : null;
 
             // Build a single VaxCondition object if condID/condType are valid
             VaxCondition? newCondition;
@@ -814,15 +807,14 @@ class AntigenSheetParser {
             final existingSets = existingSkip.set_?.toList() ?? <VaxSet>[];
             VaxSet? targetSet = existingSets.firstWhere(
               (s) => s.setID == setId,
-              orElse:
-                  () => VaxSet(
-                    setID: setId,
-                    setDescription: setDesc,
-                    effectiveDate: effectiveDate?.simplifyDate,
-                    cessationDate: cessationDate?.simplifyDate,
-                    conditionLogic: condLogic,
-                    condition: const [],
-                  ),
+              orElse: () => VaxSet(
+                setID: setId,
+                setDescription: setDesc,
+                effectiveDate: effectiveDate?.simplifyDate,
+                cessationDate: cessationDate?.simplifyDate,
+                conditionLogic: condLogic,
+                condition: const [],
+              ),
             );
 
             // If we newly created targetSet from orElse, we should add it to
@@ -834,14 +826,12 @@ class AntigenSheetParser {
             // If setDescription or conditionLogic are blank on the first row,
             // fill them from the row
             targetSet = targetSet.copyWith(
-              setDescription:
-                  targetSet.setDescription?.isNotEmpty == true
-                      ? targetSet.setDescription
-                      : setDesc,
-              conditionLogic:
-                  targetSet.conditionLogic?.isNotEmpty == true
-                      ? targetSet.conditionLogic
-                      : condLogic,
+              setDescription: targetSet.setDescription?.isNotEmpty == true
+                  ? targetSet.setDescription
+                  : setDesc,
+              conditionLogic: targetSet.conditionLogic?.isNotEmpty == true
+                  ? targetSet.conditionLogic
+                  : condLogic,
             );
 
             // Add the new condition if we have one

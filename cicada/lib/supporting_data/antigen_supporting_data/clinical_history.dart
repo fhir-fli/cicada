@@ -1,7 +1,7 @@
 class ClinicalHistory {
-  ClinicalHistory({this.guidelineCode, this.guidelineTitle});
+  new({this.guidelineCode, this.guidelineTitle});
 
-  factory ClinicalHistory.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return ClinicalHistory(
       guidelineCode: json['guidelineCode'] as String?,
       guidelineTitle: json['guidelineTitle'] as String?,

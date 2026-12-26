@@ -110,18 +110,16 @@ String getSeriesStatusFromResult(ForecastResult result, String excelVg) {
   // (multi-antigen groups like DTaP need all antigens complete)
   VaxSeries? bestSeries;
   if (antigenRepresentatives.isNotEmpty) {
-    final notComplete =
-        antigenRepresentatives.values
-            .where(
-              (s) =>
-                  s.seriesStatus != SeriesStatus.complete &&
-                  s.seriesStatus != SeriesStatus.immune,
-            )
-            .toList();
-    bestSeries =
-        notComplete.isNotEmpty
-            ? notComplete.first
-            : antigenRepresentatives.values.first;
+    final notComplete = antigenRepresentatives.values
+        .where(
+          (s) =>
+              s.seriesStatus != SeriesStatus.complete &&
+              s.seriesStatus != SeriesStatus.immune,
+        )
+        .toList();
+    bestSeries = notComplete.isNotEmpty
+        ? notComplete.first
+        : antigenRepresentatives.values.first;
   }
 
   if (bestSeries == null) return 'Not Complete';
@@ -142,10 +140,9 @@ void printSeriesDetails(
     ..writeln('$indent  Status: ${series.seriesStatus}')
     ..writeln('$indent  TargetDose: ${series.targetDose}')
     ..writeln('$indent  Evaluated doses: ${series.evaluatedDoses.length}');
-  final validDoses =
-      series.evaluatedDoses
-          .where((d) => d.evalStatus == EvalStatus.valid)
-          .length;
+  final validDoses = series.evaluatedDoses
+      .where((d) => d.evalStatus == EvalStatus.valid)
+      .length;
   stdout
     ..writeln('$indent  Valid doses: $validDoses')
     ..writeln('$indent  Score: ${series.score}');

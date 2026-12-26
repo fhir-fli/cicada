@@ -16,7 +16,7 @@ import 'package:meta/meta.dart';
 /// `ORC.1`, or (with [name] null) the element the map row itself maps from.
 @immutable
 class V2Ref {
-  const V2Ref(this.name, this.path);
+  const new(this.name, this.path);
 
   /// Segment or data type name; null for the row's own element.
   final String? name;
@@ -29,18 +29,16 @@ class V2Ref {
       other is V2Ref &&
       other.name == name &&
       other.path.length == path.length &&
-      Iterable<int>.generate(
-        path.length,
-      ).every((i) => other.path[i] == path[i]);
+      Iterable<int>.generate(path.length)
+          .every((i) => other.path[i] == path[i]);
 
   @override
   int get hashCode => Object.hash(name, Object.hashAll(path));
 
   @override
-  String toString() =>
-      name == null
-          ? '(self)${path.isEmpty ? '' : '.${path.join('.')}'}'
-          : '$name${path.isEmpty ? '' : '-${path.join('.')}'}';
+  String toString() => name == null
+      ? '(self)${path.isEmpty ? '' : '.${path.join('.')}'}'
+      : '$name${path.isEmpty ? '' : '-${path.join('.')}'}';
 }
 
 /// What a condition reads from a message.
@@ -68,12 +66,12 @@ abstract interface class ConditionContext {
 /// - LST.COUNT: the number of valued repetitions.
 @immutable
 sealed class Condition {
-  const Condition();
+  const new();
   bool evaluate(ConditionContext c);
 }
 
 class And extends Condition {
-  const And(this.parts);
+  const new(this.parts);
   final List<Condition> parts;
   @override
   bool evaluate(ConditionContext c) => parts.every((p) => p.evaluate(c));
@@ -86,7 +84,7 @@ class And extends Condition {
 }
 
 class Or extends Condition {
-  const Or(this.parts);
+  const new(this.parts);
   final List<Condition> parts;
   @override
   bool evaluate(ConditionContext c) => parts.any((p) => p.evaluate(c));
@@ -99,7 +97,7 @@ class Or extends Condition {
 }
 
 class Not extends Condition {
-  const Not(this.inner);
+  const new(this.inner);
   final Condition inner;
   @override
   bool evaluate(ConditionContext c) => !inner.evaluate(c);
@@ -112,7 +110,7 @@ class Not extends Condition {
 }
 
 class Valued extends Condition {
-  const Valued(this.ref);
+  const new(this.ref);
   final V2Ref ref;
   @override
   bool evaluate(ConditionContext c) => c.repetitions(ref).any(_valued);
@@ -127,12 +125,12 @@ class Valued extends Condition {
 /// The right side of a comparison: a string constant or another element.
 @immutable
 sealed class Operand {
-  const Operand();
+  const new();
   String? text(ConditionContext c);
 }
 
 class Constant extends Operand {
-  const Constant(this.value);
+  const new(this.value);
   final String value;
   @override
   String text(ConditionContext c) => value;
@@ -145,7 +143,7 @@ class Constant extends Operand {
 }
 
 class RefOperand extends Operand {
-  const RefOperand(this.ref);
+  const new(this.ref);
   final V2Ref ref;
   @override
   String? text(ConditionContext c) => _first(c, ref);
@@ -158,7 +156,7 @@ class RefOperand extends Operand {
 }
 
 class Equals extends Condition {
-  const Equals(this.ref, this.right);
+  const new(this.ref, this.right);
   final V2Ref ref;
   final Operand right;
   @override
@@ -178,7 +176,7 @@ class Equals extends Condition {
 }
 
 class InList extends Condition {
-  const InList(this.ref, this.values);
+  const new(this.ref, this.values);
   final V2Ref ref;
   final List<String> values;
   @override
@@ -197,7 +195,7 @@ class InList extends Condition {
 }
 
 class InExternal extends Condition {
-  const InExternal(this.ref, this.url);
+  const new(this.ref, this.url);
   final V2Ref ref;
   final String url;
   @override
@@ -220,7 +218,7 @@ enum Relation { eq, ne, gt, ge, lt, le }
 enum Measure { count, length }
 
 class Compare extends Condition {
-  const Compare(this.measure, this.ref, this.relation, this.number);
+  const new(this.measure, this.ref, this.relation, this.number);
   final Measure measure;
   final V2Ref ref;
   final Relation relation;
@@ -302,7 +300,7 @@ const Map<String, String> dialectRules = {
 
 /// The result of parsing one condition cell.
 class ParsedCondition {
-  const ParsedCondition(this.condition, this.dialect);
+  const new(this.condition, this.dialect);
   final Condition condition;
 
   /// Names from [dialectRules] the cell needed.
@@ -310,7 +308,7 @@ class ParsedCondition {
 }
 
 class ConditionSyntaxError implements Exception {
-  const ConditionSyntaxError(this.text, this.message);
+  const new(this.text, this.message);
   final String text;
   final String message;
   @override
@@ -327,7 +325,7 @@ ParsedCondition parseCondition(String text) {
 enum _T { word, string, number, ref, lparen, rparen, comma, op, url, end }
 
 class _Tok {
-  const _Tok(this.kind, this.text, [this.ref]);
+  const new(this.kind, this.text, [this.ref]);
   final _T kind;
   final String text;
   final V2Ref? ref;
@@ -345,7 +343,7 @@ const _keywords = {
 };
 
 class _Parser {
-  _Parser(this.text) : _toks = _lex(text);
+  new(this.text) : _toks = _lex(text);
   final String text;
   final List<_Tok> _toks;
   int _i = 0;

@@ -28,14 +28,13 @@ const String profile =
     'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/cicada-immunization-recommendation';
 
 void main(List<String> args) {
-  final outPath =
-      args.isNotEmpty
-          ? args.first
-          : '../cicada_ig/input/resources/ImmunizationRecommendation-$exampleId.json';
+  final outPath = args.isNotEmpty
+      ? args.first
+      : '../cicada_ig/input/resources/ImmunizationRecommendation-$exampleId.json';
 
-  final line = File(
-    'test/conditionTestCases.ndjson',
-  ).readAsLinesSync().firstWhere((l) => l.contains('"$caseId"'));
+  final line = File('test/conditionTestCases.ndjson')
+      .readAsLinesSync()
+      .firstWhere((l) => l.contains('"$caseId"'));
   final decoded = jsonDecode(line) as Map<String, dynamic>;
   // Same normalisation the test suite applies: CDC rows omit
   // Immunization.status.
@@ -62,9 +61,8 @@ void main(List<String> args) {
     meta: FhirMeta(profile: [profile.toFhirCanonical]),
     patient: Reference(reference: 'Patient/2016-UC-0032'.toFhirString),
   );
-  final json = const JsonEncoder.withIndent(
-    '  ',
-  ).convert(_hyphenateReferences(out.toJson()));
+  final json = const JsonEncoder.withIndent('  ')
+      .convert(_hyphenateReferences(out.toJson()));
   File(outPath).writeAsStringSync('$json\n');
   stdout.writeln(
     'wrote ${out.recommendation.length} recommendations to $outPath',
@@ -160,10 +158,9 @@ void main(List<String> args) {
 Object? _hyphenateReferences(Object? node) => switch (node) {
   final Map<String, dynamic> m => {
     for (final e in m.entries)
-      e.key:
-          e.key == 'reference' && e.value is String
-              ? (e.value as String).replaceAll('_', '-')
-              : _hyphenateReferences(e.value),
+      e.key: e.key == 'reference' && e.value is String
+          ? (e.value as String).replaceAll('_', '-')
+          : _hyphenateReferences(e.value),
   },
   final List<dynamic> l => [for (final x in l) _hyphenateReferences(x)],
   _ => node,

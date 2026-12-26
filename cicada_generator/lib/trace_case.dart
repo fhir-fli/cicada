@@ -107,10 +107,9 @@ void main(List<String> args) {
     }
     // A group can carry a risk forecast and a standard one. Trace both.
     for (final f in fs) {
-      final kind =
-          fs.length == 1
-              ? ''
-              : (f.isRiskForecast ? '  [risk]' : '  [standard]');
+      final kind = fs.length == 1
+          ? ''
+          : (f.isRiskForecast ? '  [risk]' : '  [standard]');
       say('  $groupName$kind  status=${f.status}  dose#=${f.doseNumber}');
       say(
         '      earliest=${f.earliestDate}  recommended=${f.recommendedDate}  '

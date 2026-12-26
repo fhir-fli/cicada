@@ -1,16 +1,13 @@
 import 'package:cicada/cicada.dart';
 
 class LiveVirusConflicts {
-  LiveVirusConflicts({this.liveVirusConflict});
+  new({this.liveVirusConflict});
 
-  factory LiveVirusConflicts.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return LiveVirusConflicts(
-      liveVirusConflict:
-          (json['liveVirusConflict'] as List<dynamic>?)
-              ?.map(
-                (e) => LiveVirusConflict.fromJson(e as Map<String, dynamic>),
-              )
-              .toList(),
+      liveVirusConflict: (json['liveVirusConflict'] as List<dynamic>?)
+          ?.map((e) => LiveVirusConflict.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 
@@ -31,7 +28,7 @@ class LiveVirusConflicts {
 }
 
 class LiveVirusConflict {
-  LiveVirusConflict({
+  new({
     this.previous,
     this.current,
     this.conflictBeginInterval,
@@ -39,16 +36,14 @@ class LiveVirusConflict {
     this.conflictEndInterval,
   });
 
-  factory LiveVirusConflict.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return LiveVirusConflict(
-      previous:
-          json['previous'] == null
-              ? null
-              : Vaccine.fromJson(json['previous'] as Map<String, dynamic>),
-      current:
-          json['current'] == null
-              ? null
-              : Vaccine.fromJson(json['current'] as Map<String, dynamic>),
+      previous: json['previous'] == null
+          ? null
+          : Vaccine.fromJson(json['previous'] as Map<String, dynamic>),
+      current: json['current'] == null
+          ? null
+          : Vaccine.fromJson(json['current'] as Map<String, dynamic>),
       conflictBeginInterval: json['conflictBeginInterval'] as String?,
       minConflictEndInterval: json['minConflictEndInterval'] as String?,
       conflictEndInterval: json['conflictEndInterval'] as String?,

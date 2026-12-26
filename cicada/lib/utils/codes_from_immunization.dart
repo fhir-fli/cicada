@@ -49,11 +49,10 @@ String? mvxFromImmunization(
     final reference = manufacturer.reference?.valueString;
     Organization? organization;
     if (reference != null && reference.startsWith('#')) {
-      organization =
-          immunization.contained
-              ?.whereType<Organization>()
-              .where((o) => o.id?.valueString == reference.substring(1))
-              .firstOrNull;
+      organization = immunization.contained
+          ?.whereType<Organization>()
+          .where((o) => o.id?.valueString == reference.substring(1))
+          .firstOrNull;
     } else if (reference != null) {
       organization =
           organizations[reference] ?? organizations[reference.split('/').last];

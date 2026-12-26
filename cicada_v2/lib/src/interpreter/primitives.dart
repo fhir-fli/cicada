@@ -12,8 +12,8 @@ library;
 
 /// The result of a conversion: the value, or why there is none.
 class Converted {
-  const Converted(this.value, [this.note]);
-  const Converted.none(String why) : value = null, note = why;
+  const new(this.value, [this.note]);
+  const new none(String why) : value = null, note = why;
 
   /// A String, num or bool, or null.
   final Object? value;
@@ -78,8 +78,9 @@ Converted _date(String text) {
   final m = _dtm.firstMatch(text.trim());
   if (m == null) return Converted.none('"$text" is not a version 2 date');
   final parts = [m[1], m[2], m[3]].whereType<String>().toList();
-  final lost =
-      m[4] != null ? 'the time of "$text" is dropped (FHIR date)' : null;
+  final lost = m[4] != null
+      ? 'the time of "$text" is dropped (FHIR date)'
+      : null;
   return Converted(parts.join('-'), lost);
 }
 
@@ -113,9 +114,8 @@ Converted _instant(String text) {
 }
 
 Converted _time(String text) {
-  final t = RegExp(
-    r'^(\d{2})(\d{2})?(\d{2})?(\.\d{1,4})?([+-]\d{4})?$',
-  ).firstMatch(text.trim());
+  final t = RegExp(r'^(\d{2})(\d{2})?(\d{2})?(\.\d{1,4})?([+-]\d{4})?$')
+      .firstMatch(text.trim());
   if (t == null) return Converted.none('"$text" is not a version 2 time');
   return Converted(
     '${t[1]}:${t[2] ?? '00'}:${t[3] ?? '00'}${t[4] ?? ''}',
@@ -135,7 +135,6 @@ final RegExp _decimal = RegExp(
 /// [_instant] refuses a time without seconds instead.
 String _clock(RegExpMatch m) => '${m[4]}:${m[5]}:${m[6] ?? '00'}${m[7] ?? ''}';
 
-String _zone(String z) =>
-    z == '+0000' || z == '-0000'
-        ? 'Z'
-        : '${z.substring(0, 3)}:${z.substring(3)}';
+String _zone(String z) => z == '+0000' || z == '-0000'
+    ? 'Z'
+    : '${z.substring(0, 3)}:${z.substring(3)}';

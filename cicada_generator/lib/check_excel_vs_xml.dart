@@ -30,9 +30,8 @@ Future<void> main() async {
   final jsonDir = Directory('${versionDir.path}/JSON');
   final out = File(repoPath('cicada_generator/results/excel_vs_xml.tsv'))
     ..createSync(recursive: true);
-  final sink =
-      out.openWrite()
-        ..writeln('antigen\tstatus\tdifferences\tfirst_difference');
+  final sink = out.openWrite()
+    ..writeln('antigen\tstatus\tdifferences\tfirst_difference');
   final parser = AntigenSheetParser();
   var failures = 0;
 
@@ -73,8 +72,9 @@ Future<void> main() async {
       final fromXml = xmlModel.toJson();
       // The category sheet has no XML counterpart; report it, do not diff it.
       final categories =
-          (fromExcel.remove('vaccineRecommendationCategory') as List?)
-              ?.length ??
+          (fromExcel.remove(
+            'vaccineRecommendationCategory',
+          ) as List?)?.length ??
           0;
       diffs = jsonDiff(fromXml, fromExcel);
       status = diffs.isEmpty ? 'MATCH (categories=$categories)' : 'DIFFERS';

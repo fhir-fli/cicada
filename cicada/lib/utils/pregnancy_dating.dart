@@ -16,7 +16,7 @@ const String onsetOfPregnancyObservation = '170';
 /// ruling: observation 170 is gestational week 0 ("RSV decides it"), and the
 /// chart's dating sources give it.
 class PregnancyDating {
-  const PregnancyDating({
+  const new({
     this.tdapWeek0,
     this.rsvStartWeek0,
     this.rsvEndShiftDays = 0,
@@ -80,15 +80,14 @@ class PregnancyDating {
       targetDisease == 'RSV' ? rsvStartWeek0 : tdapWeek0;
 }
 
-typedef _Source =
-    ({
-      int tier,
-      VaxDate recorded,
-      VaxDate latest,
-      VaxDate earliest,
-      String label,
-      String code,
-    });
+typedef _Source = ({
+  int tier,
+  VaxDate recorded,
+  VaxDate latest,
+  VaxDate earliest,
+  String label,
+  String code,
+});
 
 const _loinc = {'http://loinc.org', 'urn:oid:2.16.840.1.113883.6.1'};
 const _snomed = {'http://snomed.info/sct', 'urn:oid:2.16.840.1.113883.6.96'};
@@ -226,8 +225,9 @@ PregnancyDating? pregnancyDating({
       final code = coding.code?.toString();
       if (code == null) continue;
       if (_loinc.contains(system)) {
-        final value =
-            o.valueX is FhirDateTime ? _date(o.valueX! as FhirDateTime) : null;
+        final value = o.valueX is FhirDateTime
+            ? _date(o.valueX! as FhirDateTime)
+            : null;
         if (_dueDateTier1.contains(code) && value != null) {
           addExact(
             1,
@@ -256,8 +256,9 @@ PregnancyDating? pregnancyDating({
           }
         }
       } else if (_snomed.contains(system) && code == _conceptionDate) {
-        final value =
-            o.valueX is FhirDateTime ? _date(o.valueX! as FhirDateTime) : null;
+        final value = o.valueX is FhirDateTime
+            ? _date(o.valueX! as FhirDateTime)
+            : null;
         // 1b: "Subtract 14 days when it comes from a chart."
         if (value != null) {
           addExact(5, recorded, value.change('-14 days'), 0, 'SNOMED CT $code');
@@ -270,12 +271,11 @@ PregnancyDating? pregnancyDating({
 
   // Days between two week 0 ranges, 0 when they overlap ("after allowing
   // for the Z3A range", 1e).
-  int gap(_Source a, _Source b) =>
-      a.earliest > b.latest
-          ? a.earliest.difference(b.latest).inDays
-          : b.earliest > a.latest
-          ? b.earliest.difference(a.latest).inDays
-          : 0;
+  int gap(_Source a, _Source b) => a.earliest > b.latest
+      ? a.earliest.difference(b.latest).inDays
+      : b.earliest > a.latest
+      ? b.earliest.difference(a.latest).inDays
+      : 0;
 
   // Two pregnancies or one with conflicting dates. OpenEvidence 2026-12-25
   // (oe_answers/engine-pregnancy-split-rsv-note-2026-12-25.md, Question 1)
@@ -315,10 +315,9 @@ PregnancyDating? pregnancyDating({
       // and week 0 + 14 days of the same pregnancy), so they take the
       // due-date rules: our reading; the ruling names only due dates.
       final observedThatDay = src.tier == 3 || src.tier == 4;
-      final samePregnancy =
-          observedThatDay
-              ? src.recorded >= conception
-              : src.recorded >= fourteenWeeks;
+      final samePregnancy = observedThatDay
+          ? src.recorded >= conception
+          : src.recorded >= fourteenWeeks;
       if (!samePregnancy) split.add(src);
     }
     final keptOlder = exact.where(
@@ -339,9 +338,8 @@ PregnancyDating? pregnancyDating({
     // 1d: "Exception: keep a due date set by earlier reliable ultrasound over
     // one from a later scan." Of several ultrasound due dates (LOINC 11781-2)
     // only the first recorded stays.
-    final scans =
-        top.where((s) => s.code == '11781-2').toList()
-          ..sort((a, b) => a.recorded.compareTo(b.recorded));
+    final scans = top.where((s) => s.code == '11781-2').toList()
+      ..sort((a, b) => a.recorded.compareTo(b.recorded));
     if (scans.length > 1) {
       top.removeWhere((s) => scans.skip(1).contains(s));
     }
@@ -382,21 +380,20 @@ PregnancyDating? pregnancyDating({
     // days (258 days) from week 0.
     _RsvState stateAt(VaxDate week0) =>
         assessmentDate < week0.change('224 days')
-            ? _RsvState.before
-            : assessmentDate > week0.change('258 days')
-            ? _RsvState.after
-            : _RsvState.inside;
+        ? _RsvState.before
+        : assessmentDate > week0.change('258 days')
+        ? _RsvState.after
+        : _RsvState.inside;
     Set<_RsvState> states(VaxDate from, VaxDate to) => {
       for (var w = from; w <= to; w = w.change('1 day')) stateAt(w),
     };
     // The top-ranked source's state, by the dates the forecast uses (1a):
     // open on its latest week 0, close on its earliest.
-    final topState =
-        assessmentDate < latest.change('224 days')
-            ? _RsvState.before
-            : assessmentDate > earliest.change('258 days')
-            ? _RsvState.after
-            : _RsvState.inside;
+    final topState = assessmentDate < latest.change('224 days')
+        ? _RsvState.before
+        : assessmentDate > earliest.change('258 days')
+        ? _RsvState.after
+        : _RsvState.inside;
     final odd = exact.where(
       (src) => !states(src.earliest, src.latest).contains(topState),
     );
@@ -411,19 +408,20 @@ PregnancyDating? pregnancyDating({
           odd.where((x) => x.label != chosen.label).firstOrNull ?? odd.first;
       // Two sources with the same code are told apart by their dates.
       final same = other.label == chosen.label;
-      final topLabel =
-          same ? '${chosen.label} of ${chosen.recorded}' : chosen.label;
-      final otherLabel =
-          same ? '${other.label} of ${other.recorded}' : other.label;
+      final topLabel = same
+          ? '${chosen.label} of ${chosen.recorded}'
+          : chosen.label;
+      final otherLabel = same
+          ? '${other.label} of ${other.recorded}'
+          : other.label;
       final otherStates = states(other.earliest, other.latest);
       // One state reads as OpenEvidence worded it ("suggests under 32
       // weeks"); a range spanning two states reads as its gestational ages
       // today.
-      final suggests =
-          otherStates.length == 1
-              ? otherStates.single.suggests
-              : '${_age(assessmentDate, other.latest)} to '
-                  '${_age(assessmentDate, other.earliest)}';
+      final suggests = otherStates.length == 1
+          ? otherStates.single.suggests
+          : '${_age(assessmentDate, other.latest)} to '
+                '${_age(assessmentDate, other.earliest)}';
       // "At the closing edge: mark it for same-day confirmation, since
       // waiting can forfeit the dose. Infant antibody is the fallback." The
       // edge is reached when one source puts today inside the window and
@@ -438,7 +436,7 @@ PregnancyDating? pregnancyDating({
           'RSV ${topState.byTop} by $topLabel; $otherLabel suggests '
           '$suggests. Confirm gestational age before giving.'
           '${closing ? ' Confirm today: waiting can forfeit the dose; infant '
-                  'RSV antibody is the fallback.' : ''}';
+                    'RSV antibody is the fallback.' : ''}';
       // "if dating cannot be confirmed, offer the dates on which all sources
       // agree": open on the latest week 0 of any source, close on the
       // earliest. None agree, or the agreed days are past: "show neither
@@ -521,7 +519,7 @@ enum _RsvState {
   inside('due', '32 weeks 0 days to 36 weeks 6 days'),
   after('window closed', '37 weeks or more');
 
-  const _RsvState(this.byTop, this.suggests);
+  new(this.byTop, this.suggests);
 
   /// How the top-ranked source's state reads: "RSV due by ...".
   final String byTop;

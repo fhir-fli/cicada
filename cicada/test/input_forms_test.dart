@@ -271,8 +271,7 @@ void main() {
               'code': {
                 'coding': [
                   {
-                    'system':
-                        'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes',
+                    'system': 'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes',
                     'code': '171',
                   },
                 ],

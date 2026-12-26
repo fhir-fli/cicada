@@ -1,15 +1,13 @@
 class VaccineGroupContraindications {
-  VaccineGroupContraindications({this.contraindication});
+  new({this.contraindication});
 
-  factory VaccineGroupContraindications.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return VaccineGroupContraindications(
-      contraindication:
-          (json['contraindication'] as List<dynamic>?)
-              ?.map(
-                (e) =>
-                    GroupContraindication.fromJson(e as Map<String, dynamic>),
-              )
-              .toList(),
+      contraindication: (json['contraindication'] as List<dynamic>?)
+          ?.map(
+            (e) => GroupContraindication.fromJson(e as Map<String, dynamic>),
+          )
+          .toList(),
     );
   }
 
@@ -33,16 +31,15 @@ class VaccineGroupContraindications {
     if (contraindication == null) {
       return null;
     } else {
-      final codes =
-          contraindication!.map((e) => e.codeAsInt ?? -1).toList()
-            ..removeWhere((element) => element == -1);
+      final codes = contraindication!.map((e) => e.codeAsInt ?? -1).toList()
+        ..removeWhere((element) => element == -1);
       return codes;
     }
   }
 }
 
 class GroupContraindication {
-  GroupContraindication({
+  new({
     this.observationCode,
     this.observationTitle,
     this.contraindicationText,
@@ -51,7 +48,7 @@ class GroupContraindication {
     this.endAge,
   });
 
-  factory GroupContraindication.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return GroupContraindication(
       observationCode: json['observationCode'] as String?,
       observationTitle: json['observationTitle'] as String?,

@@ -14,7 +14,7 @@
 /// these (system, code) results. Empty means the code alone is enough.
 class ObservationMapTarget {
   /// A target with no result condition.
-  const ObservationMapTarget(
+  const new(
     this.observationCode,
     this.equivalence, {
     this.resultAnyOf = const <(String, String)>{},

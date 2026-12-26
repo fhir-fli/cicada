@@ -1,7 +1,7 @@
 class ObservationCode {
-  ObservationCode({this.text, this.code});
+  new({this.text, this.code});
 
-  factory ObservationCode.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return ObservationCode(
       text: json['text'] as String?,
       code: json['code'] as String?,

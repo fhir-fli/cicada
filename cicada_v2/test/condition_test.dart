@@ -8,7 +8,7 @@ import 'package:test/test.dart';
 /// repetition is written in version 2 encoding: '^' between components, '&'
 /// between subcomponents.
 class _Ctx implements ConditionContext {
-  _Ctx(this.values, {this.external = const {}});
+  new(this.values, {this.external = const {}});
   final Map<String, List<String>> values;
   final Map<String, Set<String>> external;
   @override
@@ -471,10 +471,9 @@ void main() {
 
     test('each twin agrees, or is a recorded disagreement', () {
       for (final (map, id, c) in rows) {
-        final segment =
-            id!.contains('.') && id.startsWith('VXU')
-                ? id.split('.').last
-                : id.split('-').first;
+        final segment = id!.contains('.') && id.startsWith('VXU')
+            ? id.split('.').last
+            : id.split('-').first;
         final fp = readFhirPath(c.fhirPath!, segment);
         final antlr = parseMapCondition(c.antlr!).condition;
         if (fhirPathDisagreements[c.fhirPath] == c.antlr) {

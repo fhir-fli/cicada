@@ -1,5 +1,5 @@
 class Vaccine {
-  Vaccine({
+  new({
     this.vaccineType,
     this.cvx,
     this.beginAge,
@@ -10,7 +10,7 @@ class Vaccine {
     this.forecastVaccineType,
   });
 
-  factory Vaccine.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return Vaccine(
       vaccineType: json['vaccineType'] as String?,
       cvx: json['cvx'] as String?,

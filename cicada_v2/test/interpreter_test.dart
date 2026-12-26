@@ -134,11 +134,9 @@ void main() {
       expect(p['gender'], 'male');
       expect(p['name'][0]['family'], 'Patient');
       // PID-10 1002-5 HL70005: the CDC race code under CDCREC's OID.
-      final race =
-          (p['extension'] as List).firstWhere(
-                (e) => (e as Map)['url'].toString().endsWith('us-core-race'),
-              )
-              as Map;
+      final race = (p['extension'] as List).firstWhere(
+        (e) => (e as Map)['url'].toString().endsWith('us-core-race'),
+      ) as Map;
       expect(
         race['extension'][0]['valueCoding']['system'],
         'urn:oid:2.16.840.1.113883.6.238',
@@ -210,12 +208,9 @@ void main() {
         _vxu(pid: 'PID|1||1^^^X^MR||Doe^Jane|Smith^Ann^L^Jr^Dr|20200101|F'),
       );
       final p = _all(r, 'Patient').single;
-      final maiden =
-          (p['extension'] as List).firstWhere(
-                (e) =>
-                    (e as Map)['url'].toString().endsWith('mothersMaidenName'),
-              )
-              as Map;
+      final maiden = (p['extension'] as List).firstWhere(
+        (e) => (e as Map)['url'].toString().endsWith('mothersMaidenName'),
+      ) as Map;
       expect(maiden['valueString'], 'Dr Ann L Smith Jr');
     });
 
@@ -430,12 +425,11 @@ void main() {
       final r = _convert(_vxu(extra: 'PV1|1|I|W^1^A^Fac^^^Bld^3'));
       String urlOf(String v) =>
           ((r.bundle['entry']! as List).singleWhere(
-                    (e) =>
-                        ((e as Map)['resource']['identifier'] as List?)
-                            ?.first['value'] ==
-                        v,
-                  )
-                  as Map)['fullUrl']
+                (e) =>
+                    ((e as Map)['resource']['identifier'] as List?)
+                        ?.first['value'] ==
+                    v,
+              ) as Map)['fullUrl']
               as String;
       expect(_byId(r, urlOf('Bld'))['partOf'], {'reference': urlOf('Fac')});
     });

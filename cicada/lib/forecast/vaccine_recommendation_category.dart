@@ -5,11 +5,7 @@ import 'package:cicada/cicada.dart';
 /// 4.65, 2026): Routine, High-Risk, or SCDM (shared clinical decision
 /// making), with CDC's material for it.
 class VaccineRecommendationCategoryResult {
-  VaccineRecommendationCategoryResult({
-    required this.category,
-    required this.material,
-    required this.row,
-  });
+  new({required this.category, required this.material, required this.row});
 
   /// "Routine", "High-Risk" or "SCDM", as CDC writes it.
   final String category;
@@ -55,17 +51,15 @@ VaccineRecommendationCategoryResult? determineVaccineRecommendationCategory({
   required List<Indication> seriesIndications,
 }) {
   if (status != SeriesStatus.notComplete) return null;
-  final rows =
-      (antigen.vaccineRecommendationCategory ?? const [])
-          .where((r) => r.seriesName == seriesName)
-          .toList();
+  final rows = (antigen.vaccineRecommendationCategory ?? const [])
+      .where((r) => r.seriesName == seriesName)
+      .toList();
   if (rows.isEmpty) return null;
 
-  final seriesIndicationCodes =
-      seriesIndications
-          .map((i) => i.observationCode?.code)
-          .whereType<String>()
-          .toSet();
+  final seriesIndicationCodes = seriesIndications
+      .map((i) => i.observationCode?.code)
+      .whereType<String>()
+      .toSet();
   final patientSeriesIndications = patientObservationCodes.intersection(
     seriesIndicationCodes,
   );
@@ -81,12 +75,11 @@ VaccineRecommendationCategoryResult? determineVaccineRecommendationCategory({
     // Forecast Target Dose: a number, "2; 3; 4", or "Any".
     final dose = _na(row.forecastTargetDose);
     if (dose != null && dose.toLowerCase() != 'any') {
-      final numbers =
-          dose
-              .split(';')
-              .map((s) => int.tryParse(s.trim()))
-              .whereType<int>()
-              .toSet();
+      final numbers = dose
+          .split(';')
+          .map((s) => int.tryParse(s.trim()))
+          .whereType<int>()
+          .toSet();
       if (!numbers.contains(forecastTargetDoseNumber)) continue;
     }
 
@@ -116,20 +109,19 @@ VaccineRecommendationCategoryResult? determineVaccineRecommendationCategory({
   }
   return VaccineRecommendationCategoryResult(
     category: chosen.category ?? '',
-    material:
-        (_na(chosen.additionalMaterial) ?? '')
-            .split(';')
-            .map((s) => s.trim())
-            .where((s) => s.isNotEmpty)
-            .toList(),
+    material: (_na(chosen.additionalMaterial) ?? '')
+        .split(';')
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .toList(),
     row: chosen,
   );
 }
 
 String? _na(String? v) =>
     v == null || v.trim().isEmpty || v.trim().toLowerCase() == 'n/a'
-        ? null
-        : v.trim();
+    ? null
+    : v.trim();
 
 /// The observation codes in "Diabetes (014); HIV Infection (186)".
 Set<String> _codes(String? list) {

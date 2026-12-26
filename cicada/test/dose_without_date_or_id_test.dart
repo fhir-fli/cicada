@@ -54,7 +54,7 @@ void main() {
 
   Map<String, dynamic> dose({String? id, Map<String, dynamic>? occurrence}) => {
     'resourceType': 'Immunization',
-    if (id != null) 'id': id,
+    'id': ?id,
     'status': 'completed',
     'vaccineCode': {
       'coding': [

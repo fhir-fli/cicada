@@ -32,9 +32,8 @@ Future<void> main(List<String> args) async {
     maps[j['id'] as String] = j;
   }
 
-  final out =
-      File('review/conceptmap_check.tsv').openWrite()
-        ..writeln('map\tConceptMap\tours\ttheirs\tonly ours\tonly theirs');
+  final out = File('review/conceptmap_check.tsv').openWrite()
+    ..writeln('map\tConceptMap\tours\ttheirs\tonly ours\tonly theirs');
   var same = 0;
   var differ = 0;
   var missing = 0;
@@ -133,10 +132,9 @@ Future<void> main(List<String> args) async {
       final hits = maps.keys.where((k) => k.startsWith(prefix)).toList();
       if (hits.length == 1) via = 'ConceptMap/${hits.single}';
     }
-    final cm =
-        via == null || via == 'unspecified_mapping'
-            ? null
-            : maps[via.replaceFirst('ConceptMap/', '')];
+    final cm = via == null || via == 'unspecified_mapping'
+        ? null
+        : maps[via.replaceFirst('ConceptMap/', '')];
     if (cm == null && ours.isEmpty) {
       same++;
       out.writeln('${m.name}\t$via\t0\t0\t\t');
@@ -190,11 +188,10 @@ List<String>? _theirs(Map<String, dynamic>? cm) {
       for (final t in (el['target'] as List)) {
         final tg = t as Map<String, dynamic>;
         if (tg['code'] == null) continue;
-        String dep(String p) =>
-            [
-              for (final d in (tg['dependsOn'] as List? ?? const []))
-                if ((d as Map)['property'] == p) d['value'] as String,
-            ].join();
+        String dep(String p) => [
+          for (final d in (tg['dependsOn'] as List? ?? const []))
+            if ((d as Map)['property'] == p) d['value'] as String,
+        ].join();
         String? info(String url) {
           for (final x in (tg['extension'] as List? ?? const [])) {
             for (final y in ((x as Map)['extension'] as List? ?? const [])) {

@@ -7,7 +7,7 @@ export 'vaccine_groups.dart';
 export 'vax_observations.dart';
 
 class ScheduleSupportingData {
-  ScheduleSupportingData({
+  new({
     this.liveVirusConflicts,
     this.vaccineGroups,
     this.vaccineGroupToAntigenMap,
@@ -15,38 +15,33 @@ class ScheduleSupportingData {
     this.observations,
   });
 
-  factory ScheduleSupportingData.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return ScheduleSupportingData(
-      liveVirusConflicts:
-          json['liveVirusConflicts'] == null
-              ? null
-              : LiveVirusConflicts.fromJson(
-                json['liveVirusConflicts'] as Map<String, dynamic>,
-              ),
-      vaccineGroups:
-          json['vaccineGroups'] == null
-              ? null
-              : VaccineGroups.fromJson(
-                json['vaccineGroups'] as Map<String, dynamic>,
-              ),
-      vaccineGroupToAntigenMap:
-          json['vaccineGroupToAntigenMap'] == null
-              ? null
-              : VaccineGroupToAntigenMap.fromJson(
-                json['vaccineGroupToAntigenMap'] as Map<String, dynamic>,
-              ),
-      cvxToAntigenMap:
-          json['cvxToAntigenMap'] == null
-              ? null
-              : CvxToAntigenMap.fromJson(
-                json['cvxToAntigenMap'] as Map<String, dynamic>,
-              ),
-      observations:
-          json['observations'] == null
-              ? null
-              : VaxObservations.fromJson(
-                json['observations'] as Map<String, dynamic>,
-              ),
+      liveVirusConflicts: json['liveVirusConflicts'] == null
+          ? null
+          : LiveVirusConflicts.fromJson(
+              json['liveVirusConflicts'] as Map<String, dynamic>,
+            ),
+      vaccineGroups: json['vaccineGroups'] == null
+          ? null
+          : VaccineGroups.fromJson(
+              json['vaccineGroups'] as Map<String, dynamic>,
+            ),
+      vaccineGroupToAntigenMap: json['vaccineGroupToAntigenMap'] == null
+          ? null
+          : VaccineGroupToAntigenMap.fromJson(
+              json['vaccineGroupToAntigenMap'] as Map<String, dynamic>,
+            ),
+      cvxToAntigenMap: json['cvxToAntigenMap'] == null
+          ? null
+          : CvxToAntigenMap.fromJson(
+              json['cvxToAntigenMap'] as Map<String, dynamic>,
+            ),
+      observations: json['observations'] == null
+          ? null
+          : VaxObservations.fromJson(
+              json['observations'] as Map<String, dynamic>,
+            ),
     );
   }
 

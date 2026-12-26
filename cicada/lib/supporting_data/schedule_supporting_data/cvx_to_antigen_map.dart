@@ -1,12 +1,11 @@
 class CvxToAntigenMap {
-  CvxToAntigenMap({this.cvxMap});
+  new({this.cvxMap});
 
-  factory CvxToAntigenMap.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return CvxToAntigenMap(
-      cvxMap:
-          (json['cvxMap'] as List<dynamic>?)
-              ?.map((e) => CvxMap.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      cvxMap: (json['cvxMap'] as List<dynamic>?)
+          ?.map((e) => CvxMap.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 
@@ -24,16 +23,15 @@ class CvxToAntigenMap {
 }
 
 class CvxMap {
-  CvxMap({this.cvx, this.shortDescription, this.association});
+  new({this.cvx, this.shortDescription, this.association});
 
-  factory CvxMap.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return CvxMap(
       cvx: json['cvx'] as String?,
       shortDescription: json['shortDescription'] as String?,
-      association:
-          (json['association'] as List<dynamic>?)
-              ?.map((e) => Association.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      association: (json['association'] as List<dynamic>?)
+          ?.map((e) => Association.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 
@@ -64,9 +62,9 @@ class CvxMap {
 }
 
 class Association {
-  Association({this.antigen, this.associationBeginAge, this.associationEndAge});
+  new({this.antigen, this.associationBeginAge, this.associationEndAge});
 
-  factory Association.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return Association(
       antigen: json['antigen'] as String?,
       associationBeginAge: json['associationBeginAge'] as String?,

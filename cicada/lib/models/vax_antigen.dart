@@ -1,7 +1,7 @@
 import 'package:cicada/cicada.dart';
 
 class VaxAntigen {
-  VaxAntigen._({
+  new _({
     required this.targetDisease,
     required this.vaccineGroupName,
     required this.groups,
@@ -12,7 +12,7 @@ class VaxAntigen {
     required this.assessmentDate,
   });
 
-  factory VaxAntigen.fromSeries({
+  factory fromSeries({
     required List<Series> series,
     required List<GroupContraindication> groupContraindications,
     required List<VaccineContraindication> vaccineContraindications,
@@ -108,10 +108,9 @@ class VaxAntigen {
     /// We check to see if the patient has any listed conditions that could
     /// make them immune
     final index = ag?.immunity?.clinicalHistory?.indexWhere((element) {
-      final code =
-          element.guidelineCode == null
-              ? null
-              : int.tryParse(element.guidelineCode!);
+      final code = element.guidelineCode == null
+          ? null
+          : int.tryParse(element.guidelineCode!);
       if (code == null) {
         return false;
       } else {
@@ -129,9 +128,9 @@ class VaxAntigen {
           (immunityBirthdate == null
               ? VaxDate.min()
               : VaxDate.fromNullableString(
-                ag!.immunity!.dateOfBirth!.immunityBirthDate,
-                true,
-              ))) {
+                  ag!.immunity!.dateOfBirth!.immunityBirthDate,
+                  true,
+                ))) {
         /// If it does, then we have to check and see if they have
         /// any exclusion criteria
         /// A Pregnant (007) exclusion holds only while the pregnancy lasts on
@@ -139,10 +138,9 @@ class VaxAntigen {
         final index = ag?.immunity?.dateOfBirth?.exclusion?.indexWhere((
           element,
         ) {
-          final code =
-              element.exclusionCode == null
-                  ? null
-                  : int.tryParse(element.exclusionCode!);
+          final code = element.exclusionCode == null
+              ? null
+              : int.tryParse(element.exclusionCode!);
           if (code == null) {
             return false;
           } else if (element.exclusionCode == pregnantObservation) {

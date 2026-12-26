@@ -37,6 +37,12 @@ for f in FILES:
             r'(\w+)\s*\([^;]*$', l)
         if m and not re.search(r'[{=]\s*$|,\s*$|\(\s*$', l):
             m = None
+        # Constructors in Dart 3.13's syntax (`new _(`, `const new(`,
+        # `factory fromSeries(`) decide nothing, as `VaxAntigen._(` did; the
+        # old spelling was skipped by name (or, for a named factory, never
+        # matched), so these are skipped too.
+        if m and re.match(r'^ {0,2}(?:const +)?(?:new\b|factory\b)', l):
+            m = None
         if m and m.group(1) not in ('if','for','while','switch','catch','return','print','assert'):
             funcs.append((i, m.group(1)))
     classes = set(re.findall(r'^class (\w+)', '\n'.join(lines), re.M))

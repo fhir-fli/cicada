@@ -9,7 +9,7 @@ library;
 
 /// The three condition columns every map kind carries ("Condition (IF True)").
 class MapCondition {
-  const MapCondition({this.antlr, this.fhirPath, this.narrative});
+  const new({this.antlr, this.fhirPath, this.narrative});
 
   /// Computable ANTLR column.
   final String? antlr;
@@ -25,7 +25,7 @@ class MapCondition {
 
 /// One row of a message map (`HL7 Message - FHIR R4: <structure>`).
 class MessageMapRow {
-  const MessageMapRow({
+  const new({
     required this.sortOrder,
     required this.identifier,
     this.syntax,
@@ -60,7 +60,7 @@ class MessageMapRow {
 
 /// One row of a segment or data type map.
 class FieldMapRow {
-  const FieldMapRow({
+  const new({
     required this.sortOrder,
     this.identifier,
     this.name,
@@ -111,7 +111,7 @@ class FieldMapRow {
 
 /// One row of a code system (vocabulary) map.
 class VocabMapRow {
-  const VocabMapRow({
+  const new({
     this.v2Code,
     this.v2Text,
     this.v2System,
@@ -133,11 +133,7 @@ class VocabMapRow {
 }
 
 class MessageMap {
-  const MessageMap({
-    required this.name,
-    required this.sourceFile,
-    required this.rows,
-  });
+  const new({required this.name, required this.sourceFile, required this.rows});
 
   /// Message structure, for example `VXU_V04`.
   final String name;
@@ -146,11 +142,7 @@ class MessageMap {
 }
 
 class FieldMap {
-  const FieldMap({
-    required this.name,
-    required this.sourceFile,
-    required this.rows,
-  });
+  const new({required this.name, required this.sourceFile, required this.rows});
 
   /// For example `PID[Patient]` or `CX[Identifier]`.
   final String name;
@@ -159,11 +151,7 @@ class FieldMap {
 }
 
 class VocabMap {
-  const VocabMap({
-    required this.name,
-    required this.sourceFile,
-    required this.rows,
-  });
+  const new({required this.name, required this.sourceFile, required this.rows});
 
   /// For example `AdministrativeSex`.
   final String name;

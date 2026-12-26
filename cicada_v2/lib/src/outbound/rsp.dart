@@ -17,7 +17,7 @@ enum QueryStatus {
   /// "Application reject".
   ar('AR');
 
-  const QueryStatus(this.code);
+  new(this.code);
   final String code;
 }
 
@@ -72,7 +72,7 @@ String buildRspZ33(
 /// [immunizationId] is the id the converter gave the dose's Immunization; the
 /// forecaster's evaluations point at it (`Immunization/<id>`).
 class HistoryDose {
-  const HistoryDose({
+  const new({
     required this.immunizationId,
     required this.orc,
     required this.rxa,
@@ -166,10 +166,9 @@ String buildRspZ42(
       usedIssues.addAll(issues.where((i) => _expressions(i).contains(ref)));
       continue;
     }
-    final evals =
-        evaluations
-            .where((e) => e.immunizationEvent.reference?.valueString == ref)
-            .toList();
+    final evals = evaluations
+        .where((e) => e.immunizationEvent.reference?.valueString == ref)
+        .toList();
     final notes = issues.where((i) => _expressions(i).contains(ref)).toList();
     usedIssues.addAll(notes);
     if (evals.isEmpty && notes.isEmpty) continue;
@@ -233,19 +232,18 @@ String buildRspZ42(
         for (final s in rec.supportingPatientInformation ?? const <Reference>[])
           if (s.reference?.valueString != null) s.reference!.valueString!,
       };
-      final notes =
-          issues
-              .where(
-                (i) =>
-                    (_noteGroups[_issueCode(i)] ?? const {}).contains(group) ||
-                    // "Put 'verify this allergy record' in every
-                    // recommendation set the allergy affects" (OpenEvidence
-                    // 2026-12-25, 7): the engine lists the record on each
-                    // recommendation it would contraindicate.
-                    (_issueCode(i) == 'allergy-to-verify' &&
-                        _allergyBearsOn(i, group, supporting)),
-              )
-              .toList();
+      final notes = issues
+          .where(
+            (i) =>
+                (_noteGroups[_issueCode(i)] ?? const {}).contains(group) ||
+                // "Put 'verify this allergy record' in every
+                // recommendation set the allergy affects" (OpenEvidence
+                // 2026-12-25, 7): the engine lists the record on each
+                // recommendation it would contraindicate.
+                (_issueCode(i) == 'allergy-to-verify' &&
+                    _allergyBearsOn(i, group, supporting)),
+          )
+          .toList();
       usedIssues.addAll(notes);
       _writeRecommendation(out, rec, notes);
     }
@@ -265,8 +263,10 @@ String buildRspZ42(
     // a message with an error is answered with an ACK, AR or AE, instead.
     throw ArgumentError('Z42 is MSA AA; an error ERR needs an ACK instead.');
   }
-  final rest =
-      issues.where((i) => !usedIssues.contains(i)).map(_issueText).toList();
+  final rest = issues
+      .where((i) => !usedIssues.contains(i))
+      .map(_issueText)
+      .toList();
   final err = switch ((warning, rest.isEmpty)) {
     (null, true) => null,
     (null, false) => V2Error(
@@ -388,15 +388,13 @@ bool _allergyBearsOn(
   Set<String> supporting,
 ) {
   if (!_expressions(i).any(supporting.contains)) return false;
-  final observation =
-      i.details?.coding
-          ?.where(
-            (c) =>
-                c.system?.valueString?.endsWith('/cdsi-observation-codes') ??
-                false,
-          )
-          .map((c) => c.code?.valueString)
-          .firstOrNull;
+  final observation = i.details?.coding
+      ?.where(
+        (c) =>
+            c.system?.valueString?.endsWith('/cdsi-observation-codes') ?? false,
+      )
+      .map((c) => c.code?.valueString)
+      .firstOrNull;
   if (observation == null) return true;
   for (final antigen in _groupAntigens[group] ?? const <String>[]) {
     final ci = antigenSupportingDataMap[antigen]?.contraindications;
@@ -660,13 +658,12 @@ void _writeRecommendation(
   }
   for (final r in rec.forecastReason ?? const <CodeableConcept>[]) {
     final codings = r.coding ?? const <Coding>[];
-    final c =
-        codings.isEmpty
-            ? null
-            : codings.firstWhere(
-              (x) => x.system?.valueString?.contains('fhirfli.dev') ?? false,
-              orElse: () => codings.first,
-            );
+    final c = codings.isEmpty
+        ? null
+        : codings.firstWhere(
+            (x) => x.system?.valueString?.contains('fhirfli.dev') ?? false,
+            orElse: () => codings.first,
+          );
     out.ce('30982-3', 'Reason applied by forecast logic', [
       c?.code?.valueString,
       c?.display?.valueString ?? r.text?.valueString,
@@ -724,7 +721,7 @@ final Map<String, Series> _seriesByName = {
 
 /// OBX numbering: OBX-1 through the message, OBX-4 per order group.
 class _ObxWriter {
-  _ObxWriter(this.assessed);
+  new(this.assessed);
 
   final String assessed;
   final List<String> _pending = [];

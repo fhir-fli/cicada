@@ -1,7 +1,7 @@
 import 'package:cicada/cicada.dart';
 
 class Series {
-  Series({
+  new({
     this.seriesName,
     this.targetDisease,
     this.vaccineGroup,
@@ -14,44 +14,35 @@ class Series {
     this.seriesDose,
   });
 
-  factory Series.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return Series(
       seriesName: json['seriesName'] as String?,
       targetDisease: json['targetDisease'] as String?,
       vaccineGroup: json['vaccineGroup'] as String?,
-      seriesAdminGuidance:
-          (json['seriesAdminGuidance'] as List<dynamic>?)
-              ?.map((e) => e as String)
-              .toList(),
-      seriesType:
-          json['seriesType'] == null
-              ? null
-              : SeriesType.fromJson(json['seriesType'] as String),
-      equivalentSeriesGroups:
-          json['equivalentSeriesGroups'] == null
-              ? null
-              : EquivalentSeriesGroups.fromJson(
-                json['equivalentSeriesGroups'] as String,
-              ),
-      requiredGender:
-          (json['requiredGender'] as List<dynamic>?)
-              ?.map((e) => Gender.fromJson(e as String))
-              .whereType<Gender>()
-              .toList(),
-      selectSeries:
-          json['selectSeries'] == null
-              ? null
-              : SelectSeries.fromJson(
-                json['selectSeries'] as Map<String, dynamic>,
-              ),
-      indication:
-          (json['indication'] as List<dynamic>?)
-              ?.map((e) => Indication.fromJson(e as Map<String, dynamic>))
-              .toList(),
-      seriesDose:
-          (json['seriesDose'] as List<dynamic>?)
-              ?.map((e) => SeriesDose.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      seriesAdminGuidance: (json['seriesAdminGuidance'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      seriesType: json['seriesType'] == null
+          ? null
+          : SeriesType.fromJson(json['seriesType'] as String),
+      equivalentSeriesGroups: json['equivalentSeriesGroups'] == null
+          ? null
+          : EquivalentSeriesGroups.fromJson(
+              json['equivalentSeriesGroups'] as String,
+            ),
+      requiredGender: (json['requiredGender'] as List<dynamic>?)
+          ?.map((e) => Gender.fromJson(e as String))
+          .whereType<Gender>()
+          .toList(),
+      selectSeries: json['selectSeries'] == null
+          ? null
+          : SelectSeries.fromJson(json['selectSeries'] as Map<String, dynamic>),
+      indication: (json['indication'] as List<dynamic>?)
+          ?.map((e) => Indication.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      seriesDose: (json['seriesDose'] as List<dynamic>?)
+          ?.map((e) => SeriesDose.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 
@@ -113,8 +104,7 @@ class Series {
     );
   }
 
-  VaxDate maxAgeDate(VaxDate date) =>
-      seriesDose?.isNotEmpty == true
-          ? seriesDose!.last.maxAgeDate(date)
-          : VaxDate.max();
+  VaxDate maxAgeDate(VaxDate date) => seriesDose?.isNotEmpty == true
+      ? seriesDose!.last.maxAgeDate(date)
+      : VaxDate.max();
 }

@@ -4110,8 +4110,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/pertussis/hcp/vaccine-recommendations/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/pertussis/hcp/vaccine-recommendations/index.html',
     },
     {
       'worksheetName': 'Start at 12 months',
@@ -4122,8 +4121,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/pertussis/hcp/vaccine-recommendations/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/pertussis/hcp/vaccine-recommendations/index.html',
     },
     {
       'worksheetName': 'Risk 1-dose',
@@ -4134,8 +4132,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pertussis/hcp/vaccine-recommendations/vaccinating-pregnant-patients.html',
+      'additionalMaterial': 'https://www.cdc.gov/pertussis/hcp/vaccine-recommendations/vaccinating-pregnant-patients.html',
     },
   ],
 });

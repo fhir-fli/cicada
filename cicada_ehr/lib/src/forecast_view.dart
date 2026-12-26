@@ -9,7 +9,7 @@ typedef ForecastRow = ({String label, String value});
 /// Everything the display page shows for one vaccine group forecast. Nothing
 /// is folded away: a chart tab is read, never clicked.
 class ForecastCard {
-  const ForecastCard({
+  const new({
     required this.title,
     required this.subtitles,
     required this.category,
@@ -35,7 +35,7 @@ class ForecastCard {
 
 /// A heading and its cards.
 class ForecastSection {
-  const ForecastSection({required this.title, required this.cards});
+  const new({required this.title, required this.cards});
 
   final String title;
   final List<ForecastCard> cards;
@@ -43,7 +43,7 @@ class ForecastSection {
 
 /// One evaluated dose.
 class DoseEvaluationRow {
-  const DoseEvaluationRow({
+  const new({
     required this.date,
     required this.cvx,
     required this.status,
@@ -58,7 +58,7 @@ class DoseEvaluationRow {
 
 /// The evaluated doses of one antigen's best series.
 class DoseEvaluationGroup {
-  const DoseEvaluationGroup({required this.title, required this.rows});
+  const new({required this.title, required this.rows});
 
   /// `<vaccine group> — <target disease>`.
   final String title;
@@ -68,7 +68,7 @@ class DoseEvaluationGroup {
 /// The whole display, built from the engine's result and the chart's
 /// Patient. Holds text only; the page and the tests both read it.
 class ForecastView {
-  const ForecastView({
+  const new({
     required this.banner,
     required this.summary,
     required this.sections,
@@ -77,7 +77,7 @@ class ForecastView {
 
   /// Build the view of [result] for [patient], as of the engine's
   /// assessment date.
-  factory ForecastView.of(ForecastResult result, Patient patient) {
+  factory of(ForecastResult result, Patient patient) {
     final assessmentDate = result.patient.assessmentDate;
     final categorized = <(VaccineGroupForecast, ForecastCategory)>[
       // A vaccine group can carry a standard forecast and a risk one (CDSi

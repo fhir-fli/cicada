@@ -56,12 +56,11 @@ Map<String, Map<String, List<ObservationMapTarget>>> get _activeMap =>
 
 /// A CDSi observation a record asserted, with the record's verdict on it
 /// (see [AllergyAssertion]); only allergy observations can be other than met.
-typedef ObservationVerdict =
-    ({
-      VaxObservation observation,
-      AllergyAssertion assertion,
-      VerifyReason? reason,
-    });
+typedef ObservationVerdict = ({
+  VaxObservation observation,
+  AllergyAssertion assertion,
+  VerifyReason? reason,
+});
 
 /// Whether [concept] carries a CDSi observation code directly. A direct code
 /// asserts its observation as stated: the allergy severity rules apply to
@@ -88,10 +87,10 @@ List<ObservationVerdict> conditionObservationVerdicts(
       if (direct
               ? (assertion: AllergyAssertion.met, reason: null)
               : codedRecordDecision(
-                condition.code,
-                obs.observationCode ?? '',
-                severity: condition.severity,
-              )
+                  condition.code,
+                  obs.observationCode ?? '',
+                  severity: condition.severity,
+                )
           case final AllergyDecision d)
         (
           observation: obs.copyWith(period: period),
@@ -164,10 +163,9 @@ List<VaxObservation> observationsFromConditions(
 List<ObservationVerdict> allergyObservationVerdicts(
   AllergyIntolerance allergy,
 ) {
-  final onset =
-      allergy.onsetX is FhirDateTime
-          ? Period(start: allergy.onsetX! as FhirDateTime)
-          : null;
+  final onset = allergy.onsetX is FhirDateTime
+      ? Period(start: allergy.onsetX! as FhirDateTime)
+      : null;
   final recordCodes = <CodeableConcept>[
     if (allergy.code != null) allergy.code!,
     for (final reaction
@@ -181,8 +179,9 @@ List<ObservationVerdict> allergyObservationVerdicts(
     if (code == null) return;
     found.putIfAbsent(code, () => obs);
     final before = verdicts[code];
-    verdicts[code] =
-        before == null ? decision : strongerDecision(before, decision);
+    verdicts[code] = before == null
+        ? decision
+        : strongerDecision(before, decision);
   }
 
   for (final concept in recordCodes) {
@@ -193,10 +192,10 @@ List<ObservationVerdict> allergyObservationVerdicts(
         direct
             ? (assertion: AllergyAssertion.met, reason: null)
             : allergyRecordDecision(
-              allergy,
-              obs.observationCode ?? '',
-              recordCodes,
-            ),
+                allergy,
+                obs.observationCode ?? '',
+                recordCodes,
+              ),
       );
     }
   }
@@ -212,8 +211,9 @@ List<ObservationVerdict> allergyObservationVerdicts(
   return [
     for (final entry in found.entries)
       (
-        observation:
-            onset == null ? entry.value : entry.value.copyWith(period: onset),
+        observation: onset == null
+            ? entry.value
+            : entry.value.copyWith(period: onset),
         assertion: verdicts[entry.key]!.assertion,
         reason: verdicts[entry.key]!.reason,
       ),

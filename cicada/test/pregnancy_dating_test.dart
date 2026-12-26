@@ -304,9 +304,11 @@ void main() {
       'occurrenceDateTime': '2024-10-01',
     },
   };
-  bool confirmNote(ForecastResult r) => buildImmdsResponse(
-    r,
-  ).toJson().toString().contains('confirm-gestational-age');
+  bool confirmNote(ForecastResult r) =>
+      buildImmdsResponse(r)
+          .toJson()
+          .toString()
+          .contains('confirm-gestational-age');
   // Z3A.28 and a due date 3 weeks apart put today on both sides of the RSV
   // window's start.
   List<Map<String, dynamic>> straddle() => [
@@ -476,13 +478,12 @@ void main() {
 
   test('the RSV note waits for the season (2026-09-01)', () {
     // The series owes (timing unknown) on both days; only the season moves.
-    String on(String day) =>
-        buildImmdsResponse(
-          _forecast([
-            _dueDate('11778-8', '2026-12-20', day),
-            _condition('p', 'Z3A.33', day),
-          ], assessed: day),
-        ).toJson().toString();
+    String on(String day) => buildImmdsResponse(
+      _forecast([
+        _dueDate('11778-8', '2026-12-20', day),
+        _condition('p', 'Z3A.33', day),
+      ], assessed: day),
+    ).toJson().toString();
     expect(on('2026-08-25'), isNot(contains('confirm-gestational-age')));
     expect(on('2026-09-01'), contains('confirm-gestational-age'));
   });

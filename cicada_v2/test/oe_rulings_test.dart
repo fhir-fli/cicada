@@ -392,9 +392,8 @@ void main() {
           ..._order(orc: 'ORC|RE||1^X|G1^SYS'),
         ]),
       );
-      final ids =
-          (_all(r, 'ServiceRequest').single['identifier'] as List)
-              .cast<Map<dynamic, dynamic>>();
+      final ids = (_all(r, 'ServiceRequest').single['identifier'] as List)
+          .cast<Map<dynamic, dynamic>>();
       final fgn = ids.where((i) => i['type']['coding'][0]['code'] == 'FGN');
       expect([for (final i in fgn) i['value']], ['SYS']);
     });

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:xml2json/xml2json.dart';
 
 void main() {
@@ -84,11 +85,10 @@ dynamic removeNulls(dynamic data, bool isScheduleData) {
     });
     return pruned.isEmpty ? null : pruned;
   } else if (data is List) {
-    final finalList =
-        data
-            .map((item) => removeNulls(item, isScheduleData))
-            .where((item) => item != null)
-            .toList();
+    final finalList = data
+        .map((item) => removeNulls(item, isScheduleData))
+        .where((item) => item != null)
+        .toList();
     if (finalList.isEmpty) {
       return null;
     }
@@ -121,16 +121,15 @@ dynamic removeNulls(dynamic data, bool isScheduleData) {
 /// Auto-detect the Version_* directory containing [subdir] (e.g. 'XML').
 String _findVersionSubdir(String subdir) {
   final baseDir = Directory('cicada_generator/lib');
-  final matches =
-      baseDir
-          .listSync()
-          .whereType<Directory>()
-          .where(
-            (d) =>
-                d.path.split('/').last.startsWith('Version_') &&
-                Directory('${d.path}/$subdir').existsSync(),
-          )
-          .toList();
+  final matches = baseDir
+      .listSync()
+      .whereType<Directory>()
+      .where(
+        (d) =>
+            d.path.split('/').last.startsWith('Version_') &&
+            Directory('${d.path}/$subdir').existsSync(),
+      )
+      .toList();
   if (matches.isEmpty) {
     throw StateError('No Version_* directory with $subdir/ found');
   }
