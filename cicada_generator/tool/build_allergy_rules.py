@@ -74,13 +74,35 @@ def main(meta, policy_path, schedule_path, out_path):
            '// observation_map_policy.json allergy_rules and UMLS. Do not hand-edit.\n'
            '// Rulings: OpenEvidence 2026-12-13, recorded in cicada/CLAUDE.md.\n\n']
     sizes = {}
+    # Vasculitis (OpenEvidence 2026-12-25, policy _vasculitis_comment): the
+    # immune-complex and primary vasculitic subtypes leave the verify tier and
+    # are not met, except the keep list, which stays verify.
+    keep = subtypes(rules['severe_delayed_except_keep'], 'severe_delayed_except_keep')
+    vasculitis_not_met = subtypes(rules['severe_delayed_except'], 'severe_delayed_except') - keep
     for key, dart in REACTION_SETS.items():
         codes = subtypes(rules[key], key)
         if key == 'other_system':
             codes -= subtypes(rules['other_system_except'], 'other_system_except')
+        if key == 'severe_delayed':
+            codes -= vasculitis_not_met
+        if key == 'override':
+            codes |= vasculitis_not_met
         sizes[key] = len(codes)
         roots = ', '.join(f'{c} {d}' for c, d in rules[key])
         out.append(dart_set(dart, f'SNOMED CT reactions, with subtypes: {roots}.', codes))
+
+    immune_complex = subtypes(rules['immune_complex'], 'immune_complex') - keep
+    arthus = subtypes(rules['arthus'], 'arthus')
+    sizes['immune_complex'] = len(immune_complex)
+    sizes['arthus'] = len(arthus)
+    out.append(dart_set('immuneComplexReactions',
+                        'SNOMED CT immune-complex reactions (policy immune_complex, with subtypes, '
+                        'less severe_delayed_except_keep): on a record of a previous vaccine dose '
+                        'or of a toxoid, not met but noted (OpenEvidence 2026-12-25).',
+                        immune_complex))
+    out.append(dart_set('arthusReactions',
+                        'SNOMED CT Arthus reactions, with subtypes: on a tetanus or diphtheria '
+                        'toxoid record, ACIP\'s precaution (OpenEvidence 2026-12-25).', arthus))
 
     schedule = json.load(open(schedule_path, encoding='utf-8'))
     observations = schedule['observations']
@@ -99,6 +121,25 @@ def main(meta, policy_path, schedule_path, out_path):
     out.append(dart_set('severeAllergyObservations',
                         "CDSi observations that need a severe allergic reaction: every title "
                         "starting 'Severe allergic reaction', plus 080.", severe))
+    dose_linked = {o['observationCode'] for o in observations
+                   if 'previous dose' in o['observationTitle'].lower()}
+    dose_linked |= set(rules['toxoid_observations'])
+    for key in ('toxoid_observations', 'rabies_observations'):
+        for code in rules[key]:
+            if code not in titles:
+                raise SystemExit(f'allergy_rules {key}: observation {code} not in the schedule data')
+    if not set(rules['rabies_observations']) <= dose_linked:
+        raise SystemExit('allergy_rules: a rabies observation is not a previous-dose one')
+    sizes['dose-linked observations'] = len(dose_linked)
+    out.append(dart_set('doseLinkedAllergyObservations',
+                        "CDSi allergy observations tied to a vaccine dose: every title naming "
+                        "'previous dose', plus tetanus and diphtheria toxoid (117, 118).",
+                        dose_linked))
+    out.append(dart_set('toxoidAllergyObservations',
+                        'Observations of a tetanus or diphtheria toxoid dose or component, where '
+                        'an Arthus reaction is ACIP\'s precaution.', set(rules['toxoid_observations'])))
+    out.append(dart_set('rabiesAllergyObservations',
+                        'Observations of a previous rabies vaccine dose.', set(rules['rabies_observations'])))
     out.append(dart_set('nonSevereAllergyObservations',
                         'CDSi allergy observations met by the substance alone.', non_severe))
 

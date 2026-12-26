@@ -1145,6 +1145,100 @@ void main() {
     },
   );
 
+  group('immune-complex notes go with their vaccines (OpenEvidence '
+      '2026-12-25)', () {
+    // allergy-immune-complex-arthus-2026-12-25.md: an Arthus reaction after
+    // Td is ACIP's precaution for DTaP, Tdap, DT and Td; serum sickness after
+    // MMR is a note for "the implicated vaccine and others sharing its
+    // antigen".
+    Map<String, dynamic> reaction(String id, String cvx, String snomed) => {
+      'name': 'allergy',
+      'resource': {
+        'resourceType': 'AllergyIntolerance',
+        'id': id,
+        'patient': {'reference': 'Patient/p1'},
+        'code': {
+          'coding': [
+            {'system': 'http://hl7.org/fhir/sid/cvx', 'code': cvx},
+          ],
+        },
+        'reaction': [
+          {
+            'manifestation': [
+              {
+                'coding': [
+                  {'system': 'http://snomed.info/sct', 'code': snomed},
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    };
+    final response = forecastFromParameters(
+      Parameters.fromJson({
+        'resourceType': 'Parameters',
+        'parameter': [
+          {'name': 'assessmentDate', 'valueDate': '2026-10-15'},
+          {
+            'name': 'patient',
+            'resource': {
+              'resourceType': 'Patient',
+              'id': 'p1',
+              'birthDate': '2024-10-01',
+            },
+          },
+          reaction('art', '09', '402413008'),
+          reaction('mmr', '03', '403608009'),
+        ],
+      }),
+    );
+    final s = _segs(
+      buildRspZ42(
+        qbp,
+        pid: 'PID|1||1^^^A^MR||Doe^Jane||20241001|F',
+        history: const [],
+        response: response,
+        assessmentDate: DateTime(2026, 10, 15),
+        sender: _sender,
+        now: _now,
+        controlId: 'c',
+      ),
+    );
+    final obx = s.where((l) => l.startsWith('OBX|')).toList();
+    List<String> notesOf(String groupCvx) {
+      final sub = _f(
+        obx.firstWhere(
+          (l) =>
+              _f(l, 3).startsWith('30956-7') &&
+              _f(l, 5).startsWith('$groupCvx^'),
+        ),
+        4,
+      );
+      return obx
+          .where((l) => _f(l, 4) == sub && _f(l, 3).startsWith('30982-3'))
+          .map((l) => _f(l, 5).split('^').first)
+          .toList();
+    }
+
+    test('DTaP carries the Arthus precaution only', () {
+      expect(notesOf('107'), ['arthus-precaution']);
+    });
+    test('MMR carries the immune-complex note only', () {
+      expect(notesOf('03'), ['immune-complex-after-dose']);
+    });
+    test('neither note is in ERR', () {
+      expect(
+        s.where(
+          (l) =>
+              l.startsWith('ERR|') &&
+              (l.contains('Arthus') || l.contains('Immune-complex')),
+        ),
+        isEmpty,
+      );
+    });
+  });
+
   group('text', () {
     test('values are escaped with HL7 sequences', () {
       expect(v2Escape(r'a|b^c~d\e&f'), r'a\F\b\S\c\R\d\E\e\T\f');

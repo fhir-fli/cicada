@@ -50,6 +50,50 @@ enum VerifyReason {
   unclassifiedReaction,
 }
 
+/// A note a not-met allergy record still carries (OpenEvidence 2026-12-25,
+/// oe_answers/allergy-immune-complex-arthus-2026-12-25.md): an immune-complex
+/// reaction tied to a vaccine dose is not a "severe allergic reaction", but a
+/// clinician should see it before the next dose.
+enum AllergyNote {
+  /// An Arthus reaction after a tetanus- or diphtheria-toxoid dose, or to the
+  /// toxoid: ACIP's precaution for DT, Td, DTaP and Tdap (General Best
+  /// Practice Guidelines, Table 4-1), defer until 10 years after the last
+  /// tetanus-toxoid dose.
+  arthusPrecaution,
+
+  /// An immune-complex reaction or vasculitis after a previous rabies vaccine
+  /// dose: the Imovax label restricts further doses, but post-exposure
+  /// prophylaxis is never withheld for it.
+  rabiesImmuneComplex,
+
+  /// Any other immune-complex reaction or vasculitis after a previous dose:
+  /// "Not a contraindication ... clinical review before the next dose".
+  immuneComplexAfterDose,
+}
+
+/// The note [allergy] carries for [observationCode] when its verdict there is
+/// [AllergyAssertion.notMet], or null. Only an observation of a previous
+/// vaccine dose or of a toxoid takes one: an immune-complex reaction to a
+/// component alone (neomycin) gets none ("not met, no message").
+AllergyNote? allergyRecordNote(
+  AllergyIntolerance allergy,
+  String observationCode,
+) {
+  if (!doseLinkedAllergyObservations.contains(observationCode)) return null;
+  final manifestations = _Reactions(allergy).manifestations;
+  if (!manifestations.any((m) => _anyIn(m, immuneComplexReactions))) {
+    return null;
+  }
+  if (toxoidAllergyObservations.contains(observationCode) &&
+      manifestations.any((m) => _anyIn(m, arthusReactions))) {
+    return AllergyNote.arthusPrecaution;
+  }
+  if (rabiesAllergyObservations.contains(observationCode)) {
+    return AllergyNote.rabiesImmuneComplex;
+  }
+  return AllergyNote.immuneComplexAfterDose;
+}
+
 /// A verdict, with its reason when it is [AllergyAssertion.verify].
 typedef AllergyDecision = ({AllergyAssertion assertion, VerifyReason? reason});
 

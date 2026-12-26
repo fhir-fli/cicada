@@ -652,4 +652,193 @@ void main() {
       expect(t, contains('no allergy or intolerance type'));
     });
   });
+
+  group(
+    'vasculitis and immune-complex reactions (OpenEvidence 2026-12-25)',
+    () {
+      // oe_answers/allergy-agep-vasculitis-2026-12-25.md and
+      // allergy-immune-complex-arthus-2026-12-25.md.
+      const cvx = 'http://hl7.org/fhir/sid/cvx';
+      const arthus = '402413008';
+      const serumSickness = '403608009';
+      const igaVasculitis = '191306005';
+
+      AllergyIntolerance neo(String reaction) =>
+          _allergy(_rx, '7299', reactions: [reaction], severity: 'severe');
+
+      test('immune-complex vasculitis to a component is not met', () {
+        expect(_verdict(neo(igaVasculitis), '107'), AllergyAssertion.notMet);
+        expect(_verdict(neo('724600007'), '107'), AllergyAssertion.notMet);
+        expect(_verdict(neo('75053002'), '107'), AllergyAssertion.notMet);
+        expect(allergyRecordNote(neo(igaVasculitis), '107'), isNull);
+      });
+
+      test('unspecified, ANCA and EGPA vasculitis stay verify', () {
+        expect(_verdict(neo('31996006'), '107'), AllergyAssertion.verify);
+        expect(_verdict(neo('722191003'), '107'), AllergyAssertion.verify);
+        // EGPA sits under Hypersensitivity angiitis, a not-met root.
+        expect(_verdict(neo('82275008'), '107'), AllergyAssertion.verify);
+      });
+
+      test('Goodpasture and systemic rheumatoid vasculitis verify; nailfold '
+          'not met', () {
+        expect(_verdict(neo('50581000'), '107'), AllergyAssertion.verify);
+        expect(_verdict(neo('1149219001'), '107'), AllergyAssertion.verify);
+        expect(_verdict(neo('38877003'), '107'), AllergyAssertion.verify);
+        expect(_verdict(neo('1149218009'), '107'), AllergyAssertion.notMet);
+        expect(_verdict(neo('402433007'), '107'), AllergyAssertion.notMet);
+      });
+
+      test('the more serious verdict wins: IgA vasculitis plus unspecified '
+          'vasculitis is verify', () {
+        final a = _allergy(
+          _rx,
+          '7299',
+          reactions: [igaVasculitis, '31996006'],
+          severity: 'severe',
+        );
+        expect(_verdict(a, '107'), AllergyAssertion.verify);
+      });
+
+      test('Arthus after a Td dose: not met, the precaution note', () {
+        final td = _allergy(cvx, '09', reactions: [arthus]);
+        expect(_verdict(td, '088'), AllergyAssertion.notMet);
+        expect(allergyRecordNote(td, '088'), AllergyNote.arthusPrecaution);
+        expect(allergyRecordNote(td, '087'), AllergyNote.arthusPrecaution);
+      });
+
+      test('serum sickness after MMR or rabies vaccine: the dose notes', () {
+        final mmr = _allergy(cvx, '03', reactions: [serumSickness]);
+        expect(_verdict(mmr, '091'), AllergyAssertion.notMet);
+        expect(
+          allergyRecordNote(mmr, '091'),
+          AllergyNote.immuneComplexAfterDose,
+        );
+        final rabies = _allergy(_sct, '293118001', reactions: [serumSickness]);
+        expect(
+          allergyRecordNote(rabies, '113'),
+          AllergyNote.rabiesImmuneComplex,
+        );
+      });
+
+      List<OperationOutcomeIssue> notes(
+        AllergyIntolerance a, {
+        List<Map<String, dynamic>> doses = const [],
+      }) {
+        final params = Parameters.fromJson(<String, dynamic>{
+          'resourceType': 'Parameters',
+          'parameter': [
+            {'name': 'assessmentDate', 'valueDate': '2026-10-15'},
+            {
+              'name': 'patient',
+              'resource': {
+                'resourceType': 'Patient',
+                'id': 'p1',
+                'birthDate': '1990-01-01',
+              },
+            },
+            {'name': 'allergy', 'resource': a.toJson()},
+            ...doses,
+          ],
+        });
+        return [
+          for (final p
+              in buildImmdsResponse(evaluateForForecast(params)).parameter ??
+                  const <ParametersParameter>[])
+            if (p.resource is OperationOutcome)
+              for (final i in (p.resource! as OperationOutcome).issue)
+                if (i.details?.coding?.first.system?.valueString?.endsWith(
+                      '/clinical-check',
+                    ) ??
+                    false)
+                  i,
+        ];
+      }
+
+      Map<String, dynamic> dose(String id, String cvxCode, String date) => {
+        'name': 'immunization',
+        'resource': {
+          'resourceType': 'Immunization',
+          'id': id,
+          'status': 'completed',
+          'patient': {'reference': 'Patient/p1'},
+          'vaccineCode': {
+            'coding': [
+              {'system': cvx, 'code': cvxCode},
+            ],
+          },
+          'occurrenceDateTime': date,
+        },
+      };
+
+      String code(OperationOutcomeIssue i) =>
+          i.details!.coding!.first.code!.valueString!;
+
+      test('the Arthus note dates its deferral from the last tetanus dose', () {
+        final n = notes(
+          _allergy(cvx, '09', reactions: [arthus], id: 'td'),
+          doses: [
+            dose('i1', '115', '2018-03-01'),
+            dose('i2', '09', '2021-06-10'),
+          ],
+        );
+        expect(n.map(code), ['arthus-precaution']);
+        final text = n.single.details!.text!.valueString!;
+        expect(text, contains('AllergyIntolerance/td'));
+        expect(text, contains('Defer DTaP, Tdap, DT and Td until 2031-06-10'));
+        expect(text, contains('(2021-06-10)'));
+      });
+
+      test('the Arthus note without a dated tetanus dose has no date', () {
+        final n = notes(_allergy(cvx, '09', reactions: [arthus]));
+        expect(
+          n.single.details!.text!.valueString,
+          contains('no dated tetanus-toxoid dose is recorded'),
+        );
+      });
+
+      test('the Arthus note after 10 years defers nothing', () {
+        final n = notes(
+          _allergy(cvx, '09', reactions: [arthus]),
+          doses: [dose('i1', '09', '2014-01-05')],
+        );
+        expect(
+          n.single.details!.text!.valueString,
+          contains('no longer defers a dose'),
+        );
+      });
+
+      test('serum sickness after MMR: one note naming the vaccines, coded with '
+          'the observations', () {
+        final n = notes(_allergy(cvx, '03', reactions: [serumSickness]));
+        expect(n.map(code), ['immune-complex-after-dose']);
+        expect(
+          n.single.details!.text!.valueString,
+          contains('after a previous dose of Measles, Mumps, Rubella'),
+        );
+        expect(
+          [
+            for (final c in n.single.details!.coding!.skip(1))
+              c.code!.valueString,
+          ],
+          ['091', '092', '093'],
+        );
+      });
+
+      test('rabies: the rabies note, not the general one', () {
+        final n = notes(
+          _allergy(_sct, '293118001', reactions: [serumSickness]),
+        );
+        expect(n.map(code), ['rabies-immune-complex']);
+        expect(
+          n.single.details!.text!.valueString,
+          contains('Do not withhold post-exposure prophylaxis'),
+        );
+      });
+
+      test('a component-only immune-complex reaction gets no note', () {
+        expect(notes(neo(igaVasculitis)), isEmpty);
+      });
+    },
+  );
 }

@@ -615,6 +615,7 @@
       ["247471006", "Maculopapular eruption"],
       ["73692007", "Fixed drug eruption"],
       ["402413008", "Arthus type urticaria"],
+      ["29548007", "Arthus reaction"],
       ["403608009", "Serum sickness caused by drug"],
       ["402658008", "Serum sickness type vasculitis"],
       ["9062008", "Ototoxicity"],
@@ -651,6 +652,59 @@
       ["702617007", "Acute generalized exanthematous pustulosis"],
       ["31996006", "Vasculitis"]
     ],
+    "_vasculitis_comment": "OpenEvidence 2026-12-25 (oe_answers/allergy-agep-vasculitis-2026-12-25.md and allergy-immune-complex-arthus-2026-12-25.md): AGEP and vasculitis stay verify, except immune-complex vasculitis and the primary vasculitic diseases, which are not met. severe_delayed_except are those roots: their subtypes leave severe_delayed and join override. severe_delayed_except_keep stay verify even under an except root: ANCA-associated vasculitis (EGPA sits under Hypersensitivity angiitis) and the five concepts SNOMED files under immune-complex roots that OpenEvidence ruled verify (Goodpasture, rheumatoid arthritis with systemic or necrotizing vasculitis, aortitis or arteritis). The two nailfold rheumatoid concepts stay not met. SNOMED CT has no generalized bullous fixed drug eruption concept (searched the 73692007 subtypes and every SNOMED name in UMLS 2025AB), so that verify has no code.",
+    "severe_delayed_except": [
+      ["191306005", "Immunoglobulin A vasculitis"],
+      ["60555002", "Hypersensitivity angiitis"],
+      ["724600007", "Small vessel vasculitis caused by immune complex"],
+      ["718217000", "Cutaneous leukocytoclastic angiitis"],
+      ["402658008", "Serum sickness type vasculitis"],
+      ["190815001", "Cryoglobulinemic vasculitis"],
+      ["239947001", "Essential mixed cryoglobulinemia"],
+      ["402662002", "Necrotizing vasculitis due to mixed cryoglobulinemia"],
+      ["402656007", "Urticarial vasculitis"],
+      ["75053002", "Acute febrile mucocutaneous lymph node syndrome (Kawasaki disease)"],
+      ["414341000", "Giant cell arteritis"],
+      ["400130008", "Temporal arteritis"],
+      ["359789008", "Takayasu's disease"]
+    ],
+    "severe_delayed_except_keep": [
+      ["722191003", "Antineutrophil cytoplasmic antibody positive vasculitis"],
+      ["195353004", "Granulomatosis with polyangiitis"],
+      ["1144805008", "Microscopic polyangiitis"],
+      ["82275008", "Allergic granulomatosis angiitis (EGPA)"],
+      ["239931003", "Polyangiitis overlap syndrome"],
+      ["50581000", "Goodpasture's syndrome"],
+      ["1149219001", "Rheumatoid arthritis with systemic vasculitis"],
+      ["239943002", "Rheumatoid arthritis with necrotizing vasculitis"],
+      ["38877003", "Rheumatoid arthritis with aortitis"],
+      ["399923009", "Rheumatoid arthritis with arteritis"]
+    ],
+    "_immune_complex_comment": "OpenEvidence 2026-12-25 (allergy-immune-complex-arthus-2026-12-25.md): an immune-complex reaction (immune_complex with subtypes, less severe_delayed_except_keep) on a record of a previous vaccine dose, or of tetanus or diphtheria toxoid, is still not met but gets a note. An Arthus reaction on a toxoid observation is ACIP's precaution (General Best Practices Table 4-1: defer 10 years after the last tetanus-toxoid dose); a rabies record has its own note; any other, clinical review before the next dose. A component-only record (neomycin) gets none.",
+    "immune_complex": [
+      ["402413008", "Arthus type urticaria"],
+      ["29548007", "Arthus reaction"],
+      ["403608009", "Serum sickness caused by drug"],
+      ["402658008", "Serum sickness type vasculitis"],
+      ["191306005", "Immunoglobulin A vasculitis"],
+      ["60555002", "Hypersensitivity angiitis"],
+      ["724600007", "Small vessel vasculitis caused by immune complex"],
+      ["718217000", "Cutaneous leukocytoclastic angiitis"],
+      ["190815001", "Cryoglobulinemic vasculitis"],
+      ["239947001", "Essential mixed cryoglobulinemia"],
+      ["402662002", "Necrotizing vasculitis due to mixed cryoglobulinemia"],
+      ["402656007", "Urticarial vasculitis"],
+      ["75053002", "Acute febrile mucocutaneous lymph node syndrome (Kawasaki disease)"],
+      ["414341000", "Giant cell arteritis"],
+      ["400130008", "Temporal arteritis"],
+      ["359789008", "Takayasu's disease"]
+    ],
+    "arthus": [
+      ["402413008", "Arthus type urticaria"],
+      ["29548007", "Arthus reaction"]
+    ],
+    "toxoid_observations": ["087", "088", "117", "118"],
+    "rabies_observations": ["113"],
     "egg_non_allergic": [
       ["116289008", "Abdominal bloating"],
       ["248134002", "Aversion to food or drink"]

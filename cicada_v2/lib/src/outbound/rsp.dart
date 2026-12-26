@@ -241,7 +241,12 @@ String buildRspZ42(
                 // 2026-12-25, 7): the engine lists the record on each
                 // recommendation it would contraindicate.
                 (_issueCode(i) == 'allergy-to-verify' &&
-                    _allergyBearsOn(i, group, supporting)),
+                    _allergyBearsOn(i, group, supporting)) ||
+                // OpenEvidence 2026-12-25: "warn only for the implicated
+                // vaccine and others sharing its antigen".
+                (_issueCode(i) == 'immune-complex-after-dose' &&
+                    _issueObservations(i)
+                        .any((o) => _observationBearsOn(o, group))),
           )
           .toList();
       usedIssues.addAll(notes);
@@ -313,6 +318,11 @@ const _noteGroups = <String, Set<String>>{
   'pregnancy-timing-unknown': {'DTaP/Tdap/Td', 'RSV'},
   'pregnancy-outcome-missing': {'DTaP/Tdap/Td', 'RSV'},
   'pregnancy-dates-disagree': {'DTaP/Tdap/Td', 'RSV'},
+  // OpenEvidence 2026-12-25 (allergy-immune-complex-arthus-2026-12-25.md):
+  // ACIP's Arthus precaution is for DT, Td, DTaP and Tdap; the rabies note
+  // concerns further rabies vaccine doses.
+  'arthus-precaution': {'DTaP/Tdap/Td'},
+  'rabies-immune-complex': {'Rabies'},
 };
 
 /// The issue's code in the forecaster's clinical-check or data-integrity
@@ -388,14 +398,21 @@ bool _allergyBearsOn(
   Set<String> supporting,
 ) {
   if (!_expressions(i).any(supporting.contains)) return false;
-  final observation = i.details?.coding
-      ?.where(
-        (c) =>
-            c.system?.valueString?.endsWith('/cdsi-observation-codes') ?? false,
-      )
-      .map((c) => c.code?.valueString)
-      .firstOrNull;
+  final observation = _issueObservations(i).firstOrNull;
   if (observation == null) return true;
+  return _observationBearsOn(observation, group);
+}
+
+/// The issue's CDSi observation codings, in order.
+List<String> _issueObservations(OperationOutcomeIssue i) => [
+  for (final c in i.details?.coding ?? const <Coding>[])
+    if ((c.system?.valueString?.endsWith('/cdsi-observation-codes') ?? false) &&
+        c.code?.valueString != null)
+      c.code!.valueString!,
+];
+
+/// Whether CDSi [observation] is a contraindication of an antigen in [group].
+bool _observationBearsOn(String observation, String? group) {
   for (final antigen in _groupAntigens[group] ?? const <String>[]) {
     final ci = antigenSupportingDataMap[antigen]?.contraindications;
     final codes = <String?>{
