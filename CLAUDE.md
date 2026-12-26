@@ -321,14 +321,20 @@ test cases send CDSi observation codes directly and never reach this path**;
   AllergyIntolerance the reaction the case asserts (anaphylaxis, severity severe); without
   it 23 condition cases fell to "verify".
 - 2026-12-26 (Grey "ok"): the allergy reaction groups (policy `allergy_rules` lists) widen along
-  live SNOMED links only. Retired "is a" links had filed acute myocardial infarction under shock,
-  acute contact dermatitis under the skin reactions and 2,454 concepts into skin alone; now 273.
+  live SNOMED links only. Retired "is a" links had filed acute myocardial infarction under shock
+  and acute contact dermatitis under the skin reactions; 2,182 of the 2,454 skin concepts came only
+  that way (skin is now 277).
   Concepts that keep their group come back by name in the policy's `retired_link_back` (the
   builder stops if one is not live or has live subtypes not named). The aminoglycoside walk still
   uses every link (SNOMED moved the salts off "is a"). Census: `tool/allergy_retired_link_census.py`
   -> `results/allergy_retired_links.tsv`; proposals for every dropped concept:
   `tool/allergy_retired_link_proposals.py` -> `results/allergy_retired_link_proposals.tsv` and
-  OE-ALLERGY-RETIRED-LINKS-01..24.txt (repo root), applied now, confirmed by OpenEvidence after.
+  OE-ALLERGY-RETIRED-LINKS-01..44.txt (repo root; every live concept printed by name, the tool
+  stops if one is missing), applied now, confirmed by OpenEvidence after. Review the same day put
+  back drug erythema nodosum, vancomycin erythroderma, BCG skin complications, the chronic prurigos
+  and pruritus (override), hypersensitivity myocarditis, postviral fatigue, radiocontrast
+  non-allergic hypersensitivity and Janeway lesion, which had fallen into no group (a severe
+  record with an unrecognised reaction is met).
 - 2026-12-26 (Grey "yes"): CDC's coded values list only some products under each "after previous
   dose of" observation (113 Rabies lacked Imovax 175 and RabAvert 176). The builder adds every CVX
   CDC's own cvx-to-antigen map gives the observation's antigen (policy `previous_dose_cvx`;

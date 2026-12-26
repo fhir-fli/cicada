@@ -12,8 +12,11 @@ Input is the census (allergy_retired_link_census.py): one row per (list, concept
 reached and the live walk does not. A live concept is proposed 'in' when the policy puts it
 back, else 'out'. A retired concept follows the live concept it sits under and is not asked.
 
-The questions fold the 'out' concepts of one list into families (abscesses, glaucoma, ...)
-with their count and every name, so OpenEvidence sees each one. Each paste stays under
+The questions group the 'out' concepts of one list into families (abscesses, glaucoma, ...)
+and print every name; only names differing by side or pressure-injury stage share a line,
+which gives the shared name and the count. No family is summarised by a rule: a 2026-12-26
+review found such rules covered names they did not fit (a BCG vaccine reaction under
+"infections"). Each paste stays under
 MAX_CHARS (write_oe_code_questions.py: the largest question OpenEvidence answered was 5,415
 characters) and carries the open count on its first line. Questions never point into the repo.
 
@@ -139,55 +142,6 @@ FAMILIES = [
 ]
 
 
-# Families whose rule is a word in the name: asked as that rule with examples, not name by
-# name (every name is still in the proposals file).
-BY_WORD = {
-    'pressure injuries': '"pressure injury"',
-    'abscesses and empyema': '"abscess", "empyema" or "phlegmon"',
-    'boils and carbuncles': '"furuncle", "furunculosis", "carbuncle" or "boil"',
-    'measles and rubella': '"measles", "rubella", "rubeola", "panencephalitis" or "Van Bogaert"',
-    'glaucoma and ocular hypertension': '"glaucoma", "ocular hypertension", "plateau iris" or '
-                                        '"aqueous humor"',
-    'myocardial infarction and ischemia': '"infarct", "ischemia", "ischemic" or "coronary"',
-}
-
-
-# Families asked as a kind with examples, unless the section includes a list where some of
-# them could belong (contact dermatitis is a member of "not an immediate allergy" and the
-# latex list; irritant dermatitis of the non-allergic list). Every name is in the file.
-BY_KIND = {
-    'eye, retina and visual pathway': (
-        'a disorder of the eye, retina, optic nerve, visual pathway or eye movement',
-        set(),
-        r'\beyes?\b|retin|choroid|optic|macula\b|macular\b|visual|saccad|ophthalmoplegia|\biris\b|'
-        r'cornea|blindness|amaurosis|drusen|nerve fiber|nystagmus|ocular|cilioretinal|eales|'
-        r'coats|purtscher|square-wave|oscillation|microflutter|dysmetria|opticociliary|'
-        r'strabismus|amblyopia|riddoch|pulsion',
-        r'fear|yaws|atopy|burning|immunodeficiency|syndrome with'),
-    'skin infections and infestations': (
-        'an infection or infestation (bacterial, viral, fungal, mycobacterial, parasitic) or its '
-        'complication',
-        set(),
-        r'infect|bacteri|viral|virus|fung|candid|tinea|kerion|impetig|pyoderma|ecthyma|erysipel|'
-        r'folliculitis|paronychia|onychia|cellulitis|sycosis|staphylococc|streptococc|gonococc|'
-        r'pseudomonas|chancr|donovanosis|granuloma inguinale|yaws|frambes|pinta|tubercul|'
-        r'lupus vulgaris|scrofuloderma|lepr|chromoblastomycos|sporotrich|mycobacter|amebic|onchoc|'
-        r'sowda|cercarial|trichobilharzia|leptospir|syphil|herpe|zoster|molluscum|myiasis|plague|'
-        r'pythiosis|basidiobolomycosis|dermatophil|infestation|majocchi|moraxella|fusobacterium|'
-        r'arcanobacterium|bacillary|calmette|chagoma|trypanosom|\bnoma\b|cancrum|omphalitis|necrotizing fasciitis|'
-        r'sepsis|pneumonia|mononucleosis|botulism|clostridium|trichomycosis|filaria|borrelia|lyme|'
-        r'balantid|mucormyco|coccidioid|histoplasm|botryomycosis|erythrasma|pitted keratolysis',
-        r'pyoderma gangrenosum|allergic|atopic|ampicillin|of pregnancy|eosinophilic|without infection|anomaly'),
-    'contact, atopic and other eczema and dermatitis': (
-        'an eczema, dermatitis, lichen, prurigo, dry-skin or mastocytosis disorder',
-        {'override', 'latex_not_counted', 'non_allergic', 'alum_not_counted'},
-        r'eczem|dermatitis|lichen|xerod|xerosis|asteatosis|dry skin|parapsoriasis|psoria|seborrh|'
-        r'cradle cap|parakeratosis|prurigo|prurit|mastocytosis|mucinosis|myxedematosus|'
-        r'scleromyxedema|cheilitis|irritation|diaper|napkin',
-        r'syndrome|immunodeficiency|hyperimmunoglobulin|anaphylaxis'),
-}
-
-
 def family(name):
     low = name.lower()
     for label, pattern in FAMILIES:
@@ -264,13 +218,7 @@ def main(census_path, policy_path, out_path, prefix):
         if not data:
             continue
         if data['in']:
-            pressure = sorted(name for _, name in data['in'] if 'pressure injury' in name.lower())
-            items = fold(name for _, name in data['in'] if 'pressure injury' not in name.lower())
-            if len(pressure) > 5:
-                items.append(f'every concept whose name contains "pressure injury" ({len(pressure)}, '
-                             'for example: ' + '; '.join(fold(pressure)[:5]) + ')')
-            else:
-                items += fold(pressure)
+            items = fold(name for _, name in data['in'])
             blocks.append(((key,), head((key,)), f'Proposed IN "{TITLES[key]}" ({len(data["in"])}):',
                            items))
         n_out = sum(len(v) for v in data['out'].values())
@@ -279,27 +227,7 @@ def main(census_path, policy_path, out_path, prefix):
     for lists in sorted(sections, key=lambda ls: [order.index(k) for k in ls]):
         where = ' and '.join(f'"{TITLES[k]}"' for k in lists)
         for fam, names in sorted(sections[lists].items(), key=lambda kv: (kv[0] == 'other', kv[0])):
-            if fam in BY_WORD:
-                words, examples = BY_WORD[fam], fold(names)[:6]
-                items = [f'every concept whose name contains {words}, other than any proposed IN '
-                         '(for example: '
-                         + '; '.join(examples) + ')']
-            elif fam in BY_KIND and not set(lists) & BY_KIND[fam][1]:
-                kind, _, strict, unless = BY_KIND[fam]
-                sure = [n for n in names if re.search(strict, n.lower())
-                        and not re.search(unless, n.lower())]
-                rest = [n for n in names if n not in sure]
-                if sure:
-                    blocks.append((lists, head(lists),
-                                   f'Proposed OUT of {where}, {fam} ({len(sure)}):',
-                                   [f'every one is {kind} (for example: '
-                                    + '; '.join(fold(sure)[:8]) + ')']))
-                if rest:
-                    blocks.append((lists, head(lists),
-                                   f'Proposed OUT of {where}, {fam}, one by one ({len(rest)}):', fold(rest)))
-                continue
-            else:
-                items = fold(names)
+            items = fold(names)
             blocks.append((lists, head(lists), f'Proposed OUT of {where}, {fam} ({len(names)}):',
                            items))
 
@@ -332,6 +260,18 @@ def main(census_path, policy_path, out_path, prefix):
     if body:
         pastes.append(body)
     total = len(pastes)
+    # Every live concept must be printed by name, or on its side/stage line.
+    joined = '\n'.join(pastes)
+    items = set(re.split(r'; |: |\.\n', joined))
+    with open(out_path, newline='', encoding='utf-8') as f:
+        for row in csv.DictReader(f, delimiter='\t'):
+            if row['status'] != 'live':
+                continue
+            name = row['name']
+            key = re.sub(r'\b(left|right|bilateral)\b ', '',
+                         re.sub(r' stage (I|II|III|IV)$', ' (stage)', name))
+            if name not in items and not any(i.startswith(key + ' [') for i in items):
+                raise SystemExit(f'not in any paste: {row["list"]} {row["code"]} {name}')
     for old in Path(prefix).parent.glob(Path(prefix).name + '-*.txt'):
         old.unlink()
     for i, text in enumerate(pastes, 1):

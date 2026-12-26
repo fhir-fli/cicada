@@ -791,6 +791,7 @@
     "_retired_link_back_comment": "2026-12-26 (Grey 'ok'): the reaction lists widen along live SNOMED links only (build_allergy_rules.py). These are the concepts the old every-link walk reached only through a retired link that Claude proposed are real members of the list, put back by exact code; each brings its retired subtypes, and its live subtypes must be listed too. Every other concept that walk reached is out. All of them, in and out, go to OpenEvidence (tool/allergy_retired_link_proposals.py).",
     "retired_link_back": {
       "severe_alone": [
+        ["402396002", "Non-allergic hypersensitivity reaction caused by radiocontrast media"],
         ["373674001", "Anaphylactic urticaria"],
         ["236539007", "First use syndrome of dialysis"],
         ["402395003", "Iatrogenic non-allergic anaphylaxis"],
@@ -817,6 +818,7 @@
         ["272030005", "Syncope symptom"]
       ],
       "non_allergic": [
+        ["51771007", "Postviral fatigue syndrome"],
         ["43364001", "Abdominal discomfort"],
         ["762397008", "Burning sensation of skin"],
         ["298288002", "Diffuse muscle tenderness"],
@@ -858,6 +860,9 @@
         ["248268002", "Tires quickly"]
       ],
       "severe_delayed": [
+        ["297940005", "Erythema nodosum caused by drug"],
+        ["403620001", "Erythroderma caused by vancomycin"],
+        ["8676001", "Myocarditis due to hypersensitivity state"],
         ["62918002", "Arthropathy in Behcet's syndrome"],
         ["201492003", "Arthropathy in Behcet's syndrome of multiple sites"],
         ["428169009", "Arthropathy in Behcet's syndrome of the ankle"],
@@ -905,6 +910,34 @@
         ["771535000", "Superficial soft tissue infection at puncture site due to and following peripheral nerve block"]
       ],
       "override": [
+        ["297940005", "Erythema nodosum caused by drug"],
+        ["403620001", "Erythroderma caused by vancomycin"],
+        ["414550002", "Janeway lesion"],
+        ["238430004", "Cutaneous complication of bacillus Calmette-Guerin immunization"],
+        ["238432007", "Bacillus Calmette-Guerin ulcer"],
+        ["402973006", "Bacillus Calmette-Guerin-induced lupus vulgaris"],
+        ["402974000", "Bacillus Calmette-Guerin-induced scrofuloderma"],
+        ["402975004", "Bacillus Calmette-Guerin-induced tuberculide"],
+        ["109251008", "Solar pruritus of elbows"],
+        ["109252001", "Brachioradial summer pruritus"],
+        ["1252747005", "Polymorphic eruption of pregnancy"],
+        ["201015007", "Actinic prurigo"],
+        ["201016008", "Hebra's prurigo"],
+        ["201017004", "Prurigo mitis"],
+        ["201025002", "Winter itch"],
+        ["238586002", "Subacute prurigo"],
+        ["238587006", "Chronic prurigo"],
+        ["238589009", "Prurigo pigmentosa"],
+        ["239103006", "Prurigo of pregnancy"],
+        ["239104000", "Pruritic folliculitis of pregnancy"],
+        ["40175007", "Allergic dermatitis caused by bite of Ctenocephalides felis"],
+        ["402177006", "Solar pruritus"],
+        ["402178001", "Brachioradial pruritus"],
+        ["403210001", "Familial actinic prurigo of lip"],
+        ["403720005", "Psoralen and long-wave ultraviolet radiation-induced pruritus"],
+        ["42570001", "Pruritus senilis"],
+        ["55608001", "Prurigo simplex"],
+        ["63501000", "Prurigo nodularis"],
         ["724870009", "Allergic contact sensitization of skin and skin-associated mucous membrane"],
         ["402246000", "Allergic sensitization caused by patch test"],
         ["402245001", "Angry back syndrome"],
@@ -928,6 +961,10 @@
         ["403606008", "Toxic urticated erythema caused by drug"]
       ],
       "skin": [
+        ["1172686000", "Protein contact dermatitis"],
+        ["1254898009", "Occupational protein contact dermatitis"],
+        ["84479000", "Allergic inhalant dermatitis"],
+        ["402188000", "Atopic dermatitis aggravated by type 1 immune reaction"],
         ["95394008", "Injection site urticaria"]
       ],
       "severe_delayed_except": [

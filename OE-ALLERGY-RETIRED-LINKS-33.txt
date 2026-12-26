@@ -1,0 +1,29 @@
+Open: 12 of 44 (this is 33 of 44).
+
+SNOMED CT once filed each concept below under a group of reactions that decides how an allergy record is read before a vaccine. SNOMED has since retired the link that put it there, so it is no longer a subtype of the group. For each, should it be in the group? I propose IN or OUT. Please confirm, or name each one you would move and why. A concept in no group is read as an unrecognised reaction.
+
+Group "severe delayed, verify". Severe delayed reactions a clinician must verify: Stevens-Johnson syndrome, toxic epidermal necrolysis, DRESS, AGEP, and vasculitis.
+Proposed OUT of "severe delayed, verify", skin infections and infestations (18): Tuberculosis of myocardium.
+
+Proposed OUT of "severe delayed, verify", ulcers and erosions (1): Varicose veins of lower extremity with ulcer AND inflammation.
+
+Proposed OUT of "severe delayed, verify", vascular and arterial (9): Intracranial arterial septic embolism; Moyamoya angiopathy, short stature, facial dysmorphism, hypergonadotropic hypogonadism syndrome; Moyamoya disease; Moyamoya disease with early onset achalasia; Mycotic cerebral aneurysm caused by Aspergillus; Obstetric pyemic and septic pulmonary embolism; Phlegmasia alba dolens in puerperium; Pyemic and septic embolism in childbirth; Secondary moyamoya disease.
+
+Proposed OUT of "severe delayed, verify", other (10): Epiploic appendagitis; Lethal midline granuloma; Lofgrens syndrome; Lymphomatoid granulomatosis; Lymphomatoid granulomatosis of lung; Malignant lymphomatoid granulomatosis; Malignant lymphomatoid granulomatosis grade 3; Malignant lymphomatoid granulomatosis grade 3 of lung; Malignant lymphomatoid granulomatosis of lung; Rheumatic adherent pericardium.
+
+Group "severe delayed, verify". Severe delayed reactions a clinician must verify: Stevens-Johnson syndrome, toxic epidermal necrolysis, DRESS, AGEP, and vasculitis.
+Group "nailfold escalators". Beside a rheumatoid nailfold vasculitis, any of these makes the record "verify" instead of not met: digital gangrene, skin ulcer, neuropathy, peripheral nerve disease.
+Proposed OUT of "severe delayed, verify" and "nailfold escalators", other (1): Vincent's angina - pharyngitis.
+
+Group "vasculitis not met". Vasculitis that is not met (taken out of the verify group): immune-complex vasculitis (IgA, hypersensitivity, cryoglobulinemic, urticarial, leukocytoclastic, serum sickness), Kawasaki disease, giant cell and Takayasu arteritis.
+Group "immune-complex reactions". Immune-complex reactions: on a record of a previous vaccine dose, not met but noted for the clinician.
+Proposed OUT of "vasculitis not met" and "immune-complex reactions", vascular and arterial (3): Juvenile temporal arteritis; Rheumatoid arthritis with aortitis; Rheumatoid arthritis with arteritis.
+
+Proposed OUT of "vasculitis not met" and "immune-complex reactions", other (4): Goodpasture's syndrome; Rheumatoid arthritis with necrotizing vasculitis; Rheumatoid arthritis with systemic vasculitis; Urticarial reaction to blood product.
+
+Group "nailfold escalators". Beside a rheumatoid nailfold vasculitis, any of these makes the record "verify" instead of not met: digital gangrene, skin ulcer, neuropathy, peripheral nerve disease.
+Proposed OUT of "nailfold escalators", burns and light reactions (3): Aspirin burn of oral mucosa; Chemical burn of oral mucosa; Oral ulceration due to thermal burn.
+
+Proposed OUT of "nailfold escalators", erythema and erythroderma (3): Erythema multiforme co-occurrent with ulcer of oral mucous membrane; Erythema multiforme-induced ulceration of lips; Retinal vasculitis due to systemic lupus erythematosus.
+
+Proposed OUT of "nailfold escalators", eye, retina and visual pathway (440): Abnormal saccadic eye movement; Acquired peripheral retinal telangiectasia; Acute central serous chorioretinopathy; Acute central serous retinopathy with subretinal fluid; Adenoma of neuroepithelium of iris; Amaurosis fugax; Amaurosis fugax of eye [2 by side or stage]; Angiomatosis of retina; Arterial retinal branch occlusion; Arteriosclerotic retinopathy; Autosomal recessive cerebellar ataxia with saccadic intrusion syndrome; Branch macular artery occlusion; Branch retinal vein occlusion with macular edema; Branch retinal vein occlusion with neovascularization; Branch retinal vein occlusion with no neovascularization; Calcific retinal embolus; Calcified optic disc drusen; Capillary hemangioma of retina; Cavernous hemangioma of retina; Central retinal artery occlusion; Central retinal vein occlusion; Central retinal vein occlusion - ischemic; Central retinal vein occlusion - juvenile; Central retinal vein occlusion - non-ischemic; Central retinal vein occlusion with macular edema; Central retinal vein occlusion with neovascularization; Central serous chorioretinopathy; Central serous choroidopathy of bilateral eyes; Central serous choroidopathy of eye [2 by side or stage]; Central serous retinopathy with small retinal pigment epithelial detachment.

@@ -98,7 +98,7 @@ severe_alone	373674001	live	Anaphylactic urticaria	in
 severe_alone	401303003	live	Acute ST segment elevation myocardial infarction	out	myocardial infarction and ischemia
 severe_alone	401314000	live	Acute non-ST segment elevation myocardial infarction	out	myocardial infarction and ischemia
 severe_alone	402395003	live	Iatrogenic non-allergic anaphylaxis	in	
-severe_alone	402396002	live	Non-allergic hypersensitivity reaction caused by radiocontrast media	out	other
+severe_alone	402396002	live	Non-allergic hypersensitivity reaction caused by radiocontrast media	in	
 severe_alone	413933004	live	Coxsackie myocarditis of newborn	out	myocarditis and endocarditis
 severe_alone	421929001	live	Myocarditis with acquired immunodeficiency syndrome	out	myocarditis and endocarditis
 severe_alone	424390001	live	Cardiac arrest caused by electrocution	out	heart failure and cardiac
@@ -393,7 +393,7 @@ skin	1155943009	live	Allergic contact dermatitis caused by metal and/or metal co
 skin	115911000119109	live	Abscess of thumb	out	abscesses and empyema
 skin	1162918009	live	Infective dermatitis associated with human T-cell lymphotropic virus 1 infection	out	skin infections and infestations
 skin	1163490004	live	Abscess of spinal epidural space caused by Fungi	out	abscesses and empyema
-skin	1172686000	live	Protein contact dermatitis	out	contact, atopic and other eczema and dermatitis
+skin	1172686000	live	Protein contact dermatitis	in	
 skin	1176992006	live	Abscess of spinal cord caused by Mycobacterium	out	abscesses and empyema
 skin	1176997000	live	Skin infection caused by Methicillin resistant Staphylococcus aureus	out	skin infections and infestations
 skin	1177033009	live	Infection of skin caused by Panton-Valentine leukocidin producing Staphylococcus aureus	out	skin infections and infestations
@@ -461,7 +461,7 @@ skin	1254855005	live	Photoallergic contact dermatitis due to plant matter	out	co
 skin	1254856006	live	Photoallergic contact dermatitis due to fragrance	out	contact, atopic and other eczema and dermatitis
 skin	1254874002	live	Photoallergic contact dermatitis due to sunscreen	out	contact, atopic and other eczema and dermatitis
 skin	1254875001	live	Photoallergic dermatitis due to biocide	out	contact, atopic and other eczema and dermatitis
-skin	1254898009	live	Occupational protein contact dermatitis	out	contact, atopic and other eczema and dermatitis
+skin	1254898009	live	Occupational protein contact dermatitis	in	
 skin	1254903008	live	Occupational contact dermatitis of hand	out	contact, atopic and other eczema and dermatitis
 skin	1254907009	live	Infantile impetiginized atopic dermatitis	out	skin infections and infestations
 skin	1254915007	live	Hidradenitis suppurativa of multiple sites	out	other
@@ -1240,7 +1240,7 @@ skin	402183009	live	Flexural atopic dermatitis	out	contact, atopic and other ecz
 skin	402185002	live	Discoid pattern atopic hand dermatitis	out	contact, atopic and other eczema and dermatitis
 skin	402186001	live	Generalized atopic dermatitis	out	contact, atopic and other eczema and dermatitis
 skin	402187005	live	Prurigo pattern atopic dermatitis	out	contact, atopic and other eczema and dermatitis
-skin	402188000	live	Atopic dermatitis aggravated by type 1 immune reaction	out	contact, atopic and other eczema and dermatitis
+skin	402188000	live	Atopic dermatitis aggravated by type 1 immune reaction	in	
 skin	402189008	live	Xerosis due to atopic dermatitis	out	contact, atopic and other eczema and dermatitis
 skin	402191000	live	Atopic dermatitis of scalp	out	contact, atopic and other eczema and dermatitis
 skin	402192007	live	Atopic dermatitis of face	out	contact, atopic and other eczema and dermatitis
@@ -1866,7 +1866,7 @@ skin	840284009	live	Eczema coxsackium	out	contact, atopic and other eczema and d
 skin	84036008	live	Polymorphous light eruption, eczematous type	out	contact, atopic and other eczema and dermatitis
 skin	8414002	live	Abscess of nose	out	abscesses and empyema
 skin	84233008	live	Pericholecystic abscess	out	abscesses and empyema
-skin	84479000	live	Allergic inhalant dermatitis	out	contact, atopic and other eczema and dermatitis
+skin	84479000	live	Allergic inhalant dermatitis	in	
 skin	84855007	live	Acantholytic vesicular dermatitis	out	contact, atopic and other eczema and dermatitis
 skin	84939004	live	Rubella in mother complicating pregnancy, childbirth AND/OR puerperium	out	measles and rubella
 skin	8520001000004106	live	Subcutaneous abscess of knee	out	abscesses and empyema
@@ -2700,8 +2700,8 @@ override	1092361000119109	live	Rubella pneumonia	out	measles and rubella
 override	109242000	live	Abscess of periorbital region	out	abscesses and empyema
 override	109243005	live	Abscess of the infratemporal region	out	abscesses and empyema
 override	109244004	live	Abscess of submental space	out	abscesses and empyema
-override	109251008	live	Solar pruritus of elbows	out	contact, atopic and other eczema and dermatitis
-override	109252001	live	Brachioradial summer pruritus	out	contact, atopic and other eczema and dermatitis
+override	109251008	live	Solar pruritus of elbows	in	
+override	109252001	live	Brachioradial summer pruritus	in	
 override	1092841000119100	live	Abscess of intestine co-occurrent and due to ulcerative colitis	out	abscesses and empyema
 override	109327001	live	Abscess of facial bone	out	abscesses and empyema
 override	109329003	live	Abscess of zygomatic bone	out	abscesses and empyema
@@ -2759,7 +2759,7 @@ override	1251348004	live	Extragenital lichen sclerosus and morphea	out	contact, 
 override	1251424007	live	Disseminated allergic contact urticaria	out	contact, atopic and other eczema and dermatitis
 override	1251425008	live	Localized allergic contact urticaria	out	contact, atopic and other eczema and dermatitis
 override	1251444001	live	Occupational allergic contact sensitization of skin and skin-associated mucous membrane	in	
-override	1252747005	live	Polymorphic eruption of pregnancy	out	other
+override	1252747005	live	Polymorphic eruption of pregnancy	in	
 override	1254905001	live	Occupational allergic contact urticaria	out	contact, atopic and other eczema and dermatitis
 override	1254915007	live	Hidradenitis suppurativa of multiple sites	out	other
 override	1254916008	live	Hidradenitis suppurativa pyoderma gangrenosum complex	out	skin infections and infestations
@@ -2982,10 +2982,10 @@ override	200982006	live	Parapsoriasis herpetiformis	out	contact, atopic and othe
 override	200984007	live	Parapsoriasis papulata	out	contact, atopic and other eczema and dermatitis
 override	200985008	live	Parapsoriasis varioliformis	out	contact, atopic and other eczema and dermatitis
 override	200990006	live	Retiform parapsoriasis	out	contact, atopic and other eczema and dermatitis
-override	201015007	live	Actinic prurigo	out	contact, atopic and other eczema and dermatitis
-override	201016008	live	Hebra's prurigo	out	contact, atopic and other eczema and dermatitis
-override	201017004	live	Prurigo mitis	out	contact, atopic and other eczema and dermatitis
-override	201025002	live	Winter itch	out	contact, atopic and other eczema and dermatitis
+override	201015007	live	Actinic prurigo	in	
+override	201016008	live	Hebra's prurigo	in	
+override	201017004	live	Prurigo mitis	in	
+override	201025002	live	Winter itch	in	
 override	202987008	live	Abscess of tendon of upper arm	out	abscesses and empyema
 override	202988003	live	Abscess of tendon within forearm	out	abscesses and empyema
 override	202989006	live	Abscess of tendon of hand	out	abscesses and empyema
@@ -3102,15 +3102,15 @@ override	238426002	live	Moraxella infection of skin	out	skin infections and infe
 override	238427006	live	Staphylococcal scarlatina	out	skin infections and infestations
 override	238428001	live	Papular tuberculide	out	skin infections and infestations
 override	238429009	live	Nodular tuberculide	out	skin infections and infestations
-override	238430004	live	Cutaneous complication of bacillus Calmette-Guerin immunization	out	skin infections and infestations
+override	238430004	live	Cutaneous complication of bacillus Calmette-Guerin immunization	in	
 override	238431000	live	Bacillus Calmette-Guerin granuloma	out	skin infections and infestations
-override	238432007	live	Bacillus Calmette-Guerin ulcer	out	skin infections and infestations
+override	238432007	live	Bacillus Calmette-Guerin ulcer	in	
 override	238529007	live	Actinic folliculitis	out	skin infections and infestations
 override	23854007	live	Small plaque parapsoriasis	out	contact, atopic and other eczema and dermatitis
 override	238550003	live	Acute cheiropodopompholyx	out	other
-override	238586002	live	Subacute prurigo	out	contact, atopic and other eczema and dermatitis
-override	238587006	live	Chronic prurigo	out	contact, atopic and other eczema and dermatitis
-override	238589009	live	Prurigo pigmentosa	out	contact, atopic and other eczema and dermatitis
+override	238586002	live	Subacute prurigo	in	
+override	238587006	live	Chronic prurigo	in	
+override	238589009	live	Prurigo pigmentosa	in	
 override	238590000	live	Juvenile plantar dermatosis	out	other
 override	238597002	live	Senile xeroderma	out	contact, atopic and other eczema and dermatitis
 override	238754005	live	Neutrophilic eccrine hidradenitis	out	other
@@ -3124,8 +3124,8 @@ override	238985006	live	Bullous pyoderma gangrenosum	out	skin infections and inf
 override	238991008	live	Seborrheic eczema-like eruption	out	contact, atopic and other eczema and dermatitis
 override	238992001	live	Erythroderma caused by drug	out	erythema and erythroderma
 override	238997007	live	Drug-induced ichthyosiform reaction	out	other
-override	239103006	live	Prurigo of pregnancy	out	contact, atopic and other eczema and dermatitis
-override	239104000	live	Pruritic folliculitis of pregnancy	out	skin infections and infestations
+override	239103006	live	Prurigo of pregnancy	in	
+override	239104000	live	Pruritic folliculitis of pregnancy	in	
 override	2396006	live	Malignant pyoderma	out	skin infections and infestations
 override	240302002	live	Neonatal erythroderma	out	erythema and erythroderma
 override	240380008	live	Acute tuberculous ulcer	out	skin infections and infestations
@@ -3235,7 +3235,7 @@ override	295161000119106	live	Abscess of tendon sheath of forearm	out	abscesses 
 override	295171000119100	live	Abscess of tendon sheath of hand	out	abscesses and empyema
 override	297139009	live	Retrosternal abscess	out	abscesses and empyema
 override	29723007	live	Furuncle of chest wall	out	boils and carbuncles
-override	297940005	live	Erythema nodosum caused by drug	out	erythema and erythroderma
+override	297940005	live	Erythema nodosum caused by drug	in	
 override	297941009	live	Toxic erythema caused by drug	in	
 override	298138003	live	Micropapular wheal	out	other
 override	29909004	live	Pyoderma faciale	out	skin infections and infestations
@@ -3378,10 +3378,10 @@ override	400024005	live	Alkali burn of skin	out	burns and light reactions
 override	400027003	live	Cement burn of skin	out	burns and light reactions
 override	400113006	live	Acid burn of skin	out	burns and light reactions
 override	400161004	live	Phosphorus burn of skin	out	burns and light reactions
-override	40175007	live	Allergic dermatitis caused by bite of Ctenocephalides felis	out	contact, atopic and other eczema and dermatitis
+override	40175007	live	Allergic dermatitis caused by bite of Ctenocephalides felis	in	
 override	402125000	live	Pyogenic abscess	out	abscesses and empyema
-override	402177006	live	Solar pruritus	out	contact, atopic and other eczema and dermatitis
-override	402178001	live	Brachioradial pruritus	out	contact, atopic and other eczema and dermatitis
+override	402177006	live	Solar pruritus	in	
+override	402178001	live	Brachioradial pruritus	in	
 override	402189008	live	Xerosis due to atopic dermatitis	out	contact, atopic and other eczema and dermatitis
 override	402194008	live	Cheilitis due to atopic dermatitis	out	contact, atopic and other eczema and dermatitis
 override	402205005	live	Erythrodermic seborrheic dermatitis	out	erythema and erythroderma
@@ -3440,15 +3440,15 @@ override	402958005	live	Pustular vasculitis due to gonococcal bacteremia	out	ski
 override	402967005	live	Neonatal staphylococcal scalded skin syndrome	out	skin infections and infestations
 override	402969008	live	Erythema nodosum due to streptococcal infection	out	erythema and erythroderma
 override	402970009	live	Erythema nodosum due to Yersinia enterocolitica	out	erythema and erythroderma
-override	402973006	live	Bacillus Calmette-Guerin-induced lupus vulgaris	out	skin infections and infestations
-override	402974000	live	Bacillus Calmette-Guerin-induced scrofuloderma	out	skin infections and infestations
-override	402975004	live	Bacillus Calmette-Guerin-induced tuberculide	out	skin infections and infestations
+override	402973006	live	Bacillus Calmette-Guerin-induced lupus vulgaris	in	
+override	402974000	live	Bacillus Calmette-Guerin-induced scrofuloderma	in	
+override	402975004	live	Bacillus Calmette-Guerin-induced tuberculide	in	
 override	403126006	live	Acute papular onchodermatitis	out	contact, atopic and other eczema and dermatitis
 override	403127002	live	Chronic papular onchodermatitis	out	contact, atopic and other eczema and dermatitis
 override	403128007	live	Atrophic onchodermatitis	out	contact, atopic and other eczema and dermatitis
 override	403157006	live	Fire coral dermatitis	out	contact, atopic and other eczema and dermatitis
 override	403194002	live	Solar erythema	out	erythema and erythroderma
-override	403210001	live	Familial actinic prurigo of lip	out	contact, atopic and other eczema and dermatitis
+override	403210001	live	Familial actinic prurigo of lip	in	
 override	403447004	live	Oral ulceration due to chemical burn	out	burns and light reactions
 override	403467008	live	Lichen sclerosus-associated penile intraepithelial neoplasia	out	contact, atopic and other eczema and dermatitis
 override	403475002	live	Vulval intraepithelial neoplasia with lichen sclerosus	out	contact, atopic and other eczema and dermatitis
@@ -3460,11 +3460,11 @@ override	403568001	live	Localized extragenital lichen sclerosus	out	contact, ato
 override	403582001	live	Self-inflicted caustic burn	out	burns and light reactions
 override	403606008	live	Toxic urticated erythema caused by drug	in	
 override	403609001	live	Stevens-Johnson syndrome caused by drug	out	Stevens-Johnson syndrome, toxic epidermal necrolysis and AGEP
-override	403620001	live	Erythroderma caused by vancomycin	out	erythema and erythroderma
+override	403620001	live	Erythroderma caused by vancomycin	in	
 override	403638003	live	Acral erythema due to cytotoxic therapy	out	erythema and erythroderma
 override	403640008	live	Neutrophilic eccrine hidradenitis due to cytotoxic therapy	out	other
 override	403702001	live	Parastomal pyoderma gangrenosum	out	skin infections and infestations
-override	403720005	live	Psoralen and long-wave ultraviolet radiation-induced pruritus	out	contact, atopic and other eczema and dermatitis
+override	403720005	live	Psoralen and long-wave ultraviolet radiation-induced pruritus	in	
 override	403837005	live	Wiskott-Aldrich autosomal dominant variant syndrome	out	other
 override	403840005	live	Neonatal staphylococcal infection of skin	out	skin infections and infestations
 override	403841009	live	Staphylococcal omphalitis of newborn	out	skin infections and infestations
@@ -3488,7 +3488,7 @@ override	41080008	live	Cutaneous yaws (less than 5 years)	out	skin infections an
 override	41156006	live	Tuberculosis papulonecrotica	out	skin infections and infestations
 override	41394002	live	Carbuncle of corpus cavernosum	out	boils and carbuncles
 override	414304001	live	Furuncle of nasal cavity	out	boils and carbuncles
-override	414550002	live	Janeway lesion	out	other
+override	414550002	live	Janeway lesion	in	
 override	414600000	live	Lepromatous anterior uveitis	out	skin infections and infestations
 override	416675009	live	Furuncle	out	boils and carbuncles
 override	416718008	live	Infection of skin of eyelid due to herpes zoster	out	skin infections and infestations
@@ -3503,7 +3503,7 @@ override	42434002	live	Pneumohemothorax due to trauma	out	other
 override	42522007	live	Abscess of mediastinum	out	abscesses and empyema
 override	42530008	live	Xeroderma pigmentosum, group F	out	contact, atopic and other eczema and dermatitis
 override	425548001	live	Abscess of heart	out	abscesses and empyema
-override	42570001	live	Pruritus senilis	out	contact, atopic and other eczema and dermatitis
+override	42570001	live	Pruritus senilis	in	
 override	426836003	live	Nonpuerperal abscess of areola	out	abscesses and empyema
 override	427787004	live	Abscess in epidural space of cervical spine	out	abscesses and empyema
 override	427916006	live	Abscess in epidural space of thoracic spine	out	abscesses and empyema
@@ -3620,7 +3620,7 @@ override	5490008	live	Tinea barbae caused by Trichophyton verrucosum	out	skin in
 override	55069005	live	Periurethral abscess	out	abscesses and empyema
 override	55399009	live	Abscess of digit	out	abscesses and empyema
 override	55472006	live	Submammary abscess associated with childbirth	out	abscesses and empyema
-override	55608001	live	Prurigo simplex	out	contact, atopic and other eczema and dermatitis
+override	55608001	live	Prurigo simplex	in	
 override	55704005	live	Abscess of breast, associated with childbirth	out	abscesses and empyema
 override	55846006	live	Xeroderma of eyelid	out	contact, atopic and other eczema and dermatitis
 override	56048001	live	Xeroderma pigmentosum, group E	out	contact, atopic and other eczema and dermatitis
@@ -3654,7 +3654,7 @@ override	6212009	live	Postoperative subphrenic abscess	out	abscesses and empyema
 override	62224002	live	Abscess of appendix	out	abscesses and empyema
 override	62742006	live	Cradle cap	out	contact, atopic and other eczema and dermatitis
 override	63064000	live	Intradiaphragmatic abscess	out	abscesses and empyema
-override	63501000	live	Prurigo nodularis	out	contact, atopic and other eczema and dermatitis
+override	63501000	live	Prurigo nodularis	in	
 override	63627007	live	Spinal epidural abscess	out	abscesses and empyema
 override	63767001	live	Carbuncle of ear	out	boils and carbuncles
 override	63808004	live	Tuberculous chancre	out	skin infections and infestations
@@ -4630,7 +4630,7 @@ non_allergic	50438001	live	Peripheral vertigo	out	ear, hearing and balance
 non_allergic	50818007	live	Painful ejaculation	out	pain and tenderness
 non_allergic	51048002	live	Polymorphous light eruption, diffuse erythematous type	out	erythema and erythroderma
 non_allergic	51197009	live	Stomach cramps	in	
-non_allergic	51771007	live	Postviral fatigue syndrome	out	skin infections and infestations
+non_allergic	51771007	live	Postviral fatigue syndrome	in	
 non_allergic	52031007	live	Erosion of teeth due to persistent vomiting	out	ulcers and erosions
 non_allergic	5239005	live	Labyrinthine dysfunction	out	ear, hearing and balance
 non_allergic	54116000	live	Polymorphous light eruption, papular type	out	burns and light reactions
@@ -4973,7 +4973,7 @@ severe_delayed	278480000	live	Syphilitic endocarditis of aortic valve	out	myocar
 severe_delayed	279001	live	Senile myocarditis	out	myocarditis and endocarditis
 severe_delayed	286947004	live	Chronic mitral valvulitis due to rheumatic heart disease	out	myocarditis and endocarditis
 severe_delayed	28880005	live	Rheumatoid arthritis with carditis	out	myocarditis and endocarditis
-severe_delayed	297940005	live	Erythema nodosum caused by drug	out	erythema and erythroderma
+severe_delayed	297940005	live	Erythema nodosum caused by drug	in	
 severe_delayed	301183007	live	Bacterial endocarditis	out	myocarditis and endocarditis
 severe_delayed	30328003	live	Acute myoendocarditis	out	myocarditis and endocarditis
 severe_delayed	30496006	live	Dilated cardiomyopathy due to viral myocarditis	out	myocarditis and endocarditis
@@ -5000,7 +5000,7 @@ severe_delayed	402968000	live	Erythema nodosum due to bacterial infection	out	er
 severe_delayed	402969008	live	Erythema nodosum due to streptococcal infection	out	erythema and erythroderma
 severe_delayed	402970009	live	Erythema nodosum due to Yersinia enterocolitica	out	erythema and erythroderma
 severe_delayed	402972001	live	Skin involvement in bacterial endocarditis	out	myocarditis and endocarditis
-severe_delayed	403620001	live	Erythroderma caused by vancomycin	out	erythema and erythroderma
+severe_delayed	403620001	live	Erythroderma caused by vancomycin	in	
 severe_delayed	40532006	live	Dilated cardiomyopathy due to protozoan myocarditis	out	myocarditis and endocarditis
 severe_delayed	405554005	live	Abscess of aortic root	out	abscesses and empyema
 severe_delayed	4082005	live	Myocarditis caused by Treponema pallidum	out	myocarditis and endocarditis
@@ -5124,7 +5124,7 @@ severe_delayed	838356001	live	Acute endocarditis of right side of heart due to i
 severe_delayed	860801002	live	Erythema nodosum due to systemic fungal infection	out	erythema and erythroderma
 severe_delayed	86100009	live	Vegetative endocarditis	out	myocarditis and endocarditis
 severe_delayed	86348002	live	Mycotic endocarditis	out	myocarditis and endocarditis
-severe_delayed	8676001	live	Myocarditis due to hypersensitivity state	out	myocarditis and endocarditis
+severe_delayed	8676001	live	Myocarditis due to hypersensitivity state	in	
 severe_delayed	870301007	live	Myocarditis due to childhood type dermatomyositis	out	myocarditis and endocarditis
 severe_delayed	871587002	live	Myocarditis due to Chaga disease	out	myocarditis and endocarditis
 severe_delayed	871640001	live	Myocarditis due to autoimmune disease	out	myocarditis and endocarditis

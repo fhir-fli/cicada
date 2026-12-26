@@ -141,6 +141,15 @@ void main() {
     test('acute contact dermatitis is not an allergic skin reaction', () {
       expect(skinReactions, isNot(contains(acuteContactDermatitis)));
     });
+    test('delayed reactions that lost their link stay out of "met"', () {
+      AllergyIntolerance severe(String r) =>
+          _allergy(_sct, '294468006', reactions: [r], severity: 'severe');
+      // Erythema nodosum caused by drug: delayed, verify.
+      expect(_verdict(severe('297940005'), '107'), AllergyAssertion.verify);
+      // BCG skin complication and prurigo nodularis: not an immediate allergy.
+      expect(_verdict(severe('238430004'), '107'), AllergyAssertion.notMet);
+      expect(_verdict(severe('63501000'), '107'), AllergyAssertion.notMet);
+    });
     test('concepts put back by name keep their group', () {
       expect(
         severeAloneReactions,
@@ -1101,15 +1110,14 @@ void main() {
         // neo() carries severity severe: an unrecognised code would be met.
         // A child reached only through a retired SNOMED link (Janeway
         // lesion, due to infective endocarditis, which a retired link put
-        // under Arteritis) does not join. Since the reaction groups follow
-        // live links only it is in no group at all (it was in the override
-        // group by another retired link), so severity severe makes it met.
+        // under Arteritis) does not join: it stays not met, an embolic lesion
+        // the policy's retired_link_back keeps in the override group.
         expect(
           _verdict(
             _allergy(_rx, '7299', reactions: ['414550002'], severity: 'severe'),
             '107',
           ),
-          AllergyAssertion.met,
+          AllergyAssertion.notMet,
         );
         for (final c in ['1263517001', '317931000119101', '866047004']) {
           expect(_verdict(neo(c), '107'), AllergyAssertion.verify, reason: c);

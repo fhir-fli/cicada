@@ -102,8 +102,9 @@ def main(meta, policy_path, schedule_path, out_path):
         # A concept put back brings its retired subtypes (an old record's
         # code); every live subtype must be put back by name itself.
         under = umls_snomed._descendants(list(named), live_inv['isa']) if named else set()
-        # Immune-complex exclusions (blood-product urticaria) are taken out
-        # later wherever they fall.
+        # Immune-complex exclusions (blood-product urticaria) need no name:
+        # they are taken out of the not-met vasculitis and immune-complex
+        # sets, the only lists whose put-backs reach them.
         stray = {c for c in under - named - found - ruled_out if c in names}
         if stray:
             raise SystemExit(f'allergy_rules retired_link_back {key}: live subtypes not named: {sorted(stray)}')
