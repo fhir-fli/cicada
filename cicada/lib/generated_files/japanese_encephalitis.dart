@@ -321,9 +321,7 @@ japaneseEncephalitis = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'maxAge': '66 years',
-            },
+            {'maxAge': '66 years'},
           ],
           'interval': [
             {

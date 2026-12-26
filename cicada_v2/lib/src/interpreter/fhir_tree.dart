@@ -12,7 +12,7 @@ import 'package:meta/meta.dart';
 
 /// An object: a resource, a data type value or a backbone element.
 class FNode {
-  FNode(this.scope);
+  new(this.scope);
 
   /// Where this node's element names are looked up.
   final FhirScope scope;
@@ -26,7 +26,7 @@ class FNode {
 
 /// One instance of an element.
 class FEntry {
-  FEntry(this.key);
+  new(this.key);
 
   final Object key;
 
@@ -46,7 +46,7 @@ class FEntry {
 /// resource's fullUrl once ids are known.
 @immutable
 class ResourceRef {
-  const ResourceRef(this.target);
+  const new(this.target);
   final FResource target;
 
   @override
@@ -63,7 +63,7 @@ class ResourceRef {
 
 /// A resource being built.
 class FResource {
-  FResource(this.type, this.id) : node = FNode(FhirScope.root(type));
+  new(this.type, this.id) : node = FNode(FhirScope.root(type));
 
   final String type;
   final String id;

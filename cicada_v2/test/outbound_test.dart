@@ -18,10 +18,7 @@ import 'package:fhir_r4/fhir_r4.dart';
 import 'package:test/test.dart';
 
 final _now = DateTime.utc(2026, 12, 25, 15, 30, 5);
-const _sender = ReplySender(
-  facility: 'CICADA',
-  organization: 'CICADA',
-);
+const _sender = ReplySender(facility: 'CICADA', organization: 'CICADA');
 
 /// Field [n] of segment [line] (MSH-n counts MSH-1 as the separator).
 String _f(String line, int n) {
@@ -60,16 +57,15 @@ void main() {
   );
 
   group('MSH of every reply', () {
-    final msh =
-        _segs(
-          buildAck(
-            vxu,
-            code: AckCode.aa,
-            sender: _sender,
-            now: _now,
-            controlId: 'c1',
-          ),
-        ).first;
+    final msh = _segs(
+      buildAck(
+        vxu,
+        code: AckCode.aa,
+        sender: _sender,
+        now: _now,
+        controlId: 'c1',
+      ),
+    ).first;
     test(
       'separators, version, acknowledgement types (IZ-12, 13, 15, 52, 53)',
       () {
@@ -88,10 +84,9 @@ void main() {
       expect(_f(msh, 3), 'CICADA');
     });
     test("MSH-22 is us, MSH-23 the sender's MSH-22 (Table 6-4)", () {
-      final r =
-          _segs(
-            buildRspZ33(qbp, sender: _sender, now: _now, controlId: 'c2'),
-          ).first;
+      final r = _segs(
+        buildRspZ33(qbp, sender: _sender, now: _now, controlId: 'c2'),
+      ).first;
       expect(_f(r, 22), 'CICADA');
       expect(_f(r, 23), 'DCS');
     });
@@ -178,9 +173,7 @@ void main() {
           buildAck(
             unknown,
             code: AckCode.ar,
-            errors: const [
-              V2Error(hl7Code: 200, severity: ErrSeverity.error),
-            ],
+            errors: const [V2Error(hl7Code: 200, severity: ErrSeverity.error)],
             sender: _sender,
             now: _now,
             controlId: 'c3',
@@ -194,11 +187,10 @@ void main() {
 
     test('ERR-3 0 takes ERR-4 I (Table 6-2)', () {
       expect(
-        () =>
-            const V2Error(
-              hl7Code: 0,
-              severity: ErrSeverity.warning,
-            ).toSegment(),
+        () => const V2Error(
+          hl7Code: 0,
+          severity: ErrSeverity.warning,
+        ).toSegment(),
         throwsArgumentError,
       );
     });
@@ -236,38 +228,36 @@ void main() {
       expect(s, hasLength(4));
     });
 
-    test(
-      'a query error: AE, ERR, QAK AE (Appendix B "Content or Format Error")',
-      () {
-        // The guide's query has no QPD-2. Its reply prints MSA-2 as the
-        // reply's own control ID; MSA-2 "echoes the message control id sent
-        // in MSH-10 by the initiating system", so 793543.
-        final bad = V2Inbound.parse(
-          r'MSH|^~\&||SendingOrg||ReceivingOrg|20091130000-0500||QBP^Q11^QBP_Q11|'
-          '793543|P|2.5.1|||ER|AL|||||Z34^CDCPHINVS|SendingOrg|ReceivingOrg\r'
-          'QPD|Z34^Request Immunization History^CDCPHINVS||123456^^^MYEHR^MR|'
-          'Child^Bobbie^Q^^^^L|Que^Suzy^^^^^M|20050512|M|'
-          '10 East Main St^^Myfaircity^GA^^^L',
-        );
-        final s = _segs(
-          buildRspZ33(
-            bad,
-            error: const V2Error(
-              location: ['QPD', '1', '2'],
-              hl7Code: 101,
-              severity: ErrSeverity.error,
-            ),
-            sender: _sender,
-            now: _now,
-            controlId: '7731029',
+    test('a query error: AE, ERR, QAK AE '
+        '(Appendix B "Content or Format Error")', () {
+      // The guide's query has no QPD-2. Its reply prints MSA-2 as the
+      // reply's own control ID; MSA-2 "echoes the message control id sent
+      // in MSH-10 by the initiating system", so 793543.
+      final bad = V2Inbound.parse(
+        r'MSH|^~\&||SendingOrg||ReceivingOrg|20091130000-0500||QBP^Q11^QBP_Q11|'
+        '793543|P|2.5.1|||ER|AL|||||Z34^CDCPHINVS|SendingOrg|ReceivingOrg\r'
+        'QPD|Z34^Request Immunization History^CDCPHINVS||123456^^^MYEHR^MR|'
+        'Child^Bobbie^Q^^^^L|Que^Suzy^^^^^M|20050512|M|'
+        '10 East Main St^^Myfaircity^GA^^^L',
+      );
+      final s = _segs(
+        buildRspZ33(
+          bad,
+          error: const V2Error(
+            location: ['QPD', '1', '2'],
+            hl7Code: 101,
+            severity: ErrSeverity.error,
           ),
-        );
-        expect(s[1], 'MSA|AE|793543');
-        expect(s[2], 'ERR||QPD^1^2|101^Required field missing^HL70357|E');
-        expect(s[3], 'QAK||AE|Z34^Request Immunization History^CDCPHINVS');
-        expect(_f(s[0], 23), 'SendingOrg');
-      },
-    );
+          sender: _sender,
+          now: _now,
+          controlId: '7731029',
+        ),
+      );
+      expect(s[1], 'MSA|AE|793543');
+      expect(s[2], 'ERR||QPD^1^2|101^Required field missing^HL70357|E');
+      expect(s[3], 'QAK||AE|Z34^Request Immunization History^CDCPHINVS');
+      expect(_f(s[0], 23), 'SendingOrg');
+    });
   });
 
   group('RSP Z42', () {
@@ -399,13 +389,10 @@ void main() {
       final i = s.indexOf(history[1].orc);
       final next = s.indexWhere((l) => l.startsWith('ORC|'), i + 1);
       final mine = s.sublist(i, next == -1 ? s.length : next);
-      final groups =
-          mine
-              .where(
-                (l) => l.startsWith('OBX|') && _f(l, 3).startsWith('30956-7'),
-              )
-              .map((l) => _f(l, 5).split('^').first)
-              .toSet();
+      final groups = mine
+          .where((l) => l.startsWith('OBX|') && _f(l, 3).startsWith('30956-7'))
+          .map((l) => _f(l, 5).split('^').first)
+          .toSet();
       // CVX 110 is DTaP, hepatitis B and polio: groups 107, 45 and 89.
       expect(groups, containsAll(<String>['107', '45', '89']));
     });
@@ -433,8 +420,9 @@ void main() {
     test('forecast sets carry dates and a LOINC series status', () {
       final i = s.indexOf('ORC|RE||9999');
       final forecast = s.sublist(i + 2);
-      final status =
-          forecast.where((l) => _f(l, 3).startsWith('59783-1')).toList();
+      final status = forecast
+          .where((l) => _f(l, 3).startsWith('59783-1'))
+          .toList();
       expect(status, isNotEmpty);
       for (final l in status) {
         expect(_f(l, 5), matches(RegExp(r'^LA\d+-\d\^[^^]+\^LN$')));
@@ -456,11 +444,10 @@ void main() {
 
     test('reason codes use the 3-character local names (OpenEvidence '
         '2026-12-25, 6)', () {
-      final systems =
-          obx
-              .where((l) => _f(l, 3).startsWith('30982-3'))
-              .map((l) => _f(l, 5).split('^').last)
-              .toSet();
+      final systems = obx
+          .where((l) => _f(l, 3).startsWith('30982-3'))
+          .map((l) => _f(l, 5).split('^').last)
+          .toSet();
       expect(systems, isNotEmpty);
       expect(systems.difference({'99IMD', '99CIC'}), isEmpty);
     });
@@ -510,8 +497,7 @@ void main() {
         'doseStatus': {
           'coding': [
             {
-              'system':
-                  'http://terminology.hl7.org/CodeSystem/immunization-evaluation-dose-status',
+              'system': 'http://terminology.hl7.org/CodeSystem/immunization-evaluation-dose-status',
               'code': status,
             },
           ],
@@ -608,10 +594,9 @@ void main() {
         controlId: 'c',
       ),
     );
-    List<String> obxOf(String loinc) =>
-        s
-            .where((l) => l.startsWith('OBX|') && _f(l, 3).startsWith(loinc))
-            .toList();
+    List<String> obxOf(String loinc) => s
+        .where((l) => l.startsWith('OBX|') && _f(l, 3).startsWith(loinc))
+        .toList();
 
     test('antigens of one group that disagree are reported apart', () {
       // D and T valid, P not: two sets in group 107, the disagreeing antigen
@@ -737,10 +722,7 @@ void main() {
       final i = s.indexOf('ORC|RE||9^A');
       expect(i, greaterThan(0));
       final mine = s.sublist(i, s.indexOf('ORC|RE||9999'));
-      expect(
-        mine.where((l) => _f(l, 3).startsWith('30982-3')),
-        isNotEmpty,
-      );
+      expect(mine.where((l) => _f(l, 3).startsWith('30982-3')), isNotEmpty);
       expect(mine.where((l) => _f(l, 3).startsWith('30956-7')), isNotEmpty);
       expect(mine.where((l) => _f(l, 3).startsWith('59779-9')), isNotEmpty);
     });
@@ -802,9 +784,9 @@ void main() {
                 ],
               },
           ],
-        if (series != null) 'series': series,
-        if (doseNumber != null) 'doseNumberPositiveInt': doseNumber,
-        if (seriesDoses != null) 'seriesDosesPositiveInt': seriesDoses,
+        'series': ?series,
+        'doseNumberPositiveInt': ?doseNumber,
+        'seriesDosesPositiveInt': ?seriesDoses,
       },
     };
     Map<String, dynamic> rec(
@@ -823,13 +805,12 @@ void main() {
         },
       ],
       'forecastStatus': {'text': 'Not Complete'},
-      if (series != null) 'series': series,
-      if (doseNumber != null) 'doseNumberString': doseNumber,
+      'series': ?series,
+      'doseNumberString': ?doseNumber,
       'extension': [
         if (recurringExt)
           {
-            'url':
-                'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/doses-remaining-ext',
+            'url': 'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/doses-remaining-ext',
             'valueString': 'Recurring',
           },
         // The engine's per-series detail (immds_response.dart
@@ -837,8 +818,7 @@ void main() {
         // for a DTaP forecast.
         for (final name in detailSeries)
           {
-            'url':
-                'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/series-detail-ext',
+            'url': 'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/series-detail-ext',
             'extension': [
               {'url': 'seriesName', 'valueString': name},
             ],
@@ -944,10 +924,9 @@ void main() {
       return s.sublist(i, j < 0 ? s.length : j);
     }
 
-    List<String> obx(List<String> lines, String loinc) =>
-        lines
-            .where((l) => l.startsWith('OBX|') && _f(l, 3).startsWith(loinc))
-            .toList();
+    List<String> obx(List<String> lines, String loinc) => lines
+        .where((l) => l.startsWith('OBX|') && _f(l, 3).startsWith(loinc))
+        .toList();
 
     test(
       "2: split antigens come in CDSi's order, each named in its reason",
@@ -988,11 +967,10 @@ void main() {
 
     test('11: no next-dose number at or past a recurring dose', () {
       final forecast = block('ORC|RE||9999');
-      final numbered =
-          obx(
-            forecast,
-            '30973-2',
-          ).map((l) => '${_f(l, 4)}=${_f(l, 5)}').toList();
+      final numbered = obx(
+        forecast,
+        '30973-2',
+      ).map((l) => '${_f(l, 4)}=${_f(l, 5)}').toList();
       // Sub-ID 1: Tetanus dose 11, the recurring booster. 2: influenza dose 1,
       // before its recurring dose 2. 3: no series named; "Recurring" in the
       // doses-remaining extension says only that the series ends in a
@@ -1172,10 +1150,7 @@ void main() {
       expect(v2Escape(r'a|b^c~d\e&f'), r'a\F\b\S\c\R\d\E\e\T\f');
     });
     test('other separators are refused (IZ-12, IZ-13)', () {
-      expect(
-        () => V2Inbound.parse(r'MSH#^~\&#A'),
-        throwsFormatException,
-      );
+      expect(() => V2Inbound.parse(r'MSH#^~\&#A'), throwsFormatException);
     });
   });
 }

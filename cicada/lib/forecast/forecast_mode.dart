@@ -17,14 +17,14 @@ void setForecastMode(ForecastMode mode) {
 /// Returns the antigen supporting data map for the active mode.
 Map<String, AntigenSupportingData> get activeAntigenMap =>
     _currentMode == ForecastMode.who
-        ? whoAntigenSupportingDataMap
-        : antigenSupportingDataMap;
+    ? whoAntigenSupportingDataMap
+    : antigenSupportingDataMap;
 
 /// Returns the schedule supporting data for the active mode.
 ScheduleSupportingData get activeScheduleData =>
     _currentMode == ForecastMode.who
-        ? whoScheduleSupportingData
-        : scheduleSupportingData;
+    ? whoScheduleSupportingData
+    : scheduleSupportingData;
 
 /// Returns multi-antigen vaccine groups derived from the active schedule data.
 /// A multi-antigen group is any vaccine group that maps to more than one

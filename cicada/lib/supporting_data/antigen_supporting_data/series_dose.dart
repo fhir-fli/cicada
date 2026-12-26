@@ -1,7 +1,7 @@
 import 'package:cicada/cicada.dart';
 
 class SeriesDose {
-  SeriesDose({
+  new({
     this.doseNumber,
     this.age,
     this.preferableInterval,
@@ -14,54 +14,44 @@ class SeriesDose {
     this.seasonalRecommendation,
   });
 
-  factory SeriesDose.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return SeriesDose(
-      doseNumber:
-          json['doseNumber'] == null
-              ? null
-              : DoseNumber.fromJson(json['doseNumber'] as String),
-      age:
-          json['age'] == null || (json['age'] as List).isEmpty
-              ? null
-              : (json['age'] as List<dynamic>?)
-                  ?.map((e) => VaxAge.fromJson(e as Map<String, dynamic>))
-                  .toList(),
-      preferableInterval:
-          (json['interval'] as List<dynamic>?)
-              ?.map((e) => Interval.fromJson(e as Map<String, dynamic>))
-              .toList(),
-      allowableInterval:
-          json['allowableInterval'] == null
-              ? null
-              : Interval.fromJson(
-                json['allowableInterval'] as Map<String, dynamic>,
-              ),
-      preferableVaccine:
-          (json['preferableVaccine'] as List<dynamic>?)
-              ?.map((e) => Vaccine.fromJson(e as Map<String, dynamic>))
-              .toList(),
-      allowableVaccine:
-          (json['allowableVaccine'] as List<dynamic>?)
-              ?.map((e) => Vaccine.fromJson(e as Map<String, dynamic>))
-              .toList(),
-      inadvertentVaccine:
-          (json['inadvertentVaccine'] as List<dynamic>?)
-              ?.map((e) => Vaccine.fromJson(e as Map<String, dynamic>))
-              .toList(),
-      conditionalSkip:
-          (json['conditionalSkip'] as List<dynamic>?)
-              ?.map((e) => ConditionalSkip.fromJson(e as Map<String, dynamic>))
-              .toList(),
-      recurringDose:
-          json['recurringDose'] == null
-              ? null
-              : Binary.fromJson(json['recurringDose'] as String),
-      seasonalRecommendation:
-          json['seasonalRecommendation'] == null
-              ? null
-              : SeasonalRecommendation.fromJson(
-                json['seasonalRecommendation'] as Map<String, dynamic>,
-              ),
+      doseNumber: json['doseNumber'] == null
+          ? null
+          : DoseNumber.fromJson(json['doseNumber'] as String),
+      age: json['age'] == null || (json['age'] as List).isEmpty
+          ? null
+          : (json['age'] as List<dynamic>?)
+                ?.map((e) => VaxAge.fromJson(e as Map<String, dynamic>))
+                .toList(),
+      preferableInterval: (json['interval'] as List<dynamic>?)
+          ?.map((e) => Interval.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      allowableInterval: json['allowableInterval'] == null
+          ? null
+          : Interval.fromJson(
+              json['allowableInterval'] as Map<String, dynamic>,
+            ),
+      preferableVaccine: (json['preferableVaccine'] as List<dynamic>?)
+          ?.map((e) => Vaccine.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      allowableVaccine: (json['allowableVaccine'] as List<dynamic>?)
+          ?.map((e) => Vaccine.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      inadvertentVaccine: (json['inadvertentVaccine'] as List<dynamic>?)
+          ?.map((e) => Vaccine.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      conditionalSkip: (json['conditionalSkip'] as List<dynamic>?)
+          ?.map((e) => ConditionalSkip.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      recurringDose: json['recurringDose'] == null
+          ? null
+          : Binary.fromJson(json['recurringDose'] as String),
+      seasonalRecommendation: json['seasonalRecommendation'] == null
+          ? null
+          : SeasonalRecommendation.fromJson(
+              json['seasonalRecommendation'] as Map<String, dynamic>,
+            ),
     );
   }
 
@@ -89,8 +79,9 @@ class SeriesDose {
       if (allowableVaccine != null)
         'allowableVaccine': allowableVaccine?.map((e) => e.toJson()).toList(),
       if (inadvertentVaccine != null)
-        'inadvertentVaccine':
-            inadvertentVaccine?.map((e) => e.toJson()).toList(),
+        'inadvertentVaccine': inadvertentVaccine
+            ?.map((e) => e.toJson())
+            .toList(),
       if (conditionalSkip != null)
         'conditionalSkip': conditionalSkip?.map((e) => e.toJson()).toList(),
       if (recurringDose != null) 'recurringDose': recurringDose?.toJson(),

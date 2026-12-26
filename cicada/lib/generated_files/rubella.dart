@@ -18,10 +18,7 @@ final AntigenSupportingData rubella = AntigenSupportingData.fromJson({
     'dateOfBirth': {
       'immunityBirthDate': '01/01/1957',
       'exclusion': [
-        {
-          'exclusionCode': '055',
-          'exclusionTitle': 'Health care personnel',
-        },
+        {'exclusionCode': '055', 'exclusionTitle': 'Health care personnel'},
       ],
     },
   },
@@ -341,10 +338,7 @@ final AntigenSupportingData rubella = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Varicella vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'MMRV',
-              'cvx': '94',
-            },
+            {'vaccineType': 'MMRV', 'cvx': '94'},
           ],
         },
         {
@@ -356,10 +350,7 @@ final AntigenSupportingData rubella = AntigenSupportingData.fromJson({
               'recommendations for a definition of "severely '
               'immunocompromised").',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'MMRV',
-              'cvx': '94',
-            },
+            {'vaccineType': 'MMRV', 'cvx': '94'},
           ],
         },
         {
@@ -369,10 +360,7 @@ final AntigenSupportingData rubella = AntigenSupportingData.fromJson({
               'Do not vaccinate with MMRV if the patient has an HIV '
               'infection of any severity.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'MMRV',
-              'cvx': '94',
-            },
+            {'vaccineType': 'MMRV', 'cvx': '94'},
           ],
         },
       ],
@@ -663,10 +651,7 @@ final AntigenSupportingData rubella = AntigenSupportingData.fromJson({
           'beginAge': '18 years',
         },
         {
-          'observationCode': {
-            'text': 'Health care personnel',
-            'code': '055',
-          },
+          'observationCode': {'text': 'Health care personnel', 'code': '055'},
           'description':
               'Administer to healthcare personnel without evidence of '
               'immunity.',
@@ -676,10 +661,7 @@ final AntigenSupportingData rubella = AntigenSupportingData.fromJson({
               'considered immunity.',
         },
         {
-          'observationCode': {
-            'text': 'Post secondary student',
-            'code': '063',
-          },
+          'observationCode': {'text': 'Post secondary student', 'code': '063'},
           'description':
               'Administer to persons who are students in a postsecondary '
               'educational institution.',

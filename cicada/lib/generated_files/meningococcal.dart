@@ -37,10 +37,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to diphtheria toxoid.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'Meningococcal, MCV4O',
-              'cvx': '136',
-            },
+            {'vaccineType': 'Meningococcal, MCV4O', 'cvx': '136'},
             {
               'vaccineType':
                   'Meningococcal oligosaccharide (MenACWY), (MenB), PF',
@@ -406,18 +403,12 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
           'beginAge': '2 months',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '2 months',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease',
           'beginAge': '2 months',
         },
@@ -502,9 +493,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'earliestRecAge': '4 months',
-            },
+            {'earliestRecAge': '4 months'},
           ],
           'interval': [
             {
@@ -586,9 +575,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'earliestRecAge': '6 months',
-            },
+            {'earliestRecAge': '6 months'},
           ],
           'interval': [
             {
@@ -669,9 +656,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 4',
           'age': [
-            {
-              'earliestRecAge': '7 months',
-            },
+            {'earliestRecAge': '7 months'},
           ],
           'interval': [
             {
@@ -1121,10 +1106,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
           'beginAge': '2 months',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease',
           'beginAge': '2 months',
         },
@@ -1153,9 +1135,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'maxAge': '19 months',
-            },
+            {'maxAge': '19 months'},
           ],
           'interval': [
             {
@@ -1198,9 +1178,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'maxAge': '19 months',
-            },
+            {'maxAge': '19 months'},
           ],
           'interval': [
             {
@@ -1260,9 +1238,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 4',
           'age': [
-            {
-              'maxAge': '19 months',
-            },
+            {'maxAge': '19 months'},
           ],
           'interval': [
             {
@@ -1589,18 +1565,12 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
           'beginAge': '2 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '2 years',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease',
           'beginAge': '2 years',
         },
@@ -2051,10 +2021,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Military recruits',
-            'code': '064',
-          },
+          'observationCode': {'text': 'Military recruits', 'code': '064'},
           'description': 'Administer to military recruits.',
           'beginAge': '19 years',
         },
@@ -2400,8 +2367,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
+      'additionalMaterial': 'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
     },
     {
       'worksheetName': 'Risk Start 2-23 months',
@@ -2412,8 +2378,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
+      'additionalMaterial': 'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
     },
     {
       'worksheetName': 'Risk Hib-MenCY-TT 4-dose',
@@ -2424,8 +2389,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
+      'additionalMaterial': 'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
     },
     {
       'worksheetName': 'Risk 2-dose',
@@ -2436,8 +2400,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
+      'additionalMaterial': 'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
     },
     {
       'worksheetName': 'Risk 1-dose',
@@ -2448,8 +2411,7 @@ final AntigenSupportingData meningococcal = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
+      'additionalMaterial': 'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_2-menacwy-vaccination',
     },
   ],
 });

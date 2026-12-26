@@ -41,14 +41,14 @@ enum ErrSeverity {
   /// "Transaction was not successful."
   error('E');
 
-  const ErrSeverity(this.code);
+  new(this.code);
   final String code;
 }
 
 /// One ERR segment (Table 6-2). "Each error will have an ERR, so no repeats
 /// are allowed" in ERR-2.
 class V2Error {
-  const V2Error({
+  const new({
     required this.hl7Code,
     required this.severity,
     this.location,
@@ -99,11 +99,7 @@ class V2Error {
 
 /// Who the reply is from: MSH-3, MSH-4 and MSH-22.
 class ReplySender {
-  const ReplySender({
-    this.application = 'CICADA',
-    this.facility,
-    this.organization,
-  });
+  const new({this.application = 'CICADA', this.facility, this.organization});
 
   final String application;
   final String? facility;
@@ -130,8 +126,9 @@ String replyMsh(
   required String messageType,
   required String profile,
 }) {
-  final processing =
-      processingIdProblem(inbound) == null ? inbound.msh(11) : 'P';
+  final processing = processingIdProblem(inbound) == null
+      ? inbound.msh(11)
+      : 'P';
   return [
     'MSH',
     r'^~\&',

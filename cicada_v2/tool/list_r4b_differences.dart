@@ -84,7 +84,7 @@ Future<void> main(List<String> args) async {
 }
 
 class _Element {
-  _Element(this.max, this.types, this.required);
+  new(this.max, this.types, this.required);
   final String max;
   final String types;
   final String required;
@@ -126,10 +126,9 @@ Map<String, Map<String, _Element>> _read(String dir) {
           ].join(':'),
       ]..sort();
       final binding = m['binding'] as Map<String, dynamic>?;
-      final required =
-          binding?['strength'] == 'required'
-              ? '${binding?['valueSet'] ?? ''}'.split('|').first
-              : '';
+      final required = binding?['strength'] == 'required'
+          ? '${binding?['valueSet'] ?? ''}'.split('|').first
+          : '';
       els[m['path'] as String] = _Element(
         '${m['max']}',
         types.isEmpty

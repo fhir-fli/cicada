@@ -19,11 +19,7 @@ library;
 
 /// One recorded decision.
 class TraceEntry {
-  TraceEntry({
-    required this.step,
-    required this.subject,
-    required this.detail,
-  });
+  new({required this.step, required this.subject, required this.detail});
 
   /// The CDSi step this belongs to, e.g. `'8.14 best patient series'`.
   final String step;
@@ -40,10 +36,10 @@ class TraceEntry {
 
 /// Collects [TraceEntry]s while the engine runs.
 class ForecastTrace {
-  ForecastTrace._();
+  new _();
 
   /// Starts a new trace and installs it as [current].
-  factory ForecastTrace.begin() => current = ForecastTrace._();
+  factory begin() => current = ForecastTrace._();
 
   /// The trace currently collecting, or null when tracing is off.
   static ForecastTrace? current;
@@ -74,13 +70,10 @@ class ForecastTrace {
   String render({String? subjectFilter}) {
     final out = StringBuffer();
     for (final step in steps) {
-      final rows =
-          forStep(step).where((e) {
-            if (subjectFilter == null) return true;
-            return e.subject.toLowerCase().contains(
-              subjectFilter.toLowerCase(),
-            );
-          }).toList();
+      final rows = forStep(step).where((e) {
+        if (subjectFilter == null) return true;
+        return e.subject.toLowerCase().contains(subjectFilter.toLowerCase());
+      }).toList();
       if (rows.isEmpty) continue;
       out.writeln('──────────── $step');
       for (final e in rows) {

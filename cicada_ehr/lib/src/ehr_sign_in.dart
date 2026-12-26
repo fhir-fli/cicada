@@ -36,7 +36,7 @@ LaunchRequest launchRequestOf(Uri address) {
 /// A finished sign-in: a client that signs its requests, the server and the
 /// patient the EHR has open.
 class EhrSession {
-  const EhrSession({
+  const new({
     required this.client,
     required this.fhirBase,
     required this.patientId,
@@ -49,7 +49,7 @@ class EhrSession {
 
 /// A sign-in that cannot go on.
 class EhrSignInException implements Exception {
-  const EhrSignInException(this.message);
+  const new(this.message);
 
   final String message;
 
@@ -59,11 +59,7 @@ class EhrSignInException implements Exception {
 
 /// Starts and finishes the same-window SMART sign-in in [window].
 class EhrSignIn {
-  EhrSignIn({
-    required this.window,
-    this.clientId = cicadaClientId,
-    this.httpClient,
-  });
+  new({required this.window, this.clientId = cicadaClientId, this.httpClient});
 
   final BrowserWindow window;
   final String clientId;
@@ -144,7 +140,7 @@ class EhrSignIn {
 /// `completeRedirectLogin` builds over the tab's own storage. Any use of
 /// this one is a mistake, so it says so instead of keeping anything.
 class _NoTokensBeforeSignIn implements TokenStorage {
-  const _NoTokensBeforeSignIn();
+  const new();
 
   Never _used(String call) => throw StateError(
     'Token storage $call before the sign-in finished: starting the sign-in '

@@ -3,11 +3,7 @@ import 'package:flutter/foundation.dart';
 /// Demographics entered by the user.
 @immutable
 class PatientInfo {
-  const PatientInfo({
-    required this.birthDate,
-    required this.sex,
-    this.assessmentDate,
-  });
+  const new({required this.birthDate, required this.sex, this.assessmentDate});
 
   final DateTime birthDate;
   final PatientSex sex;
@@ -30,6 +26,6 @@ enum PatientSex {
   male('Male'),
   female('Female');
 
-  const PatientSex(this.displayName);
+  new(this.displayName);
   final String displayName;
 }

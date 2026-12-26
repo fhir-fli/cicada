@@ -19,17 +19,11 @@ final AntigenSupportingData whoInfluenza = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Pregnant',
-            'code': '1023',
-          },
+          'observationCode': {'text': 'Pregnant', 'code': '1023'},
           'description': 'Patient is pregnant',
         },
         {
-          'observationCode': {
-            'text': 'Healthcare worker',
-            'code': '1020',
-          },
+          'observationCode': {'text': 'Healthcare worker', 'code': '1020'},
           'description':
               'Patient is a healthcare worker with occupational exposure '
               'risk',

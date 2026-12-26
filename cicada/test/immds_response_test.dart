@@ -70,27 +70,24 @@ void main() {
     });
 
     test('has exactly one recommendation parameter', () {
-      final recParams =
-          noDoseResponse.parameter!
-              .where((p) => p.name.valueString == 'recommendation')
-              .toList();
+      final recParams = noDoseResponse.parameter!
+          .where((p) => p.name.valueString == 'recommendation')
+          .toList();
       expect(recParams.length, 1);
       expect(recParams.first.resource, isA<ImmunizationRecommendation>());
     });
 
     test('no-dose case has zero evaluation parameters', () {
-      final evalParams =
-          noDoseResponse.parameter!
-              .where((p) => p.name.valueString == 'evaluation')
-              .toList();
+      final evalParams = noDoseResponse.parameter!
+          .where((p) => p.name.valueString == 'evaluation')
+          .toList();
       expect(evalParams, isEmpty);
     });
 
     test('with-doses case has evaluation parameters', () {
-      final evalParams =
-          withDosesResponse.parameter!
-              .where((p) => p.name.valueString == 'evaluation')
-              .toList();
+      final evalParams = withDosesResponse.parameter!
+          .where((p) => p.name.valueString == 'evaluation')
+          .toList();
       expect(evalParams, isNotEmpty);
       for (final ep in evalParams) {
         expect(ep.resource, isA<ImmunizationEvaluation>());
@@ -229,10 +226,9 @@ void main() {
 
   group('ImmunizationEvaluation structure', () {
     test('each evaluation has required fields', () {
-      final evalParams =
-          withDosesResponse.parameter!
-              .where((p) => p.name.valueString == 'evaluation')
-              .toList();
+      final evalParams = withDosesResponse.parameter!
+          .where((p) => p.name.valueString == 'evaluation')
+          .toList();
 
       for (final ep in evalParams) {
         final eval = ep.resource! as ImmunizationEvaluation;
@@ -288,9 +284,7 @@ void main() {
         expect(eval.doseStatus.coding, isNotNull);
         // First coding is CDSi-compatible, second is HL7 standard
         final hl7DoseStatus = eval.doseStatus.coding!.where(
-          (c) =>
-              uriStr(c.system) ==
-              'http://terminology.hl7.org/CodeSystem/immunization-evaluation-dose-status',
+          (c) => uriStr(c.system) == 'http://terminology.hl7.org/CodeSystem/immunization-evaluation-dose-status',
         );
         expect(
           hl7DoseStatus,
@@ -301,10 +295,9 @@ void main() {
     });
 
     test('not-valid evaluations have doseStatusReason', () {
-      final evalParams =
-          withDosesResponse.parameter!
-              .where((p) => p.name.valueString == 'evaluation')
-              .toList();
+      final evalParams = withDosesResponse.parameter!
+          .where((p) => p.name.valueString == 'evaluation')
+          .toList();
 
       for (final ep in evalParams) {
         final eval = ep.resource! as ImmunizationEvaluation;
@@ -640,18 +633,16 @@ void main() {
             // The same physical dose exists in every series of the group, with
             // its own evaluation state. buildImmdsResponse evaluates the
             // prioritized series, so compare against that one.
-            final series =
-                group.prioritizedSeries.isNotEmpty
-                    ? group.prioritizedSeries.first
-                    : (group.series.isNotEmpty ? group.series.first : null);
+            final series = group.prioritizedSeries.isNotEmpty
+                ? group.prioritizedSeries.first
+                : (group.series.isNotEmpty ? group.series.first : null);
             if (series != null) {
               for (final dose in series.doses) {
                 if (dose.evalStatus == null) continue;
-                final expected =
-                    <EvalReason>{
-                      if (dose.evalReason != null) dose.evalReason!,
-                      ...dose.evalReasons,
-                    }.length;
+                final expected = <EvalReason>{
+                  if (dose.evalReason != null) dose.evalReason!,
+                  ...dose.evalReasons,
+                }.length;
                 if (expected <= 1) continue;
                 final e =
                     byDoseAndDisease['Immunization/${dose.doseId}|${antigen.targetDisease}'];
@@ -699,18 +690,16 @@ void main() {
         // can also carry the shared-decision qualifier, so a count comparison
         // would fail for a reason that is not a loss. What must hold is that
         // every reason the engine set appears somewhere in the response.
-        final setByEngine =
-            result.vaccineGroupForecasts.values
-                .expand((l) => l)
-                .map((f) => f.forecastReason?.toString())
-                .whereType<String>()
-                .toSet();
-        final emitted =
-            rec.recommendation
-                .expand((r) => r.forecastReason ?? <CodeableConcept>[])
-                .map((c) => c.text?.valueString)
-                .whereType<String>()
-                .toSet();
+        final setByEngine = result.vaccineGroupForecasts.values
+            .expand((l) => l)
+            .map((f) => f.forecastReason?.toString())
+            .whereType<String>()
+            .toSet();
+        final emitted = rec.recommendation
+            .expand((r) => r.forecastReason ?? <CodeableConcept>[])
+            .map((c) => c.text?.valueString)
+            .whereType<String>()
+            .toSet();
         for (final reason in setByEngine) {
           expect(
             emitted,
@@ -829,11 +818,7 @@ void main() {
         {'name': 'assessmentDate', 'valueDate': '2026-01-15'},
         {
           'name': 'patient',
-          'resource': {
-            'resourceType': 'Patient',
-            'id': '1',
-            'birthDate': dob,
-          },
+          'resource': {'resourceType': 'Patient', 'id': '1', 'birthDate': dob},
         },
       ],
     });
@@ -916,11 +901,7 @@ void main() {
         {'name': 'assessmentDate', 'valueDate': assessment},
         {
           'name': 'patient',
-          'resource': {
-            'resourceType': 'Patient',
-            'id': '1',
-            'birthDate': dob,
-          },
+          'resource': {'resourceType': 'Patient', 'id': '1', 'birthDate': dob},
         },
         {
           'name': 'immunization',
@@ -940,19 +921,17 @@ void main() {
       ],
     });
 
-    List<String> outcomeCodes(Parameters response) =>
-        response.parameter!
-            .where((p) => p.name.valueString == 'outcome')
-            .map((p) => p.resource! as OperationOutcome)
-            .expand((o) => o.issue)
-            .expand((i) => i.details?.coding ?? <Coding>[])
-            .map((c) => c.code?.toString() ?? '')
-            .toList();
+    List<String> outcomeCodes(Parameters response) => response.parameter!
+        .where((p) => p.name.valueString == 'outcome')
+        .map((p) => p.resource! as OperationOutcome)
+        .expand((o) => o.issue)
+        .expand((i) => i.details?.coding ?? <Coding>[])
+        .map((c) => c.code?.toString() ?? '')
+        .toList();
 
-    int evaluationCount(Parameters response) =>
-        response.parameter!
-            .where((p) => p.name.valueString == 'evaluation')
-            .length;
+    int evaluationCount(Parameters response) => response.parameter!
+        .where((p) => p.name.valueString == 'evaluation')
+        .length;
 
     // CDSi evaluates a "vaccine dose administered". A dose dated before birth
     // was not administered to this patient, so it cannot be evaluated. Before
@@ -977,20 +956,19 @@ void main() {
       );
       expect(outcomeCodes(response), contains('dose-after-assessment'));
       expect(evaluationCount(response), greaterThan(0));
-      final severities =
-          response.parameter!
-              .where((p) => p.name.valueString == 'outcome')
-              .map((p) => p.resource! as OperationOutcome)
-              .expand((o) => o.issue)
-              .where(
-                (i) =>
-                    i.details?.coding?.any(
-                      (c) => c.code?.toString() == 'dose-after-assessment',
-                    ) ??
-                    false,
-              )
-              .map((i) => i.severity)
-              .toList();
+      final severities = response.parameter!
+          .where((p) => p.name.valueString == 'outcome')
+          .map((p) => p.resource! as OperationOutcome)
+          .expand((o) => o.issue)
+          .where(
+            (i) =>
+                i.details?.coding?.any(
+                  (c) => c.code?.toString() == 'dose-after-assessment',
+                ) ??
+                false,
+          )
+          .map((i) => i.severity)
+          .toList();
       expect(severities, <IssueSeverity>[IssueSeverity.information]);
     });
 
@@ -1016,14 +994,12 @@ void main() {
         {'name': 'assessmentDate', 'valueDate': '2026-01-15'},
         {
           'name': 'patient',
-          'resource': {
-            'resourceType': 'Patient',
-            'id': '1',
-            'birthDate': dob,
-          },
+          'resource': {'resourceType': 'Patient', 'id': '1', 'birthDate': dob},
         },
-        for (final MapEntry<int, String> e
-            in <String>[cvx1, cvx2].asMap().entries)
+        for (final MapEntry<int, String> e in <String>[
+          cvx1,
+          cvx2,
+        ].asMap().entries)
           {
             'name': 'immunization',
             'resource': {
@@ -1042,14 +1018,13 @@ void main() {
       ],
     });
 
-    List<String> codes(Parameters response) =>
-        response.parameter!
-            .where((p) => p.name.valueString == 'outcome')
-            .map((p) => p.resource! as OperationOutcome)
-            .expand((o) => o.issue)
-            .expand((i) => i.details?.coding ?? <Coding>[])
-            .map((c) => c.code?.toString() ?? '')
-            .toList();
+    List<String> codes(Parameters response) => response.parameter!
+        .where((p) => p.name.valueString == 'outcome')
+        .map((p) => p.resource! as OperationOutcome)
+        .expand((o) => o.issue)
+        .expand((i) => i.details?.coding ?? <Coding>[])
+        .map((c) => c.code?.toString() ?? '')
+        .toList();
 
     // The same product twice on one day.
     test('two identical doses on one day are reported', () {
@@ -1101,10 +1076,9 @@ void main() {
           ],
         },
       });
-      return observationsFromConditions(
-        <Condition>[condition],
-        VaxDate(2020, 1, 1),
-      ).map((o) => o.observationCode ?? '').toList();
+      return observationsFromConditions(<Condition>[
+        condition,
+      ], VaxDate(2020, 1, 1)).map((o) => o.observationCode ?? '').toList();
     }
 
     // 16360009 Delta beta thalassemia is a descendant of 40108008 Thalassemia,
@@ -1144,7 +1118,7 @@ void main() {
             'resourceType': 'Patient',
             'id': '1',
             'birthDate': '1996-01-01',
-            if (gender != null) 'gender': gender,
+            'gender': ?gender,
           },
         },
       ];
@@ -1159,8 +1133,7 @@ void main() {
             'clinicalStatus': {
               'coding': [
                 {
-                  'system':
-                      'http://terminology.hl7.org/CodeSystem/condition-clinical',
+                  'system': 'http://terminology.hl7.org/CodeSystem/condition-clinical',
                   'code': 'active',
                 },
               ],
@@ -1168,8 +1141,7 @@ void main() {
             'verificationStatus': {
               'coding': [
                 {
-                  'system':
-                      'http://terminology.hl7.org/CodeSystem/condition-ver-status',
+                  'system': 'http://terminology.hl7.org/CodeSystem/condition-ver-status',
                   'code': 'confirmed',
                 },
               ],
@@ -1178,8 +1150,7 @@ void main() {
               {
                 'coding': [
                   {
-                    'system':
-                        'http://terminology.hl7.org/CodeSystem/condition-category',
+                    'system': 'http://terminology.hl7.org/CodeSystem/condition-category',
                     'code': 'problem-list-item',
                   },
                 ],

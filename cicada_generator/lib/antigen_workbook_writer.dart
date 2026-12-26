@@ -22,7 +22,7 @@ const _riskRow =
     'not one of the Excluded Indications)…';
 
 class AntigenWorkbookWriter {
-  AntigenWorkbookWriter({
+  new({
     this.overview = const [],
     this.changeHistory = const [],
     this.faq = const [],
@@ -61,10 +61,9 @@ class AntigenWorkbookWriter {
       while (!used.add(name)) {
         final suffix = ' ($n)';
         final base = (sheetNameFor ?? _defaultSheetName)(series[i], i);
-        name =
-            base.length + suffix.length > 31
-                ? base.substring(0, 31 - suffix.length).trim() + suffix
-                : base + suffix;
+        name = base.length + suffix.length > 31
+            ? base.substring(0, 31 - suffix.length).trim() + suffix
+            : base + suffix;
         n++;
       }
       _seriesSheet(excel[name], series[i]);

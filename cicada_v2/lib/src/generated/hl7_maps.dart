@@ -27,8 +27,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         max: '1',
         primaryTarget: 'MessageHeader[1]',
         segmentMap: 'MSH[MessageHeader]',
-        comments:
-            'Processing of the MSH segment results in the creation of a new MessageHeader resource',
+        comments: 'Processing of the MSH segment results in the creation of a new MessageHeader resource',
       ),
       MessageMapRow(
         sortOrder: '1',
@@ -38,15 +37,12 @@ const Map<String, MessageMap> hl7MessageMaps = {
         min: '1',
         max: '1',
         condition: MapCondition(
-          narrative:
-              'If there is a source in MSH-4, or known based on the configuration.',
+          narrative: 'If there is a source in MSH-4, or known based on the configuration.',
         ),
         primaryTarget: 'Provenance[1]',
         segmentMap: 'MSH[Provenance-Source]',
-        references:
-            'Provenance[1].target.reference=Bundle.id; Provenance[1].target.reference=MessageHeader[1].id',
-        comments:
-            'If the FHIR transformation does not yield a FHIR message, but only a set of resource (APIs, repository, etc.) than one should consider attaching this Provenance resource instance to the relevant FHIR resources generated.',
+        references: 'Provenance[1].target.reference=Bundle.id; Provenance[1].target.reference=MessageHeader[1].id',
+        comments: 'If the FHIR transformation does not yield a FHIR message, but only a set of resource (APIs, repository, etc.) than one should consider attaching this Provenance resource instance to the relevant FHIR resources generated.',
       ),
       MessageMapRow(
         sortOrder: '1',
@@ -58,8 +54,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         primaryTarget: 'Provenance[2]',
         segmentMap: 'MSH[Provenance-Transformation]',
         references: 'Provenance[2].target.reference=Bundle.id',
-        comments:
-            'If the FHIR transformation does not yield a FHIR Bunlde, but only a set of resource (APIs, repository, etc.) than one should consider attaching this Provenance resource instance to the relevant FHIR resources generated.',
+        comments: 'If the FHIR transformation does not yield a FHIR Bunlde, but only a set of resource (APIs, repository, etc.) than one should consider attaching this Provenance resource instance to the relevant FHIR resources generated.',
       ),
       MessageMapRow(
         sortOrder: '2',
@@ -74,8 +69,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         ),
         primaryTarget: 'Provenance[1].entity.what(Device)',
         segmentMap: 'SFT[Device]',
-        references:
-            'Provenance[1].entity.what.reference=Device.id\nProvenance[1].entity.role="derivation"',
+        references: 'Provenance[1].entity.what.reference=Device.id\nProvenance[1].entity.role="derivation"',
       ),
       MessageMapRow(
         sortOrder: '2',
@@ -89,8 +83,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         ),
         primaryTarget: 'Provenance[1].entity.what(Device)',
         segmentMap: 'SFT[Device]',
-        references:
-            'Provenance[1].entity.what.reference=Device.id\nProvenance[1].entity.role="source"',
+        references: 'Provenance[1].entity.what.reference=Device.id\nProvenance[1].entity.role="source"',
       ),
       MessageMapRow(
         sortOrder: '3',
@@ -109,8 +102,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         max: '1',
         primaryTarget: 'Patient[1]',
         segmentMap: 'PID[Patient]',
-        comments:
-            'Processing of the PID segment results in the creation of a new Patient resource',
+        comments: 'Processing of the PID segment results in the creation of a new Patient resource',
       ),
       MessageMapRow(
         sortOrder: '4',
@@ -121,8 +113,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         max: '1',
         condition: MapCondition(
           antlr: 'IF PID-33 AND PID-34 VALUED',
-          narrative:
-              'One  may drop PID-33 from the condition if PID-34 Last Update Facility is still sufficient without a date.',
+          narrative: 'One  may drop PID-33 from the condition if PID-34 Last Update Facility is still sufficient without a date.',
         ),
         primaryTarget: 'Provenance[4]',
         segmentMap: 'PID[Provenance-Patient]',
@@ -137,8 +128,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         max: '1',
         primaryTarget: 'Patient[1]',
         segmentMap: 'PD1[Patient]',
-        comments:
-            'Incorporate PD1 content into the Patient created from the PID segment.',
+        comments: 'Incorporate PD1 content into the Patient created from the PID segment.',
       ),
       MessageMapRow(
         sortOrder: '5',
@@ -147,9 +137,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Additional Demographics',
         min: '0',
         max: '1',
-        condition: MapCondition(
-          antlr: 'IF PD1-7 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PD1-7 VALUED'),
         primaryTarget: 'Observation[3]',
         segmentMap: 'PD1[Observation-LivingWill]',
         references: 'Observation[3].subject.reference=Patient[1].id',
@@ -164,8 +152,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         primaryTarget: 'RelatedPerson[1]',
         segmentMap: 'NK1[RelatedPerson]',
         references: 'RelatedPerson.patient.reference=Patient[1].id',
-        comments:
-            'Typically, each NK1 will be translated to either a new RelatedPerson resource or added as a new occurrence of Patient.contact, but it\'s possible to insert the NK1 data into both structures.',
+        comments: 'Typically, each NK1 will be translated to either a new RelatedPerson resource or added as a new occurrence of Patient.contact, but it\'s possible to insert the NK1 data into both structures.',
       ),
       MessageMapRow(
         sortOrder: '6',
@@ -201,14 +188,12 @@ const Map<String, MessageMap> hl7MessageMaps = {
         min: '1',
         max: '1',
         condition: MapCondition(
-          narrative:
-              'Only if the system wants to know about the encounter related to the immunization event',
+          narrative: 'Only if the system wants to know about the encounter related to the immunization event',
         ),
         primaryTarget: 'Encounter[1]',
         segmentMap: 'PV1[Encounter]',
         references: 'Encounter.subject.reference=Patient[1].id',
-        comments:
-            'Processing of the PV1 segment results in the creation of a new Encounter resource',
+        comments: 'Processing of the PV1 segment results in the creation of a new Encounter resource',
       ),
       MessageMapRow(
         sortOrder: '8.1',
@@ -217,9 +202,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Patient Visit',
         min: '1',
         max: '1',
-        condition: MapCondition(
-          antlr: 'IF PV1-43 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PV1-43 VALUED'),
         primaryTarget: 'Basic',
         segmentMap: 'PV1[Basic-EncounterHistory]',
         references:
@@ -242,9 +225,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Patient Visit',
         min: '1',
         max: '1',
-        condition: MapCondition(
-          antlr: 'IF PV1-20 VALUE',
-        ),
+        condition: MapCondition(antlr: 'IF PV1-20 VALUE'),
         primaryTarget: 'Coverage[1]',
         segmentMap: 'PV1[Coverage]',
         references: 'Coverage.beneficiary.reference=Patient[1].id',
@@ -258,8 +239,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         max: '1',
         primaryTarget: 'Encounter[1]',
         segmentMap: 'PV2[Encounter]',
-        comments:
-            'Incorporate PV2 content into the Encounter created from the PV1 segment.',
+        comments: 'Incorporate PV2 content into the Encounter created from the PV1 segment.',
       ),
       MessageMapRow(
         sortOrder: '8.3',
@@ -298,8 +278,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Insurance',
         min: '1',
         max: '1',
-        comments:
-            'Processing of the IN1 segment results in the creation of a new Coverage resource',
+        comments: 'Processing of the IN1 segment results in the creation of a new Coverage resource',
       ),
       MessageMapRow(
         sortOrder: '10.2',
@@ -308,8 +287,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Insurance Additional Information',
         min: '0',
         max: '1',
-        comments:
-            'Incorporate IN2 content into the Coverage created from the IN1 segment.',
+        comments: 'Incorporate IN2 content into the Coverage created from the IN1 segment.',
       ),
       MessageMapRow(
         sortOrder: '10.3',
@@ -318,8 +296,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Insurance Additional Information, Certification',
         min: '0',
         max: '1',
-        comments:
-            'Incorporate IN3 content into the Coverage created from the IN1 segment.',
+        comments: 'Incorporate IN3 content into the Coverage created from the IN1 segment.',
       ),
       MessageMapRow(
         sortOrder: '10.4',
@@ -362,8 +339,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         primaryTarget: 'Observation[1]',
         segmentMap: 'OBX[Observation-Component]',
         references: 'Observation[1].subject.reference=Patient[1].id',
-        comments:
-            'Note that when OBX-5 repeats, the standard mapping is to use Observation.component (see OBX[Observation-Component] map) rather than creating separate Observation instances.  However, we are aware that some profiles and implementation guides do separate the OBX into multiple observations depending on the OBX-2 value.  This is an example of a non-standard interpretation as the OBX should have been separated into multiple OBX segments to start.  Please consider the local profiles and implementation guides on how to manage these variants.',
+        comments: 'Note that when OBX-5 repeats, the standard mapping is to use Observation.component (see OBX[Observation-Component] map) rather than creating separate Observation instances.  However, we are aware that some profiles and implementation guides do separate the OBX into multiple observations depending on the OBX-2 value.  This is an example of a non-standard interpretation as the OBX should have been separated into multiple OBX segments to start.  Please consider the local profiles and implementation guides on how to manage these variants.',
       ),
       MessageMapRow(
         sortOrder: '11.2',
@@ -372,9 +348,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Participation (for Observation)',
         min: '0',
         max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-10 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-10 VALUED'),
         primaryTarget: 'Device[1]',
         segmentMap: 'PRT[Device]',
         references: 'Observation[1].device.reference=Device.id',
@@ -386,13 +360,10 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Participation (for Observation)',
         min: '0',
         max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-9 VALUED OR IF PRT-14 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-9 VALUED OR IF PRT-14 VALUED'),
         primaryTarget: 'Observation[1]',
         segmentMap: 'PRT[Observation-Location]',
-        comments:
-            'At this time we don\'t know of a use case for sending a location PRT to a patient level observations. We\'ve provided a mapping from PRT to Location but not way to link it to other resources in the Bundle. If there is a known use case, please comment on it so that we can develop a solution.',
+        comments: 'At this time we don\'t know of a use case for sending a location PRT to a patient level observations. We\'ve provided a mapping from PRT to Location but not way to link it to other resources in the Bundle. If there is a known use case, please comment on it so that we can develop a solution.',
       ),
       MessageMapRow(
         sortOrder: '11.2',
@@ -401,9 +372,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Participation (for Observation)',
         min: '0',
         max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-5 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-5 VALUED'),
         primaryTarget: 'PractitionerRole[1]',
         segmentMap: 'PRT[PractitionerRole]',
         references: 'Observation.performer.reference=PractitionerRole[1].id',
@@ -442,8 +411,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         primaryTarget: 'Immunization[1]',
         segmentMap: 'ORC[Immunization]',
         references: 'Immunization[1].patient.reference=Patient[1].id',
-        comments:
-            'Processing of each ORC segment results in the creation of a new Immunization resource',
+        comments: 'Processing of each ORC segment results in the creation of a new Immunization resource',
       ),
       MessageMapRow(
         sortOrder: '12.1',
@@ -453,14 +421,12 @@ const Map<String, MessageMap> hl7MessageMaps = {
         min: '1',
         max: '1',
         condition: MapCondition(
-          narrative:
-              'Only if the system wants to know about the order that lead to the immunization event',
+          narrative: 'Only if the system wants to know about the order that lead to the immunization event',
         ),
         primaryTarget: 'ServiceRequest[1]',
         segmentMap: 'ORC[ServiceRequest]',
         references: 'ServiceRequest.subject.reference=Patient[1].id',
-        comments:
-            'Processing of each ORC segment results in the creation of a new ServiceRequest resource if the receiving system wants to know about the order that lead to the immunization event',
+        comments: 'Processing of each ORC segment results in the creation of a new ServiceRequest resource if the receiving system wants to know about the order that lead to the immunization event',
       ),
       MessageMapRow(
         sortOrder: '12.2',
@@ -477,8 +443,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         segmentMap: 'PRT[PractitionerRole]',
         references:
             'Immunization.performer.actor.reference=PractitionerRole[2].id',
-        comments:
-            'Processing of each PRT segment typically results in the creation of a new Practitioner or PractitionerRole resource. \n\nThe decision between creating a Practitioner or PractitionerRole resource may depend on the availability of data related to the practitioner\'s role elsewhere in the message.\n\nIt may be possible to reuse a Practitioner resource in the bundle created from somewhere else in the bundle rather than creating a new resource for each PRT segment (eg, the same administering practictioner resource could be pointed to from multiple order segment groups) - if an implementer decides to do this, the system must be certain that it\'s the same person (same name, ID, etc) potentially even playing the same role (if the bundle uses PractitionerRole in addition to Practitioner).',
+        comments: 'Processing of each PRT segment typically results in the creation of a new Practitioner or PractitionerRole resource. \n\nThe decision between creating a Practitioner or PractitionerRole resource may depend on the availability of data related to the practitioner\'s role elsewhere in the message.\n\nIt may be possible to reuse a Practitioner resource in the bundle created from somewhere else in the bundle rather than creating a new resource for each PRT segment (eg, the same administering practictioner resource could be pointed to from multiple order segment groups) - if an implementer decides to do this, the system must be certain that it\'s the same person (same name, ID, etc) potentially even playing the same role (if the bundle uses PractitionerRole in addition to Practitioner).',
       ),
       MessageMapRow(
         sortOrder: '12.2',
@@ -504,8 +469,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
           antlr: 'IF PRT-4.1 EQUALS "OP" AND PRT-4.3 EQUALS "HL70443"',
           fhirPath: '(element("4.1")="OP")and(element("4.3")="HL70443")',
         ),
-        primaryTarget:
-            'Immunization[1].performer.function.coding.system="http://terminology.hl7.org/CodeSystem/v2-0443"',
+        primaryTarget: 'Immunization[1].performer.function.coding.system="http://terminology.hl7.org/CodeSystem/v2-0443"',
       ),
       MessageMapRow(
         sortOrder: '12.2',
@@ -547,8 +511,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
           antlr: 'IF PRT-4.1 EQUALS "AP" AND PRT-4.3 EQUALS "HL70443"',
           fhirPath: '(element("4.1")="AP")and(element("4.3")="HL70443")',
         ),
-        primaryTarget:
-            'Immunization[1].performer.function.coding.system="http://terminology.hl7.org/CodeSystem/v2-0443"',
+        primaryTarget: 'Immunization[1].performer.function.coding.system="http://terminology.hl7.org/CodeSystem/v2-0443"',
       ),
       MessageMapRow(
         sortOrder: '12.3',
@@ -589,8 +552,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         max: '1',
         primaryTarget: 'Immunization[1]',
         segmentMap: 'RXA[Immunization]',
-        comments:
-            'Incorporate RXA content into the Immunization created from the ORC segment in the same segment group.',
+        comments: 'Incorporate RXA content into the Immunization created from the ORC segment in the same segment group.',
       ),
       MessageMapRow(
         sortOrder: '12.5',
@@ -601,8 +563,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         max: '1',
         primaryTarget: 'Immunization[1]',
         segmentMap: 'RXR[Immunization]',
-        comments:
-            'Incorporate RXR content into the Immunization created from the ORC segment in the same segment group.',
+        comments: 'Incorporate RXR content into the Immunization created from the ORC segment in the same segment group.',
       ),
       MessageMapRow(
         sortOrder: '12.6',
@@ -621,13 +582,11 @@ const Map<String, MessageMap> hl7MessageMaps = {
         max: '1',
         condition: MapCondition(
           antlr: 'IF OBX-5 LST.count LESS THAN OR EQUALS 1 AND OBX-2 IS "NA"',
-          narrative:
-              'Some observations about the immunization may map to elements within the Immuniation resource rather than an independent Observation resource. For example, funding source, patient eligibility and educational material are often sent as OBX segments but map to Immunization elements.  Specific guidance on how to map, e.g., the US CDC implementation guide on immunizations, will be provided separately at a future time TBD.',
+          narrative: 'Some observations about the immunization may map to elements within the Immuniation resource rather than an independent Observation resource. For example, funding source, patient eligibility and educational material are often sent as OBX segments but map to Immunization elements.  Specific guidance on how to map, e.g., the US CDC implementation guide on immunizations, will be provided separately at a future time TBD.',
         ),
         primaryTarget: 'Observation[2]',
         segmentMap: 'OBX[Observation]',
-        references:
-            'Observation[2].subject.reference=Patient[1].id; Observation[2].partOf.reference=Immunization[1].id',
+        references: 'Observation[2].subject.reference=Patient[1].id; Observation[2].partOf.reference=Immunization[1].id',
       ),
       MessageMapRow(
         sortOrder: '12.6.1',
@@ -638,13 +597,11 @@ const Map<String, MessageMap> hl7MessageMaps = {
         max: '1',
         condition: MapCondition(
           antlr: 'IF OBX-5 LST.count GREATER THAN 1 AND OBX-2 IS NOT "NA"',
-          narrative:
-              'Some observations about the immunization may map to elements within the Immuniation resource rather than an independent Observation resource. For example, funding source, patient eligibility and educational material are often sent as OBX segments but map to Immunization elements.  Specific guidance on how to map, e.g., the US CDC implementation guide on immunizations, will be provided separately at a future time TBD.',
+          narrative: 'Some observations about the immunization may map to elements within the Immuniation resource rather than an independent Observation resource. For example, funding source, patient eligibility and educational material are often sent as OBX segments but map to Immunization elements.  Specific guidance on how to map, e.g., the US CDC implementation guide on immunizations, will be provided separately at a future time TBD.',
         ),
         primaryTarget: 'Observation[2]',
         segmentMap: 'OBX[Observation-Component]',
-        references:
-            'Observation[2].subject.reference=Patient[1].id; Observation[2].partOf.reference=Immunization[1].id',
+        references: 'Observation[2].subject.reference=Patient[1].id; Observation[2].partOf.reference=Immunization[1].id',
       ),
       MessageMapRow(
         sortOrder: '12.6.2',
@@ -653,9 +610,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Participation (for Observation)',
         min: '0',
         max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-10 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-10 VALUED'),
         primaryTarget: 'Device[2]',
         segmentMap: 'PRT[Device]',
         references: 'Observation[2].device.reference=Device[2].id',
@@ -667,9 +622,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Participation (for Observation)',
         min: '0',
         max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-9 VALUED OR IF PRT-14 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-9 VALUED OR IF PRT-14 VALUED'),
         primaryTarget: 'Observation[2]',
         segmentMap: 'PRT[Observation-Location]',
       ),
@@ -680,9 +633,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Participation (for Observation)',
         min: '0',
         max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-5 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-5 VALUED'),
         primaryTarget: 'PractitionerRole[4]',
         segmentMap: 'PRT[PractitionerRole]',
         references: 'Observation[2].performer.reference=PractitionerRole[4].id',
@@ -726,8 +677,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '1',
         fhirMax: '1',
         assignment: '"message"',
-        comments:
-            'Note that the assignment is according to the mapping principles for mapping definitions only.  There is no expectation that this is the actual Bundle.type being mapped to based on local implementation considerations.  Unless the progression actually is a FHIR Message.',
+        comments: 'Note that the assignment is according to the mapping principles for mapping definitions only.  There is no expectation that this is the actual Bundle.type being mapped to based on local implementation considerations.  Unless the progression actually is a FHIR Message.',
       ),
       FieldMapRow(
         sortOrder: '1',
@@ -788,8 +738,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'instant',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'Note that MSH-7 does not require a time offset while Bundle.timestamp does.  Implementers should configure the actual mapping according to local context of the transaction.',
+        comments: 'Note that MSH-7 does not require a time offset while Bundle.timestamp does.  Implementers should configure the actual mapping according to local context of the transaction.',
       ),
       FieldMapRow(
         sortOrder: '8',
@@ -1019,16 +968,13 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF MSH-24 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-24 NOT VALUED'),
         attribute: 'source[1].endpoint',
         fhirType: 'uri',
         fhirMin: '1',
         fhirMax: '1',
         dataTypeMap: 'HD[MessageHeader.source-endpoint]',
-        comments:
-            'We believe that if MSH-24 is vaued, although MSH-24 is rarely valued, it contains better information for the  MessageHeader.source.endpoint than MSH-3.  However, one may either still want to use MSH-3 in total or a combination of content from MSH-3 and MSH-24.  That is a local implementation decision to adjust the mapping accordingly based on clear knowledge of the content.\n\nIf both MSH-3 and MSH-24 are not valued, which is valid in HL7 v2, then the implementer needs to resolve how to assign MessageHeader.source as it is a required attribute.  Note that a data absent reason extension could be used to provide a reason and satisfy the mandatory FHIR attribute rules.  But do note that the use of the data-absent-reason extension may result  in a FHIR resource that is not usable by the recipient.',
+        comments: 'We believe that if MSH-24 is vaued, although MSH-24 is rarely valued, it contains better information for the  MessageHeader.source.endpoint than MSH-3.  However, one may either still want to use MSH-3 in total or a combination of content from MSH-3 and MSH-24.  That is a local implementation decision to adjust the mapping accordingly based on clear knowledge of the content.\n\nIf both MSH-3 and MSH-24 are not valued, which is valid in HL7 v2, then the implementer needs to resolve how to assign MessageHeader.source as it is a required attribute.  Note that a data absent reason extension could be used to provide a reason and satisfy the mandatory FHIR attribute rules.  But do note that the use of the data-absent-reason extension may result  in a FHIR resource that is not usable by the recipient.',
       ),
       FieldMapRow(
         sortOrder: '4',
@@ -1055,8 +1001,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'HD[Device]',
-        comments:
-            'Similar as for MSH-3, MSH-5 is paired with MSH-25 and depending on local use may need to use one, the other, or a combination of both.  We believe that MSH-25, when valued, provides the better information given its addition to the standard more recently.',
+        comments: 'Similar as for MSH-3, MSH-5 is paired with MSH-25 and depending on local use may need to use one, the other, or a combination of both.  We believe that MSH-25, when valued, provides the better information given its addition to the standard more recently.',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -1065,9 +1010,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF MSH-25 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-25 VALUED'),
         attribute: 'destination[1].name',
         fhirType: 'name',
         dataTypeMap: 'HD[MessageHeader.destination-name]',
@@ -1079,9 +1022,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF MSH-25 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-25 NOT VALUED'),
         attribute: 'destination[1].endpoint',
         fhirType: 'url',
         dataTypeMap: 'HD[MessageHeader.destination-endpoint]',
@@ -1093,9 +1034,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF MSH-23 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-23 NOT VALUED'),
         attribute: 'destination[1].receiver(Organization)',
         fhirType: 'Reference(Organization)',
         fhirMin: '0',
@@ -1109,8 +1048,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'DTM',
         v2Min: '1',
         v2Max: '1',
-        comments:
-            'If a message is always conveyed in a Bundle, then Bundle.timestamp could work. However, Bundle.timestamp may be better used to reflect the conversion.\n\nSee https://chat.fhir.org/#narrow/stream/179188-v2-to.20FHIR/topic/MessageHeader.2Etimestamp for a discussion on this topic.',
+        comments: 'If a message is always conveyed in a Bundle, then Bundle.timestamp could work. However, Bundle.timestamp may be better used to reflect the conversion.\n\nSee https://chat.fhir.org/#narrow/stream/179188-v2-to.20FHIR/topic/MessageHeader.2Etimestamp for a discussion on this topic.',
       ),
       FieldMapRow(
         sortOrder: '7',
@@ -1152,8 +1090,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ST',
         v2Min: '1',
         v2Max: '1',
-        comments:
-            'Need a gForge to request a MessageHeader.identifier (https://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=20704&start=0)\nNote that if a message is part of a batch, then the MSH goes to a "sub-bundle"..\nNote that as messages switch from V2 to FHIR and the response back from FHIR to V2, the "mapping engine" needs to track the actual MSH.10.00.00 value and Bundle.identifier value to connect responses correctly.',
+        comments: 'Need a gForge to request a MessageHeader.identifier (https://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=20704&start=0)\nNote that if a message is part of a batch, then the MSH goes to a "sub-bundle"..\nNote that as messages switch from V2 to FHIR and the response back from FHIR to V2, the "mapping engine" needs to track the actual MSH.10.00.00 value and Bundle.identifier value to connect responses correctly.',
       ),
       FieldMapRow(
         sortOrder: '11',
@@ -1175,8 +1112,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'VID',
         v2Min: '1',
         v2Max: '1',
-        comments:
-            'We agreed that the version of the v2 message that was used to transform into FHIR is addressed through Provenance.  Either the Provenance instance representing the original message can include in Provenance.entity.what a binary of the total original message, or the proposed MessageHeader.identifier containing MSH-10 provides the link to the original message.',
+        comments: 'We agreed that the version of the v2 message that was used to transform into FHIR is addressed through Provenance.  Either the Provenance instance representing the original message can include in Provenance.entity.what a binary of the total original message, or the proposed MessageHeader.identifier containing MSH-10 provides the link to the original message.',
       ),
       FieldMapRow(
         sortOrder: '13',
@@ -1193,8 +1129,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'There is no continuation pointer concept in FHIR.  When a continuation is used, the mapper needs to continue to obtain the additional data that is defined in the mappings.',
+        comments: 'There is no continuation pointer concept in FHIR.  When a continuation is used, the mapper needs to continue to obtain the additional data that is defined in the mappings.',
       ),
       FieldMapRow(
         sortOrder: '15',
@@ -1203,8 +1138,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'This field is not mapped as there is no continuation of a system level acknowledgement request beyond the mapping engine.  Any subsequent acknowledgement methods would be performed in the applicable subsequent transport methods.',
+        comments: 'This field is not mapped as there is no continuation of a system level acknowledgement request beyond the mapping engine.  Any subsequent acknowledgement methods would be performed in the applicable subsequent transport methods.',
       ),
       FieldMapRow(
         sortOrder: '16',
@@ -1213,8 +1147,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'Interacting with the recipient on what type/level or validation is asked to be reported and it is not yet clear what the appropriate mechanism is, e.g., using interactions using Task (as it is more application level interactions) and/or HTTP header  and/or other  mechanisms. Note that the MSH-16 values are typically pre-determined through an implementation guide.  Until then we encourage implementers to share feedback on how they are planning to address this that we can consider for inclusion',
+        comments: 'Interacting with the recipient on what type/level or validation is asked to be reported and it is not yet clear what the appropriate mechanism is, e.g., using interactions using Task (as it is more application level interactions) and/or HTTP header  and/or other  mechanisms. Note that the MSH-16 values are typically pre-determined through an implementation guide.  Until then we encourage implementers to share feedback on how they are planning to address this that we can consider for inclusion',
       ),
       FieldMapRow(
         sortOrder: '17',
@@ -1251,8 +1184,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMax: '1',
         dataTypeMap: 'CWE[Code]',
         vocabularyMap: 'PrincipalLanguageOfMessage',
-        comments:
-            'This does only cover the MessageHeader resource. Need to have clarity that if other resources that are part of the message that do not have Resource.meta.language valued, then it is assumed to follow MessageHeader.meta.language?? Doesn\'t seem RESTful, so what is the default for Resource.meta.language?',
+        comments: 'This does only cover the MessageHeader resource. Need to have clarity that if other resources that are part of the message that do not have Resource.meta.language valued, then it is assumed to follow MessageHeader.meta.language?? Doesn\'t seem RESTful, so what is the default for Resource.meta.language?',
       ),
       FieldMapRow(
         sortOrder: '20',
@@ -1273,8 +1205,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'Need to support multiple profiles. Also, comment on implicitRules is highly idealistic.',
+        comments: 'Need to support multiple profiles. Also, comment on implicitRules is highly idealistic.',
       ),
       FieldMapRow(
         sortOrder: '21',
@@ -1313,8 +1244,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '-1',
         dataTypeMap: 'XON[Organization]',
-        comments:
-            'This is an alternate representation of MSH-6.  The local implementation needs to determine whech components of HD vs. XON to be used and whether it may even yield a separate Organization reference.',
+        comments: 'This is an alternate representation of MSH-6.  The local implementation needs to determine whech components of HD vs. XON to be used and whether it may even yield a separate Organization reference.',
       ),
       FieldMapRow(
         sortOrder: '24',
@@ -1328,8 +1258,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'HD[MessageHeader.source-endpoint]',
-        comments:
-            'We believe that if MSH-24 is vaued, although it is rarely valued, it contains better information for the MessageHeader.source.endpoint.  However, one may either still want to use MSH-3 in total or a combination of content from MSH-3 and MSH-24.  That is a local implementation decision to adjust the mapping accordingly.',
+        comments: 'We believe that if MSH-24 is vaued, although it is rarely valued, it contains better information for the MessageHeader.source.endpoint.  However, one may either still want to use MSH-3 in total or a combination of content from MSH-3 and MSH-24.  That is a local implementation decision to adjust the mapping accordingly.',
       ),
       FieldMapRow(
         sortOrder: '24',
@@ -1363,8 +1292,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '1',
         assignment: '"unknown"',
-        comments:
-            'If both MSH-3 and MSH-24 are not valued, which is valid, then the implementer needs to resolve whether to assign this a known value since they know the context, or add the data absent reason extension to provide a reason and satisfies the mandatory FHIR attribute rules.  Note that the use of the data-absent-reason extension may result  in a FHIR resource that is not usable by the recipient.',
+        comments: 'If both MSH-3 and MSH-24 are not valued, which is valid, then the implementer needs to resolve whether to assign this a known value since they know the context, or add the data absent reason extension to provide a reason and satisfies the mandatory FHIR attribute rules.  Note that the use of the data-absent-reason extension may result  in a FHIR resource that is not usable by the recipient.',
       ),
       FieldMapRow(
         sortOrder: '25',
@@ -1378,8 +1306,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '-1',
         dataTypeMap: 'HD[MessageHeader.destination-endpoint]',
-        comments:
-            'We believe that if MSH-25 is vaued, although it is rarely valued, it contains better information for the MessageHeader.source.endpoint.  However, one may either still want to use MSH-5 in total or a combination of content from MSH-5 and MSH-25.  That is a local implementation decision to adjust the mapping accordingly.',
+        comments: 'We believe that if MSH-25 is vaued, although it is rarely valued, it contains better information for the MessageHeader.source.endpoint.  However, one may either still want to use MSH-5 in total or a combination of content from MSH-5 and MSH-25.  That is a local implementation decision to adjust the mapping accordingly.',
       ),
       FieldMapRow(
         sortOrder: '25',
@@ -1465,32 +1392,27 @@ const Map<String, FieldMap> hl7SegmentMaps = {
               'when you hold on to/persist the v2 message in a data store',
         ),
         attribute: 'entity[1].what(DocumentReference.content.attachment.url)',
-        comments:
-            'If there is an interest in holding to the original message by the recipient',
+        comments: 'If there is an interest in holding to the original message by the recipient',
       ),
       FieldMapRow(
         sortOrder: '0',
         identifier: 'MSH',
         condition: MapCondition(
-          narrative:
-              'when you do not hold on to/persist the v2 message in a data store',
+          narrative: 'when you do not hold on to/persist the v2 message in a data store',
         ),
         attribute: 'entity[1].what(DocumentReference.content.attachment.data)',
         assignment: '/v2.txt or v2.xml into base 64/',
-        comments:
-            'If there is an interest in holding to the original message by the recipient',
+        comments: 'If there is an interest in holding to the original message by the recipient',
       ),
       FieldMapRow(
         sortOrder: '0',
         identifier: 'MSH',
         condition: MapCondition(
-          narrative:
-              'when you do not hold on to/persist the v2 message in a data store',
+          narrative: 'when you do not hold on to/persist the v2 message in a data store',
         ),
         attribute: 'entity[1].what(DocumentReference.status)',
         assignment: '"current"',
-        comments:
-            'If there is an interest in holding to the original message by the recipient',
+        comments: 'If there is an interest in holding to the original message by the recipient',
       ),
       FieldMapRow(
         sortOrder: '0',
@@ -1521,9 +1443,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF MSH-3 AND MSH-24 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-3 AND MSH-24 VALUED'),
         attribute: 'entity[2].what(Device.identifier)',
         fhirType: 'Reference(Device)',
         dataTypeMap: 'HD[Identifier]',
@@ -1535,9 +1455,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF MSH-3 AND MSH-24 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-3 AND MSH-24 VALUED'),
         attribute: 'entity[2].role',
         fhirType: 'code',
         assignment: '"source"',
@@ -1549,9 +1467,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF MSH-22 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-22 NOT VALUED'),
         attribute: 'agent[1].who(Organization)',
         fhirType: 'Reference(Organization)',
         fhirMin: '1',
@@ -1565,9 +1481,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF MSH-22 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-22 NOT VALUED'),
         attribute: 'agent[1].type.coding.code',
         fhirType: 'code',
         fhirMin: '0',
@@ -1581,15 +1495,12 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF MSH-22 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-22 NOT VALUED'),
         attribute: 'agent[1].type.coding.system',
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://terminology.hl7.org/CodeSystem/provenance-participant-type"',
+        assignment: '"http://terminology.hl7.org/CodeSystem/provenance-participant-type"',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -1617,8 +1528,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         attribute: 'recorded',
         fhirMin: '1',
         fhirMax: '1',
-        comments:
-            'We note that this could have been mapped to the Provenance.occurred[x] attribute, but since Provenance.recorded is required and these two times are virtually the same, we opted to map to Provenance.recorded.',
+        comments: 'We note that this could have been mapped to the Provenance.occurred[x] attribute, but since Provenance.recorded is required and these two times are virtually the same, we opted to map to Provenance.recorded.',
       ),
       FieldMapRow(
         sortOrder: '7',
@@ -1745,8 +1655,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EI',
         v2Min: '0',
         v2Max: '-1',
-        comments:
-            'If MSH-21 can be translated into a uri, it can be used to populate Provenance.policy',
+        comments: 'If MSH-21 can be translated into a uri, it can be used to populate Provenance.policy',
       ),
       FieldMapRow(
         sortOrder: '22',
@@ -1785,8 +1694,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://terminology.hl7.org/CodeSystem/provenance-participant-type"',
+        assignment: '"http://terminology.hl7.org/CodeSystem/provenance-participant-type"',
       ),
       FieldMapRow(
         sortOrder: '23',
@@ -1840,8 +1748,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
   ),
   'MSH[Provenance-Transformation]': FieldMap(
     name: 'MSH[Provenance-Transformation]',
-    sourceFile:
-        'segments/HL7 Segment - FHIR R4_ MSH[Provenance-Transformation] - Sheet1.csv',
+    sourceFile: 'segments/HL7 Segment - FHIR R4_ MSH[Provenance-Transformation] - Sheet1.csv',
     rows: [
       FieldMapRow(
         sortOrder: '0',
@@ -1857,8 +1764,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         attribute: 'activity.coding.system',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/uv/v2mappings/CodeSystem/provenance-activity-type-v2-to-fhir"',
+        assignment: '"http://hl7.org/fhir/uv/v2mappings/CodeSystem/provenance-activity-type-v2-to-fhir"',
       ),
       FieldMapRow(
         sortOrder: '0',
@@ -1893,8 +1799,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'url',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://terminology.hl7.org/CodeSystem/provenance-participant-type"',
+        assignment: '"http://terminology.hl7.org/CodeSystem/provenance-participant-type"',
       ),
       FieldMapRow(
         sortOrder: '0',
@@ -1903,8 +1808,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'Reference(Organization|Device)',
         fhirMin: '1',
         fhirMax: '1',
-        assignment:
-            '/the organization owning or device performing the transformation by the mapping tool/',
+        assignment: '/the organization owning or device performing the transformation by the mapping tool/',
       ),
       FieldMapRow(
         sortOrder: '0',
@@ -1919,8 +1823,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         sortOrder: '0',
         identifier: 'MSH',
         condition: MapCondition(
-          narrative:
-              'when you do not hold on to/persist the v2 message in a data store',
+          narrative: 'when you do not hold on to/persist the v2 message in a data store',
         ),
         attribute: 'entity[1].what(DocumentReference.content.attachment.data)',
         assignment: '/v2.txt or v2.xml into base 64/',
@@ -2276,8 +2179,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMax: '-1',
         dataTypeMap: 'CWE[CodeableConcept]',
         vocabularyMap: 'Contact Role',
-        comments:
-            'Should we update the names in the base FHIR standard as the names and value sets are confusing?  It\'s normative, so has to have a very strong case.',
+        comments: 'Should we update the names in the base FHIR standard as the names and value sets are confusing?  It\'s normative, so has to have a very strong case.',
       ),
       FieldMapRow(
         sortOrder: '8',
@@ -2528,8 +2430,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'The job status is typically the patient\'s job status when the relationship indicates the NK1 is the employer. We invite feedback on whether or not an extension to Patient.contact is appropriate for this element.',
+        comments: 'The job status is typically the patient\'s job status when the relationship indicates the NK1 is the employer. We invite feedback on whether or not an extension to Patient.contact is appropriate for this element.',
       ),
       FieldMapRow(
         sortOrder: '35',
@@ -2539,8 +2440,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '-1',
         condition: MapCondition(
-          narrative:
-              'Use your local extension, e.g., US = US Core Race Extension, AUS = indiginous extension.',
+          narrative: 'Use your local extension, e.g., US = US Core Race Extension, AUS = indiginous extension.',
         ),
       ),
       FieldMapRow(
@@ -2642,8 +2542,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMax: '-1',
         dataTypeMap: 'CWE[CodeableConcept]',
         vocabularyMap: 'Relationship',
-        comments:
-            'Note that the value sets between Patient.contact.relationship and RelatedPerson.relationship are quite different.\nSee https://chat.fhir.org/#narrow/stream/179166-implementers/topic/relationship.20in.20Patient.2Econtact.20and.20RelatedPersonfor further discussion',
+        comments: 'Note that the value sets between Patient.contact.relationship and RelatedPerson.relationship are quite different.\nSee https://chat.fhir.org/#narrow/stream/179166-implementers/topic/relationship.20in.20Patient.2Econtact.20and.20RelatedPersonfor further discussion',
       ),
       FieldMapRow(
         sortOrder: '4',
@@ -2670,8 +2569,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '-1',
         dataTypeMap: 'XTN[ContactPoint]',
-        comments:
-            'ContactPoint.use would likely be "home" or "mobile", but picked up from XTN.2',
+        comments: 'ContactPoint.use would likely be "home" or "mobile", but picked up from XTN.2',
       ),
       FieldMapRow(
         sortOrder: '6',
@@ -2709,8 +2607,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMax: '-1',
         dataTypeMap: 'CWE[CodeableConcept]',
         vocabularyMap: 'ContactRole',
-        comments:
-            'Note that the value sets between Patient.contact.relationship and RelatedPerson.relationship are quite different.\nRelatedPerson.relationship is allowed to repeat and so can accept values from both NK1-3 and NK1-7\nSee https://chat.fhir.org/#narrow/stream/179166-implementers/topic/relationship.20in.20Patient.2Econtact.20and.20RelatedPerson for further discussion',
+        comments: 'Note that the value sets between Patient.contact.relationship and RelatedPerson.relationship are quite different.\nRelatedPerson.relationship is allowed to repeat and so can accept values from both NK1-3 and NK1-7\nSee https://chat.fhir.org/#narrow/stream/179166-implementers/topic/relationship.20in.20Patient.2Econtact.20and.20RelatedPerson for further discussion',
       ),
       FieldMapRow(
         sortOrder: '8',
@@ -2772,8 +2669,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XON',
         v2Min: '0',
         v2Max: '-1',
-        comments:
-            'Do we need to enhance the Organization resource to be able to serve as a next of kin or associated party?',
+        comments: 'Do we need to enhance the Organization resource to be able to serve as a next of kin or associated party?',
       ),
       FieldMapRow(
         sortOrder: '14',
@@ -2894,8 +2790,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XPN',
         v2Min: '0',
         v2Max: '-1',
-        comments:
-            'We could dupicate the patient-mothersmaidenname extension and add it to RelatedPerson if we need to',
+        comments: 'We could dupicate the patient-mothersmaidenname extension and add it to RelatedPerson if we need to',
       ),
       FieldMapRow(
         sortOrder: '27',
@@ -2933,8 +2828,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '-1',
         dataTypeMap: 'XPN[HumanName]',
-        comments:
-            'Do we need a way in RelatedPerson to distinguish between a "next of kin" and a "contact Person"?',
+        comments: 'Do we need a way in RelatedPerson to distinguish between a "next of kin" and a "contact Person"?',
       ),
       FieldMapRow(
         sortOrder: '31',
@@ -2991,8 +2885,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '-1',
         condition: MapCondition(
-          narrative:
-              'Use your local extension, e.g., US = US Core Race Extension, AUS = indiginous extension.',
+          narrative: 'Use your local extension, e.g., US = US Core Race Extension, AUS = indiginous extension.',
         ),
       ),
       FieldMapRow(
@@ -3221,8 +3114,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'OBX-2 determines the flavor of Observation.value[x] is used in OBX-5',
+        comments: 'OBX-2 determines the flavor of Observation.value[x] is used in OBX-5',
       ),
       FieldMapRow(
         sortOrder: '3',
@@ -3258,13 +3150,11 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          narrative:
-              'Map to Observation.partOf or Observation.hasMember or Observation.DerivedFrom according to the implementation guidance for the v2 message at hand, otherwise map to the extension-sub-id to enable the final destination to determine how to structure the observations.',
+          narrative: 'Map to Observation.partOf or Observation.hasMember or Observation.DerivedFrom according to the implementation guidance for the v2 message at hand, otherwise map to the extension-sub-id to enable the final destination to determine how to structure the observations.',
         ),
         attribute: '\$this',
         dataTypeMap: 'OG[Extension-Subidentifier]',
-        comments:
-            'OBX-4 Sub Identifier would determine how to use Observation.partOf or Observation.hasMember or Observation.DerivedFrom, but is highly dependent on the local implementation of OBX-4 or an implementation guide (e.g., LRI, Clinical Genomics).  That is not known at the standard level, so we cannot provide specific mapping guidance here.  However, if the mapper does not have access to the syntax used and its meaning, we need to be able to pass on OBX-4 Sub Identifier to the final destination that should know how to then structure it using FHIR attributes.',
+        comments: 'OBX-4 Sub Identifier would determine how to use Observation.partOf or Observation.hasMember or Observation.DerivedFrom, but is highly dependent on the local implementation of OBX-4 or an implementation guide (e.g., LRI, Clinical Genomics).  That is not known at the standard level, so we cannot provide specific mapping guidance here.  However, if the mapper does not have access to the syntax used and its meaning, we need to be able to pass on OBX-4 Sub Identifier to the final destination that should know how to then structure it using FHIR attributes.',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -3273,9 +3163,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "NM"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "NM"'),
         attribute: 'component[each].valueQuantity',
         fhirType: 'quantity',
         fhirMin: '0',
@@ -3291,8 +3179,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '-1',
         condition: MapCondition(
           antlr: 'IF OBX-2 IN ("ST", "FT", "TX")',
-          narrative:
-              'Any markup in ST, FT or TX data may not present properly given that valueString is a string data type',
+          narrative: 'Any markup in ST, FT or TX data may not present properly given that valueString is a string data type',
         ),
         attribute: 'component[each].valueString',
         fhirType: 'string',
@@ -3306,9 +3193,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "CF"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "CF"'),
         attribute: 'component[each].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -3322,9 +3207,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "CNE"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "CNE"'),
         attribute: 'component[each].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -3338,9 +3221,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "CE"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "CE"'),
         attribute: 'component[each].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -3354,9 +3235,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "CWE"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "CWE"'),
         attribute: 'component[each].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -3370,9 +3249,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "IS"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "IS"'),
         attribute: 'component[each].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -3386,9 +3263,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "DR"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "DR"'),
         attribute: 'component[each].valuePeriod',
         fhirType: 'Period',
         fhirMin: '0',
@@ -3402,9 +3277,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 IN ("DTM", "DT")',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 IN ("DTM", "DT")'),
         attribute: 'component[each].valueDateTime',
         fhirType: 'dateTime',
         fhirMin: '0',
@@ -3417,9 +3290,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "NR"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "NR"'),
         attribute: 'component[each].valueRange',
         fhirType: 'Range',
         fhirMin: '0',
@@ -3433,9 +3304,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "VR"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "VR"'),
         attribute: 'component[each].valueString',
         fhirType: 'string',
         fhirMin: '0',
@@ -3449,9 +3318,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "TM"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "TM"'),
         attribute: 'component[each].valueTime',
         fhirType: 'time',
         fhirMin: '0',
@@ -3481,8 +3348,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '-1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")',
         ),
         attribute: 'component[each].valueRatio[1]',
         fhirType: 'Ratio',
@@ -3498,8 +3364,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '-1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"',
         ),
         attribute: 'component[each].valueRange[1]',
         fhirType: 'Range',
@@ -3515,8 +3380,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '-1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "+"',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "+"',
         ),
         attribute: 'component[each].valueString',
         fhirType: 'string',
@@ -3532,8 +3396,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '-1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 NOT IN (":", "/", "-", "+")',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 NOT IN (":", "/", "-", "+")',
         ),
         attribute: 'component[each].valueQuantity[1]',
         fhirType: 'Quantity',
@@ -3564,11 +3427,8 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "NA"',
-        ),
-        comments:
-            'When OBX-2 is "NA" it cannot be mapped to Observation.component.  Use the guidance in HL7 Segment - FHIR R4: OBX[Observation].',
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "NA"'),
+        comments: 'When OBX-2 is "NA" it cannot be mapped to Observation.component.  Use the guidance in HL7 Segment - FHIR R4: OBX[Observation].',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -3579,17 +3439,14 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '-1',
         condition: MapCondition(
           antlr: 'IF OBX-2 EQUALS "ED" AND IF OBX-5.4 EQUALS "Base64"',
-          narrative:
-              'If none of the other observations in OBX-5 are not derived from the documentation included',
+          narrative: 'If none of the other observations in OBX-5 are not derived from the documentation included',
         ),
         attribute: 'component[each].extension[1].url',
         fhirType: 'uri',
         fhirMin: '1',
         fhirMax: '1',
-        assignment:
-            '"https://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.valueAttachment"',
-        comments:
-            'Some implementers may include in OBX-5 the documentation that the other OBX-5 components are derived from.  In that situations',
+        assignment: '"https://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.valueAttachment"',
+        comments: 'Some implementers may include in OBX-5 the documentation that the other OBX-5 components are derived from.  In that situations',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -3600,16 +3457,14 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '-1',
         condition: MapCondition(
           antlr: 'IF OBX-2 EQUALS "ED" AND IF OBX-5.4 EQUALS "Base64"',
-          narrative:
-              'If none of the other observations in OBX-5 are not derived from the documentation included',
+          narrative: 'If none of the other observations in OBX-5 are not derived from the documentation included',
         ),
         attribute: 'component[each].extension[1].valueAttachment',
         fhirType: 'Attachment',
         fhirMin: '1',
         fhirMax: '1',
         dataTypeMap: 'ED[Attachment]',
-        comments:
-            'We are for now addressing Base64 that cover .pdf, pictures and other binaries.  If somebody does this, we will address those.',
+        comments: 'We are for now addressing Base64 that cover .pdf, pictures and other binaries.  If somebody does this, we will address those.',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -3620,8 +3475,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '-1',
         condition: MapCondition(
           antlr: 'IF OBX-2 EQUALS "ED" AND IF OBX-5.4 EQUALS "Base64"',
-          narrative:
-              'And if other observation in OBX-5 are derived from the documentation included',
+          narrative: 'And if other observation in OBX-5 are derived from the documentation included',
         ),
         attribute: 'derivedFrom(DocumentReference)',
         fhirType: 'Reference',
@@ -3634,11 +3488,8 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "EI"',
-        ),
-        comments:
-            'Requires more work to properly map.  Use case: An OBX under OBR that points to the calibration/quality control/etc. settings/values/result/etc. that the other OBX-s under the OBR would be "subject" to.',
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "EI"'),
+        comments: 'Requires more work to properly map.  Use case: An OBX under OBR that points to the calibration/quality control/etc. settings/values/result/etc. that the other OBX-s under the OBR would be "subject" to.',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -3649,15 +3500,13 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '-1',
         condition: MapCondition(
           antlr: 'IF OBX-2 EQUALS "RP"',
-          narrative:
-              'If none of the other observations in OBX-5 are not derived from the documentation referenced',
+          narrative: 'If none of the other observations in OBX-5 are not derived from the documentation referenced',
         ),
         attribute: 'component[each].extension[1].url',
         fhirType: 'uri',
         fhirMin: '1',
         fhirMax: '1',
-        assignment:
-            '"https://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.valueAttachment"',
+        assignment: '"https://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.valueAttachment"',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -3668,16 +3517,14 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '-1',
         condition: MapCondition(
           antlr: 'IF OBX-2 EQUALS "RP"',
-          narrative:
-              'If none of the other observations in OBX-5 are not derived from the documentation referenced',
+          narrative: 'If none of the other observations in OBX-5 are not derived from the documentation referenced',
         ),
         attribute: 'component[each].extension[1].valueAttachment',
         fhirType: 'Attachment',
         fhirMin: '1',
         fhirMax: '1',
         dataTypeMap: 'RP[Attachment]',
-        comments:
-            'To be resolved when we resolve DocumentReference and valueAttachment',
+        comments: 'To be resolved when we resolve DocumentReference and valueAttachment',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -3688,8 +3535,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '-1',
         condition: MapCondition(
           antlr: 'IF OBX-2 EQUALS "RP"',
-          narrative:
-              'And if other observation in OBX-5 are derived from the documentation being referenced',
+          narrative: 'And if other observation in OBX-5 are derived from the documentation being referenced',
         ),
         attribute: 'derivedFrom(DocumentReference)',
         fhirType: 'Reference',
@@ -3702,9 +3548,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 IN ("NA", "NM")',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 IN ("NA", "NM")'),
         attribute: 'component[each].valueQuantity',
         fhirType: 'Quantity',
         dataTypeMap: 'CWE[Quantity]',
@@ -3717,14 +3561,12 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 NOT IN (":", "/", "-", "+")',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 NOT IN (":", "/", "-", "+")',
         ),
         attribute: 'component[each].valueQuantity[1]',
         fhirType: 'Quantity',
         dataTypeMap: 'CWE[Quantity]',
-        comments:
-            'Note that OBX-5 and OBX-6 resolve to different components for the same Quantity data type.',
+        comments: 'Note that OBX-5 and OBX-6 resolve to different components for the same Quantity data type.',
       ),
       FieldMapRow(
         sortOrder: '6',
@@ -3734,8 +3576,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"',
         ),
         attribute: 'component[each].valueRange[1].low',
         fhirType: 'SimpleQuantity',
@@ -3749,8 +3590,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"',
         ),
         attribute: 'component[each].valueRange[1].high',
         fhirType: 'SimpleQuantity',
@@ -3764,8 +3604,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")',
         ),
         attribute: 'component[each].valueRatio[1].numerator',
         fhirType: 'Quantity',
@@ -3779,8 +3618,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")',
         ),
         attribute: 'component[each].valueRatio[1].denominator',
         fhirType: 'Quantity',
@@ -3794,8 +3632,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '1',
         attribute: 'component[each].referenceRange.text',
-        comments:
-            'If OBX-7 is sufficiently parseable, then the low, high, type, appliesTo, and/or age may be used.',
+        comments: 'If OBX-7 is sufficiently parseable, then the low, high, type, appliesTo, and/or age may be used.',
       ),
       FieldMapRow(
         sortOrder: '8',
@@ -3830,8 +3667,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '-1',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/observation-nature-of-abnormal-test"',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/observation-nature-of-abnormal-test"',
       ),
       FieldMapRow(
         sortOrder: '10',
@@ -3867,9 +3703,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "X"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "X"'),
         attribute: 'status.extension[1].url',
         fhirType: 'uri',
         assignment: '"http://hl7.org/fhir/StructureDefinition/alternate-codes"',
@@ -3881,9 +3715,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "X"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "X"'),
         attribute: 'status.extension[1].valueCodeableConcept.coding.code',
         fhirType: 'CodeableConcept',
         assignment: '"X"',
@@ -3895,9 +3727,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "X"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "X"'),
         attribute: 'status.extension[1].valueCodeableConcept.coding.system',
         fhirType: 'string',
         assignment: '"http://terminology.hl7.org/CodeSystem/v2-0085"',
@@ -3909,9 +3739,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "N"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "N"'),
         attribute: 'dataAbsentReason.coding[2].code',
         assignment: '"not-asked"',
       ),
@@ -3922,9 +3750,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "N"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "N"'),
         attribute: 'dataAbsentReason.coding[2].system',
         assignment:
             '"http://terminology.hl7.org/CodeSystem/data-absent-reason"',
@@ -4019,8 +3845,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'CWE[CodeableConcept]',
-        comments:
-            'The cardinality of Observation.method is 0..1 while the source allows for multiple methods.  As we are not aware of anybody populating multiples in HL7 v2, we did not provide further mapping guidance.  If you need to support multiples, please submit a gForge to OO for the HL7 v2 to FHIR mapping Implementation Guide.',
+        comments: 'The cardinality of Observation.method is 0..1 while the source allows for multiple methods.  As we are not aware of anybody populating multiples in HL7 v2, we did not provide further mapping guidance.  If you need to support multiples, please submit a gForge to OO for the HL7 v2 to FHIR mapping Implementation Guide.',
       ),
       FieldMapRow(
         sortOrder: '18',
@@ -4046,8 +3871,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            '"http://hl7.org/fhir/StructureDefinition/observation-analysis-date-time"',
+        comments: '"http://hl7.org/fhir/StructureDefinition/observation-analysis-date-time"',
       ),
       FieldMapRow(
         sortOrder: '19',
@@ -4073,8 +3897,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'CWE[CodeableConcept]',
-        comments:
-            'The cardinality of Observation.bodySite is 0..1 while the source allows for multiple body sites.  As we are not aware of anybody populating multiples in HL7 v2, we did not provide further mapping guidance.  If you need to support multiples, please submit a gForge to OO for the HL7 v2 to FHIR mapping Implementation Guide.',
+        comments: 'The cardinality of Observation.bodySite is 0..1 while the source allows for multiple body sites.  As we are not aware of anybody populating multiples in HL7 v2, we did not provide further mapping guidance.  If you need to support multiples, please submit a gForge to OO for the HL7 v2 to FHIR mapping Implementation Guide.',
       ),
       FieldMapRow(
         sortOrder: '21',
@@ -4117,9 +3940,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XON',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-25 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-25 NOT VALUED'),
         attribute: 'performer[2](Organization)',
         fhirType: 'Reference(Organization)',
         fhirMin: '0',
@@ -4133,9 +3954,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XON',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-25 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-25 VALUED'),
         attribute: 'performer[2](PractitionerRole.organization(Organization))',
         fhirType: 'Reference(Organization)',
         fhirMin: '0',
@@ -4149,9 +3968,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XAD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-25 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-25 NOT VALUED'),
         attribute: 'performer[2](Organization.address)',
         fhirType: 'Address',
         fhirMin: '0',
@@ -4165,9 +3982,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XAD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-25 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-25 VALUED'),
         attribute:
             'performer[2](PractitionerRole.organization(Organization.address))',
         fhirType: 'Address',
@@ -4269,8 +4084,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/observation-structure-type"',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/observation-structure-type"',
       ),
       FieldMapRow(
         sortOrder: '30',
@@ -4295,8 +4109,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/observation-structure-type"',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/observation-structure-type"',
       ),
       FieldMapRow(
         sortOrder: '31',
@@ -4321,17 +4134,13 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT>1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT>1'),
         attribute: 'extension[1].url',
         fhirType: 'Reference',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.specimen"',
-        comments:
-            'Note that in v2 messages the observations that a calculated observation is derived from on and involve multiple specimens are typically not included with the message. To enable relating the calculated observation to the correct specimens it relates to, the v2 message should include the originating observations that in turn use OBX-33 to link to the correct specimens.  Without that, and if there are multiple specimens in OBX-33, there is no standard method to correctly associate the observation with the correct specimens.  The implementer will have to devise an appropriate method for that in their context.',
+        assignment: '"http://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.specimen"',
+        comments: 'Note that in v2 messages the observations that a calculated observation is derived from on and involve multiple specimens are typically not included with the message. To enable relating the calculated observation to the correct specimens it relates to, the v2 message should include the originating observations that in turn use OBX-33 to link to the correct specimens.  Without that, and if there are multiple specimens in OBX-33, there is no standard method to correctly associate the observation with the correct specimens.  The implementer will have to devise an appropriate method for that in their context.',
       ),
       FieldMapRow(
         sortOrder: '33',
@@ -4340,11 +4149,8 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT>1',
-        ),
-        attribute:
-            'extension[1].valueReference(Group.member.entity(Specimen.identifier[1]))',
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT>1'),
+        attribute: 'extension[1].valueReference(Group.member.entity(Specimen.identifier[1]))',
         fhirMin: '0',
         fhirMax: '1',
       ),
@@ -4355,14 +4161,11 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT>1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT>1'),
         attribute: 'extension[2].url',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.specimen"',
+        assignment: '"http://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.specimen"',
       ),
       FieldMapRow(
         sortOrder: '33',
@@ -4371,11 +4174,8 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT>1',
-        ),
-        attribute:
-            'extension[2].valueReference(Group.member.entity(Specimen.identifier[2]))',
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT>1'),
+        attribute: 'extension[2].valueReference(Group.member.entity(Specimen.identifier[2]))',
         fhirMin: '0',
         fhirMax: '1',
       ),
@@ -4386,9 +4186,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT=1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT=1'),
         attribute: 'specimen(Specimen.identifier[1])',
         fhirType: 'Identifier',
         dataTypeMap: 'EIP[Identifier-PlacerAssignedIdentifier]',
@@ -4400,9 +4198,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT=1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT=1'),
         attribute: 'specimen(Specimen.identifier[2])',
         fhirType: 'Identifier',
         dataTypeMap: 'EIP[Identifier-FillerAssignedIdentifier]',
@@ -4428,8 +4224,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'OBX-2 determines the flavor of Observation.value[x] is used in OBX-5.  The logic defined to date is part of OBX-5 mapping.',
+        comments: 'OBX-2 determines the flavor of Observation.value[x] is used in OBX-5.  The logic defined to date is part of OBX-5 mapping.',
       ),
       FieldMapRow(
         sortOrder: '3',
@@ -4443,8 +4238,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '1',
         fhirMax: '1',
         dataTypeMap: 'CWE[CodeableConcept]',
-        comments:
-            'Note that in Observation there is category field that depending on implementation guide and/or realm is required.   MSH-9.2 Trigger Event, the MSH-3 Sending Application and OBX-3 Observation Identifier\'s code system ontology  would inform how to value Observation.category.',
+        comments: 'Note that in Observation there is category field that depending on implementation guide and/or realm is required.   MSH-9.2 Trigger Event, the MSH-3 Sending Application and OBX-3 Observation Identifier\'s code system ontology  would inform how to value Observation.category.',
       ),
       FieldMapRow(
         sortOrder: '4',
@@ -4454,13 +4248,11 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          narrative:
-              'Map to Observation.partOf or Observation.hasMember or Observation.DerivedFrom according to the implementation guidance for the v2 message at hand, otherwise map to the extension-sub-id to enable the final destination to determine how to structure the observations.',
+          narrative: 'Map to Observation.partOf or Observation.hasMember or Observation.DerivedFrom according to the implementation guidance for the v2 message at hand, otherwise map to the extension-sub-id to enable the final destination to determine how to structure the observations.',
         ),
         attribute: '\$this',
         dataTypeMap: 'OG[Extension-Subidentifier]',
-        comments:
-            'OBX-4 Sub Identifier would determine how to use Observation.partOf or Observation.hasMember or Observation.DerivedFrom, but is highly dependent on the local implementation of OBX-4 or an implementation guide (e.g., LRI, Clinical Genomics).  That is not known at the standard level, so we cannot provide specific mapping guidance here.  However, if the mapper does not have access to the syntax used and its meaning, we need to be able to pass on OBX-4 Sub Identifier to the final destination that should know how to then structure it using FHIR attributes.',
+        comments: 'OBX-4 Sub Identifier would determine how to use Observation.partOf or Observation.hasMember or Observation.DerivedFrom, but is highly dependent on the local implementation of OBX-4 or an implementation guide (e.g., LRI, Clinical Genomics).  That is not known at the standard level, so we cannot provide specific mapping guidance here.  However, if the mapper does not have access to the syntax used and its meaning, we need to be able to pass on OBX-4 Sub Identifier to the final destination that should know how to then structure it using FHIR attributes.',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -4469,9 +4261,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "NM"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "NM"'),
         attribute: 'valueQuantity.value',
         fhirType: 'quantity',
         fhirMin: '0',
@@ -4487,8 +4277,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '-1',
         condition: MapCondition(
           antlr: 'IF OBX-2 IN ("ST", "FT", "TX")',
-          narrative:
-              'Any markup in ST, FT or TX data may not present properly given that valueString is a string data type',
+          narrative: 'Any markup in ST, FT or TX data may not present properly given that valueString is a string data type',
         ),
         attribute: 'valueString',
         fhirType: 'string',
@@ -4502,9 +4291,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "CF"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "CF"'),
         attribute: 'valueCodeableConcept[1]',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -4518,9 +4305,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "CNE"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "CNE"'),
         attribute: 'valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -4534,9 +4319,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "CE"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "CE"'),
         attribute: 'valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -4550,9 +4333,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "CWE"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "CWE"'),
         attribute: 'valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -4566,9 +4347,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "IS"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "IS"'),
         attribute: 'valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -4582,9 +4361,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "DR"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "DR"'),
         attribute: 'valuePeriod',
         fhirType: 'Period',
         fhirMin: '0',
@@ -4598,9 +4375,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 IN ("DTM", "DT")',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 IN ("DTM", "DT")'),
         attribute: 'valueDateTime',
         fhirType: 'dateTime',
         fhirMin: '0',
@@ -4613,9 +4388,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "NR"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "NR"'),
         attribute: 'valueRange',
         fhirType: 'Range',
         fhirMin: '0',
@@ -4629,9 +4402,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "VR"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "VR"'),
         attribute: 'valueString',
         fhirType: 'string',
         fhirMin: '0',
@@ -4645,9 +4416,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "TM"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "TM"'),
         attribute: 'valueTime',
         fhirType: 'time',
         fhirMin: '0',
@@ -4677,8 +4446,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '-1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")',
         ),
         attribute: 'valueRatio[1]',
         fhirType: 'Ratio',
@@ -4694,8 +4462,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '-1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"',
         ),
         attribute: 'valueRange[1]',
         fhirType: 'Range',
@@ -4711,8 +4478,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '-1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "+"',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "+"',
         ),
         attribute: 'valueString',
         fhirType: 'string',
@@ -4728,16 +4494,14 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '-1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 NOT IN (":", "/", "-", "+")',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 NOT IN (":", "/", "-", "+")',
         ),
         attribute: 'valueQuantity[1]',
         fhirType: 'Quantity',
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'SN[Quantity]',
-        comments:
-            'Note that OBX-5 and OBX-6 resolve to different components for the same Quantity data type.',
+        comments: 'Note that OBX-5 and OBX-6 resolve to different components for the same Quantity data type.',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -4762,16 +4526,13 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "NA"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "NA"'),
         attribute: 'valueSampedData',
         fhirType: 'SampledData',
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'NA[SampledData]',
-        comments:
-            'Full guidance on how to populate SampledData based on a single vector or an array will be provided in a future version based on interest.  Please submit a JIRA if you are interested.',
+        comments: 'Full guidance on how to populate SampledData based on a single vector or an array will be provided in a future version based on interest.  Please submit a JIRA if you are interested.',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -4787,8 +4548,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '1',
         fhirMax: '1',
-        assignment:
-            '"https://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.valueAttachment"',
+        assignment: '"https://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.valueAttachment"',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -4805,8 +4565,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '1',
         fhirMax: '1',
         dataTypeMap: 'ED[Attachment]',
-        comments:
-            'We are for now addressing Base64 that cover .pdf, pictures and other binaries.  If somebody does this, we will address those.',
+        comments: 'We are for now addressing Base64 that cover .pdf, pictures and other binaries.  If somebody does this, we will address those.',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -4815,11 +4574,8 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "EI"',
-        ),
-        comments:
-            'Requires more work to properly map.  Use case: An OBX under OBR that points to the calibration/quality control/etc. settings/values/result/etc. that the other OBX-s under the OBR would be "subject" to.',
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "EI"'),
+        comments: 'Requires more work to properly map.  Use case: An OBX under OBR that points to the calibration/quality control/etc. settings/values/result/etc. that the other OBX-s under the OBR would be "subject" to.',
       ),
       FieldMapRow(
         sortOrder: '',
@@ -4828,15 +4584,12 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "RP"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "RP"'),
         attribute: 'extension[1].url',
         fhirType: 'uri',
         fhirMin: '1',
         fhirMax: '1',
-        assignment:
-            '"https://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.valueAttachment"',
+        assignment: '"https://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.valueAttachment"',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -4845,16 +4598,26 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "RP"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "RP"'),
         attribute: 'extension[1].valueAttachment',
         fhirType: 'Attachment',
         fhirMin: '1',
         fhirMax: '1',
         dataTypeMap: 'ED[Attachment]',
-        comments:
-            'To be resolved when we resolve DocumentReference and valueAttachment',
+        comments: 'To be resolved when we resolve DocumentReference and valueAttachment',
+      ),
+      FieldMapRow(
+        sortOrder: '6',
+        identifier: 'OBX-6',
+        name: 'Units',
+        v2Type: 'CWE',
+        v2Min: '0',
+        v2Max: '1',
+        condition: MapCondition(antlr: 'IF OBX-2 IN ("NA", "NM")'),
+        attribute: 'valueQuantity[1]',
+        fhirType: 'Quantity',
+        dataTypeMap: 'CWE[Quantity]',
+        comments: 'Note that OBX-5 and OBX-6 resolve to different components for the same Quantity data type.',
       ),
       FieldMapRow(
         sortOrder: '6',
@@ -4864,13 +4627,12 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr: 'IF OBX-2 IN ("NA", "NM")',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 NOT IN (":", "/", "-", "+")',
         ),
         attribute: 'valueQuantity[1]',
         fhirType: 'Quantity',
         dataTypeMap: 'CWE[Quantity]',
-        comments:
-            'Note that OBX-5 and OBX-6 resolve to different components for the same Quantity data type.',
+        comments: 'Note that OBX-5 and OBX-6 resolve to different components for the same Quantity data type.',
       ),
       FieldMapRow(
         sortOrder: '6',
@@ -4880,25 +4642,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 NOT IN (":", "/", "-", "+")',
-        ),
-        attribute: 'valueQuantity[1]',
-        fhirType: 'Quantity',
-        dataTypeMap: 'CWE[Quantity]',
-        comments:
-            'Note that OBX-5 and OBX-6 resolve to different components for the same Quantity data type.',
-      ),
-      FieldMapRow(
-        sortOrder: '6',
-        identifier: 'OBX-6',
-        name: 'Units',
-        v2Type: 'CWE',
-        v2Min: '0',
-        v2Max: '1',
-        condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"',
         ),
         attribute: 'valueRange[1].low',
         fhirType: 'SimpleQuantity',
@@ -4912,8 +4656,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 EQUALS "-"',
         ),
         attribute: 'valueRange[1].high',
         fhirType: 'SimpleQuantity',
@@ -4927,8 +4670,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")',
         ),
         attribute: 'valueRatio[1].numerator',
         fhirType: 'Quantity',
@@ -4942,8 +4684,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")',
+          antlr: 'IF OBX-2 EQUALS "SN" AND OBX-5.1  NOT EQUALS "<>" AND OBX-5.3 IN (":", "/")',
         ),
         attribute: 'valueRatio[1].denominator',
         fhirType: 'Quantity',
@@ -4960,8 +4701,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'string',
         fhirMin: '0',
         fhirMax: '-1',
-        comments:
-            'If OBX-7 is sufficiently parseable, then the low, high, type, appliesTo, and/or age may be used.',
+        comments: 'If OBX-7 is sufficiently parseable, then the low, high, type, appliesTo, and/or age may be used.',
       ),
       FieldMapRow(
         sortOrder: '8',
@@ -4996,8 +4736,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '-1',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/observation-nature-of-abnormal-test"',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/observation-nature-of-abnormal-test"',
       ),
       FieldMapRow(
         sortOrder: '10',
@@ -5033,9 +4772,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "X"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "X"'),
         attribute: 'status.extension[1].url',
         fhirType: 'uri',
         assignment: '"http://hl7.org/fhir/StructureDefinition/alternate-codes"',
@@ -5047,9 +4784,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "X"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "X"'),
         attribute: 'status.extension[1].valueCodeableConcept.coding.code',
         fhirType: 'CodeableConcept',
         assignment: '"X"',
@@ -5061,9 +4796,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "X"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "X"'),
         attribute: 'status.extension[1].valueCodeableConcept.coding.system',
         fhirType: 'string',
         assignment: '"http://terminology.hl7.org/CodeSystem/v2-0085"',
@@ -5075,9 +4808,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "N"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "N"'),
         attribute: 'dataAbsentReason.coding[2].code',
         assignment: '"not-asked"',
       ),
@@ -5088,9 +4819,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "N"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "N"'),
         attribute: 'dataAbsentReason.coding[2].system',
         assignment:
             '"http://terminology.hl7.org/CodeSystem/data-absent-reason"',
@@ -5135,8 +4864,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'CWE[Organization]',
-        comments:
-            'We are mapping this to an identifier considering the definition (used for a unique identifier of the producer), although that does not fit the use of the CWE data type in HL7 v2.  Depending on context (e.g., US CLIA or IHE LTW, or ILW) this may reflect a location (US CLIA) or an organization (IHE LTW or ILW).',
+        comments: 'We are mapping this to an identifier considering the definition (used for a unique identifier of the producer), although that does not fit the use of the CWE data type in HL7 v2.  Depending on context (e.g., US CLIA or IHE LTW, or ILW) this may reflect a location (US CLIA) or an organization (IHE LTW or ILW).',
       ),
       FieldMapRow(
         sortOrder: '15',
@@ -5198,8 +4926,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'CWE[CodeableConcept]',
-        comments:
-            'The cardinality of Observation.method is 0..1 while the source allows for multiple methods.  As we are not aware of anybody populating multiples in HL7 v2, we did not provide further mapping guidance.  If you need to support multiples, please submit a gForge to OO for the HL7 v2 to FHIR mapping Implementation Guide.',
+        comments: 'The cardinality of Observation.method is 0..1 while the source allows for multiple methods.  As we are not aware of anybody populating multiples in HL7 v2, we did not provide further mapping guidance.  If you need to support multiples, please submit a gForge to OO for the HL7 v2 to FHIR mapping Implementation Guide.',
       ),
       FieldMapRow(
         sortOrder: '18',
@@ -5225,8 +4952,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            '"http://hl7.org/fhir/StructureDefinition/observation-analysis-date-time"',
+        comments: '"http://hl7.org/fhir/StructureDefinition/observation-analysis-date-time"',
       ),
       FieldMapRow(
         sortOrder: '19',
@@ -5252,8 +4978,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'CWE[CodeableConcept]',
-        comments:
-            'The cardinality of Observation.bodySite is 0..1 while the source allows for multiple body sites.  As we are not aware of anybody populating multiples in HL7 v2, we did not provide further mapping guidance.  If you need to support multiples, please submit a gForge to OO for the HL7 v2 to FHIR mapping Implementation Guide.',
+        comments: 'The cardinality of Observation.bodySite is 0..1 while the source allows for multiple body sites.  As we are not aware of anybody populating multiples in HL7 v2, we did not provide further mapping guidance.  If you need to support multiples, please submit a gForge to OO for the HL7 v2 to FHIR mapping Implementation Guide.',
       ),
       FieldMapRow(
         sortOrder: '21',
@@ -5296,9 +5021,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XON',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-25 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-25 NOT VALUED'),
         attribute: 'performer[2](Organization)',
         fhirType: 'Reference(Organization)',
         fhirMin: '0',
@@ -5312,9 +5035,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XON',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-25 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-25 VALUED'),
         attribute:
             'performer[2](PractitionerRole[1].organization(Organization))',
         fhirType: 'Reference(Organization)',
@@ -5329,9 +5050,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XAD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-25 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-25 NOT VALUED'),
         attribute: 'performer[2](Organization.address)',
         fhirType: 'Address',
         fhirMin: '0',
@@ -5345,11 +5064,8 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XAD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-25 VALUED',
-        ),
-        attribute:
-            'performer[2](PractitionerRole[1].organization(Organization.address))',
+        condition: MapCondition(antlr: 'IF OBX-25 VALUED'),
+        attribute: 'performer[2](PractitionerRole[1].organization(Organization.address))',
         fhirType: 'Address',
         fhirMin: '0',
         fhirMax: '-1',
@@ -5448,10 +5164,8 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/observation-structure-type"',
-        comments:
-            'The sub type was necessary in v2 to distinguish purpose of the observation when it appears in a message in the same group (e.g., answers to ask at order entry questions with actual results ).  Within FHIR flagging the observation may not be necessary, but that is not yet clear.  Until then, we will keep the thought of needing an extension, but not create it yet.',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/observation-structure-type"',
+        comments: 'The sub type was necessary in v2 to distinguish purpose of the observation when it appears in a message in the same group (e.g., answers to ask at order entry questions with actual results ).  Within FHIR flagging the observation may not be necessary, but that is not yet clear.  Until then, we will keep the thought of needing an extension, but not create it yet.',
       ),
       FieldMapRow(
         sortOrder: '30',
@@ -5476,8 +5190,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/observation-structure-type"',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/observation-structure-type"',
       ),
       FieldMapRow(
         sortOrder: '31',
@@ -5502,17 +5215,13 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT>1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT>1'),
         attribute: 'extension[1].url',
         fhirType: 'Reference',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.specimen"',
-        comments:
-            'Note that in v2 messages the observations that a calculated observation is derived from on and involve multiple specimens are typically not included with the message. To enable relating the calculated observation to the correct specimens it relates to, the v2 message should include the originating observations that in turn use OBX-33 to link to the correct specimens.  Without that, and if there are multiple specimens in OBX-33, there is no standard method to correctly associate the observation with the correct specimens.  The implementer will have to devise an appropriate method for that in their context.',
+        assignment: '"http://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.specimen"',
+        comments: 'Note that in v2 messages the observations that a calculated observation is derived from on and involve multiple specimens are typically not included with the message. To enable relating the calculated observation to the correct specimens it relates to, the v2 message should include the originating observations that in turn use OBX-33 to link to the correct specimens.  Without that, and if there are multiple specimens in OBX-33, there is no standard method to correctly associate the observation with the correct specimens.  The implementer will have to devise an appropriate method for that in their context.',
       ),
       FieldMapRow(
         sortOrder: '33',
@@ -5521,11 +5230,8 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT>1',
-        ),
-        attribute:
-            'extension[1].valueReference(Group.member.entity(Specimen.identifier[1]))',
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT>1'),
+        attribute: 'extension[1].valueReference(Group.member.entity(Specimen.identifier[1]))',
         fhirMin: '0',
         fhirMax: '1',
       ),
@@ -5536,14 +5242,11 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT>1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT>1'),
         attribute: 'extension[2].url',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.specimen"',
+        assignment: '"http://hl7.org/fhir/5.0/StructureDefinition/extension-Observation.specimen"',
       ),
       FieldMapRow(
         sortOrder: '33',
@@ -5552,11 +5255,8 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT>1',
-        ),
-        attribute:
-            'extension[2].valueReference(Group.member.entity(Specimen.identifier[2]))',
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT>1'),
+        attribute: 'extension[2].valueReference(Group.member.entity(Specimen.identifier[2]))',
         fhirMin: '0',
         fhirMax: '1',
       ),
@@ -5567,9 +5267,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT=1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT=1'),
         attribute: 'specimen(Specimen.identifier[1])',
         fhirType: 'Identifier',
         dataTypeMap: 'EIP[Identifier-PlacerAssignedIdentifier]',
@@ -5581,9 +5279,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT=1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT=1'),
         attribute: 'specimen(Specimen.identifier[2])',
         fhirType: 'Identifier',
         dataTypeMap: 'EIP[Identifier-FillerAssignedIdentifier]',
@@ -6009,8 +5705,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '1',
         fhirMax: '1',
         vocabularyMap: 'OrderControlCode[ServiceRequest.status]',
-        comments:
-            'This is a complicated mapping where .status, .intent, and Task get involved that may have various localized interpretation.',
+        comments: 'This is a complicated mapping where .status, .intent, and Task get involved that may have various localized interpretation.',
       ),
       FieldMapRow(
         sortOrder: '1',
@@ -6186,9 +5881,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EI',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If ORC-4 data type "EI" is used',
-        ),
+        condition: MapCondition(narrative: 'If ORC-4 data type "EI" is used'),
         attribute: 'requisition[1].value',
         fhirType: 'Identifier',
         fhirMin: '0',
@@ -6201,9 +5894,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EI',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If ORC-4 data type "EI" is used',
-        ),
+        condition: MapCondition(narrative: 'If ORC-4 data type "EI" is used'),
         attribute: 'requisition[1].type.coding.code',
         fhirType: 'code',
         fhirMin: '0',
@@ -6215,9 +5906,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         identifier: 'ORC-4',
         name: 'Placer Group Number',
         v2Type: 'EI',
-        condition: MapCondition(
-          narrative: 'If ORC-4 data type "EI" is used',
-        ),
+        condition: MapCondition(narrative: 'If ORC-4 data type "EI" is used'),
         attribute: 'requisition[1].type.coding.system',
         fhirType: 'uri',
         fhirMin: '0',
@@ -6231,15 +5920,12 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If ORC-4 data type "EIP" is used',
-        ),
+        condition: MapCondition(narrative: 'If ORC-4 data type "EIP" is used'),
         attribute: 'requisition[2].value',
         fhirType: 'Identifier',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'Note that the ORC-4 data type was changed from EI to EIP in 2.8.2 and then changed back to EI in 2.9 while ORC-38 was added.  This mapping ensures that a Filler Group Number always is mapped to ServiceRequest.identifier.',
+        comments: 'Note that the ORC-4 data type was changed from EI to EIP in 2.8.2 and then changed back to EI in 2.9 while ORC-38 was added.  This mapping ensures that a Filler Group Number always is mapped to ServiceRequest.identifier.',
       ),
       FieldMapRow(
         sortOrder: '4',
@@ -6248,9 +5934,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If ORC-4 data type "EIP" is used',
-        ),
+        condition: MapCondition(narrative: 'If ORC-4 data type "EIP" is used'),
         attribute: 'requisition[2].type.coding.code',
         fhirType: 'code',
         fhirMin: '0',
@@ -6264,9 +5948,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If ORC-4 data type "EIP" is used',
-        ),
+        condition: MapCondition(narrative: 'If ORC-4 data type "EIP" is used'),
         attribute: 'requisition[2].type.coding.system',
         fhirType: 'uri',
         fhirMin: '0',
@@ -6361,8 +6043,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        comments:
-            'This will be addressed in a future edition when addressing parent relationships for micro results.',
+        comments: 'This will be addressed in a future edition when addressing parent relationships for micro results.',
       ),
       FieldMapRow(
         sortOrder: '9',
@@ -6470,8 +6151,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '2',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/servicerequest-order-callback-phone-number"',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/servicerequest-order-callback-phone-number"',
       ),
       FieldMapRow(
         sortOrder: '14',
@@ -6500,8 +6180,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'dateTime',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'We are requesting ballot feedback on how systems are using ORC-15 today so that we can either establish a mapping or define a new extension',
+        comments: 'We are requesting ballot feedback on how systems are using ORC-15 today so that we can either establish a mapping or define a new extension',
       ),
       FieldMapRow(
         sortOrder: '16',
@@ -6510,9 +6189,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF ORC-5 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF ORC-5 NOT VALUED'),
         attribute: 'extension[3].url',
         fhirType: 'uri',
         fhirMin: '1',
@@ -6527,9 +6204,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF ORC-5 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF ORC-5 NOT VALUED'),
         attribute: 'extension[3].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '1',
@@ -6593,8 +6268,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'XON[Organization]',
-        comments:
-            'PractitionerRole.location is an alternative mapping, we invite ballot comments on which element in PractitionerRole is best.',
+        comments: 'PractitionerRole.location is an alternative mapping, we invite ballot comments on which element in PractitionerRole is best.',
       ),
       FieldMapRow(
         sortOrder: '22',
@@ -6634,8 +6308,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         attribute:
             'requester(PractitionerRole.practitioner(Practitioner.address))',
         dataTypeMap: 'XAD[Address]',
-        comments:
-            'We request feedback on whether this address is more directly related to the Practitioner rather than the PractitionerRole',
+        comments: 'We request feedback on whether this address is more directly related to the Practitioner rather than the PractitionerRole',
       ),
       FieldMapRow(
         sortOrder: '25',
@@ -7204,8 +6877,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'This will be mapped when the ARG segment is mapped to security labels',
+        comments: 'This will be mapped when the ARG segment is mapped to security labels',
       ),
       FieldMapRow(
         sortOrder: '13',
@@ -7214,8 +6886,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'DT',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'This will be mapped when the ARG segment is mapped to security labels',
+        comments: 'This will be mapped when the ARG segment is mapped to security labels',
       ),
       FieldMapRow(
         sortOrder: '14',
@@ -7382,8 +7053,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '1',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName"',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName"',
       ),
       FieldMapRow(
         sortOrder: '6',
@@ -7397,8 +7067,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '1',
         fhirMax: '1',
         dataTypeMap: 'XPN[String]',
-        comments:
-            'This may not be the second name if there are repeats in PID-5. ext.patientMothersMaiden (string) also exists if we prefer.',
+        comments: 'This may not be the second name if there are repeats in PID-5. ext.patientMothersMaiden (string) also exists if we prefer.',
       ),
       FieldMapRow(
         sortOrder: '7',
@@ -7411,8 +7080,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'date',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'PROPOSAL MOVE TO IG IMPLEMENTATION GUIDANCE SECTION: Use ISO 8601 to establish the re-formatting from HL7 v2 data type to HL7 FHIR data type, particularly when mapping a platform datetime to platform date.  ADD OTHER REFERENCES ON HOW TO ACHIEVE THESE CONVERSIONS in Java, CSHarp, etc., etc.',
+        comments: 'PROPOSAL MOVE TO IG IMPLEMENTATION GUIDANCE SECTION: Use ISO 8601 to establish the re-formatting from HL7 v2 data type to HL7 FHIR data type, particularly when mapping a platform datetime to platform date.  ADD OTHER REFERENCES ON HOW TO ACHIEVE THESE CONVERSIONS in Java, CSHarp, etc., etc.',
       ),
       FieldMapRow(
         sortOrder: '7',
@@ -7421,9 +7089,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'DTM',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PID-7 LENGTH GREATER THAN 8',
-        ),
+        condition: MapCondition(antlr: 'IF PID-7 LENGTH GREATER THAN 8'),
         attribute: 'birthDate.extension[1].url',
         fhirType: 'uri',
         fhirMin: '1',
@@ -7438,9 +7104,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'DTM',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PID-7 LENGTH GREATER THAN 8',
-        ),
+        condition: MapCondition(antlr: 'IF PID-7 LENGTH GREATER THAN 8'),
         attribute: 'birthDate.extension[1].valueDateTime',
         fhirType: 'dateTime',
         fhirMin: '1',
@@ -7481,12 +7145,10 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '-1',
         condition: MapCondition(
-          narrative:
-              'PID-10 is may map different based on local requirements and should use the local extension, e.g., US = US Core Race Extension, AUS = indiginous extension.',
+          narrative: 'PID-10 is may map different based on local requirements and should use the local extension, e.g., US = US Core Race Extension, AUS = indiginous extension.',
         ),
         proposedExtension: 'local implementation',
-        comments:
-            'For an international document, it may not be possible to come up with a FHIR value set for race.  Therefore the appropriate extension for the local implementation should be used based on preferably a country/realm specific extension, e.g., US Core Race Extension for the US or the Indiginous Extension for Australia.',
+        comments: 'For an international document, it may not be possible to come up with a FHIR value set for race.  Therefore the appropriate extension for the local implementation should be used based on preferably a country/realm specific extension, e.g., US Core Race Extension for the US or the Indiginous Extension for Australia.',
       ),
       FieldMapRow(
         sortOrder: '11',
@@ -7516,8 +7178,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'ID[String]',
-        comments:
-            'This may not be the second occurrence if PID-11 repeats. Because PID-11 can repeat but PID-12 cannot, it\'s not appropriate to include PID-12 in an iteration of .address populated from PID-11',
+        comments: 'This may not be the second occurrence if PID-11 repeats. Because PID-11 can repeat but PID-12 cannot, it\'s not appropriate to include PID-12 in an iteration of .address populated from PID-11',
       ),
       FieldMapRow(
         sortOrder: '12',
@@ -7527,8 +7188,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF PID-11 LST.COUNT EQUALS 1 AND PID-11.9 IS VALUED NOT EQUAL PID-12',
+          antlr: 'IF PID-11 LST.COUNT EQUALS 1 AND PID-11.9 IS VALUED NOT EQUAL PID-12',
         ),
         attribute: 'address[2].district',
         fhirType: 'string',
@@ -7541,9 +7201,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PID-11 LST.COUNT GREATER THAN 1',
-        ),
+        condition: MapCondition(antlr: 'IF PID-11 LST.COUNT GREATER THAN 1'),
         attribute: 'address[2].district',
         fhirType: 'string',
         fhirMin: '0',
@@ -7557,9 +7215,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PID-11 IS NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PID-11 IS NOT VALUED'),
         attribute: 'address[1].district',
         fhirType: 'string',
         fhirMin: '0',
@@ -7586,9 +7242,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PID-13.2 IS NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PID-13.2 IS NOT VALUED'),
         attribute: 'telecom[1].use',
         assignment: '"home"',
       ),
@@ -7612,9 +7266,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PID-14.2 IS NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PID-14.2 IS NOT VALUED'),
         attribute: 'telecom[2].use',
         assignment: '"work"',
       ),
@@ -7631,8 +7283,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMax: '-1',
         dataTypeMap: 'CWE[CodeableConcept]',
         vocabularyMap: 'PrimaryLanguage',
-        comments:
-            'During implementation, if you know that the value in PID-15 is the preferred patient language, then Patient.communication.preferred can be set to "true".',
+        comments: 'During implementation, if you know that the value in PID-15 is the preferred patient language, then Patient.communication.preferred can be set to "true".',
       ),
       FieldMapRow(
         sortOrder: '16',
@@ -7683,8 +7334,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CX',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'Mapped in PID[Account]. In some systems, PID-18 may contain a visit identifier. If that is the case for a given implementation, then a mapping to an Encounter may be more appropriate',
+        comments: 'Mapped in PID[Account]. In some systems, PID-18 may contain a visit identifier. If that is the case for a given implementation, then a mapping to an Encounter may be more appropriate',
       ),
       FieldMapRow(
         sortOrder: '19',
@@ -7697,8 +7347,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'string',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'the value set for Identifier.type doesn\'t contain SSN but it does have SB (social beneficiary)',
+        comments: 'the value set for Identifier.type doesn\'t contain SSN but it does have SB (social beneficiary)',
       ),
       FieldMapRow(
         sortOrder: '19',
@@ -7757,8 +7406,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '1',
         assignment: '"http://hl7.org/fhir/sid/us-ssn"',
-        comments:
-            'If working in a jurisdiction other than the US and this field is used for the local SSN equivalent, a different system will need to be identified.',
+        comments: 'If working in a jurisdiction other than the US and this field is used for the local SSN equivalent, a different system will need to be identified.',
       ),
       FieldMapRow(
         sortOrder: '20',
@@ -7791,12 +7439,10 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Min: '0',
         v2Max: '-1',
         condition: MapCondition(
-          narrative:
-              'If PID-22 is for administrative purposes use, then use your local extension, e.g., for US = US Core Ethnicity.',
+          narrative: 'If PID-22 is for administrative purposes use, then use your local extension, e.g., for US = US Core Ethnicity.',
         ),
         proposedExtension: 'local implementation',
-        comments:
-            'For an international document, it may not be possible to come up with a FHIR value set for ethnic group.  Therefore the appropriate extension for the local implementation should be used based on preferably a country/realm specific extension, e.g., US Core Ethnicity for the US.',
+        comments: 'For an international document, it may not be possible to come up with a FHIR value set for ethnic group.  Therefore the appropriate extension for the local implementation should be used based on preferably a country/realm specific extension, e.g., US Core Ethnicity for the US.',
       ),
       FieldMapRow(
         sortOrder: '23',
@@ -7831,9 +7477,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PID-25 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PID-25 NOT VALUED'),
         attribute: 'multipleBirthBoolean',
         fhirType: 'boolean',
         fhirMin: '0',
@@ -7967,9 +7611,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PID-29 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PID-29 NOT VALUED'),
         attribute: 'deceasedBoolean',
         fhirType: 'boolean',
         fhirMin: '0',
@@ -8100,8 +7742,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'If this is necessary, it should be an update to the existing animal extension',
+        comments: 'If this is necessary, it should be an update to the existing animal extension',
       ),
       FieldMapRow(
         sortOrder: '38',
@@ -8150,8 +7791,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '1',
         fhirMax: '1',
         dataTypeMap: 'CWE[CodeableConcept]',
-        comments:
-            'The standard extension does not include a value set.  Also suggest that the extension should not be limited to "country".  Consider adding a .type to the extension to distinguish tribal vs. "country" (or whatever we call it), or otherwise add an extension for tribal citizenship to accommodate the return flow.',
+        comments: 'The standard extension does not include a value set.  Also suggest that the extension should not be limited to "country".  Consider adding a .type to the extension to distinguish tribal vs. "country" (or whatever we call it), or otherwise add an extension for tribal citizenship to accommodate the return flow.',
       ),
       FieldMapRow(
         sortOrder: '40',
@@ -8573,8 +8213,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://terminology.hl7.org/CodeSystem/provenance-participant-type"',
+        assignment: '"http://terminology.hl7.org/CodeSystem/provenance-participant-type"',
       ),
       FieldMapRow(
         sortOrder: '35',
@@ -8647,8 +8286,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '1',
         condition: MapCondition(
           antlr: 'IF PRT-2 IS "D"',
-          narrative:
-              'inactivate the relationship between the mapped resource that the PRT segment is asociated with in the message with the Device resource.',
+          narrative: 'inactivate the relationship between the mapped resource that the PRT segment is asociated with in the message with the Device resource.',
         ),
       ),
       FieldMapRow(
@@ -8660,8 +8298,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '1',
         condition: MapCondition(
           antlr: 'IF PRT-2 IS IN ("A", "S", "U", X")',
-          narrative:
-              'activate the relationship between the mapped resource that the PRT segment is asociated with in the message with the Device resource.',
+          narrative: 'activate the relationship between the mapped resource that the PRT segment is asociated with in the message with the Device resource.',
         ),
       ),
       FieldMapRow(
@@ -8727,9 +8364,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EI',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          narrative: 'If it represents a HRF or AIDC',
-        ),
+        condition: MapCondition(narrative: 'If it represents a HRF or AIDC'),
         attribute: 'udiCarrier[1]',
         fhirType: 'BackboneElement',
         fhirMin: '0',
@@ -8743,9 +8378,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EI',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          narrative: 'If not an HRF or AIDC',
-        ),
+        condition: MapCondition(narrative: 'If not an HRF or AIDC'),
         attribute: 'identifier',
         fhirType: 'Identifier',
         fhirMin: '0',
@@ -8759,8 +8392,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'DTM',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'We are not aware of current use of this field.  If used, that may indicate that mapping to DeviceUseStatement may be better.  Please submit a JIRA when you are using this field.',
+        comments: 'We are not aware of current use of this field.  If used, that may indicate that mapping to DeviceUseStatement may be better.  Please submit a JIRA when you are using this field.',
       ),
       FieldMapRow(
         sortOrder: '12',
@@ -8769,8 +8401,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'DTM',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'We are not aware of current use of this field.  If used, that may indicate that mapping to DeviceUseStatement may be better.  Please submit a JIRA when you are using this field.',
+        comments: 'We are not aware of current use of this field.  If used, that may indicate that mapping to DeviceUseStatement may be better.  Please submit a JIRA when you are using this field.',
       ),
       FieldMapRow(
         sortOrder: '13',
@@ -8902,8 +8533,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
   ),
   'PRT[Observation-Location]': FieldMap(
     name: 'PRT[Observation-Location]',
-    sourceFile:
-        'segments/HL7 Segment - FHIR R4_ PRT[Observation-Location] - Sheet1.csv',
+    sourceFile: 'segments/HL7 Segment - FHIR R4_ PRT[Observation-Location] - Sheet1.csv',
     rows: [
       FieldMapRow(
         sortOrder: '1',
@@ -8922,8 +8552,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '1',
         condition: MapCondition(
           antlr: 'IF PRT-2 IS "D"',
-          narrative:
-              'inactivate the relationship between the mapped resource that the PRT segment is asociated with in the message with the location on the Observation resource.',
+          narrative: 'inactivate the relationship between the mapped resource that the PRT segment is asociated with in the message with the location on the Observation resource.',
         ),
       ),
       FieldMapRow(
@@ -8935,8 +8564,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '1',
         condition: MapCondition(
           antlr: 'IF PRT-2 IS IN ("A", "S", "U", X")',
-          narrative:
-              'activate the relationship between the mapped resource that the PRT segment is asociated with in the message with the location on the Observation resource.',
+          narrative: 'activate the relationship between the mapped resource that the PRT segment is asociated with in the message with the location on the Observation resource.',
         ),
       ),
       FieldMapRow(
@@ -9175,8 +8803,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '1',
         condition: MapCondition(
           antlr: 'IF PRT-2 IS "D"',
-          narrative:
-              'inactivate the relationship between the mapped resource that the PRT segment is asociated with in the message with the PractitionerRole resource.',
+          narrative: 'inactivate the relationship between the mapped resource that the PRT segment is asociated with in the message with the PractitionerRole resource.',
         ),
       ),
       FieldMapRow(
@@ -9188,8 +8815,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '1',
         condition: MapCondition(
           antlr: 'IF PRT-2 IS IN ("A", "S", "U", X")',
-          narrative:
-              'activate the relationship between the mapped resource that the PRT segment is asociated with in the message with the PractitionerRole resource.',
+          narrative: 'activate the relationship between the mapped resource that the PRT segment is asociated with in the message with the PractitionerRole resource.',
         ),
         comments: 'Need to address Operation',
       ),
@@ -9227,8 +8853,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'XCN[Practitioner]',
-        comments:
-            'While PRT may contain multiple persons within one PRT, we believe this to be rare, and when it happens, the implementer needs to determine how to best resolve that.',
+        comments: 'While PRT may contain multiple persons within one PRT, we believe this to be rare, and when it happens, the implementer needs to determine how to best resolve that.',
       ),
       FieldMapRow(
         sortOrder: '6',
@@ -9269,8 +8894,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'XON[Organization]',
-        comments:
-            'While PRT may contain multiple organizations within one PRT, we believe this to be rare, and when it happens, the implementer needs to determine how to best resolve that.',
+        comments: 'While PRT may contain multiple organizations within one PRT, we believe this to be rare, and when it happens, the implementer needs to determine how to best resolve that.',
       ),
       FieldMapRow(
         sortOrder: '9',
@@ -9284,8 +8908,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'PL[Location]',
-        comments:
-            'While PRT may contain multiple locations within one PRT, we believe this to be rare, and when it happens, the implementer needs to determine how to best resolve that.',
+        comments: 'While PRT may contain multiple locations within one PRT, we believe this to be rare, and when it happens, the implementer needs to determine how to best resolve that.',
       ),
       FieldMapRow(
         sortOrder: '10',
@@ -9347,9 +8970,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 NOT VALUED'),
         attribute: 'telecom',
         fhirType: 'ContactPoint',
         fhirMin: '0',
@@ -9363,9 +8984,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "B"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "B"'),
         attribute: 'telecom[1]',
         fhirType: 'ContactPoint',
         fhirMin: '0',
@@ -9379,9 +8998,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "C"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "C"'),
         attribute: 'telecom[2]',
         fhirType: 'ContactPoint',
         fhirMin: '0',
@@ -9395,9 +9012,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "E"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "E"'),
         attribute: 'telecom[3]',
         fhirType: 'ContactPoint',
         fhirMin: '0',
@@ -9411,9 +9026,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "F"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "F"'),
         attribute: 'telecom[4]',
         fhirType: 'ContactPoint',
         fhirMin: '0',
@@ -9427,9 +9040,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "H"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "H"'),
         attribute: 'telecom[5]',
         fhirType: 'ContactPoint',
         fhirMin: '0',
@@ -9443,9 +9054,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "O"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "O"'),
         attribute: 'telecom[6]',
         fhirType: 'ContactPoint',
         fhirMin: '0',
@@ -9515,9 +9124,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23.1 IS "B"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23.1 IS "B"'),
         attribute: 'telecom[1].extension[1].url',
         fhirType: 'uri',
         fhirMin: '0',
@@ -9532,9 +9139,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23.1 IS "B"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23.1 IS "B"'),
         attribute: 'telecom[1].extension[1].valueBoolean',
         fhirType: 'boolean',
         fhirMin: '0',
@@ -9548,9 +9153,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23.1 IS "C"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23.1 IS "C"'),
         attribute: 'telecom[2].extension[1].url',
         fhirType: 'uri',
         fhirMin: '0',
@@ -9565,9 +9168,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23.1 IS "C"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23.1 IS "C"'),
         attribute: 'telecom[2].extension[1].valueBoolean',
         fhirType: 'boolean',
         fhirMin: '0',
@@ -9581,9 +9182,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23.1 IS "E"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23.1 IS "E"'),
         attribute: 'telecom[3].extension[1].url',
         fhirType: 'uri',
         fhirMin: '0',
@@ -9598,9 +9197,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23.1 IS "E"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23.1 IS "E"'),
         attribute: 'telecom[3].extension[1].valueBoolean',
         fhirType: 'boolean',
         fhirMin: '0',
@@ -9614,9 +9211,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "F"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "F"'),
         attribute: 'telecom[4].extension[1].url',
         fhirType: 'uri',
         fhirMin: '0',
@@ -9631,9 +9226,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "F"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "F"'),
         attribute: 'telecom[4].extension[1].valueBoolean',
         fhirType: 'boolean',
         fhirMin: '0',
@@ -9647,9 +9240,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "H"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "H"'),
         attribute: 'telecom[5].extension[1].url',
         fhirType: 'uri',
         fhirMin: '0',
@@ -9664,9 +9255,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "H"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "H"'),
         attribute: 'telecom[5].extension[1].valueBoolean',
         fhirType: 'boolean',
         fhirMin: '0',
@@ -9680,9 +9269,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "O"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "O"'),
         attribute: 'telecom[6].extension[1].url',
         fhirType: 'uri',
         fhirMin: '0',
@@ -9697,9 +9284,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "O"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "O"'),
         attribute: 'telecom[6].extension[1].valueBoolean',
         fhirType: 'boolean',
         fhirMin: '0',
@@ -9847,8 +9432,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '1',
         attribute: 'location[3].extension.url',
         fhirType: 'uri',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/subject-locationClassification"',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/subject-locationClassification"',
       ),
       FieldMapRow(
         sortOrder: '11',
@@ -10131,8 +9715,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/5.0/StructureDefinition/extension-EncounterHistory.location.location',
+        assignment: '"http://hl7.org/fhir/5.0/StructureDefinition/extension-EncounterHistory.location.location',
         comments: 'This is intended to be on EncounterHistory.location[1]',
       ),
       FieldMapRow(
@@ -10159,8 +9742,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/5.0/StructureDefinition/extension-EncounterHistory.location.location.status"',
+        assignment: '"http://hl7.org/fhir/5.0/StructureDefinition/extension-EncounterHistory.location.location.status"',
       ),
       FieldMapRow(
         sortOrder: '43',
@@ -10186,10 +9768,8 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/5.0/StructureDefinition/extension-EncounterHistory.location',
-        comments:
-            'This is intended to be an extension on the same EncounterHistory.location[1]',
+        assignment: '"http://hl7.org/fhir/5.0/StructureDefinition/extension-EncounterHistory.location',
+        comments: 'This is intended to be an extension on the same EncounterHistory.location[1]',
       ),
       FieldMapRow(
         sortOrder: '43',
@@ -10202,8 +9782,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/subject-locationClassification"',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/subject-locationClassification"',
       ),
       FieldMapRow(
         sortOrder: '43',
@@ -10212,8 +9791,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'PL',
         v2Min: '0',
         v2Max: '1',
-        attribute:
-            'extension[2].valueExtension[1].valueCodeableConcept[1].coding.code',
+        attribute: 'extension[2].valueExtension[1].valueCodeableConcept[1].coding.code',
         fhirType: 'code',
         fhirMin: '0',
         fhirMax: '1',
@@ -10226,8 +9804,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'PL',
         v2Min: '0',
         v2Max: '1',
-        attribute:
-            'extension[2].valueExtension[1].valueCodeableConcept[1].coding.system',
+        attribute: 'extension[2].valueExtension[1].valueCodeableConcept[1].coding.system',
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
@@ -10832,9 +10409,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PV1-45 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PV1-45 NOT VALUED'),
         attribute: 'status',
         fhirType: 'code',
         fhirMin: '1',
@@ -10854,8 +10429,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '1',
         fhirMax: '1',
         dataTypeMap: 'PL[location]',
-        comments:
-            'Recommended is to put the most granular location from the v2 segment in Encounter.location(Location) and then chain the less granular back to the most granular using Location.partOf.  The additional Location instance do then not need to be linked directly in Encounter.location to avoid confusion on purpose and relationships.',
+        comments: 'Recommended is to put the most granular location from the v2 segment in Encounter.location(Location) and then chain the less granular back to the most granular using Location.partOf.  The additional Location instance do then not need to be linked directly in Encounter.location to avoid confusion on purpose and relationships.',
       ),
       FieldMapRow(
         sortOrder: '3',
@@ -10864,9 +10438,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'PL',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PV1-2.1 NOT EQUALS "P"',
-        ),
+        condition: MapCondition(antlr: 'IF PV1-2.1 NOT EQUALS "P"'),
         attribute: 'location[1].status',
         fhirType: 'code',
         fhirMin: '0',
@@ -10880,9 +10452,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'PL',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PV1-2.1 EQUALS "P"',
-        ),
+        condition: MapCondition(antlr: 'IF PV1-2.1 EQUALS "P"'),
         attribute: 'location[1].status',
         fhirType: 'code',
         fhirMin: '0',
@@ -11150,8 +10720,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Max: '1',
         attribute: 'location[3].extension.url',
         fhirType: 'uri',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/subject-locationClassification"',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/subject-locationClassification"',
       ),
       FieldMapRow(
         sortOrder: '11',
@@ -11209,8 +10778,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'CWE[CodeableConcept]',
-        comments:
-            'Table 0023 doesn\'t have any suggested values, therefore there is no vocabulary mapping',
+        comments: 'Table 0023 doesn\'t have any suggested values, therefore there is no vocabulary mapping',
       ),
       FieldMapRow(
         sortOrder: '15',
@@ -11239,8 +10807,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMax: '1',
         dataTypeMap: 'CWE[CodeableConcept]',
         vocabularyMap: 'VIPIndicator',
-        comments:
-            'Depending on the vocabulary used in PV1-16, this may require additional mapping.',
+        comments: 'Depending on the vocabulary used in PV1-16, this may require additional mapping.',
       ),
       FieldMapRow(
         sortOrder: '17',
@@ -11302,8 +10869,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'This field is widely used, but since the value set is user defined and there are no examples, implementations vary widely.  It may fit for some Encounter.type, while others may want to reflect it on Patient or use another Encounter attribute.  Consequently, the implementer has to determine where to map this.',
+        comments: 'This field is widely used, but since the value set is user defined and there are no examples, implementations vary widely.  It may fit for some Encounter.type, while others may want to reflect it on Patient or use another Encounter attribute.  Consequently, the implementer has to determine where to map this.',
       ),
       FieldMapRow(
         sortOrder: '19',
@@ -11538,16 +11104,13 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'IS',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PV1-3.2 OR PV1-3.3 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PV1-3.2 OR PV1-3.3 VALUED'),
         attribute: 'location[1].location(Location.operationalStatus)',
         fhirType: 'code',
         fhirMin: '0',
         fhirMax: '1',
         vocabularyMap: 'BedStatus',
-        comments:
-            'The operational status is on the Location resource where the implementer must determine which of the Encounter.location(Location) instances reflect the Bed or Room and apply it to the most granular available.',
+        comments: 'The operational status is on the Location resource where the implementer must determine which of the Encounter.location(Location) instances reflect the Bed or Room and apply it to the most granular available.',
       ),
       FieldMapRow(
         sortOrder: '41',
@@ -11623,9 +11186,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'DTM',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PV1-45 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PV1-45 VALUED'),
         attribute: 'status="finished"',
         fhirType: 'code',
         fhirMin: '1',
@@ -11748,8 +11309,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/resource-instance-description"',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/resource-instance-description"',
       ),
       FieldMapRow(
         sortOrder: '53',
@@ -11909,9 +11469,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If person level VIP',
-        ),
+        condition: MapCondition(narrative: 'If person level VIP'),
         attribute: 'extension[1].url',
         fhirType: 'uri',
         fhirMin: '1',
@@ -11926,9 +11484,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If person level VIP',
-        ),
+        condition: MapCondition(narrative: 'If person level VIP'),
         attribute: 'extension[1].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '1',
@@ -12329,8 +11885,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'Please comment on the use of this field and suggest a FHIR mapping.',
+        comments: 'Please comment on the use of this field and suggest a FHIR mapping.',
       ),
       FieldMapRow(
         sortOrder: '3',
@@ -12344,8 +11899,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirMin: '0',
         fhirMax: '-1',
         dataTypeMap: 'CWE[CodeableConcept]',
-        comments:
-            'PV2-3 doesn\'t have an associated table so no vocabulary mapping is provided',
+        comments: 'PV2-3 doesn\'t have an associated table so no vocabulary mapping is provided',
       ),
       FieldMapRow(
         sortOrder: '4',
@@ -12354,8 +11908,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'Please comment on the use of this field and suggest a FHIR mapping.',
+        comments: 'Please comment on the use of this field and suggest a FHIR mapping.',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -12398,8 +11951,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/5.0/StructureDefinition/extension-Encounter.plannedStartDate"',
+        assignment: '"http://hl7.org/fhir/5.0/StructureDefinition/extension-Encounter.plannedStartDate"',
       ),
       FieldMapRow(
         sortOrder: '8',
@@ -12424,8 +11976,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/5.0/StructureDefinition/extension-Encounter.plannedEndDate"',
+        assignment: '"http://hl7.org/fhir/5.0/StructureDefinition/extension-Encounter.plannedEndDate"',
       ),
       FieldMapRow(
         sortOrder: '9',
@@ -12962,8 +12513,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '-1',
-        comments:
-            'In the US, the CDC Immunization Implementation Guide would map this to Immunizaiton.reportOrigin.  Other realms may do this differently.  Therefore, we will leave this for implementation guides to resolve.',
+        comments: 'In the US, the CDC Immunization Implementation Guide would map this to Immunizaiton.reportOrigin.  Other realms may do this differently.  Therefore, we will leave this for implementation guides to resolve.',
       ),
       FieldMapRow(
         sortOrder: '10',
@@ -13102,9 +12652,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF RXA-21 NOT EQUALS "D"',
-        ),
+        condition: MapCondition(antlr: 'IF RXA-21 NOT EQUALS "D"'),
         attribute: 'status',
         fhirType: 'code',
         fhirMin: '1',
@@ -13134,9 +12682,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF RXA-21 EQUALS "D"',
-        ),
+        condition: MapCondition(antlr: 'IF RXA-21 EQUALS "D"'),
         attribute: 'status',
         fhirType: 'code',
         fhirMin: '1',
@@ -13150,9 +12696,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'DTM',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF RXA-21 EQUALS "A"',
-        ),
+        condition: MapCondition(antlr: 'IF RXA-21 EQUALS "A"'),
         attribute: 'recorded',
         fhirType: 'dateTime',
         fhirMin: '0',
@@ -13325,11 +12869,8 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XON',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XON.10 is valued',
-        ),
-        comments:
-            'extension[1].url to R6 Device.manufacturer with valueReference(Organization) once available',
+        condition: MapCondition(antlr: 'IF XON.10 is valued'),
+        comments: 'extension[1].url to R6 Device.manufacturer with valueReference(Organization) once available',
       ),
       FieldMapRow(
         sortOrder: '2',
@@ -13399,8 +12940,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         fhirType: 'uri',
         fhirMin: '1',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/5.0/StructureDefinition/extension-Device.version.installDate"',
+        assignment: '"http://hl7.org/fhir/5.0/StructureDefinition/extension-Device.version.installDate"',
       ),
       FieldMapRow(
         sortOrder: '6',
@@ -13463,8 +13003,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'This is only an indirect mapping in that the vocabulary table will give the actual uri.',
+        comments: 'This is only an indirect mapping in that the vocabulary table will give the actual uri.',
       ),
       FieldMapRow(
         sortOrder: '4',
@@ -13501,8 +13040,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'This is only an indirect mapping in that the vocabulary table will give the actual uri',
+        comments: 'This is only an indirect mapping in that the vocabulary table will give the actual uri',
       ),
     ],
   ),
@@ -13549,8 +13087,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'This is only an indirect mapping in that the vocabulary table will give the actual uri.',
+        comments: 'This is only an indirect mapping in that the vocabulary table will give the actual uri.',
       ),
       FieldMapRow(
         sortOrder: '4',
@@ -13587,8 +13124,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'This is only an indirect mapping in that the vocabulary table will give the actual uri',
+        comments: 'This is only an indirect mapping in that the vocabulary table will give the actual uri',
       ),
       FieldMapRow(
         sortOrder: '7',
@@ -13673,8 +13209,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'string',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'This is only an indirect mapping in that the vocabulary table will give the actual uri.',
+        comments: 'This is only an indirect mapping in that the vocabulary table will give the actual uri.',
       ),
       FieldMapRow(
         sortOrder: '14',
@@ -13790,8 +13325,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'This is only an indirect mapping in that the vocabulary table will give the actual uri.',
+        comments: 'This is only an indirect mapping in that the vocabulary table will give the actual uri.',
       ),
       FieldMapRow(
         sortOrder: '4',
@@ -13828,8 +13362,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'This is only an indirect mapping in that the vocabulary table will give the actual uri',
+        comments: 'This is only an indirect mapping in that the vocabulary table will give the actual uri',
       ),
       FieldMapRow(
         sortOrder: '7',
@@ -13914,8 +13447,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'string',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'This is only an indirect mapping in that the vocabulary table will give the actual uri.',
+        comments: 'This is only an indirect mapping in that the vocabulary table will give the actual uri.',
       ),
       FieldMapRow(
         sortOrder: '14',
@@ -14065,8 +13597,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'This is only an indirect mapping in that the vocabulary table will give the actual uri.',
+        comments: 'This is only an indirect mapping in that the vocabulary table will give the actual uri.',
       ),
       FieldMapRow(
         sortOrder: '4',
@@ -14103,8 +13634,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'This is only an indirect mapping in that the vocabulary table will give the actual uri',
+        comments: 'This is only an indirect mapping in that the vocabulary table will give the actual uri',
       ),
       FieldMapRow(
         sortOrder: '7',
@@ -14189,8 +13719,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'string',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'This is only an indirect mapping in that the vocabulary table will give the actual uri.',
+        comments: 'This is only an indirect mapping in that the vocabulary table will give the actual uri.',
       ),
       FieldMapRow(
         sortOrder: '14',
@@ -14305,8 +13834,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'This is only an indirect mapping in that the vocabulary table will give the actual uri.',
+        comments: 'This is only an indirect mapping in that the vocabulary table will give the actual uri.',
       ),
       FieldMapRow(
         sortOrder: '4',
@@ -14506,8 +14034,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'Some mapping of the CWE.3 value to an actual uri will be necessary',
+        comments: 'Some mapping of the CWE.3 value to an actual uri will be necessary',
       ),
       FieldMapRow(
         sortOrder: '4',
@@ -14544,8 +14071,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'Some mapping of the CWE.3 value to an actual uri will be necessary',
+        comments: 'Some mapping of the CWE.3 value to an actual uri will be necessary',
       ),
       FieldMapRow(
         sortOrder: '7',
@@ -14602,8 +14128,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'Some mapping of the CWE.3 value to an actual uri will be necessary',
+        comments: 'Some mapping of the CWE.3 value to an actual uri will be necessary',
       ),
       FieldMapRow(
         sortOrder: '13',
@@ -14908,8 +14433,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'code',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'The source of Quantity.value will likely come from a different field (eg. OBX-5 may populate Quantity.value while OBX-6 populates the remaining Quantity elements).',
+        comments: 'The source of Quantity.value will likely come from a different field (eg. OBX-5 may populate Quantity.value while OBX-6 populates the remaining Quantity elements).',
       ),
       FieldMapRow(
         sortOrder: '1',
@@ -14918,9 +14442,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'If CWE.2 IS NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'If CWE.2 IS NOT VALUED'),
         attribute: 'Quantity.unit',
         fhirType: 'string',
         fhirMin: '0',
@@ -14960,8 +14482,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'Quantity.unit, .system and .code are not allowed to repeat. This mapping assumes the first CWE triplet will not be empty if othe triplets are populated, therefore mappings for other triplets are not provided.',
+        comments: 'Quantity.unit, .system and .code are not allowed to repeat. This mapping assumes the first CWE triplet will not be empty if othe triplets are populated, therefore mappings for other triplets are not provided.',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -15148,9 +14669,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF CWE.1 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF CWE.1 NOT VALUED'),
         attribute: '\$value',
         fhirType: 'code',
         fhirMin: '0',
@@ -15321,9 +14840,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF CWE.9 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF CWE.9 NOT VALUED'),
         attribute: '\$value',
         fhirType: 'string',
         fhirMin: '0',
@@ -15534,9 +15051,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF CWE.1 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF CWE.1 NOT VALUED'),
         attribute: '\$value',
         fhirType: 'url',
         fhirMin: '0',
@@ -15765,8 +15280,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          narrative:
-              'If not in http://hl7.org/implement/standards/fhir/identifier-registry.html then determine whether organization or system',
+          narrative: 'If not in http://hl7.org/implement/standards/fhir/identifier-registry.html then determine whether organization or system',
         ),
         attribute: 'assigner(Organization)',
         fhirType: 'Reference(Organization)',
@@ -15782,16 +15296,14 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF CX.4 IN http://hl7.org/implement/standards/fhir/identifier-registry.html',
+          antlr: 'IF CX.4 IN http://hl7.org/implement/standards/fhir/identifier-registry.html',
         ),
         attribute: 'system',
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'HD[uri]',
-        comments:
-            'Typically the assigning authority reflects an organization, but if it is an actual system (EHR 1 vs. EHR 2, both supporting the same organization where one cannot get more specific), then CX.4 should be mapped to .system',
+        comments: 'Typically the assigning authority reflects an organization, but if it is an actual system (EHR 1 vs. EHR 2, both supporting the same organization where one cannot get more specific), then CX.4 should be mapped to .system',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -15879,20 +15391,17 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
   ),
   'CX[RelatedPerson-Mother]': FieldMap(
     name: 'CX[RelatedPerson-Mother]',
-    sourceFile:
-        'datatypes/HL7 Data Type - FHIR R4_ CX[RelatedPerson-Mother] - Sheet1.csv',
+    sourceFile: 'datatypes/HL7 Data Type - FHIR R4_ CX[RelatedPerson-Mother] - Sheet1.csv',
     rows: [
       FieldMapRow(
         sortOrder: '0',
         attribute: 'patient(Patient.identifier)',
-        assignment:
-            '/one of the PID-3 or other available identifiers that uniquely links to the patient who\'s mother is represented in this RelatedPerson instance./',
+        assignment: '/one of the PID-3 or other available identifiers that uniquely links to the patient who\'s mother is represented in this RelatedPerson instance./',
       ),
       FieldMapRow(
         sortOrder: '0',
         attribute: 'relationship[1].coding[1].code',
-        assignment:
-            '/a relationship type that represents "mother" should be populated with "MTH" as default if no further context is known, or either of "AOPTM", "GESTM", "NMTH", "NMTHF", "STPMTH" if the context is known.',
+        assignment: '/a relationship type that represents "mother" should be populated with "MTH" as default if no further context is known, or either of "AOPTM", "GESTM", "NMTH", "NMTHF", "STPMTH" if the context is known.',
       ),
       FieldMapRow(
         sortOrder: '0',
@@ -15971,8 +15480,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          narrative:
-              'If not in http://hl7.org/implement/standards/fhir/identifier-registry.html then determine whether organization or system',
+          narrative: 'If not in http://hl7.org/implement/standards/fhir/identifier-registry.html then determine whether organization or system',
         ),
         attribute: 'identifier.assigner(Organization)',
         fhirType: 'Reference(Organization)',
@@ -15988,16 +15496,14 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF CX.4 IN http://hl7.org/implement/standards/fhir/identifier-registry.html',
+          antlr: 'IF CX.4 IN http://hl7.org/implement/standards/fhir/identifier-registry.html',
         ),
         attribute: 'identifier.system',
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'HD[uri]',
-        comments:
-            'Typically the assigning authority reflects an organization, but if it is an actual system (EHR 1 vs. EHR 2, both supporting the same organization where one cannot get more specific), then CX.4 should be mapped to .system',
+        comments: 'Typically the assigning authority reflects an organization, but if it is an actual system (EHR 1 vs. EHR 2, both supporting the same organization where one cannot get more specific), then CX.4 should be mapped to .system',
       ),
       FieldMapRow(
         sortOrder: '5',
@@ -16085,8 +15591,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
   ),
   'DLD[Location-Discharge]': FieldMap(
     name: 'DLD[Location-Discharge]',
-    sourceFile:
-        'datatypes/HL7 Data Type - FHIR R4_ DLD[Location-Discharge] - Sheet1.csv',
+    sourceFile: 'datatypes/HL7 Data Type - FHIR R4_ DLD[Location-Discharge] - Sheet1.csv',
     rows: [
       FieldMapRow(
         sortOrder: '1',
@@ -16107,8 +15612,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'DTM',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'If a Discharge DateTime is available as a separate field (eg. PV1-45) use of that field is preferred pending any specific local requirements',
+        comments: 'If a Discharge DateTime is available as a separate field (eg. PV1-45) use of that field is preferred pending any specific local requirements',
       ),
     ],
   ),
@@ -16227,8 +15731,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'DateTime',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '/must convert v2 date time format to FHIR date time format before populating according to FHIR date/time format https://build.fhir.org/datatypes.html#dateTime /',
+        assignment: '/must convert v2 date time format to FHIR date time format before populating according to FHIR date/time format https://build.fhir.org/datatypes.html#dateTime /',
       ),
     ],
   ),
@@ -16252,9 +15755,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF ED.3 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF ED.3 NOT VALUED'),
         attribute: 'extension[1].url',
         fhirType: 'uri',
         fhirMin: '1',
@@ -16269,9 +15770,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF ED.3 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF ED.3 NOT VALUED'),
         attribute: 'extension[1].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '1',
@@ -16309,8 +15808,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirMin: '0',
         fhirMax: '1',
         assignment: '/convert from A or HEX to binary64/',
-        comments:
-            'Implementations are not always accurate, so to be safe you may want to always assess OBX-5.5 to determine the correct .contentType.',
+        comments: 'Implementations are not always accurate, so to be safe you may want to always assess OBX-5.5 to determine the correct .contentType.',
       ),
     ],
   ),
@@ -16319,11 +15817,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
     sourceFile:
         'datatypes/HL7 Data Type - FHIR R4_ ED[DocumentReference] - Sheet1.csv',
     rows: [
-      FieldMapRow(
-        sortOrder: '0',
-        attribute: 'status',
-        assignment: '"current"',
-      ),
+      FieldMapRow(sortOrder: '0', attribute: 'status', assignment: '"current"'),
       FieldMapRow(
         sortOrder: '1',
         identifier: 'ED.1',
@@ -16339,9 +15833,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF ED.3 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF ED.3 NOT VALUED'),
         attribute: 'content.attachment.extension[1].url',
         fhirType: 'uri',
         fhirMin: '1',
@@ -16356,9 +15848,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF ED.3 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF ED.3 NOT VALUED'),
         attribute: 'content.attachment.extension[1].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '1',
@@ -16396,15 +15886,13 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirMin: '0',
         fhirMax: '1',
         assignment: '/convert from A or HEX to binary64/',
-        comments:
-            'Implementations are not always accurate, so to be safe you may want to always assess OBX-5.5 to determine the correct .contentType.',
+        comments: 'Implementations are not always accurate, so to be safe you may want to always assess OBX-5.5 to determine the correct .contentType.',
       ),
     ],
   ),
   'EIP[Identifier-FillerAssignedIdentifier]': FieldMap(
     name: 'EIP[Identifier-FillerAssignedIdentifier]',
-    sourceFile:
-        'datatypes/HL7 Data Type - FHIR R4_ EIP[Identifier-FillerAssignedIdentifier] - Sheet1.csv',
+    sourceFile: 'datatypes/HL7 Data Type - FHIR R4_ EIP[Identifier-FillerAssignedIdentifier] - Sheet1.csv',
     rows: [
       FieldMapRow(
         sortOrder: '1',
@@ -16470,8 +15958,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
   ),
   'EIP[Identifier-PlacerAssignedIdentifier]': FieldMap(
     name: 'EIP[Identifier-PlacerAssignedIdentifier]',
-    sourceFile:
-        'datatypes/HL7 Data Type - FHIR R4_ EIP[Identifier-PlacerAssignedIdentifier] - Sheet1.csv',
+    sourceFile: 'datatypes/HL7 Data Type - FHIR R4_ EIP[Identifier-PlacerAssignedIdentifier] - Sheet1.csv',
     rows: [
       FieldMapRow(
         sortOrder: '1',
@@ -16595,8 +16082,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
   ),
   'EI[Identifier-DefaultAssigner]': FieldMap(
     name: 'EI[Identifier-DefaultAssigner]',
-    sourceFile:
-        'datatypes/HL7 Data Type - FHIR R4_ EI[Identifier-DefaultAssigner] - Sheet1.csv',
+    sourceFile: 'datatypes/HL7 Data Type - FHIR R4_ EI[Identifier-DefaultAssigner] - Sheet1.csv',
     rows: [
       FieldMapRow(
         sortOrder: '1',
@@ -16635,8 +16121,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
   ),
   'EI[Identifier-Extension]': FieldMap(
     name: 'EI[Identifier-Extension]',
-    sourceFile:
-        'datatypes/HL7 Data Type - FHIR R4_ EI[Identifier-Extension] - Sheet1.csv',
+    sourceFile: 'datatypes/HL7 Data Type - FHIR R4_ EI[Identifier-Extension] - Sheet1.csv',
     rows: [
       FieldMapRow(
         sortOrder: '1',
@@ -16690,8 +16175,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
   ),
   'EI[Identifier-Organization]': FieldMap(
     name: 'EI[Identifier-Organization]',
-    sourceFile:
-        'datatypes/HL7 Data Type - FHIR R4_ EI[Identifier-Organization] - Sheet1.csv',
+    sourceFile: 'datatypes/HL7 Data Type - FHIR R4_ EI[Identifier-Organization] - Sheet1.csv',
     rows: [
       FieldMapRow(
         sortOrder: '1',
@@ -16711,8 +16195,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Max: '1',
         attribute: 'assigner(Organization[1].identifier[1].value)',
         fhirType: 'string',
-        comments:
-            'Note that, even though the HL7 v2 component sounds like a type or category of organization (using IS), the intent is to point to the specific oranization that assigned the identifier value in EI.1',
+        comments: 'Note that, even though the HL7 v2 component sounds like a type or category of organization (using IS), the intent is to point to the specific oranization that assigned the identifier value in EI.1',
       ),
       FieldMapRow(
         sortOrder: '3',
@@ -16816,8 +16299,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'uri',
         fhirMin: '1',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/humanname-partner-prefix"',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/humanname-partner-prefix"',
       ),
       FieldMapRow(
         sortOrder: '4',
@@ -16872,8 +16354,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Max: '1',
         attribute: 'identifier[1].value',
         fhirType: 'string',
-        comments:
-            'Need gForge (#20522) to change MessageHeader.destination.endpoint from 1..1 to 0..1.  Must be a reachable address.',
+        comments: 'Need gForge (#20522) to change MessageHeader.destination.endpoint from 1..1 to 0..1.  Must be a reachable address.',
       ),
       FieldMapRow(
         sortOrder: '2',
@@ -16896,8 +16377,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'CodeableConcept',
         dataTypeMap: 'ID[CodeableConcept-UniversalID]',
         vocabularyMap: 'UniversalIDType',
-        comments:
-            'Request that DNS, ISO, and UUID (and other Table 0301 values) are added to: http://hl7.org/fhir/valueset-identifier-type.html',
+        comments: 'Request that DNS, ISO, and UUID (and other Table 0301 values) are added to: http://hl7.org/fhir/valueset-identifier-type.html',
       ),
       FieldMapRow(
         sortOrder: '3',
@@ -16906,9 +16386,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD.3 IN ("ISO", "UUID")',
-        ),
+        condition: MapCondition(antlr: 'IF HD.3 IN ("ISO", "UUID")'),
         attribute: 'identifier[2].system',
         fhirType: 'uri',
         assignment: '"urn:ietf:rfc:3986"',
@@ -16982,9 +16460,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD.3 IN ("ISO", "UUID")',
-        ),
+        condition: MapCondition(antlr: 'IF HD.3 IN ("ISO", "UUID")'),
         attribute: 'identifier.value',
         fhirType: 'string',
         fhirMin: '0',
@@ -17029,8 +16505,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
   ),
   'HD[MessageHeader.destination-endpoint]': FieldMap(
     name: 'HD[MessageHeader.destination-endpoint]',
-    sourceFile:
-        'datatypes/HL7 Data Type - FHIR R4_ HD[MessageHeader.destination-endpoint] - Sheet1.csv',
+    sourceFile: 'datatypes/HL7 Data Type - FHIR R4_ HD[MessageHeader.destination-endpoint] - Sheet1.csv',
     rows: [
       FieldMapRow(
         sortOrder: '1',
@@ -17041,8 +16516,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Max: '1',
         attribute: 'name',
         fhirType: 'string',
-        comments:
-            'Not sure whether used, and if used, what a reasonable extension name would be.  We believe that source.endpoint should be Universal ID when both Namespace ID and Universal ID are valued.',
+        comments: 'Not sure whether used, and if used, what a reasonable extension name would be.  We believe that source.endpoint should be Universal ID when both Namespace ID and Universal ID are valued.',
       ),
       FieldMapRow(
         sortOrder: '2',
@@ -17051,9 +16525,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD-3 = "ISO"',
-        ),
+        condition: MapCondition(antlr: 'IF HD-3 = "ISO"'),
         attribute: 'endpoint',
         fhirType: 'uri',
         fhirMin: '1',
@@ -17067,9 +16539,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD-3 = "UUID"',
-        ),
+        condition: MapCondition(antlr: 'IF HD-3 = "UUID"'),
         attribute: 'endpoint',
         fhirType: 'uri',
         fhirMin: '1',
@@ -17083,9 +16553,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD-3 NOT IN ("ISO", "UUID")',
-        ),
+        condition: MapCondition(antlr: 'IF HD-3 NOT IN ("ISO", "UUID")'),
         attribute: 'endpoint',
         fhirType: 'uri',
         fhirMin: '1',
@@ -17098,9 +16566,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF NOT VALUED'),
         attribute: 'endpoint.extension.url',
         fhirType: 'uri',
         assignment:
@@ -17113,9 +16579,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF NOT VALUED'),
         attribute: 'endpoint.extension.valueCode',
         fhirType: 'code',
         assignment: '"unknown"',
@@ -17124,8 +16588,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
   ),
   'HD[MessageHeader.destination-name]': FieldMap(
     name: 'HD[MessageHeader.destination-name]',
-    sourceFile:
-        'datatypes/HL7 Data Type - FHIR R4_ HD[MessageHeader.destination-name] - Sheet1.csv',
+    sourceFile: 'datatypes/HL7 Data Type - FHIR R4_ HD[MessageHeader.destination-name] - Sheet1.csv',
     rows: [
       FieldMapRow(
         sortOrder: '1',
@@ -17158,8 +16621,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
   ),
   'HD[MessageHeader.source-endpoint]': FieldMap(
     name: 'HD[MessageHeader.source-endpoint]',
-    sourceFile:
-        'datatypes/HL7 Data Type - FHIR R4_ HD[MessageHeader.source-endpoint] - Sheet1.csv',
+    sourceFile: 'datatypes/HL7 Data Type - FHIR R4_ HD[MessageHeader.source-endpoint] - Sheet1.csv',
     rows: [
       FieldMapRow(
         sortOrder: '1',
@@ -17169,8 +16631,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF HD.2 NOT VALUED AND (HD-3 NOT IN ("ISO", "UUID", "DNS", "URI"))',
+          antlr: 'IF HD.2 NOT VALUED AND (HD-3 NOT IN ("ISO", "UUID", "DNS", "URI"))',
         ),
         attribute: 'name',
         fhirType: 'string',
@@ -17182,9 +16643,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD-3 = "ISO"',
-        ),
+        condition: MapCondition(antlr: 'IF HD-3 = "ISO"'),
         attribute: 'endpoint',
         fhirType: 'uri',
         fhirMin: '1',
@@ -17198,9 +16657,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD-3 = "UUID"',
-        ),
+        condition: MapCondition(antlr: 'IF HD-3 = "UUID"'),
         attribute: 'endpoint',
         fhirType: 'uri',
         fhirMin: '1',
@@ -17214,9 +16671,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD-3 = "DNS"',
-        ),
+        condition: MapCondition(antlr: 'IF HD-3 = "DNS"'),
         attribute: 'endpoint',
         fhirType: 'uri',
         fhirMin: '1',
@@ -17230,9 +16685,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD-3 = "URI"',
-        ),
+        condition: MapCondition(antlr: 'IF HD-3 = "URI"'),
         attribute: 'endpoint',
         fhirType: 'uri',
         fhirMin: '1',
@@ -17283,8 +16736,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
   ),
   'HD[MessageHeader.source-name]': FieldMap(
     name: 'HD[MessageHeader.source-name]',
-    sourceFile:
-        'datatypes/HL7 Data Type - FHIR R4_ HD[MessageHeader.source-name] - Sheet1.csv',
+    sourceFile: 'datatypes/HL7 Data Type - FHIR R4_ HD[MessageHeader.source-name] - Sheet1.csv',
     rows: [
       FieldMapRow(
         sortOrder: '1',
@@ -17330,8 +16782,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Max: '1',
         attribute: 'identifier[1].value',
         fhirType: 'string',
-        comments:
-            'Need gForge (#20522) to change MessageHeader.destination.endpoint from 1..1 to 0..1.  Must be a reachable address.',
+        comments: 'Need gForge (#20522) to change MessageHeader.destination.endpoint from 1..1 to 0..1.  Must be a reachable address.',
       ),
       FieldMapRow(
         sortOrder: '2',
@@ -17354,8 +16805,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'CodeableConcept',
         dataTypeMap: 'ID[CodeableConcept-UniversalID]',
         vocabularyMap: 'UniversalIDType',
-        comments:
-            'Request that DNS, ISO, and UUID (and other Table 0301 values) are added to: http://hl7.org/fhir/valueset-identifier-type.html',
+        comments: 'Request that DNS, ISO, and UUID (and other Table 0301 values) are added to: http://hl7.org/fhir/valueset-identifier-type.html',
       ),
       FieldMapRow(
         sortOrder: '3',
@@ -17364,9 +16814,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD.3 IN ("ISO", "UUID")',
-        ),
+        condition: MapCondition(antlr: 'IF HD.3 IN ("ISO", "UUID")'),
         attribute: 'identifier[2].system',
         fhirType: 'uri',
         assignment: '"urn:ietf:rfc:3986"',
@@ -17440,8 +16888,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
   ),
   'ID[CodeableConcept-UniversalID]': FieldMap(
     name: 'ID[CodeableConcept-UniversalID]',
-    sourceFile:
-        'datatypes/HL7 Data Type - FHIR R4_ ID[CodeableConcept-UniversalID] - Sheet1.csv',
+    sourceFile: 'datatypes/HL7 Data Type - FHIR R4_ ID[CodeableConcept-UniversalID] - Sheet1.csv',
     rows: [
       FieldMapRow(
         sortOrder: '1',
@@ -17517,8 +16964,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '1',
         v2Max: '1',
         attribute: '\$value',
-        comments:
-            'Note that the vocabulary mapping is done at the segment\'s field level.',
+        comments: 'Note that the vocabulary mapping is done at the segment\'s field level.',
       ),
     ],
   ),
@@ -17532,8 +16978,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '1',
         v2Max: '1',
         attribute: '\$value',
-        comments:
-            'Note that the vocabulary mapping is done at the segment\'s field level.',
+        comments: 'Note that the vocabulary mapping is done at the segment\'s field level.',
       ),
     ],
   ),
@@ -17616,8 +17061,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        comments:
-            'This should be mapped to MessageHeader.definition, but we do not have a library of HL7 v2 equivalent FHIR Message Definitions.',
+        comments: 'This should be mapped to MessageHeader.definition, but we do not have a library of HL7 v2 equivalent FHIR Message Definitions.',
       ),
     ],
   ),
@@ -17632,8 +17076,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'positiveInt',
         fhirMin: '1',
         fhirMax: '1',
-        comments:
-            'Represents the number of dimensions in the array.  For a full guidance on how to populate a FHIR sampledData data type from a v2 Numeric Array, see the Observations - NA to SampleData section in the Implementation Considerations chapter.',
+        comments: 'Represents the number of dimensions in the array.  For a full guidance on how to populate a FHIR sampledData data type from a v2 Numeric Array, see the Observations - NA to SampleData section in the Implementation Considerations chapter.',
       ),
       FieldMapRow(
         sortOrder: '1',
@@ -17691,17 +17134,14 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
   ),
   'NM[Quantity-LengthOfStay]': FieldMap(
     name: 'NM[Quantity-LengthOfStay]',
-    sourceFile:
-        'datatypes/HL7 Data Type - FHIR R4_ NM[Quantity-LengthOfStay] - Sheet1.csv',
+    sourceFile: 'datatypes/HL7 Data Type - FHIR R4_ NM[Quantity-LengthOfStay] - Sheet1.csv',
     rows: [
       FieldMapRow(
         sortOrder: '1',
         identifier: 'NM.1',
         name: 'Numeric',
         v2Type: 'ST',
-        condition: MapCondition(
-          narrative: 'If positive',
-        ),
+        condition: MapCondition(narrative: 'If positive'),
         attribute: 'value',
       ),
       FieldMapRow(
@@ -17709,9 +17149,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         identifier: 'NM.1',
         name: 'Numeric',
         v2Type: 'ST',
-        condition: MapCondition(
-          narrative: 'If positive',
-        ),
+        condition: MapCondition(narrative: 'If positive'),
         attribute: 'unit',
         assignment: '"days"',
       ),
@@ -17720,9 +17158,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         identifier: 'NM.1',
         name: 'Numeric',
         v2Type: 'ST',
-        condition: MapCondition(
-          narrative: 'If positive',
-        ),
+        condition: MapCondition(narrative: 'If positive'),
         attribute: 'system',
         assignment: '"http://unitsofmeasure.org/"',
       ),
@@ -17731,9 +17167,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         identifier: 'NM.1',
         name: 'Numeric',
         v2Type: 'ST',
-        condition: MapCondition(
-          narrative: 'If positive',
-        ),
+        condition: MapCondition(narrative: 'If positive'),
         attribute: 'code',
         assignment: '"d"',
       ),
@@ -17742,9 +17176,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         identifier: 'NM.1',
         name: 'Numeric',
         v2Type: 'ST',
-        condition: MapCondition(
-          narrative: 'If negative raise an error',
-        ),
+        condition: MapCondition(narrative: 'If negative raise an error'),
       ),
     ],
   ),
@@ -17775,9 +17207,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         identifier: 'NM.1',
         name: 'Numeric',
         v2Type: 'ST',
-        condition: MapCondition(
-          narrative: 'If positive',
-        ),
+        condition: MapCondition(narrative: 'If positive'),
         attribute: '\$value',
         fhirType: 'integer',
         fhirMin: '0',
@@ -17788,9 +17218,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         identifier: 'NM.1',
         name: 'Numeric',
         v2Type: 'ST',
-        condition: MapCondition(
-          narrative: 'If negative raise an error',
-        ),
+        condition: MapCondition(narrative: 'If negative raise an error'),
       ),
     ],
   ),
@@ -17826,8 +17254,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
   ),
   'OG[Extension-Subidentifier]': FieldMap(
     name: 'OG[Extension-Subidentifier]',
-    sourceFile:
-        'datatypes/HL7 Data Type - FHIR R4_ OG[Extension-Subidentifier] - Sheet1.csv',
+    sourceFile: 'datatypes/HL7 Data Type - FHIR R4_ OG[Extension-Subidentifier] - Sheet1.csv',
     rows: [
       FieldMapRow(
         sortOrder: '1',
@@ -17994,8 +17421,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
     rows: [
       FieldMapRow(
         sortOrder: '0',
-        comments:
-            'When mapping a location in, e.g., PV1 to Encounter or PR1 to Procedure, one must reference the most granular Location availabile in PL, e.g., Bed, from the resource that references the Location resource, and then add additional Locations using Location.partOf to reference the next less granular Location.  For example, if PL.3 Bed is the most granular, the reference Encounter or Procedure to Location must reference the location for the Bed.\n\nFrom most granular to least, the default sequence would be Bed to Room to Floor to Point of Core to Building to Facility.  If a particular location is not present in PL, the reference goes to the next higher level.  One may locally need to adjust the default sequencing based on local implementation.\n\nFor example, if PV1-3 of a message contains a room, bed, and point of care, then Encounter.location.location must reference the Location resource for PV1-3.3 (PL1.3) and that Location reference has a Location.partOf that reference the Location reference for PV1-3.2 (PL1.2) which then in turn references the Point of Care location using Location.partOf that references PV1-3.1 (PL.1).  Local variations on which PL component is more or less granular may vary.\n\nWhile normally the meaning of [n] notation does not imply sequence when used within a map, in this map the first [n] notation in the column J cells is only to clarify the default granularity progression.',
+        comments: 'When mapping a location in, e.g., PV1 to Encounter or PR1 to Procedure, one must reference the most granular Location availabile in PL, e.g., Bed, from the resource that references the Location resource, and then add additional Locations using Location.partOf to reference the next less granular Location.  For example, if PL.3 Bed is the most granular, the reference Encounter or Procedure to Location must reference the location for the Bed.\n\nFrom most granular to least, the default sequence would be Bed to Room to Floor to Point of Core to Building to Facility.  If a particular location is not present in PL, the reference goes to the next higher level.  One may locally need to adjust the default sequencing based on local implementation.\n\nFor example, if PV1-3 of a message contains a room, bed, and point of care, then Encounter.location.location must reference the Location resource for PV1-3.3 (PL1.3) and that Location reference has a Location.partOf that reference the Location reference for PV1-3.2 (PL1.2) which then in turn references the Point of Care location using Location.partOf that references PV1-3.1 (PL.1).  Local variations on which PL component is more or less granular may vary.\n\nWhile normally the meaning of [n] notation does not imply sequence when used within a map, in this map the first [n] notation in the column J cells is only to clarify the default granularity progression.',
       ),
       FieldMapRow(
         sortOrder: '1',
@@ -18398,9 +17824,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'EI',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PL.3 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PL.3 VALUED'),
         attribute: '[1].identifier[2]',
         fhirType: 'Identifier',
         dataTypeMap: 'EI[Identifier-Organization]',
@@ -18412,9 +17836,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'EI',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PL.2 VALUED AND PL.3 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PL.2 VALUED AND PL.3 NOT VALUED'),
         attribute: '[2].identifier[2]',
         fhirType: 'Identifier',
         dataTypeMap: 'EI[Identifier-Organization]',
@@ -18441,8 +17863,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF PL.8 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL3.NOT VALUED',
+          antlr: 'IF PL.8 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL3.NOT VALUED',
         ),
         attribute: '[3].identifier[2]',
         fhirType: 'Identifier',
@@ -18456,8 +17877,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF PL.7 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL.3 NOT VALUED AND PL.8 NOT VALUED',
+          antlr: 'IF PL.7 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL.3 NOT VALUED AND PL.8 NOT VALUED',
         ),
         attribute: '[4].identifier[2]',
         fhirType: 'Identifier',
@@ -18471,8 +17891,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF PL.4 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL.3 NOT VALUED AND PL.8 NOT VALUED AND PL.7 NOT VALUED',
+          antlr: 'IF PL.4 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL.3 NOT VALUED AND PL.8 NOT VALUED AND PL.7 NOT VALUED',
         ),
         attribute: '[6].identifier[2]',
         fhirType: 'Identifier',
@@ -18485,9 +17904,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'EI',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PL.11 VALUED AND IF PL.3 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PL.11 VALUED AND IF PL.3 VALUED'),
         attribute: '[1].identifier[2]',
         fhirType: 'Identifier',
         dataTypeMap: 'EI[Identifier-DefaultAssigner]',
@@ -18514,8 +17931,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF PL.11 VALUED AND IF PL.1 VALUED AND PL.2 NOT VALUED AND PL.3 NOT VALUED',
+          antlr: 'IF PL.11 VALUED AND IF PL.1 VALUED AND PL.2 NOT VALUED AND PL.3 NOT VALUED',
         ),
         attribute: '[4].identifier[2]',
         fhirType: 'Identifier',
@@ -18529,8 +17945,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF PL.11 VALUED AND IF PL.8 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL3.NOT VALUED',
+          antlr: 'IF PL.11 VALUED AND IF PL.8 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL3.NOT VALUED',
         ),
         attribute: '[3].identifier[2]',
         fhirType: 'Identifier',
@@ -18544,8 +17959,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF PL.11 VALUED AND IF PL.7 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL.3 NOT VALUED AND PL.8 NOT VALUED',
+          antlr: 'IF PL.11 VALUED AND IF PL.7 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL.3 NOT VALUED AND PL.8 NOT VALUED',
         ),
         attribute: '[5].identifier[2]',
         fhirType: 'Identifier',
@@ -18559,8 +17973,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF PL.11 VALUED AND IF PL.4 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL.3 NOT VALUED AND PL.8 NOT VALUED AND PL.7 NOT VALUED',
+          antlr: 'IF PL.11 VALUED AND IF PL.4 VALUED AND PL.1 NOT VALUED AND PL.2 NOT VALUED AND PL.3 NOT VALUED AND PL.8 NOT VALUED AND PL.7 NOT VALUED',
         ),
         attribute: '[6].identifier[2]',
         fhirType: 'Identifier',
@@ -18678,8 +18091,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'time',
         fhirMin: '0',
         fhirMax: '-1',
-        comments:
-            'The format of this field in the v2 data type is HHMM,HHMM,HHMM,.… and thus functionally contains repeats even though the element is technically not allowed to repeat',
+        comments: 'The format of this field in the v2 data type is HHMM,HHMM,HHMM,.… and thus functionally contains repeats even though the element is technically not allowed to repeat',
       ),
     ],
   ),
@@ -18827,18 +18239,14 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
     rows: [
       FieldMapRow(
         sortOrder: '0',
-        condition: MapCondition(
-          antlr: 'If SN.3 OR SN.4 VALUED',
-        ),
+        condition: MapCondition(antlr: 'If SN.3 OR SN.4 VALUED'),
         attribute: 'extension[1].url',
         fhirType: 'uri',
         assignment: '"http://hl7.org/fhir/StructureDefinition/originalText"',
       ),
       FieldMapRow(
         sortOrder: '0',
-        condition: MapCondition(
-          antlr: 'If SN.3 OR SN.4 VALUED',
-        ),
+        condition: MapCondition(antlr: 'If SN.3 OR SN.4 VALUED'),
         attribute: 'extension[1].valueString',
         fhirType: 'string',
         assignment: 'SN.1+" "+SN.2+" "+SN.3+" "+SN.4',
@@ -18891,18 +18299,14 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
     rows: [
       FieldMapRow(
         sortOrder: '0',
-        condition: MapCondition(
-          antlr: 'If SN.1 OR SN.3 VALUED',
-        ),
+        condition: MapCondition(antlr: 'If SN.1 OR SN.3 VALUED'),
         attribute: 'extension[1].url',
         fhirType: 'uri',
         assignment: '"http://hl7.org/fhir/StructureDefinition/originalText"',
       ),
       FieldMapRow(
         sortOrder: '0',
-        condition: MapCondition(
-          antlr: 'If SN.1 OR SN.3 VALUED',
-        ),
+        condition: MapCondition(antlr: 'If SN.1 OR SN.3 VALUED'),
         attribute: 'extension[1].valueString',
         fhirType: 'string',
         assignment: 'SN.1+" "+SN.2+" "+SN.3+" "+SN.4',
@@ -18914,9 +18318,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF NOT EQUAL TO "="',
-        ),
+        condition: MapCondition(antlr: 'IF NOT EQUAL TO "="'),
       ),
       FieldMapRow(
         sortOrder: '2',
@@ -18958,18 +18360,14 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
     rows: [
       FieldMapRow(
         sortOrder: '0',
-        condition: MapCondition(
-          antlr: 'If SN.3 OR SN.4 VALUED',
-        ),
+        condition: MapCondition(antlr: 'If SN.3 OR SN.4 VALUED'),
         attribute: 'extension[1].url',
         fhirType: 'uri',
         assignment: '"http://hl7.org/fhir/StructureDefinition/originalText"',
       ),
       FieldMapRow(
         sortOrder: '0',
-        condition: MapCondition(
-          antlr: 'If SN.3 OR SN.4 VALUED',
-        ),
+        condition: MapCondition(antlr: 'If SN.3 OR SN.4 VALUED'),
         attribute: 'extension[1].valueString',
         fhirType: 'string',
         assignment: 'SN.1+" "+SN.2+" "+SN.3+" "+SN.4',
@@ -18981,9 +18379,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF NOT EQUAL TO "="',
-        ),
+        condition: MapCondition(antlr: 'IF NOT EQUAL TO "="'),
         attribute: 'numerator.comparator',
       ),
       FieldMapRow(
@@ -19059,15 +18455,13 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          narrative:
-              'If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.',
+          narrative: 'If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.',
         ),
         attribute: 'occurrenceTiming.repeat.boundsDuration.value',
         fhirType: 'decimal',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'See notes on TQ.3 in v2.5.1 for likely formats that will be used in the v2 message.',
+        comments: 'See notes on TQ.3 in v2.5.1 for likely formats that will be used in the v2 message.',
       ),
       FieldMapRow(
         sortOrder: '3',
@@ -19077,15 +18471,13 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          narrative:
-              'If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.',
+          narrative: 'If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.',
         ),
         attribute: 'occurrenceTiming.repeat.boundsDuration.unit',
         fhirType: 'string',
         fhirMin: '0',
         fhirMax: '1',
-        comments:
-            'See notes on TQ.3 in v2.5.1 for likely formats that will be used in the v2 message.',
+        comments: 'See notes on TQ.3 in v2.5.1 for likely formats that will be used in the v2 message.',
       ),
       FieldMapRow(
         sortOrder: '3',
@@ -19095,8 +18487,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          narrative:
-              'If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.',
+          narrative: 'If the value and unit in TQ.3 can be unambiguously parsed where the unit is translatable into UCUM and the field contains nothing else.',
         ),
         attribute: 'occurrenceTiming.repeat.boundsDuration.system',
         fhirMin: '0',
@@ -19157,8 +18548,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirMin: '0',
         fhirMax: '1',
         vocabularyMap: 'ExtendedPriorityCodes',
-        comments:
-            'A translation from the text priority in the v2 message to a coded value in the request-priority value set will be required.',
+        comments: 'A translation from the text priority in the v2 message to a coded value in the request-priority value set will be required.',
       ),
       FieldMapRow(
         sortOrder: '7',
@@ -19207,8 +18597,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'CE',
         v2Min: '0',
         v2Max: '1',
-        comments:
-            'Note that the v2 base standard data type of CE is incorrect, but since it always has been CE it is not clear how implementers actually put a time and unit in this field.  It is up to the implementer how best to parse this and use the occurrenceTiming.repeat.duration and durationUnits.',
+        comments: 'Note that the v2 base standard data type of CE is incorrect, but since it always has been CE it is not clear how implementers actually put a time and unit in this field.  It is up to the implementer how best to parse this and use the occurrenceTiming.repeat.duration and durationUnits.',
       ),
       FieldMapRow(
         sortOrder: '12',
@@ -19240,8 +18629,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'DTM[DateTime]',
-        assignment:
-            '/must convert v2 date time format to FHIR date time format before populating according to FHIR date/time format https://build.fhir.org/datatypes.html#dateTime /',
+        assignment: '/must convert v2 date time format to FHIR date time format before populating according to FHIR date/time format https://build.fhir.org/datatypes.html#dateTime /',
       ),
       FieldMapRow(
         sortOrder: '2',
@@ -19281,8 +18669,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'string',
         fhirMin: '0',
         fhirMax: '-1',
-        comments:
-            'Note that XAD.1 is mapped to Address.line as well using the SAD data type.  That may yield up to three address lines.',
+        comments: 'Note that XAD.1 is mapped to Address.line as well using the SAD data type.  That may yield up to three address lines.',
       ),
       FieldMapRow(
         sortOrder: '3',
@@ -19339,9 +18726,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XAD.7 IN ("M", "SH")',
-        ),
+        condition: MapCondition(antlr: 'IF XAD.7 IN ("M", "SH")'),
         attribute: 'type',
         fhirType: 'code',
         fhirMin: '0',
@@ -19371,9 +18756,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XAD.7 EQUALS "HV"',
-        ),
+        condition: MapCondition(antlr: 'IF XAD.7 EQUALS "HV"'),
         attribute: 'extension[1].url',
         fhirType: 'uri',
         fhirMin: '1',
@@ -19387,9 +18770,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XAD.7 EQUALS "HV"',
-        ),
+        condition: MapCondition(antlr: 'IF XAD.7 EQUALS "HV"'),
         attribute: 'extension[1].valueCode',
         fhirType: 'code',
         fhirMin: '1',
@@ -19457,8 +18838,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'uri',
         fhirMin: '1',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-censusTract"',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-censusTract"',
       ),
       FieldMapRow(
         sortOrder: '10',
@@ -19701,9 +19081,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If organization',
-        ),
+        condition: MapCondition(narrative: 'If organization'),
         attribute:
             'practitioner(Practitioner.identifier[1].assigner(Organization))',
         fhirType: 'Reference(Organization)',
@@ -19718,16 +19096,13 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If system',
-        ),
+        condition: MapCondition(narrative: 'If system'),
         attribute: 'practitioner(Practitioner.identifier[1].system)',
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'HD[uri]',
-        comments:
-            'Typically the assigning authority reflects an organization, but if it is an actual system (EHR 1 vs. EHR 2, both supporting the same organization where one cannot get more specific), then XCN.9 should be mapped to .system',
+        comments: 'Typically the assigning authority reflects an organization, but if it is an actual system (EHR 1 vs. EHR 2, both supporting the same organization where one cannot get more specific), then XCN.9 should be mapped to .system',
       ),
       FieldMapRow(
         sortOrder: '10',
@@ -19865,8 +19240,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/humanname-assembly-order"',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/humanname-assembly-order"',
       ),
       FieldMapRow(
         sortOrder: '18',
@@ -20058,9 +19432,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If organization',
-        ),
+        condition: MapCondition(narrative: 'If organization'),
         attribute: 'identifier[1].assigner(Organization)',
         fhirType: 'Reference(Organization)',
         fhirMin: '0',
@@ -20074,16 +19446,13 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If system',
-        ),
+        condition: MapCondition(narrative: 'If system'),
         attribute: 'identifier[1].system',
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'HD[uri]',
-        comments:
-            'Typically the assigning authority reflects an organization, but if it is an actual system (EHR 1 vs. EHR 2, both supporting the same organization where one cannot get more specific), then XCN.9 should be mapped to .system',
+        comments: 'Typically the assigning authority reflects an organization, but if it is an actual system (EHR 1 vs. EHR 2, both supporting the same organization where one cannot get more specific), then XCN.9 should be mapped to .system',
       ),
       FieldMapRow(
         sortOrder: '10',
@@ -20218,8 +19587,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/humanname-assembly-order"',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/humanname-assembly-order"',
       ),
       FieldMapRow(
         sortOrder: '18',
@@ -20342,9 +19710,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'NM',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XON-10 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF XON-10 NOT VALUED'),
         attribute: 'identifier.value',
         fhirType: 'identifier',
         fhirMin: '0',
@@ -20409,9 +19775,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If organization',
-        ),
+        condition: MapCondition(narrative: 'If organization'),
         attribute: 'identifier[1].assigner(Organization)',
         fhirType: 'Reference(Organization)',
         fhirMin: '0',
@@ -20425,16 +19789,13 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If system',
-        ),
+        condition: MapCondition(narrative: 'If system'),
         attribute: 'identifier[1].system',
         fhirType: 'uri',
         fhirMin: '0',
         fhirMax: '1',
         dataTypeMap: 'HD[uri]',
-        comments:
-            'Typically the assigning authority reflects an organization, but if it is an actual system (EHR 1 vs. EHR 2, both supporting the same organization where one cannot get more specific), then XCN.9 should be mapped to .system',
+        comments: 'Typically the assigning authority reflects an organization, but if it is an actual system (EHR 1 vs. EHR 2, both supporting the same organization where one cannot get more specific), then XCN.9 should be mapped to .system',
       ),
       FieldMapRow(
         sortOrder: '7',
@@ -20586,9 +19947,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XON.1 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF XON.1 NOT VALUED'),
         attribute: '\$value',
         fhirType: 'string',
         fhirMin: '0',
@@ -20625,8 +19984,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'string',
         fhirMin: '0',
         fhirMax: '-1',
-        comments:
-            'The requirement for XPN.2 being the first iteration of HumanName.given critical when it\'s an "official" name',
+        comments: 'The requirement for XPN.2 being the first iteration of HumanName.given critical when it\'s an "official" name',
       ),
       FieldMapRow(
         sortOrder: '3',
@@ -20639,8 +19997,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'string',
         fhirMin: '0',
         fhirMax: '-1',
-        comments:
-            'Consideration must be given if XPN.3 contains multiple names separated by a space. Should these be a single iteration of HumanName.given or is each name an iteration? For example, if XPN.3 is "Mary Anne", is that one name or two?',
+        comments: 'Consideration must be given if XPN.3 contains multiple names separated by a space. Should these be a single iteration of HumanName.given or is each name an iteration? For example, if XPN.3 is "Mary Anne", is that one name or two?',
       ),
       FieldMapRow(
         sortOrder: '4',
@@ -20733,8 +20090,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirType: 'uri',
         fhirMin: '1',
         fhirMax: '1',
-        assignment:
-            '"http://hl7.org/fhir/StructureDefinition/humanname-assembly-order"',
+        assignment: '"http://hl7.org/fhir/StructureDefinition/humanname-assembly-order"',
       ),
       FieldMapRow(
         sortOrder: '11',
@@ -20793,15 +20149,13 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          narrative:
-              'if the resource attribute using the HumanName datatype allows for multiple names',
+          narrative: 'if the resource attribute using the HumanName datatype allows for multiple names',
         ),
         attribute: '[2].given',
         fhirType: 'string',
         fhirMin: '0',
         fhirMax: '-1',
-        comments:
-            'One possibility is to put this in HumanName.given where HumanName.use="usual". When XPN.7 does not map to "usual" a new occurence of Patient.name should be created\nAlternative a new extension could be created for HumanName.family.#ext-called-by#',
+        comments: 'One possibility is to put this in HumanName.given where HumanName.use="usual". When XPN.7 does not map to "usual" a new occurence of Patient.name should be created\nAlternative a new extension could be created for HumanName.family.#ext-called-by#',
       ),
       FieldMapRow(
         sortOrder: '15',
@@ -20811,8 +20165,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          narrative:
-              'if the resource attribute using the HumanName datatype allows for multiple names',
+          narrative: 'if the resource attribute using the HumanName datatype allows for multiple names',
         ),
         attribute: '[2].use',
         fhirType: 'code',
@@ -20966,8 +20319,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF XTN.3 NOT IN ("Internet", "X.400") AND XTN.7 NOT VALUED AND XTN.12 NOT VALUED',
+          antlr: 'IF XTN.3 NOT IN ("Internet", "X.400") AND XTN.7 NOT VALUED AND XTN.12 NOT VALUED',
         ),
         attribute: 'value',
         fhirType: 'string',
@@ -21009,9 +20361,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XTN.3 NOT VALUED AND XTN.4 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF XTN.3 NOT VALUED AND XTN.4 VALUED'),
         attribute: 'system',
         fhirType: 'code',
         fhirMin: '0',
@@ -21035,8 +20385,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         fhirMax: '1',
         dataTypeMap: 'ID[Code]',
         assignment: '"unknown"',
-        comments:
-            'This element became required in v2.7, before that, it was optional. FHIR has a requirement that system be populated when a value is present. If the source v2 message does not contain an Equipment Type, a default system may be selected based on other information in the XTN instance (eg, if XTN.4 is valued, then the Equipment Type should default to "email). However, if neither XTN.3 nor XTN.4 are valued then it is unclear what the ContactPoint.system would be, thus the data absent reason would clearly indicate it is "unknown".',
+        comments: 'This element became required in v2.7, before that, it was optional. FHIR has a requirement that system be populated when a value is present. If the source v2 message does not contain an Equipment Type, a default system may be selected based on other information in the XTN instance (eg, if XTN.4 is valued, then the Equipment Type should default to "email). However, if neither XTN.3 nor XTN.4 are valued then it is unclear what the ContactPoint.system would be, thus the data absent reason would clearly indicate it is "unknown".',
       ),
       FieldMapRow(
         sortOrder: '4',
@@ -21045,9 +20394,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XTN.3 IN ("Internet", "X.400")',
-        ),
+        condition: MapCondition(antlr: 'IF XTN.3 IN ("Internet", "X.400")'),
         attribute: 'value',
         fhirType: 'string',
         fhirMin: '0',
@@ -21112,9 +20459,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'SNM',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XTN.3 NOT IN ("Internet", "X.400")',
-        ),
+        condition: MapCondition(antlr: 'IF XTN.3 NOT IN ("Internet", "X.400")'),
         attribute: 'extension[3].url',
         fhirType: 'uri',
         fhirMin: '0',
@@ -21129,9 +20474,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'SNM',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XTN.3 NOT IN ("Internet", "X.400")',
-        ),
+        condition: MapCondition(antlr: 'IF XTN.3 NOT IN ("Internet", "X.400")'),
         attribute: 'extension[3].valueString',
         fhirType: 'string',
         fhirMin: '0',
@@ -21145,8 +20488,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF XTN.3 NOT IN ("Internet", "X.400") AND XTN.5 NOT VALUED AND XTN.6 VALUED AND XTN.7 VALUED AND XTN.8 NOT VALUED',
+          antlr: 'IF XTN.3 NOT IN ("Internet", "X.400") AND XTN.5 NOT VALUED AND XTN.6 VALUED AND XTN.7 VALUED AND XTN.8 NOT VALUED',
         ),
         attribute: 'value',
         fhirType: 'string',
@@ -21162,8 +20504,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF XTN.3 NOT IN ("Internet", "X.400") AND XTN.5  VALUED AND XTN.6 VALUED AND XTN.7 VALUED AND XTN.8 NOT VALUED',
+          antlr: 'IF XTN.3 NOT IN ("Internet", "X.400") AND XTN.5  VALUED AND XTN.6 VALUED AND XTN.7 VALUED AND XTN.8 NOT VALUED',
         ),
         attribute: 'value',
         fhirType: 'string',
@@ -21179,8 +20520,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF XTN.3 NOT IN ("Internet", "X.400") AND XTN.5  VALUED AND XTN.6 VALUED AND XTN.7 VALUED AND XTN.8 VALUED',
+          antlr: 'IF XTN.3 NOT IN ("Internet", "X.400") AND XTN.5  VALUED AND XTN.6 VALUED AND XTN.7 VALUED AND XTN.8 VALUED',
         ),
         attribute: 'value',
         fhirType: 'string',
@@ -21196,8 +20536,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Min: '0',
         v2Max: '1',
         condition: MapCondition(
-          antlr:
-              'IF XTN.3 NOT IN ("Internet", "X.400") AND XTN.5  NOT VALUED AND XTN.6 VALUED AND XTN.7 VALUED AND XTN.8 VALUED',
+          antlr: 'IF XTN.3 NOT IN ("Internet", "X.400") AND XTN.5  NOT VALUED AND XTN.6 VALUED AND XTN.7 VALUED AND XTN.8 VALUED',
         ),
         attribute: 'value',
         fhirType: 'string',
@@ -21266,9 +20605,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XTN.3 NOT IN ("Internet", "X.400")',
-        ),
+        condition: MapCondition(antlr: 'IF XTN.3 NOT IN ("Internet", "X.400")'),
         attribute: 'value',
         fhirType: 'string',
         fhirMin: '0',
@@ -21362,16 +20699,8 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Postal',
         fhirSystem: 'http://hl7.org/fhir/address-type',
       ),
-      VocabMapRow(
-        v2Code: 'BA',
-        v2Text: 'Bad address',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'BI',
-        v2Text: 'Billing Address',
-        v2System: 'HL70190',
-      ),
+      VocabMapRow(v2Code: 'BA', v2Text: 'Bad address', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'BI', v2Text: 'Billing Address', v2System: 'HL70190'),
       VocabMapRow(
         v2Code: 'N',
         v2Text: 'Birth (nee)  (birth address, not otherwise specified)',
@@ -21392,35 +20721,14 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Current Or Temporary',
         v2System: 'HL70190',
       ),
-      VocabMapRow(
-        v2Code: 'B',
-        v2Text: 'Firm/Business',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'H',
-        v2Text: 'Home',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'L',
-        v2Text: 'Legal Address',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'O',
-        v2Text: 'Office/Business',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'P',
-        v2Text: 'Permanent',
-        v2System: 'HL70190',
-      ),
+      VocabMapRow(v2Code: 'B', v2Text: 'Firm/Business', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'H', v2Text: 'Home', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'L', v2Text: 'Legal Address', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'O', v2Text: 'Office/Business', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'P', v2Text: 'Permanent', v2System: 'HL70190'),
       VocabMapRow(
         v2Code: 'RH',
-        v2Text:
-            'Registry home. Refers to the information system, typically managed by a public health agency, that stores patient information such as immunization histories or cancer data, regardless of where the patient obtains services.',
+        v2Text: 'Registry home. Refers to the information system, typically managed by a public health agency, that stores patient information such as immunization histories or cancer data, regardless of where the patient obtains services.',
         v2System: 'HL70190',
       ),
       VocabMapRow(
@@ -21428,21 +20736,9 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Residence at birth (home address at time of birth)',
         v2System: 'HL70190',
       ),
-      VocabMapRow(
-        v2Code: 'S',
-        v2Text: 'Service Location',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'TM',
-        v2Text: 'Tube Address',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'V',
-        v2Text: 'Vacation',
-        v2System: 'HL70190',
-      ),
+      VocabMapRow(v2Code: 'S', v2Text: 'Service Location', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'TM', v2Text: 'Tube Address', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'V', v2Text: 'Vacation', v2System: 'HL70190'),
     ],
   ),
   'AddressType[Use]': VocabMap(
@@ -21504,16 +20800,8 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Home',
         fhirSystem: 'http://hl7.org/fhir/address-use',
       ),
-      VocabMapRow(
-        v2Code: 'L',
-        v2Text: 'Legal Address',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'M',
-        v2Text: 'Mailing',
-        v2System: 'HL70190',
-      ),
+      VocabMapRow(v2Code: 'L', v2Text: 'Legal Address', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'M', v2Text: 'Mailing', v2System: 'HL70190'),
       VocabMapRow(
         v2Code: 'O',
         v2Text: 'Office/Business',
@@ -21522,15 +20810,10 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Work',
         fhirSystem: 'http://hl7.org/fhir/address-use',
       ),
-      VocabMapRow(
-        v2Code: 'P',
-        v2Text: 'Permanent',
-        v2System: 'HL70190',
-      ),
+      VocabMapRow(v2Code: 'P', v2Text: 'Permanent', v2System: 'HL70190'),
       VocabMapRow(
         v2Code: 'RH',
-        v2Text:
-            'Registry home. Refers to the information system, typically managed by a public health agency, that stores patient information such as immunization histories or cancer data, regardless of where the patient obtains services.',
+        v2Text: 'Registry home. Refers to the information system, typically managed by a public health agency, that stores patient information such as immunization histories or cancer data, regardless of where the patient obtains services.',
         v2System: 'HL70190',
       ),
       VocabMapRow(
@@ -21538,26 +20821,14 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Residence at birth (home address at time of birth)',
         v2System: 'HL70190',
       ),
-      VocabMapRow(
-        v2Code: 'S',
-        v2Text: 'Service Location',
-        v2System: 'HL70190',
-      ),
+      VocabMapRow(v2Code: 'S', v2Text: 'Service Location', v2System: 'HL70190'),
       VocabMapRow(
         v2Code: 'SH',
         v2Text: 'Shipping Address',
         v2System: 'HL70190',
       ),
-      VocabMapRow(
-        v2Code: 'TM',
-        v2Text: 'Tube Address',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'V',
-        v2Text: 'Vacation',
-        v2System: 'HL70190',
-      ),
+      VocabMapRow(v2Code: 'TM', v2Text: 'Tube Address', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'V', v2Text: 'Vacation', v2System: 'HL70190'),
     ],
   ),
   'AdministrativeSex': VocabMap(
@@ -21751,8 +21022,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70009',
         fhirCode: 'wheel',
         fhirDisplay: 'Wheelchair',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/encounter-special-arrangements',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/encounter-special-arrangements',
       ),
       VocabMapRow(
         v2Code: 'A3',
@@ -21861,26 +21131,22 @@ const Map<String, VocabMap> hl7VocabMaps = {
       VocabMapRow(
         fhirCode: 'add-bed',
         fhirDisplay: 'Additional bedding',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/encounter-special-arrangements',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/encounter-special-arrangements',
       ),
       VocabMapRow(
         fhirCode: 'int',
         fhirDisplay: 'Interpreter',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/encounter-special-arrangements',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/encounter-special-arrangements',
       ),
       VocabMapRow(
         fhirCode: 'att',
         fhirDisplay: 'Attendant',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/encounter-special-arrangements',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/encounter-special-arrangements',
       ),
       VocabMapRow(
         fhirCode: 'dog',
         fhirDisplay: 'Guide dog',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/encounter-special-arrangements',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/encounter-special-arrangements',
       ),
     ],
   ),
@@ -25608,8 +24874,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
   ),
   'ConfidentialityClassification': VocabMap(
     name: 'ConfidentialityClassification',
-    sourceFile:
-        'codesystems/HL7 Concept Map_ ConfidentialityClassification - Sheet1.csv',
+    sourceFile: 'codesystems/HL7 Concept Map_ ConfidentialityClassification - Sheet1.csv',
     rows: [
       VocabMapRow(
         fhirCode: 'unrestricted',
@@ -25667,8 +24932,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ActCode',
       ),
       VocabMapRow(
-        fhirCode:
-            'sexual assault, abuse, or domestic violence information sensitivity',
+        fhirCode: 'sexual assault, abuse, or domestic violence information sensitivity',
         fhirDisplay: 'SDV',
         fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ActCode',
       ),
@@ -26269,8 +25533,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ActCode',
       ),
       VocabMapRow(
-        fhirCode:
-            'no disclosure to patient, family or caregivers without attending provider\'s authorization',
+        fhirCode: 'no disclosure to patient, family or caregivers without attending provider\'s authorization',
         fhirDisplay: 'NOPAT',
         fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ActCode',
       ),
@@ -26743,8 +26006,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
       ),
       VocabMapRow(
         fhirCode: 'SDV',
-        fhirDisplay:
-            'sexual assault, abuse, or domestic violence information sensitivity',
+        fhirDisplay: 'sexual assault, abuse, or domestic violence information sensitivity',
         fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ActCode',
       ),
       VocabMapRow(
@@ -27336,8 +26598,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
       ),
       VocabMapRow(
         fhirCode: 'NOPAT',
-        fhirDisplay:
-            'no disclosure to patient, family or caregivers without attending provider\'s authorization',
+        fhirDisplay: 'no disclosure to patient, family or caregivers without attending provider\'s authorization',
         fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ActCode',
       ),
       VocabMapRow(
@@ -30426,21 +29687,9 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Routine',
         fhirSystem: 'http://hl7.org/fhir/request-priority',
       ),
-      VocabMapRow(
-        v2Code: 'P',
-        v2Text: 'Preop',
-        v2System: 'HL70485',
-      ),
-      VocabMapRow(
-        v2Code: 'C',
-        v2Text: 'Callback',
-        v2System: 'HL70485',
-      ),
-      VocabMapRow(
-        v2Code: 'T',
-        v2Text: 'Timing critical',
-        v2System: 'HL70485',
-      ),
+      VocabMapRow(v2Code: 'P', v2Text: 'Preop', v2System: 'HL70485'),
+      VocabMapRow(v2Code: 'C', v2Text: 'Callback', v2System: 'HL70485'),
+      VocabMapRow(v2Code: 'T', v2Text: 'Timing critical', v2System: 'HL70485'),
       VocabMapRow(
         v2Code: 'TS<integer>',
         v2Text: 'Timing critical within <integer> seconds.',
@@ -30471,11 +29720,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Timing critical within <integer> months.',
         v2System: 'HL70485',
       ),
-      VocabMapRow(
-        v2Code: 'PRN',
-        v2Text: 'As needed',
-        v2System: 'HL70485',
-      ),
+      VocabMapRow(v2Code: 'PRN', v2Text: 'As needed', v2System: 'HL70485'),
     ],
   ),
   'FinancialClass': VocabMap(
@@ -34294,12 +33539,10 @@ const Map<String, VocabMap> hl7VocabMaps = {
       ),
       VocabMapRow(
         v2Code: 'NNxxx',
-        v2Text:
-            'National Person Identifier where the xxx is the ISO table 3166 3-character (alphabetic) country code',
+        v2Text: 'National Person Identifier where the xxx is the ISO table 3166 3-character (alphabetic) country code',
         v2System: 'HL70203',
         fhirCode: 'NNxxx',
-        fhirDisplay:
-            'National Person Identifier where the xxx is the ISO table 3166 3-character (alphabetic) country code',
+        fhirDisplay: 'National Person Identifier where the xxx is the ISO table 3166 3-character (alphabetic) country code',
         fhirSystem: 'http://terminology.hl7.org/CodeSystem/v2-0203',
       ),
       VocabMapRow(
@@ -34568,12 +33811,10 @@ const Map<String, VocabMap> hl7VocabMaps = {
       ),
       VocabMapRow(
         v2Code: 'UPIN',
-        v2Text:
-            'Medicare/CMS (formerly HCFA)’s Universal Physician Identification numbers',
+        v2Text: 'Medicare/CMS (formerly HCFA)’s Universal Physician Identification numbers',
         v2System: 'HL70203',
         fhirCode: 'UPIN',
-        fhirDisplay:
-            'Medicare/CMS (formerly HCFA)’s Universal Physician Identification numbers',
+        fhirDisplay: 'Medicare/CMS (formerly HCFA)’s Universal Physician Identification numbers',
         fhirSystem: 'http://terminology.hl7.org/CodeSystem/v2-0203',
       ),
       VocabMapRow(
@@ -34652,8 +33893,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: '<',
         fhirDisplay: 'Off scale low',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: '>',
@@ -34661,8 +33901,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: '>',
         fhirDisplay: 'Off scale high',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'A',
@@ -34670,8 +33909,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'A',
         fhirDisplay: 'Abnormal',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'AA',
@@ -34679,15 +33917,13 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'AA',
         fhirDisplay: 'Critical abnormal',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'AC',
         v2Text: 'Anti-complementary substances present',
         v2System: 'HL70078',
-        comments:
-            'inactive\' in http://terminology.hl7.org/ValueSet/v3-ObservationInterpretation',
+        comments: 'inactive\' in http://terminology.hl7.org/ValueSet/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'B',
@@ -34695,8 +33931,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'B',
         fhirDisplay: 'Better',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'CAR',
@@ -34704,8 +33939,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'CAR',
         fhirDisplay: 'Carrier',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'D',
@@ -34713,8 +33947,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'D',
         fhirDisplay: 'Significant change down',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'DET',
@@ -34722,8 +33955,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'DET',
         fhirDisplay: 'Detected',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'E',
@@ -34731,8 +33963,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'E',
         fhirDisplay: 'Equivocal',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'EX',
@@ -34740,8 +33971,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'EX',
         fhirDisplay: 'outside threshold',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'EXP',
@@ -34749,8 +33979,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'EXP',
         fhirDisplay: 'Expected',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'H',
@@ -34758,8 +33987,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'H',
         fhirDisplay: 'High',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'HH',
@@ -34767,15 +33995,13 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'HH',
         fhirDisplay: 'Critical high',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'HM',
         v2Text: 'Hold for Medical Review',
         v2System: 'HL70078',
-        comments:
-            'inactive\' in http://terminology.hl7.org/ValueSet/v3-ObservationInterpretation',
+        comments: 'inactive\' in http://terminology.hl7.org/ValueSet/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'HU',
@@ -34783,8 +34009,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'HU',
         fhirDisplay: 'Significantly high',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'I',
@@ -34792,8 +34017,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'I',
         fhirDisplay: 'Intermediate',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'IE',
@@ -34801,8 +34025,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'IE',
         fhirDisplay: 'Insufficient evidence',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'IND',
@@ -34810,8 +34033,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'IND',
         fhirDisplay: 'Indeterminate',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'L',
@@ -34819,8 +34041,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'L',
         fhirDisplay: 'Low',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'LL',
@@ -34828,8 +34049,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'LL',
         fhirDisplay: 'Critical low',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'LU',
@@ -34837,8 +34057,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'LU',
         fhirDisplay: 'Significantly low',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'MS',
@@ -34846,10 +34065,8 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'MS',
         fhirDisplay: 'moderately susceptible',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
-        comments:
-            'inactive\' in http://terminology.hl7.org/ValueSet/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        comments: 'inactive\' in http://terminology.hl7.org/ValueSet/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'N',
@@ -34857,8 +34074,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'N',
         fhirDisplay: 'Normal',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'NCL',
@@ -34866,8 +34082,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'NCL',
         fhirDisplay: 'No CLSI defined breakpoint',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'ND',
@@ -34875,8 +34090,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'ND',
         fhirDisplay: 'Not detected',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'NEG',
@@ -34884,8 +34098,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'NEG',
         fhirDisplay: 'Negative',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'NR',
@@ -34893,8 +34106,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'NR',
         fhirDisplay: 'Non-reactive',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'NS',
@@ -34902,20 +34114,17 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'NS',
         fhirDisplay: 'Non-susceptible',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Text: 'No range defined, or normal ranges don’t apply',
-        comments:
-            'the \'null\' value was present in the V2 Table 0078 (wasn\'t intended to be an actual code value), and it doesn\'t exist in http://terminology.hl7.org/ValueSet/v3-ObservationInterpretation',
+        comments: 'the \'null\' value was present in the V2 Table 0078 (wasn\'t intended to be an actual code value), and it doesn\'t exist in http://terminology.hl7.org/ValueSet/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'OBX',
         v2Text: 'Interpretation qualifiers in separate OBX segments',
         v2System: 'HL70078',
-        comments:
-            'inactive\' in http://terminology.hl7.org/ValueSet/v3-ObservationInterpretation',
+        comments: 'inactive\' in http://terminology.hl7.org/ValueSet/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'POS',
@@ -34923,15 +34132,13 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'POS',
         fhirDisplay: 'Positive',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'QCF',
         v2Text: 'Quality Control Failure',
         v2System: 'HL70078',
-        comments:
-            'inactive\' in http://terminology.hl7.org/ValueSet/v3-ObservationInterpretation',
+        comments: 'inactive\' in http://terminology.hl7.org/ValueSet/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'R',
@@ -34939,8 +34146,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'R',
         fhirDisplay: 'Resistant',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'RR',
@@ -34948,8 +34154,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'RR',
         fhirDisplay: 'Reactive',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'S',
@@ -34957,8 +34162,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'S',
         fhirDisplay: 'Susceptible',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'SDD',
@@ -34966,8 +34170,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'SDD',
         fhirDisplay: 'Susceptible-dose dependent',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'SYN-R',
@@ -34975,8 +34178,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'SYN-R',
         fhirDisplay: 'Synergy - resistant',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'SYN-S',
@@ -34984,15 +34186,13 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'SYN-S',
         fhirDisplay: 'Synergy - susceptible',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'TOX',
         v2Text: 'Cytotoxic substance present',
         v2System: 'HL70078',
-        comments:
-            'inactive\' in http://terminology.hl7.org/ValueSet/v3-ObservationInterpretation',
+        comments: 'inactive\' in http://terminology.hl7.org/ValueSet/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'U',
@@ -35000,8 +34200,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'U',
         fhirDisplay: 'Significant change up',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'VS',
@@ -35009,10 +34208,8 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'VS',
         fhirDisplay: 'very susceptible',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
-        comments:
-            'inactive\' in http://terminology.hl7.org/ValueSet/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        comments: 'inactive\' in http://terminology.hl7.org/ValueSet/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'UNE',
@@ -35020,8 +34217,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'UNE',
         fhirDisplay: 'Unexpected',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'W',
@@ -35029,8 +34225,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'W',
         fhirDisplay: 'Worse',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
       VocabMapRow(
         v2Code: 'WR',
@@ -35038,8 +34233,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70078',
         fhirCode: 'WR',
         fhirDisplay: 'Weakly reactive',
-        fhirSystem:
-            'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+        fhirSystem: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
       ),
     ],
   ),
@@ -35065,22 +34259,18 @@ const Map<String, VocabMap> hl7VocabMaps = {
       ),
       VocabMapRow(
         v2Code: 'N',
-        v2Text:
-            'No, patient does not have a living will and no information was provided',
+        v2Text: 'No, patient does not have a living will and no information was provided',
         v2System: 'HL70315',
         fhirCode: 'N',
-        fhirDisplay:
-            'No, patient does not have a living will and no information was provided',
+        fhirDisplay: 'No, patient does not have a living will and no information was provided',
         fhirSystem: 'http://terminology.hl7.org/CodeSystem/v2-0315',
       ),
       VocabMapRow(
         v2Code: 'I',
-        v2Text:
-            'No, patient does not have a living will but information was provided',
+        v2Text: 'No, patient does not have a living will but information was provided',
         v2System: 'HL70315',
         fhirCode: 'I',
-        fhirDisplay:
-            'No, patient does not have a living will but information was provided',
+        fhirDisplay: 'No, patient does not have a living will but information was provided',
         fhirSystem: 'http://terminology.hl7.org/CodeSystem/v2-0315',
       ),
       VocabMapRow(
@@ -35328,21 +34518,9 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Old',
         fhirSystem: 'http://hl7.org/fhir/name-use',
       ),
-      VocabMapRow(
-        v2Code: 'A',
-        v2Text: 'Assigned',
-        v2System: 'HL70200',
-      ),
-      VocabMapRow(
-        v2Code: 'B',
-        v2Text: 'Birth name',
-        v2System: 'HL70200',
-      ),
-      VocabMapRow(
-        v2Code: 'C',
-        v2Text: 'Adopted Name',
-        v2System: 'HL70200',
-      ),
+      VocabMapRow(v2Code: 'A', v2Text: 'Assigned', v2System: 'HL70200'),
+      VocabMapRow(v2Code: 'B', v2Text: 'Birth name', v2System: 'HL70200'),
+      VocabMapRow(v2Code: 'C', v2Text: 'Adopted Name', v2System: 'HL70200'),
       VocabMapRow(
         v2Code: 'D',
         v2Text: 'Customary Name',
@@ -35351,21 +34529,9 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Usual',
         fhirSystem: 'http://hl7.org/fhir/name-use',
       ),
-      VocabMapRow(
-        v2Code: 'F',
-        v2Text: 'Fathers Name',
-        v2System: 'HL70200',
-      ),
-      VocabMapRow(
-        v2Code: 'I',
-        v2Text: 'Licensing Name',
-        v2System: 'HL70200',
-      ),
-      VocabMapRow(
-        v2Code: 'K',
-        v2Text: 'Business name',
-        v2System: 'HL70200',
-      ),
+      VocabMapRow(v2Code: 'F', v2Text: 'Fathers Name', v2System: 'HL70200'),
+      VocabMapRow(v2Code: 'I', v2Text: 'Licensing Name', v2System: 'HL70200'),
+      VocabMapRow(v2Code: 'K', v2Text: 'Business name', v2System: 'HL70200'),
       VocabMapRow(
         v2Code: 'L',
         v2Text: 'Official Registry Name',
@@ -35406,11 +34572,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'temp',
         fhirSystem: 'http://hl7.org/fhir/name-use',
       ),
-      VocabMapRow(
-        v2Code: 'NB',
-        v2Text: 'Newborn Name',
-        v2System: 'HL70200',
-      ),
+      VocabMapRow(v2Code: 'NB', v2Text: 'Newborn Name', v2System: 'HL70200'),
       VocabMapRow(
         v2Code: 'NOUSE',
         v2Text: 'No Longer To Be Used',
@@ -35429,16 +34591,8 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Official',
         fhirSystem: 'http://hl7.org/fhir/name-use',
       ),
-      VocabMapRow(
-        v2Code: 'REL',
-        v2Text: 'Religious',
-        v2System: 'HL70200',
-      ),
-      VocabMapRow(
-        v2Code: 'S',
-        v2Text: 'Pseudonym',
-        v2System: 'HL70200',
-      ),
+      VocabMapRow(v2Code: 'REL', v2Text: 'Religious', v2System: 'HL70200'),
+      VocabMapRow(v2Code: 'S', v2Text: 'Pseudonym', v2System: 'HL70200'),
       VocabMapRow(
         v2Code: 'T',
         v2Text: 'Indigenous/Tribal',
@@ -35452,11 +34606,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Temp',
         fhirSystem: 'http://hl7.org/fhir/name-use',
       ),
-      VocabMapRow(
-        v2Code: 'U',
-        v2Text: 'Unknown',
-        v2System: 'HL70200',
-      ),
+      VocabMapRow(v2Code: 'U', v2Text: 'Unknown', v2System: 'HL70200'),
     ],
   ),
   'NatureOfAbnormalTesting': VocabMap(
@@ -35524,13 +34674,11 @@ const Map<String, VocabMap> hl7VocabMaps = {
   ),
   'ObservationResultStatusCodesInterpretation': VocabMap(
     name: 'ObservationResultStatusCodesInterpretation',
-    sourceFile:
-        'codesystems/HL7 Concept Map_ ObservationResultStatusCodesInterpretation - Sheet1.csv',
+    sourceFile: 'codesystems/HL7 Concept Map_ ObservationResultStatusCodesInterpretation - Sheet1.csv',
     rows: [
       VocabMapRow(
         v2Code: 'A',
-        v2Text:
-            'Amended based on adjustments provided by the Placer (Physician) regarding patient demographics (such as age and/or gender or other patient specific information',
+        v2Text: 'Amended based on adjustments provided by the Placer (Physician) regarding patient demographics (such as age and/or gender or other patient specific information',
         v2System: 'HL70085',
         fhirCode: 'amended',
         fhirDisplay: 'Amended',
@@ -35538,14 +34686,12 @@ const Map<String, VocabMap> hl7VocabMaps = {
       ),
       VocabMapRow(
         v2Code: 'B',
-        v2Text:
-            'Appended Report - Final results reviewed and further information provided for clarity without change to the original result values.',
+        v2Text: 'Appended Report - Final results reviewed and further information provided for clarity without change to the original result values.',
         v2System: 'HL70085',
       ),
       VocabMapRow(
         v2Code: 'C',
-        v2Text:
-            'Record coming over is a correction and thus replaces a final result',
+        v2Text: 'Record coming over is a correction and thus replaces a final result',
         v2System: 'HL70085',
         fhirCode: 'corrected',
         fhirDisplay: 'Corrected',
@@ -35574,8 +34720,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
       ),
       VocabMapRow(
         v2Code: 'N',
-        v2Text:
-            'Not asked; used to affirmatively document that the observation identified in the OBX was not sought when the universal service ID in OBR-4 implies that it would be sought.',
+        v2Text: 'Not asked; used to affirmatively document that the observation identified in the OBX was not sought when the universal service ID in OBR-4 implies that it would be sought.',
         v2System: 'HL70085',
       ),
       VocabMapRow(
@@ -35598,17 +34743,14 @@ const Map<String, VocabMap> hl7VocabMaps = {
       ),
       VocabMapRow(
         v2Code: 'S',
-        v2Text:
-            'Partial results.   Deprecated. Retained only for backward compatibility as of V2.6.',
+        v2Text: 'Partial results.   Deprecated. Retained only for backward compatibility as of V2.6.',
         v2System: 'HL70085',
       ),
       VocabMapRow(
         v2Code: 'V',
-        v2Text:
-            'Verified - Final results reviewed and confirmed to be correct, no change to result value, normal range or abnormal flag',
+        v2Text: 'Verified - Final results reviewed and confirmed to be correct, no change to result value, normal range or abnormal flag',
         v2System: 'HL70085',
-        comments:
-            'Depending on the interepretation and which verification step is being referenced (e.g., the one before finalizing, or after finalizing to validate/verify it is actually correct), this may need to become an originalCodeableConcept on Observation.status or an Observation.note.',
+        comments: 'Depending on the interepretation and which verification step is being referenced (e.g., the one before finalizing, or after finalizing to validate/verify it is actually correct), this may need to become an originalCodeableConcept on Observation.status or an Observation.note.',
       ),
       VocabMapRow(
         v2Code: 'X',
@@ -35616,13 +34758,11 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2System: 'HL70085',
         fhirCode: 'cancelled',
         fhirSystem: 'http://hl7.org/fhir/observation-status',
-        comments:
-            'And set data-absent-reason on Observation.value to "cannot-be-obtained"',
+        comments: 'And set data-absent-reason on Observation.value to "cannot-be-obtained"',
       ),
       VocabMapRow(
         v2Code: 'U',
-        v2Text:
-            'Results status change to final without retransmitting results already sent as \'preliminary.\'  E.g., radiology changes status from preliminary to final',
+        v2Text: 'Results status change to final without retransmitting results already sent as \'preliminary.\'  E.g., radiology changes status from preliminary to final',
         v2System: 'HL70085',
       ),
       VocabMapRow(
@@ -35634,19 +34774,16 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirSystem: 'http://hl7.org/fhir/observation-status',
       ),
       VocabMapRow(
-        comments:
-            'Now: The existence of the observation is registered, but there is no result yet available.',
+        comments: 'Now: The existence of the observation is registered, but there is no result yet available.',
       ),
       VocabMapRow(
-        comments:
-            'Draft Update: A placeholder Observation has been created in anticipation for documenting the actual result(s).  The creation may be at varying states of preparation or performance, e.g., for lab results the specimen is collected but not yet arrived in the lab or specimen in Lab but results pending.',
+        comments: 'Draft Update: A placeholder Observation has been created in anticipation for documenting the actual result(s).  The creation may be at varying states of preparation or performance, e.g., for lab results the specimen is collected but not yet arrived in the lab or specimen in Lab but results pending.',
       ),
     ],
   ),
   'OrderControlCode[ServiceRequest.status]': VocabMap(
     name: 'OrderControlCode[ServiceRequest.status]',
-    sourceFile:
-        'codesystems/HL7 Concept Map_ OrderControlCode[ServiceRequest.status] - Sheet1.csv',
+    sourceFile: 'codesystems/HL7 Concept Map_ OrderControlCode[ServiceRequest.status] - Sheet1.csv',
     rows: [
       VocabMapRow(
         v2Code: 'AF',
@@ -35669,11 +34806,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Child order/service',
         v2System: 'HL70119',
       ),
-      VocabMapRow(
-        v2Code: 'CN',
-        v2Text: 'Combined result',
-        v2System: 'HL70119',
-      ),
+      VocabMapRow(v2Code: 'CN', v2Text: 'Combined result', v2System: 'HL70119'),
       VocabMapRow(
         v2Code: 'CP',
         v2Text: 'Cancel process step',
@@ -35695,11 +34828,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Revoked',
         fhirSystem: 'http://hl7.org/fhir/request-status',
       ),
-      VocabMapRow(
-        v2Code: 'DE',
-        v2Text: 'Data errors',
-        v2System: 'HL70119',
-      ),
+      VocabMapRow(v2Code: 'DE', v2Text: 'Data errors', v2System: 'HL70119'),
       VocabMapRow(
         v2Code: 'DF',
         v2Text: 'Order/service refill request denied',
@@ -35745,11 +34874,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Link order/service to patient care problem or goal',
         v2System: 'HL70119',
       ),
-      VocabMapRow(
-        v2Code: 'NA',
-        v2Text: 'Number assigned',
-        v2System: 'HL70119',
-      ),
+      VocabMapRow(v2Code: 'NA', v2Text: 'Number assigned', v2System: 'HL70119'),
       VocabMapRow(
         v2Code: 'NW',
         v2Text: 'New order/Service',
@@ -35880,11 +35005,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Replaced unsolicited',
         v2System: 'HL70119',
       ),
-      VocabMapRow(
-        v2Code: 'SC',
-        v2Text: 'Status changed',
-        v2System: 'HL70119',
-      ),
+      VocabMapRow(v2Code: 'SC', v2Text: 'Status changed', v2System: 'HL70119'),
       VocabMapRow(
         v2Code: 'SN',
         v2Text: 'Send order/service number',
@@ -36100,44 +35221,15 @@ const Map<String, VocabMap> hl7VocabMaps = {
   ),
   'ParticipantOrganizationUnitType': VocabMap(
     name: 'ParticipantOrganizationUnitType',
-    sourceFile:
-        'codesystems/HL7 Concept Map_ ParticipantOrganizationUnitType - Sheet1.csv',
+    sourceFile: 'codesystems/HL7 Concept Map_ ParticipantOrganizationUnitType - Sheet1.csv',
     rows: [
-      VocabMapRow(
-        v2Code: 'H',
-        v2Text: 'Home',
-        v2System: 'HL70406',
-      ),
-      VocabMapRow(
-        v2Code: 'O',
-        v2Text: 'Office',
-        v2System: 'HL70406',
-      ),
-      VocabMapRow(
-        v2Code: '1',
-        v2Text: 'Hospital',
-        v2System: 'HL70406',
-      ),
-      VocabMapRow(
-        v2Code: '2',
-        v2Text: 'Physician Clinic',
-        v2System: 'HL70406',
-      ),
-      VocabMapRow(
-        v2Code: '3',
-        v2Text: 'Long Term Care',
-        v2System: 'HL70406',
-      ),
-      VocabMapRow(
-        v2Code: '4',
-        v2Text: 'Acute Care',
-        v2System: 'HL70406',
-      ),
-      VocabMapRow(
-        v2Code: '5',
-        v2Text: 'Other',
-        v2System: 'HL70406',
-      ),
+      VocabMapRow(v2Code: 'H', v2Text: 'Home', v2System: 'HL70406'),
+      VocabMapRow(v2Code: 'O', v2Text: 'Office', v2System: 'HL70406'),
+      VocabMapRow(v2Code: '1', v2Text: 'Hospital', v2System: 'HL70406'),
+      VocabMapRow(v2Code: '2', v2Text: 'Physician Clinic', v2System: 'HL70406'),
+      VocabMapRow(v2Code: '3', v2Text: 'Long Term Care', v2System: 'HL70406'),
+      VocabMapRow(v2Code: '4', v2Text: 'Acute Care', v2System: 'HL70406'),
+      VocabMapRow(v2Code: '5', v2Text: 'Other', v2System: 'HL70406'),
       VocabMapRow(
         fhirCode: 'prov',
         fhirDisplay: 'Healthcare Provider',
@@ -36146,50 +35238,42 @@ const Map<String, VocabMap> hl7VocabMaps = {
       VocabMapRow(
         fhirCode: 'dept',
         fhirDisplay: 'Hospital Department',
-        fhirSystem:
-            'A department or ward within a hospital (Generally is not applicable to top level organizations)',
+        fhirSystem: 'A department or ward within a hospital (Generally is not applicable to top level organizations)',
       ),
       VocabMapRow(
         fhirCode: 'team',
         fhirDisplay: 'Organizational team',
-        fhirSystem:
-            'An organizational team is usually a grouping of practitioners that perform a specific function within an organization (which could be a top level organization, or a department).',
+        fhirSystem: 'An organizational team is usually a grouping of practitioners that perform a specific function within an organization (which could be a top level organization, or a department).',
       ),
       VocabMapRow(
         fhirCode: 'govt',
         fhirDisplay: 'Government',
-        fhirSystem:
-            'A political body, often used when including organization records for government bodies such as a Federal Government, State or Local Government.',
+        fhirSystem: 'A political body, often used when including organization records for government bodies such as a Federal Government, State or Local Government.',
       ),
       VocabMapRow(
         fhirCode: 'ins',
         fhirDisplay: 'Insurance Company',
-        fhirSystem:
-            'A company that provides insurance to its subscribers that may include healthcare related policies.',
+        fhirSystem: 'A company that provides insurance to its subscribers that may include healthcare related policies.',
       ),
       VocabMapRow(
         fhirCode: 'pay',
         fhirDisplay: 'Payer',
-        fhirSystem:
-            'A company, charity, or governmental organization, which processes claims and/or issues payments to providers on behalf of patients or groups of patients.',
+        fhirSystem: 'A company, charity, or governmental organization, which processes claims and/or issues payments to providers on behalf of patients or groups of patients.',
       ),
       VocabMapRow(
         fhirCode: 'edu',
         fhirDisplay: 'Educational Institute',
-        fhirSystem:
-            'An educational institution that provides education or research facilities.',
+        fhirSystem: 'An educational institution that provides education or research facilities.',
       ),
       VocabMapRow(
         fhirCode: 'reli',
         fhirDisplay: 'Religious Institution',
-        fhirSystem:
-            'An organization that is identified as a part of a religious institution.',
+        fhirSystem: 'An organization that is identified as a part of a religious institution.',
       ),
       VocabMapRow(
         fhirCode: 'crs',
         fhirDisplay: 'Clinical Research Sponsor',
-        fhirSystem:
-            'An organization that is identified as a Pharmaceutical/Clinical Research Sponsor.',
+        fhirSystem: 'An organization that is identified as a Pharmaceutical/Clinical Research Sponsor.',
       ),
       VocabMapRow(
         fhirCode: 'cg',
@@ -36199,8 +35283,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
       VocabMapRow(
         fhirCode: 'bus',
         fhirDisplay: 'Non-Healthcare Business or Corporation',
-        fhirSystem:
-            'An organization that is a registered business or corporation but not identified by other types.',
+        fhirSystem: 'An organization that is a registered business or corporation but not identified by other types.',
       ),
       VocabMapRow(
         fhirCode: 'other',
@@ -36271,16 +35354,8 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Dispensing Provider',
         v2System: 'HL70912',
       ),
-      VocabMapRow(
-        v2Code: 'EP',
-        v2Text: 'Entering Person',
-        v2System: 'HL70912',
-      ),
-      VocabMapRow(
-        v2Code: 'EQUIP',
-        v2Text: 'Equipment',
-        v2System: 'HL70912',
-      ),
+      VocabMapRow(v2Code: 'EP', v2Text: 'Entering Person', v2System: 'HL70912'),
+      VocabMapRow(v2Code: 'EQUIP', v2Text: 'Equipment', v2System: 'HL70912'),
       VocabMapRow(
         v2Code: 'FHCP',
         v2Text: 'Family Health Care Professional',
@@ -36301,11 +35376,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Outside Site(s) Where Observation May Be Performed',
         v2System: 'HL70912',
       ),
-      VocabMapRow(
-        v2Code: 'PB',
-        v2Text: 'Packed by',
-        v2System: 'HL70912',
-      ),
+      VocabMapRow(v2Code: 'PB', v2Text: 'Packed by', v2System: 'HL70912'),
       VocabMapRow(
         v2Code: 'PI',
         v2Text: 'Primary Interpreter',
@@ -36351,21 +35422,13 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Referred to Provider',
         v2System: 'HL70912',
       ),
-      VocabMapRow(
-        v2Code: 'SB',
-        v2Text: 'Send by',
-        v2System: 'HL70912',
-      ),
+      VocabMapRow(v2Code: 'SB', v2Text: 'Send by', v2System: 'HL70912'),
       VocabMapRow(
         v2Code: 'SC',
         v2Text: 'Specimen Collector',
         v2System: 'HL70912',
       ),
-      VocabMapRow(
-        v2Code: 'TN',
-        v2Text: 'Technician',
-        v2System: 'HL70912',
-      ),
+      VocabMapRow(v2Code: 'TN', v2Text: 'Technician', v2System: 'HL70912'),
       VocabMapRow(
         v2Code: 'TR',
         v2Text: 'Transcriptionist',
@@ -36378,21 +35441,15 @@ const Map<String, VocabMap> hl7VocabMaps = {
       ),
       VocabMapRow(
         v2Code: 'VPS',
-        v2Text:
-            'Verifying Pharmaceutical Supplier   (not sure how to dissect Pharmacist/Treatment Supplier\'s Verifier ID)',
+        v2Text: 'Verifying Pharmaceutical Supplier   (not sure how to dissect Pharmacist/Treatment Supplier\'s Verifier ID)',
         v2System: 'HL70912',
       ),
       VocabMapRow(
         v2Code: 'VTS',
-        v2Text:
-            'Verifying Treatment Supplier   (not sure how to dissect Pharmacist/Treatment Supplier\'s Verifier ID)',
+        v2Text: 'Verifying Treatment Supplier   (not sure how to dissect Pharmacist/Treatment Supplier\'s Verifier ID)',
         v2System: 'HL70912',
       ),
-      VocabMapRow(
-        v2Code: 'WAY',
-        v2Text: 'Waypoint',
-        v2System: 'HL70912',
-      ),
+      VocabMapRow(v2Code: 'WAY', v2Text: 'Waypoint', v2System: 'HL70912'),
       VocabMapRow(
         v2Code: 'WAYR',
         v2Text: 'Waypoint Recipient',
@@ -36427,8 +35484,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
   ),
   'PatientClass[EncounterClass]': VocabMap(
     name: 'PatientClass[EncounterClass]',
-    sourceFile:
-        'codesystems/HL7 Concept Map_ PatientClass[EncounterClass] - Sheet1.csv',
+    sourceFile: 'codesystems/HL7 Concept Map_ PatientClass[EncounterClass] - Sheet1.csv',
     rows: [
       VocabMapRow(
         v2Code: 'E',
@@ -36541,8 +35597,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
   ),
   'PatientClass[EncounterStatus]': VocabMap(
     name: 'PatientClass[EncounterStatus]',
-    sourceFile:
-        'codesystems/HL7 Concept Map_ PatientClass[EncounterStatus] - Sheet1.csv',
+    sourceFile: 'codesystems/HL7 Concept Map_ PatientClass[EncounterStatus] - Sheet1.csv',
     rows: [
       VocabMapRow(
         v2Code: 'E',
@@ -37093,226 +36148,61 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Arabic',
         fhirSystem: 'urn:ietf:bcp:47',
       ),
-      VocabMapRow(
-        fhirCode: 'bn',
-        fhirDisplay: 'Bengali',
-      ),
-      VocabMapRow(
-        fhirCode: 'cs',
-        fhirDisplay: 'Czech',
-      ),
-      VocabMapRow(
-        fhirCode: 'da',
-        fhirDisplay: 'Danish',
-      ),
-      VocabMapRow(
-        fhirCode: 'de',
-        fhirDisplay: 'German',
-      ),
-      VocabMapRow(
-        fhirCode: 'de-AT',
-        fhirDisplay: 'German (Austria)',
-      ),
-      VocabMapRow(
-        fhirCode: 'de-CH',
-        fhirDisplay: 'German (Switzerland)',
-      ),
-      VocabMapRow(
-        fhirCode: 'de-DE',
-        fhirDisplay: 'German (Germany)',
-      ),
-      VocabMapRow(
-        fhirCode: 'el',
-        fhirDisplay: 'Greek',
-      ),
-      VocabMapRow(
-        fhirCode: 'en',
-        fhirDisplay: 'English',
-      ),
-      VocabMapRow(
-        fhirCode: 'en-AU',
-        fhirDisplay: 'English (Australia)',
-      ),
-      VocabMapRow(
-        fhirCode: 'en-CA',
-        fhirDisplay: 'English (Canada)',
-      ),
-      VocabMapRow(
-        fhirCode: 'en-GB',
-        fhirDisplay: 'English (Great Britain)',
-      ),
-      VocabMapRow(
-        fhirCode: 'en-IN',
-        fhirDisplay: 'English (India)',
-      ),
-      VocabMapRow(
-        fhirCode: 'en-NZ',
-        fhirDisplay: 'English (New Zeland)',
-      ),
-      VocabMapRow(
-        fhirCode: 'en-SG',
-        fhirDisplay: 'English (Singapore)',
-      ),
-      VocabMapRow(
-        fhirCode: 'en-US',
-        fhirDisplay: 'English (United States)',
-      ),
-      VocabMapRow(
-        fhirCode: 'es',
-        fhirDisplay: 'Spanish',
-      ),
-      VocabMapRow(
-        fhirCode: 'es-AR',
-        fhirDisplay: 'Spanish (Argentina)',
-      ),
-      VocabMapRow(
-        fhirCode: 'es-ES',
-        fhirDisplay: 'Spanish (Spain)',
-      ),
-      VocabMapRow(
-        fhirCode: 'es-UY',
-        fhirDisplay: 'Spanish (Uruguay)',
-      ),
-      VocabMapRow(
-        fhirCode: 'fi',
-        fhirDisplay: 'Finnish',
-      ),
-      VocabMapRow(
-        fhirCode: 'fr',
-        fhirDisplay: 'French',
-      ),
-      VocabMapRow(
-        fhirCode: 'fr-BE',
-        fhirDisplay: 'French (Belgium)',
-      ),
-      VocabMapRow(
-        fhirCode: 'fr-CH',
-        fhirDisplay: 'French (Switzerland)',
-      ),
-      VocabMapRow(
-        fhirCode: 'fr-FR',
-        fhirDisplay: 'French (France)',
-      ),
-      VocabMapRow(
-        fhirCode: 'fy',
-        fhirDisplay: 'Frysian',
-      ),
-      VocabMapRow(
-        fhirCode: 'fy-NL',
-        fhirDisplay: 'Frysian (Netherlands)',
-      ),
-      VocabMapRow(
-        fhirCode: 'hi',
-        fhirDisplay: 'Hindi',
-      ),
-      VocabMapRow(
-        fhirCode: 'hr',
-        fhirDisplay: 'Croatian',
-      ),
-      VocabMapRow(
-        fhirCode: 'it',
-        fhirDisplay: 'Italian',
-      ),
-      VocabMapRow(
-        fhirCode: 'it-CH',
-        fhirDisplay: 'Italian (Switzerland)',
-      ),
-      VocabMapRow(
-        fhirCode: 'it-IT',
-        fhirDisplay: 'Italian (Italy)',
-      ),
-      VocabMapRow(
-        fhirCode: 'ja',
-        fhirDisplay: 'Japanese',
-      ),
-      VocabMapRow(
-        fhirCode: 'ko',
-        fhirDisplay: 'Korean',
-      ),
-      VocabMapRow(
-        fhirCode: 'nl',
-        fhirDisplay: 'Dutch',
-      ),
-      VocabMapRow(
-        fhirCode: 'nl-BE',
-        fhirDisplay: 'Dutch (Belgium)',
-      ),
-      VocabMapRow(
-        fhirCode: 'nl-NL',
-        fhirDisplay: 'Dutch (Netherlands)',
-      ),
-      VocabMapRow(
-        fhirCode: 'no',
-        fhirDisplay: 'Norwegian',
-      ),
-      VocabMapRow(
-        fhirCode: 'no-NO',
-        fhirDisplay: 'Norwegian (Norway)',
-      ),
-      VocabMapRow(
-        fhirCode: 'pa',
-        fhirDisplay: 'Punjabi',
-      ),
-      VocabMapRow(
-        fhirCode: 'pl',
-        fhirDisplay: 'Polish',
-      ),
-      VocabMapRow(
-        fhirCode: 'pt',
-        fhirDisplay: 'Portuguese',
-      ),
-      VocabMapRow(
-        fhirCode: 'pt-BR',
-        fhirDisplay: 'Portuguese (Brazil)',
-      ),
-      VocabMapRow(
-        fhirCode: 'ru',
-        fhirDisplay: 'Russian',
-      ),
-      VocabMapRow(
-        fhirCode: 'ru-RU',
-        fhirDisplay: 'Russian (Russia)',
-      ),
-      VocabMapRow(
-        fhirCode: 'sr',
-        fhirDisplay: 'Serbian',
-      ),
-      VocabMapRow(
-        fhirCode: 'sr-RS',
-        fhirDisplay: 'Serbian (Serbia)',
-      ),
-      VocabMapRow(
-        fhirCode: 'sv',
-        fhirDisplay: 'Swedish',
-      ),
-      VocabMapRow(
-        fhirCode: 'sv-SE',
-        fhirDisplay: 'Swedish (Sweden)',
-      ),
-      VocabMapRow(
-        fhirCode: 'te',
-        fhirDisplay: 'Telegu',
-      ),
-      VocabMapRow(
-        fhirCode: 'zh',
-        fhirDisplay: 'Chinese',
-      ),
-      VocabMapRow(
-        fhirCode: 'zh-CN',
-        fhirDisplay: 'Chinese (China)',
-      ),
-      VocabMapRow(
-        fhirCode: 'zh-HK',
-        fhirDisplay: 'Chinese (Hong Kong)',
-      ),
-      VocabMapRow(
-        fhirCode: 'zh-SG',
-        fhirDisplay: 'Chinese (Singapore)',
-      ),
-      VocabMapRow(
-        fhirCode: 'zh-TW',
-        fhirDisplay: 'Chinese (Taiwan)',
-      ),
+      VocabMapRow(fhirCode: 'bn', fhirDisplay: 'Bengali'),
+      VocabMapRow(fhirCode: 'cs', fhirDisplay: 'Czech'),
+      VocabMapRow(fhirCode: 'da', fhirDisplay: 'Danish'),
+      VocabMapRow(fhirCode: 'de', fhirDisplay: 'German'),
+      VocabMapRow(fhirCode: 'de-AT', fhirDisplay: 'German (Austria)'),
+      VocabMapRow(fhirCode: 'de-CH', fhirDisplay: 'German (Switzerland)'),
+      VocabMapRow(fhirCode: 'de-DE', fhirDisplay: 'German (Germany)'),
+      VocabMapRow(fhirCode: 'el', fhirDisplay: 'Greek'),
+      VocabMapRow(fhirCode: 'en', fhirDisplay: 'English'),
+      VocabMapRow(fhirCode: 'en-AU', fhirDisplay: 'English (Australia)'),
+      VocabMapRow(fhirCode: 'en-CA', fhirDisplay: 'English (Canada)'),
+      VocabMapRow(fhirCode: 'en-GB', fhirDisplay: 'English (Great Britain)'),
+      VocabMapRow(fhirCode: 'en-IN', fhirDisplay: 'English (India)'),
+      VocabMapRow(fhirCode: 'en-NZ', fhirDisplay: 'English (New Zeland)'),
+      VocabMapRow(fhirCode: 'en-SG', fhirDisplay: 'English (Singapore)'),
+      VocabMapRow(fhirCode: 'en-US', fhirDisplay: 'English (United States)'),
+      VocabMapRow(fhirCode: 'es', fhirDisplay: 'Spanish'),
+      VocabMapRow(fhirCode: 'es-AR', fhirDisplay: 'Spanish (Argentina)'),
+      VocabMapRow(fhirCode: 'es-ES', fhirDisplay: 'Spanish (Spain)'),
+      VocabMapRow(fhirCode: 'es-UY', fhirDisplay: 'Spanish (Uruguay)'),
+      VocabMapRow(fhirCode: 'fi', fhirDisplay: 'Finnish'),
+      VocabMapRow(fhirCode: 'fr', fhirDisplay: 'French'),
+      VocabMapRow(fhirCode: 'fr-BE', fhirDisplay: 'French (Belgium)'),
+      VocabMapRow(fhirCode: 'fr-CH', fhirDisplay: 'French (Switzerland)'),
+      VocabMapRow(fhirCode: 'fr-FR', fhirDisplay: 'French (France)'),
+      VocabMapRow(fhirCode: 'fy', fhirDisplay: 'Frysian'),
+      VocabMapRow(fhirCode: 'fy-NL', fhirDisplay: 'Frysian (Netherlands)'),
+      VocabMapRow(fhirCode: 'hi', fhirDisplay: 'Hindi'),
+      VocabMapRow(fhirCode: 'hr', fhirDisplay: 'Croatian'),
+      VocabMapRow(fhirCode: 'it', fhirDisplay: 'Italian'),
+      VocabMapRow(fhirCode: 'it-CH', fhirDisplay: 'Italian (Switzerland)'),
+      VocabMapRow(fhirCode: 'it-IT', fhirDisplay: 'Italian (Italy)'),
+      VocabMapRow(fhirCode: 'ja', fhirDisplay: 'Japanese'),
+      VocabMapRow(fhirCode: 'ko', fhirDisplay: 'Korean'),
+      VocabMapRow(fhirCode: 'nl', fhirDisplay: 'Dutch'),
+      VocabMapRow(fhirCode: 'nl-BE', fhirDisplay: 'Dutch (Belgium)'),
+      VocabMapRow(fhirCode: 'nl-NL', fhirDisplay: 'Dutch (Netherlands)'),
+      VocabMapRow(fhirCode: 'no', fhirDisplay: 'Norwegian'),
+      VocabMapRow(fhirCode: 'no-NO', fhirDisplay: 'Norwegian (Norway)'),
+      VocabMapRow(fhirCode: 'pa', fhirDisplay: 'Punjabi'),
+      VocabMapRow(fhirCode: 'pl', fhirDisplay: 'Polish'),
+      VocabMapRow(fhirCode: 'pt', fhirDisplay: 'Portuguese'),
+      VocabMapRow(fhirCode: 'pt-BR', fhirDisplay: 'Portuguese (Brazil)'),
+      VocabMapRow(fhirCode: 'ru', fhirDisplay: 'Russian'),
+      VocabMapRow(fhirCode: 'ru-RU', fhirDisplay: 'Russian (Russia)'),
+      VocabMapRow(fhirCode: 'sr', fhirDisplay: 'Serbian'),
+      VocabMapRow(fhirCode: 'sr-RS', fhirDisplay: 'Serbian (Serbia)'),
+      VocabMapRow(fhirCode: 'sv', fhirDisplay: 'Swedish'),
+      VocabMapRow(fhirCode: 'sv-SE', fhirDisplay: 'Swedish (Sweden)'),
+      VocabMapRow(fhirCode: 'te', fhirDisplay: 'Telegu'),
+      VocabMapRow(fhirCode: 'zh', fhirDisplay: 'Chinese'),
+      VocabMapRow(fhirCode: 'zh-CN', fhirDisplay: 'Chinese (China)'),
+      VocabMapRow(fhirCode: 'zh-HK', fhirDisplay: 'Chinese (Hong Kong)'),
+      VocabMapRow(fhirCode: 'zh-SG', fhirDisplay: 'Chinese (Singapore)'),
+      VocabMapRow(fhirCode: 'zh-TW', fhirDisplay: 'Chinese (Taiwan)'),
     ],
   ),
   'ProcessingID': VocabMap(
@@ -37391,12 +36281,10 @@ const Map<String, VocabMap> hl7VocabMaps = {
       ),
       VocabMapRow(
         v2Code: 'T',
-        v2Text:
-            'Current processing, transmitted at intervals (scheduled or on demand)',
+        v2Text: 'Current processing, transmitted at intervals (scheduled or on demand)',
         v2System: 'HL0207',
         fhirCode: 'T',
-        fhirDisplay:
-            'Current processing, transmitted at intervals (scheduled or on demand)',
+        fhirDisplay: 'Current processing, transmitted at intervals (scheduled or on demand)',
         fhirSystem: 'http://terminology.hl7.org/CodeSystem/v2-0207',
       ),
       VocabMapRow(
@@ -37743,11 +36631,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirSystem:
             'http://terminology.hl7.org/CodeSystem/v3-ReligiousAffiliation',
       ),
-      VocabMapRow(
-        v2Code: 'C',
-        v2Text: 'Catholic',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'C', v2Text: 'Catholic', v2System: 'HL70006'),
       VocabMapRow(
         v2Code: 'E',
         v2Text: 'Episcopalian',
@@ -37838,11 +36722,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirSystem:
             'http://terminology.hl7.org/CodeSystem/v3-ReligiousAffiliation',
       ),
-      VocabMapRow(
-        v2Code: 'BUD',
-        v2Text: 'Buddhist',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'BUD', v2Text: 'Buddhist', v2System: 'HL70006'),
       VocabMapRow(
         v2Code: 'BMA',
         v2Text: 'Buddhist: Mahayana',
@@ -38268,11 +37148,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Ethnic Religionist',
         v2System: 'HL70006',
       ),
-      VocabMapRow(
-        v2Code: 'HIN',
-        v2Text: 'Hindu',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'HIN', v2Text: 'Hindu', v2System: 'HL70006'),
       VocabMapRow(
         v2Code: 'HSH',
         v2Text: 'Hindu: Shaivites',
@@ -38309,11 +37185,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirSystem:
             'http://terminology.hl7.org/CodeSystem/v3-ReligiousAffiliation',
       ),
-      VocabMapRow(
-        v2Code: 'JEW',
-        v2Text: 'Jewish',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'JEW', v2Text: 'Jewish', v2System: 'HL70006'),
       VocabMapRow(
         v2Code: 'JCO',
         v2Text: 'Jewish: Conservative',
@@ -38329,21 +37201,13 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Jewish: Reconstructionist',
         v2System: 'HL70006',
       ),
-      VocabMapRow(
-        v2Code: 'JRF',
-        v2Text: 'Jewish: Reform',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'JRF', v2Text: 'Jewish: Reform', v2System: 'HL70006'),
       VocabMapRow(
         v2Code: 'JRN',
         v2Text: 'Jewish: Renewal',
         v2System: 'HL70006',
       ),
-      VocabMapRow(
-        v2Code: 'JOT',
-        v2Text: 'Jewish: Other',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'JOT', v2Text: 'Jewish: Other', v2System: 'HL70006'),
       VocabMapRow(
         v2Code: 'MOS',
         v2Text: 'Muslim',
@@ -38371,11 +37235,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirSystem:
             'http://terminology.hl7.org/CodeSystem/v3-ReligiousAffiliation',
       ),
-      VocabMapRow(
-        v2Code: 'MOT',
-        v2Text: 'Muslim: Other',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'MOT', v2Text: 'Muslim: Other', v2System: 'HL70006'),
       VocabMapRow(
         v2Code: 'NAM',
         v2Text: 'Native American',
@@ -38390,11 +37250,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'New Religionist',
         v2System: 'HL70006',
       ),
-      VocabMapRow(
-        v2Code: 'NOE',
-        v2Text: 'Nonreligious',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'NOE', v2Text: 'Nonreligious', v2System: 'HL70006'),
       VocabMapRow(
         v2Code: 'SHN',
         v2Text: 'Shintoist',
@@ -38422,16 +37278,8 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirSystem:
             'http://terminology.hl7.org/CodeSystem/v3-ReligiousAffiliation',
       ),
-      VocabMapRow(
-        v2Code: 'OTH',
-        v2Text: 'Other',
-        v2System: 'HL70006',
-      ),
-      VocabMapRow(
-        v2Code: 'VAR',
-        v2Text: 'Unknown',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'OTH', v2Text: 'Other', v2System: 'HL70006'),
+      VocabMapRow(v2Code: 'VAR', v2Text: 'Unknown', v2System: 'HL70006'),
       VocabMapRow(
         fhirCode: '1002',
         fhirDisplay: 'African Religions',
@@ -38772,12 +37620,10 @@ const Map<String, VocabMap> hl7VocabMaps = {
       ),
       VocabMapRow(
         v2Code: 'xID',
-        v2Text:
-            '"X" times per day at institution-specified times, where X is a numeral 5 or greater.',
+        v2Text: '"X" times per day at institution-specified times, where X is a numeral 5 or greater.',
         v2System: 'HL70335',
         fhirCode: 'xID',
-        fhirDisplay:
-            '"X" times per day at institution-specified times, where X is a numeral 5 or greater.',
+        fhirDisplay: '"X" times per day at institution-specified times, where X is a numeral 5 or greater.',
         fhirSystem: 'http://terminology.hl7.org/CodeSystem/v2-0335',
       ),
       VocabMapRow(
@@ -38790,12 +37636,10 @@ const Map<String, VocabMap> hl7VocabMaps = {
       ),
       VocabMapRow(
         v2Code: 'QSHIFT',
-        v2Text:
-            'during each of three eight-hour shifts at institution-specified times',
+        v2Text: 'during each of three eight-hour shifts at institution-specified times',
         v2System: 'HL70335',
         fhirCode: 'QSHIFT',
-        fhirDisplay:
-            'during each of three eight-hour shifts at institution-specified times',
+        fhirDisplay: 'during each of three eight-hour shifts at institution-specified times',
         fhirSystem: 'http://terminology.hl7.org/CodeSystem/v2-0335',
       ),
       VocabMapRow(
@@ -38834,12 +37678,10 @@ const Map<String, VocabMap> hl7VocabMaps = {
       ),
       VocabMapRow(
         v2Code: 'U <spec>',
-        v2Text:
-            'for future use, where <spec> is an interval specification as defined by the UNIX cron specification.',
+        v2Text: 'for future use, where <spec> is an interval specification as defined by the UNIX cron specification.',
         v2System: 'HL70335',
         fhirCode: 'U <spec>',
-        fhirDisplay:
-            'for future use, where <spec> is an interval specification as defined by the UNIX cron specification.',
+        fhirDisplay: 'for future use, where <spec> is an interval specification as defined by the UNIX cron specification.',
         fhirSystem: 'http://terminology.hl7.org/CodeSystem/v2-0335',
       ),
       VocabMapRow(
@@ -39330,14 +38172,12 @@ const Map<String, VocabMap> hl7VocabMaps = {
   ),
   'SecurityLabelHandlingInstructions': VocabMap(
     name: 'SecurityLabelHandlingInstructions',
-    sourceFile:
-        'codesystems/HL7 Concept Map_ SecurityLabelHandlingInstructions - Sheet1.csv',
+    sourceFile: 'codesystems/HL7 Concept Map_ SecurityLabelHandlingInstructions - Sheet1.csv',
     rows: [],
   ),
   'TelecommunicationEquipmentType': VocabMap(
     name: 'TelecommunicationEquipmentType',
-    sourceFile:
-        'codesystems/HL7 Concept Map_ TelecommunicationEquipmentType - Sheet1.csv',
+    sourceFile: 'codesystems/HL7 Concept Map_ TelecommunicationEquipmentType - Sheet1.csv',
     rows: [
       VocabMapRow(
         v2Code: 'PH',
@@ -39467,11 +38307,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Network (email) Address',
         v2System: 'HL70201',
       ),
-      VocabMapRow(
-        v2Code: 'BPN',
-        v2Text: 'Beeper Number',
-        v2System: 'HL70201',
-      ),
+      VocabMapRow(v2Code: 'BPN', v2Text: 'Beeper Number', v2System: 'HL70201'),
       VocabMapRow(
         v2Code: 'PRS',
         v2Text: 'Personal',

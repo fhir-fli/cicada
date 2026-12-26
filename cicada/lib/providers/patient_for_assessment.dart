@@ -60,10 +60,9 @@ class PatientForAssessment extends _$PatientForAssessment {
           case Patient _:
             {
               patient = parameter.resource as Patient?;
-              birthdate =
-                  (patient?.birthDate?.valueDateTime != null)
-                      ? VaxDate.fromDateTime(patient!.birthDate!.valueDateTime!)
-                      : null;
+              birthdate = (patient?.birthDate?.valueDateTime != null)
+                  ? VaxDate.fromDateTime(patient!.birthDate!.valueDateTime!)
+                  : null;
               break;
             }
           case Organization _:
@@ -116,10 +115,9 @@ class PatientForAssessment extends _$PatientForAssessment {
               if (code != null) {
                 otherResourceCodes.add((
                   code: code,
-                  reference:
-                      observation.id == null
-                          ? null
-                          : 'Observation/${observation.id}',
+                  reference: observation.id == null
+                      ? null
+                      : 'Observation/${observation.id}',
                   period: _periodOf(observation.effectiveX),
                   // A laboratory row counts only with a positive result.
                   results: resultsOfObservation(observation),
@@ -141,8 +139,9 @@ class PatientForAssessment extends _$PatientForAssessment {
               if (code != null) {
                 otherResourceCodes.add((
                   code: code,
-                  reference:
-                      resource.id == null ? null : 'Procedure/${resource.id}',
+                  reference: resource.id == null
+                      ? null
+                      : 'Procedure/${resource.id}',
                   period: _periodOf(resource.performedX),
                   results: const <(String, String)>{},
                 ));
@@ -160,10 +159,9 @@ class PatientForAssessment extends _$PatientForAssessment {
                   }.contains(resource.status.toString())) {
                 otherResourceCodes.add((
                   code: code,
-                  reference:
-                      resource.id == null
-                          ? null
-                          : 'MedicationStatement/${resource.id}',
+                  reference: resource.id == null
+                      ? null
+                      : 'MedicationStatement/${resource.id}',
                   period: _periodOf(resource.effectiveX),
                   results: const <(String, String)>{},
                 ));
@@ -177,10 +175,9 @@ class PatientForAssessment extends _$PatientForAssessment {
               if (code != null) {
                 otherResourceCodes.add((
                   code: code,
-                  reference:
-                      resource.id == null
-                          ? null
-                          : 'MedicationRequest/${resource.id}',
+                  reference: resource.id == null
+                      ? null
+                      : 'MedicationRequest/${resource.id}',
                   period: null,
                   results: const <(String, String)>{},
                 ));
@@ -194,10 +191,9 @@ class PatientForAssessment extends _$PatientForAssessment {
               if (code != null) {
                 otherResourceCodes.add((
                   code: code,
-                  reference:
-                      resource.id == null
-                          ? null
-                          : 'MedicationAdministration/${resource.id}',
+                  reference: resource.id == null
+                      ? null
+                      : 'MedicationAdministration/${resource.id}',
                   period: _periodOf(resource.effectiveX),
                   results: const <(String, String)>{},
                 ));
@@ -211,10 +207,9 @@ class PatientForAssessment extends _$PatientForAssessment {
               if (code != null && _isOpenRequest(request)) {
                 plannedProcedures.add((
                   code: code,
-                  reference:
-                      request.id == null
-                          ? null
-                          : 'ServiceRequest/${request.id}',
+                  reference: request.id == null
+                      ? null
+                      : 'ServiceRequest/${request.id}',
                   period: _periodOf(request.occurrenceX),
                 ));
               }
@@ -271,10 +266,9 @@ class PatientForAssessment extends _$PatientForAssessment {
     }
 
     final effectiveDob = birthdate ?? VaxDate(1900, 1, 1);
-    final effectiveAssessment =
-        assessmentDate == null
-            ? VaxDate.now()
-            : VaxDate.fromDateTime(assessmentDate!);
+    final effectiveAssessment = assessmentDate == null
+        ? VaxDate.now()
+        : VaxDate.fromDateTime(assessmentDate!);
     // A dose known only from memory counts only for influenza, COVID-19,
     // PPSV23 and adult polio; any other is left out before evaluation, "so it
     // cannot affect interval rules" and is absent from "vaccine conflict
@@ -313,10 +307,9 @@ class PatientForAssessment extends _$PatientForAssessment {
                 'CVX $cvx on ${dose.dateGiven}: reported from memory, no '
                 'written record; counted for ${countsFor.join(', ')} only. '
                 'Request the record.',
-            reference:
-                immunization.id == null
-                    ? null
-                    : 'Immunization/${immunization.id}',
+            reference: immunization.id == null
+                ? null
+                : 'Immunization/${immunization.id}',
           ));
         }
         clinicalNotes.addAll(
@@ -546,28 +539,23 @@ class PatientForAssessment extends _$PatientForAssessment {
         // (OpenEvidence 2026-12-19, [pregnancyPeriods]).
         final period =
             obs.observationCode == pregnantObservation && pair.period != null
-                ? pregnancyPeriods([
-                  (code: pair.code, period: pair.period!, recordedDate: null),
-                ], pregnancyEnds).single
-                : pair.period;
+            ? pregnancyPeriods([
+                (code: pair.code, period: pair.period!, recordedDate: null),
+              ], pregnancyEnds).single
+            : pair.period;
         apply(
           (
             observation: period == null ? obs : obs.copyWith(period: period),
             // A CDSi observation code sent directly is met as stated.
-            assertion:
-                isDirectCdsiCode(pair.code)
-                    ? AllergyAssertion.met
-                    : codedRecordAssertion(
-                      pair.code,
-                      obs.observationCode ?? '',
-                    ),
-            reason:
-                isDirectCdsiCode(pair.code)
-                    ? null
-                    : codedRecordDecision(
-                      pair.code,
-                      obs.observationCode ?? '',
-                    ).reason,
+            assertion: isDirectCdsiCode(pair.code)
+                ? AllergyAssertion.met
+                : codedRecordAssertion(pair.code, obs.observationCode ?? ''),
+            reason: isDirectCdsiCode(pair.code)
+                ? null
+                : codedRecordDecision(
+                    pair.code,
+                    obs.observationCode ?? '',
+                  ).reason,
           ),
           pair.reference,
           pair.code,
@@ -629,10 +617,9 @@ class PatientForAssessment extends _$PatientForAssessment {
     // Observation 170, Onset of pregnancy, from the chart's dating sources
     // when the patient is pregnant on the assessment date and none was sent
     // (OpenEvidence 2026-12-24, [pregnancyDating]).
-    final assessedOn =
-        assessmentDate == null
-            ? VaxDate.now()
-            : VaxDate.fromDateTime(assessmentDate);
+    final assessedOn = assessmentDate == null
+        ? VaxDate.now()
+        : VaxDate.fromDateTime(assessmentDate);
     final pregnantNow = observations.any(
       (o) =>
           o.observationCode == pregnantObservation && o.isCurrentOn(assessedOn),
@@ -640,15 +627,14 @@ class PatientForAssessment extends _$PatientForAssessment {
     final onsetSent = observations.any(
       (o) => o.observationCode == onsetOfPregnancyObservation,
     );
-    final dating =
-        pregnantNow && !onsetSent
-            ? pregnancyDating(
-              conditions: conditions,
-              observations: chartObservations,
-              endDates: pregnancyEnds,
-              assessmentDate: assessedOn,
-            )
-            : null;
+    final dating = pregnantNow && !onsetSent
+        ? pregnancyDating(
+            conditions: conditions,
+            observations: chartObservations,
+            endDates: pregnancyEnds,
+            assessmentDate: assessedOn,
+          )
+        : null;
     return VaxPatient(
       assessmentDate: assessedOn,
       birthdate: birthdate ?? VaxDate(1900, 01, 01),
@@ -757,8 +743,9 @@ List<ClinicalNote> _countedRecallNotes(
   VaxDate assessment,
   int ageYears,
 ) {
-  final reference =
-      immunization.id == null ? null : 'Immunization/${immunization.id}';
+  final reference = immunization.id == null
+      ? null
+      : 'Immunization/${immunization.id}';
   final influenza = antigensFromCvx(dose.cvx).contains('Influenza');
   if (!influenza) return const <ClinicalNote>[];
   // The influenza season starts 1 July (CDSi influenza seasonal
@@ -897,10 +884,9 @@ CodeableConcept? _observationConcept(Observation observation) {
   }.contains(observation.status.toString())) {
     return null;
   }
-  final value =
-      observation.valueX is CodeableConcept
-          ? observation.valueX! as CodeableConcept
-          : null;
+  final value = observation.valueX is CodeableConcept
+      ? observation.valueX! as CodeableConcept
+      : null;
   final codes = observation.code.coding ?? const <Coding>[];
   final isLoinc = codes.any((c) => c.system?.toString() == 'http://loinc.org');
   const valueBearing = {'11341-5', '72166-2', '82810-3'};

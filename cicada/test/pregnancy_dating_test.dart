@@ -228,10 +228,7 @@ void main() {
       _dueDate('11781-2', '2026-12-01', '2026-03-01'),
       _dueDate('11781-2', '2026-12-15', '2026-06-01'),
     ]);
-    expect(
-      _d(r.patient.observations.pregnancyDating!.tdapWeek0),
-      '2026-02-24',
-    );
+    expect(_d(r.patient.observations.pregnancyDating!.tdapWeek0), '2026-02-24');
   });
 
   test('an older pregnancy with no outcome is flagged (1f)', () {
@@ -307,9 +304,11 @@ void main() {
       'occurrenceDateTime': '2024-10-01',
     },
   };
-  bool confirmNote(ForecastResult r) => buildImmdsResponse(
-    r,
-  ).toJson().toString().contains('confirm-gestational-age');
+  bool confirmNote(ForecastResult r) =>
+      buildImmdsResponse(r)
+          .toJson()
+          .toString()
+          .contains('confirm-gestational-age');
   // Z3A.28 and a due date 3 weeks apart put today on both sides of the RSV
   // window's start.
   List<Map<String, dynamic>> straddle() => [
@@ -323,10 +322,7 @@ void main() {
 
   test('the notes state the full Tdap and RSV windows (OpenEvidence '
       '2026-12-25, v2-reply-2026-12-25.md, 7)', () {
-    final text =
-        buildImmdsResponse(
-          _forecast(straddle()),
-        ).toJson().toString();
+    final text = buildImmdsResponse(_forecast(straddle())).toJson().toString();
     expect(
       text,
       contains(
@@ -352,9 +348,8 @@ void main() {
   });
 
   test('no Tdap note after a Tdap dose in this pregnancy', () {
-    bool tdapNote(ForecastResult r) => buildImmdsResponse(
-      r,
-    ).toJson().toString().contains('tdap-in-pregnancy');
+    bool tdapNote(ForecastResult r) =>
+        buildImmdsResponse(r).toJson().toString().contains('tdap-in-pregnancy');
     final dated = [_condition('p', 'Z3A.30', '2026-10-10')];
     expect(tdapNote(_forecast(dated)), isTrue);
     final tdap = {
@@ -483,13 +478,12 @@ void main() {
 
   test('the RSV note waits for the season (2026-09-01)', () {
     // The series owes (timing unknown) on both days; only the season moves.
-    String on(String day) =>
-        buildImmdsResponse(
-          _forecast([
-            _dueDate('11778-8', '2026-12-20', day),
-            _condition('p', 'Z3A.33', day),
-          ], assessed: day),
-        ).toJson().toString();
+    String on(String day) => buildImmdsResponse(
+      _forecast([
+        _dueDate('11778-8', '2026-12-20', day),
+        _condition('p', 'Z3A.33', day),
+      ], assessed: day),
+    ).toJson().toString();
     expect(on('2026-08-25'), isNot(contains('confirm-gestational-age')));
     expect(on('2026-09-01'), contains('confirm-gestational-age'));
   });

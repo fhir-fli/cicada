@@ -84,7 +84,7 @@ const Map<String, int> vocabDisplayColumnErrata = {
 
 /// A cell of a mapping file read differently from how HL7 wrote it.
 class CellErratum {
-  const CellErratum(
+  const new(
     this.file,
     this.from,
     this.to, {

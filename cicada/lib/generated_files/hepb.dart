@@ -55,14 +55,8 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'disorder until a treatment regimen has been\r established '
               'and the condition has stabilized.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -77,14 +71,8 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'administration of a previous dose of Tdap, DTP, or DTaP '
               'vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -95,14 +83,8 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Polio vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -113,14 +95,8 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Pertussis vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -131,14 +107,8 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Diphtheria vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -149,14 +119,8 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Tetanus vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -167,10 +131,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Hepatitis A vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104'},
           ],
         },
         {
@@ -181,10 +142,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Hib vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -194,18 +152,9 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to neomycin.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-            },
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104'},
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -215,14 +164,8 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to streptomycin.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -232,14 +175,8 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to polymyxin B.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -250,14 +187,8 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has a hypersensitivity to '
               'the preservative 2-phenoxyethanol.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -267,10 +198,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has a hypersensitivity to '
               'alum.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104'},
           ],
         },
       ],
@@ -367,11 +295,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -394,11 +318,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -521,11 +441,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -548,11 +464,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -681,11 +593,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -708,11 +616,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -834,11 +738,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -861,11 +761,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -974,11 +870,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -1001,11 +893,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -1105,11 +993,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -1132,11 +1016,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -1250,11 +1130,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -1277,11 +1153,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -1371,9 +1243,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'maxAge': '16 years',
-            },
+            {'maxAge': '16 years'},
           ],
           'interval': [
             {
@@ -1473,11 +1343,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -1500,11 +1366,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -1596,11 +1458,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -1623,11 +1481,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -1725,11 +1579,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -1752,11 +1602,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -1871,11 +1717,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -1898,11 +1740,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -1994,11 +1832,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -2021,11 +1855,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -2117,11 +1947,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -2144,11 +1970,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -2247,11 +2069,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -2274,11 +2092,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -2351,11 +2165,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '0 days',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '0 days'},
           ],
           'preferableVaccine': [
             {
@@ -2436,10 +2246,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 1',
           'age': [
-            {
-              'absMinAge': '0 days',
-              'minAge': '0 days',
-            },
+            {'absMinAge': '0 days', 'minAge': '0 days'},
           ],
           'preferableVaccine': [
             {
@@ -2494,11 +2301,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -2521,11 +2324,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -2574,11 +2373,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '0 days',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '0 days'},
           ],
           'preferableVaccine': [
             {
@@ -2651,11 +2446,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -2678,11 +2469,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -2818,11 +2605,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '0 days',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '0 days'},
           ],
           'preferableVaccine': [
             {
@@ -2888,11 +2671,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -2915,11 +2694,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -3005,11 +2780,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -3032,11 +2803,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -3239,11 +3006,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'HepA-HepB',
               'cvx': '104',
@@ -3387,11 +3150,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'HepA-HepB',
               'cvx': '104',
@@ -3437,10 +3196,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'Diabetes',
-            'code': '014',
-          },
+          'observationCode': {'text': 'Diabetes', 'code': '014'},
           'description': 'Administer to persons who have diabetes.',
           'beginAge': '60 years',
           'guidance':
@@ -3448,10 +3204,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'of the treating clinician.',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '60 years',
@@ -3464,10 +3217,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'twice the upper limit of normal',
         },
         {
-          'observationCode': {
-            'text': 'Dialysis patient',
-            'code': '032',
-          },
+          'observationCode': {'text': 'Dialysis patient', 'code': '032'},
           'description':
               'Administer to persons on maintenance dialysis, including '
               'incenter or home hemodialysis and peritoneal dialysis, and '
@@ -3521,10 +3271,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'Health care personnel',
-            'code': '055',
-          },
+          'observationCode': {'text': 'Health care personnel', 'code': '055'},
           'description': 'Administer to healthcare personnel.',
           'beginAge': '60 years',
         },
@@ -3621,10 +3368,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '60 years',
         },
@@ -3661,11 +3405,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -3688,11 +3428,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -3768,11 +3504,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -3795,11 +3527,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -3881,11 +3609,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -3908,11 +3632,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -3988,10 +3708,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'Diabetes',
-            'code': '014',
-          },
+          'observationCode': {'text': 'Diabetes', 'code': '014'},
           'description': 'Administer to persons who have diabetes.',
           'beginAge': '60 years',
           'guidance':
@@ -3999,10 +3716,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'of the treating clinician.',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '60 years',
@@ -4015,10 +3729,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'twice the upper limit of normal',
         },
         {
-          'observationCode': {
-            'text': 'Dialysis patient',
-            'code': '032',
-          },
+          'observationCode': {'text': 'Dialysis patient', 'code': '032'},
           'description':
               'Administer to persons on maintenance dialysis, including '
               'incenter or home hemodialysis and peritoneal dialysis, and '
@@ -4072,10 +3783,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'Health care personnel',
-            'code': '055',
-          },
+          'observationCode': {'text': 'Health care personnel', 'code': '055'},
           'description': 'Administer to healthcare personnel.',
           'beginAge': '60 years',
         },
@@ -4172,10 +3880,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '60 years',
         },
@@ -4274,10 +3979,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'Diabetes',
-            'code': '014',
-          },
+          'observationCode': {'text': 'Diabetes', 'code': '014'},
           'description': 'Administer to persons who have diabetes.',
           'beginAge': '60 years',
           'guidance':
@@ -4285,10 +3987,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'of the treating clinician.',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '60 years',
@@ -4301,10 +4000,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'twice the upper limit of normal',
         },
         {
-          'observationCode': {
-            'text': 'Dialysis patient',
-            'code': '032',
-          },
+          'observationCode': {'text': 'Dialysis patient', 'code': '032'},
           'description':
               'Administer to persons on maintenance dialysis, including '
               'incenter or home hemodialysis and peritoneal dialysis, and '
@@ -4358,10 +4054,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'Health care personnel',
-            'code': '055',
-          },
+          'observationCode': {'text': 'Health care personnel', 'code': '055'},
           'description': 'Administer to healthcare personnel.',
           'beginAge': '60 years',
         },
@@ -4458,10 +4151,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '60 years',
         },
@@ -4529,11 +4219,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -4556,11 +4242,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -4609,11 +4291,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '0 days',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '0 days'},
           ],
           'preferableVaccine': [
             {
@@ -4678,11 +4356,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -4705,11 +4379,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -4843,10 +4513,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'Diabetes',
-            'code': '014',
-          },
+          'observationCode': {'text': 'Diabetes', 'code': '014'},
           'description': 'Administer to persons who have diabetes.',
           'beginAge': '60 years',
           'guidance':
@@ -4854,10 +4521,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'of the treating clinician.',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '60 years',
@@ -4870,10 +4534,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'twice the upper limit of normal',
         },
         {
-          'observationCode': {
-            'text': 'Dialysis patient',
-            'code': '032',
-          },
+          'observationCode': {'text': 'Dialysis patient', 'code': '032'},
           'description':
               'Administer to persons on maintenance dialysis, including '
               'incenter or home hemodialysis and peritoneal dialysis, and '
@@ -4927,10 +4588,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'Health care personnel',
-            'code': '055',
-          },
+          'observationCode': {'text': 'Health care personnel', 'code': '055'},
           'description': 'Administer to healthcare personnel.',
           'beginAge': '60 years',
         },
@@ -5027,10 +4685,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '60 years',
         },
@@ -5046,11 +4701,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '0 days',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '0 days'},
           ],
           'preferableVaccine': [
             {
@@ -5108,11 +4759,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -5123,22 +4770,14 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'cvx': '45',
               'beginAge': '0 days',
             },
-            {
-              'vaccineType': 'Hib-HepB',
-              'cvx': '51',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hib-HepB', 'cvx': '51', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTP-Hib-HepB',
               'cvx': '102',
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -5216,11 +4855,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -5243,11 +4878,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -5376,10 +5007,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'Diabetes',
-            'code': '014',
-          },
+          'observationCode': {'text': 'Diabetes', 'code': '014'},
           'description': 'Administer to persons who have diabetes.',
           'beginAge': '60 years',
           'guidance':
@@ -5387,10 +5015,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'of the treating clinician.',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '60 years',
@@ -5403,10 +5028,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'twice the upper limit of normal',
         },
         {
-          'observationCode': {
-            'text': 'Dialysis patient',
-            'code': '032',
-          },
+          'observationCode': {'text': 'Dialysis patient', 'code': '032'},
           'description':
               'Administer to persons on maintenance dialysis, including '
               'incenter or home hemodialysis and peritoneal dialysis, and '
@@ -5460,10 +5082,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'Health care personnel',
-            'code': '055',
-          },
+          'observationCode': {'text': 'Health care personnel', 'code': '055'},
           'description': 'Administer to  healthcare personnel.',
           'beginAge': '60 years',
         },
@@ -5560,10 +5179,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '60 years',
         },
@@ -5651,11 +5267,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'HepA-HepB',
               'cvx': '104',
@@ -5701,10 +5313,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'Diabetes',
-            'code': '014',
-          },
+          'observationCode': {'text': 'Diabetes', 'code': '014'},
           'description': 'Administer to persons who have diabetes.',
           'beginAge': '60 years',
           'guidance':
@@ -5712,10 +5321,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'of the treating clinician.',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '60 years',
@@ -5728,10 +5334,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'twice the upper limit of normal',
         },
         {
-          'observationCode': {
-            'text': 'Dialysis patient',
-            'code': '032',
-          },
+          'observationCode': {'text': 'Dialysis patient', 'code': '032'},
           'description':
               'Administer to persons on maintenance dialysis, including '
               'incenter or home hemodialysis and peritoneal dialysis, and '
@@ -5785,10 +5388,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'Health care personnel',
-            'code': '055',
-          },
+          'observationCode': {'text': 'Health care personnel', 'code': '055'},
           'description': 'Administer to  healthcare personnel.',
           'beginAge': '60 years',
         },
@@ -5885,10 +5485,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
           'beginAge': '60 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '60 years',
         },
@@ -5999,11 +5596,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'HepA-HepB',
               'cvx': '104',
@@ -6062,10 +5655,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Dialysis patient',
-            'code': '032',
-          },
+          'observationCode': {'text': 'Dialysis patient', 'code': '032'},
           'description':
               'Administer to hemodialysis patients and predialysis, '
               'peritoneal dialysis, and home dialysis patients',
@@ -6106,11 +5696,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -6133,11 +5719,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -6236,11 +5818,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -6263,11 +5841,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -6366,11 +5940,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -6393,11 +5963,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -6518,11 +6084,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -6545,11 +6107,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
               'beginAge': '0 days',
               'endAge': '20 years',
             },
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104', 'beginAge': '0 days'},
             {
               'vaccineType': 'DTaP-HepB-IPV',
               'cvx': '110',
@@ -6678,11 +6236,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -6741,10 +6295,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Dialysis patient',
-            'code': '032',
-          },
+          'observationCode': {'text': 'Dialysis patient', 'code': '032'},
           'description':
               'Administer to hemodialysis patients and predialysis, '
               'peritoneal dialysis, and home dialysis patients',
@@ -6940,11 +6491,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'Hep B, Adult',
-              'cvx': '43',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'Hep B, Adult', 'cvx': '43', 'beginAge': '0 days'},
             {
               'vaccineType': 'Hep B, Dialysis',
               'cvx': '44',
@@ -6971,8 +6518,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html#note-hepb',
     },
     {
       'worksheetName': '4-dose',
@@ -6983,8 +6529,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Adolescent 2-dose',
@@ -6995,8 +6540,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html#note-hepb',
     },
     {
       'worksheetName': '19+ 3-dose',
@@ -7007,8 +6551,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': '19+ 3-dose',
@@ -7019,8 +6562,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': '19+ 4-dose',
@@ -7031,8 +6573,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': '19+ 4-dose',
@@ -7043,8 +6584,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'CpG 2-dose',
@@ -7055,8 +6595,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'CpG 2-dose',
@@ -7067,8 +6606,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'HepB-CpG 4-dose Mixed Use',
@@ -7079,8 +6617,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'HepB-CpG 4-dose Mixed Use',
@@ -7091,8 +6628,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'CpG-HepB 4-dose Mixed Use',
@@ -7103,8 +6639,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'CpG-HepB 4-dose Mixed Use',
@@ -7115,8 +6650,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Twinrix 3-dose',
@@ -7127,8 +6661,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Twinrix 3-dose',
@@ -7139,8 +6672,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Twinrix 4-dose',
@@ -7151,8 +6683,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Twinrix 4-dose',
@@ -7163,8 +6694,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk 3-dose',
@@ -7175,8 +6705,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'Diabetes (014)',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk 3-dose',
@@ -7187,8 +6716,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Diabetes (014)',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk CpG 2-dose',
@@ -7199,8 +6727,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'Diabetes (014)',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk CpG 2-dose',
@@ -7211,8 +6738,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Diabetes (014)',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk HepB-CpG 4-dose Mixed Use',
@@ -7223,8 +6749,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'Diabetes (014)',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk HepB-CpG 4-dose Mixed Use',
@@ -7235,8 +6760,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Diabetes (014)',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk CpG-HepB 4-dose Mixed Use',
@@ -7247,8 +6771,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'Diabetes (014)',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk CpG-HepB 4-dose Mixed Use',
@@ -7259,8 +6782,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Diabetes (014)',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk Twinrix 3-dose',
@@ -7271,8 +6793,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'Diabetes (014)',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk Twinrix 3-dose',
@@ -7283,8 +6804,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Diabetes (014)',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk Twinrix 4-dose',
@@ -7295,8 +6815,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'Diabetes (014)',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk Twinrix 4-dose',
@@ -7307,8 +6826,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Diabetes (014)',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk Dialysis 4-dose',
@@ -7319,8 +6837,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
     {
       'worksheetName': 'Risk Recombivax 3-dose',
@@ -7331,8 +6848,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html#note-hepb',
     },
   ],
 });

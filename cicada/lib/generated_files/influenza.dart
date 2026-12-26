@@ -615,10 +615,7 @@ final AntigenSupportingData influenza = AntigenSupportingData.fromJson({
               'vaccineType': 'Influenza, split virus, trivalent, preservative',
               'cvx': '141',
             },
-            {
-              'vaccineType': 'Influenza, MDCK, trivalent, PF',
-              'cvx': '153',
-            },
+            {'vaccineType': 'Influenza, MDCK, trivalent, PF', 'cvx': '153'},
             {
               'vaccineType': 'Influenza, adjuvanted, trivalent, PF',
               'cvx': '168',
@@ -1296,8 +1293,7 @@ final AntigenSupportingData influenza = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/flu/hcp/vax-summary/seasonal-influenza-vaccines.html',
+      'additionalMaterial': 'https://www.cdc.gov/flu/hcp/vax-summary/seasonal-influenza-vaccines.html',
     },
   ],
 });

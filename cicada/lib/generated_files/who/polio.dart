@@ -46,21 +46,13 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
               'cvx': '02',
               'beginAge': '0 days',
             },
-            {
-              'vaccineType': 'IPV',
-              'cvx': '10',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'IPV', 'cvx': '10', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'Polio, unspecified',
               'cvx': '89',
               'beginAge': '0 days',
             },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'DTaP-IPV/Hib',
               'cvx': '120',
@@ -110,21 +102,13 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
               'cvx': '02',
               'beginAge': '0 days',
             },
-            {
-              'vaccineType': 'IPV',
-              'cvx': '10',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'IPV', 'cvx': '10', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'Polio, unspecified',
               'cvx': '89',
               'beginAge': '0 days',
             },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'DTaP-IPV/Hib',
               'cvx': '120',
@@ -180,21 +164,13 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
               'cvx': '02',
               'beginAge': '0 days',
             },
-            {
-              'vaccineType': 'IPV',
-              'cvx': '10',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'IPV', 'cvx': '10', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'Polio, unspecified',
               'cvx': '89',
               'beginAge': '0 days',
             },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'DTaP-IPV/Hib',
               'cvx': '120',
@@ -234,11 +210,7 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'IPV',
-              'cvx': '10',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'IPV', 'cvx': '10', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'OPV, bivalent',
               'cvx': '178',

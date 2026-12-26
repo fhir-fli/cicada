@@ -81,10 +81,7 @@ final AntigenSupportingData zoster = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'absMinAge': '18 years - 4 days',
-              'minAge': '50 years',
-            },
+            {'absMinAge': '18 years - 4 days', 'minAge': '50 years'},
           ],
           'interval': [
             {
@@ -369,10 +366,7 @@ final AntigenSupportingData zoster = AntigenSupportingData.fromJson({
               'initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '19 years',
@@ -382,42 +376,27 @@ final AntigenSupportingData zoster = AntigenSupportingData.fromJson({
               'initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Leukemia',
-            'code': '178',
-          },
+          'observationCode': {'text': 'Leukemia', 'code': '178'},
           'description': 'Administer to persons with leukemia.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Lymphoma',
-            'code': '179',
-          },
+          'observationCode': {'text': 'Lymphoma', 'code': '179'},
           'description': 'Administer to persons with lymphoma.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': "Hodgkin's disease",
-            'code': '180',
-          },
+          'observationCode': {'text': "Hodgkin's disease", 'code': '180'},
           'description': "Administer to persons with Hodgkin's disease.",
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Multiple myeloma',
-            'code': '181',
-          },
+          'observationCode': {'text': 'Multiple myeloma', 'code': '181'},
           'description': 'Administer to persons with multiple myeloma.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '19 years',
         },
@@ -462,10 +441,7 @@ final AntigenSupportingData zoster = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'absMinAge': '18 years - 4 days',
-              'minAge': '19 years',
-            },
+            {'absMinAge': '18 years - 4 days', 'minAge': '19 years'},
           ],
           'interval': [
             {

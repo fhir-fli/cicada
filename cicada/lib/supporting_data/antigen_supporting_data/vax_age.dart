@@ -1,5 +1,5 @@
 class VaxAge {
-  VaxAge({
+  new({
     this.absMinAge,
     this.minAge,
     this.earliestRecAge,
@@ -9,7 +9,7 @@ class VaxAge {
     this.cessationDate,
   });
 
-  factory VaxAge.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return VaxAge(
       absMinAge: json['absMinAge'] as String?,
       minAge: json['minAge'] as String?,

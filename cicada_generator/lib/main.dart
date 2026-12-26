@@ -30,10 +30,10 @@ void main(List<String> args) {
 /// 2026-09-22 when the gate first ran on cicada: the old JSON-as-Dart
 /// output carried 34,882 lint hits.
 void _formatGenerated() {
-  final result = Process.runSync(
-    'dart',
-    ['format', repoPath('cicada/lib/generated_files')],
-  );
+  final result = Process.runSync('dart', [
+    'format',
+    repoPath('cicada/lib/generated_files'),
+  ]);
   stdout.write(result.stdout);
   stderr.write(result.stderr);
   if (result.exitCode != 0) {
@@ -86,9 +86,8 @@ void _generateCdc() {
           // Write JSON
           final jsonPath =
               '${outputDir.path}/${antigenData.targetDisease}.json';
-          File(
-            jsonPath,
-          ).writeAsStringSync(jsonPrettyPrint(antigenData.toJson()));
+          File(jsonPath)
+              .writeAsStringSync(jsonPrettyPrint(antigenData.toJson()));
           stdout.writeln('Wrote $jsonPath');
         } else if (filePath.contains('ScheduleSupportingData')) {
           // Parse as schedule
@@ -118,9 +117,7 @@ void _generateCdc() {
   _writeObservationConceptMap();
 
   // Correct CDC's own typos before anything downstream reads them.
-  final scheduleJson = _correctCdcCodes(
-    scheduleData.toJson(),
-  );
+  final scheduleJson = _correctCdcCodes(scheduleData.toJson());
 
   // Write JSON
   final jsonPath = '${outputDir.path}/schedule_supporting_data.json';
@@ -128,16 +125,16 @@ void _generateCdc() {
 
   final scheduleWriter = DartLiteralWriter();
   final scheduleBody = scheduleWriter.literal(scheduleJson);
-  final scheduleSupportingString = '''
+  final scheduleSupportingString =
+      '''
 ${scheduleWriter.header}import 'package:cicada/cicada.dart';
 
 final scheduleSupportingData = ScheduleSupportingData.fromJson(
 $scheduleBody);
 ''';
 
-  File(
-    'cicada/lib/generated_files/schedule_supporting_data.dart',
-  ).writeAsStringSync(scheduleSupportingString);
+  File('cicada/lib/generated_files/schedule_supporting_data.dart')
+      .writeAsStringSync(scheduleSupportingString);
 
   stdout.writeln('Wrote $jsonPath');
 
@@ -158,21 +155,21 @@ $scheduleBody);
       final className = snakeCaseToCamelCase(fileName);
       final writer = DartLiteralWriter();
       final body = writer.literal(fileJson);
-      final dartString = '''
+      final dartString =
+          '''
 ${writer.header}import 'package:cicada/cicada.dart';
 
 final AntigenSupportingData $className = AntigenSupportingData.fromJson(
 $body);
 ''';
-      File(
-        'cicada/lib/generated_files/$fileName.dart',
-      ).writeAsStringSync(dartString);
+      File('cicada/lib/generated_files/$fileName.dart')
+          .writeAsStringSync(dartString);
       stdout.writeln('Generated file: ${file.path}');
     }
   }
 
-  final antigenOutputString =
-      StringBuffer()..writeln("import 'package:cicada/cicada.dart';");
+  final antigenOutputString = StringBuffer()
+    ..writeln("import 'package:cicada/cicada.dart';");
   final fileNames = <String>[];
   for (final agData in allAntigenData) {
     fileNames.add(
@@ -210,9 +207,8 @@ $body);
     antigenOutputString.writeln('$className,');
   }
   antigenOutputString.writeln('};\n');
-  File(
-    'cicada/lib/generated_files/antigen_supporting_data.dart',
-  ).writeAsStringSync(antigenOutputString.toString());
+  File('cicada/lib/generated_files/antigen_supporting_data.dart')
+      .writeAsStringSync(antigenOutputString.toString());
 }
 
 // =============================================================================
@@ -253,13 +249,13 @@ void _generateWho() {
 
   // ---------- Process antigen files ----------
   // Process json first, then xlsx (so xlsx overwrites json for same disease)
-  final files =
-      antigenDir.listSync().whereType<File>().toList()..sort((a, b) {
-        // json before xlsx so xlsx takes precedence
-        final aIsXlsx = a.path.endsWith('.xlsx') ? 1 : 0;
-        final bIsXlsx = b.path.endsWith('.xlsx') ? 1 : 0;
-        return aIsXlsx.compareTo(bIsXlsx);
-      });
+  final files = antigenDir.listSync().whereType<File>().toList()
+    ..sort((a, b) {
+      // json before xlsx so xlsx takes precedence
+      final aIsXlsx = a.path.endsWith('.xlsx') ? 1 : 0;
+      final bIsXlsx = b.path.endsWith('.xlsx') ? 1 : 0;
+      return aIsXlsx.compareTo(bIsXlsx);
+    });
 
   for (final fileEntity in files) {
     final filePath = fileEntity.path;
@@ -272,9 +268,8 @@ void _generateWho() {
         if (disease != null) {
           antigenByDisease[disease] = antigenData;
           final jsonPath = '${outputJsonDir.path}/$disease.json';
-          File(
-            jsonPath,
-          ).writeAsStringSync(jsonPrettyPrint(antigenData.toJson()));
+          File(jsonPath)
+              .writeAsStringSync(jsonPrettyPrint(antigenData.toJson()));
           stdout.writeln('Wrote $jsonPath');
         }
       } on Object catch (e) {
@@ -284,9 +279,9 @@ void _generateWho() {
     } else if (filePath.endsWith('.json')) {
       stdout.writeln('Processing WHO antigen JSON: $filePath');
       try {
-        final jsonData =
-            json.decode(File(filePath).readAsStringSync())
-                as Map<String, dynamic>;
+        final jsonData = json.decode(
+          File(filePath).readAsStringSync(),
+        ) as Map<String, dynamic>;
         var antigenData = AntigenSupportingData.fromJson(jsonData);
         if (antigenData.targetDisease == null &&
             antigenData.series != null &&
@@ -300,9 +295,8 @@ void _generateWho() {
         if (disease != null) {
           antigenByDisease[disease] = antigenData;
           final jsonPath = '${outputJsonDir.path}/$disease.json';
-          File(
-            jsonPath,
-          ).writeAsStringSync(jsonPrettyPrint(antigenData.toJson()));
+          File(jsonPath)
+              .writeAsStringSync(jsonPrettyPrint(antigenData.toJson()));
           stdout.writeln('Wrote $jsonPath');
         }
       } on Object catch (e) {
@@ -317,12 +311,12 @@ void _generateWho() {
   // ---------- Process schedule files ----------
   if (scheduleDir.existsSync()) {
     // Sort: json first, then xlsx (so xlsx overwrites json)
-    final schedFiles =
-        scheduleDir.listSync().whereType<File>().toList()..sort((a, b) {
-          final aIsXlsx = a.path.endsWith('.xlsx') ? 1 : 0;
-          final bIsXlsx = b.path.endsWith('.xlsx') ? 1 : 0;
-          return aIsXlsx.compareTo(bIsXlsx);
-        });
+    final schedFiles = scheduleDir.listSync().whereType<File>().toList()
+      ..sort((a, b) {
+        final aIsXlsx = a.path.endsWith('.xlsx') ? 1 : 0;
+        final bIsXlsx = b.path.endsWith('.xlsx') ? 1 : 0;
+        return aIsXlsx.compareTo(bIsXlsx);
+      });
     for (final fileEntity in schedFiles) {
       final filePath = fileEntity.path;
 
@@ -337,9 +331,9 @@ void _generateWho() {
       } else if (filePath.endsWith('.json')) {
         stdout.writeln('Processing WHO schedule JSON: $filePath');
         try {
-          final jsonData =
-              json.decode(File(filePath).readAsStringSync())
-                  as Map<String, dynamic>;
+          final jsonData = json.decode(
+            File(filePath).readAsStringSync(),
+          ) as Map<String, dynamic>;
           final partial = ScheduleSupportingData.fromJson(jsonData);
           scheduleData = ScheduleSupportingData(
             liveVirusConflicts:
@@ -363,22 +357,21 @@ void _generateWho() {
   // ---------- Write schedule Dart ----------
   final scheduleJsonPath =
       '${outputJsonDir.path}/schedule_supporting_data.json';
-  File(
-    scheduleJsonPath,
-  ).writeAsStringSync(jsonPrettyPrint(scheduleData.toJson()));
+  File(scheduleJsonPath)
+      .writeAsStringSync(jsonPrettyPrint(scheduleData.toJson()));
 
   final scheduleWriter = DartLiteralWriter();
   final scheduleBody = scheduleWriter.literal(scheduleData.toJson());
-  final scheduleDartString = '''
+  final scheduleDartString =
+      '''
 ${scheduleWriter.header}import 'package:cicada/cicada.dart';
 
 final whoScheduleSupportingData = ScheduleSupportingData.fromJson(
 $scheduleBody);
 ''';
 
-  File(
-    '${dartOutputDir.path}/who_schedule_supporting_data.dart',
-  ).writeAsStringSync(scheduleDartString);
+  File('${dartOutputDir.path}/who_schedule_supporting_data.dart')
+      .writeAsStringSync(scheduleDartString);
   stdout.writeln('Wrote WHO schedule supporting data');
 
   // ---------- Write antigen Dart files ----------
@@ -400,22 +393,22 @@ $scheduleBody);
           'who${camel.replaceRange(0, 1, camel[0].toUpperCase())}';
       final writer = DartLiteralWriter();
       final body = writer.literal(fileJson);
-      final dartString = '''
+      final dartString =
+          '''
 ${writer.header}import 'package:cicada/cicada.dart';
 
 final AntigenSupportingData $className = AntigenSupportingData.fromJson(
 $body);
 ''';
-      File(
-        '${dartOutputDir.path}/$fileName.dart',
-      ).writeAsStringSync(dartString);
+      File('${dartOutputDir.path}/$fileName.dart')
+          .writeAsStringSync(dartString);
       stdout.writeln('Generated WHO file: $fileName.dart');
     }
   }
 
   // ---------- Write barrel file ----------
-  final antigenOutputString =
-      StringBuffer()..writeln("import 'package:cicada/cicada.dart';");
+  final antigenOutputString = StringBuffer()
+    ..writeln("import 'package:cicada/cicada.dart';");
   final fileNames = <String>[];
   for (final agData in allAntigenData) {
     fileNames.add(
@@ -436,11 +429,10 @@ $body);
   antigenOutputString.writeln(
     '\nfinal List<AntigenSupportingData> whoAntigenSupportingData = [',
   );
-  final classNames =
-      fileNames.map((e) {
-        final camel = snakeCaseToCamelCase(e);
-        return 'who${camel.replaceRange(0, 1, camel[0].toUpperCase())}';
-      }).toList();
+  final classNames = fileNames.map((e) {
+    final camel = snakeCaseToCamelCase(e);
+    return 'who${camel.replaceRange(0, 1, camel[0].toUpperCase())}';
+  }).toList();
   for (final className in classNames) {
     antigenOutputString.writeln('  $className,');
   }
@@ -458,9 +450,8 @@ $body);
   }
   antigenOutputString.writeln('};\n');
 
-  File(
-    '${dartOutputDir.path}/who_antigen_supporting_data.dart',
-  ).writeAsStringSync(antigenOutputString.toString());
+  File('${dartOutputDir.path}/who_antigen_supporting_data.dart')
+      .writeAsStringSync(antigenOutputString.toString());
 
   stdout
     ..writeln('\nWHO generation complete:')
@@ -531,20 +522,19 @@ void _writeObservationConceptMap() {
     return "'$escaped'";
   }
 
-  final out =
-      StringBuffer()
-        ..writeln(
-          '// GENERATED by cicada_generator/lib/main.dart from '
-          'crosswalk/ConceptMap-cdsi-observations.json -- do not edit.',
-        )
-        ..writeln('//')
-        ..writeln('// Source system URI -> code -> CDSi observation targets.')
-        ..writeln("import 'package:cicada/cicada.dart';")
-        ..writeln()
-        ..writeln(
-          'const Map<String, Map<String, List<ObservationMapTarget>>> '
-          'observationConceptMap = {',
-        );
+  final out = StringBuffer()
+    ..writeln(
+      '// GENERATED by cicada_generator/lib/main.dart from '
+      'crosswalk/ConceptMap-cdsi-observations.json -- do not edit.',
+    )
+    ..writeln('//')
+    ..writeln('// Source system URI -> code -> CDSi observation targets.')
+    ..writeln("import 'package:cicada/cicada.dart';")
+    ..writeln()
+    ..writeln(
+      'const Map<String, Map<String, List<ObservationMapTarget>>> '
+      'observationConceptMap = {',
+    );
   var targets = 0;
   for (final group in map.group ?? const <ConceptMapGroup>[]) {
     out.writeln('  ${quote(group.source.toString())}: {');
@@ -578,14 +568,13 @@ void _writeObservationConceptMap() {
     out.writeln('  },');
   }
   out.writeln('};');
-  File(
-    repoPath('cicada/lib/generated_files/observation_concept_map.dart'),
-  ).writeAsStringSync(out.toString());
+  File(repoPath('cicada/lib/generated_files/observation_concept_map.dart'))
+      .writeAsStringSync(out.toString());
   stdout.writeln('Wrote observation_concept_map.dart ($targets targets)');
 }
 
 class AntigenClass {
-  AntigenClass(this.diseaseName, this.fileName, this.className);
+  new(this.diseaseName, this.fileName, this.className);
   final String diseaseName;
   final String fileName;
   final String className;
@@ -594,16 +583,15 @@ class AntigenClass {
 /// Auto-detect the Version_* directory containing [subdir] (e.g. 'Excel').
 String _findVersionSubdir(String subdir) {
   final baseDir = Directory('cicada_generator/lib');
-  final matches =
-      baseDir
-          .listSync()
-          .whereType<Directory>()
-          .where(
-            (d) =>
-                d.path.split('/').last.startsWith('Version_') &&
-                Directory('${d.path}/$subdir').existsSync(),
-          )
-          .toList();
+  final matches = baseDir
+      .listSync()
+      .whereType<Directory>()
+      .where(
+        (d) =>
+            d.path.split('/').last.startsWith('Version_') &&
+            Directory('${d.path}/$subdir').existsSync(),
+      )
+      .toList();
   if (matches.isEmpty) {
     throw StateError('No Version_* directory with $subdir/ found');
   }

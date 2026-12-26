@@ -91,10 +91,12 @@ void main() {
       final params = roundtrippedJson['parameter'] as List;
 
       // Count evaluations and recommendations
-      final evalParams =
-          params.where((p) => (p as Map)['name'] == 'evaluation').toList();
-      final recParams =
-          params.where((p) => (p as Map)['name'] == 'recommendation').toList();
+      final evalParams = params
+          .where((p) => (p as Map)['name'] == 'evaluation')
+          .toList();
+      final recParams = params
+          .where((p) => (p as Map)['name'] == 'recommendation')
+          .toList();
 
       // With-doses case should have evaluations
       expect(
@@ -239,10 +241,9 @@ void main() {
       expect(immResource['manufacturer'], {'reference': '#1'});
       final contained = immResource['contained'] as List;
       expect((contained.single as Map)['resourceType'], 'Organization');
-      expect(
-        ((contained.single as Map)['identifier'] as List).single,
-        {'value': 'MSD'},
-      );
+      expect(((contained.single as Map)['identifier'] as List).single, {
+        'value': 'MSD',
+      });
 
       // Check vaccineCode coding
       final vaccineCode = immResource['vaccineCode'] as Map<String, dynamic>;
@@ -294,8 +295,9 @@ void main() {
       // Verify the final XML is parseable
       final finalJson = fhirXmlToJson(outputXml);
       final params = finalJson['parameter'] as List;
-      final evalCount =
-          params.where((p) => (p as Map)['name'] == 'evaluation').length;
+      final evalCount = params
+          .where((p) => (p as Map)['name'] == 'evaluation')
+          .length;
       expect(
         evalCount,
         greaterThan(0),
@@ -313,9 +315,7 @@ void main() {
     });
 
     test('handles empty Parameters', () {
-      final xml = fhirJsonToXml({
-        'resourceType': 'Parameters',
-      });
+      final xml = fhirJsonToXml({'resourceType': 'Parameters'});
       expect(xml, contains('<Parameters'));
       expect(xml, contains('xmlns="http://hl7.org/fhir"'));
     });

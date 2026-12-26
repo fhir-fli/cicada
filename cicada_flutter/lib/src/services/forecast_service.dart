@@ -31,7 +31,7 @@ class ForecastService {
       ParametersParameter(
         name: 'patient'.toFhirString,
         resource: Patient(
-          id: 'demo-patient'.toFhirString,
+          id: 'demo-patient'.toFhirId,
           birthDate: FhirDate.fromDateTime(info.birthDate),
           gender: info.sex == PatientSex.male
               ? AdministrativeGender.male
@@ -47,11 +47,9 @@ class ForecastService {
         ParametersParameter(
           name: 'immunization'.toFhirString,
           resource: Immunization(
-            id: 'dose-$i'.toFhirString,
+            id: 'dose-$i'.toFhirId,
             status: ImmunizationStatusCodes.completed,
-            patient: Reference(
-              reference: 'Patient/demo-patient'.toFhirString,
-            ),
+            patient: Reference(reference: 'Patient/demo-patient'.toFhirString),
             vaccineCode: CodeableConcept(
               coding: [
                 Coding(

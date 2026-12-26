@@ -27,9 +27,8 @@ Future<void> main() async {
       if (r.condition.antlr != null) cells.add(r.condition.antlr!);
     }
   }
-  final out =
-      File('review/hl7_map_condition_parses.tsv').openWrite()
-        ..writeln('cell\tread as\tdialect rules\terror');
+  final out = File('review/hl7_map_condition_parses.tsv').openWrite()
+    ..writeln('cell\tread as\tdialect rules\terror');
   var failed = 0;
   for (final c in cells.toList()..sort()) {
     try {

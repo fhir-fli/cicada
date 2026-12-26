@@ -70,7 +70,7 @@ const Map<String, String> groupMap = <String, String>{
 };
 
 class Suite {
-  const Suite(
+  const new(
     this.name,
     this.ndjson,
     this.xlsx,
@@ -168,15 +168,12 @@ void auditOne(String id) {
   if (sheet == null) {
     say('  sheet "${suite.sheet}" not in the workbook');
   } else {
-    final headers =
-        sheet.rows.first
-            .map((c) => (c?.value?.toString() ?? '').trim())
-            .toList();
+    final headers = sheet.rows.first
+        .map((c) => (c?.value?.toString() ?? '').trim())
+        .toList();
     final row = sheet.rows
         .skip(1)
-        .firstWhereOrNull(
-          (r) => cell(r, 0) == id || cell(r, 0) == id.trim(),
-        );
+        .firstWhereOrNull((r) => cell(r, 0) == id || cell(r, 0) == id.trim());
     if (row == null) {
       say('  no row with this id');
     } else {
@@ -214,12 +211,10 @@ void auditOne(String id) {
             <dynamic>[];
         String codeFor(String system) =>
             (codings.firstWhereOrNull(
-                      (dynamic c) => (c as Map<String, dynamic>)['system']
-                          .toString()
-                          .contains(system),
-                    )
-                    as Map<String, dynamic>?)?['code']
-                ?.toString() ??
+              (dynamic c) => (c as Map<String, dynamic>)['system']
+                  .toString()
+                  .contains(system),
+            ) as Map<String, dynamic>?)?['code']?.toString() ??
             '-';
         say(
           '  Immunization ${r["id"]}  given=${r["occurrenceDateTime"]}  '
@@ -288,14 +283,12 @@ void auditOne(String id) {
   say('');
   say('  vaccine group forecasts:');
   if (result.vaccineGroupForecasts.isEmpty) say('    (none)');
-  result.vaccineGroupForecasts.forEach((
-    groupName,
-    fs,
-  ) {
+  result.vaccineGroupForecasts.forEach((groupName, fs) {
     // A group can carry a risk forecast and a standard one. Show both.
     for (final f in fs) {
-      final kind =
-          fs.length == 1 ? '' : (f.isRiskForecast ? ' [risk]' : ' [standard]');
+      final kind = fs.length == 1
+          ? ''
+          : (f.isRiskForecast ? ' [risk]' : ' [standard]');
       say(
         '    ${groupName.padRight(16)}$kind status=${f.status} '
         'dose#=${f.doseNumber} earliest=${f.earliestDate} '
@@ -322,8 +315,9 @@ void auditOne(String id) {
       antigen.groups.forEach((_, group) {
         for (final series in group.series) {
           if (expectedSeriesType != null && series.series.seriesType != null) {
-            final actualType =
-                series.series.seriesType.toString().toLowerCase();
+            final actualType = series.series.seriesType
+                .toString()
+                .toLowerCase();
             if (actualType != expectedSeriesType) continue;
           }
           final actual = series.doses.firstWhereOrNull(
@@ -347,7 +341,7 @@ void auditOne(String id) {
     );
     say(
       '      engine gave ${actuals.isEmpty ? "NOTHING — dose was not "
-              "evaluated in any matching series" : actuals.join("; ")}',
+                "evaluated in any matching series" : actuals.join("; ")}',
     );
   }
   say('');

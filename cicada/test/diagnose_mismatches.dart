@@ -56,10 +56,7 @@ Future<List<Parameters>> loadTestCases(String filePath) async {
   return testCases;
 }
 
-String getSeriesStatusFromResult(
-  ForecastResult result,
-  String excelVg,
-) {
+String getSeriesStatusFromResult(ForecastResult result, String excelVg) {
   final engineVg = excelToEngine[excelVg];
   if (engineVg == null) return 'Not Complete';
 
@@ -113,18 +110,16 @@ String getSeriesStatusFromResult(
   // (multi-antigen groups like DTaP need all antigens complete)
   VaxSeries? bestSeries;
   if (antigenRepresentatives.isNotEmpty) {
-    final notComplete =
-        antigenRepresentatives.values
-            .where(
-              (s) =>
-                  s.seriesStatus != SeriesStatus.complete &&
-                  s.seriesStatus != SeriesStatus.immune,
-            )
-            .toList();
-    bestSeries =
-        notComplete.isNotEmpty
-            ? notComplete.first
-            : antigenRepresentatives.values.first;
+    final notComplete = antigenRepresentatives.values
+        .where(
+          (s) =>
+              s.seriesStatus != SeriesStatus.complete &&
+              s.seriesStatus != SeriesStatus.immune,
+        )
+        .toList();
+    bestSeries = notComplete.isNotEmpty
+        ? notComplete.first
+        : antigenRepresentatives.values.first;
   }
 
   if (bestSeries == null) return 'Not Complete';
@@ -145,10 +140,9 @@ void printSeriesDetails(
     ..writeln('$indent  Status: ${series.seriesStatus}')
     ..writeln('$indent  TargetDose: ${series.targetDose}')
     ..writeln('$indent  Evaluated doses: ${series.evaluatedDoses.length}');
-  final validDoses =
-      series.evaluatedDoses
-          .where((d) => d.evalStatus == EvalStatus.valid)
-          .length;
+  final validDoses = series.evaluatedDoses
+      .where((d) => d.evalStatus == EvalStatus.valid)
+      .length;
   stdout
     ..writeln('$indent  Valid doses: $validDoses')
     ..writeln('$indent  Score: ${series.score}');
@@ -204,9 +198,7 @@ void analyzeMismatch(
         stdout
           ..writeln('\n    Group: ${group.vaccineGroupName}')
           ..writeln('    Total series: ${group.series.length}')
-          ..writeln(
-            '    Prioritized series: ${group.prioritizedSeries.length}',
-          )
+          ..writeln('    Prioritized series: ${group.prioritizedSeries.length}')
           ..writeln(
             '    Best series: ${group.bestSeries?.series.seriesName ?? "NONE"}',
           )
@@ -251,9 +243,7 @@ void analyzeMismatch(
   for (final groupEntry in ag.groups.entries) {
     final group = groupEntry.value;
     stdout
-      ..writeln(
-        '\n  Group: ${group.vaccineGroupName} (Key: ${groupEntry.key})',
-      )
+      ..writeln('\n  Group: ${group.vaccineGroupName} (Key: ${groupEntry.key})')
       ..writeln('  Total series: ${group.series.length}')
       ..writeln('  Prioritized series: ${group.prioritizedSeries.length}')
       ..writeln(
@@ -286,9 +276,7 @@ void main() async {
     // Get patient ID from Patient resource, not from parameter
     final patient =
         testCase.parameter
-                ?.firstWhereOrNull(
-                  (e) => e.resource is Patient,
-                )
+                ?.firstWhereOrNull((e) => e.resource is Patient)
                 ?.resource
             as Patient?;
     final patientId = patient?.id?.toString();

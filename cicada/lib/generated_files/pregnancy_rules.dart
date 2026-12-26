@@ -1368,9 +1368,4 @@ const Set<String> pregnancyEndCpt = {
 
 /// ICD-10-PCS prefixes: abortion, extraction of products of
 /// conception and of retained products, delivery.
-const List<String> pregnancyEndPcsPrefixes = [
-  '10A0',
-  '10D0',
-  '10D1',
-  '10E0',
-];
+const List<String> pregnancyEndPcsPrefixes = ['10A0', '10D0', '10D1', '10E0'];

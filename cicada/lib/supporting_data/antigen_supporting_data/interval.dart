@@ -1,7 +1,7 @@
 import 'package:cicada/cicada.dart';
 
 class Interval {
-  Interval({
+  new({
     this.fromPrevious,
     this.fromTargetDose,
     this.fromMostRecent,
@@ -15,20 +15,18 @@ class Interval {
     this.cessationDate,
   });
 
-  factory Interval.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return Interval(
       fromPrevious: json['fromPrevious'] as String?,
-      fromTargetDose:
-          json['fromTargetDose'] == null
-              ? null
-              : int.tryParse(json['fromTargetDose'] as String),
+      fromTargetDose: json['fromTargetDose'] == null
+          ? null
+          : int.tryParse(json['fromTargetDose'] as String),
       fromMostRecent: json['fromMostRecent'] as String?,
-      fromRelevantObs:
-          json['fromRelevantObs'] == null
-              ? null
-              : ObservationCode.fromJson(
-                json['fromRelevantObs'] as Map<String, dynamic>,
-              ),
+      fromRelevantObs: json['fromRelevantObs'] == null
+          ? null
+          : ObservationCode.fromJson(
+              json['fromRelevantObs'] as Map<String, dynamic>,
+            ),
       absMinInt: json['absMinInt'] as String?,
       minInt: json['minInt'] as String?,
       earliestRecInt: json['earliestRecInt'] as String?,

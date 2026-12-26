@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 class WelcomeScreen extends ConsumerWidget {
-  const WelcomeScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -121,7 +121,7 @@ class WelcomeScreen extends ConsumerWidget {
 }
 
 class _SamplePatientCard extends ConsumerWidget {
-  const _SamplePatientCard({required this.sample});
+  const new({required this.sample});
 
   final SamplePatient sample;
 
@@ -137,9 +137,7 @@ class _SamplePatientCard extends ConsumerWidget {
           ref.read(enteredDosesProvider.notifier).value = sample.doses;
           ref.read(forecastResultProvider.notifier).clear();
           Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => const VaccineEntryScreen(),
-            ),
+            MaterialPageRoute<void>(builder: (_) => const VaccineEntryScreen()),
           );
         },
         child: Padding(
@@ -158,10 +156,7 @@ class _SamplePatientCard extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      sample.name,
-                      style: theme.textTheme.titleSmall,
-                    ),
+                    Text(sample.name, style: theme.textTheme.titleSmall),
                     const SizedBox(height: 2),
                     Text(
                       sample.description,

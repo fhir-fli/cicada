@@ -13,7 +13,7 @@ import 'package:cicada_v2/src/maps/hl7_map_model.dart';
 
 /// A segment or group of the message structure.
 class StructNode {
-  StructNode(this.name, {required this.isGroup, this.min = 0, this.max = 1});
+  new(this.name, {required this.isGroup, this.min = 0, this.max = 1});
 
   final String name;
   final bool isGroup;
@@ -92,7 +92,7 @@ StructNode structureOf(MessageMap map) {
 
 /// A segment or group occurrence in a message.
 class Occurrence {
-  Occurrence(this.node, this.parent, {this.segment});
+  new(this.node, this.parent, {this.segment});
 
   final StructNode node;
   final Occurrence? parent;
@@ -107,7 +107,7 @@ class Occurrence {
 
 /// The outcome of matching a message against a structure.
 class MatchResult {
-  MatchResult(this.root, this.unmatched);
+  new(this.root, this.unmatched);
 
   final Occurrence root;
 

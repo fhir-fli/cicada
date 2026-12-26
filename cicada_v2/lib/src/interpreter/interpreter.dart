@@ -41,7 +41,7 @@ import 'package:cicada_v2/src/table_0396.dart';
 /// Something the conversion could not do as the maps say, or a choice it
 /// made that loses information.
 class ConversionIssue {
-  const ConversionIssue(this.where, this.message, {this.error = false});
+  const new(this.where, this.message, {this.error = false});
 
   /// The map and row, or the segment.
   final String where;
@@ -56,7 +56,7 @@ class ConversionIssue {
 
 /// A converted message.
 class ConversionResult {
-  const ConversionResult(this.bundle, this.issues);
+  const new(this.bundle, this.issues);
 
   /// The FHIR R4 Bundle, as JSON.
   final Map<String, Object?> bundle;
@@ -150,7 +150,7 @@ const Map<String, List<String>> choiceTypeFor = {
 
 /// Converts version 2 messages with HL7's maps.
 class V2ToFhir {
-  V2ToFhir({
+  new({
     DateTime Function()? clock,
     String Function()? newId,
     this.sftIsOriginalSource = true,
@@ -191,17 +191,16 @@ String _uuid() {
   b[6] = (b[6] & 0x0f) | 0x40;
   b[8] = (b[8] & 0x3f) | 0x80;
   String h(int from, int to) =>
-      [
-        for (var i = from; i < to; i++) b[i].toRadixString(16).padLeft(2, '0'),
-      ].join();
+      [for (var i = from; i < to; i++) b[i].toRadixString(16).padLeft(2, '0')]
+          .join();
   return '${h(0, 4)}-${h(4, 6)}-${h(6, 8)}-${h(8, 10)}-${h(10, 16)}';
 }
 
 /// Where a write lands: an object, or one instance of an element.
-sealed class _Target {}
+sealed class _Target;
 
 class _NodeTarget extends _Target {
-  _NodeTarget(this.node, {this.resource});
+  new(this.node, {this.resource});
   final FNode node;
 
   /// Set when the node is a resource's root.
@@ -213,7 +212,7 @@ class _NodeTarget extends _Target {
 }
 
 class _SlotTarget extends _Target {
-  _SlotTarget(this.parent, this.element, this.entry);
+  new(this.parent, this.element, this.entry);
   final FNode parent;
   final ResolvedElement element;
   final FEntry entry;
@@ -221,7 +220,7 @@ class _SlotTarget extends _Target {
 
 /// Which instance an unindexed or indexed step reaches.
 class _Keys {
-  const _Keys(this.app, this.rep, [this.each, this.occurrence = 1]);
+  const new(this.app, this.rep, [this.each, this.occurrence = 1]);
 
   /// One application of one map.
   final int app;
@@ -254,7 +253,7 @@ class _Keys {
 }
 
 class _Run {
-  _Run(this.owner, this.message);
+  new(this.owner, this.message);
 
   final V2ToFhir owner;
   final V2Message message;
@@ -350,20 +349,21 @@ class _Run {
       // "Refer to HL7 Table 0287 - Problem/goal action code", read
       // 2026-12-24 at hl7.eu): DE DELETE, UN UNLINK (CodeSystem v2-0287,
       // hl7.terminology 7.5.0). HL7's PRT maps test table 0206's D Delete.
-      final prt2 =
-          seg.name == 'PRT' ? seg.field(2).first.component(1).text : null;
+      final prt2 = seg.name == 'PRT'
+          ? seg.field(2).first.component(1).text
+          : null;
       if (const {'D', 'DE', 'UN'}.contains(prt2)) {
         note(where, 'PRT-2 $prt2: the participation is withdrawn; not written');
         continue;
       }
       final ctx = _Ctx(this, seg, null, null, occurrence: occ);
       _rowV2Type = null;
-      if (!_holds(
-        row.condition,
-        ctx,
-        where,
-        ('message', mapName, row.identifier, row.primaryTarget!),
-      )) {
+      if (!_holds(row.condition, ctx, where, (
+        'message',
+        mapName,
+        row.identifier,
+        row.primaryTarget!,
+      ))) {
         continue;
       }
       final FhirPath target;
@@ -400,13 +400,7 @@ class _Run {
       }
       if (row.references != null) {
         final built = place is _NodeTarget ? place.resource : null;
-        _applyReferences(
-          occ,
-          row,
-          [res, if (built != null) built],
-          keys,
-          where,
-        );
+        _applyReferences(occ, row, [res, ?built], keys, where);
       }
     }
   }
@@ -672,10 +666,9 @@ class _Run {
       final attribute = row.attribute;
       final field = _fieldNumber(row.identifier);
       final absentOk = _testsOwnAbsence(row.condition, row.identifier);
-      var reps =
-          field == null
-              ? <V2Value?>[null]
-              : _componentsOf(seg.field(field), row.identifier!);
+      var reps = field == null
+          ? <V2Value?>[null]
+          : _componentsOf(seg.field(field), row.identifier!);
       if (absentOk && reps.every((x) => x == null || !x.isValued)) {
         reps = [null];
       }
@@ -803,10 +796,9 @@ class _Run {
         path.steps.length == 1 &&
         (path.steps.single.name == r'$this' ||
             path.steps.single.name == r'$value');
-    final place =
-        whole
-            ? _valueOf(base, path.steps.single.name, keys, where)
-            : _navigate(base, path.steps, keys, where);
+    final place = whole
+        ? _valueOf(base, path.steps.single.name, keys, where)
+        : _navigate(base, path.steps, keys, where);
     if (place == null) return;
     if (path.assigned != null) {
       _writeText(place, path.assigned!, where);
@@ -857,12 +849,9 @@ class _Run {
     String where,
   ) {
     final base = name.split('[').first;
-    final flavour =
-        name.contains('[')
-            ? name
-                .substring(name.indexOf('[') + 1, name.length - 1)
-                .toLowerCase()
-            : '';
+    final flavour = name.contains('[')
+        ? name.substring(name.indexOf('[') + 1, name.length - 1).toLowerCase()
+        : '';
     final coded =
         (_tripletTypes.contains(base) && _codedFlavours.contains(flavour)) ||
         ((base == 'ID' || base == 'IS') && vocab != null);
@@ -894,13 +883,12 @@ class _Run {
     // no resource: ORC[ServiceRequest] maps ORC-12 to
     // `requester(PractitionerRole.practitioner)` with XCN[Practitioner]. The
     // map builds that resource, and the element references it.
-    final built =
-        name.contains('[')
-            ? name
-                .substring(name.indexOf('[') + 1, name.length - 1)
-                .split('-')
-                .first
-            : '';
+    final built = name.contains('[')
+        ? name
+              .substring(name.indexOf('[') + 1, name.length - 1)
+              .split('-')
+              .first
+        : '';
     // Unless the map's rows start from that element (XCN[PractitionerRole]
     // writes `practitioner(Practitioner...)` and OBX[Observation] uses it on
     // `PractitionerRole[1].practitioner`): then the rows are read from the
@@ -967,12 +955,11 @@ class _Run {
         continue;
       }
       final comp = _componentPath(row.identifier);
-      final v =
-          row.identifier == null
-              ? null
-              : comp == null
-              ? value
-              : comp.fold<V2Value>(value, (x, n) => x.component(n));
+      final v = row.identifier == null
+          ? null
+          : comp == null
+          ? value
+          : comp.fold<V2Value>(value, (x, n) => x.component(n));
       if (v != null &&
           !v.isValued &&
           !_testsOwnAbsence(row.condition, row.identifier)) {
@@ -1360,12 +1347,11 @@ class _Run {
           continue;
         }
         final type = el.type;
-        sc =
-            type == null
-                ? null
-                : isPrimitive(type)
-                ? FhirScope.root('Element')
-                : el.childScope;
+        sc = type == null
+            ? null
+            : isPrimitive(type)
+            ? FhirScope.root('Element')
+            : el.childScope;
       }
     }
 
@@ -1604,9 +1590,9 @@ class _Run {
       where,
       readable
           ? '"$text" is not an instant: written to Provenance.occurredDateTime '
-              'as $dt; recorded carries data-absent-reason $reason'
+                'as $dt; recorded carries data-absent-reason $reason'
           : '"$text" is not a version 2 date/time; recorded carries '
-              'data-absent-reason $reason',
+                'data-absent-reason $reason',
     );
   }
 
@@ -1686,29 +1672,27 @@ class _Run {
     final textOnly = <String?>[];
     // Codes with neither a system nor text of their own.
     final bare = <String>[];
-    final triplets =
-        triplet
-            ? const [(1, 2, 3, 7), (4, 5, 6, 8), (10, 11, 12, 13)]
-            : const [(1, 0, 0, 0)];
+    final triplets = triplet
+        ? const [(1, 2, 3, 7), (4, 5, 6, 8), (10, 11, 12, 13)]
+        : const [(1, 0, 0, 0)];
     for (final (c, d, s, ver) in triplets) {
       final code = triplet ? value.component(c).text : value.text;
       if (code == null) continue;
       final system = s == 0 ? null : value.component(s).text;
       final display = d == 0 ? null : value.component(d).text;
       final version = ver == 0 ? null : value.component(ver).text;
-      final matches =
-          rows == null
-              ? const <VocabMapRow>[]
-              : [
-                for (final r in rows.rows)
-                  if (r.v2Code == code &&
-                      (!triplet ||
-                          r.v2System == system ||
-                          (system == null &&
-                              (r.v2System?.startsWith('HL7') ?? false))) &&
-                      _vocabRowHolds(r, value, where))
-                    r,
-              ];
+      final matches = rows == null
+          ? const <VocabMapRow>[]
+          : [
+              for (final r in rows.rows)
+                if (r.v2Code == code &&
+                    (!triplet ||
+                        r.v2System == system ||
+                        (system == null &&
+                            (r.v2System?.startsWith('HL7') ?? false))) &&
+                    _vocabRowHolds(r, value, where))
+                  r,
+            ];
       // A row with no FHIR code (Religion AME) translates to nothing; the
       // value is kept as sent, as with no match at all ("We strongly
       // encourage the retention of the original v2 value",
@@ -1739,10 +1723,9 @@ class _Run {
             'vocabulary map $vocab',
           );
         }
-        var uri =
-            system == null
-                ? null
-                : systemForCodingSystem(system) ?? _localSystem(system);
+        var uri = system == null
+            ? null
+            : systemForCodingSystem(system) ?? _localSystem(system);
         // OpenEvidence 2026-12-24 (A8): a code with no system is LOINC when
         // the field is OBX-3, the check digit is valid and the code is on
         // the CDC guide's list; "Report it as inferred." Text alone would
@@ -1773,7 +1756,7 @@ class _Run {
             system == null
                 ? '"$code" has no coding system'
                 : 'no FHIR system known for coding system "$system"; '
-                    '"$code" is not coded',
+                      '"$code" is not coded',
           );
           if (text == null) {
             bare.add(code);
@@ -1820,13 +1803,12 @@ class _Run {
           // A triplet with text and no code: CodeableConcept.text (Edge
           // Cases, same page); the text of a code kept as text only; and,
           // when the value has no text at all, the bare code itself.
-          final text =
-              triplet
-                  ? (value.component(9).text ??
-                      textOnly.whereType<String>().firstOrNull ??
-                      value.component(2).text ??
-                      bare.firstOrNull)
-                  : null;
+          final text = triplet
+              ? (value.component(9).text ??
+                    textOnly.whereType<String>().firstOrNull ??
+                    value.component(2).text ??
+                    bare.firstOrNull)
+              : null;
           if (text != null) {
             final e = entryFor(node, 'text', 0, repeats: false)..value ??= text;
             for (final code in bare) {
@@ -1896,9 +1878,8 @@ class _Run {
     final c = r.condition;
     if (c.antlr == null) return true;
     try {
-      return parseMapCondition(c.antlr!).condition.evaluate(
-        _Ctx(this, _segment, value, null),
-      );
+      return parseMapCondition(c.antlr!).condition
+          .evaluate(_Ctx(this, _segment, value, null));
     } on ConditionSyntaxError catch (e) {
       note(where, '$e');
       return false;
@@ -2024,25 +2005,23 @@ class _Run {
     if (xpn == null) return null;
     String? c(int n) => xpn.component(n).text;
     final family = xpn.component(1).component(1).text;
-    final order =
-        c(11) == 'F'
-            ? [c(5), family, c(3), c(2), c(4)]
-            : [c(5), c(2), c(3), family, c(4)];
+    final order = c(11) == 'F'
+        ? [c(5), family, c(3), c(2), c(4)]
+        : [c(5), c(2), c(3), family, c(4)];
     final parts = order.whereType<String>().toList();
     return parts.isEmpty ? null : parts.join(' ');
   }
 
-  FResource _converterDevice() =>
-      _converter ??= () {
-        final r = FResource('Device', owner._newId());
-        resources.add(r);
-        final name = entryFor(r.node, 'deviceName', 0, repeats: true);
-        final n = FNode(const FhirScope('Device', 'Device.deviceName'));
-        name.value = n;
-        entryFor(n, 'name', 0, repeats: false).value = 'cicada_v2';
-        entryFor(n, 'type', 0, repeats: false).value = 'user-friendly-name';
-        return r;
-      }();
+  FResource _converterDevice() => _converter ??= () {
+    final r = FResource('Device', owner._newId());
+    resources.add(r);
+    final name = entryFor(r.node, 'deviceName', 0, repeats: true);
+    final n = FNode(const FhirScope('Device', 'Device.deviceName'));
+    name.value = n;
+    entryFor(n, 'name', 0, repeats: false).value = 'cicada_v2';
+    entryFor(n, 'type', 0, repeats: false).value = 'user-friendly-name';
+    return r;
+  }();
 
   /// The conversion time as v2 DTM text, so it converts like any value.
   String _formatNow() {
@@ -2161,12 +2140,11 @@ class _Run {
       case NarrativeRule.sftIsNotSource:
         return !owner.sftIsOriginalSource;
       case NarrativeRule.newlyAdministered:
-        final rxa =
-            ctx.occurrence?.parent?.children
-                .map((o) => o.segment)
-                .whereType<V2Segment>()
-                .where((s) => s.name == 'RXA')
-                .firstOrNull;
+        final rxa = ctx.occurrence?.parent?.children
+            .map((o) => o.segment)
+            .whereType<V2Segment>()
+            .where((s) => s.name == 'RXA')
+            .firstOrNull;
         final source = rxa?.field(9).first.component(1).text;
         final n = source == null ? null : int.tryParse(source);
         final historical = n != null && n >= 1 && n <= 8;
@@ -2471,16 +2449,15 @@ class _Run {
   static Map<String, List<String>>? _requiredIndex;
 
   /// Required children (min 1) of each element path, from the R4 table.
-  static Map<String, List<String>> get _required =>
-      _requiredIndex ??= () {
-        final out = <String, List<String>>{};
-        for (final MapEntry(:key, :value) in fhirR4Elements.entries) {
-          if (value.min < 1) continue;
-          final dot = key.lastIndexOf('.');
-          (out[key.substring(0, dot)] ??= []).add(key.substring(dot + 1));
-        }
-        return out;
-      }();
+  static Map<String, List<String>> get _required => _requiredIndex ??= () {
+    final out = <String, List<String>>{};
+    for (final MapEntry(:key, :value) in fhirR4Elements.entries) {
+      if (value.min < 1) continue;
+      final dot = key.lastIndexOf('.');
+      (out[key.substring(0, dot)] ??= []).add(key.substring(dot + 1));
+    }
+    return out;
+  }();
 
   /// An extension no row gave a url has no meaning (XAD[Address] XAD.7
   /// writes `extension[2].uri`, a typing slip with no url to put right), so
@@ -2522,15 +2499,14 @@ class _Run {
   /// a FHIR validator would refuse.
   void _checkRequired(FNode node, String where) {
     for (final name in _required[node.scope.prefix] ?? const <String>[]) {
-      final present =
-          name.endsWith('[x]')
-              ? node.children.entries.any(
-                (e) =>
-                    e.key.startsWith(name.substring(0, name.length - 3)) &&
-                    e.value.any((x) => !x.isEmpty),
-              )
-              : (node.children[name]?.any((x) => !x.isEmpty) ?? false) ||
-                  (node.children['_$name']?.any((x) => !x.isEmpty) ?? false);
+      final present = name.endsWith('[x]')
+          ? node.children.entries.any(
+              (e) =>
+                  e.key.startsWith(name.substring(0, name.length - 3)) &&
+                  e.value.any((x) => !x.isEmpty),
+            )
+          : (node.children[name]?.any((x) => !x.isEmpty) ?? false) ||
+                (node.children['_$name']?.any((x) => !x.isEmpty) ?? false);
       if (!present) {
         note(
           where,
@@ -2650,7 +2626,7 @@ class _Run {
 /// What a condition or assignment reads: the segment being mapped, and the
 /// value a row maps from (`self`) with its data type name.
 class _Ctx implements ConditionContext {
-  _Ctx(
+  new(
     this.run,
     this.segment,
     this.self,
@@ -2685,10 +2661,9 @@ class _Ctx implements ConditionContext {
       reps = [s];
       path = ref.path;
     } else {
-      final seg =
-          name == segment.name
-              ? segment
-              : run.message.segments.where((s) => s.name == name).firstOrNull;
+      final seg = name == segment.name
+          ? segment
+          : run.message.segments.where((s) => s.name == name).firstOrNull;
       if (seg == null || ref.path.isEmpty) return const [];
       reps = seg.field(ref.path.first);
       path = ref.path.sublist(1);

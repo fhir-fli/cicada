@@ -40,9 +40,8 @@ Future<void> main(List<String> args) async {
       }
     }
   }
-  final out =
-      File('review/table_0396_check.tsv').openWrite()
-        ..writeln('name\turl\tin v2-0396\tpreferred in NamingSystem');
+  final out = File('review/table_0396_check.tsv').openWrite()
+    ..writeln('name\turl\tin v2-0396\tpreferred in NamingSystem');
   var bad = 0;
   for (final e in table0396.entries) {
     final inTable = codes.contains(e.key);

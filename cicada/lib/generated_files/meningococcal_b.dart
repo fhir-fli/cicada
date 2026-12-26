@@ -109,11 +109,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '4 weeks',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '4 weeks'},
           ],
           'preferableVaccine': [
             {
@@ -267,11 +263,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '4 weeks',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '4 weeks'},
           ],
           'preferableVaccine': [
             {
@@ -411,11 +403,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '4 weeks',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '4 weeks'},
           ],
           'preferableVaccine': [
             {
@@ -608,11 +596,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '4 weeks',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '4 weeks'},
           ],
           'preferableVaccine': [
             {
@@ -874,10 +858,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
           'beginAge': '10 years',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease',
           'beginAge': '10 years',
         },
@@ -893,11 +874,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '4 weeks',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '4 weeks'},
           ],
           'preferableVaccine': [
             {
@@ -1261,10 +1238,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
           'beginAge': '10 years',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease',
           'beginAge': '10 years',
         },
@@ -1280,11 +1254,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '4 weeks',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '4 weeks'},
           ],
           'preferableVaccine': [
             {
@@ -1570,8 +1540,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/media/pdfs/2025/03/2024-isd-job-aid-scdm-menb-508-remediated.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/media/pdfs/2025/03/2024-isd-job-aid-scdm-menb-508-remediated.pdf',
     },
     {
       'worksheetName': '2-dose MenB-FHbp SCDM',
@@ -1584,8 +1553,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/media/pdfs/2025/03/2024-isd-job-aid-scdm-menb-508-remediated.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/media/pdfs/2025/03/2024-isd-job-aid-scdm-menb-508-remediated.pdf',
     },
     {
       'worksheetName': '3-dose MenB-4C SCDM',
@@ -1598,8 +1566,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/media/pdfs/2025/03/2024-isd-job-aid-scdm-menb-508-remediated.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/media/pdfs/2025/03/2024-isd-job-aid-scdm-menb-508-remediated.pdf',
     },
     {
       'worksheetName': '3-dose MenB-FHbp SCDM',
@@ -1612,8 +1579,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'SCDM',
-      'additionalMaterial':
-          'https://www.cdc.gov/vaccines/media/pdfs/2025/03/2024-isd-job-aid-scdm-menb-508-remediated.pdf',
+      'additionalMaterial': 'https://www.cdc.gov/vaccines/media/pdfs/2025/03/2024-isd-job-aid-scdm-menb-508-remediated.pdf',
     },
     {
       'worksheetName': 'Risk 3-dose MenB-4C IR',
@@ -1624,8 +1590,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_3-menb-vaccination',
+      'additionalMaterial': 'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_3-menb-vaccination',
     },
     {
       'worksheetName': 'Risk 3-dose MenB-FHbp IR',
@@ -1637,8 +1602,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_3-menb-vaccination',
+      'additionalMaterial': 'https://www.cdc.gov/meningococcal/hcp/vaccine-recommendations/index.html#cdc_generic_section_3-menb-vaccination',
     },
   ],
 });

@@ -155,8 +155,7 @@ final AntigenSupportingData ebola = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/ebola/hcp/vaccines/ebola-vaccine-administration.html',
+      'additionalMaterial': 'https://www.cdc.gov/ebola/hcp/vaccines/ebola-vaccine-administration.html',
     },
   ],
 });

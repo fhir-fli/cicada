@@ -119,10 +119,9 @@ void main() {
       _dose('ipv', '10', '2025-06-01', originCode: 'recall'),
     ]);
     expect(_counted(child), isNot(contains('ipv')));
-    final adult = _forecast(
-      [_dose('ipv', '10', '2025-06-01', originCode: 'recall')],
-      birthDate: '1990-01-01',
-    );
+    final adult = _forecast([
+      _dose('ipv', '10', '2025-06-01', originCode: 'recall'),
+    ], birthDate: '1990-01-01');
     expect(_counted(adult), contains('ipv'));
   });
 
@@ -141,13 +140,10 @@ void main() {
   });
 
   test('a recalled DTaP-IPV at 26 counts for polio only', () {
-    final r = _forecast(
-      [_dose('dtap-ipv', '130', '2020-01-01', originCode: 'recall')],
-      birthDate: '2000-01-01',
-    );
-    final dose = r.patient.pastDoses.singleWhere(
-      (d) => d.doseId == 'dtap-ipv',
-    );
+    final r = _forecast([
+      _dose('dtap-ipv', '130', '2020-01-01', originCode: 'recall'),
+    ], birthDate: '2000-01-01');
+    final dose = r.patient.pastDoses.singleWhere((d) => d.doseId == 'dtap-ipv');
     expect(dose.antigens, ['Polio']);
   });
 }

@@ -34,8 +34,9 @@ void main() {
 
   setUpAll(() {
     Map<String, dynamic>? found;
-    for (final line
-        in File('test/conditionTestCases.ndjson').readAsLinesSync()) {
+    for (final line in File(
+      'test/conditionTestCases.ndjson',
+    ).readAsLinesSync()) {
       if (line.trim().isEmpty) continue;
       final decoded = jsonDecode(line) as Map<String, dynamic>;
       for (final dynamic p
@@ -76,10 +77,9 @@ void main() {
       );
 
       final response = buildImmdsResponse(result);
-      final recs =
-          _recommendationsOf(
-            response,
-          ).where((r) => r.targetDisease?.text?.valueString == 'MMR').toList();
+      final recs = _recommendationsOf(response)
+          .where((r) => r.targetDisease?.text?.valueString == 'MMR')
+          .toList();
       expect(recs.length, 2, reason: 'both forecasts must reach the response');
 
       final types = recs.map(seriesTypeOf).toList();
@@ -92,10 +92,9 @@ void main() {
       );
 
       // The distinction has to be load-bearing: the two disagree on status.
-      final statuses =
-          recs
-              .map((r) => r.forecastStatus.coding?.first.display?.valueString)
-              .toSet();
+      final statuses = recs
+          .map((r) => r.forecastStatus.coding?.first.display?.valueString)
+          .toSet();
       expect(
         statuses.length,
         2,
@@ -108,10 +107,9 @@ void main() {
 
   test('a risk recommendation names the condition that triggered it', () {
     final response = buildImmdsResponse(evaluateForForecast(params));
-    final risk =
-        _recommendationsOf(
-          response,
-        ).where((r) => seriesTypeOf(r) == 'risk').toList();
+    final risk = _recommendationsOf(response)
+        .where((r) => seriesTypeOf(r) == 'risk')
+        .toList();
     expect(risk, isNotEmpty, reason: 'this case has a risk forecast');
 
     for (final r in risk) {

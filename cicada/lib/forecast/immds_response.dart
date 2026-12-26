@@ -107,17 +107,13 @@ const _diseaseSnomed = <String, (String, String)>{
 Immunization _withCvxSystem(Immunization immunization) => immunization.copyWith(
   vaccineCode: CodeableConcept(
     text: immunization.vaccineCode.text,
-    coding:
-        immunization.vaccineCode.coding
-            ?.map(
-              (c) =>
-                  c.system == null
-                      ? c.copyWith(
-                        system: 'http://hl7.org/fhir/sid/cvx'.toFhirUri,
-                      )
-                      : c,
-            )
-            .toList(),
+    coding: immunization.vaccineCode.coding
+        ?.map(
+          (c) => c.system == null
+              ? c.copyWith(system: 'http://hl7.org/fhir/sid/cvx'.toFhirUri)
+              : c,
+        )
+        .toList(),
   ),
 );
 
@@ -161,10 +157,7 @@ Parameters buildImmdsResponse(ForecastResult result) {
   final evaluations = _buildEvaluations(result);
   for (final eval in evaluations) {
     outParams.add(
-      ParametersParameter(
-        name: 'evaluation'.toFhirString,
-        resource: eval,
-      ),
+      ParametersParameter(name: 'evaluation'.toFhirString, resource: eval),
     );
   }
 
@@ -173,10 +166,7 @@ Parameters buildImmdsResponse(ForecastResult result) {
   final outcome = _implausibleDoseOutcome(result);
   if (outcome != null) {
     outParams.add(
-      ParametersParameter(
-        name: 'outcome'.toFhirString,
-        resource: outcome,
-      ),
+      ParametersParameter(name: 'outcome'.toFhirString, resource: outcome),
     );
   }
 
@@ -250,9 +240,7 @@ OperationOutcome? _implausibleDoseOutcome(ForecastResult result) {
           ],
           text: detail.toFhirString,
         ),
-        expression: <FhirString>[
-          _immunizationPath(entry.dose.doseId),
-        ],
+        expression: <FhirString>[_immunizationPath(entry.dose.doseId)],
       );
     }),
   );
@@ -277,9 +265,8 @@ List<OperationOutcomeIssue> _allergyToVerifyIssues(ForecastResult result) {
         o.observationCode!: o.observationTitle ?? '',
   };
   final reasons = result.patient.verifyReasons;
-  final entries =
-      result.patient.observationsToVerify.entries.toList()
-        ..sort((a, b) => a.key.compareTo(b.key));
+  final entries = result.patient.observationsToVerify.entries.toList()
+    ..sort((a, b) => a.key.compareTo(b.key));
   return <OperationOutcomeIssue>[
     for (final entry in entries)
       for (final source in entry.value)
@@ -439,10 +426,9 @@ List<OperationOutcomeIssue> _clinicalNoteIssues(ForecastResult result) => [
           ],
           text: note.text.toFhirString,
         ),
-        expression:
-            note.reference == null
-                ? null
-                : <FhirString>[note.reference!.toFhirString],
+        expression: note.reference == null
+            ? null
+            : <FhirString>[note.reference!.toFhirString],
       ),
 ];
 
@@ -519,9 +505,8 @@ List<OperationOutcomeIssue> _afterAssessmentIssues(ForecastResult result) {
 /// A FHIRPath naming the resource a `Type/id` reference points at in the
 /// request, or null for any other reference.
 List<FhirString>? _requestPath(String? reference) {
-  final m = RegExp(r'^([A-Za-z]+)/([A-Za-z0-9\-.]{1,64})$').firstMatch(
-    reference ?? '',
-  );
+  final m = RegExp(r'^([A-Za-z]+)/([A-Za-z0-9\-.]{1,64})$')
+      .firstMatch(reference ?? '');
   if (m == null) return null;
   return <FhirString>[
     'Parameters.parameter.resource.ofType(${m.group(1)})'
@@ -555,15 +540,12 @@ List<OperationOutcomeIssue> _sameDayIssues(ForecastResult result) {
   for (final antigen in result.agMap.values) {
     // One series per antigen is enough: every series of a group holds the same
     // administered doses, so reading them all would report each clash twice.
-    final series =
-        antigen.groups.values
-            .expand(
-              (g) =>
-                  g.prioritizedSeries.isNotEmpty
-                      ? g.prioritizedSeries
-                      : g.series,
-            )
-            .firstOrNull;
+    final series = antigen.groups.values
+        .expand(
+          (g) =>
+              g.prioritizedSeries.isNotEmpty ? g.prioritizedSeries : g.series,
+        )
+        .firstOrNull;
     if (series == null) continue;
 
     final byDate = <String, List<VaxDose>>{};
@@ -598,8 +580,9 @@ List<OperationOutcomeIssue> _sameDayIssues(ForecastResult result) {
                         'rather than the patient revaccinated.'
                     .toFhirString,
           ),
-          expression:
-              day.value.map((d) => _immunizationPath(d.doseId)).toList(),
+          expression: day.value
+              .map((d) => _immunizationPath(d.doseId))
+              .toList(),
         ),
       );
     }
@@ -622,10 +605,9 @@ List<ImmunizationEvaluation> _buildEvaluations(ForecastResult result) {
   for (final antigen in result.agMap.values) {
     for (final group in antigen.groups.values) {
       // Use the best/prioritized series for evaluations
-      final series =
-          group.prioritizedSeries.isNotEmpty
-              ? group.prioritizedSeries.first
-              : (group.series.isNotEmpty ? group.series.first : null);
+      final series = group.prioritizedSeries.isNotEmpty
+          ? group.prioritizedSeries.first
+          : (group.series.isNotEmpty ? group.series.first : null);
       if (series == null) continue;
 
       for (final dose in series.doses) {
@@ -660,9 +642,8 @@ List<ImmunizationEvaluation> _buildEvaluations(ForecastResult result) {
             // index. The id is derived from the dose so it is stable per dose.
             // Unique per (dose, disease): one dose evaluated against several
             // antigens produces several evaluations, and they shared this id.
-            id:
-                'eval-${dose.doseId}-${_idToken(antigen.targetDisease)}'
-                    .toFhirString,
+            id: 'eval-${dose.doseId}-${_idToken(antigen.targetDisease)}'
+                .toFhirId,
             meta: FhirMeta(
               profile: <FhirCanonical>[
                 'http://hl7.org/fhir/us/immds/StructureDefinition/immds-immunizationevaluation'
@@ -709,38 +690,32 @@ List<ImmunizationEvaluation> _buildEvaluations(ForecastResult result) {
             doseStatusReason: () {
               final reasons = <EvalReason>[
                 if (dose.evalReason != null) dose.evalReason!,
-                ...dose.evalReasons.where(
-                  (r) => r != dose.evalReason,
-                ),
+                ...dose.evalReasons.where((r) => r != dose.evalReason),
               ];
               return reasons.isEmpty
                   ? null
                   : reasons.map(_mapDoseStatusReason).toList();
             }(),
             series: series.series.seriesName?.toFhirString,
-            doseNumberPositiveInt:
-                dose.targetDoseSatisfied >= 0
-                    ? (dose.targetDoseSatisfied + 1).toFhirPositiveInt
-                    : null,
+            doseNumberPositiveInt: dose.targetDoseSatisfied >= 0
+                ? (dose.targetDoseSatisfied + 1).toFhirPositiveInt
+                : null,
             // seriesDoses[x] is a count. The ImmDS example uses
             // seriesDosesPositiveInt; we were sending seriesDosesString, a
             // different choice element, so a reader looking for the integer
             // found nothing. positiveInt cannot be 0, so omit when there are
             // no doses defined.
-            seriesDosesPositiveInt:
-                (series.series.seriesDose?.length ?? 0) > 0
-                    ? series.series.seriesDose!.length.toFhirPositiveInt
-                    : null,
-            extension_:
-                <FhirExtension?>[
-                  _versionExt(),
-                  if (series.evaluatedTargetDose[dose.targetDoseSatisfied] !=
-                      null)
-                    _targetDoseStatusExt(
-                      series.evaluatedTargetDose[dose.targetDoseSatisfied]!,
-                    ),
-                  _evaluationDetailExt(dose),
-                ].whereType<FhirExtension>().toList(),
+            seriesDosesPositiveInt: (series.series.seriesDose?.length ?? 0) > 0
+                ? series.series.seriesDose!.length.toFhirPositiveInt
+                : null,
+            extension_: <FhirExtension?>[
+              _versionExt(),
+              if (series.evaluatedTargetDose[dose.targetDoseSatisfied] != null)
+                _targetDoseStatusExt(
+                  series.evaluatedTargetDose[dose.targetDoseSatisfied]!,
+                ),
+              _evaluationDetailExt(dose),
+            ].whereType<FhirExtension>().toList(),
           ),
         );
       }
@@ -783,11 +758,10 @@ FhirExtension? _recommendationCategoryExt(VaxSeries s, VaxPatient patient) {
   final antigen = activeAntigenMap[s.targetDisease];
   final seriesName = s.series.seriesName;
   if (antigen == null || seriesName == null) return null;
-  final codes =
-      (patient.observations.observation ?? const <VaxObservation>[])
-          .map((o) => o.observationCode)
-          .whereType<String>()
-          .toSet();
+  final codes = (patient.observations.observation ?? const <VaxObservation>[])
+      .map((o) => o.observationCode)
+      .whereType<String>()
+      .toSet();
   final r = determineVaccineRecommendationCategory(
     antigen: antigen,
     seriesName: seriesName,
@@ -807,22 +781,20 @@ FhirExtension? _recommendationCategoryExt(VaxSeries s, VaxPatient patient) {
     _ => r.category.toLowerCase(),
   };
   return FhirExtension(
-    url:
-        'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/vaccine-recommendation-category-ext'
-            .toFhirString,
+    url: 'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/vaccine-recommendation-category-ext'
+        .toFhirUri,
     extension_: [
       FhirExtension(
-        url: 'series'.toFhirString,
+        url: 'series'.toFhirUri,
         valueString: seriesName.toFhirString,
       ),
       FhirExtension(
-        url: 'category'.toFhirString,
+        url: 'category'.toFhirUri,
         valueCodeableConcept: CodeableConcept(
           coding: [
             Coding(
-              system:
-                  'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/vaccine-recommendation-category'
-                      .toFhirUri,
+              system: 'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/vaccine-recommendation-category'
+                  .toFhirUri,
               code: code.toFhirCode,
               display: r.category.toFhirString,
             ),
@@ -830,10 +802,7 @@ FhirExtension? _recommendationCategoryExt(VaxSeries s, VaxPatient patient) {
         ),
       ),
       for (final url in r.material)
-        FhirExtension(
-          url: 'material'.toFhirString,
-          valueUrl: url.toFhirUrl,
-        ),
+        FhirExtension(url: 'material'.toFhirUri, valueUrl: url.toFhirUrl),
     ],
   );
 }
@@ -901,9 +870,7 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
   // A vaccine group can carry more than one forecast: FORECASTVG-1 scopes a
   // forecast to a series group, and a group may hold both a standard and a risk
   // series group. Each becomes its own recommendation.
-  for (final vgf in result.vaccineGroupForecasts.values.expand(
-    (l) => l,
-  )) {
+  for (final vgf in result.vaccineGroupForecasts.values.expand((l) => l)) {
     final dateCriteria = <ImmunizationRecommendationDateCriterion>[];
 
     // Earliest date (LOINC 30981-5)
@@ -1010,10 +977,9 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
     for (var i = 0; i < vgf.forecastCvxCodes.length; i++) {
       final cvx = vgf.forecastCvxCodes[i];
       if (groupCvx != null && cvx == groupCvx.$1) continue;
-      final description =
-          i < vgf.forecastVaccineDescriptions.length
-              ? vgf.forecastVaccineDescriptions[i]
-              : null;
+      final description = i < vgf.forecastVaccineDescriptions.length
+          ? vgf.forecastVaccineDescriptions[i]
+          : null;
       vaccineCodeList.add(_cvxConcept(cvx, description));
     }
 
@@ -1021,10 +987,9 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
     // these products because a vaccine contraindication applied to this
     // patient; saying which ones is the difference between "contraindicated"
     // and a clinician knowing what not to give.
-    final contraindicatedList =
-        vgf.contraindicatedCvxCodes
-            .map((cvx) => _cvxConcept(cvx, null))
-            .toList();
+    final contraindicatedList = vgf.contraindicatedCvxCodes
+        .map((cvx) => _cvxConcept(cvx, null))
+        .toList();
 
     // Determine due vs overdue for Not Complete status
     final isOverdue =
@@ -1040,8 +1005,9 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
           text: vgf.vaccineGroupName.toFhirString,
         ),
         vaccineCode: vaccineCodeList.isNotEmpty ? vaccineCodeList : null,
-        contraindicatedVaccineCode:
-            contraindicatedList.isNotEmpty ? contraindicatedList : null,
+        contraindicatedVaccineCode: contraindicatedList.isNotEmpty
+            ? contraindicatedList
+            : null,
         forecastStatus: _mapForecastStatus(vgf.status, isOverdue: isOverdue),
         // Why the engine forecast this. The reason was computed on the series
         // and thrown away, so a reader saw "Not Complete, due <date>" with no
@@ -1070,10 +1036,9 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
         // dates, so FITS stops reading the recommendation entirely. Reverting
         // it
         // alone restored the scores.
-        doseNumberString:
-            vgf.status == SeriesStatus.notComplete
-                ? vgf.doseNumber?.toString().toFhirString
-                : null,
+        doseNumberString: vgf.status == SeriesStatus.notComplete
+            ? vgf.doseNumber?.toString().toFhirString
+            : null,
         // description is 0..1 and unbound. The CDSi supporting data carries
         // administrative guidance per series, which the engine accumulated and
         // never sent. It is written for the person giving the vaccine, so it
@@ -1111,74 +1076,67 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
           return refs.isEmpty
               ? null
               : refs
-                  .map(
-                    (r) => Reference(
-                      reference: r.reference?.toFhirString,
-                      display: r.display?.toFhirString,
-                    ),
-                  )
-                  .toList();
+                    .map(
+                      (r) => Reference(
+                        reference: r.reference?.toFhirString,
+                        display: r.display?.toFhirString,
+                      ),
+                    )
+                    .toList();
         }(),
         // Which pathway this recommendation describes. A vaccine group can
         // yield both a standard and a risk recommendation for the same target
         // disease,
         // and nothing in core FHIR or the US ImmDS IG distinguishes them.
-        extension_:
-            <FhirExtension?>[
-              _versionExt(),
-              _dosesRemainingExt(vgf),
-              // The series group this forecast is scoped to (FORECASTVG-1).
-              // `series` 0..1 already names the series; core FHIR has nowhere
-              // for the group,
-              // and it was computed and dropped.
-              if (vgf.seriesGroupName != null)
-                FhirExtension(
-                  url:
-                      'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/series-group-ext'
-                          .toFhirString,
-                  valueString: vgf.seriesGroupName!.toFhirString,
+        extension_: <FhirExtension?>[
+          _versionExt(),
+          _dosesRemainingExt(vgf),
+          // The series group this forecast is scoped to (FORECASTVG-1).
+          // `series` 0..1 already names the series; core FHIR has nowhere
+          // for the group,
+          // and it was computed and dropped.
+          if (vgf.seriesGroupName != null)
+            FhirExtension(
+              url: 'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/series-group-ext'
+                  .toFhirUri,
+              valueString: vgf.seriesGroupName!.toFhirString,
+            ),
+          // Which antigens in this group actually need the dose. A
+          // multi-antigen group forecasts as one recommendation, so without
+          // this the caller cannot tell whether all of MMR is due or only
+          // the measles component.
+          for (final String antigenName in vgf.antigensNeedingDose)
+            FhirExtension(
+              url: 'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/antigen-needing-dose-ext'
+                  .toFhirUri,
+              valueString: antigenName.toFhirString,
+            ),
+          for (final VaxSeries s in vgf.contributingSeries) _seriesDetailExt(s),
+          // CDC's vaccine recommendation category (Routine, High-Risk,
+          // SCDM),
+          // decided per Best Patient Series after the forecast, from the
+          // "Vaccine Recommendation Category" worksheet new in 4.65. One
+          // extension per contributing series that has a category; a series
+          // that is not Not Complete, or matches no row, has none.
+          for (final VaxSeries s in vgf.contributingSeries)
+            _recommendationCategoryExt(s, result.patient),
+          FhirExtension(
+            url: 'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/series-type-ext'
+                .toFhirUri,
+            valueCodeableConcept: CodeableConcept(
+              coding: [
+                Coding(
+                  system:
+                      'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/series-type'
+                          .toFhirUri,
+                  code: (vgf.isRiskForecast ? 'risk' : 'standard').toFhirCode,
+                  display:
+                      (vgf.isRiskForecast ? 'Risk' : 'Standard').toFhirString,
                 ),
-              // Which antigens in this group actually need the dose. A
-              // multi-antigen group forecasts as one recommendation, so without
-              // this the caller cannot tell whether all of MMR is due or only
-              // the measles component.
-              for (final String antigenName in vgf.antigensNeedingDose)
-                FhirExtension(
-                  url:
-                      'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/antigen-needing-dose-ext'
-                          .toFhirString,
-                  valueString: antigenName.toFhirString,
-                ),
-              for (final VaxSeries s in vgf.contributingSeries)
-                _seriesDetailExt(s),
-              // CDC's vaccine recommendation category (Routine, High-Risk,
-              // SCDM),
-              // decided per Best Patient Series after the forecast, from the
-              // "Vaccine Recommendation Category" worksheet new in 4.65. One
-              // extension per contributing series that has a category; a series
-              // that is not Not Complete, or matches no row, has none.
-              for (final VaxSeries s in vgf.contributingSeries)
-                _recommendationCategoryExt(s, result.patient),
-              FhirExtension(
-                url:
-                    'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/series-type-ext'
-                        .toFhirString,
-                valueCodeableConcept: CodeableConcept(
-                  coding: [
-                    Coding(
-                      system:
-                          'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/series-type'
-                              .toFhirUri,
-                      code:
-                          (vgf.isRiskForecast ? 'risk' : 'standard').toFhirCode,
-                      display:
-                          (vgf.isRiskForecast ? 'Risk' : 'Standard')
-                              .toFhirString,
-                    ),
-                  ],
-                ),
-              ),
-            ].whereType<FhirExtension>().toList(),
+              ],
+            ),
+          ),
+        ].whereType<FhirExtension>().toList(),
       ),
     );
   }
@@ -1278,11 +1236,8 @@ const _cicadaCs = 'http://fhirfli.dev/fhir/ig/cicada/CodeSystem';
 /// A date sub-extension, dropped when the date is absent or a sentinel.
 FhirExtension? _dateExt(String url, VaxDate? date) =>
     date == null || _isSentinel(date)
-        ? null
-        : FhirExtension(
-          url: url.toFhirString,
-          valueDateTime: date.toFhirDateTime(),
-        );
+    ? null
+    : FhirExtension(url: url.toFhirUri, valueDateTime: date.toFhirDateTime());
 
 /// The CDSi target dose status this dose satisfied.
 ///
@@ -1297,7 +1252,7 @@ FhirExtension _targetDoseStatusExt(TargetDoseStatus status) {
     TargetDoseStatus.notSatisfied => 'not-satisfied',
   };
   return FhirExtension(
-    url: '$_cicadaSd/target-dose-status-ext'.toFhirString,
+    url: '$_cicadaSd/target-dose-status-ext'.toFhirUri,
     valueCodeableConcept: CodeableConcept(
       coding: <Coding>[
         Coding(
@@ -1318,9 +1273,9 @@ FhirExtension _targetDoseStatusExt(TargetDoseStatus status) {
 /// Returns null when the evaluation recorded nothing beyond the status.
 FhirExtension? _evaluationDetailExt(VaxDose dose) {
   FhirExtension boolExt(String url, bool value) =>
-      FhirExtension(url: url.toFhirString, valueBoolean: value.toFhirBoolean);
+      FhirExtension(url: url.toFhirUri, valueBoolean: value.toFhirBoolean);
   FhirExtension codeExt(String url, String value) =>
-      FhirExtension(url: url.toFhirString, valueString: value.toFhirString);
+      FhirExtension(url: url.toFhirUri, valueString: value.toFhirString);
 
   final parts = <FhirExtension>[
     if (dose.inadvertent) boolExt('inadvertent', true),
@@ -1356,9 +1311,9 @@ FhirExtension? _evaluationDetailExt(VaxDose dose) {
   return parts.isEmpty
       ? null
       : FhirExtension(
-        url: '$_cicadaSd/evaluation-detail-ext'.toFhirString,
-        extension_: parts,
-      );
+          url: '$_cicadaSd/evaluation-detail-ext'.toFhirUri,
+          extension_: parts,
+        );
 }
 
 /// One contributing series: its own status, its own four dates, and the
@@ -1372,27 +1327,27 @@ FhirExtension _seriesDetailExt(VaxSeries series) {
   final parts = <FhirExtension?>[
     if (series.series.seriesName != null)
       FhirExtension(
-        url: 'seriesName'.toFhirString,
+        url: 'seriesName'.toFhirUri,
         valueString: series.series.seriesName!.toFhirString,
       ),
     if (series.series.selectSeries?.seriesGroupName != null)
       FhirExtension(
-        url: 'seriesGroupName'.toFhirString,
+        url: 'seriesGroupName'.toFhirUri,
         valueString: series.series.selectSeries!.seriesGroupName!.toFhirString,
       ),
     FhirExtension(
-      url: 'seriesType'.toFhirString,
+      url: 'seriesType'.toFhirUri,
       valueString:
           (series.series.seriesType == SeriesType.risk ? 'risk' : 'standard')
               .toFhirString,
     ),
     FhirExtension(
-      url: 'status'.toFhirString,
+      url: 'status'.toFhirUri,
       valueCodeableConcept: _mapForecastStatus(series.seriesStatus),
     ),
     if (series.targetDose > 0)
       FhirExtension(
-        url: 'targetDoseNumber'.toFhirString,
+        url: 'targetDoseNumber'.toFhirUri,
         valuePositiveInt: series.targetDose.toFhirPositiveInt,
       ),
     _dateExt('earliestDate', series.candidateEarliestDate),
@@ -1418,7 +1373,7 @@ FhirExtension _seriesDetailExt(VaxSeries series) {
   ];
 
   return FhirExtension(
-    url: '$_cicadaSd/series-detail-ext'.toFhirString,
+    url: '$_cicadaSd/series-detail-ext'.toFhirUri,
     extension_: parts.whereType<FhirExtension>().toList(),
   );
 }
@@ -1430,14 +1385,14 @@ FhirExtension _seriesDetailExt(VaxSeries series) {
 /// `dataSourceType`. Parameters is not a DomainResource and carries no
 /// extension, so the stamp goes on each evaluation and on the recommendation.
 FhirExtension _versionExt() => FhirExtension(
-  url: '$_cicadaSd/engine-version-ext'.toFhirString,
+  url: '$_cicadaSd/engine-version-ext'.toFhirUri,
   extension_: <FhirExtension>[
     FhirExtension(
-      url: 'engine'.toFhirString,
+      url: 'engine'.toFhirUri,
       valueString: 'cicada/$cicadaEngineVersion'.toFhirString,
     ),
     FhirExtension(
-      url: 'supportingData'.toFhirString,
+      url: 'supportingData'.toFhirUri,
       valueString: 'CDSi $cdsiSupportingDataVersion'.toFhirString,
     ),
   ],
@@ -1458,7 +1413,7 @@ FhirExtension? _dosesRemainingExt(VaccineGroupForecast vgf) {
   final recurring = doses.last.recurringDose?.toString() == 'Yes';
   if (recurring) {
     return FhirExtension(
-      url: '$_cicadaSd/doses-remaining-ext'.toFhirString,
+      url: '$_cicadaSd/doses-remaining-ext'.toFhirUri,
       valueString: 'Recurring'.toFhirString,
     );
   }
@@ -1467,7 +1422,7 @@ FhirExtension? _dosesRemainingExt(VaccineGroupForecast vgf) {
   final remaining = doses.length - next + 1;
   if (remaining < 0) return null;
   return FhirExtension(
-    url: '$_cicadaSd/doses-remaining-ext'.toFhirString,
+    url: '$_cicadaSd/doses-remaining-ext'.toFhirUri,
     valueString: remaining.toString().toFhirString,
   );
 }
@@ -1727,14 +1682,14 @@ CodeableConcept _mapForecastStatus(
     SeriesStatus.notComplete =>
       isOverdue
           ? (
-            'LA13423-1',
-            'Overdue - person is late getting the next dose in the series.',
-          )
+              'LA13423-1',
+              'Overdue - person is late getting the next dose in the series.',
+            )
           : (
-            'LA13422-3',
-            'On schedule - person is not overdue for a given dose in the '
-                'series. Includes a person too young to start the series.',
-          ),
+              'LA13422-3',
+              'On schedule - person is not overdue for a given dose in the '
+                  'series. Includes a person too young to start the series.',
+            ),
     SeriesStatus.immune => ('LA27183-5', 'Immune'),
     SeriesStatus.contraindicated => ('LA4216-3', 'Contraindicated'),
     SeriesStatus.notRecommended => ('LA4695-8', 'Not Recommended'),

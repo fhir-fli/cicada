@@ -57,10 +57,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Hepatitis B vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104'},
           ],
         },
         {
@@ -70,10 +67,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has a hypersensitivity to '
               'yeast.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'HepA-HepB',
-              'cvx': '104',
-            },
+            {'vaccineType': 'HepA-HepB', 'cvx': '104'},
           ],
         },
       ],
@@ -971,10 +965,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '19 years',
@@ -995,10 +986,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Illicit drug use',
-            'code': '040',
-          },
+          'observationCode': {'text': 'Illicit drug use', 'code': '040'},
           'description': 'Administer to persons who use illicit drugs.',
           'beginAge': '19 years',
           'guidance':
@@ -1053,10 +1041,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Homelessness',
-            'code': '121',
-          },
+          'observationCode': {'text': 'Homelessness', 'code': '121'},
           'description':
               'Administer to persons who are experiencing homelessness.',
           'beginAge': '19 years',
@@ -1144,10 +1129,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
               'facilities for persons with developmental disabilities',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '19 years',
         },
@@ -1282,10 +1264,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '19 years',
@@ -1306,10 +1285,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Illicit drug use',
-            'code': '040',
-          },
+          'observationCode': {'text': 'Illicit drug use', 'code': '040'},
           'description': 'Administer to persons who use illicit drugs.',
           'beginAge': '19 years',
           'guidance':
@@ -1364,10 +1340,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Homelessness',
-            'code': '121',
-          },
+          'observationCode': {'text': 'Homelessness', 'code': '121'},
           'description':
               'Administer to persons who are experiencing homelessness.',
           'beginAge': '19 years',
@@ -1455,10 +1428,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
               'facilities for persons with developmental disabilities',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '19 years',
         },
@@ -1625,10 +1595,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '19 years',
@@ -1649,10 +1616,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Illicit drug use',
-            'code': '040',
-          },
+          'observationCode': {'text': 'Illicit drug use', 'code': '040'},
           'description': 'Administer to persons who use illicit drugs.',
           'beginAge': '19 years',
           'guidance':
@@ -1707,10 +1671,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Homelessness',
-            'code': '121',
-          },
+          'observationCode': {'text': 'Homelessness', 'code': '121'},
           'description':
               'Administer to persons who are experiencing homelessness.',
           'beginAge': '19 years',
@@ -1798,10 +1759,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
               'facilities for persons with developmental disabilities',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '19 years',
         },
@@ -2091,10 +2049,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '19 years',
@@ -2115,10 +2070,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Illicit drug use',
-            'code': '040',
-          },
+          'observationCode': {'text': 'Illicit drug use', 'code': '040'},
           'description': 'Administer to persons who use illicit drugs.',
           'beginAge': '19 years',
           'guidance':
@@ -2173,10 +2125,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Homelessness',
-            'code': '121',
-          },
+          'observationCode': {'text': 'Homelessness', 'code': '121'},
           'description':
               'Administer to persons who are experiencing homelessness.',
           'beginAge': '19 years',
@@ -2264,10 +2213,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
               'facilities for persons with developmental disabilities',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '19 years',
         },
@@ -2503,8 +2449,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Adult 2-dose',
@@ -2515,8 +2460,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Adult Twinrix 3-dose',
@@ -2527,8 +2471,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Adult Twinrix secondary 3-dose',
@@ -2539,8 +2482,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Adult Twinrix tertiary 3-dose',
@@ -2551,8 +2493,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Adult Twinrix 4-dose',
@@ -2563,8 +2504,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Risk 2-dose',
@@ -2575,8 +2515,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Risk Twinrix 3-dose',
@@ -2587,8 +2526,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Risk Twinrix secondary 3-dose',
@@ -2599,8 +2537,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Risk Twinrix tertiary 3-dose',
@@ -2611,8 +2548,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Risk Twinrix 4-dose',
@@ -2623,8 +2559,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
     {
       'worksheetName': 'Risk 1-dose',
@@ -2635,8 +2570,7 @@ final AntigenSupportingData hepa = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/hepatitis-a/hcp/vaccine-administration/index.html',
     },
   ],
 });

@@ -59,7 +59,7 @@ final class PatientForAssessmentProvider
 }
 
 String _$patientForAssessmentHash() =>
-    r'bf99327ee64abf290eb053e7bf4f74f8e023ad5b';
+    r'd652e4fe45d942c3e6e66b51aca44633c6698c55';
 
 final class PatientForAssessmentFamily extends $Family
     with
@@ -79,9 +79,8 @@ final class PatientForAssessmentFamily extends $Family
         isAutoDispose: true,
       );
 
-  PatientForAssessmentProvider call(
-    Parameters parameters,
-  ) => PatientForAssessmentProvider._(argument: parameters, from: this);
+  PatientForAssessmentProvider call(Parameters parameters) =>
+      PatientForAssessmentProvider._(argument: parameters, from: this);
 
   @override
   String toString() => r'patientForAssessmentProvider';
@@ -91,9 +90,7 @@ abstract class _$PatientForAssessment extends $Notifier<VaxPatient> {
   late final _$args = ref.$arg as Parameters;
   Parameters get parameters => _$args;
 
-  VaxPatient build(
-    Parameters parameters,
-  );
+  VaxPatient build(Parameters parameters);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -106,11 +103,6 @@ abstract class _$PatientForAssessment extends $Notifier<VaxPatient> {
               Object?,
               Object?
             >;
-    return element.handleCreate(
-      ref,
-      () => build(
-        _$args,
-      ),
-    );
+    return element.handleCreate(ref, () => build(_$args));
   }
 }

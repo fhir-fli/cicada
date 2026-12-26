@@ -2,7 +2,7 @@ import 'package:cicada/cicada.dart';
 import 'package:collection/collection.dart';
 
 class VaxSeries {
-  VaxSeries({
+  new({
     required this.targetDisease,
     required this.series,
     required this.assessmentDate,
@@ -233,10 +233,7 @@ class VaxSeries {
       _traceDose(dose, 'counted: preferable vaccine');
       return true;
     }
-    final allowedType = dose.isAllowedType(
-      seriesDose.allowableVaccine,
-      dob,
-    );
+    final allowedType = dose.isAllowedType(seriesDose.allowableVaccine, dob);
     _traceDose(
       dose,
       allowedType
@@ -506,11 +503,15 @@ class VaxSeries {
   }
 
   bool skipByAge(VaxCondition condition, VaxDate evalDate) {
-    final conditionalSkipBeginAgeDate =
-        dob.changeNullable(condition.beginAge, false)!;
+    final conditionalSkipBeginAgeDate = dob.changeNullable(
+      condition.beginAge,
+      false,
+    )!;
 
-    final conditionalSkipEndAgeDate =
-        dob.changeNullable(condition.endAge, true)!;
+    final conditionalSkipEndAgeDate = dob.changeNullable(
+      condition.endAge,
+      true,
+    )!;
 
     return evalDate >= conditionalSkipBeginAgeDate &&
         evalDate < conditionalSkipEndAgeDate;
@@ -559,8 +560,8 @@ class VaxSeries {
     if (targetDose == 0) {
       return false;
     } else {
-      final conditionalSkipIntervalDate =
-          lastCompleted!.dateGiven.changeNullable(condition.interval, true)!;
+      final conditionalSkipIntervalDate = lastCompleted!.dateGiven
+          .changeNullable(condition.interval, true)!;
       return evalDate >= conditionalSkipIntervalDate;
     }
   }
@@ -570,14 +571,12 @@ class VaxSeries {
     VaxDate referenceDate,
     SkipContext skipContext,
   ) {
-    final startDate =
-        condition.startDate == null
-            ? dob.changeNullable(condition.beginAge, false)
-            : VaxDate.fromString(condition.startDate!, true);
-    final endDate =
-        condition.endDate == null
-            ? dob.changeNullable(condition.endAge, true)
-            : VaxDate.fromString(condition.endDate!);
+    final startDate = condition.startDate == null
+        ? dob.changeNullable(condition.beginAge, false)
+        : VaxDate.fromString(condition.startDate!, true);
+    final endDate = condition.endDate == null
+        ? dob.changeNullable(condition.endAge, true)
+        : VaxDate.fromString(condition.endDate!);
     final ageEndDate = dob.changeNullable(condition.endAge, true);
     final types = parseTypes(condition.vaccineTypes);
     final totalCount = countVaccinesDateAndAge(
@@ -692,18 +691,16 @@ class VaxSeries {
     VaxDate referenceDate,
     SkipContext skipContext,
   ) {
-    final startDate =
-        byAge
-            ? dob.changeNullable(condition.beginAge, false)
-            : condition.startDate == null
-            ? null
-            : VaxDate.fromString(condition.startDate!, true);
-    final endDate =
-        byAge
-            ? dob.changeNullable(condition.endAge, true)
-            : condition.endDate == null
-            ? null
-            : VaxDate.fromString(condition.endDate!);
+    final startDate = byAge
+        ? dob.changeNullable(condition.beginAge, false)
+        : condition.startDate == null
+        ? null
+        : VaxDate.fromString(condition.startDate!, true);
+    final endDate = byAge
+        ? dob.changeNullable(condition.endAge, true)
+        : condition.endDate == null
+        ? null
+        : VaxDate.fromString(condition.endDate!);
     final types = parseTypes(condition.vaccineTypes);
     final totalCount = countVaccines(
       types,
@@ -786,14 +783,13 @@ class VaxSeries {
   /// Returns only ages whose date range covers [date].
   List<VaxAge> _filterAges(List<VaxAge>? ages, VaxDate date) {
     if (ages == null || ages.isEmpty) return <VaxAge>[];
-    final filtered =
-        ages
-            .where(
-              (a) =>
-                  VaxDate.fromNullableString(a.effectiveDate) <= date &&
-                  date <= VaxDate.fromNullableString(a.cessationDate, true),
-            )
-            .toList();
+    final filtered = ages
+        .where(
+          (a) =>
+              VaxDate.fromNullableString(a.effectiveDate) <= date &&
+              date <= VaxDate.fromNullableString(a.cessationDate, true),
+        )
+        .toList();
     // If only one age entry and no effectiveDate/cessationDate, it always
     // applies (common case: most antigens have a single age entry).
     if (filtered.isEmpty && ages.length == 1) return ages;
@@ -804,14 +800,13 @@ class VaxSeries {
   /// Returns only intervals whose date range covers [date].
   List<Interval> _filterIntervals(List<Interval>? intervals, VaxDate date) {
     if (intervals == null || intervals.isEmpty) return <Interval>[];
-    final filtered =
-        intervals
-            .where(
-              (i) =>
-                  VaxDate.fromNullableString(i.effectiveDate) <= date &&
-                  date <= VaxDate.fromNullableString(i.cessationDate, true),
-            )
-            .toList();
+    final filtered = intervals
+        .where(
+          (i) =>
+              VaxDate.fromNullableString(i.effectiveDate) <= date &&
+              date <= VaxDate.fromNullableString(i.cessationDate, true),
+        )
+        .toList();
     // If only one interval entry with no effectiveDate/cessationDate,
     // it always applies.
     if (filtered.isEmpty && intervals.length == 1) return intervals;
@@ -894,15 +889,11 @@ class VaxSeries {
     final seriesDose = series.seriesDose![targetDose];
 
     // Filter ages by effectiveDate/cessationDate
-    final filteredAges = _filterAges(
-      seriesDose.age,
-      assessmentDate,
-    );
+    final filteredAges = _filterAges(seriesDose.age, assessmentDate);
 
-    final maximumAgeDate =
-        filteredAges.firstOrNull?.maxAge == null
-            ? VaxDate.max()
-            : dob.change(filteredAges.first.maxAge!);
+    final maximumAgeDate = filteredAges.firstOrNull?.maxAge == null
+        ? VaxDate.max()
+        : dob.change(filteredAges.first.maxAge!);
 
     if (assessmentDate >= maximumAgeDate) {
       shouldRecieveAnotherDose = false;
@@ -913,10 +904,9 @@ class VaxSeries {
 
     /// The candidate earliest date must be the latest of the following dates:
     /// • Minimum age date
-    candidateEarliestDate =
-        filteredAges.firstOrNull?.minAge == null
-            ? dob
-            : dob.change(filteredAges.first.minAge!);
+    candidateEarliestDate = filteredAges.firstOrNull?.minAge == null
+        ? dob
+        : dob.change(filteredAges.first.minAge!);
 
     // Filter intervals by effectiveDate/cessationDate
     final filteredIntervals = _filterIntervals(
@@ -932,10 +922,9 @@ class VaxSeries {
       final refDate = _getReferenceDateForForecast(interval);
       if (refDate != null && interval.minInt != null) {
         final intervalDate = refDate.change(interval.minInt!);
-        candidateEarliestDate =
-            candidateEarliestDate! > intervalDate
-                ? candidateEarliestDate
-                : intervalDate;
+        candidateEarliestDate = candidateEarliestDate! > intervalDate
+            ? candidateEarliestDate
+            : intervalDate;
       }
     }
 
@@ -950,8 +939,8 @@ class VaxSeries {
     );
     candidateEarliestDate =
         candidateEarliestDate! > seasonalRecommendationStartDate
-            ? candidateEarliestDate
-            : seasonalRecommendationStartDate;
+        ? candidateEarliestDate
+        : seasonalRecommendationStartDate;
 
     /// • Latest of all dates administered of any inadvertent administration
     final lastDateInadvertentAdministered =
@@ -963,25 +952,25 @@ class VaxSeries {
         VaxDate.min();
     candidateEarliestDate =
         candidateEarliestDate! > lastDateInadvertentAdministered
-            ? candidateEarliestDate
-            : lastDateInadvertentAdministered;
+        ? candidateEarliestDate
+        : lastDateInadvertentAdministered;
 
     /// • Date administered of the most recent vaccine dose
     ///   administered (Valid or Not Valid, not inadvertent)
     final lastDateAdministered =
         _getLastValidOrNotValidDose()?.dateGiven ?? VaxDate.min();
-    candidateEarliestDate =
-        candidateEarliestDate! > lastDateAdministered
-            ? candidateEarliestDate
-            : lastDateAdministered;
+    candidateEarliestDate = candidateEarliestDate! > lastDateAdministered
+        ? candidateEarliestDate
+        : lastDateAdministered;
 
     /// • Minimum age date (using filtered ages)
-    final minimumAgeDate =
-        dob.changeNullable(filteredAges.firstOrNull?.minAge, false)!;
-    candidateEarliestDate =
-        candidateEarliestDate! > minimumAgeDate
-            ? candidateEarliestDate
-            : minimumAgeDate;
+    final minimumAgeDate = dob.changeNullable(
+      filteredAges.firstOrNull?.minAge,
+      false,
+    )!;
+    candidateEarliestDate = candidateEarliestDate! > minimumAgeDate
+        ? candidateEarliestDate
+        : minimumAgeDate;
 
     /// If the candidateEarliestDate is after or the same as the
     /// maximum age date
@@ -1022,8 +1011,8 @@ class VaxSeries {
             );
             candidateEarliestDate =
                 candidateEarliestDate! > forecastConflictEndDate
-                    ? candidateEarliestDate
-                    : forecastConflictEndDate;
+                ? candidateEarliestDate
+                : forecastConflictEndDate;
           }
         }
       }
@@ -1090,9 +1079,8 @@ class VaxSeries {
             );
 
       /// Get the list of the ints associated with the observations
-      final obsInts =
-          currentObservations.map((e) => e.codeAsInt ?? -1).toList()
-            ..removeWhere((element) => element == -1);
+      final obsInts = currentObservations.map((e) => e.codeAsInt ?? -1).toList()
+        ..removeWhere((element) => element == -1);
 
       /// We remove any contraindications that are not applicable, by ensuring
       /// that their code appears in the list of current observations of the
@@ -1100,12 +1088,9 @@ class VaxSeries {
       final currentContraindications = vaccineContraindications.where(
         (element) => obsInts.contains(element.codeAsInt),
       );
-      final contraindicatedVaccines =
-          currentContraindications
-              .expand(
-                (element) => element.contraindicatedVaccine ?? <Vaccine>[],
-              )
-              .toSet();
+      final contraindicatedVaccines = currentContraindications
+          .expand((element) => element.contraindicatedVaccine ?? <Vaccine>[])
+          .toSet();
 
       for (final vaccineContraindication in contraindicatedVaccines) {
         /// If the dates are appropriate to apply to a patient, we note that
@@ -1166,9 +1151,8 @@ class VaxSeries {
         if (satisfied == null) {
           shouldRecieveAnotherDose = false;
           seriesStatus = SeriesStatus.notRecommended;
-          forecastReason =
-              ForecastReason
-                  .notRecommendedAtThisTimeDueToPastImmunizationHistory;
+          forecastReason = ForecastReason
+              .notRecommendedAtThisTimeDueToPastImmunizationHistory;
         }
         ///If there are, then this is considered a completed series
         /// — unless the current target dose is a recurring dose that was
@@ -1180,8 +1164,8 @@ class VaxSeries {
         else {
           final currentSeriesDose =
               targetDose < (series.seriesDose?.length ?? 0)
-                  ? series.seriesDose![targetDose]
-                  : null;
+              ? series.seriesDose![targetDose]
+              : null;
           if (currentSeriesDose?.recurringDose == Binary.yes &&
               evaluatedTargetDose[targetDose] == TargetDoseStatus.satisfied) {
             _computeCandidateEarliestDate();
@@ -1215,8 +1199,8 @@ class VaxSeries {
                 currentSeriesDose ?? series.seriesDose?.lastOrNull;
             forecastReason =
                 seasonalSource?.seasonalRecommendation?.endDate != null
-                    ? ForecastReason.completeForTheSeason
-                    : ForecastReason.patientSeriesIsComplete;
+                ? ForecastReason.completeForTheSeason
+                : ForecastReason.patientSeriesIsComplete;
             seriesGroupCompletion[targetDisease]?[seriesGroupKey] = true;
             final completedOn = lastCompleted?.dateGiven;
             if (completedOn != null) {
@@ -1274,9 +1258,7 @@ class VaxSeries {
       for (final interval in filteredIntervals) {
         final refDate = _getReferenceDateForForecast(interval);
         if (refDate != null) {
-          final earliest = refDate.changeNullable(
-            interval.earliestRecInt,
-          );
+          final earliest = refDate.changeNullable(interval.earliestRecInt);
           if (earliest != null) earliestRecIntDates.add(earliest);
           final latest = refDate.changeNullable(interval.latestRecInt);
           if (latest != null) latestRecIntDates.add(latest);
@@ -1287,10 +1269,12 @@ class VaxSeries {
       // FORECASTDT-2: "the latest of all earliest recommended interval dates"
       // when there is no earliest recommended age date. FORECASTDT-3 takes the
       // latest of the latest recommended interval dates, minus one day.
-      earliestRecommendedIntervalDate =
-          earliestRecIntDates.isEmpty ? null : earliestRecIntDates.last;
-      latestRecommendedIntervalDate =
-          latestRecIntDates.isEmpty ? null : latestRecIntDates.first;
+      earliestRecommendedIntervalDate = earliestRecIntDates.isEmpty
+          ? null
+          : earliestRecIntDates.last;
+      latestRecommendedIntervalDate = latestRecIntDates.isEmpty
+          ? null
+          : latestRecIntDates.first;
       // TODO(Dokotela): Latest Conflict End Interval Date
       seasonalRecommendationStartDate = VaxDate.fromNullableString(
         seriesDose.seasonalRecommendation?.startDate,
@@ -1306,24 +1290,24 @@ class VaxSeries {
       latestDate = maximumAgeDate?.change('-1 day');
       adjustedRecommendedDate =
           earliestDate == null && unadjustedRecommendedDate == null
-              ? null
-              : earliestDate == null
-              ? unadjustedRecommendedDate
-              : unadjustedRecommendedDate == null
-              ? earliestDate
-              : earliestDate > unadjustedRecommendedDate
-              ? earliestDate
-              : unadjustedRecommendedDate;
+          ? null
+          : earliestDate == null
+          ? unadjustedRecommendedDate
+          : unadjustedRecommendedDate == null
+          ? earliestDate
+          : earliestDate > unadjustedRecommendedDate
+          ? earliestDate
+          : unadjustedRecommendedDate;
       adjustedPastDueDate =
           earliestDate == null && unadjustedPastDueDate == null
-              ? null
-              : earliestDate == null
-              ? unadjustedPastDueDate
-              : unadjustedPastDueDate == null
-              ? earliestDate
-              : earliestDate > unadjustedPastDueDate
-              ? earliestDate
-              : unadjustedPastDueDate;
+          ? null
+          : earliestDate == null
+          ? unadjustedPastDueDate
+          : unadjustedPastDueDate == null
+          ? earliestDate
+          : earliestDate > unadjustedPastDueDate
+          ? earliestDate
+          : unadjustedPastDueDate;
       // TODO(Dokotela): add the administrative guidance below.
       // • Administrative guidance pertaining to any indication for which there
       //   is an active patient observation for the patient.

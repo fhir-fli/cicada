@@ -36,21 +36,9 @@ final AntigenSupportingData whoMumps = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'MMR',
-              'cvx': '03',
-              'beginAge': '12 months',
-            },
-            {
-              'vaccineType': 'Mumps',
-              'cvx': '07',
-              'beginAge': '12 months',
-            },
-            {
-              'vaccineType': 'MMRV',
-              'cvx': '94',
-              'beginAge': '12 months',
-            },
+            {'vaccineType': 'MMR', 'cvx': '03', 'beginAge': '12 months'},
+            {'vaccineType': 'Mumps', 'cvx': '07', 'beginAge': '12 months'},
+            {'vaccineType': 'MMRV', 'cvx': '94', 'beginAge': '12 months'},
           ],
           'recurringDose': 'No',
         },
@@ -80,21 +68,9 @@ final AntigenSupportingData whoMumps = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'MMR',
-              'cvx': '03',
-              'beginAge': '12 months',
-            },
-            {
-              'vaccineType': 'Mumps',
-              'cvx': '07',
-              'beginAge': '12 months',
-            },
-            {
-              'vaccineType': 'MMRV',
-              'cvx': '94',
-              'beginAge': '12 months',
-            },
+            {'vaccineType': 'MMR', 'cvx': '03', 'beginAge': '12 months'},
+            {'vaccineType': 'Mumps', 'cvx': '07', 'beginAge': '12 months'},
+            {'vaccineType': 'MMRV', 'cvx': '94', 'beginAge': '12 months'},
           ],
           'recurringDose': 'No',
         },

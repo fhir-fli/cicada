@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 /// A vaccine dose entered by the user.
 @immutable
 class EnteredDose {
-  const EnteredDose({
+  const new({
     required this.vaccineId,
     required this.vaccineLabel,
     required this.cvx,

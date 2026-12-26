@@ -46,9 +46,9 @@ List<VaccineGroupForecast> _rsv(Parameters p) =>
     evaluateForForecast(p).vaccineGroupForecasts['RSV'] ??
     <VaccineGroupForecast>[];
 
-bool _riskDoseDue(Parameters p) => _rsv(p).any(
-  (f) => f.isRiskForecast && f.status == SeriesStatus.notComplete,
-);
+bool _riskDoseDue(Parameters p) =>
+    _rsv(p)
+        .any((f) => f.isRiskForecast && f.status == SeriesStatus.notComplete);
 
 void main() {
   // Ten months old on 2026-10-15: past the routine first-season dose

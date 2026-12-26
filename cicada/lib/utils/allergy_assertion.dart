@@ -58,10 +58,8 @@ const AllergyDecision _notMet = (
   assertion: AllergyAssertion.notMet,
   reason: null,
 );
-AllergyDecision _verify(VerifyReason why) => (
-  assertion: AllergyAssertion.verify,
-  reason: why,
-);
+AllergyDecision _verify(VerifyReason why) =>
+    (assertion: AllergyAssertion.verify, reason: why);
 
 /// The stronger of two decisions ([strongerAssertion]); between two verify
 /// decisions, the first.
@@ -89,7 +87,7 @@ bool _anyIn(CodeableConcept? concept, Set<String> set) =>
 
 /// The reactions an allergy record carries, sorted into OpenEvidence's tiers.
 class _Reactions {
-  _Reactions(AllergyIntolerance allergy)
+  new(AllergyIntolerance allergy)
     : manifestations = <CodeableConcept>[
         for (final r
             in allergy.reaction ?? const <AllergyIntoleranceReaction>[])
@@ -183,8 +181,9 @@ AllergyDecision allergyRecordDecision(
     return _notMet;
   }
   // Vomiting after egg can be allergic; only non-specific complaints clear it.
-  final nonAllergic =
-      observationCode == '101' ? eggNonAllergicReactions : nonAllergicReactions;
+  final nonAllergic = observationCode == '101'
+      ? eggNonAllergicReactions
+      : nonAllergicReactions;
   if (reactions.untyped && reactions.manifestations.isNotEmpty) {
     // No type: the manifestations decide (OpenEvidence 2026-12-13, third
     // answer). Only clearly non-allergic ones: not met; egg with vomiting

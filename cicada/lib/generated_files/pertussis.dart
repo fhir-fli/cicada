@@ -68,34 +68,13 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
               'disorder until a treatment regimen has been\r established '
               'and the condition has stabilized.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP',
-              'cvx': '20',
-            },
-            {
-              'vaccineType': 'DTaP, 5 pertussis antigens',
-              'cvx': '106',
-            },
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP', 'cvx': '20'},
+            {'vaccineType': 'DTaP, 5 pertussis antigens', 'cvx': '106'},
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'Tdap', 'cvx': '115'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -110,34 +89,13 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
               'administration of a previous dose of Tdap, DTP, or DTaP '
               'vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP',
-              'cvx': '20',
-            },
-            {
-              'vaccineType': 'DTaP, 5 pertussis antigens',
-              'cvx': '106',
-            },
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP', 'cvx': '20'},
+            {'vaccineType': 'DTaP, 5 pertussis antigens', 'cvx': '106'},
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'Tdap', 'cvx': '115'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -148,22 +106,10 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Polio vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -174,14 +120,8 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Hepatitis B vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -192,14 +132,8 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Hib vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -209,22 +143,10 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to neomycin.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -234,22 +156,10 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to streptomycin.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -259,22 +169,10 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to polymyxin B.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -284,14 +182,8 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has a hypersensitivity to '
               'yeast.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -302,22 +194,10 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has a hypersensitivity to '
               'the preservative 2-phenoxyethanol.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
       ],
@@ -396,11 +276,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -468,10 +344,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
+            {'vaccineType': 'Tdap', 'cvx': '115'},
           ],
           'conditionalSkip': [
             {
@@ -594,11 +467,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -666,10 +535,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
+            {'vaccineType': 'Tdap', 'cvx': '115'},
           ],
           'conditionalSkip': [
             {
@@ -792,11 +658,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -864,10 +726,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
+            {'vaccineType': 'Tdap', 'cvx': '115'},
           ],
           'conditionalSkip': [
             {
@@ -978,11 +837,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -1159,11 +1014,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -1339,11 +1190,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -1498,11 +1345,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -1686,11 +1529,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -1855,11 +1694,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -2025,11 +1860,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -2171,11 +2002,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -2296,10 +2123,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 1',
           'age': [
-            {
-              'absMinAge': '12 months - 4 days',
-              'minAge': '12 months',
-            },
+            {'absMinAge': '12 months - 4 days', 'minAge': '12 months'},
           ],
           'preferableVaccine': [
             {
@@ -2344,11 +2168,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -2416,10 +2236,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
+            {'vaccineType': 'Tdap', 'cvx': '115'},
           ],
           'conditionalSkip': [
             {
@@ -2534,11 +2351,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -2606,10 +2419,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
+            {'vaccineType': 'Tdap', 'cvx': '115'},
           ],
           'conditionalSkip': [
             {
@@ -2724,11 +2534,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -2796,10 +2602,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
+            {'vaccineType': 'Tdap', 'cvx': '115'},
           ],
           'conditionalSkip': [
             {
@@ -2910,11 +2713,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -3091,11 +2890,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -3271,11 +3066,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -3430,11 +3221,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -3689,11 +3476,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -3858,11 +3641,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -4028,11 +3807,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -4174,11 +3949,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -4283,10 +4054,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
       'targetDisease': 'Pertussis',
       'vaccineGroup': 'DTaP/Tdap/Td',
       'seriesType': 'Risk',
-      'requiredGender': [
-        'Female',
-        'Unknown',
-      ],
+      'requiredGender': ['Female', 'Unknown'],
       'selectSeries': {
         'defaultSeries': 'No',
         'productPath': 'No',
@@ -4297,10 +4065,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Pregnant',
-            'code': '007',
-          },
+          'observationCode': {'text': 'Pregnant', 'code': '007'},
           'description': 'Administer to women who are pregnant.',
           'guidance':
               'Pregnant women should receive 1 dose of Tdap during each '
@@ -4314,10 +4079,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
           'interval': [
             {
               'fromPrevious': 'N',
-              'fromRelevantObs': {
-                'text': 'Onset of pregnancy',
-                'code': '170',
-              },
+              'fromRelevantObs': {'text': 'Onset of pregnancy', 'code': '170'},
               'absMinInt': '0 days',
               'minInt': '27 weeks',
               'earliestRecInt': '27 weeks',
@@ -4348,8 +4110,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/pertussis/hcp/vaccine-recommendations/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/pertussis/hcp/vaccine-recommendations/index.html',
     },
     {
       'worksheetName': 'Start at 12 months',
@@ -4360,8 +4121,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
       'includedIndication': 'n/a',
       'excludedIndication': 'n/a',
       'category': 'Routine',
-      'additionalMaterial':
-          'https://www.cdc.gov/pertussis/hcp/vaccine-recommendations/index.html',
+      'additionalMaterial': 'https://www.cdc.gov/pertussis/hcp/vaccine-recommendations/index.html',
     },
     {
       'worksheetName': 'Risk 1-dose',
@@ -4372,8 +4132,7 @@ final AntigenSupportingData pertussis = AntigenSupportingData.fromJson({
       'includedIndication': 'Any',
       'excludedIndication': 'n/a',
       'category': 'High-Risk',
-      'additionalMaterial':
-          'https://www.cdc.gov/pertussis/hcp/vaccine-recommendations/vaccinating-pregnant-patients.html',
+      'additionalMaterial': 'https://www.cdc.gov/pertussis/hcp/vaccine-recommendations/vaccinating-pregnant-patients.html',
     },
   ],
 });

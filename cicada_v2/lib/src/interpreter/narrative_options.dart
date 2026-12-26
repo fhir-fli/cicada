@@ -84,7 +84,7 @@ enum NarrativeRule {
 
 /// One narrative condition and how it is decided.
 class NarrativeOption {
-  const NarrativeOption(
+  const new(
     this.kind,
     this.map,
     this.identifier,

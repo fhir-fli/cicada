@@ -65,11 +65,10 @@ void main() {
 
   test('WHO mode schedules HepB from the WHO series, not the CDC ones', () {
     final used = [
-      for (final group
-          in evaluateForForecast(
-            parameters,
-            mode: ForecastMode.who,
-          ).agMap['HepB']!.groups.values)
+      for (final group in evaluateForForecast(
+        parameters,
+        mode: ForecastMode.who,
+      ).agMap['HepB']!.groups.values)
         for (final vaxSeries in group.series) vaxSeries.series,
     ];
     final who = whoAntigenSupportingDataMap['HepB']!.series!;

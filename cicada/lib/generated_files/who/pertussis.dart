@@ -36,16 +36,8 @@ final AntigenSupportingData whoPertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'DTaP',
-              'cvx': '20',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks'},
+            {'vaccineType': 'DTaP', 'cvx': '20', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'DTP-HepB-Hib',
               'cvx': '198',
@@ -85,16 +77,8 @@ final AntigenSupportingData whoPertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'DTaP',
-              'cvx': '20',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks'},
+            {'vaccineType': 'DTaP', 'cvx': '20', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'DTP-HepB-Hib',
               'cvx': '198',
@@ -134,16 +118,8 @@ final AntigenSupportingData whoPertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'DTaP',
-              'cvx': '20',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks'},
+            {'vaccineType': 'DTaP', 'cvx': '20', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'DTP-HepB-Hib',
               'cvx': '198',
@@ -190,21 +166,9 @@ final AntigenSupportingData whoPertussis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'DTaP',
-              'cvx': '20',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks'},
+            {'vaccineType': 'DTaP', 'cvx': '20', 'beginAge': '6 weeks'},
+            {'vaccineType': 'Tdap', 'cvx': '115', 'beginAge': '6 weeks'},
           ],
           'recurringDose': 'No',
         },

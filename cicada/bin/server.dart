@@ -14,14 +14,13 @@ void main(List<String> args) async {
     Platform.environment['PORT'] ?? results['port'] as String,
   );
 
-  final router =
-      Router()
-        ..post(r'/$immds-forecast', _handleForecast)
-        ..post(r'/$immds-forecast-who', _handleForecastWho)
-        ..post('/', _handleForecast)
-        ..post('/<anything|.*>', _handleForecast)
-        ..get('/metadata', _handleMetadata)
-        ..get('/', _handleRoot);
+  final router = Router()
+    ..post(r'/$immds-forecast', _handleForecast)
+    ..post(r'/$immds-forecast-who', _handleForecastWho)
+    ..post('/', _handleForecast)
+    ..post('/<anything|.*>', _handleForecast)
+    ..get('/metadata', _handleMetadata)
+    ..get('/', _handleRoot);
 
   final handler = const Pipeline()
       .addMiddleware(_logRequests())
@@ -87,10 +86,9 @@ Future<Response> _runForecast(Request request, ForecastMode mode) async {
       try {
         final xmlResponse = fhirJsonToXml(outputJson);
         stdout.writeln('  Response XML length: ${xmlResponse.length}');
-        final xmlContentType =
-            accept.contains('fhir')
-                ? 'application/fhir+xml'
-                : 'application/xml';
+        final xmlContentType = accept.contains('fhir')
+            ? 'application/fhir+xml'
+            : 'application/xml';
         return Response.ok(
           xmlResponse,
           headers: {'content-type': xmlContentType},
@@ -135,21 +133,16 @@ Response _handleMetadata(Request request) {
         'operation': [
           {
             'name': 'immds-forecast',
-            'definition':
-                'http://hl7.org/fhir/us/immds/OperationDefinition/immds-forecast',
+            'definition': 'http://hl7.org/fhir/us/immds/OperationDefinition/immds-forecast',
           },
           {
             'name': 'immds-forecast-who',
-            'definition':
-                'http://hl7.org/fhir/us/immds/OperationDefinition/immds-forecast',
+            'definition': 'http://hl7.org/fhir/us/immds/OperationDefinition/immds-forecast',
           },
         ],
       },
     ],
-    'software': {
-      'name': 'Cicada',
-      'version': '0.0.1',
-    },
+    'software': {'name': 'Cicada', 'version': '0.0.1'},
   };
   return Response.ok(
     jsonEncode(cs),

@@ -50,10 +50,7 @@ final AntigenSupportingData rotavirus = AntigenSupportingData.fromJson({
               'Do not vaccinate with Rotarix if the patient has an allergy '
               'to latex.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'Rotavirus, monovalent',
-              'cvx': '119',
-            },
+            {'vaccineType': 'Rotavirus, monovalent', 'cvx': '119'},
           ],
         },
       ],

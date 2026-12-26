@@ -30,8 +30,8 @@ AllergyIntolerance _allergy(
       {'system': system, 'code': code},
     ],
   },
-  if (type != null) 'type': type,
-  if (criticality != null) 'criticality': criticality,
+  'type': ?type,
+  'criticality': ?criticality,
   if (reactions.isNotEmpty || severity != null)
     'reaction': [
       {
@@ -43,7 +43,7 @@ AllergyIntolerance _allergy(
               ],
             },
         ],
-        if (severity != null) 'severity': severity,
+        'severity': ?severity,
       },
     ],
 });
@@ -344,13 +344,12 @@ void main() {
           ],
         });
 
-    Map<String, dynamic> neomycin({bool anaphylaxis = false}) =>
-        _allergy(
-          _rx,
-          '7299',
-          id: 'neo',
-          reactions: anaphylaxis ? [_anaphylaxis] : const <String>[],
-        ).toJson();
+    Map<String, dynamic> neomycin({bool anaphylaxis = false}) => _allergy(
+      _rx,
+      '7299',
+      id: 'neo',
+      reactions: anaphylaxis ? [_anaphylaxis] : const <String>[],
+    ).toJson();
 
     List<VaccineGroupForecast> mmr(ForecastResult r) =>
         r.vaccineGroupForecasts['MMR'] ?? const <VaccineGroupForecast>[];
@@ -380,8 +379,7 @@ void main() {
           'code': {
             'coding': [
               {
-                'system':
-                    'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes',
+                'system': 'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes',
                 'code': '107',
               },
             ],
@@ -601,13 +599,9 @@ void main() {
     test('two records with no id and one display give both reasons, in '
         'either order', () {
       Map<String, dynamic> noId(AllergyIntolerance a) {
-        final json =
-            a.toJson()
-              ..remove('id')
-              ..['code'] = {
-                ...(a.code!.toJson()),
-                'text': 'Neomycin',
-              };
+        final json = a.toJson()
+          ..remove('id')
+          ..['code'] = {...(a.code!.toJson()), 'text': 'Neomycin'};
         return {'name': 'allergy', 'resource': json};
       }
 

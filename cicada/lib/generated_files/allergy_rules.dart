@@ -9803,7 +9803,4 @@ const Set<String> otherAminoglycosideCodes = <String>{
 };
 
 /// The observations otherAminoglycosideCodes reaches.
-const Set<String> otherAminoglycosideObservations = <String>{
-  '106',
-  '107',
-};
+const Set<String> otherAminoglycosideObservations = <String>{'106', '107'};

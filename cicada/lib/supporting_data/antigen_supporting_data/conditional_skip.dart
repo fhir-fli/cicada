@@ -1,23 +1,17 @@
 import 'package:cicada/cicada.dart';
 
 class ConditionalSkip {
-  ConditionalSkip({
-    this.context,
-    this.setLogic,
-    this.set_,
-  });
+  new({this.context, this.setLogic, this.set_});
 
-  factory ConditionalSkip.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return ConditionalSkip(
-      context:
-          json['context'] == null
-              ? null
-              : SkipContext.fromJson(json['context'] as String),
+      context: json['context'] == null
+          ? null
+          : SkipContext.fromJson(json['context'] as String),
       setLogic: json['setLogic'] as String?,
-      set_:
-          (json['set'] as List<dynamic>?)
-              ?.map((e) => VaxSet.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      set_: (json['set'] as List<dynamic>?)
+          ?.map((e) => VaxSet.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 

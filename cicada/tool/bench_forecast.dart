@@ -35,16 +35,17 @@ void main(List<String> args) {
     );
     exit(2);
   }
-  final lines =
-      File(
-        args[0],
-      ).readAsLinesSync().where((l) => l.trim().isNotEmpty).toList();
+  final lines = File(args[0])
+      .readAsLinesSync()
+      .where((l) => l.trim().isNotEmpty)
+      .toList();
   final rounds = args.length > 2 ? int.parse(args[2]) : 3;
-  final out = File(args[1]).openSync(mode: FileMode.write)..writeStringSync(
-    'round\tcase\tdoses\tdecode_us\tfromJson_us\tpatient_us\tantigens_us\t'
-    'evaluate_us\tforecast_us\twhole_us\tresponse_us\ttoJson_us\t'
-    'slowest_antigen\tslowest_antigen_us\n',
-  );
+  final out = File(args[1]).openSync(mode: FileMode.write)
+    ..writeStringSync(
+      'round\tcase\tdoses\tdecode_us\tfromJson_us\tpatient_us\tantigens_us\t'
+      'evaluate_us\tforecast_us\twhole_us\tresponse_us\ttoJson_us\t'
+      'slowest_antigen\tslowest_antigen_us\n',
+    );
 
   for (var round = 1; round <= rounds; round++) {
     final roundWatch = Stopwatch()..start();

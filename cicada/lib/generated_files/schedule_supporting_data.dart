@@ -4,296 +4,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
   'liveVirusConflicts': {
     'liveVirusConflict': [
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -303,10 +168,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -318,10 +180,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -331,296 +190,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -630,10 +354,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -645,10 +366,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles-Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Measles-Rubella', 'cvx': '04'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -658,296 +376,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -957,10 +540,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -972,10 +552,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Measles', 'cvx': '05'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -985,296 +562,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -1284,10 +726,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -1299,10 +738,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Rubella', 'cvx': '06'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -1312,296 +748,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -1611,10 +912,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -1626,10 +924,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Mumps', 'cvx': '07'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -1639,296 +934,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '26 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -1938,10 +1098,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -1953,10 +1110,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -1966,296 +1120,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -2265,10 +1284,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -2280,10 +1296,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Varicella', 'cvx': '21'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -2293,296 +1306,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -2592,10 +1470,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -2607,10 +1482,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -2620,296 +1492,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -2919,10 +1656,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -2934,10 +1668,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -2947,296 +1678,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -3246,10 +1842,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -3261,10 +1854,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -3274,296 +1864,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -3573,10 +2028,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -3588,10 +2040,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -3601,296 +2050,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -3900,10 +2214,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -3915,10 +2226,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -3932,10 +2240,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -3945,10 +2250,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -3958,10 +2260,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -3971,10 +2270,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -3984,10 +2280,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -3997,10 +2290,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
@@ -4010,10 +2300,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -4023,10 +2310,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -4036,10 +2320,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -4049,10 +2330,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -4062,10 +2340,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
@@ -4075,10 +2350,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -4088,10 +2360,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
@@ -4101,10 +2370,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -4114,10 +2380,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -4127,10 +2390,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -4140,10 +2400,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -4153,10 +2410,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -4166,10 +2420,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -4179,10 +2430,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -4192,10 +2440,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -4205,10 +2450,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Vaccinia - smallpox diluted',
           'cvx': '105',
         },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -4227,10 +2469,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -4255,296 +2494,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -4554,10 +2658,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -4569,10 +2670,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -4582,296 +2680,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -4881,10 +2844,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -4896,10 +2856,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -4909,296 +2866,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -5208,10 +3030,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -5223,10 +3042,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -5236,296 +3052,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -5535,10 +3216,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -5550,10 +3228,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -5563,296 +3238,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -5862,10 +3402,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -5877,10 +3414,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -5890,296 +3424,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -6189,10 +3588,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -6204,10 +3600,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -6217,296 +3610,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -6516,10 +3774,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -6531,10 +3786,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -6544,296 +3796,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -6843,10 +3960,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -6858,10 +3972,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -6871,296 +3982,161 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'current': {
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
@@ -7170,10 +4146,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'current': {
           'vaccineType':
               'Influenza, live, trivalent, intranasal, self/caregiver '
@@ -7185,10 +4158,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'conflictEndInterval': '28 days',
       },
       {
-        'previous': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'previous': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'current': {
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
@@ -7202,10 +4172,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7215,10 +4182,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7228,10 +4192,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7241,10 +4202,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7254,10 +4212,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7267,10 +4222,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
@@ -7280,10 +4232,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7293,10 +4242,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7306,10 +4252,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7319,10 +4262,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7332,10 +4272,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7345,10 +4282,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7358,10 +4292,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7371,10 +4302,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7384,10 +4312,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7397,10 +4322,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7410,10 +4332,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7423,10 +4342,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7436,10 +4352,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7449,10 +4362,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7462,10 +4372,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7475,10 +4382,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
           'cvx': '317',
         },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7531,10 +4435,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7546,10 +4447,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7561,10 +4459,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7576,10 +4471,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7591,10 +4483,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7606,10 +4495,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
@@ -7621,10 +4507,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7636,10 +4519,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7651,10 +4531,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7666,10 +4543,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7681,10 +4555,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7696,10 +4567,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7711,10 +4579,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7726,10 +4591,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
@@ -7741,10 +4603,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7756,10 +4615,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7771,10 +4627,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
@@ -7786,10 +4639,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
@@ -7801,10 +4651,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7816,10 +4663,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7831,10 +4675,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7846,10 +4687,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'admin, PF',
           'cvx': '333',
         },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7906,10 +4744,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'MMR',
-          'cvx': '03',
-        },
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7919,10 +4754,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Measles- Rubella',
-          'cvx': '04',
-        },
+        'current': {'vaccineType': 'Measles- Rubella', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7932,10 +4764,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Measles',
-          'cvx': '05',
-        },
+        'current': {'vaccineType': 'Measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7945,10 +4774,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Rubella',
-          'cvx': '06',
-        },
+        'current': {'vaccineType': 'Rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7958,10 +4784,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Mumps',
-          'cvx': '07',
-        },
+        'current': {'vaccineType': 'Mumps', 'cvx': '07'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7971,10 +4794,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'BCG',
-          'cvx': '19',
-        },
+        'current': {'vaccineType': 'BCG', 'cvx': '19'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '30 days',
         'conflictEndInterval': '30 days',
@@ -7984,10 +4804,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Varicella',
-          'cvx': '21',
-        },
+        'current': {'vaccineType': 'Varicella', 'cvx': '21'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -7997,10 +4814,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Yellow Fever',
-          'cvx': '37',
-        },
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -8010,10 +4824,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Rubella-Mumps',
-          'cvx': '38',
-        },
+        'current': {'vaccineType': 'Rubella-Mumps', 'cvx': '38'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -8023,10 +4834,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Dengue Fever',
-          'cvx': '56',
-        },
+        'current': {'vaccineType': 'Dengue Fever', 'cvx': '56'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -8036,10 +4844,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox',
-          'cvx': '75',
-        },
+        'current': {'vaccineType': 'Vaccinia - smallpox', 'cvx': '75'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -8049,10 +4854,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'MMRV',
-          'cvx': '94',
-        },
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -8062,10 +4864,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Vaccinia - smallpox diluted',
-          'cvx': '105',
-        },
+        'current': {'vaccineType': 'Vaccinia - smallpox diluted', 'cvx': '105'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -8075,10 +4874,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Influenza LAIV',
-          'cvx': '111',
-        },
+        'current': {'vaccineType': 'Influenza LAIV', 'cvx': '111'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -8088,10 +4884,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Zoster live',
-          'cvx': '121',
-        },
+        'current': {'vaccineType': 'Zoster live', 'cvx': '121'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -8101,10 +4894,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'H1N1 LAIV',
-          'cvx': '125',
-        },
+        'current': {'vaccineType': 'H1N1 LAIV', 'cvx': '125'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -8114,10 +4904,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Influenza LAIV4',
-          'cvx': '149',
-        },
+        'current': {'vaccineType': 'Influenza LAIV4', 'cvx': '149'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -8127,10 +4914,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Influenza LAIV Unspecified',
-          'cvx': '151',
-        },
+        'current': {'vaccineType': 'Influenza LAIV Unspecified', 'cvx': '151'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -8140,10 +4924,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Hep A, live attenuated',
-          'cvx': '169',
-        },
+        'current': {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -8153,10 +4934,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Yellow Fever vaccine - alt',
-          'cvx': '183',
-        },
+        'current': {'vaccineType': 'Yellow Fever vaccine - alt', 'cvx': '183'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -8166,10 +4944,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Yellow Fever, unspecified',
-          'cvx': '184',
-        },
+        'current': {'vaccineType': 'Yellow Fever, unspecified', 'cvx': '184'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -8179,10 +4954,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
           'vaccineType': 'COVID-19 LAV Non-US Vaccine  - COVIVAC',
           'cvx': '503',
         },
-        'current': {
-          'vaccineType': 'Ebola Zaire Vaccine, Live',
-          'cvx': '204',
-        },
+        'current': {'vaccineType': 'Ebola Zaire Vaccine, Live', 'cvx': '204'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '28 days',
         'conflictEndInterval': '28 days',
@@ -8232,249 +5004,139 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
   },
   'vaccineGroups': {
     'vaccineGroup': [
-      {
-        'name': 'Chikungunya',
-      },
-      {
-        'name': 'Cholera',
-      },
-      {
-        'name': 'COVID-19',
-      },
-      {
-        'name': 'Dengue',
-      },
-      {
-        'name': 'DTaP/Tdap/Td',
-        'administerFullVaccineGroup': 'No',
-      },
-      {
-        'name': 'Ebola',
-      },
-      {
-        'name': 'HepA',
-      },
-      {
-        'name': 'HepB',
-      },
-      {
-        'name': 'Hib',
-      },
-      {
-        'name': 'HPV',
-      },
-      {
-        'name': 'Influenza',
-      },
-      {
-        'name': 'Japanese Encephalitis',
-      },
-      {
-        'name': 'Meningococcal',
-      },
-      {
-        'name': 'Meningococcal B',
-      },
-      {
-        'name': 'MMR',
-        'administerFullVaccineGroup': 'Yes',
-      },
-      {
-        'name': 'Orthopoxvirus',
-      },
-      {
-        'name': 'Pneumococcal',
-      },
-      {
-        'name': 'Polio',
-      },
-      {
-        'name': 'Rabies',
-      },
-      {
-        'name': 'Rotavirus',
-      },
-      {
-        'name': 'RSV',
-      },
-      {
-        'name': 'TBE',
-      },
-      {
-        'name': 'Typhoid',
-      },
-      {
-        'name': 'Varicella',
-      },
-      {
-        'name': 'Yellow Fever',
-      },
-      {
-        'name': 'Zoster',
-      },
+      {'name': 'Chikungunya'},
+      {'name': 'Cholera'},
+      {'name': 'COVID-19'},
+      {'name': 'Dengue'},
+      {'name': 'DTaP/Tdap/Td', 'administerFullVaccineGroup': 'No'},
+      {'name': 'Ebola'},
+      {'name': 'HepA'},
+      {'name': 'HepB'},
+      {'name': 'Hib'},
+      {'name': 'HPV'},
+      {'name': 'Influenza'},
+      {'name': 'Japanese Encephalitis'},
+      {'name': 'Meningococcal'},
+      {'name': 'Meningococcal B'},
+      {'name': 'MMR', 'administerFullVaccineGroup': 'Yes'},
+      {'name': 'Orthopoxvirus'},
+      {'name': 'Pneumococcal'},
+      {'name': 'Polio'},
+      {'name': 'Rabies'},
+      {'name': 'Rotavirus'},
+      {'name': 'RSV'},
+      {'name': 'TBE'},
+      {'name': 'Typhoid'},
+      {'name': 'Varicella'},
+      {'name': 'Yellow Fever'},
+      {'name': 'Zoster'},
     ],
   },
   'vaccineGroupToAntigenMap': {
     'vaccineGroupMap': [
       {
         'name': 'Chikungunya',
-        'antigen': [
-          'Chikungunya',
-        ],
+        'antigen': ['Chikungunya'],
       },
       {
         'name': 'Cholera',
-        'antigen': [
-          'Cholera',
-        ],
+        'antigen': ['Cholera'],
       },
       {
         'name': 'COVID-19',
-        'antigen': [
-          'COVID-19',
-        ],
+        'antigen': ['COVID-19'],
       },
       {
         'name': 'Dengue',
-        'antigen': [
-          'Dengue',
-        ],
+        'antigen': ['Dengue'],
       },
       {
         'name': 'DTaP/Tdap/Td',
-        'antigen': [
-          'Diphtheria',
-          'Pertussis',
-          'Tetanus',
-        ],
+        'antigen': ['Diphtheria', 'Pertussis', 'Tetanus'],
       },
       {
         'name': 'Ebola',
-        'antigen': [
-          'Ebola',
-        ],
+        'antigen': ['Ebola'],
       },
       {
         'name': 'HepA',
-        'antigen': [
-          'HepA',
-        ],
+        'antigen': ['HepA'],
       },
       {
         'name': 'HepB',
-        'antigen': [
-          'HepB',
-        ],
+        'antigen': ['HepB'],
       },
       {
         'name': 'Hib',
-        'antigen': [
-          'Hib',
-        ],
+        'antigen': ['Hib'],
       },
       {
         'name': 'HPV',
-        'antigen': [
-          'HPV',
-        ],
+        'antigen': ['HPV'],
       },
       {
         'name': 'Influenza',
-        'antigen': [
-          'Influenza',
-        ],
+        'antigen': ['Influenza'],
       },
       {
         'name': 'Japanese Encephalitis',
-        'antigen': [
-          'Japanese Encephalitis',
-        ],
+        'antigen': ['Japanese Encephalitis'],
       },
       {
         'name': 'Meningococcal',
-        'antigen': [
-          'Meningococcal',
-        ],
+        'antigen': ['Meningococcal'],
       },
       {
         'name': 'Meningococcal B',
-        'antigen': [
-          'Meningococcal B',
-        ],
+        'antigen': ['Meningococcal B'],
       },
       {
         'name': 'MMR',
-        'antigen': [
-          'Measles',
-          'Mumps',
-          'Rubella',
-        ],
+        'antigen': ['Measles', 'Mumps', 'Rubella'],
       },
       {
         'name': 'Orthopoxvirus',
-        'antigen': [
-          'Orthopoxvirus',
-        ],
+        'antigen': ['Orthopoxvirus'],
       },
       {
         'name': 'Pneumococcal',
-        'antigen': [
-          'Pneumococcal',
-        ],
+        'antigen': ['Pneumococcal'],
       },
       {
         'name': 'Polio',
-        'antigen': [
-          'Polio',
-        ],
+        'antigen': ['Polio'],
       },
       {
         'name': 'Rabies',
-        'antigen': [
-          'Rabies',
-        ],
+        'antigen': ['Rabies'],
       },
       {
         'name': 'Rotavirus',
-        'antigen': [
-          'Rotavirus',
-        ],
+        'antigen': ['Rotavirus'],
       },
       {
         'name': 'RSV',
-        'antigen': [
-          'RSV',
-        ],
+        'antigen': ['RSV'],
       },
       {
         'name': 'TBE',
-        'antigen': [
-          'TBE',
-        ],
+        'antigen': ['TBE'],
       },
       {
         'name': 'Typhoid',
-        'antigen': [
-          'Typhoid',
-        ],
+        'antigen': ['Typhoid'],
       },
       {
         'name': 'Varicella',
-        'antigen': [
-          'Varicella',
-        ],
+        'antigen': ['Varicella'],
       },
       {
         'name': 'Yellow Fever',
-        'antigen': [
-          'Yellow Fever',
-        ],
+        'antigen': ['Yellow Fever'],
       },
       {
         'name': 'Zoster',
-        'antigen': [
-          'Zoster',
-        ],
+        'antigen': ['Zoster'],
       },
     ],
   },
@@ -8484,795 +5146,565 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'cvx': '01',
         'shortDescription': 'DTP',
         'association': [
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Pertussis',
-          },
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
         ],
       },
       {
         'cvx': '02',
         'shortDescription': 'OPV',
         'association': [
-          {
-            'antigen': 'Polio',
-          },
+          {'antigen': 'Polio'},
         ],
       },
       {
         'cvx': '03',
         'shortDescription': 'MMR',
         'association': [
-          {
-            'antigen': 'Measles',
-          },
-          {
-            'antigen': 'Mumps',
-          },
-          {
-            'antigen': 'Rubella',
-          },
+          {'antigen': 'Measles'},
+          {'antigen': 'Mumps'},
+          {'antigen': 'Rubella'},
         ],
       },
       {
         'cvx': '04',
         'shortDescription': 'M/R',
         'association': [
-          {
-            'antigen': 'Measles',
-          },
-          {
-            'antigen': 'Rubella',
-          },
+          {'antigen': 'Measles'},
+          {'antigen': 'Rubella'},
         ],
       },
       {
         'cvx': '05',
         'shortDescription': 'measles',
         'association': [
-          {
-            'antigen': 'Measles',
-          },
+          {'antigen': 'Measles'},
         ],
       },
       {
         'cvx': '06',
         'shortDescription': 'rubella',
         'association': [
-          {
-            'antigen': 'Rubella',
-          },
+          {'antigen': 'Rubella'},
         ],
       },
       {
         'cvx': '07',
         'shortDescription': 'mumps',
         'association': [
-          {
-            'antigen': 'Mumps',
-          },
+          {'antigen': 'Mumps'},
         ],
       },
       {
         'cvx': '08',
         'shortDescription': 'Hep B, adolescent or pediatric',
         'association': [
-          {
-            'antigen': 'HepB',
-          },
+          {'antigen': 'HepB'},
         ],
       },
       {
         'cvx': '09',
         'shortDescription': 'Td (adult), adsorbed',
         'association': [
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Diphtheria',
-          },
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Diphtheria'},
         ],
       },
       {
         'cvx': '10',
         'shortDescription': 'IPV',
         'association': [
-          {
-            'antigen': 'Polio',
-          },
+          {'antigen': 'Polio'},
         ],
       },
       {
         'cvx': '11',
         'shortDescription': 'pertussis',
         'association': [
-          {
-            'antigen': 'Pertussis',
-          },
+          {'antigen': 'Pertussis'},
         ],
       },
       {
         'cvx': '15',
         'shortDescription': 'influenza, split (incl. purified surface antigen)',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '16',
         'shortDescription': 'influenza, whole',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '17',
         'shortDescription': 'Hib, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Hib',
-          },
+          {'antigen': 'Hib'},
         ],
       },
       {
         'cvx': '18',
         'shortDescription': 'Rabies, intramuscular injection',
         'association': [
-          {
-            'antigen': 'Rabies',
-          },
+          {'antigen': 'Rabies'},
         ],
       },
       {
         'cvx': '20',
         'shortDescription': 'DTaP',
         'association': [
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Pertussis',
-          },
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
         ],
       },
       {
         'cvx': '21',
         'shortDescription': 'varicella',
         'association': [
-          {
-            'antigen': 'Varicella',
-          },
+          {'antigen': 'Varicella'},
         ],
       },
       {
         'cvx': '22',
         'shortDescription': 'DTP-Hib',
         'association': [
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Pertussis',
-          },
-          {
-            'antigen': 'Hib',
-          },
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'Hib'},
         ],
       },
       {
         'cvx': '25',
         'shortDescription': 'Typhoid oral, live, attenuated',
         'association': [
-          {
-            'antigen': 'Typhoid',
-          },
+          {'antigen': 'Typhoid'},
         ],
       },
       {
         'cvx': '26',
         'shortDescription': 'cholera, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Cholera',
-          },
+          {'antigen': 'Cholera'},
         ],
       },
       {
         'cvx': '28',
         'shortDescription': 'DT (pediatric)',
         'association': [
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Tetanus',
-          },
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
         ],
       },
       {
         'cvx': '31',
         'shortDescription': 'Hep A, pediatric, unspecified formulation',
         'association': [
-          {
-            'antigen': 'HepA',
-          },
+          {'antigen': 'HepA'},
         ],
       },
       {
         'cvx': '32',
         'shortDescription': 'meningococcal MPSV4',
         'association': [
-          {
-            'antigen': 'Meningococcal',
-          },
+          {'antigen': 'Meningococcal'},
         ],
       },
       {
         'cvx': '33',
         'shortDescription': 'pneumococcal polysaccharide PPV23',
         'association': [
-          {
-            'antigen': 'Pneumococcal',
-          },
+          {'antigen': 'Pneumococcal'},
         ],
       },
       {
         'cvx': '35',
         'shortDescription': 'tetanus toxoid, adsorbed',
         'association': [
-          {
-            'antigen': 'Tetanus',
-          },
+          {'antigen': 'Tetanus'},
         ],
       },
       {
         'cvx': '37',
         'shortDescription': 'Yellow Fever',
         'association': [
-          {
-            'antigen': 'Yellow Fever',
-          },
+          {'antigen': 'Yellow Fever'},
         ],
       },
       {
         'cvx': '38',
         'shortDescription': 'rubella/mumps',
         'association': [
-          {
-            'antigen': 'Rubella',
-          },
-          {
-            'antigen': 'Mumps',
-          },
+          {'antigen': 'Rubella'},
+          {'antigen': 'Mumps'},
         ],
       },
       {
         'cvx': '39',
         'shortDescription': 'Japanese encephalitis SC',
         'association': [
-          {
-            'antigen': 'Japanese Encephalitis',
-          },
+          {'antigen': 'Japanese Encephalitis'},
         ],
       },
       {
         'cvx': '40',
         'shortDescription': 'rabies, intradermal injection',
         'association': [
-          {
-            'antigen': 'Rabies',
-          },
+          {'antigen': 'Rabies'},
         ],
       },
       {
         'cvx': '41',
         'shortDescription': 'typhoid, parenteral',
         'association': [
-          {
-            'antigen': 'Typhoid',
-          },
+          {'antigen': 'Typhoid'},
         ],
       },
       {
         'cvx': '42',
         'shortDescription': 'Hep B, adolescent/high risk infant',
         'association': [
-          {
-            'antigen': 'HepB',
-          },
+          {'antigen': 'HepB'},
         ],
       },
       {
         'cvx': '43',
         'shortDescription': 'Hep B, adult',
         'association': [
-          {
-            'antigen': 'HepB',
-          },
+          {'antigen': 'HepB'},
         ],
       },
       {
         'cvx': '44',
         'shortDescription': 'Hep B, dialysis',
         'association': [
-          {
-            'antigen': 'HepB',
-          },
+          {'antigen': 'HepB'},
         ],
       },
       {
         'cvx': '45',
         'shortDescription': 'Hep B, unspecified formulation',
         'association': [
-          {
-            'antigen': 'HepB',
-          },
+          {'antigen': 'HepB'},
         ],
       },
       {
         'cvx': '46',
         'shortDescription': 'Hib (PRP-D)',
         'association': [
-          {
-            'antigen': 'Hib',
-          },
+          {'antigen': 'Hib'},
         ],
       },
       {
         'cvx': '47',
         'shortDescription': 'Hib (HbOC)',
         'association': [
-          {
-            'antigen': 'Hib',
-          },
+          {'antigen': 'Hib'},
         ],
       },
       {
         'cvx': '48',
         'shortDescription': 'Hib (PRP-T)',
         'association': [
-          {
-            'antigen': 'Hib',
-          },
+          {'antigen': 'Hib'},
         ],
       },
       {
         'cvx': '49',
         'shortDescription': 'Hib (PRP-OMP)',
         'association': [
-          {
-            'antigen': 'Hib',
-          },
+          {'antigen': 'Hib'},
         ],
       },
       {
         'cvx': '50',
         'shortDescription': 'DTaP-Hib',
         'association': [
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Pertussis',
-          },
-          {
-            'antigen': 'Hib',
-          },
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'Hib'},
         ],
       },
       {
         'cvx': '51',
         'shortDescription': 'Hib-Hep B',
         'association': [
-          {
-            'antigen': 'Hib',
-          },
-          {
-            'antigen': 'HepB',
-          },
+          {'antigen': 'Hib'},
+          {'antigen': 'HepB'},
         ],
       },
       {
         'cvx': '52',
         'shortDescription': 'Hep A, adult',
         'association': [
-          {
-            'antigen': 'HepA',
-          },
+          {'antigen': 'HepA'},
         ],
       },
       {
         'cvx': '53',
         'shortDescription': 'typhoid, parenteral, AKD (U.S. military)',
         'association': [
-          {
-            'antigen': 'Typhoid',
-          },
+          {'antigen': 'Typhoid'},
         ],
       },
       {
         'cvx': '56',
         'shortDescription': 'Dengue Fever',
         'association': [
-          {
-            'antigen': 'Dengue',
-          },
+          {'antigen': 'Dengue'},
         ],
       },
       {
         'cvx': '62',
         'shortDescription': 'HPV, quadrivalent',
         'association': [
-          {
-            'antigen': 'HPV',
-          },
+          {'antigen': 'HPV'},
         ],
       },
       {
         'cvx': '74',
         'shortDescription': 'rotavirus, tetravalent',
         'association': [
-          {
-            'antigen': 'Rotavirus',
-          },
+          {'antigen': 'Rotavirus'},
         ],
       },
       {
         'cvx': '75',
         'shortDescription': 'vaccinia - smallpox',
         'association': [
-          {
-            'antigen': 'Orthopoxvirus',
-          },
+          {'antigen': 'Orthopoxvirus'},
         ],
       },
       {
         'cvx': '77',
         'shortDescription': 'Tick-borne encephalitis vaccine (non-US)',
         'association': [
-          {
-            'antigen': 'TBE',
-          },
+          {'antigen': 'TBE'},
         ],
       },
       {
         'cvx': '83',
         'shortDescription': 'Hep A, ped/adol, 2 dose',
         'association': [
-          {
-            'antigen': 'HepA',
-          },
+          {'antigen': 'HepA'},
         ],
       },
       {
         'cvx': '84',
         'shortDescription': 'Hep A, ped/adol, 3 dose',
         'association': [
-          {
-            'antigen': 'HepA',
-          },
+          {'antigen': 'HepA'},
         ],
       },
       {
         'cvx': '85',
         'shortDescription': 'Hep A, unspecified formulation',
         'association': [
-          {
-            'antigen': 'HepA',
-          },
+          {'antigen': 'HepA'},
         ],
       },
       {
         'cvx': '88',
         'shortDescription': 'influenza, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '89',
         'shortDescription': 'polio, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Polio',
-          },
+          {'antigen': 'Polio'},
         ],
       },
       {
         'cvx': '90',
         'shortDescription': 'Rabies, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Rabies',
-          },
+          {'antigen': 'Rabies'},
         ],
       },
       {
         'cvx': '91',
         'shortDescription': 'typhoid, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Typhoid',
-          },
+          {'antigen': 'Typhoid'},
         ],
       },
       {
         'cvx': '94',
         'shortDescription': 'MMRV',
         'association': [
-          {
-            'antigen': 'Measles',
-          },
-          {
-            'antigen': 'Mumps',
-          },
-          {
-            'antigen': 'Rubella',
-          },
-          {
-            'antigen': 'Varicella',
-          },
+          {'antigen': 'Measles'},
+          {'antigen': 'Mumps'},
+          {'antigen': 'Rubella'},
+          {'antigen': 'Varicella'},
         ],
       },
       {
         'cvx': '100',
         'shortDescription': 'pneumococcal conjugate PCV 7',
         'association': [
-          {
-            'antigen': 'Pneumococcal',
-          },
+          {'antigen': 'Pneumococcal'},
         ],
       },
       {
         'cvx': '101',
         'shortDescription': 'Typhoid capsular polysaccharide',
         'association': [
-          {
-            'antigen': 'Typhoid',
-          },
+          {'antigen': 'Typhoid'},
         ],
       },
       {
         'cvx': '102',
         'shortDescription': 'DTP-Hib-Hep B',
         'association': [
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Pertussis',
-          },
-          {
-            'antigen': 'Hib',
-          },
-          {
-            'antigen': 'HepB',
-          },
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'Hib'},
+          {'antigen': 'HepB'},
         ],
       },
       {
         'cvx': '103',
         'shortDescription': 'meningococcal C conjugate',
         'association': [
-          {
-            'antigen': 'Meningococcal',
-          },
+          {'antigen': 'Meningococcal'},
         ],
       },
       {
         'cvx': '104',
         'shortDescription': 'Hep A-Hep B',
         'association': [
-          {
-            'antigen': 'HepA',
-          },
-          {
-            'antigen': 'HepB',
-          },
+          {'antigen': 'HepA'},
+          {'antigen': 'HepB'},
         ],
       },
       {
         'cvx': '105',
         'shortDescription': 'vaccinia - smallpox diluted',
         'association': [
-          {
-            'antigen': 'Orthopoxvirus',
-          },
+          {'antigen': 'Orthopoxvirus'},
         ],
       },
       {
         'cvx': '106',
         'shortDescription': 'DTaP, 5 pertussis antigens',
         'association': [
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Pertussis',
-          },
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
         ],
       },
       {
         'cvx': '107',
         'shortDescription': 'DTaP, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Pertussis',
-          },
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
         ],
       },
       {
         'cvx': '108',
         'shortDescription': 'meningococcal, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Meningococcal',
-          },
+          {'antigen': 'Meningococcal'},
         ],
       },
       {
         'cvx': '109',
         'shortDescription': 'pneumococcal, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Pneumococcal',
-          },
+          {'antigen': 'Pneumococcal'},
         ],
       },
       {
         'cvx': '110',
         'shortDescription': 'DTaP-Hep B-IPV',
         'association': [
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Pertussis',
-          },
-          {
-            'antigen': 'HepB',
-          },
-          {
-            'antigen': 'Polio',
-          },
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'HepB'},
+          {'antigen': 'Polio'},
         ],
       },
       {
         'cvx': '111',
         'shortDescription': 'influenza, live, trivalent, intranasal',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '112',
         'shortDescription': 'tetanus toxoid, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Tetanus',
-          },
+          {'antigen': 'Tetanus'},
         ],
       },
       {
         'cvx': '113',
         'shortDescription': 'Td (adult) preservative free',
         'association': [
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Diphtheria',
-          },
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Diphtheria'},
         ],
       },
       {
         'cvx': '114',
         'shortDescription': 'meningococcal MCV4P',
         'association': [
-          {
-            'antigen': 'Meningococcal',
-          },
+          {'antigen': 'Meningococcal'},
         ],
       },
       {
         'cvx': '115',
         'shortDescription': 'Tdap',
         'association': [
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Pertussis',
-          },
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Pertussis'},
         ],
       },
       {
         'cvx': '116',
         'shortDescription': 'rotavirus, pentavalent',
         'association': [
-          {
-            'antigen': 'Rotavirus',
-          },
+          {'antigen': 'Rotavirus'},
         ],
       },
       {
         'cvx': '118',
         'shortDescription': 'HPV, bivalent',
         'association': [
-          {
-            'antigen': 'HPV',
-          },
+          {'antigen': 'HPV'},
         ],
       },
       {
         'cvx': '119',
         'shortDescription': 'rotavirus, monovalent',
         'association': [
-          {
-            'antigen': 'Rotavirus',
-          },
+          {'antigen': 'Rotavirus'},
         ],
       },
       {
         'cvx': '120',
         'shortDescription': 'DTaP-Hib-IPV',
         'association': [
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Pertussis',
-          },
-          {
-            'antigen': 'Hib',
-          },
-          {
-            'antigen': 'Polio',
-          },
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'Hib'},
+          {'antigen': 'Polio'},
         ],
       },
       {
@@ -9284,166 +5716,115 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'associationBeginAge': '0 days',
             'associationEndAge': '50 years',
           },
-          {
-            'antigen': 'Zoster',
-            'associationBeginAge': '50 years',
-          },
+          {'antigen': 'Zoster', 'associationBeginAge': '50 years'},
         ],
       },
       {
         'cvx': '122',
         'shortDescription': 'rotavirus, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Rotavirus',
-          },
+          {'antigen': 'Rotavirus'},
         ],
       },
       {
         'cvx': '129',
         'shortDescription': 'Japanese Encephalitis, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Japanese Encephalitis',
-          },
+          {'antigen': 'Japanese Encephalitis'},
         ],
       },
       {
         'cvx': '130',
         'shortDescription': 'DTaP-IPV',
         'association': [
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Pertussis',
-          },
-          {
-            'antigen': 'Polio',
-          },
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'Polio'},
         ],
       },
       {
         'cvx': '132',
         'shortDescription': 'DTaP-IPV-HIB-HEP B, historical',
         'association': [
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Pertussis',
-          },
-          {
-            'antigen': 'Polio',
-          },
-          {
-            'antigen': 'Hib',
-          },
-          {
-            'antigen': 'HepB',
-          },
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'Polio'},
+          {'antigen': 'Hib'},
+          {'antigen': 'HepB'},
         ],
       },
       {
         'cvx': '133',
         'shortDescription': 'Pneumococcal conjugate PCV 13',
         'association': [
-          {
-            'antigen': 'Pneumococcal',
-          },
+          {'antigen': 'Pneumococcal'},
         ],
       },
       {
         'cvx': '134',
         'shortDescription': 'Japanese Encephalitis, VC',
         'association': [
-          {
-            'antigen': 'Japanese Encephalitis',
-          },
+          {'antigen': 'Japanese Encephalitis'},
         ],
       },
       {
         'cvx': '135',
         'shortDescription': 'Influenza, high dose, trivalent, PF',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '136',
         'shortDescription': 'Meningococcal MCV4O',
         'association': [
-          {
-            'antigen': 'Meningococcal',
-          },
+          {'antigen': 'Meningococcal'},
         ],
       },
       {
         'cvx': '137',
         'shortDescription': 'HPV, unspecified formulation',
         'association': [
-          {
-            'antigen': 'HPV',
-          },
+          {'antigen': 'HPV'},
         ],
       },
       {
         'cvx': '138',
         'shortDescription': 'Td (adult)',
         'association': [
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Diphtheria',
-          },
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Diphtheria'},
         ],
       },
       {
         'cvx': '139',
         'shortDescription': 'Td(adult) unspecified formulation',
         'association': [
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Diphtheria',
-          },
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Diphtheria'},
         ],
       },
       {
         'cvx': '140',
         'shortDescription': 'Influenza, split virus, trivalent, PF',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '141',
         'shortDescription': 'Influenza, split virus, trivalent, preservative',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '142',
         'shortDescription': 'tetanus toxoid, not adsorbed',
         'association': [
-          {
-            'antigen': 'Tetanus',
-          },
+          {'antigen': 'Tetanus'},
         ],
       },
       {
@@ -9451,108 +5832,76 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'influenza, seasonal, intradermal, preservative free',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '146',
         'shortDescription': 'DTaP, IPV, Hib, HepB',
         'association': [
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Pertussis',
-          },
-          {
-            'antigen': 'Polio',
-          },
-          {
-            'antigen': 'Hib',
-          },
-          {
-            'antigen': 'HepB',
-          },
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'Polio'},
+          {'antigen': 'Hib'},
+          {'antigen': 'HepB'},
         ],
       },
       {
         'cvx': '147',
         'shortDescription': 'meningococcal MCV4, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Meningococcal',
-          },
+          {'antigen': 'Meningococcal'},
         ],
       },
       {
         'cvx': '148',
         'shortDescription': 'Meningococcal C/Y-HIB PRP',
         'association': [
-          {
-            'antigen': 'Meningococcal',
-          },
-          {
-            'antigen': 'Hib',
-          },
+          {'antigen': 'Meningococcal'},
+          {'antigen': 'Hib'},
         ],
       },
       {
         'cvx': '149',
         'shortDescription': 'Influenza, live, quadrivalent, intranasal',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '150',
         'shortDescription': 'Influenza, split virus, quadrivalent, PF',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '151',
         'shortDescription': 'influenza, nasal, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '152',
         'shortDescription': 'Pneumococcal Conjugate, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Pneumococcal',
-          },
+          {'antigen': 'Pneumococcal'},
         ],
       },
       {
         'cvx': '153',
         'shortDescription': 'Influenza, MDCK, trivalent, PF',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '155',
         'shortDescription': 'Influenza, recombinant, trivalent, PF',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
@@ -9560,9 +5909,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'Influenza, split virus, quadrivalent, preservative',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
@@ -9571,45 +5918,35 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'Influenza, injectable, quadrivalent, preservative free, '
             'pediatric',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '162',
         'shortDescription': 'Meningococcal B, recombinant',
         'association': [
-          {
-            'antigen': 'Meningococcal B',
-          },
+          {'antigen': 'Meningococcal B'},
         ],
       },
       {
         'cvx': '163',
         'shortDescription': 'Meningococcal B, OMV',
         'association': [
-          {
-            'antigen': 'Meningococcal B',
-          },
+          {'antigen': 'Meningococcal B'},
         ],
       },
       {
         'cvx': '164',
         'shortDescription': 'meningococcal B, unspecified',
         'association': [
-          {
-            'antigen': 'Meningococcal B',
-          },
+          {'antigen': 'Meningococcal B'},
         ],
       },
       {
         'cvx': '165',
         'shortDescription': 'HPV9',
         'association': [
-          {
-            'antigen': 'HPV',
-          },
+          {'antigen': 'HPV'},
         ],
       },
       {
@@ -9617,252 +5954,188 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'influenza, intradermal, quadrivalent, preservative free',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '167',
         'shortDescription': 'meningococcal, unknown serogroups',
         'association': [
-          {
-            'antigen': 'Meningococcal',
-          },
-          {
-            'antigen': 'Meningococcal B',
-          },
+          {'antigen': 'Meningococcal'},
+          {'antigen': 'Meningococcal B'},
         ],
       },
       {
         'cvx': '168',
         'shortDescription': 'Influenza, adjuvanted, trivalent, PF',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '169',
         'shortDescription': 'Hep A, live attenuated',
         'association': [
-          {
-            'antigen': 'HepA',
-          },
+          {'antigen': 'HepA'},
         ],
       },
       {
         'cvx': '170',
         'shortDescription': 'DTAP/IPV/HIB - non-US',
         'association': [
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Pertussis',
-          },
-          {
-            'antigen': 'Polio',
-          },
-          {
-            'antigen': 'Hib',
-          },
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'Polio'},
+          {'antigen': 'Hib'},
         ],
       },
       {
         'cvx': '171',
         'shortDescription': 'Influenza, MDCK, quadrivalent, PF',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '172',
         'shortDescription': 'cholera, WC-rBS',
         'association': [
-          {
-            'antigen': 'Cholera',
-          },
+          {'antigen': 'Cholera'},
         ],
       },
       {
         'cvx': '173',
         'shortDescription': 'cholera, BivWC',
         'association': [
-          {
-            'antigen': 'Cholera',
-          },
+          {'antigen': 'Cholera'},
         ],
       },
       {
         'cvx': '174',
         'shortDescription': 'cholera, live attenuated',
         'association': [
-          {
-            'antigen': 'Cholera',
-          },
+          {'antigen': 'Cholera'},
         ],
       },
       {
         'cvx': '175',
         'shortDescription': 'Rabies - IM Diploid cell culture',
         'association': [
-          {
-            'antigen': 'Rabies',
-          },
+          {'antigen': 'Rabies'},
         ],
       },
       {
         'cvx': '176',
         'shortDescription': 'Rabies - IM fibroblast culture',
         'association': [
-          {
-            'antigen': 'Rabies',
-          },
+          {'antigen': 'Rabies'},
         ],
       },
       {
         'cvx': '177',
         'shortDescription': 'pneumococcal conjugate PCV10',
         'association': [
-          {
-            'antigen': 'Pneumococcal',
-          },
+          {'antigen': 'Pneumococcal'},
         ],
       },
       {
         'cvx': '178',
         'shortDescription': 'OPV bivalent',
         'association': [
-          {
-            'antigen': 'Polio',
-          },
+          {'antigen': 'Polio'},
         ],
       },
       {
         'cvx': '179',
         'shortDescription': 'OPV ,monovalent, unspecified',
         'association': [
-          {
-            'antigen': 'Polio',
-          },
+          {'antigen': 'Polio'},
         ],
       },
       {
         'cvx': '182',
         'shortDescription': 'OPV, Unspecified',
         'association': [
-          {
-            'antigen': 'Polio',
-          },
+          {'antigen': 'Polio'},
         ],
       },
       {
         'cvx': '183',
         'shortDescription': 'Yellow fever vaccine - alt',
         'association': [
-          {
-            'antigen': 'Yellow Fever',
-          },
+          {'antigen': 'Yellow Fever'},
         ],
       },
       {
         'cvx': '184',
         'shortDescription': 'Yellow fever, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Yellow Fever',
-          },
+          {'antigen': 'Yellow Fever'},
         ],
       },
       {
         'cvx': '185',
         'shortDescription': 'Influenza, recombinant, quadrivalent, PF',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '186',
         'shortDescription': 'Influenza, MDCK, quadrivalent, preservative',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '187',
         'shortDescription': 'zoster recombinant',
         'association': [
-          {
-            'antigen': 'Zoster',
-          },
+          {'antigen': 'Zoster'},
         ],
       },
       {
         'cvx': '188',
         'shortDescription': 'zoster, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Zoster',
-          },
+          {'antigen': 'Zoster'},
         ],
       },
       {
         'cvx': '189',
         'shortDescription': 'Hep B, adjuvanted',
         'association': [
-          {
-            'antigen': 'HepB',
-          },
+          {'antigen': 'HepB'},
         ],
       },
       {
         'cvx': '190',
         'shortDescription': 'Typhoid conjugate vaccine (TCV)',
         'association': [
-          {
-            'antigen': 'Typhoid',
-          },
+          {'antigen': 'Typhoid'},
         ],
       },
       {
         'cvx': '191',
         'shortDescription': 'meningococcal A polysaccharide',
         'association': [
-          {
-            'antigen': 'Meningococcal',
-          },
+          {'antigen': 'Meningococcal'},
         ],
       },
       {
         'cvx': '192',
         'shortDescription': 'meningococcal AC polysaccharide',
         'association': [
-          {
-            'antigen': 'Meningococcal',
-          },
+          {'antigen': 'Meningococcal'},
         ],
       },
       {
         'cvx': '193',
         'shortDescription': 'Hep A-Hep B, pediatric/adolescent',
         'association': [
-          {
-            'antigen': 'HepA',
-          },
-          {
-            'antigen': 'HepB',
-          },
+          {'antigen': 'HepA'},
+          {'antigen': 'HepB'},
         ],
       },
       {
@@ -9870,24 +6143,16 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'Influenza, Southern Hemisphere, unspecified formulation',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '195',
         'shortDescription': 'DT, IPV adsorbed',
         'association': [
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Polio',
-          },
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Polio'},
         ],
       },
       {
@@ -9895,42 +6160,26 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'Td, adsorbed, preservative free, adult use, Lf unspecified',
         'association': [
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Diphtheria',
-          },
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Diphtheria'},
         ],
       },
       {
         'cvx': '197',
         'shortDescription': 'Influenza, high-dose, quadrivalent, PF',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '198',
         'shortDescription': 'DTP-HepB-Hib Pentavalent Non-US',
         'association': [
-          {
-            'antigen': 'Diphtheria',
-          },
-          {
-            'antigen': 'Tetanus',
-          },
-          {
-            'antigen': 'Pertussis',
-          },
-          {
-            'antigen': 'HepB',
-          },
-          {
-            'antigen': 'Hib',
-          },
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'HepB'},
+          {'antigen': 'Hib'},
         ],
       },
       {
@@ -9938,18 +6187,14 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'Influenza, Southern Hemisphere, pediatric, preservative free',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '201',
         'shortDescription': 'Influenza, Southern Hemisphere, preservative free',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
@@ -9957,9 +6202,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'Influenza, Southern Hemisphere, quadrivalent, with preservative',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
@@ -9967,54 +6210,42 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'Meningococcal Polysaccharide groups A, C, Y, W-135 TT Conjugate',
         'association': [
-          {
-            'antigen': 'Meningococcal',
-          },
+          {'antigen': 'Meningococcal'},
         ],
       },
       {
         'cvx': '204',
         'shortDescription': 'Ebola Zaire Vaccine, Live',
         'association': [
-          {
-            'antigen': 'Ebola',
-          },
+          {'antigen': 'Ebola'},
         ],
       },
       {
         'cvx': '205',
         'shortDescription': 'Influenza, adjuvanted, quadrivalent, PF',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '206',
         'shortDescription': 'vaccinia - smallpox mpox vaccine live, PF',
         'association': [
-          {
-            'antigen': 'Orthopoxvirus',
-          },
+          {'antigen': 'Orthopoxvirus'},
         ],
       },
       {
         'cvx': '207',
         'shortDescription': 'COVID-19, mRNA, LNP-S, PF, 100 mcg/0.5 mL dose',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '208',
         'shortDescription': 'COVID-19, mRNA, LNP-S, PF, 30 mcg/0.3 mL dose',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10022,9 +6253,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19 vaccine, vector-nr, rS-ChAdOx1, PF, 0.5 mL',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10033,9 +6262,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'COVID-19 vaccine, Subunit, rS-nanoparticle+Matrix-M1 '
             'Adjuvant, PF, 0.5 mL',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10044,9 +6271,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'SARS-COV-2 (COVID-19) vaccine, vector non-replicating, '
             'recombinant spike protein-Ad26, preservative free, 0.5 mL',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10054,36 +6279,28 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'SARS-COV-2 (COVID-19), vaccine Unspecified Formulation',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '214',
         'shortDescription': 'Ebola, Unspecified',
         'association': [
-          {
-            'antigen': 'Ebola',
-          },
+          {'antigen': 'Ebola'},
         ],
       },
       {
         'cvx': '215',
         'shortDescription': 'Pneumococcal conjugate PCV 15',
         'association': [
-          {
-            'antigen': 'Pneumococcal',
-          },
+          {'antigen': 'Pneumococcal'},
         ],
       },
       {
         'cvx': '216',
         'shortDescription': 'Pneumococcal conjugate PCV 20',
         'association': [
-          {
-            'antigen': 'Pneumococcal',
-          },
+          {'antigen': 'Pneumococcal'},
         ],
       },
       {
@@ -10091,9 +6308,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19, mRNA, LNP-S, PF, 30 mcg/0.3 mL dose, tris-sucrose',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10101,9 +6316,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19, mRNA, LNP-S, PF, 10 mcg/0.2 mL dose, tris-sucrose',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10111,54 +6324,42 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19, mRNA, LNP-S, PF, 3 mcg/0.2 mL dose, tris-sucrose',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '220',
         'shortDescription': 'HepB recombinant, 3-antigen, Al(OH)3',
         'association': [
-          {
-            'antigen': 'HepB',
-          },
+          {'antigen': 'HepB'},
         ],
       },
       {
         'cvx': '221',
         'shortDescription': 'COVID-19, mRNA, LNP-S, PF, 50 mcg/0.5 mL dose',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '222',
         'shortDescription': 'Tick-borne encephalitis, unspecified',
         'association': [
-          {
-            'antigen': 'TBE',
-          },
+          {'antigen': 'TBE'},
         ],
       },
       {
         'cvx': '223',
         'shortDescription': 'Tick-borne encephalitis, inactivated, PF, 0.25mL',
         'association': [
-          {
-            'antigen': 'TBE',
-          },
+          {'antigen': 'TBE'},
         ],
       },
       {
         'cvx': '224',
         'shortDescription': 'Tick-borne encephalitis, inactivated, PF, 0.5mL',
         'association': [
-          {
-            'antigen': 'TBE',
-          },
+          {'antigen': 'TBE'},
         ],
       },
       {
@@ -10166,9 +6367,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19, mRNA, LNP-S, PF, pediatric 50 mcg/0.5 mL dose',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10176,9 +6375,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19, mRNA, LNP-S, PF, pediatric 25 mcg/0.25 mL dose',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10187,9 +6384,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'COVID-19, mRNA, LNP-S, bivalent, PF, 50 mcg/0.5 mL or 25 '
             'mcg/0.25 mL dose',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10197,9 +6392,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19, mRNA, LNP-S, bivalent, PF, 10 mcg/0.2 mL',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10207,9 +6400,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'influenza, Southern Hemisphere, high-dose, quadrivalent',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
@@ -10217,9 +6408,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19, mRNA, LNP-S, bivalent, PF, 30 mcg/0.3 mL dose',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10227,9 +6416,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19, mRNA, LNP-S, bivalent, PF, 10 mcg/0.2 mL dose',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10237,9 +6424,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19, mRNA, LNP-S, bivalent, PF, 3 mcg/0.2 mL dose',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10248,18 +6433,14 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'RSV, recombinant, protein subunit RSVpreF, adjuvant '
             'reconstituted, 0.5 mL, PF',
         'association': [
-          {
-            'antigen': 'RSV',
-          },
+          {'antigen': 'RSV'},
         ],
       },
       {
         'cvx': '304',
         'shortDescription': 'Respiratory syncytial virus (RSV), unspecified',
         'association': [
-          {
-            'antigen': 'RSV',
-          },
+          {'antigen': 'RSV'},
         ],
       },
       {
@@ -10268,9 +6449,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'RSV, bivalent, protein subunit RSVpreF, diluent '
             'reconstituted, 0.5 mL, PF',
         'association': [
-          {
-            'antigen': 'RSV',
-          },
+          {'antigen': 'RSV'},
         ],
       },
       {
@@ -10278,9 +6457,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'RSV, mAb, nirsevimab-alip, 0.5 mL, neonate to 24 months',
         'association': [
-          {
-            'antigen': 'RSV',
-          },
+          {'antigen': 'RSV'},
         ],
       },
       {
@@ -10288,9 +6465,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'RSV, mAb, nirsevimab-alip, 1.0 mL, neonate to 24 months',
         'association': [
-          {
-            'antigen': 'RSV',
-          },
+          {'antigen': 'RSV'},
         ],
       },
       {
@@ -10298,9 +6473,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19, mRNA, LNP-S, PF, tris-sucrose, 3 mcg/0.3 mL',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10308,9 +6481,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19, mRNA, LNP-S, PF, tris-sucrose, 30 mcg/0.3 mL',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10318,27 +6489,21 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19, mRNA, LNP-S, PF, tris-sucrose, 10 mcg/0.3 mL',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '311',
         'shortDescription': 'COVID-19, mRNA, LNP-S, PF, 25 mcg/0.25 mL',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '312',
         'shortDescription': 'COVID-19, mRNA, LNP-S, PF, 50 mcg/0.5 mL',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10347,9 +6512,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'COVID-19, subunit, rS-nanoparticle, adjuvanted, PF, 5 mcg/0.5 '
             'mL',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10357,9 +6520,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'Respiratory syncytial virus (RSV) vaccine, unspecified',
         'association': [
-          {
-            'antigen': 'RSV',
-          },
+          {'antigen': 'RSV'},
         ],
       },
       {
@@ -10368,9 +6529,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'Respiratory syncytial virus (RSV) monoclonal antibody (MAB), '
             'unspecified',
         'association': [
-          {
-            'antigen': 'RSV',
-          },
+          {'antigen': 'RSV'},
         ],
       },
       {
@@ -10378,66 +6537,50 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'meningococcal polysaccharide (MenACWY-TT conjugate), (MenB), PF',
         'association': [
-          {
-            'antigen': 'Meningococcal',
-          },
-          {
-            'antigen': 'Meningococcal B',
-          },
+          {'antigen': 'Meningococcal'},
+          {'antigen': 'Meningococcal B'},
         ],
       },
       {
         'cvx': '317',
         'shortDescription': 'Chikungunya live attenuated vaccine, 0.5 mL, PF',
         'association': [
-          {
-            'antigen': 'Chikungunya',
-          },
+          {'antigen': 'Chikungunya'},
         ],
       },
       {
         'cvx': '320',
         'shortDescription': 'Influenza, MDCK, trivalent, preservative',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '324',
         'shortDescription': 'Poliovirus, inactivated, fractional-dose (fIPV)',
         'association': [
-          {
-            'antigen': 'Polio',
-          },
+          {'antigen': 'Polio'},
         ],
       },
       {
         'cvx': '325',
         'shortDescription': 'Vaccinia (smallpox, mpox), unspecified',
         'association': [
-          {
-            'antigen': 'Orthopoxvirus',
-          },
+          {'antigen': 'Orthopoxvirus'},
         ],
       },
       {
         'cvx': '326',
         'shortDescription': 'RSV, mRNA, injectable, PF',
         'association': [
-          {
-            'antigen': 'RSV',
-          },
+          {'antigen': 'RSV'},
         ],
       },
       {
         'cvx': '327',
         'shortDescription': 'Pneumococcal conjugate PCV 21',
         'association': [
-          {
-            'antigen': 'Pneumococcal',
-          },
+          {'antigen': 'Pneumococcal'},
         ],
       },
       {
@@ -10445,39 +6588,29 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'Meningococcal oligosaccharide (MenACWY), (MenB), PF',
         'association': [
-          {
-            'antigen': 'Meningococcal',
-          },
-          {
-            'antigen': 'Meningococcal B',
-          },
+          {'antigen': 'Meningococcal'},
+          {'antigen': 'Meningococcal B'},
         ],
       },
       {
         'cvx': '329',
         'shortDescription': 'Chikungunya, VLP, recombinant, 0.8 mL, PF',
         'association': [
-          {
-            'antigen': 'Chikungunya',
-          },
+          {'antigen': 'Chikungunya'},
         ],
       },
       {
         'cvx': '330',
         'shortDescription': 'Dengue Fever, Unspecified',
         'association': [
-          {
-            'antigen': 'Dengue',
-          },
+          {'antigen': 'Dengue'},
         ],
       },
       {
         'cvx': '331',
         'shortDescription': 'Influenza, Southern Hemisphere, trivalent, PF',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
@@ -10485,9 +6618,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'RSV, mAb, clesrovimab-cfor, 0.7 mL, neonate and infant, PF',
         'association': [
-          {
-            'antigen': 'RSV',
-          },
+          {'antigen': 'RSV'},
         ],
       },
       {
@@ -10496,18 +6627,14 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'Influenza, live, trivalent, intranasal, self/caregiver admin, '
             'PF',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '334',
         'shortDescription': 'COVID-19, mRNA, LNP-S, PF, 10 mcg/0.2 mL',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10515,72 +6642,56 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'Influenza, Southern Hemisphere, high-dose, trivalent, PF',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '338',
         'shortDescription': 'Influenza, mRNA, trivalent, PF',
         'association': [
-          {
-            'antigen': 'Influenza',
-          },
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '500',
         'shortDescription': 'COVID-19 Non-US Vaccine, Product Unknown',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '501',
         'shortDescription': 'COVID-19 IV Non-US Vaccine (QAZCOVID-IN)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '502',
         'shortDescription': 'COVID-19 IV Non-US Vaccine (COVAXIN)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '503',
         'shortDescription': 'COVID-19 LAV Non-US Vaccine (COVIVAC)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '504',
         'shortDescription': 'COVID-19 VVnr Non-US Vaccine (Sputnik Light)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '505',
         'shortDescription': 'COVID-19 VVnr Non-US Vaccine (Sputnik V)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10589,9 +6700,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'COVID-19 VVnr Non-US Vaccine (CanSino Biological Inc./Beijing '
             'Institute of Biotechnology)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10601,9 +6710,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'Biopharmaceutical + Institute of Microbiology Chinese academy '
             'of Sciences)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10612,45 +6719,35 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'COVID-19 PS Non-US Vaccine (Jiangsu Province Centers for '
             'Disease Control and Prevention)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '509',
         'shortDescription': 'COVID-19 PS Non-US Vaccine (EpiVacCorona)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '510',
         'shortDescription': 'COVID-19 IV Non-US Vaccine (BIBP, Sinopharm)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '511',
         'shortDescription': 'COVID-19 IV Non-US Vaccine (CoronaVac, Sinovac)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '512',
         'shortDescription': 'COVID-19 VLP Non-US Vaccine (Medicago, Covifenz)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10658,9 +6755,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19 PS Non-US Vaccine (Anhui Zhifei Longcom, Zifivax)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10668,18 +6763,14 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19 DNA Non-US Vaccine (Zydus Cadila, ZyCoV-D)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '515',
         'shortDescription': 'COVID-19 PS Non-US Vaccine (Medigen, MVC-COV1901)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10688,9 +6779,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'COVID-19 Inactivated Non-US Vaccine (Minhai Biotechnology Co, '
             'KCONVAC)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10698,9 +6787,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19 PS Non-US Vaccine (Biological E Limited, Corbevax)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10708,9 +6795,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
         'shortDescription':
             'COVID-19 Inactivated Non-US Vaccine (VLA2001, Valneva)',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10719,9 +6804,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'COVID-19 mRNA, bivalent, original/Omicron BA.1 Non-US Vaccine '
             'Product (Spikevax Bivalent), Moderna',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10730,9 +6813,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'COVID-19 mRNA, bivalent, original/Omicron BA.1 Non-US Vaccine '
             'Product (Comirnaty Bivalent), Pfizer-BioNTech',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
       {
@@ -10741,9 +6822,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
             'COVID-19 SP, protein-based, adjuvanted (VidPrevtyn Beta), '
             'Sanofi-GSK',
         'association': [
-          {
-            'antigen': 'COVID-19',
-          },
+          {'antigen': 'COVID-19'},
         ],
       },
     ],
@@ -12318,46 +8397,22 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'SNOMED',
               'text': 'Poliomyelitis vaccine adverse reaction [disorder]',
             },
-            {
-              'code': '02',
-              'codeSystem': 'CVX',
-              'text': 'OPV',
-            },
-            {
-              'code': '10',
-              'codeSystem': 'CVX',
-              'text': 'IPV',
-            },
+            {'code': '02', 'codeSystem': 'CVX', 'text': 'OPV'},
+            {'code': '10', 'codeSystem': 'CVX', 'text': 'IPV'},
             {
               'code': '89',
               'codeSystem': 'CVX',
               'text': 'Polio, unspecified formulation',
             },
-            {
-              'code': '110',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-HepB-IPV',
-            },
-            {
-              'code': '120',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-Hib-IPV',
-            },
-            {
-              'code': '130',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-IPV',
-            },
+            {'code': '110', 'codeSystem': 'CVX', 'text': 'DTaP-HepB-IPV'},
+            {'code': '120', 'codeSystem': 'CVX', 'text': 'DTaP-Hib-IPV'},
+            {'code': '130', 'codeSystem': 'CVX', 'text': 'DTaP-IPV'},
             {
               'code': '132',
               'codeSystem': 'CVX',
               'text': 'DTaP-IPV-Hib-HepB, Historical',
             },
-            {
-              'code': '146',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-IPV-Hib-HepB',
-            },
+            {'code': '146', 'codeSystem': 'CVX', 'text': 'DTaP-IPV-Hib-HepB'},
             {
               'code': 'VXC20',
               'codeSystem': 'CDCPHINVS',
@@ -12479,11 +8534,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'CVX',
               'text': 'Typhoid oral, live, attenuated',
             },
-            {
-              'code': '41',
-              'codeSystem': 'CVX',
-              'text': 'Typhoid, parenteral',
-            },
+            {'code': '41', 'codeSystem': 'CVX', 'text': 'Typhoid, parenteral'},
             {
               'code': '53',
               'codeSystem': 'CVX',
@@ -12523,11 +8574,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'CVX',
               'text': 'Influenza, split incl. purified surface antigen',
             },
-            {
-              'code': '16',
-              'codeSystem': 'CVX',
-              'text': 'Influenza, whole',
-            },
+            {'code': '16', 'codeSystem': 'CVX', 'text': 'Influenza, whole'},
             {
               'code': '88',
               'codeSystem': 'CVX',
@@ -12624,31 +8671,11 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'SNOMED',
               'text': 'Pertussis vaccine adverse reaction [disorder]',
             },
-            {
-              'code': '01',
-              'codeSystem': 'CVX',
-              'text': 'DTP',
-            },
-            {
-              'code': '20',
-              'codeSystem': 'CVX',
-              'text': 'DTaP',
-            },
-            {
-              'code': '22',
-              'codeSystem': 'CVX',
-              'text': 'DTP-Hib',
-            },
-            {
-              'code': '50',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-Hib',
-            },
-            {
-              'code': '102',
-              'codeSystem': 'CVX',
-              'text': 'DTP-Hib-HepB',
-            },
+            {'code': '01', 'codeSystem': 'CVX', 'text': 'DTP'},
+            {'code': '20', 'codeSystem': 'CVX', 'text': 'DTaP'},
+            {'code': '22', 'codeSystem': 'CVX', 'text': 'DTP-Hib'},
+            {'code': '50', 'codeSystem': 'CVX', 'text': 'DTaP-Hib'},
+            {'code': '102', 'codeSystem': 'CVX', 'text': 'DTP-Hib-HepB'},
             {
               'code': '106',
               'codeSystem': 'CVX',
@@ -12659,36 +8686,16 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'CVX',
               'text': 'DTaP, Unspecified Formulation',
             },
-            {
-              'code': '110',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-HepB-IPV',
-            },
-            {
-              'code': '115',
-              'codeSystem': 'CVX',
-              'text': 'Tdap',
-            },
-            {
-              'code': '120',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-Hib-IPV',
-            },
-            {
-              'code': '130',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-IPV',
-            },
+            {'code': '110', 'codeSystem': 'CVX', 'text': 'DTaP-HepB-IPV'},
+            {'code': '115', 'codeSystem': 'CVX', 'text': 'Tdap'},
+            {'code': '120', 'codeSystem': 'CVX', 'text': 'DTaP-Hib-IPV'},
+            {'code': '130', 'codeSystem': 'CVX', 'text': 'DTaP-IPV'},
             {
               'code': '132',
               'codeSystem': 'CVX',
               'text': 'DTaP-IPV-Hib-HepB, historical',
             },
-            {
-              'code': '146',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-IPV-Hib-HepB',
-            },
+            {'code': '146', 'codeSystem': 'CVX', 'text': 'DTaP-IPV-Hib-HepB'},
             {
               'code': 'VXC20',
               'codeSystem': 'CDCPHINVS',
@@ -12713,41 +8720,13 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'SNOMED',
               'text': 'Adverse reaction to diphtheria vaccine [disorder]',
             },
-            {
-              'code': '01',
-              'codeSystem': 'CVX',
-              'text': 'DTP',
-            },
-            {
-              'code': '09',
-              'codeSystem': 'CVX',
-              'text': 'Td - Adult Adsorbed',
-            },
-            {
-              'code': '20',
-              'codeSystem': 'CVX',
-              'text': 'DTaP',
-            },
-            {
-              'code': '22',
-              'codeSystem': 'CVX',
-              'text': 'DTP-Hib',
-            },
-            {
-              'code': '28',
-              'codeSystem': 'CVX',
-              'text': 'DT - Pediatric',
-            },
-            {
-              'code': '50',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-Hib',
-            },
-            {
-              'code': '102',
-              'codeSystem': 'CVX',
-              'text': 'DTP-Hib-HepB',
-            },
+            {'code': '01', 'codeSystem': 'CVX', 'text': 'DTP'},
+            {'code': '09', 'codeSystem': 'CVX', 'text': 'Td - Adult Adsorbed'},
+            {'code': '20', 'codeSystem': 'CVX', 'text': 'DTaP'},
+            {'code': '22', 'codeSystem': 'CVX', 'text': 'DTP-Hib'},
+            {'code': '28', 'codeSystem': 'CVX', 'text': 'DT - Pediatric'},
+            {'code': '50', 'codeSystem': 'CVX', 'text': 'DTaP-Hib'},
+            {'code': '102', 'codeSystem': 'CVX', 'text': 'DTP-Hib-HepB'},
             {
               'code': '106',
               'codeSystem': 'CVX',
@@ -12758,51 +8737,23 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'CVX',
               'text': 'DTaP, Unspecified Formulation',
             },
-            {
-              'code': '110',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-HepB-IPV',
-            },
-            {
-              'code': '113',
-              'codeSystem': 'CVX',
-              'text': 'Td p-free',
-            },
-            {
-              'code': '115',
-              'codeSystem': 'CVX',
-              'text': 'Tdap',
-            },
-            {
-              'code': '120',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-Hib-IPV',
-            },
-            {
-              'code': '130',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-IPV',
-            },
+            {'code': '110', 'codeSystem': 'CVX', 'text': 'DTaP-HepB-IPV'},
+            {'code': '113', 'codeSystem': 'CVX', 'text': 'Td p-free'},
+            {'code': '115', 'codeSystem': 'CVX', 'text': 'Tdap'},
+            {'code': '120', 'codeSystem': 'CVX', 'text': 'DTaP-Hib-IPV'},
+            {'code': '130', 'codeSystem': 'CVX', 'text': 'DTaP-IPV'},
             {
               'code': '132',
               'codeSystem': 'CVX',
               'text': 'DTaP-IPV-Hib-HepB, historical',
             },
-            {
-              'code': '138',
-              'codeSystem': 'CVX',
-              'text': 'Td - Adult',
-            },
+            {'code': '138', 'codeSystem': 'CVX', 'text': 'Td - Adult'},
             {
               'code': '139',
               'codeSystem': 'CVX',
               'text': 'Td - Adult Unspecified Formulation',
             },
-            {
-              'code': '146',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-IPV-Hib-HepB',
-            },
+            {'code': '146', 'codeSystem': 'CVX', 'text': 'DTaP-IPV-Hib-HepB'},
             {
               'code': 'VXC20',
               'codeSystem': 'CDCPHINVS',
@@ -12827,46 +8778,14 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'SNOMED',
               'text': 'Adverse reaction to tetanus vaccine [disorder]',
             },
-            {
-              'code': '01',
-              'codeSystem': 'CVX',
-              'text': 'DTP',
-            },
-            {
-              'code': '09',
-              'codeSystem': 'CVX',
-              'text': 'Td - Adult Adsorbed',
-            },
-            {
-              'code': '20',
-              'codeSystem': 'CVX',
-              'text': 'DTaP',
-            },
-            {
-              'code': '22',
-              'codeSystem': 'CVX',
-              'text': 'DTP-Hib',
-            },
-            {
-              'code': '28',
-              'codeSystem': 'CVX',
-              'text': 'DT - Pediatric',
-            },
-            {
-              'code': '35',
-              'codeSystem': 'CVX',
-              'text': 'TT',
-            },
-            {
-              'code': '50',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-Hib',
-            },
-            {
-              'code': '102',
-              'codeSystem': 'CVX',
-              'text': 'DTP-Hib-HepB',
-            },
+            {'code': '01', 'codeSystem': 'CVX', 'text': 'DTP'},
+            {'code': '09', 'codeSystem': 'CVX', 'text': 'Td - Adult Adsorbed'},
+            {'code': '20', 'codeSystem': 'CVX', 'text': 'DTaP'},
+            {'code': '22', 'codeSystem': 'CVX', 'text': 'DTP-Hib'},
+            {'code': '28', 'codeSystem': 'CVX', 'text': 'DT - Pediatric'},
+            {'code': '35', 'codeSystem': 'CVX', 'text': 'TT'},
+            {'code': '50', 'codeSystem': 'CVX', 'text': 'DTaP-Hib'},
+            {'code': '102', 'codeSystem': 'CVX', 'text': 'DTP-Hib-HepB'},
             {
               'code': '106',
               'codeSystem': 'CVX',
@@ -12877,51 +8796,23 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'CVX',
               'text': 'DTaP, Unspecified Formulation',
             },
-            {
-              'code': '110',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-HepB-IPV',
-            },
-            {
-              'code': '113',
-              'codeSystem': 'CVX',
-              'text': 'Td p-free',
-            },
-            {
-              'code': '115',
-              'codeSystem': 'CVX',
-              'text': 'Tdap',
-            },
-            {
-              'code': '120',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-Hib-IPV',
-            },
-            {
-              'code': '130',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-IPV',
-            },
+            {'code': '110', 'codeSystem': 'CVX', 'text': 'DTaP-HepB-IPV'},
+            {'code': '113', 'codeSystem': 'CVX', 'text': 'Td p-free'},
+            {'code': '115', 'codeSystem': 'CVX', 'text': 'Tdap'},
+            {'code': '120', 'codeSystem': 'CVX', 'text': 'DTaP-Hib-IPV'},
+            {'code': '130', 'codeSystem': 'CVX', 'text': 'DTaP-IPV'},
             {
               'code': '132',
               'codeSystem': 'CVX',
               'text': 'DTaP-IPV-Hib-HepB, historical',
             },
-            {
-              'code': '138',
-              'codeSystem': 'CVX',
-              'text': 'Td - Adult',
-            },
+            {'code': '138', 'codeSystem': 'CVX', 'text': 'Td - Adult'},
             {
               'code': '139',
               'codeSystem': 'CVX',
               'text': 'Td - Adult Unspecified Formulation',
             },
-            {
-              'code': '146',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-IPV-Hib-HepB',
-            },
+            {'code': '146', 'codeSystem': 'CVX', 'text': 'DTaP-IPV-Hib-HepB'},
             {
               'code': 'VXC20',
               'codeSystem': 'CDCPHINVS',
@@ -12948,21 +8839,9 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
                   'Adverse reaction caused by varicella virus live vaccine '
                   '[disorder]',
             },
-            {
-              'code': '21',
-              'codeSystem': 'CVX',
-              'text': 'Varicella',
-            },
-            {
-              'code': '94',
-              'codeSystem': 'CVX',
-              'text': 'MMRV',
-            },
-            {
-              'code': '121',
-              'codeSystem': 'CVX',
-              'text': 'Zoster',
-            },
+            {'code': '21', 'codeSystem': 'CVX', 'text': 'Varicella'},
+            {'code': '94', 'codeSystem': 'CVX', 'text': 'MMRV'},
+            {'code': '121', 'codeSystem': 'CVX', 'text': 'Zoster'},
             {
               'code': 'VXC20',
               'codeSystem': 'CDCPHINVS',
@@ -12989,26 +8868,10 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
                   'Adverse reaction to human papillomavirus vaccine '
                   '[disorder]',
             },
-            {
-              'code': '62',
-              'codeSystem': 'CVX',
-              'text': '4vHPV',
-            },
-            {
-              'code': '118',
-              'codeSystem': 'CVX',
-              'text': '2vHPV',
-            },
-            {
-              'code': '137',
-              'codeSystem': 'CVX',
-              'text': 'HPV Unspecified',
-            },
-            {
-              'code': '165',
-              'codeSystem': 'CVX',
-              'text': '9vHPV',
-            },
+            {'code': '62', 'codeSystem': 'CVX', 'text': '4vHPV'},
+            {'code': '118', 'codeSystem': 'CVX', 'text': '2vHPV'},
+            {'code': '137', 'codeSystem': 'CVX', 'text': 'HPV Unspecified'},
+            {'code': '165', 'codeSystem': 'CVX', 'text': '9vHPV'},
             {
               'code': 'VXC20',
               'codeSystem': 'CDCPHINVS',
@@ -13033,26 +8896,10 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'SNOMED',
               'text': 'Adverse reaction to measles vaccine [disorder]',
             },
-            {
-              'code': '03',
-              'codeSystem': 'CVX',
-              'text': 'MMR',
-            },
-            {
-              'code': '04',
-              'codeSystem': 'CVX',
-              'text': 'Measles/Rubella',
-            },
-            {
-              'code': '05',
-              'codeSystem': 'CVX',
-              'text': 'Measles',
-            },
-            {
-              'code': '94',
-              'codeSystem': 'CVX',
-              'text': 'MMRV',
-            },
+            {'code': '03', 'codeSystem': 'CVX', 'text': 'MMR'},
+            {'code': '04', 'codeSystem': 'CVX', 'text': 'Measles/Rubella'},
+            {'code': '05', 'codeSystem': 'CVX', 'text': 'Measles'},
+            {'code': '94', 'codeSystem': 'CVX', 'text': 'MMRV'},
             {
               'code': 'VXC20',
               'codeSystem': 'CDCPHINVS',
@@ -13077,26 +8924,10 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'SNOMED',
               'text': 'Mumps vaccine adverse reaction [disorder]',
             },
-            {
-              'code': '03',
-              'codeSystem': 'CVX',
-              'text': 'MMR',
-            },
-            {
-              'code': '07',
-              'codeSystem': 'CVX',
-              'text': 'Mumps',
-            },
-            {
-              'code': '38',
-              'codeSystem': 'CVX',
-              'text': 'Rubella/Mumps',
-            },
-            {
-              'code': '94',
-              'codeSystem': 'CVX',
-              'text': 'MMRV',
-            },
+            {'code': '03', 'codeSystem': 'CVX', 'text': 'MMR'},
+            {'code': '07', 'codeSystem': 'CVX', 'text': 'Mumps'},
+            {'code': '38', 'codeSystem': 'CVX', 'text': 'Rubella/Mumps'},
+            {'code': '94', 'codeSystem': 'CVX', 'text': 'MMRV'},
             {
               'code': 'VXC20',
               'codeSystem': 'CDCPHINVS',
@@ -13121,31 +8952,11 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'SNOMED',
               'text': 'Rubella vaccine adverse reaction [disorder]',
             },
-            {
-              'code': '03',
-              'codeSystem': 'CVX',
-              'text': 'MMR',
-            },
-            {
-              'code': '04',
-              'codeSystem': 'CVX',
-              'text': 'Measles/Rubella',
-            },
-            {
-              'code': '06',
-              'codeSystem': 'CVX',
-              'text': 'Rubella',
-            },
-            {
-              'code': '38',
-              'codeSystem': 'CVX',
-              'text': 'Rubella/Mumps',
-            },
-            {
-              'code': '94',
-              'codeSystem': 'CVX',
-              'text': 'MMRV',
-            },
+            {'code': '03', 'codeSystem': 'CVX', 'text': 'MMR'},
+            {'code': '04', 'codeSystem': 'CVX', 'text': 'Measles/Rubella'},
+            {'code': '06', 'codeSystem': 'CVX', 'text': 'Rubella'},
+            {'code': '38', 'codeSystem': 'CVX', 'text': 'Rubella/Mumps'},
+            {'code': '94', 'codeSystem': 'CVX', 'text': 'MMRV'},
             {
               'code': 'VXC20',
               'codeSystem': 'CDCPHINVS',
@@ -13170,21 +8981,9 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'SNOMED',
               'text': 'Pneumococcal vaccine adverse reaction [disorder]',
             },
-            {
-              'code': '133',
-              'codeSystem': 'CVX',
-              'text': 'PCV13',
-            },
-            {
-              'code': '100',
-              'codeSystem': 'CVX',
-              'text': 'PCV7',
-            },
-            {
-              'code': '33',
-              'codeSystem': 'CVX',
-              'text': 'PPSV23',
-            },
+            {'code': '133', 'codeSystem': 'CVX', 'text': 'PCV13'},
+            {'code': '100', 'codeSystem': 'CVX', 'text': 'PCV7'},
+            {'code': '33', 'codeSystem': 'CVX', 'text': 'PPSV23'},
             {
               'code': '109',
               'codeSystem': 'CVX',
@@ -13226,11 +9025,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
                   'Adverse reaction caused by meningococcal conjugate '
                   'vaccine [disorder]',
             },
-            {
-              'code': '32',
-              'codeSystem': 'CVX',
-              'text': 'Meningococcal, MPSV4',
-            },
+            {'code': '32', 'codeSystem': 'CVX', 'text': 'Meningococcal, MPSV4'},
             {
               'code': '108',
               'codeSystem': 'CVX',
@@ -13246,11 +9041,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'CVX',
               'text': 'Meningococcal, MCV4O',
             },
-            {
-              'code': '147',
-              'codeSystem': 'CVX',
-              'text': 'MCV4, unspecified',
-            },
+            {'code': '147', 'codeSystem': 'CVX', 'text': 'MCV4, unspecified'},
             {
               'code': '148',
               'codeSystem': 'CVX',
@@ -13285,11 +9076,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'SNOMED',
               'text': 'Hepatitis A vaccine adverse reaction [disorder]',
             },
-            {
-              'code': '52',
-              'codeSystem': 'CVX',
-              'text': 'Hep A, adult',
-            },
+            {'code': '52', 'codeSystem': 'CVX', 'text': 'Hep A, adult'},
             {
               'code': '83',
               'codeSystem': 'CVX',
@@ -13300,16 +9087,8 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'CVX',
               'text': 'Hep A, ped/adol, 3 dose',
             },
-            {
-              'code': '85',
-              'codeSystem': 'CVX',
-              'text': 'Hep A, Unspecified',
-            },
-            {
-              'code': '104',
-              'codeSystem': 'CVX',
-              'text': 'HepA-HepB',
-            },
+            {'code': '85', 'codeSystem': 'CVX', 'text': 'Hep A, Unspecified'},
+            {'code': '104', 'codeSystem': 'CVX', 'text': 'HepA-HepB'},
             {
               'code': 'VXC20',
               'codeSystem': 'CDCPHINVS',
@@ -13334,61 +9113,29 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'SNOMED',
               'text': 'Hepatitis B vaccine adverse reaction [disorder]',
             },
-            {
-              'code': '08',
-              'codeSystem': 'CVX',
-              'text': 'Hep B, Adol/peds',
-            },
+            {'code': '08', 'codeSystem': 'CVX', 'text': 'Hep B, Adol/peds'},
             {
               'code': '42',
               'codeSystem': 'CVX',
               'text': 'Hep B, Adol/high risk infant',
             },
-            {
-              'code': '43',
-              'codeSystem': 'CVX',
-              'text': 'Hep B, Adult',
-            },
-            {
-              'code': '44',
-              'codeSystem': 'CVX',
-              'text': 'Hep B, Dialysis',
-            },
+            {'code': '43', 'codeSystem': 'CVX', 'text': 'Hep B, Adult'},
+            {'code': '44', 'codeSystem': 'CVX', 'text': 'Hep B, Dialysis'},
             {
               'code': '45',
               'codeSystem': 'CVX',
               'text': 'Hep B, Unspecified Formulation',
             },
-            {
-              'code': '51',
-              'codeSystem': 'CVX',
-              'text': 'Hib-HepB',
-            },
-            {
-              'code': '102',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-Hib-HepB',
-            },
-            {
-              'code': '104',
-              'codeSystem': 'CVX',
-              'text': 'HepA-HepB',
-            },
-            {
-              'code': '110',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-HepB-IPV',
-            },
+            {'code': '51', 'codeSystem': 'CVX', 'text': 'Hib-HepB'},
+            {'code': '102', 'codeSystem': 'CVX', 'text': 'DTaP-Hib-HepB'},
+            {'code': '104', 'codeSystem': 'CVX', 'text': 'HepA-HepB'},
+            {'code': '110', 'codeSystem': 'CVX', 'text': 'DTaP-HepB-IPV'},
             {
               'code': '132',
               'codeSystem': 'CVX',
               'text': 'DTaP-IPV-Hib-HepB, historical',
             },
-            {
-              'code': '146',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-IPV-Hib-HepB',
-            },
+            {'code': '146', 'codeSystem': 'CVX', 'text': 'DTaP-IPV-Hib-HepB'},
             {
               'code': 'VXC20',
               'codeSystem': 'CDCPHINVS',
@@ -13420,66 +9167,22 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'CVX',
               'text': 'Hib unspecified formulation',
             },
-            {
-              'code': '22',
-              'codeSystem': 'CVX',
-              'text': 'DTP-Hib',
-            },
-            {
-              'code': '46',
-              'codeSystem': 'CVX',
-              'text': 'PRP-D',
-            },
-            {
-              'code': '47',
-              'codeSystem': 'CVX',
-              'text': 'HbOC',
-            },
-            {
-              'code': '48',
-              'codeSystem': 'CVX',
-              'text': 'PRP-T',
-            },
-            {
-              'code': '49',
-              'codeSystem': 'CVX',
-              'text': 'PRP-OMP',
-            },
-            {
-              'code': '50',
-              'codeSystem': 'CVX',
-              'text': 'DTaP/Hib',
-            },
-            {
-              'code': '51',
-              'codeSystem': 'CVX',
-              'text': 'Hib-HepB',
-            },
-            {
-              'code': '102',
-              'codeSystem': 'CVX',
-              'text': 'DTP-Hib-HepB',
-            },
-            {
-              'code': '120',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-IPV/Hib',
-            },
+            {'code': '22', 'codeSystem': 'CVX', 'text': 'DTP-Hib'},
+            {'code': '46', 'codeSystem': 'CVX', 'text': 'PRP-D'},
+            {'code': '47', 'codeSystem': 'CVX', 'text': 'HbOC'},
+            {'code': '48', 'codeSystem': 'CVX', 'text': 'PRP-T'},
+            {'code': '49', 'codeSystem': 'CVX', 'text': 'PRP-OMP'},
+            {'code': '50', 'codeSystem': 'CVX', 'text': 'DTaP/Hib'},
+            {'code': '51', 'codeSystem': 'CVX', 'text': 'Hib-HepB'},
+            {'code': '102', 'codeSystem': 'CVX', 'text': 'DTP-Hib-HepB'},
+            {'code': '120', 'codeSystem': 'CVX', 'text': 'DTaP-IPV/Hib'},
             {
               'code': '132',
               'codeSystem': 'CVX',
               'text': 'DTaP-IPV-Hib-HepB, historical',
             },
-            {
-              'code': '146',
-              'codeSystem': 'CVX',
-              'text': 'DTaP-IPV-Hib-HepB',
-            },
-            {
-              'code': '148',
-              'codeSystem': 'CVX',
-              'text': 'Hib-MenCY-TT',
-            },
+            {'code': '146', 'codeSystem': 'CVX', 'text': 'DTaP-IPV-Hib-HepB'},
+            {'code': '148', 'codeSystem': 'CVX', 'text': 'Hib-MenCY-TT'},
             {
               'code': 'VXC20',
               'codeSystem': 'CDCPHINVS',
@@ -13504,11 +9207,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'SNOMED',
               'text': 'Adverse reaction to yellow fever vaccine [disorder]',
             },
-            {
-              'code': '25',
-              'codeSystem': 'CVX',
-              'text': 'Yellow Fever',
-            },
+            {'code': '25', 'codeSystem': 'CVX', 'text': 'Yellow Fever'},
             {
               'code': 'VXC20',
               'codeSystem': 'CDCPHINVS',
@@ -13533,11 +9232,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'SNOMED',
               'text': 'Adverse reaction caused by zoster vaccine [disorder]',
             },
-            {
-              'code': '121',
-              'codeSystem': 'CVX',
-              'text': 'Zoster live',
-            },
+            {'code': '121', 'codeSystem': 'CVX', 'text': 'Zoster live'},
             {
               'code': 'VXC20',
               'codeSystem': 'CDCPHINVS',
@@ -13917,16 +9612,8 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'CVX',
               'text': 'cholera, unspecified formulation',
             },
-            {
-              'code': '172',
-              'codeSystem': 'CVX',
-              'text': 'cholera, WC-rBS',
-            },
-            {
-              'code': '173',
-              'codeSystem': 'CVX',
-              'text': 'cholera, BivWC',
-            },
+            {'code': '172', 'codeSystem': 'CVX', 'text': 'cholera, WC-rBS'},
+            {'code': '173', 'codeSystem': 'CVX', 'text': 'cholera, BivWC'},
             {
               'code': '174',
               'codeSystem': 'CVX',
@@ -14801,11 +10488,7 @@ final scheduleSupportingData = ScheduleSupportingData.fromJson({
               'codeSystem': 'SNOMED',
               'text': 'Adverse reaction caused by zoster vaccine [disorder]',
             },
-            {
-              'code': '187',
-              'codeSystem': 'CVX',
-              'text': 'Zoster subunit',
-            },
+            {'code': '187', 'codeSystem': 'CVX', 'text': 'Zoster subunit'},
             {
               'code': 'VXC20',
               'codeSystem': 'CDCPHINVS',

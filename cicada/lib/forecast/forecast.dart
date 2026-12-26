@@ -2,15 +2,14 @@ import 'package:cicada/cicada.dart';
 import 'package:fhir_r4/fhir_r4.dart';
 import 'package:riverpod/riverpod.dart';
 
-typedef ForecastResult =
-    ({
-      VaxPatient patient,
-      Map<String, VaxAntigen> agMap,
-      Map<String, List<VaccineGroupForecast>> vaccineGroupForecasts,
-    });
+typedef ForecastResult = ({
+  VaxPatient patient,
+  Map<String, VaxAntigen> agMap,
+  Map<String, List<VaccineGroupForecast>> vaccineGroupForecasts,
+});
 
 class VaccineGroupForecast {
-  VaccineGroupForecast({
+  new({
     required this.vaccineGroupName,
     required this.status,
     this.earliestDate,
@@ -137,12 +136,12 @@ List<SupportingResource> _supportingReferences(
       );
     }
   }
-  final out =
-      refs.toList()..sort(
-        (a, b) => '${a.reference}|${a.display}'.compareTo(
-          '${b.reference}|${b.display}',
-        ),
-      );
+  final out = refs.toList()
+    ..sort(
+      (a, b) => '${a.reference}|${a.display}'.compareTo(
+        '${b.reference}|${b.display}',
+      ),
+    );
   return out;
 }
 
@@ -184,12 +183,11 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
   final prioritizedByGroup = <String, VaxSeries>{};
   for (final entry in antigen.groups.entries) {
     final group = entry.value;
-    final pri =
-        group.prioritizedSeries.isNotEmpty
-            ? group.prioritizedSeries.first
-            : (antigen.contraindication && group.series.isNotEmpty
-                ? group.series.first
-                : null);
+    final pri = group.prioritizedSeries.isNotEmpty
+        ? group.prioritizedSeries.first
+        : (antigen.contraindication && group.series.isNotEmpty
+              ? group.series.first
+              : null);
     if (pri != null) {
       prioritizedByGroup[entry.key] = pri;
     }
@@ -279,15 +277,14 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
       if (pri.series.seriesType == SeriesType.risk) {
         final group = antigen.groups[groupKey];
         if (group != null) {
-          final candidates =
-              group.series
-                  .where(
-                    (s) =>
-                        s != pri &&
-                        s.series.seriesType == SeriesType.risk &&
-                        s.seriesStatus == SeriesStatus.notComplete,
-                  )
-                  .toList();
+          final candidates = group.series
+              .where(
+                (s) =>
+                    s != pri &&
+                    s.series.seriesType == SeriesType.risk &&
+                    s.seriesStatus == SeriesStatus.notComplete,
+              )
+              .toList();
           if (candidates.isNotEmpty) {
             // Prefer the candidate with the latest candidateEarliestDate
             // (most age-appropriate for the patient).
@@ -557,14 +554,12 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
       // vaccine group forecast per partition. The engine does not choose
       // between them — the spec says the patient has both, and FORECASTVG-1
       // scopes a forecast to a series group, not to a vaccine group.
-      final riskBest =
-          bestList
-              .where((s) => s.series.seriesType == SeriesType.risk)
-              .toList();
-      final standardBest =
-          bestList
-              .where((s) => s.series.seriesType != SeriesType.risk)
-              .toList();
+      final riskBest = bestList
+          .where((s) => s.series.seriesType == SeriesType.risk)
+          .toList();
+      final standardBest = bestList
+          .where((s) => s.series.seriesType != SeriesType.risk)
+          .toList();
 
       // When both kinds are present the risk series may not see childhood
       // doses, which were given before its minimum age. Count its dose
@@ -586,10 +581,9 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
       if (standardBest.isNotEmpty) {
         // Exclude aged-out series from the standard forecast unless every
         // standard series is aged out.
-        final nonAgedOut =
-            standardBest
-                .where((s) => s.seriesStatus != SeriesStatus.agedOut)
-                .toList();
+        final nonAgedOut = standardBest
+            .where((s) => s.seriesStatus != SeriesStatus.agedOut)
+            .toList();
         partitions.add(nonAgedOut.isNotEmpty ? nonAgedOut : standardBest);
       }
 
@@ -620,10 +614,9 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
               supportingReferences: _supportingReferences(patient, <VaxSeries>[
                 best,
               ]),
-              antigensNeedingDose:
-                  best.shouldRecieveAnotherDose
-                      ? <String>[antigen.targetDisease]
-                      : const <String>[],
+              antigensNeedingDose: best.shouldRecieveAnotherDose
+                  ? <String>[antigen.targetDisease]
+                  : const <String>[],
               forecastReason: detail.reason,
               administrativeGuidance: detail.guidance,
               contraindicatedCvxCodes: detail.contraCvx,
@@ -684,17 +677,16 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
               forecastVaccineDescriptions: vaxInfo.desc,
               doseNumber: partDoseNum ?? vaxInfo.doseNum,
               isRiskForecast: partIsRisk,
-              antigensNeedingDose:
-                  part.any((s) => s.shouldRecieveAnotherDose)
-                      ? <String>[antigen.targetDisease]
-                      : const <String>[],
+              antigensNeedingDose: part.any((s) => s.shouldRecieveAnotherDose)
+                  ? <String>[antigen.targetDisease]
+                  : const <String>[],
               // `series` is 0..1, so name it only when these agree on one.
-              seriesName:
-                  partSeriesNames.length == 1 ? partSeriesNames.first : null,
-              seriesGroupName:
-                  partSeriesGroupNames.length == 1
-                      ? partSeriesGroupNames.first
-                      : null,
+              seriesName: partSeriesNames.length == 1
+                  ? partSeriesNames.first
+                  : null,
+              seriesGroupName: partSeriesGroupNames.length == 1
+                  ? partSeriesGroupNames.first
+                  : null,
               supportingReferences: _supportingReferences(patient, part),
               forecastReason: detail.reason,
               administrativeGuidance: detail.guidance,
@@ -745,12 +737,9 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
     for (final forRisk in passes) {
       final passBest = <String, List<VaxSeries>>{
         for (final VaxAntigen a in antigens)
-          a.targetDisease:
-              bestByAntigen[a.targetDisease]!
-                  .where(
-                    (s) => (s.series.seriesType == SeriesType.risk) == forRisk,
-                  )
-                  .toList(),
+          a.targetDisease: bestByAntigen[a.targetDisease]!
+              .where((s) => (s.series.seriesType == SeriesType.risk) == forRisk)
+              .toList(),
       };
 
       final statuses = <SeriesStatus>[];
@@ -832,9 +821,7 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
       if (earliestDates.isNotEmpty) {
         if (anyPriority) {
           // Branch 1: min of all earliests, floored at latest dose date
-          vgEarliest = earliestDates.reduce(
-            (a, b) => a < b ? a : b,
-          );
+          vgEarliest = earliestDates.reduce((a, b) => a < b ? a : b);
           VaxDate? latestDoseDate;
           for (final antigen in antigens) {
             for (final group in antigen.groups.values) {
@@ -853,9 +840,7 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
           }
         } else {
           // Branch 2: max of all earliests (latest earliest date)
-          vgEarliest = earliestDates.reduce(
-            (a, b) => a > b ? a : b,
-          );
+          vgEarliest = earliestDates.reduce((a, b) => a > b ? a : b);
         }
       }
 
@@ -864,8 +849,9 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
       if (recommendedDates.isNotEmpty) {
         final minRecommended = recommendedDates.reduce((a, b) => a < b ? a : b);
         if (vgEarliest != null) {
-          vgRecommended =
-              vgEarliest > minRecommended ? vgEarliest : minRecommended;
+          vgRecommended = vgEarliest > minRecommended
+              ? vgEarliest
+              : minRecommended;
         } else {
           vgRecommended = minRecommended;
         }
@@ -909,27 +895,24 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
           // Prefer a Not Complete risk series; fall back to any Not Complete
           // series; last resort is bestList.first (may be Complete → null
           // doseNum, handled below).
-          final riskBest =
-              allBest
-                  .where((s) => s.series.seriesType == SeriesType.risk)
-                  .toList();
-          final notCompleteRisk =
-              riskBest
-                  .where(
-                    (s) =>
-                        s.seriesStatus != SeriesStatus.complete &&
-                        s.seriesStatus != SeriesStatus.immune,
-                  )
-                  .toList();
-          final infoSeries =
-              notCompleteRisk.isNotEmpty
-                  ? notCompleteRisk.first
-                  : bestList.firstWhere(
-                    (s) =>
-                        s.seriesStatus != SeriesStatus.complete &&
-                        s.seriesStatus != SeriesStatus.immune,
-                    orElse: () => bestList.first,
-                  );
+          final riskBest = allBest
+              .where((s) => s.series.seriesType == SeriesType.risk)
+              .toList();
+          final notCompleteRisk = riskBest
+              .where(
+                (s) =>
+                    s.seriesStatus != SeriesStatus.complete &&
+                    s.seriesStatus != SeriesStatus.immune,
+              )
+              .toList();
+          final infoSeries = notCompleteRisk.isNotEmpty
+              ? notCompleteRisk.first
+              : bestList.firstWhere(
+                  (s) =>
+                      s.seriesStatus != SeriesStatus.complete &&
+                      s.seriesStatus != SeriesStatus.immune,
+                  orElse: () => bestList.first,
+                );
           final info = _extractForecastVaccineInfo(infoSeries);
           if (info.cvx.isNotEmpty && multiVaxInfo.cvx.isEmpty) {
             multiVaxInfo = info;
@@ -965,13 +948,13 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
         final vgList = activeScheduleData.vaccineGroups?.vaccineGroup?.where(
           (g) => g.name == groupName,
         );
-        final vgDef =
-            (vgList != null && vgList.isNotEmpty) ? vgList.first : null;
+        final vgDef = (vgList != null && vgList.isNotEmpty)
+            ? vgList.first
+            : null;
         final useMin = vgDef?.administerFullVaccineGroup?.toString() == 'Yes';
-        final aggregatedDoseNum =
-            useMin
-                ? doseNums.reduce((a, b) => a < b ? a : b)
-                : doseNums.reduce((a, b) => a > b ? a : b);
+        final aggregatedDoseNum = useMin
+            ? doseNums.reduce((a, b) => a < b ? a : b)
+            : doseNums.reduce((a, b) => a > b ? a : b);
         multiVaxInfo = (
           cvx: multiVaxInfo.cvx,
           desc: multiVaxInfo.desc,
@@ -979,9 +962,7 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
         );
       }
 
-      final multiDetail = _forecastDetail(
-        passBest.values.expand((l) => l),
-      );
+      final multiDetail = _forecastDetail(passBest.values.expand((l) => l));
       (result[groupName] ??= <VaccineGroupForecast>[]).add(
         VaccineGroupForecast(
           vaccineGroupName: groupName,
@@ -996,12 +977,12 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
           doseNumber: multiVaxInfo.doseNum,
           isRiskForecast: forRisk,
           antigensNeedingDose: antigensNeedingDose,
-          seriesName:
-              passSeriesNames.length == 1 ? passSeriesNames.first : null,
-          seriesGroupName:
-              passSeriesGroupNames.length == 1
-                  ? passSeriesGroupNames.first
-                  : null,
+          seriesName: passSeriesNames.length == 1
+              ? passSeriesNames.first
+              : null,
+          seriesGroupName: passSeriesGroupNames.length == 1
+              ? passSeriesGroupNames.first
+              : null,
           supportingReferences: _supportingReferences(
             patient,
             passBest.values.expand((l) => l),
@@ -1043,9 +1024,7 @@ ForecastResult evaluateForForecast(
   final container = ProviderContainer();
 
   /// Parse out and organize all of the information from input parameters
-  final patient = container.read(
-    patientForAssessmentProvider(parameters),
-  );
+  final patient = container.read(patientForAssessmentProvider(parameters));
 
   container.read(observationsProvider.notifier).setValue(patient.observations);
 

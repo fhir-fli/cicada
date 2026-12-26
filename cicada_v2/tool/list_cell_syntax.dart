@@ -46,13 +46,13 @@ void main() {
       }
     }
   }
-  final sorted =
-      rows.toList()..sort((a, b) {
-        final c = a.$1.compareTo(b.$1);
-        if (c != 0) return c;
-        final s = a.$2.compareTo(b.$2);
-        return s != 0 ? s : a.$3.compareTo(b.$3);
-      });
+  final sorted = rows.toList()
+    ..sort((a, b) {
+      final c = a.$1.compareTo(b.$1);
+      if (c != 0) return c;
+      final s = a.$2.compareTo(b.$2);
+      return s != 0 ? s : a.$3.compareTo(b.$3);
+    });
   String cell(String s) => s.replaceAll(RegExp(r'[\t\r\n]+'), r' \n ');
   final out = StringBuffer('column\tshape\tcell\twhere\n');
   for (final (column, sh, c) in sorted) {

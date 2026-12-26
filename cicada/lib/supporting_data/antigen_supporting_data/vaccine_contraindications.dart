@@ -1,17 +1,15 @@
 import 'package:cicada/cicada.dart';
 
 class VaccineContraindications {
-  VaccineContraindications({this.contraindication});
+  new({this.contraindication});
 
-  factory VaccineContraindications.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return VaccineContraindications(
-      contraindication:
-          (json['contraindication'] as List<dynamic>?)
-              ?.map(
-                (e) =>
-                    VaccineContraindication.fromJson(e as Map<String, dynamic>),
-              )
-              .toList(),
+      contraindication: (json['contraindication'] as List<dynamic>?)
+          ?.map(
+            (e) => VaccineContraindication.fromJson(e as Map<String, dynamic>),
+          )
+          .toList(),
     );
   }
 
@@ -35,16 +33,15 @@ class VaccineContraindications {
     if (contraindication == null) {
       return null;
     } else {
-      final codes =
-          contraindication!.map((e) => e.codeAsInt ?? -1).toList()
-            ..removeWhere((element) => element == -1);
+      final codes = contraindication!.map((e) => e.codeAsInt ?? -1).toList()
+        ..removeWhere((element) => element == -1);
       return codes;
     }
   }
 }
 
 class VaccineContraindication {
-  VaccineContraindication({
+  new({
     this.observationCode,
     this.observationTitle,
     this.contraindicationText,
@@ -52,16 +49,15 @@ class VaccineContraindication {
     this.contraindicatedVaccine,
   });
 
-  factory VaccineContraindication.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return VaccineContraindication(
       observationCode: json['observationCode'] as String?,
       observationTitle: json['observationTitle'] as String?,
       contraindicationText: json['contraindicationText'] as String?,
       contraindicationGuidance: json['contraindicationGuidance'] as String?,
-      contraindicatedVaccine:
-          (json['contraindicatedVaccine'] as List<dynamic>?)
-              ?.map((e) => Vaccine.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      contraindicatedVaccine: (json['contraindicatedVaccine'] as List<dynamic>?)
+          ?.map((e) => Vaccine.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 
@@ -80,8 +76,9 @@ class VaccineContraindication {
       if (contraindicationGuidance != null)
         'contraindicationGuidance': contraindicationGuidance,
       if (contraindicatedVaccine != null)
-        'contraindicatedVaccine':
-            contraindicatedVaccine?.map((e) => e.toJson()).toList(),
+        'contraindicatedVaccine': contraindicatedVaccine
+            ?.map((e) => e.toJson())
+            .toList(),
     };
   }
 

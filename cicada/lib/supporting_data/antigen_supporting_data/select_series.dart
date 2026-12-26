@@ -1,7 +1,7 @@
 import 'package:cicada/cicada.dart';
 
 class SelectSeries {
-  SelectSeries({
+  new({
     this.defaultSeries,
     this.productPath,
     this.seriesGroupName,
@@ -12,26 +12,22 @@ class SelectSeries {
     this.maxAgeToStart,
   });
 
-  factory SelectSeries.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return SelectSeries(
-      defaultSeries:
-          json['defaultSeries'] == null
-              ? null
-              : Binary.fromJson(json['defaultSeries'] as String),
-      productPath:
-          json['productPath'] == null
-              ? null
-              : Binary.fromJson(json['productPath'] as String),
+      defaultSeries: json['defaultSeries'] == null
+          ? null
+          : Binary.fromJson(json['defaultSeries'] as String),
+      productPath: json['productPath'] == null
+          ? null
+          : Binary.fromJson(json['productPath'] as String),
       seriesGroupName: json['seriesGroupName'] as String?,
       seriesGroup: json['seriesGroup'] as String?,
-      seriesPriority:
-          json['seriesPriority'] == null
-              ? null
-              : SeriesPriority.fromJson(json['seriesPriority'] as String),
-      seriesPreference:
-          json['seriesPreference'] == null
-              ? null
-              : SeriesPreference.fromJson(json['seriesPreference'] as String),
+      seriesPriority: json['seriesPriority'] == null
+          ? null
+          : SeriesPriority.fromJson(json['seriesPriority'] as String),
+      seriesPreference: json['seriesPreference'] == null
+          ? null
+          : SeriesPreference.fromJson(json['seriesPreference'] as String),
       minAgeToStart: json['minAgeToStart'] as String?,
       maxAgeToStart: json['maxAgeToStart'] as String?,
     );

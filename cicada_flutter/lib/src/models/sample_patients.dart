@@ -3,7 +3,7 @@ import 'package:cicada_flutter/src/models/patient_info.dart';
 
 /// A pre-loaded sample patient for the demo.
 class SamplePatient {
-  const SamplePatient({
+  const new({
     required this.name,
     required this.description,
     required this.info,

@@ -47,7 +47,7 @@ Map<String, dynamic> _condition(
       ],
     },
     'onsetDateTime': onset,
-    if (abatement != null) 'abatementDateTime': abatement,
+    'abatementDateTime': ?abatement,
   },
 };
 
@@ -69,7 +69,7 @@ Map<String, dynamic> _procedure(
       ],
     },
     if (period == null) 'performedDateTime': '2026-01-01',
-    if (period != null) 'performedPeriod': period,
+    'performedPeriod': ?period,
   },
 };
 
@@ -172,9 +172,7 @@ void main() {
     });
 
     test('with no onset, the recorded date is used', () {
-      final p = pregnancyPeriods([
-        _rec('Z3A.10', recorded: '2025-01-01'),
-      ], []);
+      final p = pregnancyPeriods([_rec('Z3A.10', recorded: '2025-01-01')], []);
       expect(p.single.start, isNull);
       expect(_end(p.single), '2025-08-19');
     });
@@ -508,9 +506,7 @@ void main() {
     const cdsi =
         'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes';
     test('an active group contraindication still applies', () {
-      final r = _forecast([
-        _condition('x', '091', '2025-05-01', system: cdsi),
-      ]);
+      final r = _forecast([_condition('x', '091', '2025-05-01', system: cdsi)]);
       expect(r.agMap['Measles']?.contraindication, isTrue);
     });
 

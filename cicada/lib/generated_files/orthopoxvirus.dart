@@ -38,10 +38,7 @@ final AntigenSupportingData orthopoxvirus = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has history or presence of '
               'atopic dermatitis.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'vaccinia smallpox',
-              'cvx': '75',
-            },
+            {'vaccineType': 'vaccinia smallpox', 'cvx': '75'},
           ],
         },
         {
@@ -58,10 +55,7 @@ final AntigenSupportingData orthopoxvirus = AntigenSupportingData.fromJson({
               'vaccination site or with potentially contaminated materials '
               '(e.g., dressings or clothing).',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'vaccinia smallpox',
-              'cvx': '75',
-            },
+            {'vaccineType': 'vaccinia smallpox', 'cvx': '75'},
           ],
         },
         {
@@ -76,10 +70,7 @@ final AntigenSupportingData orthopoxvirus = AntigenSupportingData.fromJson({
               'dermatitis with extensive areas of denuded skin, psoriasis, '
               'or Darier disease (keratosis follicularis).',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'vaccinia smallpox',
-              'cvx': '75',
-            },
+            {'vaccineType': 'vaccinia smallpox', 'cvx': '75'},
           ],
         },
         {
@@ -100,10 +91,7 @@ final AntigenSupportingData orthopoxvirus = AntigenSupportingData.fromJson({
               'dermatitis with extensive areas of denuded skin, psoriasis, '
               'or Darier disease (keratosis follicularis).',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'vaccinia smallpox',
-              'cvx': '75',
-            },
+            {'vaccineType': 'vaccinia smallpox', 'cvx': '75'},
           ],
         },
         {
@@ -122,10 +110,7 @@ final AntigenSupportingData orthopoxvirus = AntigenSupportingData.fromJson({
               'relapse; or having autoimmune disease with immunodeficiency '
               'as a clinical component.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'vaccinia smallpox',
-              'cvx': '75',
-            },
+            {'vaccineType': 'vaccinia smallpox', 'cvx': '75'},
           ],
         },
         {
@@ -151,10 +136,7 @@ final AntigenSupportingData orthopoxvirus = AntigenSupportingData.fromJson({
               'relapse; or having autoimmune disease with immunodeficiency '
               'as a clinical component.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'vaccinia smallpox',
-              'cvx': '75',
-            },
+            {'vaccineType': 'vaccinia smallpox', 'cvx': '75'},
           ],
         },
         {
@@ -163,10 +145,7 @@ final AntigenSupportingData orthopoxvirus = AntigenSupportingData.fromJson({
           'contraindicationText':
               'Do not vaccinate if the patient is pregnant.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'vaccinia smallpox',
-              'cvx': '75',
-            },
+            {'vaccineType': 'vaccinia smallpox', 'cvx': '75'},
           ],
         },
         {
@@ -180,10 +159,7 @@ final AntigenSupportingData orthopoxvirus = AntigenSupportingData.fromJson({
               'contact with the vaccination site or with potentially '
               'contaminated materials (e.g., dressings or clothing).',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'vaccinia smallpox',
-              'cvx': '75',
-            },
+            {'vaccineType': 'vaccinia smallpox', 'cvx': '75'},
           ],
         },
         {
@@ -192,10 +168,7 @@ final AntigenSupportingData orthopoxvirus = AntigenSupportingData.fromJson({
           'contraindicationText':
               'Do not vaccinate if the patient age is less than 1 year.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'vaccinia smallpox',
-              'cvx': '75',
-            },
+            {'vaccineType': 'vaccinia smallpox', 'cvx': '75'},
           ],
         },
         {
@@ -210,10 +183,7 @@ final AntigenSupportingData orthopoxvirus = AntigenSupportingData.fromJson({
               'vaccination site or with potentially contaminated materials '
               '(e.g., dressings or clothing).',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'vaccinia smallpox',
-              'cvx': '75',
-            },
+            {'vaccineType': 'vaccinia smallpox', 'cvx': '75'},
           ],
         },
         {
@@ -222,10 +192,7 @@ final AntigenSupportingData orthopoxvirus = AntigenSupportingData.fromJson({
           'contraindicationText':
               'Do not vaccinate if the patient is breastfeeding.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'vaccinia smallpox',
-              'cvx': '75',
-            },
+            {'vaccineType': 'vaccinia smallpox', 'cvx': '75'},
           ],
         },
         {
@@ -236,10 +203,7 @@ final AntigenSupportingData orthopoxvirus = AntigenSupportingData.fromJson({
           'contraindicationGuidance':
               'e.g., coronary artery disease or cardiomyopathy',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'vaccinia smallpox',
-              'cvx': '75',
-            },
+            {'vaccineType': 'vaccinia smallpox', 'cvx': '75'},
           ],
         },
         {
@@ -253,10 +217,7 @@ final AntigenSupportingData orthopoxvirus = AntigenSupportingData.fromJson({
               'hypercholesterolemia, heart disease at age 50 years or '
               'younger in a first-degree relative, and smoking.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'vaccinia smallpox',
-              'cvx': '75',
-            },
+            {'vaccineType': 'vaccinia smallpox', 'cvx': '75'},
           ],
         },
       ],
@@ -992,10 +953,7 @@ final AntigenSupportingData orthopoxvirus = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Known exposure to mpox',
-            'code': '241',
-          },
+          'observationCode': {'text': 'Known exposure to mpox', 'code': '241'},
           'description':
               'Administer to persons who are known contacts to someone '
               'with mpox who are identified by public health authorities',

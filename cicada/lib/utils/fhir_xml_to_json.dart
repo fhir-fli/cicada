@@ -47,8 +47,9 @@ void _convertChildren(
     final childType = fieldDef?.type;
 
     if (isArray) {
-      result[name] =
-          elements.map((e) => _convertElement(e, name, childType)).toList();
+      result[name] = elements
+          .map((e) => _convertElement(e, name, childType))
+          .toList();
     } else {
       result[name] = _convertElement(elements.first, name, childType);
     }

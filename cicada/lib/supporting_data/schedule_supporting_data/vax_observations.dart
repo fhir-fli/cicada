@@ -2,14 +2,13 @@ import 'package:cicada/cicada.dart';
 import 'package:fhir_r4/fhir_r4.dart';
 
 class VaxObservations {
-  VaxObservations({this.observation, this.pregnancyDating});
+  new({this.observation, this.pregnancyDating});
 
-  factory VaxObservations.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return VaxObservations(
-      observation:
-          (json['observation'] as List<dynamic>?)
-              ?.map((e) => VaxObservation.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      observation: (json['observation'] as List<dynamic>?)
+          ?.map((e) => VaxObservation.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 
@@ -40,10 +39,9 @@ class VaxObservations {
     if (dating == null) return this;
     final week0 = dating.week0For(targetDisease);
     if (week0 == null) return this;
-    final template =
-        activeScheduleData.observations?.observation
-            ?.where((o) => o.observationCode == onsetOfPregnancyObservation)
-            .firstOrNull;
+    final template = activeScheduleData.observations?.observation
+        ?.where((o) => o.observationCode == onsetOfPregnancyObservation)
+        .firstOrNull;
     if (template == null) return this;
     return VaxObservations(
       observation: [
@@ -65,9 +63,8 @@ class VaxObservations {
     if (observation == null) {
       return null;
     } else {
-      final codes =
-          observation!.map((e) => e.codeAsInt ?? -1).toList()
-            ..removeWhere((element) => element == -1);
+      final codes = observation!.map((e) => e.codeAsInt ?? -1).toList()
+        ..removeWhere((element) => element == -1);
       return codes;
     }
   }
@@ -88,7 +85,7 @@ class VaxObservations {
 }
 
 class VaxObservation {
-  VaxObservation({
+  new({
     this.observationCode,
     this.observationTitle,
     this.group,
@@ -99,7 +96,7 @@ class VaxObservation {
     this.period,
   });
 
-  factory VaxObservation.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return VaxObservation(
       observationCode: json['observationCode'] as String?,
       observationTitle: json['observationTitle'] as String?,
@@ -107,16 +104,12 @@ class VaxObservation {
       indicationText: json['indicationText'] as String?,
       contraindicationText: json['contraindicationText'] as String?,
       clarifyingText: json['clarifyingText'] as String?,
-      codedValues:
-          json['codedValues'] == null
-              ? null
-              : CodedValues.fromJson(
-                json['codedValues'] as Map<String, dynamic>,
-              ),
-      period:
-          json['period'] == null
-              ? null
-              : Period.fromJson(json['period'] as Map<String, dynamic>),
+      codedValues: json['codedValues'] == null
+          ? null
+          : CodedValues.fromJson(json['codedValues'] as Map<String, dynamic>),
+      period: json['period'] == null
+          ? null
+          : Period.fromJson(json['period'] as Map<String, dynamic>),
     );
   }
 
@@ -179,14 +172,13 @@ class VaxObservation {
 }
 
 class CodedValues {
-  CodedValues({this.codedValue});
+  new({this.codedValue});
 
-  factory CodedValues.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return CodedValues(
-      codedValue:
-          (json['codedValue'] as List<dynamic>?)
-              ?.map((e) => CodedValue.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      codedValue: (json['codedValue'] as List<dynamic>?)
+          ?.map((e) => CodedValue.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 
@@ -201,13 +193,9 @@ class CodedValues {
 }
 
 class CodedValue {
-  CodedValue({
-    this.code,
-    this.codeSystem,
-    this.text,
-  });
+  new({this.code, this.codeSystem, this.text});
 
-  factory CodedValue.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return CodedValue(
       code: json['code'] as String?,
       codeSystem: json['codeSystem'] as String?,

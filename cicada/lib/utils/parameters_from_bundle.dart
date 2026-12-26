@@ -11,8 +11,8 @@ Parameters parametersFromBundle(Bundle bundle) => Parameters(
     for (final entry in bundle.entry ?? const <BundleEntry>[])
       if (entry.resource != null)
         ParametersParameter(
-          name:
-              _lowerFirst(entry.resource!.resourceType.toString()).toFhirString,
+          name: _lowerFirst(entry.resource!.resourceType.toString())
+              .toFhirString,
           resource: entry.resource,
         ),
   ],

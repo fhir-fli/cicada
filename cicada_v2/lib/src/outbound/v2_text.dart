@@ -14,13 +14,12 @@ const Separators v2Separators = Separators.standard;
 /// One value escaped for ER7 text; null is empty. A line break would end the
 /// segment, and ST and its kin allow only printable characters, so line
 /// breaks and other control characters become spaces.
-String v2Escape(String? value) =>
-    value == null
-        ? ''
-        : Hl7Escape.escape(
-          value.replaceAll(RegExp(r'[\x00-\x1F\x7F]+'), ' '),
-          v2Separators,
-        );
+String v2Escape(String? value) => value == null
+    ? ''
+    : Hl7Escape.escape(
+        value.replaceAll(RegExp(r'[\x00-\x1F\x7F]+'), ' '),
+        v2Separators,
+      );
 
 /// Components joined by '^', each escaped, trailing empty components dropped.
 String v2Components(List<String?> parts) {
@@ -55,10 +54,9 @@ String v2TimestampZ(DateTime t) {
 
 /// A FHIR date or dateTime ('2026-09-01', '2026-09-01T00:00:00Z') as an HL7
 /// DT ('20260901').
-String v2Date(String fhirDate) =>
-    fhirDate.length < 10
-        ? fhirDate.replaceAll('-', '')
-        : fhirDate.substring(0, 10).replaceAll('-', '');
+String v2Date(String fhirDate) => fhirDate.length < 10
+    ? fhirDate.replaceAll('-', '')
+    : fhirDate.substring(0, 10).replaceAll('-', '');
 
 /// A received message kept as text, for the parts a reply echoes.
 ///
@@ -67,17 +65,16 @@ String v2Date(String fhirDate) =>
 /// parsed and re-encoded copy. That is only sound with the guide's separators,
 /// so any other separators are refused.
 class V2Inbound {
-  V2Inbound._(this.segments);
+  new _(this.segments);
 
   /// Splits [text] into segments. Breaks may be CR, LF or CRLF.
-  factory V2Inbound.parse(String text) {
-    final lines =
-        text
-            .replaceAll('\r\n', '\r')
-            .replaceAll('\n', '\r')
-            .split('\r')
-            .where((l) => l.trim().isNotEmpty)
-            .toList();
+  factory parse(String text) {
+    final lines = text
+        .replaceAll('\r\n', '\r')
+        .replaceAll('\n', '\r')
+        .split('\r')
+        .where((l) => l.trim().isNotEmpty)
+        .toList();
     if (lines.isEmpty || !lines.first.startsWith(r'MSH|^~\&')) {
       throw const FormatException(
         r'The message does not start MSH|^~\& (IZ-12, IZ-13).',

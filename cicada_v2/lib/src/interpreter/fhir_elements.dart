@@ -5,18 +5,10 @@ import 'package:cicada_v2/src/generated/fhir_r4_elements.dart';
 
 /// One element of a FHIR R4 StructureDefinition snapshot.
 class FhirElementDef {
-  const FhirElementDef(
-    this.max,
-    this.types, [
-    this.contentReference,
-  ]) : min = 0;
+  const new(this.max, this.types, [this.contentReference]) : min = 0;
 
   /// A required element (min 1 or more).
-  const FhirElementDef.required(
-    this.max,
-    this.types, [
-    this.contentReference,
-  ]) : min = 1;
+  const new required(this.max, this.types, [this.contentReference]) : min = 1;
 
   /// Minimum cardinality, 0 or 1 (no R4 element requires more than one).
   final int min;
@@ -37,10 +29,10 @@ class FhirElementDef {
 /// the path prefix its elements are listed under (a backbone element's
 /// children are listed under the resource's path, `Patient.contact.name`).
 class FhirScope {
-  const FhirScope(this.type, this.prefix);
+  const new(this.type, this.prefix);
 
   /// The scope at the root of a resource or data type.
-  factory FhirScope.root(String type) => FhirScope(type, type);
+  factory root(String type) => FhirScope(type, type);
 
   final String type;
   final String prefix;
@@ -50,7 +42,7 @@ class FhirScope {
 /// JSON. A choice element is named by its type (`valueString` for
 /// `value[x]` of type string), so [name] may carry the type as a suffix.
 class ResolvedElement {
-  const ResolvedElement(this.def, this.path, this.jsonName, this.type);
+  const new(this.def, this.path, this.jsonName, this.type);
 
   final FhirElementDef def;
 
@@ -83,12 +75,11 @@ ResolvedElement? resolveElement(FhirScope scope, String name) {
   if (direct != null) {
     // An element defined by reference to another (contentReference, such as
     // Observation.component.referenceRange) is a BackboneElement.
-    final type =
-        direct.types.length == 1
-            ? direct.types.single
-            : direct.types.isEmpty && direct.contentReference != null
-            ? 'BackboneElement'
-            : null;
+    final type = direct.types.length == 1
+        ? direct.types.single
+        : direct.types.isEmpty && direct.contentReference != null
+        ? 'BackboneElement'
+        : null;
     return ResolvedElement(direct, '${scope.prefix}.$name', name, type);
   }
   // A choice element written with its type: valueString, onsetDateTime.

@@ -17,7 +17,7 @@ enum ObservationStyle {
 
 /// Configuration for generating test case output from a specific Excel file.
 class TestCaseConfig {
-  const TestCaseConfig({
+  const new({
     required this.excelPath,
     required this.sheetName,
     required this.observationStyle,
@@ -97,15 +97,14 @@ Future<void> main() async {
 /// Returns null if [required] is false and nothing found.
 String? _findExcel(String nameFragment, {bool caseSensitive = true}) {
   final dir = Directory('cicada_generator/lib/test_cases');
-  final matches =
-      dir.listSync().whereType<File>().where((f) {
-        final name = f.path.split('/').last;
-        if (caseSensitive) {
-          return name.contains(nameFragment) && name.endsWith('.xlsx');
-        }
-        return name.toLowerCase().contains(nameFragment.toLowerCase()) &&
-            name.endsWith('.xlsx');
-      }).toList();
+  final matches = dir.listSync().whereType<File>().where((f) {
+    final name = f.path.split('/').last;
+    if (caseSensitive) {
+      return name.contains(nameFragment) && name.endsWith('.xlsx');
+    }
+    return name.toLowerCase().contains(nameFragment.toLowerCase()) &&
+        name.endsWith('.xlsx');
+  }).toList();
   if (matches.isEmpty) return null;
   if (matches.length > 1) {
     throw StateError(
@@ -123,8 +122,9 @@ Future<void> _generateTestCases(TestCaseConfig config) async {
   final sheet = excel[config.sheetName];
 
   // Read headers
-  final headers =
-      sheet.rows.first.map((cell) => cell?.value?.toString() ?? '').toList();
+  final headers = sheet.rows.first
+      .map((cell) => cell?.value?.toString() ?? '')
+      .toList();
 
   // Containers for output
   final testDoses = <String, List<Map<String, dynamic>>>{};
@@ -192,7 +192,7 @@ Future<void> _generateTestCases(TestCaseConfig config) async {
         // It never goes in vaccineCode: no example, profile or mapping in
         // 31 sources puts it there.
         final imm = Immunization(
-          id: '${patient.id}_dose$idx'.toFhirString,
+          id: '${patient.id}_dose$idx'.toFhirId,
           patient: patient.thisReference,
           status: ImmunizationStatusCodes.completed,
           vaccineCode: CodeableConcept(
@@ -205,16 +205,15 @@ Future<void> _generateTestCases(TestCaseConfig config) async {
             ],
             text: vaccineName.isEmpty ? null : vaccineName.toFhirString,
           ),
-          manufacturer:
-              mvx == null || mvx.trim().isEmpty
-                  ? null
-                  : Reference(
-                    identifier: Identifier(
-                      system: FhirUri('http://hl7.org/fhir/sid/mvx'),
-                      value: mvx.trim().toFhirString,
-                    ),
-                    display: mvxDisplays[mvx.trim()]?.toFhirString,
+          manufacturer: mvx == null || mvx.trim().isEmpty
+              ? null
+              : Reference(
+                  identifier: Identifier(
+                    system: FhirUri('http://hl7.org/fhir/sid/mvx'),
+                    value: mvx.trim().toFhirString,
                   ),
+                  display: mvxDisplays[mvx.trim()]?.toFhirString,
+                ),
           occurrenceX: FhirDateTime.fromString(adminDate),
         );
         immunizations.add(imm);
@@ -281,7 +280,7 @@ Future<void> _generateTestCases(TestCaseConfig config) async {
     // Build Parameters bundle
     parametersList.add(
       Parameters(
-        id: 'parameters-${patient.id}'.toFhirString,
+        id: 'parameters-${patient.id}'.toFhirId,
         parameter: [
           // ImmDS $immds-forecast inputs: assessmentDate (date), patient,
           // immunization. ImmDS has no input for clinical history; those
@@ -371,10 +370,9 @@ void _parseObservationCodeColumns(
     if (codeVal.isEmpty && textVal.isEmpty) continue;
 
     final dateVal = rowMap['Observation_Date_$idx'];
-    final dateStr =
-        dateVal != null && dateVal.toString().isNotEmpty
-            ? dateVal.toString().substring(0, 10)
-            : null;
+    final dateStr = dateVal != null && dateVal.toString().isNotEmpty
+        ? dateVal.toString().substring(0, 10)
+        : null;
 
     history.add(
       _buildHistoryResource(codeVal, dateStr, patient, history.length),
@@ -386,13 +384,10 @@ void _parseObservationCodeColumns(
 /// the codes CDC lists for it. Built by
 /// `tool/ig_compare/build_observation_resource_map.py` from the evidence in
 /// TEST-RESOURCE-REVIEW.md. Read once.
-final Map<String, dynamic> _observationResourceMap =
-    jsonDecode(
-          File(
-            'cicada_generator/lib/test_cases/observation_resource_map.json',
-          ).readAsStringSync(),
-        )
-        as Map<String, dynamic>;
+final Map<String, dynamic> _observationResourceMap = jsonDecode(
+  File('cicada_generator/lib/test_cases/observation_resource_map.json')
+      .readAsStringSync(),
+) as Map<String, dynamic>;
 
 CodeableConcept _concept(List<dynamic> codings) => CodeableConcept(
   coding: [
@@ -439,7 +434,7 @@ Resource _buildHistoryResource(
   if (entry == null) {
     throw StateError('CDSi observation $obsCode is not in the resource map');
   }
-  final id = '${patient.id}_obs${index + 1}'.toFhirString;
+  final id = '${patient.id}_obs${index + 1}'.toFhirId;
   final code = _concept(entry['code'] as List<dynamic>);
   final when = date == null ? null : FhirDateTime.fromString(date);
   switch (entry['resource'] as String) {
@@ -478,17 +473,16 @@ Resource _buildHistoryResource(
         code: code,
         patient: patient.thisReference,
         onsetX: when,
-        reaction:
-            severeAllergyObservations.contains(obsCode)
-                ? [
-                  AllergyIntoleranceReaction(
-                    manifestation: [
-                      _hl7Concept('http://snomed.info/sct', '39579001'),
-                    ],
-                    severity: AllergyIntoleranceSeverity.severe,
-                  ),
-                ]
-                : null,
+        reaction: severeAllergyObservations.contains(obsCode)
+            ? [
+                AllergyIntoleranceReaction(
+                  manifestation: [
+                    _hl7Concept('http://snomed.info/sct', '39579001'),
+                  ],
+                  severity: AllergyIntoleranceSeverity.severe,
+                ),
+              ]
+            : null,
       );
     case 'Procedure':
       return Procedure(
@@ -536,15 +530,14 @@ Resource _buildHistoryResource(
       return Observation(
         id: id,
         status: ObservationStatus.final_,
-        category:
-            category == null
-                ? null
-                : [
-                  _hl7Concept(
-                    'http://terminology.hl7.org/CodeSystem/observation-category',
-                    category,
-                  ),
-                ],
+        category: category == null
+            ? null
+            : [
+                _hl7Concept(
+                  'http://terminology.hl7.org/CodeSystem/observation-category',
+                  category,
+                ),
+              ],
         code: code,
         subject: patient.thisReference,
         effectiveX: when,
@@ -568,10 +561,9 @@ void _writeTestDosesDart(
   String label,
 ) {
   final varName = label == 'healthy' ? 'testDoses' : 'testConditionDoses';
-  final sb =
-      StringBuffer()
-        ..writeln('final Map<String, List<Map<String, Object>>> $varName =')
-        ..writeln('    <String, List<Map<String, Object>>>{');
+  final sb = StringBuffer()
+    ..writeln('final Map<String, List<Map<String, Object>>> $varName =')
+    ..writeln('    <String, List<Map<String, Object>>>{');
 
   final patientIds = testDoses.keys.toList()..sort();
   for (final patientId in patientIds) {
@@ -670,12 +662,12 @@ void _writeTestForecastsDart(
   String outputPath,
   String label,
 ) {
-  final varName =
-      label == 'healthy' ? 'testForecasts' : 'testConditionForecasts';
-  final sb =
-      StringBuffer()
-        ..writeln('final Map<String, List<Map<String, String>>> $varName =')
-        ..writeln('    <String, List<Map<String, String>>>{');
+  final varName = label == 'healthy'
+      ? 'testForecasts'
+      : 'testConditionForecasts';
+  final sb = StringBuffer()
+    ..writeln('final Map<String, List<Map<String, String>>> $varName =')
+    ..writeln('    <String, List<Map<String, String>>>{');
 
   final patientIds = testForecasts.keys.toList()..sort();
   for (final patientId in patientIds) {
@@ -713,16 +705,15 @@ Patient _buildPatient(Map<String, dynamic> row) {
     // could not be looked up there. It went untriaged for the whole audit
     // because the id did not survive a copy-paste. The id is CDC's, the
     // whitespace is not.
-    id: row['CDC_Test_ID'].toString().trim().toFhirString,
+    id: row['CDC_Test_ID'].toString().trim().toFhirId,
     // No name: the workbook's Test_Case_Name is a description of the case,
     // not a person's name. Gender is AdministrativeGender: the workbooks
     // carry only F and M.
     birthDate: dob.isNotEmpty ? FhirDate.fromString(dob) : null,
-    gender:
-        genderVal.toLowerCase().startsWith('f')
-            ? AdministrativeGender.female
-            : genderVal.toLowerCase().startsWith('m')
-            ? AdministrativeGender.male
-            : AdministrativeGender.unknown,
+    gender: genderVal.toLowerCase().startsWith('f')
+        ? AdministrativeGender.female
+        : genderVal.toLowerCase().startsWith('m')
+        ? AdministrativeGender.male
+        : AdministrativeGender.unknown,
   );
 }

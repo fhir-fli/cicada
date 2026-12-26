@@ -1,7 +1,7 @@
 import 'package:cicada/cicada.dart';
 
 class VaxSet {
-  VaxSet({
+  new({
     this.setID,
     this.setDescription,
     this.effectiveDate,
@@ -10,17 +10,16 @@ class VaxSet {
     this.condition,
   });
 
-  factory VaxSet.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return VaxSet(
       setID: json['setID'] as String?,
       setDescription: json['setDescription'] as String?,
       effectiveDate: json['effectiveDate'] as String?,
       cessationDate: json['cessationDate'] as String?,
       conditionLogic: json['conditionLogic'] as String?,
-      condition:
-          (json['condition'] as List<dynamic>?)
-              ?.map((e) => VaxCondition.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      condition: (json['condition'] as List<dynamic>?)
+          ?.map((e) => VaxCondition.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 

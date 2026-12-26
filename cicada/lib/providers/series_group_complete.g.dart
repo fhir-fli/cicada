@@ -57,7 +57,7 @@ final class SeriesGroupCompleteProvider
 }
 
 String _$seriesGroupCompleteHash() =>
-    r'385025cfeb98282631a230cc68eb7b2691ab96fe';
+    r'07a76f687ce66f25420d858714af4eab03b40d8e';
 
 /// This provider is used to track the completion of a series group. Each
 /// antigen has a multiple series of vaccines that can provide immunity.

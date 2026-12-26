@@ -192,10 +192,7 @@ void main() {
     });
 
     test('entered-in-error Condition asserts nothing', () {
-      expect(
-        observed([condition('entered-in-error')]),
-        isNot(contains('160')),
-      );
+      expect(observed([condition('entered-in-error')]), isNot(contains('160')));
     });
 
     test('pregnancy as an Observation (LOINC 82810-3, value pregnant)', () {
@@ -274,8 +271,7 @@ void main() {
               'code': {
                 'coding': [
                   {
-                    'system':
-                        'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes',
+                    'system': 'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes',
                     'code': '171',
                   },
                 ],
