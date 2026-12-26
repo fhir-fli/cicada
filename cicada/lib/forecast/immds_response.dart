@@ -423,6 +423,15 @@ List<OperationOutcomeIssue> _clinicalNoteIssues(ForecastResult result) => [
               system: '$_cicadaCs/clinical-check'.toFhirUri,
               code: note.code.toFhirCode,
             ),
+            // The observations the note concerns, so a reader can put it
+            // with the vaccines sharing that antigen (OpenEvidence
+            // 2026-12-25: "warn only for the implicated vaccine and others
+            // sharing its antigen").
+            for (final code in note.observations)
+              Coding(
+                system: '$_cicadaCs/cdsi-observation-codes'.toFhirUri,
+                code: code.toFhirCode,
+              ),
           ],
           text: note.text.toFhirString,
         ),

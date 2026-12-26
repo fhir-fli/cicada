@@ -60,7 +60,23 @@ def dart_set(name, doc, codes):
 def main(meta, policy_path, schedule_path, out_path):
     rules = json.load(open(policy_path, encoding='utf-8'))['allergy_rules']
     aui, names = umls_snomed.snomed_atoms(meta)
-    graph = umls_snomed.load_graph(meta, aui, relas=('isa', 'has_active_ingredient'))
+    relas = ('isa', 'has_active_ingredient', 'due_to')
+    graph = umls_snomed.load_graph(meta, aui, relas=relas)
+    # Live SNOMED links, plus retired links out of a retired concept (an old
+    # record's code keeps its place). A retired link between live concepts
+    # made Myocarditis a Vasculitis and Infective endocarditis an Arteritis:
+    # 452 of 839 Vasculitis subtypes came only that way (review 2026-12-25),
+    # the defect the pregnancy build fixed with active_only. The 2026-12-13
+    # sets were built and reviewed over every link and are left so (a live-
+    # only rebuild drops 2,182 skin and 1,535 override codes, abscesses and
+    # contact dermatitis alike, and needs its own review); the 2026-12-25
+    # additions, which widen through due-to links, use live links.
+    live = umls_snomed.load_graph(meta, aui, relas=relas, active_only=True)
+    for rela in relas:
+        for child, parents in graph[rela].items():
+            if child not in names:
+                live[rela][child] |= parents
+    live_inv = umls_snomed.inverted(live)
     inv = umls_snomed.inverted(graph)
 
     def subtypes(rows, key):
@@ -74,13 +90,67 @@ def main(meta, policy_path, schedule_path, out_path):
            '// observation_map_policy.json allergy_rules and UMLS. Do not hand-edit.\n'
            '// Rulings: OpenEvidence 2026-12-13, recorded in cicada/CLAUDE.md.\n\n']
     sizes = {}
+    # Vasculitis (OpenEvidence 2026-12-25, policy _vasculitis_comment): the
+    # immune-complex and primary vasculitic subtypes leave the verify tier and
+    # are not met, except the keep list, which stays verify.
+    def with_due_to(codes):
+        # Organ involvement is a due-to child, not a subtype (policy
+        # _except_due_to_comment): Glomerulonephritis due to Henoch-Schönlein
+        # purpura follows IgA vasculitis.
+        due = {c for c, causes in live['due_to'].items() if causes & codes}
+        return codes | umls_snomed._descendants(list(due), live_inv['isa']) if due else codes
+
+    def widened(rows, key):
+        # Every-link subtypes as reviewed, plus the due-to children of the
+        # live-link subtypes.
+        return subtypes(rows, key) | with_due_to(
+            umls_snomed._descendants([code for code, _ in rows], live_inv['isa']))
+
+    def retired(key):
+        return {code for code, _ in rules[key]}
+
+    keep = widened(rules['severe_delayed_except_keep'], 'severe_delayed_except_keep')
+    excluded = subtypes(rules['immune_complex_exclude'], 'immune_complex_exclude')
+    vasculitis_not_met = ((widened(rules['severe_delayed_except'], 'severe_delayed_except')
+                           - keep - excluded) | retired('severe_delayed_except_retired'))
     for key, dart in REACTION_SETS.items():
         codes = subtypes(rules[key], key)
         if key == 'other_system':
             codes -= subtypes(rules['other_system_except'], 'other_system_except')
+        if key == 'severe_delayed':
+            # A due-to child of a verify concept is verify (keep included).
+            codes = (widened(rules[key], key) | keep) - vasculitis_not_met
+        if key == 'override':
+            codes |= vasculitis_not_met
         sizes[key] = len(codes)
         roots = ', '.join(f'{c} {d}' for c, d in rules[key])
         out.append(dart_set(dart, f'SNOMED CT reactions, with subtypes: {roots}.', codes))
+
+    immune_complex = ((widened(rules['immune_complex'], 'immune_complex') - keep - excluded)
+                      | retired('severe_delayed_except_retired'))
+    arthus = subtypes(rules['arthus'], 'arthus')
+    sizes['immune_complex'] = len(immune_complex)
+    sizes['arthus'] = len(arthus)
+    out.append(dart_set('immuneComplexReactions',
+                        'SNOMED CT immune-complex reactions (policy immune_complex, with subtypes, '
+                        'less severe_delayed_except_keep): on a record of a previous vaccine dose '
+                        'or of a toxoid, not met but noted (OpenEvidence 2026-12-25).',
+                        immune_complex))
+    out.append(dart_set('arthusReactions',
+                        'SNOMED CT Arthus reactions, with subtypes: on a tetanus or diphtheria '
+                        'toxoid record, ACIP\'s precaution (OpenEvidence 2026-12-25).', arthus))
+    nailfold = subtypes(rules['nailfold_vasculitis'], 'nailfold_vasculitis')
+    escalators = subtypes(rules['nailfold_escalators'], 'nailfold_escalators')
+    if not nailfold <= vasculitis_not_met:
+        raise SystemExit('allergy_rules: a nailfold concept is not in the not-met vasculitis')
+    sizes['nailfold escalators'] = len(escalators)
+    out.append(dart_set('nailfoldVasculitisReactions',
+                        'SNOMED CT nailfold rheumatoid vasculitis, with subtypes: not met unless '
+                        'the record also has a nailfoldEscalatorReactions manifestation '
+                        '(OpenEvidence 2026-12-25).', nailfold))
+    out.append(dart_set('nailfoldEscalatorReactions',
+                        'SNOMED CT gangrene, skin ulcer and neuropathy, with subtypes: beside a '
+                        'nailfold vasculitis, verify (OpenEvidence 2026-12-25).', escalators))
 
     schedule = json.load(open(schedule_path, encoding='utf-8'))
     observations = schedule['observations']
@@ -99,6 +169,36 @@ def main(meta, policy_path, schedule_path, out_path):
     out.append(dart_set('severeAllergyObservations',
                         "CDSi observations that need a severe allergic reaction: every title "
                         "starting 'Severe allergic reaction', plus 080.", severe))
+    dose_linked = {o['observationCode'] for o in observations
+                   if 'previous dose' in o['observationTitle'].lower()}
+    dose_linked |= set(rules['toxoid_observations'])
+    for key in ('toxoid_observations', 'rabies_observations'):
+        for code in rules[key]:
+            if code not in titles:
+                raise SystemExit(f'allergy_rules {key}: observation {code} not in the schedule data')
+    if not set(rules['rabies_observations']) <= dose_linked:
+        raise SystemExit('allergy_rules: a rabies observation is not a previous-dose one')
+    sizes['dose-linked observations'] = len(dose_linked)
+    out.append(dart_set('doseLinkedAllergyObservations',
+                        "CDSi allergy observations tied to a vaccine dose: every title naming "
+                        "'previous dose', plus tetanus and diphtheria toxoid (117, 118).",
+                        dose_linked))
+    out.append(dart_set('toxoidAllergyObservations',
+                        'Observations of a tetanus or diphtheria toxoid dose or component, where '
+                        'an Arthus reaction is ACIP\'s precaution.', set(rules['toxoid_observations'])))
+    for code in rules['arthus_covered_observations']:
+        if code not in dose_linked:
+            raise SystemExit(f'allergy_rules arthus_covered_observations: {code} is not dose-linked')
+    out.append(dart_set('arthusCoveredObservations',
+                        'Observations whose vaccines ACIP\'s Arthus precaution names (DT, Td, '
+                        'DTaP, Tdap: diphtheria, tetanus, pertussis).',
+                        set(rules['arthus_covered_observations'])))
+    out.append(dart_set('arthusCarrierCvx',
+                        'CVX codes of conjugate vaccines with a tetanus- or diphtheria-toxoid '
+                        'carrier: an Arthus reaction after one is verify (OpenEvidence 2026-12-25).',
+                        set(rules['arthus_carrier_cvx'])))
+    out.append(dart_set('rabiesAllergyObservations',
+                        'Observations of a previous rabies vaccine dose.', set(rules['rabies_observations'])))
     out.append(dart_set('nonSevereAllergyObservations',
                         'CDSi allergy observations met by the substance alone.', non_severe))
 

@@ -615,6 +615,7 @@
       ["247471006", "Maculopapular eruption"],
       ["73692007", "Fixed drug eruption"],
       ["402413008", "Arthus type urticaria"],
+      ["29548007", "Arthus reaction"],
       ["403608009", "Serum sickness caused by drug"],
       ["402658008", "Serum sickness type vasculitis"],
       ["9062008", "Ototoxicity"],
@@ -651,6 +652,93 @@
       ["702617007", "Acute generalized exanthematous pustulosis"],
       ["31996006", "Vasculitis"]
     ],
+    "_vasculitis_comment": "OpenEvidence 2026-12-25 (oe_answers/allergy-agep-vasculitis-2026-12-25.md and allergy-immune-complex-arthus-2026-12-25.md): AGEP and vasculitis stay verify, except immune-complex vasculitis and the primary vasculitic diseases, which are not met. severe_delayed_except are those roots: their subtypes leave severe_delayed and join override. severe_delayed_except_keep stay verify even under an except root: ANCA-associated vasculitis (EGPA sits under Hypersensitivity angiitis) and the five concepts SNOMED files under immune-complex roots that OpenEvidence ruled verify (Goodpasture, rheumatoid arthritis with systemic or necrotizing vasculitis, aortitis or arteritis). The two nailfold rheumatoid concepts stay not met. SNOMED CT has no generalized bullous fixed drug eruption concept (searched the 73692007 subtypes and every SNOMED name in UMLS 2025AB), so that verify has no code.",
+    "severe_delayed_except": [
+      ["191306005", "Immunoglobulin A vasculitis"],
+      ["60555002", "Hypersensitivity angiitis"],
+      ["724600007", "Small vessel vasculitis caused by immune complex"],
+      ["718217000", "Cutaneous leukocytoclastic angiitis"],
+      ["402658008", "Serum sickness type vasculitis"],
+      ["190815001", "Cryoglobulinemic vasculitis"],
+      ["239947001", "Essential mixed cryoglobulinemia"],
+      ["402662002", "Necrotizing vasculitis due to mixed cryoglobulinemia"],
+      ["402656007", "Urticarial vasculitis"],
+      ["75053002", "Acute febrile mucocutaneous lymph node syndrome (Kawasaki disease)"],
+      ["414341000", "Giant cell arteritis"],
+      ["400130008", "Temporal arteritis"],
+      ["359789008", "Takayasu's disease"],
+      ["236504007", "Henoch-Schönlein nephritis (no due-to link to IgA vasculitis in UMLS 2025AB)"],
+      ["83699005", "Hypersensitivity reaction mediated by immune complex"],
+      ["1149218009", "Rheumatoid arthritis with isolated nailfold vasculitis (named by the ruling)"],
+      ["402433007", "Rheumatoid arthritis with nailfold and finger-pulp infarcts (named by the ruling)"]
+    ],
+    "_except_due_to_comment": "Review 2026-12-25: organ involvement of a not-met vasculitis (Glomerulonephritis due to Henoch-Schönlein purpura, Myocarditis due to Kawasaki disease, ...) is a SNOMED due-to child, not a subtype, and fell to met under severity severe. Concepts due to a severe_delayed_except, immune_complex or severe_delayed concept (keep included) follow that concept: a due-to child of a verify concept is verify (second review 2026-12-25: Meningitis due to GPA, Pulmonary disease due to EGPA and 26 others fell to met). Due-to children are taken along live SNOMED links only (third review 2026-12-25: retired links made Myocarditis a Vasculitis and pulled in Janeway lesion). (OpenEvidence 2026-12-25: warn on all, 'coded records rarely state organ involvement'). severe_delayed_except_retired: retired SNOMED codes for a not-met concept that old records may still carry (both retired Giant cell arteritis codes; MRCONSO).",
+    "_immune_complex_exclude_comment": "Subtypes of 83699005 that are not a reaction to treat as immune-complex: Histioid leprosy is a form of leprosy, and Urticarial reaction to blood product is urticaria (a skin reaction). Both keep their earlier tiers.",
+    "immune_complex_exclude": [
+      ["240412005", "Histioid leprosy"],
+      ["402414002", "Urticarial reaction to blood product"]
+    ],
+    "severe_delayed_except_retired": [
+      ["87511001", "Giant cell arteritis (retired)"],
+      ["155442004", "Giant cell arteritis (retired)"]
+    ],
+    "severe_delayed_except_keep": [
+      ["722191003", "Antineutrophil cytoplasmic antibody positive vasculitis"],
+      ["195353004", "Granulomatosis with polyangiitis"],
+      ["1144805008", "Microscopic polyangiitis"],
+      ["82275008", "Allergic granulomatosis angiitis (EGPA)"],
+      ["239931003", "Polyangiitis overlap syndrome"],
+      ["50581000", "Goodpasture's syndrome"],
+      ["1149219001", "Rheumatoid arthritis with systemic vasculitis"],
+      ["239943002", "Rheumatoid arthritis with necrotizing vasculitis"],
+      ["38877003", "Rheumatoid arthritis with aortitis"],
+      ["399923009", "Rheumatoid arthritis with arteritis"]
+    ],
+    "_immune_complex_comment": "OpenEvidence 2026-12-25 (allergy-immune-complex-arthus-2026-12-25.md): an immune-complex reaction (immune_complex with subtypes, less severe_delayed_except_keep) on a record of a previous vaccine dose, or of tetanus or diphtheria toxoid, is still not met but gets a note. An Arthus reaction on a toxoid observation is ACIP's precaution (General Best Practices Table 4-1: defer 10 years after the last tetanus-toxoid dose); a rabies record has its own note; any other, clinical review before the next dose. A component-only record (neomycin) gets none.",
+    "immune_complex": [
+      ["402413008", "Arthus type urticaria"],
+      ["29548007", "Arthus reaction"],
+      ["403608009", "Serum sickness caused by drug"],
+      ["402658008", "Serum sickness type vasculitis"],
+      ["191306005", "Immunoglobulin A vasculitis"],
+      ["60555002", "Hypersensitivity angiitis"],
+      ["724600007", "Small vessel vasculitis caused by immune complex"],
+      ["718217000", "Cutaneous leukocytoclastic angiitis"],
+      ["190815001", "Cryoglobulinemic vasculitis"],
+      ["239947001", "Essential mixed cryoglobulinemia"],
+      ["402662002", "Necrotizing vasculitis due to mixed cryoglobulinemia"],
+      ["402656007", "Urticarial vasculitis"],
+      ["75053002", "Acute febrile mucocutaneous lymph node syndrome (Kawasaki disease)"],
+      ["414341000", "Giant cell arteritis"],
+      ["400130008", "Temporal arteritis"],
+      ["359789008", "Takayasu's disease"],
+      ["236504007", "Henoch-Schönlein nephritis"],
+      ["83699005", "Hypersensitivity reaction mediated by immune complex"],
+      ["1149218009", "Rheumatoid arthritis with isolated nailfold vasculitis"],
+      ["402433007", "Rheumatoid arthritis with nailfold and finger-pulp infarcts"]
+    ],
+    "arthus": [
+      ["402413008", "Arthus type urticaria"],
+      ["29548007", "Arthus reaction"]
+    ],
+    "toxoid_observations": ["087", "088", "117", "118"],
+    "_arthus_covered_comment": "ACIP's Arthus precaution names DT, Td, DTaP and Tdap (General Best Practices Table 4-1), whose antigens are diphtheria, tetanus and pertussis: on those observations the precaution note replaces the general one. A combination vaccine's other antigens (polio, hepatitis B, Hib) get the general note (OpenEvidence 2026-12-25: 'warn only for the implicated vaccine and others sharing its antigen'; review 2026-12-25 found Pediarix lost them).",
+    "arthus_covered_observations": ["086", "087", "088", "117", "118"],
+    "_arthus_carrier_comment": "OpenEvidence 2026-12-25: a conjugate vaccine whose carrier protein is tetanus or diphtheria toxoid, as the Arthus trigger: 'the table does not say whether these count. Verify is a reasonable policy choice.' CVX products with a tetanus- or diphtheria-toxoid carrier, from their CVX names and labels: Hib PRP-D (46) and PRP-T (48), MenACWY-D (114), Hib-MenCY-TT (148), PCV10 (177, protein D, TT and DT carriers), MenACWY-TT (203) and MenACWY-TT with MenB (316). CRM197 carriers (PCV13, PCV15, PCV20, PCV21, MenACWY-CRM) are a non-toxic mutant of diphtheria toxin, not a toxoid, and are not listed; unspecified formulations are not either, nor CVX 190 typhoid conjugate, which names no product (Typbar-TCV has a tetanus toxoid carrier, TyphiBEV CRM197). The note does not depend on the record reaching an observation.",
+    "arthus_carrier_cvx": ["46", "48", "114", "148", "177", "203", "316"],
+    "_nailfold_comment": "OpenEvidence 2026-12-25: the two nailfold rheumatoid concepts are not met, but 'Digital gangrene, ulcers or neuropathy in the same record should move them to verify.' Escalators with subtypes: gangrene of finger or toe (digital gangrene; the Gangrenous disorder root brought in about 150 non-digital concepts), Skin ulcer, Neuropathy, Peripheral nerve disease.",
+    "nailfold_vasculitis": [
+      ["1149218009", "Rheumatoid arthritis with isolated nailfold vasculitis"],
+      ["402433007", "Rheumatoid arthritis with nailfold and finger-pulp infarcts"]
+    ],
+    "nailfold_escalators": [
+      ["195304004", "Gangrene of finger"],
+      ["195302000", "Gangrene of toe"],
+      ["46742003", "Skin ulcer"],
+      ["386033004", "Neuropathy"],
+      ["302226006", "Peripheral nerve disease"]
+    ],
+    "rabies_observations": ["113"],
     "egg_non_allergic": [
       ["116289008", "Abdominal bloating"],
       ["248134002", "Aversion to food or drink"]

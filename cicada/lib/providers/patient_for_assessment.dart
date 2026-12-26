@@ -310,6 +310,7 @@ class PatientForAssessment extends _$PatientForAssessment {
             reference: immunization.id == null
                 ? null
                 : 'Immunization/${immunization.id}',
+            observations: const <String>[],
           ));
         }
         clinicalNotes.addAll(
@@ -376,6 +377,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                 '${dose.dateGiven} follows a live dose reported from memory '
                 'on $recalled by under 28 days. Counted; review.',
             reference: 'Immunization/${dose.doseId}',
+            observations: const <String>[],
           ));
         }
       }
@@ -415,6 +417,7 @@ class PatientForAssessment extends _$PatientForAssessment {
         dosesAfterAssessment,
         chartObservations,
         clinicalNotes,
+        recalledOut,
       );
     }
   }
@@ -442,6 +445,7 @@ class PatientForAssessment extends _$PatientForAssessment {
     List<VaxDose> dosesAfterAssessment,
     List<Observation> chartObservations,
     List<ClinicalNote> clinicalNotes,
+    List<(VaxDate, String?)> recalledOut,
   ) {
     final bd = birthdate ?? VaxDate(1900, 01, 01);
     // Which resource asserted each CDSi observation, so a risk-driven
@@ -516,8 +520,46 @@ class PatientForAssessment extends _$PatientForAssessment {
       bd,
       others: otherRecords,
     );
+    // Not-met allergy records that still carry a note (OpenEvidence
+    // 2026-12-25, [allergyRecordNote]), by record, note and observation.
+    final allergyNotes = <SupportingResource, Map<AllergyNote, Set<String>>>{};
+    for (final allergy in allergies) {
+      // Arthus after a toxoid-carrier conjugate: about the DTaP-group
+      // vaccines, not the record's own observation, so it neither needs one
+      // (MenQuadfi reaches none) nor yields to another record meeting it.
+      if (arthusAfterToxoidCarrier(allergy)) {
+        final source = (
+          reference: allergy.id == null
+              ? null
+              : 'AllergyIntolerance/${allergy.id}',
+          display: _displayOf(
+            allergy.code ?? allergy.reaction?.firstOrNull?.substance,
+          ),
+        );
+        (allergyNotes[source] ??=
+                <AllergyNote, Set<String>>{})[AllergyNote.arthusCarrierVerify] =
+            <String>{};
+      }
+    }
     for (final allergy in allergies) {
       for (final v in allergyObservationVerdicts(allergy)) {
+        final observationCode = v.observation.observationCode;
+        if (v.assertion == AllergyAssertion.notMet && observationCode != null) {
+          final note = allergyRecordNote(allergy, observationCode);
+          if (note != null) {
+            final source = (
+              reference: allergy.id == null
+                  ? null
+                  : 'AllergyIntolerance/${allergy.id}',
+              display: _displayOf(
+                allergy.code ?? allergy.reaction?.firstOrNull?.substance,
+              ),
+            );
+            final byNote = allergyNotes[source] ??=
+                <AllergyNote, Set<String>>{};
+            (byNote[note] ??= <String>{}).add(observationCode);
+          }
+        }
         apply(
           v,
           allergy.id == null ? null : 'AllergyIntolerance/${allergy.id}',
@@ -570,6 +612,18 @@ class PatientForAssessment extends _$PatientForAssessment {
         observationsToVerify.remove(code);
       }
     }
+
+    final metCodes = {for (final o in observations) o.observationCode};
+    final immuneComplexNotes = _allergyNoteTexts(
+      allergyNotes,
+      metCodes,
+      // A dose reported from memory and left out of evaluation is still a
+      // tetanus-toxoid exposure for the Arthus clock.
+      [for (final d in pastDoses) (d.dateGiven, d.cvx), ...recalledOut],
+      assessmentDate == null
+          ? VaxDate.now()
+          : VaxDate.fromDateTime(assessmentDate),
+    );
 
     // Race from the Patient's US Core race extension (CDSi 245, see
     // raceOfPatient), asserted for the whole record: race has no period.
@@ -655,6 +709,7 @@ class PatientForAssessment extends _$PatientForAssessment {
       dosesAfterAssessment: dosesAfterAssessment,
       clinicalNotes: [
         ...clinicalNotes,
+        ...immuneComplexNotes,
         // OpenEvidence 2026-12-24 (engine-pregnancy-dating-recall-2026-12-24.md
         // 1c, 1e): "show 'confirm gestational age before giving'" beside RSV.
         // OpenEvidence 2026-12-24 (1b): Tdap "recommended through 36w6d; may
@@ -670,6 +725,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                 'days of pregnancy, as early in that window as possible; may '
                 'still be given until delivery.',
             reference: null,
+            observations: const <String>[],
           ),
         if (dating != null && dating.confirmGestationalAge)
           (
@@ -685,7 +741,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                 '${dating.rsvNote ?? 'Pregnancy dated only by '
                         '${dating.source}. Confirm gestational age before '
                         'giving RSV vaccine.'} $rsvMaternalWindow',
-            reference: null,
+            reference: null, observations: const <String>[],
           ),
         // OpenEvidence 2026-12-25: "Keep the 7-day flag as a separate,
         // general dating alert."
@@ -696,6 +752,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                 'Pregnancy dating sources disagree by more than 7 days; '
                 'dated from ${dating.source}. Confirm the due date.',
             reference: null,
+            observations: const <String>[],
           ),
         // 1f: "flag the missing outcome".
         if (dating != null && dating.missingOutcome)
@@ -707,7 +764,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                 'Confirm the pregnancy due ${dating.missingOutcomeDue} ended: '
                 'no delivery or loss is recorded. This pregnancy is dated '
                 'from ${dating.source}.',
-            reference: null,
+            reference: null, observations: const <String>[],
           ),
         if (pregnantNow && !onsetSent && dating == null)
           (
@@ -717,6 +774,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                 'Tdap and RSV vaccine are indicated, timing unknown. Enter a '
                 'due date or gestational age.',
             reference: null,
+            observations: const <String>[],
           ),
       ],
     );
@@ -764,6 +822,7 @@ List<ClinicalNote> _countedRecallNotes(
             'counted; it is from an earlier season and decides 1 versus 2 '
             'doses. Confirm it.',
         reference: reference,
+        observations: const <String>[],
       ),
     if (!isLiveForSpacing(dose.cvx) &&
         !_typedInfluenza(dose.cvx) &&
@@ -776,6 +835,7 @@ List<ClinicalNote> _countedRecallNotes(
             'memory. If it was the nasal (live) vaccine, wait until '
             '${dose.dateGiven.change('28 days')} before another live vaccine.',
         reference: reference,
+        observations: const <String>[],
       ),
   ];
 }
@@ -921,3 +981,176 @@ const rsvMaternalWindow =
     'RSV vaccine is given at 32 weeks 0 days through 36 weeks 6 days of '
     'pregnancy, September through January in most of the continental '
     'United States.';
+
+/// The notes not-met allergy records carry ([allergyRecordNote]):
+/// OpenEvidence 2026-12-25 (oe_answers/
+/// allergy-immune-complex-arthus-2026-12-25.md), whose suggested texts these
+/// are. An observation another record met is left out: it is a
+/// contraindication either way. Each note lists its observations, so a reader
+/// can put it with those vaccines.
+List<ClinicalNote> _allergyNoteTexts(
+  Map<SupportingResource, Map<AllergyNote, Set<String>>> notes,
+  Set<String?> metCodes,
+  List<(VaxDate, String?)> doses,
+  VaxDate assessedOn,
+) {
+  final titles = <String, String>{
+    for (final o
+        in activeScheduleData.observations?.observation ??
+            const <VaxObservation>[])
+      if (o.observationCode != null)
+        o.observationCode!: o.observationTitle ?? '',
+  };
+  // The vaccine an observation names: "after previous dose of Pertussis",
+  // "to tetanus toxoid".
+  String vaccineOf(String code) {
+    final title = titles[code] ?? code;
+    final m = RegExp(
+      r'(?:after (?:a )?previous dose(?: or to a component)? of|to) (.+)$',
+      caseSensitive: false,
+    ).firstMatch(title);
+    return (m?.group(1) ?? title).replaceFirst(RegExp(r' vaccine$'), '');
+  }
+
+  final clock = _arthusClock(doses, assessedOn);
+  final out = <ClinicalNote>[];
+  final sources = notes.keys.toList()
+    ..sort(
+      (a, b) => '${a.reference}|${a.display}'.compareTo(
+        '${b.reference}|${b.display}',
+      ),
+    );
+  for (final source in sources) {
+    final byNote = <AllergyNote, List<String>>{
+      for (final e in notes[source]!.entries)
+        if (e.key == AllergyNote.arthusCarrierVerify ||
+            e.value.any((c) => !metCodes.contains(c)))
+          e.key: [
+            for (final c in e.value)
+              if (!metCodes.contains(c)) c,
+          ]..sort(),
+    };
+    final record = source.reference ?? source.display ?? 'An allergy record';
+    final arthus = byNote[AllergyNote.arthusPrecaution];
+    if (arthus != null) {
+      out.add((
+        code: 'arthus-precaution',
+        text: _arthusText(record, clock),
+        reference: source.reference,
+        observations: arthus,
+      ));
+    }
+    final carrier = byNote[AllergyNote.arthusCarrierVerify];
+    if (carrier != null && arthus == null) {
+      out.add((
+        code: 'arthus-carrier-verify',
+        text: _arthusCarrierText(record, clock),
+        reference: source.reference,
+        observations: const <String>[],
+      ));
+    }
+    final rabies = byNote[AllergyNote.rabiesImmuneComplex];
+    if (rabies != null) {
+      out.add((
+        code: 'rabies-immune-complex',
+        text:
+            'Immune complex-like reaction after rabies vaccine ($record): '
+            'avoid further pre-exposure or booster doses unless exposure risk '
+            'is high and titer is unsatisfactory. Do not withhold '
+            'post-exposure prophylaxis on this basis; seek specialist or '
+            'health department advice.',
+        reference: source.reference,
+        observations: rabies,
+      ));
+    }
+    final general = byNote[AllergyNote.immuneComplexAfterDose];
+    if (general != null) {
+      final vaccines = {for (final c in general) vaccineOf(c)}.toList()..sort();
+      out.add((
+        code: 'immune-complex-after-dose',
+        text:
+            'Not a contraindication. Immune-complex reaction or vasculitis '
+            'recorded after a previous dose of ${vaccines.join(', ')} '
+            '($record): clinical review before the next dose. Confirm '
+            'diagnosis, timing, organ involvement and other causes; consider '
+            'whether the dose is still needed (antibody titer where useful).',
+        reference: source.reference,
+        observations: general,
+      ));
+    }
+  }
+  return out;
+}
+
+/// ACIP's Arthus clock (General Best Practice Guidelines, Table 4-1: "defer
+/// vaccination until at least 10 years have elapsed since the last
+/// tetanus-toxoid-containing vaccine"): the last dose with a tetanus antigen
+/// on or before the assessment date (OpenEvidence 2026-12-25: "10 years from
+/// the last tetanus toxoid-containing dose, not from the reaction"), and the
+/// date 10 years on; null with no dated tetanus dose.
+({VaxDate last, VaxDate until, bool passed})? _arthusClock(
+  List<(VaxDate, String?)> doses,
+  VaxDate assessedOn,
+) {
+  VaxDate? last;
+  for (final (date, cvx) in doses) {
+    if (cvx == null || date > assessedOn) continue;
+    if (!antigensFromCvx(cvx).contains('Tetanus')) continue;
+    if (last == null || date > last) last = date;
+  }
+  if (last == null) return null;
+  final until = last.change('10 years');
+  return (last: last, until: until, passed: until <= assessedOn);
+}
+
+const _arthusConfirm =
+    'Confirm the reaction: Arthus usually starts 4-12 hours after the dose, '
+    'with severe pain, swelling and induration, sometimes hemorrhage or '
+    'necrosis. Assess the need for tetanus immune globulin separately.';
+
+/// OpenEvidence 2026-12-25: "Show the dose with the warning and a calculated
+/// 'defer until' date, and suppress automated reminders until then"; past 10
+/// years, "show the history without a deferral"; no date, "warn without a
+/// date".
+String _arthusText(
+  String record,
+  ({VaxDate last, VaxDate until, bool passed})? clock,
+) {
+  const head =
+      'Arthus-type reaction after a previous tetanus- or '
+      'diphtheria-toxoid vaccine';
+  if (clock == null) {
+    return '$head ($record): ACIP precaution. Defer DTaP, Tdap, DT and Td '
+        'until 10 years after the last tetanus-toxoid dose, including for '
+        'wound care; no dated tetanus-toxoid dose is recorded. '
+        '$_arthusConfirm';
+  }
+  final lastDate = clock.last.toFhirDate();
+  if (clock.passed) {
+    return '$head ($record). The last tetanus-toxoid dose was $lastDate, '
+        '10 or more years ago, so the ACIP precaution no longer defers a dose.';
+  }
+  return '$head ($record): ACIP precaution. Defer DTaP, Tdap, DT and Td '
+      'until ${clock.until.toFhirDate()}, 10 years after the last '
+      'tetanus-toxoid dose ($lastDate), including for wound care; suppress '
+      'reminders until then. $_arthusConfirm';
+}
+
+/// OpenEvidence 2026-12-25: a conjugate vaccine with a toxoid carrier as the
+/// Arthus trigger, "Verify is a reasonable policy choice".
+String _arthusCarrierText(
+  String record,
+  ({VaxDate last, VaxDate until, bool passed})? clock,
+) {
+  final when = clock == null
+      ? 'no dated tetanus-toxoid dose is recorded to count 10 years from'
+      : clock.passed
+      ? 'it no longer defers a dose: the last tetanus-toxoid dose '
+            '(${clock.last.toFhirDate()}) was 10 or more years ago'
+      : 'it would defer them until ${clock.until.toFhirDate()}, 10 years '
+            'after the last tetanus-toxoid dose (${clock.last.toFhirDate()})';
+  return 'Arthus-type reaction after a conjugate vaccine with a tetanus- or '
+      'diphtheria-toxoid carrier ($record): verify whether the ACIP Arthus '
+      'precaution for DTaP, Tdap, DT and Td applies; ACIP does not say. If it '
+      'does, $when. $_arthusConfirm';
+}

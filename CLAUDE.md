@@ -296,7 +296,25 @@ test cases send CDSi observation codes directly and never reach this path**;
   recommendation it would contraindicate (supportingPatientInformation). Each warning states its own
   reason (`VerifyReason`, one per path above: no severe reaction, coded record with no
   severity, SJS/TEN/DRESS, other aminoglycoside, typed allergy with only non-allergic
-  reactions, no type with an unclassed reaction); until 2026-12-25 all six printed the first. No UNII: no US Core
+  reactions, no type with an unclassed reaction); until 2026-12-25 all six printed the first.
+  OpenEvidence 2026-12-25 (`oe_answers/allergy-agep-vasculitis-2026-12-25.md`,
+  `allergy-immune-complex-arthus-2026-12-25.md`): AGEP, unspecified and ANCA vasculitis, Goodpasture
+  and systemic rheumatoid vasculitis stay verify; immune-complex vasculitis (IgA, hypersensitivity,
+  cryoglobulinemic, urticarial, leukocytoclastic, serum sickness), Kawasaki, giant cell and Takayasu
+  arteritis and the two nailfold rheumatoid codes are not met (policy `severe_delayed_except`,
+  `_keep`). An immune-complex reaction on a previous-dose or toxoid record is not met but noted
+  (`allergyRecordNote`; clinical-check arthus-precaution with a defer-until date 10 years after the
+  last tetanus dose, rabies-immune-complex, immune-complex-after-dose); a component-only one
+  (neomycin) gets nothing. Review fixes the same day: organ involvement (SNOMED due-to children,
+  Henoch-Schönlein nephritis, myocarditis due to Kawasaki) follows its vasculitis; 83699005 and
+  both retired giant cell arteritis codes are not met; nailfold plus gangrene, skin ulcer or
+  neuropathy is verify; the Arthus note covers only DTaP-group observations, so Pediarix's polio
+  and hepatitis B get the general note; a toxoid-carrier conjugate (policy `arthus_carrier_cvx`,
+  not CRM197) gets arthus-carrier-verify; recalled tetanus doses count for the clock; each note
+  carries its observations (`ClinicalNote.observations`). Second review: due-to children of
+  verify concepts (Meningitis due to GPA, 28 in all, along live SNOMED links only) are verify; the nailfold escalator is digital
+  gangrene only; Histioid leprosy and blood-product urticaria are excluded from immune-complex; CVX
+  190 left out (no product); the carrier note needs no observation. No UNII: no US Core
   binding of AllergyIntolerance.code includes it. A direct CDSi observation code is met as
   stated, and WHO mode's own observation numbers are untouched. CDC's test cases send CDC's
   own codes, not CDSi codes, so `test_case_generator.dart` gives a severe-tier case's

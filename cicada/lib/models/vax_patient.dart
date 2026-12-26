@@ -28,9 +28,15 @@ enum ImplausibleDoseReason {
 typedef ImplausibleDose = ({VaxDose dose, ImplausibleDoseReason reason});
 
 /// A note for the clinician beside the forecast: a code in the cicada
-/// clinical-check code system, the sentence to show, and the record it is
-/// about.
-typedef ClinicalNote = ({String code, String text, String? reference});
+/// clinical-check code system, the sentence to show, the record it is
+/// about, and the CDSi observations it concerns (empty for most notes), so a
+/// reader can put it with the vaccines those observations name.
+typedef ClinicalNote = ({
+  String code,
+  String text,
+  String? reference,
+  List<String> observations,
+});
 
 class VaxPatient {
   new({
