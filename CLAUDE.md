@@ -320,6 +320,22 @@ test cases send CDSi observation codes directly and never reach this path**;
   own codes, not CDSi codes, so `test_case_generator.dart` gives a severe-tier case's
   AllergyIntolerance the reaction the case asserts (anaphylaxis, severity severe); without
   it 23 condition cases fell to "verify".
+- 2026-12-26 (Grey "yes"): CDC's coded values list only some products under each "after previous
+  dose of" observation (113 Rabies lacked Imovax 175 and RabAvert 176). The builder adds every CVX
+  CDC's own cvx-to-antigen map gives the observation's antigen (policy `previous_dose_cvx`;
+  combination products go under each antigen they carry). A generic observation blocks the whole
+  group and a formulation's own observation only its type, so no added product reaches a generic
+  one: mRNA COVID-19 (display "mRNA") is 287 only, Novavax ("rS-nanoparticle") 288 only, 122 takes
+  nothing new; influenza takes nothing new (085 blocks all; 192, 193, 194 have no coded values and
+  194's blocked list names no recombinant product); 167 (unknown serogroups) is not 116; 100 and
+  172 take nothing (188 is unspecified). CDC's own rows still break the rule (153, 155 under 085;
+  208 under 122). Open with OpenEvidence (OE-PREVIOUS-DOSE-CVX-QUESTION.txt): the influenza
+  assignment, and COVID-19's 208 and products of no listed type.
+  CDC lists CVX 25 (oral typhoid) under 099 Yellow Fever; graded `disjoint`, yellow fever is 37,
+  183, 184 (CDC-REPORT.md finding 11). The build stops on any policy entry that matches nothing
+  (tests in `cicada_generator/tool/tests/test_previous_dose_cvx.py`). Medication records
+  (MedicationStatement, MedicationRequest, MedicationAdministration) assert no allergy
+  observation: until this date a flu shot recorded as one raised "allergy to verify" for 085.
 - 2026-12-14 (Grey "yes"): every ICD-10-CM row not yet answered by OpenEvidence goes to it,
   including the 5,104 Claude decided alone (4,845 confident proposals of 2026-10-18 and the
   later rebuilds; 569 yes). `write_oe_code_questions.py` now asks every row whose "decided

@@ -1,9 +1,9 @@
 To: IISinfo@cdc.gov
-Subject: CDSi 4.66 supporting data: one more problem (Tdap in pregnancy)
+Subject: CDSi 4.66 supporting data: two more problems (Tdap in pregnancy, yellow fever CVX)
 
 Good day,
 
-Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found one more.
+Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found two more.
 
 Finding 10: Tdap in pregnancy falls past due a week before ACIP's window closes.
 
@@ -13,7 +13,15 @@ The maternal RSV series in the same release reads its range the other way: ACIP'
 
 Fix: a latest recommended interval of 37 weeks for the Tdap pregnancy dose, matching RSV.
 
-The full report, now with this finding as number 10, is public:
+Finding 11: CVX 25 (oral typhoid) is listed as the yellow fever vaccine.
+
+Observation 099 (Severe allergic reaction after previous dose of Yellow Fever) lists one CVX code, 25, with the text "Yellow Fever". CVX 25 is oral typhoid vaccine. Your own CVX to Antigen Map gives 25 the antigen Typhoid, and the same release lists 25 correctly under observation 084 (Typhoid). The yellow fever vaccines are CVX 37, 183 and 184, and none of them is listed under 099.
+
+So a severe allergic reaction to oral typhoid vaccine reads as a contraindication to yellow fever vaccine, and a reaction recorded against a yellow fever vaccine by its CVX code reads as nothing.
+
+Fix: under 099, replace CVX 25 with 37, 183 and 184.
+
+The full report, now with these as findings 10 and 11, is public:
 https://github.com/fhir-fli/cicada/blob/main/CDC-REPORT.md
 
 Thank you,

@@ -396,6 +396,52 @@ void main() {
       expect(json, isNot(contains('allergy-to-verify')));
     });
 
+    // A medication record names a product given or ordered, not a reaction
+    // (review 2026-12-26). CVX 150 is one CDC itself lists under 085; 175
+    // (Imovax) reaches 113 through the cvx-to-antigen map.
+    test('a vaccine recorded as a medication raises no allergy', () {
+      for (final (type, field) in [
+        ('MedicationAdministration', 'effectiveDateTime'),
+        ('MedicationStatement', 'effectiveDateTime'),
+        ('MedicationRequest', 'authoredOn'),
+      ]) {
+        for (final cvx in ['150', '175']) {
+          final params = request(neomycin()).toJson();
+          (params['parameter'] as List).removeLast();
+          (params['parameter'] as List).add({
+            'name': 'medication',
+            'resource': {
+              'resourceType': type,
+              'id': 'm1',
+              'status': type == 'MedicationRequest' ? 'active' : 'completed',
+              if (type == 'MedicationRequest') 'intent': 'order',
+              'medicationCodeableConcept': {
+                'coding': [
+                  {'system': 'http://hl7.org/fhir/sid/cvx', 'code': cvx},
+                ],
+              },
+              'subject': {'reference': 'Patient/p1'},
+              field: '2026-01-10',
+            },
+          });
+          final result = evaluateForForecast(Parameters.fromJson(params));
+          final json = buildImmdsResponse(result).toJson().toString();
+          expect(
+            json,
+            isNot(contains('allergy-to-verify')),
+            reason: '$type $cvx',
+          );
+          expect(
+            (result.vaccineGroupForecasts['Influenza'] ?? const []).any(
+              (f) => f.status == SeriesStatus.contraindicated,
+            ),
+            isFalse,
+            reason: '$type $cvx',
+          );
+        }
+      }
+    });
+
     test('the allergy-to-verify issue names the record in expression', () {
       // OpenEvidence 2026-12-25 (v2-reply-2026-12-25.md, 7): the note goes
       // with every recommendation the allergy affects, so a reader must be
@@ -836,6 +882,16 @@ void main() {
         );
       });
 
+      // CDC lists only CVX 18, 40 and 90 under 113; Imovax (175) and RabAvert
+      // (176), the US rabies vaccines, come from CDC's cvx-to-antigen map
+      // (policy previous_dose_cvx, 2026-12-26).
+      test('rabies by Imovax or RabAvert: the rabies note', () {
+        for (final product in ['175', '176']) {
+          final n = notes(_allergy(cvx, product, reactions: [serumSickness]));
+          expect(n.map(code), ['rabies-immune-complex'], reason: product);
+        }
+      });
+
       test('Pediarix: the Arthus precaution for DTaP, the general note for '
           'polio and hepatitis B (review 2026-12-25)', () {
         final n = notes(_allergy(cvx, '110', reactions: [arthus], id: 'ped'));
@@ -981,10 +1037,20 @@ void main() {
 
       test('the carrier note needs no observation and no other record removes '
           'it (second review 2026-12-25)', () {
-        // MenQuadfi (CVX 203) reaches no observation.
-        expect(notes(_allergy(cvx, '203', reactions: [arthus])).map(code), [
+        // MenQuadfi (CVX 203) reached no observation until 2026-12-26; CDC's
+        // cvx-to-antigen map now files it under 095 (policy
+        // previous_dose_cvx), so it also takes the general note, as Hib
+        // PRP-T does. The carrier note still comes first and alone of its
+        // kind.
+        final menQuadfi = notes(_allergy(cvx, '203', reactions: [arthus]));
+        expect(menQuadfi.map(code), [
           'arthus-carrier-verify',
+          'immune-complex-after-dose',
         ]);
+        expect(
+          menQuadfi[1].details!.text!.valueString,
+          contains('dose of Meningococcal'),
+        );
         final n = notes(
           _allergy(cvx, '48', reactions: [arthus], id: 'a'),
           doses: [

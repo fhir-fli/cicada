@@ -1,11 +1,11 @@
-# Ten defects to report to CDC — CDSi 4.66-508
+# Eleven defects to report to CDC — CDSi 4.66-508
 
 Found on 4.65-508. All nine were checked again on 2026-11-28 against 4.66-508
 (published 2026-10-09), in its Excel and its XML, and all nine are still there.
 Its release notes mention none of them.
 
 Found while running cicada against the published test cases. Findings 1-3 and
-7-9 are defects in the **supporting data**, 4 is a defective **test
+7-11 are defects in the **supporting data**, 4 is a defective **test
 expectation**, 6 is an indication asked for by a test and carried by no series
 that could apply to that patient, and 5 is the underlying-conditions workbook as
 a whole being older than the data it is tested against. Each was
@@ -370,6 +370,30 @@ matching RSV.
 Cicada keeps CDC's 36 weeks in its forecast and adds a note beside it: "Tdap:
 recommended through 36 weeks 6 days of pregnancy; may still be given until
 delivery."
+
+---
+
+## 11. CVX 25 (oral typhoid) is listed as the yellow fever vaccine
+
+Added 2026-12-26.
+
+**Observation:** `099` Severe allergic reaction after previous dose of Yellow
+Fever. Its one CVX coded value is **25**, with the text "Yellow Fever" (Coded
+Observations Excel: "Yellow Fever (25)"; XML the same).
+
+CVX 25 is **typhoid, oral** (Vivotif) in the CVX code system. CDC's own CVX to
+Antigen Map gives 25 the antigen **Typhoid** only, and the same release lists
+25 correctly under `084` (Typhoid) as "Typhoid oral, live, attenuated". The
+yellow fever vaccines are CVX **37**, **183** and **184**, none of which is
+listed under 099.
+
+So a severe allergic reaction recorded against oral typhoid vaccine reads as a
+contraindication to yellow fever vaccine, and one recorded against a yellow
+fever vaccine by its CVX reads as nothing.
+
+**Fix:** under 099, replace CVX 25 with 37, 183 and 184.
+
+Cicada does not assert 099 from CVX 25 and asserts it from 37, 183 and 184.
 
 ---
 

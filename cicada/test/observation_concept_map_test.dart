@@ -97,6 +97,70 @@ void main() {
     });
   });
 
+  // CDC's Coded Observations list only some products under each "after
+  // previous dose of" observation; the rest come from CDC's cvx-to-antigen map
+  // (policy previous_dose_cvx, 2026-12-26). Displays from the CVX code system.
+  group('previous-dose products from the cvx-to-antigen map', () {
+    test('Imovax and RabAvert are rabies (113)', () {
+      expect(_codes(_cvx, '175'), ['113']);
+      expect(_codes(_cvx, '176'), ['113']);
+    });
+
+    // CDC files CVX 25 under 099 as "Yellow Fever"; CVX 25 is typhoid, oral.
+    test('oral typhoid is typhoid, never yellow fever', () {
+      expect(_codes(_cvx, '25'), ['084']);
+      for (final yf in ['37', '183', '184']) {
+        expect(_codes(_cvx, yf), ['099'], reason: yf);
+      }
+    });
+
+    test('a combination product reaches each antigen it carries', () {
+      // DTaP-IPV/Hib, non-US (CVX 170): polio, pertussis, diphtheria,
+      // tetanus, Hib.
+      expect(
+        _codes(_cvx, '170'),
+        unorderedEquals(<String>['081', '086', '087', '088', '098']),
+      );
+    });
+
+    test('newer pneumococcal and meningococcal products', () {
+      for (final pcv in ['215', '216', '327']) {
+        expect(_codes(_cvx, pcv), ['094'], reason: pcv);
+      }
+      // MenABCWY (316, 328) carries both meningococcal antigens.
+      for (final pentavalent in ['316', '328']) {
+        expect(
+          _codes(_cvx, pentavalent),
+          unorderedEquals(<String>['095', '116']),
+          reason: pentavalent,
+        );
+      }
+      // "Unknown serogroups" does not say MenB: CDC lists it under 095 only.
+      expect(_codes(_cvx, '167'), ['095']);
+    });
+
+    // A generic observation (122) blocks the whole vaccine group; a
+    // formulation's own observation (287, 288) blocks only its type. A
+    // product with its own observation must not reach the generic one
+    // (review 2026-12-26). Influenza's types (192-194) wait for a ruling, so
+    // only CDC's own influenza codes reach anything.
+    test('a formulation observation takes only its formulation', () {
+      // Moderna 207: mRNA (287) only; Novavax 211 and 313: 288 only.
+      expect(_codes(_cvx, '207'), ['287']);
+      expect(_codes(_cvx, '211'), ['288']);
+      expect(_codes(_cvx, '313'), ['288']);
+      // Flucelvax (320), Flublok (185), Fluad (168): not listed by CDC.
+      for (final flu in ['320', '185', '168']) {
+        expect(_codes(_cvx, flu), isEmpty, reason: flu);
+      }
+      expect(_codes(_cvx, '150'), ['085']);
+      // Recombinant zoster is not live zoster (100); unspecified zoster
+      // reaches neither formulation.
+      expect(_codes(_cvx, '187'), ['172']);
+      expect(_codes(_cvx, '188'), isEmpty);
+    });
+  });
+
   group('ICD-10-CM', () {
     test('asplenia is never hepatitis A immunity', () {
       for (final code in ['D73.0', 'Q89.01', 'Z90.81']) {
