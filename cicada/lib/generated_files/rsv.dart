@@ -177,10 +177,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
                   'Respiratory syncytial virus (RSV) vaccine, unspecified',
               'cvx': '314',
             },
-            {
-              'vaccineType': 'RSV, mRNA, injectable, PF',
-              'cvx': '326',
-            },
+            {'vaccineType': 'RSV, mRNA, injectable, PF', 'cvx': '326'},
           ],
           'recurringDose': 'No',
           'seasonalRecommendation': {
@@ -243,10 +240,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
               'the 6-month period before the start of the second RSV season',
         },
         {
-          'observationCode': {
-            'text': 'Cystic fibrosis',
-            'code': '200',
-          },
+          'observationCode': {'text': 'Cystic fibrosis', 'code': '200'},
           'description': 'Administer to persons with cystic fibrosis',
           'beginAge': '0 days',
           'endAge': '20 months',
@@ -269,10 +263,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
           'endAge': '20 months',
         },
         {
-          'observationCode': {
-            'text': 'Severe immunocompromise',
-            'code': '246',
-          },
+          'observationCode': {'text': 'Severe immunocompromise', 'code': '246'},
           'description': 'Administer to persons with severe immunocompromise',
           'beginAge': '0 days',
           'endAge': '20 months',
@@ -375,10 +366,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
                   'Respiratory syncytial virus (RSV) vaccine, unspecified',
               'cvx': '314',
             },
-            {
-              'vaccineType': 'RSV, mRNA, injectable, PF',
-              'cvx': '326',
-            },
+            {'vaccineType': 'RSV, mRNA, injectable, PF', 'cvx': '326'},
           ],
           'conditionalSkip': [
             {
@@ -410,9 +398,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'maxAge': '20 months',
-            },
+            {'maxAge': '20 months'},
           ],
           'preferableVaccine': [
             {
@@ -471,10 +457,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
                   'Respiratory syncytial virus (RSV) vaccine, unspecified',
               'cvx': '314',
             },
-            {
-              'vaccineType': 'RSV, mRNA, injectable, PF',
-              'cvx': '326',
-            },
+            {'vaccineType': 'RSV, mRNA, injectable, PF', 'cvx': '326'},
             {
               'vaccineType':
                   'RSV, mAb, clesrovimab-cfor, 0.7 mL, neonate and infant, '
@@ -517,9 +500,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'maxAge': '20 months',
-            },
+            {'maxAge': '20 months'},
           ],
           'interval': [
             {
@@ -586,10 +567,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
                   'Respiratory syncytial virus (RSV) vaccine, unspecified',
               'cvx': '314',
             },
-            {
-              'vaccineType': 'RSV, mRNA, injectable, PF',
-              'cvx': '326',
-            },
+            {'vaccineType': 'RSV, mRNA, injectable, PF', 'cvx': '326'},
             {
               'vaccineType':
                   'RSV, mAb, clesrovimab-cfor, 0.7 mL, neonate and infant, '
@@ -732,10 +710,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Pregnant',
-            'code': '007',
-          },
+          'observationCode': {'text': 'Pregnant', 'code': '007'},
           'description': 'Administer to persons who are pregnant.',
           'guidance':
               'Pregnant women should receive 1 dose of RSVpreF (Pfizer, '
@@ -755,10 +730,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
           'interval': [
             {
               'fromPrevious': 'N',
-              'fromRelevantObs': {
-                'text': 'Onset of pregnancy',
-                'code': '170',
-              },
+              'fromRelevantObs': {'text': 'Onset of pregnancy', 'code': '170'},
               'minInt': '32 weeks',
               'earliestRecInt': '32 weeks',
               'latestRecInt': '37 weeks',
@@ -814,10 +786,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
                   '(MAB), unspecified',
               'cvx': '315',
             },
-            {
-              'vaccineType': 'RSV, mRNA, injectable, PF',
-              'cvx': '326',
-            },
+            {'vaccineType': 'RSV, mRNA, injectable, PF', 'cvx': '326'},
             {
               'vaccineType':
                   'RSV, mAb, clesrovimab-cfor, 0.7 mL, neonate and infant, '
@@ -898,10 +867,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
           'endAge': '75 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '50 years',
@@ -909,10 +875,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
           'guidance': 'Includes cirrhosis',
         },
         {
-          'observationCode': {
-            'text': 'Chronic heart disease',
-            'code': '016',
-          },
+          'observationCode': {'text': 'Chronic heart disease', 'code': '016'},
           'description':
               'Administer to persons who have chronic heart disease.',
           'beginAge': '50 years',
@@ -922,10 +885,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
               'excluding isolated hypertension',
         },
         {
-          'observationCode': {
-            'text': 'Chronic lung disease',
-            'code': '017',
-          },
+          'observationCode': {'text': 'Chronic lung disease', 'code': '017'},
           'description': 'Administer to persons who have chronic lung disease.',
           'beginAge': '50 years',
           'endAge': '75 years',
@@ -935,19 +895,13 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
               'fibrosis',
         },
         {
-          'observationCode': {
-            'text': 'Asthma',
-            'code': '027',
-          },
+          'observationCode': {'text': 'Asthma', 'code': '027'},
           'description': 'Administer to persons who have asthma.',
           'beginAge': '50 years',
           'endAge': '75 years',
         },
         {
-          'observationCode': {
-            'text': 'End stage renal disease',
-            'code': '114',
-          },
+          'observationCode': {'text': 'End stage renal disease', 'code': '114'},
           'description': 'Administer to persons with end stage renal disease.',
           'beginAge': '50 years',
           'endAge': '75 years',
@@ -1053,10 +1007,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
               'initiation or resumption of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '50 years',
@@ -1110,19 +1061,13 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
               'lung disease',
         },
         {
-          'observationCode': {
-            'text': 'Cystic fibrosis',
-            'code': '200',
-          },
+          'observationCode': {'text': 'Cystic fibrosis', 'code': '200'},
           'description': 'Administer to persons with cystic fibrosis',
           'beginAge': '50 years',
           'endAge': '75 years',
         },
         {
-          'observationCode': {
-            'text': 'Thalassemia',
-            'code': '205',
-          },
+          'observationCode': {'text': 'Thalassemia', 'code': '205'},
           'description': 'Administer to persons with thalassemia',
           'beginAge': '50 years',
           'endAge': '75 years',
@@ -1139,10 +1084,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
           'endAge': '75 years',
         },
         {
-          'observationCode': {
-            'text': 'Emphysema',
-            'code': '215',
-          },
+          'observationCode': {'text': 'Emphysema', 'code': '215'},
           'description': 'Administer to persons with emphysema',
           'beginAge': '50 years',
           'endAge': '75 years',
@@ -1172,10 +1114,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
           'endAge': '75 years',
         },
         {
-          'observationCode': {
-            'text': 'Severe obesity',
-            'code': '257',
-          },
+          'observationCode': {'text': 'Severe obesity', 'code': '257'},
           'description': 'Administer to persons with severe obesity',
           'beginAge': '50 years',
           'endAge': '75 years',
@@ -1192,10 +1131,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
           'guidance': 'Includes sickle cell disease and thalassemia.',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease.',
           'beginAge': '50 years',
           'endAge': '75 years',
@@ -1228,10 +1164,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
           'endAge': '75 years',
         },
         {
-          'observationCode': {
-            'text': 'Frailty',
-            'code': '262',
-          },
+          'observationCode': {'text': 'Frailty', 'code': '262'},
           'description': 'Administer to persons who are frail',
           'beginAge': '50 years',
           'endAge': '75 years',
@@ -1294,10 +1227,7 @@ final AntigenSupportingData rsv = AntigenSupportingData.fromJson({
           'endAge': '75 years',
         },
         {
-          'observationCode': {
-            'text': 'Islet transplantation',
-            'code': '268',
-          },
+          'observationCode': {'text': 'Islet transplantation', 'code': '268'},
           'description':
               'Administer to persons who have received a islet transplant.',
           'beginAge': '50 years',

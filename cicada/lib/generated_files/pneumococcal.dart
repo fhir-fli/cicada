@@ -37,18 +37,9 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to diphtheria toxoid.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'PCV15',
-              'cvx': '215',
-            },
-            {
-              'vaccineType': 'PCV20',
-              'cvx': '216',
-            },
-            {
-              'vaccineType': 'PCV21',
-              'cvx': '327',
-            },
+            {'vaccineType': 'PCV15', 'cvx': '215'},
+            {'vaccineType': 'PCV20', 'cvx': '216'},
+            {'vaccineType': 'PCV21', 'cvx': '327'},
           ],
         },
       ],
@@ -136,10 +127,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33'},
           ],
           'recurringDose': 'No',
         },
@@ -217,10 +205,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33'},
           ],
           'conditionalSkip': [
             {
@@ -338,10 +323,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33'},
           ],
           'conditionalSkip': [
             {
@@ -478,19 +460,14 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33'},
           ],
           'recurringDose': 'No',
         },
         {
           'doseNumber': 'Dose 5',
           'age': [
-            {
-              'maxAge': '5 years',
-            },
+            {'maxAge': '5 years'},
           ],
           'interval': [
             {
@@ -535,10 +512,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33'},
           ],
           'conditionalSkip': [
             {
@@ -650,10 +624,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33'},
           ],
           'recurringDose': 'No',
         },
@@ -731,10 +702,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33'},
           ],
           'conditionalSkip': [
             {
@@ -832,10 +800,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33'},
           ],
           'recurringDose': 'No',
         },
@@ -913,19 +878,14 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33'},
           ],
           'recurringDose': 'No',
         },
         {
           'doseNumber': 'Dose 5',
           'age': [
-            {
-              'maxAge': '5 years',
-            },
+            {'maxAge': '5 years'},
           ],
           'interval': [
             {
@@ -970,10 +930,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33'},
           ],
           'conditionalSkip': [
             {
@@ -1094,19 +1051,14 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33'},
           ],
           'recurringDose': 'No',
         },
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'maxAge': '5 years',
-            },
+            {'maxAge': '5 years'},
           ],
           'interval': [
             {
@@ -1171,19 +1123,14 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33'},
           ],
           'recurringDose': 'No',
         },
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'maxAge': '5 years',
-            },
+            {'maxAge': '5 years'},
           ],
           'interval': [
             {
@@ -1228,10 +1175,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33'},
           ],
           'conditionalSkip': [
             {
@@ -1349,19 +1293,14 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33'},
           ],
           'recurringDose': 'No',
         },
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'maxAge': '5 years',
-            },
+            {'maxAge': '5 years'},
           ],
           'interval': [
             {
@@ -1406,10 +1345,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33'},
           ],
           'conditionalSkip': [
             {
@@ -1469,10 +1405,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Cochlear implants',
-            'code': '011',
-          },
+          'observationCode': {'text': 'Cochlear implants', 'code': '011'},
           'description': 'Administer to persons who have cochlear implants.',
           'beginAge': '2 years',
           'endAge': '6 years',
@@ -1482,48 +1415,33 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'weeks before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Diabetes',
-            'code': '014',
-          },
+          'observationCode': {'text': 'Diabetes', 'code': '014'},
           'description': 'Administer to persons who have diabetes.',
           'beginAge': '2 years',
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '2 years',
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic heart disease',
-            'code': '016',
-          },
+          'observationCode': {'text': 'Chronic heart disease', 'code': '016'},
           'description':
               'Administer to persons who have chronic heart disease.',
           'beginAge': '2 years',
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic lung disease',
-            'code': '017',
-          },
+          'observationCode': {'text': 'Chronic lung disease', 'code': '017'},
           'description': 'Administer to persons who have chronic lung disease.',
           'beginAge': '2 years',
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic kidney disease',
-            'code': '161',
-          },
+          'observationCode': {'text': 'Chronic kidney disease', 'code': '161'},
           'description': 'Administer to persons with chronic kidney disease',
           'beginAge': '2 years',
           'endAge': '6 years',
@@ -1540,10 +1458,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Emphysema',
-            'code': '215',
-          },
+          'observationCode': {'text': 'Emphysema', 'code': '215'},
           'description': 'Administer to persons with emphysema',
           'beginAge': '2 years',
           'endAge': '6 years',
@@ -1893,10 +1808,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Cochlear implants',
-            'code': '011',
-          },
+          'observationCode': {'text': 'Cochlear implants', 'code': '011'},
           'description': 'Administer to persons who have cochlear implants.',
           'beginAge': '2 years',
           'endAge': '6 years',
@@ -1906,48 +1818,33 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'weeks before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Diabetes',
-            'code': '014',
-          },
+          'observationCode': {'text': 'Diabetes', 'code': '014'},
           'description': 'Administer to persons who have diabetes.',
           'beginAge': '2 years',
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '2 years',
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic heart disease',
-            'code': '016',
-          },
+          'observationCode': {'text': 'Chronic heart disease', 'code': '016'},
           'description':
               'Administer to persons who have chronic heart disease.',
           'beginAge': '2 years',
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic lung disease',
-            'code': '017',
-          },
+          'observationCode': {'text': 'Chronic lung disease', 'code': '017'},
           'description': 'Administer to persons who have chronic lung disease.',
           'beginAge': '2 years',
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic kidney disease',
-            'code': '161',
-          },
+          'observationCode': {'text': 'Chronic kidney disease', 'code': '161'},
           'description': 'Administer to persons with chronic kidney disease',
           'beginAge': '2 years',
           'endAge': '6 years',
@@ -1964,10 +1861,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Emphysema',
-            'code': '215',
-          },
+          'observationCode': {'text': 'Emphysema', 'code': '215'},
           'description': 'Administer to persons with emphysema',
           'beginAge': '2 years',
           'endAge': '6 years',
@@ -2280,10 +2174,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Cochlear implants',
-            'code': '011',
-          },
+          'observationCode': {'text': 'Cochlear implants', 'code': '011'},
           'description': 'Administer to persons who have cochlear implants.',
           'beginAge': '2 years',
           'endAge': '6 years',
@@ -2293,48 +2184,33 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'weeks before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Diabetes',
-            'code': '014',
-          },
+          'observationCode': {'text': 'Diabetes', 'code': '014'},
           'description': 'Administer to persons who have diabetes.',
           'beginAge': '2 years',
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '2 years',
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic heart disease',
-            'code': '016',
-          },
+          'observationCode': {'text': 'Chronic heart disease', 'code': '016'},
           'description':
               'Administer to persons who have chronic heart disease.',
           'beginAge': '2 years',
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic lung disease',
-            'code': '017',
-          },
+          'observationCode': {'text': 'Chronic lung disease', 'code': '017'},
           'description': 'Administer to persons who have chronic lung disease.',
           'beginAge': '2 years',
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic kidney disease',
-            'code': '161',
-          },
+          'observationCode': {'text': 'Chronic kidney disease', 'code': '161'},
           'description': 'Administer to persons with chronic kidney disease',
           'beginAge': '2 years',
           'endAge': '6 years',
@@ -2351,10 +2227,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Emphysema',
-            'code': '215',
-          },
+          'observationCode': {'text': 'Emphysema', 'code': '215'},
           'description': 'Administer to persons with emphysema',
           'beginAge': '2 years',
           'endAge': '6 years',
@@ -2654,10 +2527,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Dialysis Patient',
-            'code': '032',
-          },
+          'observationCode': {'text': 'Dialysis Patient', 'code': '032'},
           'description':
               'Administer to hemodialysis patients and predialysis, '
               'peritoneal dialysis, and home dialysis patients',
@@ -2811,10 +2681,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'weeks before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '2 years',
@@ -2840,46 +2707,31 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Nephrotic Syndrome',
-            'code': '167',
-          },
+          'observationCode': {'text': 'Nephrotic Syndrome', 'code': '167'},
           'description': 'Administer to persons with nephrotic syndrome.',
           'beginAge': '2 years',
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Leukemia',
-            'code': '178',
-          },
+          'observationCode': {'text': 'Leukemia', 'code': '178'},
           'description': 'Administer to persons with leukemia.',
           'beginAge': '2 years',
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Lymphoma',
-            'code': '179',
-          },
+          'observationCode': {'text': 'Lymphoma', 'code': '179'},
           'description': 'Administer to persons with lymphoma.',
           'beginAge': '2 years',
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': "Hodgkin's disease",
-            'code': '180',
-          },
+          'observationCode': {'text': "Hodgkin's disease", 'code': '180'},
           'description': "Administer to persons with Hodgkin's disease.",
           'beginAge': '2 years',
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '2 years',
           'endAge': '6 years',
@@ -2895,10 +2747,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'endAge': '6 years',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease',
           'beginAge': '2 years',
           'endAge': '6 years',
@@ -3319,10 +3168,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Cochlear implants',
-            'code': '011',
-          },
+          'observationCode': {'text': 'Cochlear implants', 'code': '011'},
           'description': 'Administer to persons who have cochlear implants.',
           'beginAge': '6 years',
           'endAge': '19 years',
@@ -3332,66 +3178,45 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'weeks before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Diabetes',
-            'code': '014',
-          },
+          'observationCode': {'text': 'Diabetes', 'code': '014'},
           'description': 'Administer to persons who have diabetes.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic heart disease',
-            'code': '016',
-          },
+          'observationCode': {'text': 'Chronic heart disease', 'code': '016'},
           'description':
               'Administer to persons who have chronic heart disease.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic lung disease',
-            'code': '017',
-          },
+          'observationCode': {'text': 'Chronic lung disease', 'code': '017'},
           'description': 'Administer to persons who have chronic lung disease.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Smoke cigarettes',
-            'code': '042',
-          },
+          'observationCode': {'text': 'Smoke cigarettes', 'code': '042'},
           'description': 'Administer to persons who smoke cigarettes.',
           'beginAge': '19 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Alcoholism',
-            'code': '043',
-          },
+          'observationCode': {'text': 'Alcoholism', 'code': '043'},
           'description': 'Administer to persons who have alcoholism.',
           'beginAge': '19 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic kidney disease',
-            'code': '161',
-          },
+          'observationCode': {'text': 'Chronic kidney disease', 'code': '161'},
           'description': 'Administer to persons with chronic kidney disease',
           'beginAge': '6 years',
           'endAge': '19 years',
@@ -3408,10 +3233,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Emphysema',
-            'code': '215',
-          },
+          'observationCode': {'text': 'Emphysema', 'code': '215'},
           'description': 'Administer to persons with emphysema',
           'beginAge': '6 years',
           'endAge': '19 years',
@@ -3503,10 +3325,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'absMinAge': '2 years - 4 days',
-              'minAge': '6 years',
-            },
+            {'absMinAge': '2 years - 4 days', 'minAge': '6 years'},
           ],
           'interval': [
             {
@@ -3600,10 +3419,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Cochlear implants',
-            'code': '011',
-          },
+          'observationCode': {'text': 'Cochlear implants', 'code': '011'},
           'description': 'Administer to persons who have cochlear implants.',
           'beginAge': '6 years',
           'endAge': '19 years',
@@ -3613,48 +3429,33 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'weeks before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Diabetes',
-            'code': '014',
-          },
+          'observationCode': {'text': 'Diabetes', 'code': '014'},
           'description': 'Administer to persons who have diabetes.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic heart disease',
-            'code': '016',
-          },
+          'observationCode': {'text': 'Chronic heart disease', 'code': '016'},
           'description':
               'Administer to persons who have chronic heart disease.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic lung disease',
-            'code': '017',
-          },
+          'observationCode': {'text': 'Chronic lung disease', 'code': '017'},
           'description': 'Administer to persons who have chronic lung disease.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic kidney disease',
-            'code': '161',
-          },
+          'observationCode': {'text': 'Chronic kidney disease', 'code': '161'},
           'description': 'Administer to persons with chronic kidney disease',
           'beginAge': '6 years',
           'endAge': '19 years',
@@ -3671,10 +3472,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Emphysema',
-            'code': '215',
-          },
+          'observationCode': {'text': 'Emphysema', 'code': '215'},
           'description': 'Administer to persons with emphysema',
           'beginAge': '6 years',
           'endAge': '19 years',
@@ -3811,10 +3609,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Dialysis Patient',
-            'code': '032',
-          },
+          'observationCode': {'text': 'Dialysis Patient', 'code': '032'},
           'description':
               'Administer to hemodialysis patients and predialysis, '
               'peritoneal dialysis, and home dialysis patients',
@@ -3968,10 +3763,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'weeks before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '6 years',
@@ -3997,55 +3789,37 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Nephrotic Syndrome',
-            'code': '167',
-          },
+          'observationCode': {'text': 'Nephrotic Syndrome', 'code': '167'},
           'description': 'Administer to persons with nephrotic syndrome.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Leukemia',
-            'code': '178',
-          },
+          'observationCode': {'text': 'Leukemia', 'code': '178'},
           'description': 'Administer to persons with leukemia.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Lymphoma',
-            'code': '179',
-          },
+          'observationCode': {'text': 'Lymphoma', 'code': '179'},
           'description': 'Administer to persons with lymphoma.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': "Hodgkin's disease",
-            'code': '180',
-          },
+          'observationCode': {'text': "Hodgkin's disease", 'code': '180'},
           'description': "Administer to persons with Hodgkin's disease.",
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Multiple myeloma',
-            'code': '181',
-          },
+          'observationCode': {'text': 'Multiple myeloma', 'code': '181'},
           'description': 'Administer to persons with multiple myeloma.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '6 years',
           'endAge': '19 years',
@@ -4061,10 +3835,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease',
           'beginAge': '6 years',
           'endAge': '19 years',
@@ -4302,10 +4073,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Dialysis Patient',
-            'code': '032',
-          },
+          'observationCode': {'text': 'Dialysis Patient', 'code': '032'},
           'description':
               'Administer to hemodialysis patients and predialysis, '
               'peritoneal dialysis, and home dialysis patients',
@@ -4459,10 +4227,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'weeks before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '6 years',
@@ -4488,55 +4253,37 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Nephrotic Syndrome',
-            'code': '167',
-          },
+          'observationCode': {'text': 'Nephrotic Syndrome', 'code': '167'},
           'description': 'Administer to persons with nephrotic syndrome.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Leukemia',
-            'code': '178',
-          },
+          'observationCode': {'text': 'Leukemia', 'code': '178'},
           'description': 'Administer to persons with leukemia.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Lymphoma',
-            'code': '179',
-          },
+          'observationCode': {'text': 'Lymphoma', 'code': '179'},
           'description': 'Administer to persons with lymphoma.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': "Hodgkin's disease",
-            'code': '180',
-          },
+          'observationCode': {'text': "Hodgkin's disease", 'code': '180'},
           'description': "Administer to persons with Hodgkin's disease.",
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Multiple myeloma',
-            'code': '181',
-          },
+          'observationCode': {'text': 'Multiple myeloma', 'code': '181'},
           'description': 'Administer to persons with multiple myeloma.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '6 years',
           'endAge': '19 years',
@@ -4552,10 +4299,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease',
           'beginAge': '6 years',
           'endAge': '19 years',
@@ -4763,10 +4507,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Dialysis Patient',
-            'code': '032',
-          },
+          'observationCode': {'text': 'Dialysis Patient', 'code': '032'},
           'description':
               'Administer to hemodialysis patients and predialysis, '
               'peritoneal dialysis, and home dialysis patients',
@@ -4920,10 +4661,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'weeks before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '6 years',
@@ -4949,55 +4687,37 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Nephrotic Syndrome',
-            'code': '167',
-          },
+          'observationCode': {'text': 'Nephrotic Syndrome', 'code': '167'},
           'description': 'Administer to persons with nephrotic syndrome.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Leukemia',
-            'code': '178',
-          },
+          'observationCode': {'text': 'Leukemia', 'code': '178'},
           'description': 'Administer to persons with leukemia.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Lymphoma',
-            'code': '179',
-          },
+          'observationCode': {'text': 'Lymphoma', 'code': '179'},
           'description': 'Administer to persons with lymphoma.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': "Hodgkin's disease",
-            'code': '180',
-          },
+          'observationCode': {'text': "Hodgkin's disease", 'code': '180'},
           'description': "Administer to persons with Hodgkin's disease.",
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Multiple myeloma',
-            'code': '181',
-          },
+          'observationCode': {'text': 'Multiple myeloma', 'code': '181'},
           'description': 'Administer to persons with multiple myeloma.',
           'beginAge': '6 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '6 years',
           'endAge': '19 years',
@@ -5013,10 +4733,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease',
           'beginAge': '6 years',
           'endAge': '19 years',
@@ -5193,60 +4910,39 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Diabetes',
-            'code': '014',
-          },
+          'observationCode': {'text': 'Diabetes', 'code': '014'},
           'description': 'Administer to persons who have diabetes.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic heart disease',
-            'code': '016',
-          },
+          'observationCode': {'text': 'Chronic heart disease', 'code': '016'},
           'description':
               'Administer to persons who have chronic heart disease.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic lung disease',
-            'code': '017',
-          },
+          'observationCode': {'text': 'Chronic lung disease', 'code': '017'},
           'description': 'Administer to persons who have chronic lung disease.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Asthma',
-            'code': '027',
-          },
+          'observationCode': {'text': 'Asthma', 'code': '027'},
           'description': 'Administer to persons who have asthma.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Smoke cigarettes',
-            'code': '042',
-          },
+          'observationCode': {'text': 'Smoke cigarettes', 'code': '042'},
           'description': 'Administer to persons who smoke cigarettes.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Alcoholism',
-            'code': '043',
-          },
+          'observationCode': {'text': 'Alcoholism', 'code': '043'},
           'description': 'Administer to persons who have alcoholism.',
           'beginAge': '19 years',
         },
@@ -5261,10 +4957,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Emphysema',
-            'code': '215',
-          },
+          'observationCode': {'text': 'Emphysema', 'code': '215'},
           'description': 'Administer to persons with emphysema',
           'beginAge': '19 years',
         },
@@ -5354,10 +5047,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'absMinAge': '2 years - 4 days',
-              'minAge': '19 years',
-            },
+            {'absMinAge': '2 years - 4 days', 'minAge': '19 years'},
           ],
           'interval': [
             {
@@ -5485,11 +5175,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-              'beginAge': '65 years',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33', 'beginAge': '65 years'},
             {
               'vaccineType': 'PCV20',
               'cvx': '216',
@@ -5704,60 +5390,39 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Diabetes',
-            'code': '014',
-          },
+          'observationCode': {'text': 'Diabetes', 'code': '014'},
           'description': 'Administer to persons who have diabetes.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic liver disease',
-            'code': '015',
-          },
+          'observationCode': {'text': 'Chronic liver disease', 'code': '015'},
           'description':
               'Administer to persons who have chronic liver disease.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic heart disease',
-            'code': '016',
-          },
+          'observationCode': {'text': 'Chronic heart disease', 'code': '016'},
           'description':
               'Administer to persons who have chronic heart disease.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Chronic lung disease',
-            'code': '017',
-          },
+          'observationCode': {'text': 'Chronic lung disease', 'code': '017'},
           'description': 'Administer to persons who have chronic lung disease.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Asthma',
-            'code': '027',
-          },
+          'observationCode': {'text': 'Asthma', 'code': '027'},
           'description': 'Administer to persons who have asthma.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Smoke cigarettes',
-            'code': '042',
-          },
+          'observationCode': {'text': 'Smoke cigarettes', 'code': '042'},
           'description': 'Administer to persons who smoke cigarettes.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Alcoholism',
-            'code': '043',
-          },
+          'observationCode': {'text': 'Alcoholism', 'code': '043'},
           'description': 'Administer to persons who have alcoholism.',
           'beginAge': '19 years',
         },
@@ -5772,10 +5437,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Emphysema',
-            'code': '215',
-          },
+          'observationCode': {'text': 'Emphysema', 'code': '215'},
           'description': 'Administer to persons with emphysema',
           'beginAge': '19 years',
         },
@@ -5811,10 +5473,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'absMinAge': '2 years - 4 days',
-              'minAge': '19 years',
-            },
+            {'absMinAge': '2 years - 4 days', 'minAge': '19 years'},
           ],
           'interval': [
             {
@@ -5930,11 +5589,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-              'beginAge': '65 years',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33', 'beginAge': '65 years'},
             {
               'vaccineType': 'PCV20',
               'cvx': '216',
@@ -6168,10 +5823,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Cochlear implants',
-            'code': '011',
-          },
+          'observationCode': {'text': 'Cochlear implants', 'code': '011'},
           'description': 'Administer to persons who have cochlear implants.',
           'beginAge': '19 years',
           'guidance':
@@ -6265,10 +5917,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'absMinAge': '2 years - 4 days',
-              'minAge': '19 years',
-            },
+            {'absMinAge': '2 years - 4 days', 'minAge': '19 years'},
           ],
           'interval': [
             {
@@ -6373,9 +6022,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'absMinAge': '19 years',
-            },
+            {'absMinAge': '19 years'},
           ],
           'interval': [
             {
@@ -6402,11 +6049,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-              'beginAge': '65 years',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33', 'beginAge': '65 years'},
             {
               'vaccineType': 'PCV20',
               'cvx': '216',
@@ -6647,10 +6290,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Cochlear implants',
-            'code': '011',
-          },
+          'observationCode': {'text': 'Cochlear implants', 'code': '011'},
           'description': 'Administer to persons who have cochlear implants.',
           'beginAge': '19 years',
           'guidance':
@@ -6690,10 +6330,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'absMinAge': '2 years - 4 days',
-              'minAge': '19 years',
-            },
+            {'absMinAge': '2 years - 4 days', 'minAge': '19 years'},
           ],
           'interval': [
             {
@@ -6778,9 +6415,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'absMinAge': '19 years',
-            },
+            {'absMinAge': '19 years'},
           ],
           'interval': [
             {
@@ -6807,11 +6442,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-              'beginAge': '65 years',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33', 'beginAge': '65 years'},
             {
               'vaccineType': 'PCV20',
               'cvx': '216',
@@ -7053,10 +6684,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Dialysis Patient',
-            'code': '032',
-          },
+          'observationCode': {'text': 'Dialysis Patient', 'code': '032'},
           'description':
               'Administer to hemodialysis patients and predialysis, '
               'peritoneal dialysis, and home dialysis patients',
@@ -7198,10 +6826,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'weeks before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '19 years',
@@ -7225,50 +6850,32 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Nephrotic Syndrome',
-            'code': '167',
-          },
+          'observationCode': {'text': 'Nephrotic Syndrome', 'code': '167'},
           'description': 'Administer to persons with nephrotic syndrome.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Leukemia',
-            'code': '178',
-          },
+          'observationCode': {'text': 'Leukemia', 'code': '178'},
           'description': 'Administer to persons with leukemia.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Lymphoma',
-            'code': '179',
-          },
+          'observationCode': {'text': 'Lymphoma', 'code': '179'},
           'description': 'Administer to persons with lymphoma.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': "Hodgkin's disease",
-            'code': '180',
-          },
+          'observationCode': {'text': "Hodgkin's disease", 'code': '180'},
           'description': "Administer to persons with Hodgkin's disease.",
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Multiple myeloma',
-            'code': '181',
-          },
+          'observationCode': {'text': 'Multiple myeloma', 'code': '181'},
           'description': 'Administer to persons with multiple myeloma.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '19 years',
         },
@@ -7282,10 +6889,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease',
           'beginAge': '19 years',
         },
@@ -7385,10 +6989,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'absMinAge': '2 years - 4 days',
-              'minAge': '19 years',
-            },
+            {'absMinAge': '2 years - 4 days', 'minAge': '19 years'},
           ],
           'interval': [
             {
@@ -7493,10 +7094,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'absMinAge': '2 years - 4 days',
-              'minAge': '19 years',
-            },
+            {'absMinAge': '2 years - 4 days', 'minAge': '19 years'},
           ],
           'interval': [
             {
@@ -7604,9 +7202,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 4',
           'age': [
-            {
-              'absMinAge': '19 years',
-            },
+            {'absMinAge': '19 years'},
           ],
           'interval': [
             {
@@ -7633,11 +7229,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-              'beginAge': '65 years',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33', 'beginAge': '65 years'},
             {
               'vaccineType': 'PCV20',
               'cvx': '216',
@@ -7873,10 +7465,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Dialysis Patient',
-            'code': '032',
-          },
+          'observationCode': {'text': 'Dialysis Patient', 'code': '032'},
           'description':
               'Administer to hemodialysis patients and predialysis, '
               'peritoneal dialysis, and home dialysis patients',
@@ -8018,10 +7607,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'weeks before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '19 years',
@@ -8045,50 +7631,32 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Nephrotic Syndrome',
-            'code': '167',
-          },
+          'observationCode': {'text': 'Nephrotic Syndrome', 'code': '167'},
           'description': 'Administer to persons with nephrotic syndrome.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Leukemia',
-            'code': '178',
-          },
+          'observationCode': {'text': 'Leukemia', 'code': '178'},
           'description': 'Administer to persons with leukemia.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Lymphoma',
-            'code': '179',
-          },
+          'observationCode': {'text': 'Lymphoma', 'code': '179'},
           'description': 'Administer to persons with lymphoma.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': "Hodgkin's disease",
-            'code': '180',
-          },
+          'observationCode': {'text': "Hodgkin's disease", 'code': '180'},
           'description': "Administer to persons with Hodgkin's disease.",
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Multiple myeloma',
-            'code': '181',
-          },
+          'observationCode': {'text': 'Multiple myeloma', 'code': '181'},
           'description': 'Administer to persons with multiple myeloma.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '19 years',
         },
@@ -8102,10 +7670,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease',
           'beginAge': '19 years',
         },
@@ -8151,10 +7716,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'absMinAge': '2 years - 4 days',
-              'minAge': '19 years',
-            },
+            {'absMinAge': '2 years - 4 days', 'minAge': '19 years'},
           ],
           'interval': [
             {
@@ -8239,10 +7801,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'absMinAge': '2 years - 4 days',
-              'minAge': '19 years',
-            },
+            {'absMinAge': '2 years - 4 days', 'minAge': '19 years'},
           ],
           'interval': [
             {
@@ -8350,9 +7909,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 4',
           'age': [
-            {
-              'absMinAge': '19 years',
-            },
+            {'absMinAge': '19 years'},
           ],
           'interval': [
             {
@@ -8379,11 +7936,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-              'beginAge': '65 years',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33', 'beginAge': '65 years'},
             {
               'vaccineType': 'PCV20',
               'cvx': '216',
@@ -8615,10 +8168,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Dialysis Patient',
-            'code': '032',
-          },
+          'observationCode': {'text': 'Dialysis Patient', 'code': '032'},
           'description':
               'Administer to hemodialysis patients and predialysis, '
               'peritoneal dialysis, and home dialysis patients',
@@ -8760,10 +8310,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'weeks before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '19 years',
@@ -8787,50 +8334,32 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
               'before surgery or initiation of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Nephrotic Syndrome',
-            'code': '167',
-          },
+          'observationCode': {'text': 'Nephrotic Syndrome', 'code': '167'},
           'description': 'Administer to persons with nephrotic syndrome.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Leukemia',
-            'code': '178',
-          },
+          'observationCode': {'text': 'Leukemia', 'code': '178'},
           'description': 'Administer to persons with leukemia.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Lymphoma',
-            'code': '179',
-          },
+          'observationCode': {'text': 'Lymphoma', 'code': '179'},
           'description': 'Administer to persons with lymphoma.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': "Hodgkin's disease",
-            'code': '180',
-          },
+          'observationCode': {'text': "Hodgkin's disease", 'code': '180'},
           'description': "Administer to persons with Hodgkin's disease.",
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Multiple myeloma',
-            'code': '181',
-          },
+          'observationCode': {'text': 'Multiple myeloma', 'code': '181'},
           'description': 'Administer to persons with multiple myeloma.',
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '19 years',
         },
@@ -8844,10 +8373,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
           'beginAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease',
           'beginAge': '19 years',
         },
@@ -8893,10 +8419,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'absMinAge': '2 years - 4 days',
-              'minAge': '19 years',
-            },
+            {'absMinAge': '2 years - 4 days', 'minAge': '19 years'},
           ],
           'interval': [
             {
@@ -8927,10 +8450,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'absMinAge': '2 years - 4 days',
-              'minAge': '19 years',
-            },
+            {'absMinAge': '2 years - 4 days', 'minAge': '19 years'},
           ],
           'interval': [
             {
@@ -9015,9 +8535,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 4',
           'age': [
-            {
-              'absMinAge': '19 years',
-            },
+            {'absMinAge': '19 years'},
           ],
           'interval': [
             {
@@ -9044,11 +8562,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'PPSV23',
-              'cvx': '33',
-              'beginAge': '65 years',
-            },
+            {'vaccineType': 'PPSV23', 'cvx': '33', 'beginAge': '65 years'},
             {
               'vaccineType': 'PCV20',
               'cvx': '216',
@@ -9336,10 +8850,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'absMinAge': '19 years',
-              'minAge': '50 years',
-            },
+            {'absMinAge': '19 years', 'minAge': '50 years'},
           ],
           'interval': [
             {
@@ -9473,10 +8984,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'absMinAge': '19 years',
-              'minAge': '50 years',
-            },
+            {'absMinAge': '19 years', 'minAge': '50 years'},
           ],
           'interval': [
             {
@@ -9870,10 +9378,7 @@ final AntigenSupportingData pneumococcal = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'absMinAge': '50 years',
-              'minAge': '50 years',
-            },
+            {'absMinAge': '50 years', 'minAge': '50 years'},
           ],
           'interval': [
             {

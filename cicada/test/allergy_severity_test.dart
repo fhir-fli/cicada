@@ -604,10 +604,7 @@ void main() {
         final json =
             a.toJson()
               ..remove('id')
-              ..['code'] = {
-                ...(a.code!.toJson()),
-                'text': 'Neomycin',
-              };
+              ..['code'] = {...(a.code!.toJson()), 'text': 'Neomycin'};
         return {'name': 'allergy', 'resource': json};
       }
 

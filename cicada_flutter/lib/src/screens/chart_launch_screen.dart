@@ -13,11 +13,7 @@ import 'package:material_ui/material_ui.dart';
 /// The app as the EHR opens it: sign in, read the open patient's chart, and
 /// show the forecast. Nothing is stored.
 class ChartLaunchScreen extends ConsumerStatefulWidget {
-  const ChartLaunchScreen({
-    required this.request,
-    required this.window,
-    super.key,
-  });
+  const new({required this.request, required this.window, super.key});
 
   final LaunchRequest request;
   final BrowserWindow window;
@@ -58,9 +54,7 @@ class _ChartLaunchScreenState extends ConsumerState<ChartLaunchScreen> {
       debugPrint(
         'cicada engine: ${result.patient.pastDoses.length} dose(s) evaluated',
       );
-      ref.read(patientInfoProvider.notifier).value = _patientInfo(
-        read.patient,
-      );
+      ref.read(patientInfoProvider.notifier).value = _patientInfo(read.patient);
       ref.read(forecastResultProvider.notifier).value = result;
       if (mounted) setState(() => _ready = true);
     } on Object catch (e) {

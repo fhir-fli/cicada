@@ -28,11 +28,7 @@ enum QueryStatus {
 /// field definitions). QPD "Matches the information in the requesting QBP
 /// message" (Table 12-1, footnote 39), so it is copied as received.
 List<String> _qakQpd(V2Inbound query, QueryStatus status) => [
-  v2Segment('QAK', [
-    query.field('QPD', 2),
-    status.code,
-    query.field('QPD', 1),
-  ]),
+  v2Segment('QAK', [query.field('QPD', 2), status.code, query.field('QPD', 1)]),
   query.segment('QPD') ?? 'QPD',
 ];
 

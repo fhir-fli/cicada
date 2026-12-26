@@ -62,9 +62,7 @@ void main() {
       // http://hl7.org/fhir/sid/cvx (HL7 Terminology 7.5.0 NamingSystem CVX).
       expect(imms, hasLength(3));
       expect(
-        [
-          for (final i in imms) i['vaccineCode']['coding'][0]['code'],
-        ],
+        [for (final i in imms) i['vaccineCode']['coding'][0]['code']],
         ['85', '110', '48'],
       );
       for (final i in imms) {
@@ -188,9 +186,10 @@ void main() {
         issues,
         isNot(contains(contains('Provenance.recorded is required'))),
       );
-      final source = _all(r, 'Provenance').firstWhere(
-        (p) => p.containsKey('_recorded'),
-      );
+      final source = _all(
+        r,
+        'Provenance',
+      ).firstWhere((p) => p.containsKey('_recorded'));
       expect(source['_recorded']['extension'][0]['valueCode'], 'error');
     });
 
@@ -213,9 +212,8 @@ void main() {
       final p = _all(r, 'Patient').single;
       final maiden =
           (p['extension'] as List).firstWhere(
-                (e) => (e as Map)['url'].toString().endsWith(
-                  'mothersMaidenName',
-                ),
+                (e) =>
+                    (e as Map)['url'].toString().endsWith('mothersMaidenName'),
               )
               as Map;
       expect(maiden['valueString'], 'Dr Ann L Smith Jr');
@@ -448,13 +446,10 @@ void main() {
       // (read 2026-12-24 from hl7.fhir.uv.extensions.r4 5.4.1).
       final r = _convert(_vxu(extra: 'PV1|1|I|||||||||T1'));
       final loc = (_all(r, 'Encounter').single['location'] as List).single;
-      expect(
-        loc['extension'][0]['valueCodeableConcept']['coding'][0],
-        {
-          'code': 'temporary',
-          'system': 'http://hl7.org/fhir/subject-locationClassification',
-        },
-      );
+      expect(loc['extension'][0]['valueCodeableConcept']['coding'][0], {
+        'code': 'temporary',
+        'system': 'http://hl7.org/fhir/subject-locationClassification',
+      });
     });
 
     test('PV1-42 pending location is reserved', () {

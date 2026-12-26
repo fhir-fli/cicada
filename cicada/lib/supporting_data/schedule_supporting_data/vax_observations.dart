@@ -201,11 +201,7 @@ class CodedValues {
 }
 
 class CodedValue {
-  CodedValue({
-    this.code,
-    this.codeSystem,
-    this.text,
-  });
+  CodedValue({this.code, this.codeSystem, this.text});
 
   factory CodedValue.fromJson(Map<String, dynamic> json) {
     return CodedValue(

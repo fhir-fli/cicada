@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class VaccineGroupCard extends StatelessWidget {
-  const VaccineGroupCard({
+  const new({
     super.key,
     required this.forecast,
     required this.assessmentDate,
@@ -80,11 +80,7 @@ class VaccineGroupCard extends StatelessWidget {
                       'Dose #${forecast.doseNumber}',
                     ),
                   if (_isValidDate(forecast.earliestDate))
-                    _dateRow(
-                      context,
-                      'Earliest',
-                      forecast.earliestDate!,
-                    ),
+                    _dateRow(context, 'Earliest', forecast.earliestDate!),
                   if (_isValidDate(forecast.recommendedDate))
                     _dateRow(
                       context,
@@ -100,11 +96,7 @@ class VaccineGroupCard extends StatelessWidget {
                       isWarning: category == ForecastCategory.overdue,
                     ),
                   if (_isValidDate(forecast.latestDate))
-                    _dateRow(
-                      context,
-                      'Latest',
-                      forecast.latestDate!,
-                    ),
+                    _dateRow(context, 'Latest', forecast.latestDate!),
                 ],
                 if (forecast.status == SeriesStatus.complete)
                   Padding(

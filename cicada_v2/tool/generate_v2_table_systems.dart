@@ -23,9 +23,7 @@ Future<void> main(List<String> args) async {
     return;
   }
   final pkg =
-      jsonDecode(
-            File('${args.single}/package.json').readAsStringSync(),
-          )
+      jsonDecode(File('${args.single}/package.json').readAsStringSync())
           as Map<String, dynamic>;
   final file = File('${args.single}/CodeSystem-v2-tables.json');
   final cs = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;

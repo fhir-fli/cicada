@@ -2,10 +2,7 @@ import 'package:cicada/supporting_data/antigen_supporting_data/clinical_history.
 import 'package:cicada/supporting_data/antigen_supporting_data/date_of_birth.dart';
 
 class Immunity {
-  Immunity({
-    this.clinicalHistory,
-    this.dateOfBirth,
-  });
+  Immunity({this.clinicalHistory, this.dateOfBirth});
 
   factory Immunity.fromJson(Map<String, dynamic> json) {
     return Immunity(

@@ -146,10 +146,7 @@ Response _handleMetadata(Request request) {
         ],
       },
     ],
-    'software': {
-      'name': 'Cicada',
-      'version': '0.0.1',
-    },
+    'software': {'name': 'Cicada', 'version': '0.0.1'},
   };
   return Response.ok(
     jsonEncode(cs),

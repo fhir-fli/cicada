@@ -48,16 +48,8 @@ final AntigenSupportingData whoDiphtheria = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'DTaP',
-              'cvx': '20',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks'},
+            {'vaccineType': 'DTaP', 'cvx': '20', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'DTP-HepB-Hib',
               'cvx': '198',
@@ -68,11 +60,7 @@ final AntigenSupportingData whoDiphtheria = AntigenSupportingData.fromJson({
               'cvx': '120',
               'beginAge': '6 weeks',
             },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130', 'beginAge': '6 weeks'},
           ],
           'recurringDose': 'No',
         },
@@ -102,16 +90,8 @@ final AntigenSupportingData whoDiphtheria = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'DTaP',
-              'cvx': '20',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks'},
+            {'vaccineType': 'DTaP', 'cvx': '20', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'DTP-HepB-Hib',
               'cvx': '198',
@@ -122,11 +102,7 @@ final AntigenSupportingData whoDiphtheria = AntigenSupportingData.fromJson({
               'cvx': '120',
               'beginAge': '6 weeks',
             },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130', 'beginAge': '6 weeks'},
           ],
           'recurringDose': 'No',
         },
@@ -156,16 +132,8 @@ final AntigenSupportingData whoDiphtheria = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'DTaP',
-              'cvx': '20',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks'},
+            {'vaccineType': 'DTaP', 'cvx': '20', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'DTP-HepB-Hib',
               'cvx': '198',
@@ -176,11 +144,7 @@ final AntigenSupportingData whoDiphtheria = AntigenSupportingData.fromJson({
               'cvx': '120',
               'beginAge': '6 weeks',
             },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130', 'beginAge': '6 weeks'},
           ],
           'recurringDose': 'No',
         },
@@ -217,16 +181,8 @@ final AntigenSupportingData whoDiphtheria = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'DTaP',
-              'cvx': '20',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks'},
+            {'vaccineType': 'DTaP', 'cvx': '20', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'DTP-HepB-Hib',
               'cvx': '198',
@@ -274,31 +230,11 @@ final AntigenSupportingData whoDiphtheria = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'DTaP',
-              'cvx': '20',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'Td',
-              'cvx': '138',
-              'beginAge': '4 years',
-            },
-            {
-              'vaccineType': 'Td adult',
-              'cvx': '09',
-              'beginAge': '7 years',
-            },
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-              'beginAge': '4 years',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks'},
+            {'vaccineType': 'DTaP', 'cvx': '20', 'beginAge': '6 weeks'},
+            {'vaccineType': 'Td', 'cvx': '138', 'beginAge': '4 years'},
+            {'vaccineType': 'Td adult', 'cvx': '09', 'beginAge': '7 years'},
+            {'vaccineType': 'Tdap', 'cvx': '115', 'beginAge': '4 years'},
           ],
           'recurringDose': 'No',
         },
@@ -341,21 +277,9 @@ final AntigenSupportingData whoDiphtheria = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'Td',
-              'cvx': '138',
-              'beginAge': '7 years',
-            },
-            {
-              'vaccineType': 'Td adult',
-              'cvx': '09',
-              'beginAge': '7 years',
-            },
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-              'beginAge': '7 years',
-            },
+            {'vaccineType': 'Td', 'cvx': '138', 'beginAge': '7 years'},
+            {'vaccineType': 'Td adult', 'cvx': '09', 'beginAge': '7 years'},
+            {'vaccineType': 'Tdap', 'cvx': '115', 'beginAge': '7 years'},
           ],
           'recurringDose': 'No',
         },

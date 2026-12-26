@@ -5,18 +5,11 @@ import 'package:cicada_v2/src/generated/fhir_r4_elements.dart';
 
 /// One element of a FHIR R4 StructureDefinition snapshot.
 class FhirElementDef {
-  const FhirElementDef(
-    this.max,
-    this.types, [
-    this.contentReference,
-  ]) : min = 0;
+  const FhirElementDef(this.max, this.types, [this.contentReference]) : min = 0;
 
   /// A required element (min 1 or more).
-  const FhirElementDef.required(
-    this.max,
-    this.types, [
-    this.contentReference,
-  ]) : min = 1;
+  const FhirElementDef.required(this.max, this.types, [this.contentReference])
+    : min = 1;
 
   /// Minimum cardinality, 0 or 1 (no R4 element requires more than one).
   final int min;

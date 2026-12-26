@@ -62,9 +62,9 @@ void main(List<String> args) {
     meta: FhirMeta(profile: [profile.toFhirCanonical]),
     patient: Reference(reference: 'Patient/2016-UC-0032'.toFhirString),
   );
-  final json = const JsonEncoder.withIndent('  ').convert(
-    _hyphenateReferences(out.toJson()),
-  );
+  final json = const JsonEncoder.withIndent(
+    '  ',
+  ).convert(_hyphenateReferences(out.toJson()));
   File(outPath).writeAsStringSync('$json\n');
   stdout.writeln(
     'wrote ${out.recommendation.length} recommendations to $outPath',

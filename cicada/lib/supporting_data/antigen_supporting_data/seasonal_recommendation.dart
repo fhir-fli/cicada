@@ -1,8 +1,5 @@
 class SeasonalRecommendation {
-  SeasonalRecommendation({
-    this.startDate,
-    this.endDate,
-  });
+  SeasonalRecommendation({this.startDate, this.endDate});
 
   factory SeasonalRecommendation.fromJson(Map<String, dynamic> json) {
     return SeasonalRecommendation(

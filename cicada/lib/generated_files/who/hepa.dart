@@ -52,11 +52,7 @@ final AntigenSupportingData whoHepa = AntigenSupportingData.fromJson({
               'cvx': '83',
               'beginAge': '12 months',
             },
-            {
-              'vaccineType': 'HepA, adult',
-              'cvx': '52',
-              'beginAge': '19 years',
-            },
+            {'vaccineType': 'HepA, adult', 'cvx': '52', 'beginAge': '19 years'},
             {
               'vaccineType': 'HepA-HepB (Twinrix)',
               'cvx': '104',
@@ -115,11 +111,7 @@ final AntigenSupportingData whoHepa = AntigenSupportingData.fromJson({
               'cvx': '83',
               'beginAge': '12 months',
             },
-            {
-              'vaccineType': 'HepA, adult',
-              'cvx': '52',
-              'beginAge': '19 years',
-            },
+            {'vaccineType': 'HepA, adult', 'cvx': '52', 'beginAge': '19 years'},
             {
               'vaccineType': 'HepA-HepB (Twinrix)',
               'cvx': '104',
@@ -159,11 +151,7 @@ final AntigenSupportingData whoHepa = AntigenSupportingData.fromJson({
               'cvx': '83',
               'beginAge': '12 months',
             },
-            {
-              'vaccineType': 'HepA, adult',
-              'cvx': '52',
-              'beginAge': '19 years',
-            },
+            {'vaccineType': 'HepA, adult', 'cvx': '52', 'beginAge': '19 years'},
             {
               'vaccineType': 'HepA-HepB (Twinrix)',
               'cvx': '104',

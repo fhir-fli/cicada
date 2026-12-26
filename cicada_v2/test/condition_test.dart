@@ -250,10 +250,7 @@ void main() {
         }),
         isTrue,
       );
-      expect(
-        _eval('IF NOT (PID-1 VALUED OR PID-2 VALUED)', {}),
-        isTrue,
-      );
+      expect(_eval('IF NOT (PID-1 VALUED OR PID-2 VALUED)', {}), isTrue);
     });
 
     test('VALUED reads every component; the null value is not valued', () {

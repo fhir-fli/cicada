@@ -140,9 +140,9 @@ void main() {
   });
 
   test('an order and the completed splenectomy assert 002 and 160', () {
-    expect(
-      _codes(_run([_order('38100'), _completedSplenectomy()]))..sort(),
-      ['002', '160'],
-    );
+    expect(_codes(_run([_order('38100'), _completedSplenectomy()]))..sort(), [
+      '002',
+      '160',
+    ]);
   });
 }

@@ -41,18 +41,9 @@ final AntigenSupportingData whoRabies = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'Rabies, IM',
-              'cvx': '18',
-            },
-            {
-              'vaccineType': 'Rabies, ID',
-              'cvx': '40',
-            },
-            {
-              'vaccineType': 'Rabies, unspecified',
-              'cvx': '90',
-            },
+            {'vaccineType': 'Rabies, IM', 'cvx': '18'},
+            {'vaccineType': 'Rabies, ID', 'cvx': '40'},
+            {'vaccineType': 'Rabies, unspecified', 'cvx': '90'},
           ],
           'recurringDose': 'No',
         },
@@ -79,18 +70,9 @@ final AntigenSupportingData whoRabies = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'Rabies, IM',
-              'cvx': '18',
-            },
-            {
-              'vaccineType': 'Rabies, ID',
-              'cvx': '40',
-            },
-            {
-              'vaccineType': 'Rabies, unspecified',
-              'cvx': '90',
-            },
+            {'vaccineType': 'Rabies, IM', 'cvx': '18'},
+            {'vaccineType': 'Rabies, ID', 'cvx': '40'},
+            {'vaccineType': 'Rabies, unspecified', 'cvx': '90'},
           ],
           'recurringDose': 'No',
         },

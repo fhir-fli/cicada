@@ -161,10 +161,7 @@ Parameters buildImmdsResponse(ForecastResult result) {
   final evaluations = _buildEvaluations(result);
   for (final eval in evaluations) {
     outParams.add(
-      ParametersParameter(
-        name: 'evaluation'.toFhirString,
-        resource: eval,
-      ),
+      ParametersParameter(name: 'evaluation'.toFhirString, resource: eval),
     );
   }
 
@@ -173,10 +170,7 @@ Parameters buildImmdsResponse(ForecastResult result) {
   final outcome = _implausibleDoseOutcome(result);
   if (outcome != null) {
     outParams.add(
-      ParametersParameter(
-        name: 'outcome'.toFhirString,
-        resource: outcome,
-      ),
+      ParametersParameter(name: 'outcome'.toFhirString, resource: outcome),
     );
   }
 
@@ -250,9 +244,7 @@ OperationOutcome? _implausibleDoseOutcome(ForecastResult result) {
           ],
           text: detail.toFhirString,
         ),
-        expression: <FhirString>[
-          _immunizationPath(entry.dose.doseId),
-        ],
+        expression: <FhirString>[_immunizationPath(entry.dose.doseId)],
       );
     }),
   );
@@ -519,9 +511,9 @@ List<OperationOutcomeIssue> _afterAssessmentIssues(ForecastResult result) {
 /// A FHIRPath naming the resource a `Type/id` reference points at in the
 /// request, or null for any other reference.
 List<FhirString>? _requestPath(String? reference) {
-  final m = RegExp(r'^([A-Za-z]+)/([A-Za-z0-9\-.]{1,64})$').firstMatch(
-    reference ?? '',
-  );
+  final m = RegExp(
+    r'^([A-Za-z]+)/([A-Za-z0-9\-.]{1,64})$',
+  ).firstMatch(reference ?? '');
   if (m == null) return null;
   return <FhirString>[
     'Parameters.parameter.resource.ofType(${m.group(1)})'
@@ -709,9 +701,7 @@ List<ImmunizationEvaluation> _buildEvaluations(ForecastResult result) {
             doseStatusReason: () {
               final reasons = <EvalReason>[
                 if (dose.evalReason != null) dose.evalReason!,
-                ...dose.evalReasons.where(
-                  (r) => r != dose.evalReason,
-                ),
+                ...dose.evalReasons.where((r) => r != dose.evalReason),
               ];
               return reasons.isEmpty
                   ? null
@@ -830,10 +820,7 @@ FhirExtension? _recommendationCategoryExt(VaxSeries s, VaxPatient patient) {
         ),
       ),
       for (final url in r.material)
-        FhirExtension(
-          url: 'material'.toFhirString,
-          valueUrl: url.toFhirUrl,
-        ),
+        FhirExtension(url: 'material'.toFhirString, valueUrl: url.toFhirUrl),
     ],
   );
 }
@@ -901,9 +888,7 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
   // A vaccine group can carry more than one forecast: FORECASTVG-1 scopes a
   // forecast to a series group, and a group may hold both a standard and a risk
   // series group. Each becomes its own recommendation.
-  for (final vgf in result.vaccineGroupForecasts.values.expand(
-    (l) => l,
-  )) {
+  for (final vgf in result.vaccineGroupForecasts.values.expand((l) => l)) {
     final dateCriteria = <ImmunizationRecommendationDateCriterion>[];
 
     // Earliest date (LOINC 30981-5)

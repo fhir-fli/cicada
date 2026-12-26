@@ -12,12 +12,8 @@ class CvxToAntigenMap {
 
   final List<CvxMap>? cvxMap;
 
-  CvxToAntigenMap copyWith({
-    List<CvxMap>? cvxMap,
-  }) {
-    return CvxToAntigenMap(
-      cvxMap: cvxMap ?? this.cvxMap,
-    );
+  CvxToAntigenMap copyWith({List<CvxMap>? cvxMap}) {
+    return CvxToAntigenMap(cvxMap: cvxMap ?? this.cvxMap);
   }
 
   Map<String, dynamic> toJson() {
@@ -28,11 +24,7 @@ class CvxToAntigenMap {
 }
 
 class CvxMap {
-  CvxMap({
-    this.cvx,
-    this.shortDescription,
-    this.association,
-  });
+  CvxMap({this.cvx, this.shortDescription, this.association});
 
   factory CvxMap.fromJson(Map<String, dynamic> json) {
     return CvxMap(
@@ -72,11 +64,7 @@ class CvxMap {
 }
 
 class Association {
-  Association({
-    this.antigen,
-    this.associationBeginAge,
-    this.associationEndAge,
-  });
+  Association({this.antigen, this.associationBeginAge, this.associationEndAge});
 
   factory Association.fromJson(Map<String, dynamic> json) {
     return Association(

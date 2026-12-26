@@ -156,10 +156,7 @@ void main() {
       mmr.rows.map((r) => r.label),
       containsAll(<String>['Next dose', 'Earliest', 'Recommended']),
     );
-    expect(
-      mmr.rows.singleWhere((r) => r.label == 'Next dose').value,
-      'Dose 1',
-    );
+    expect(mmr.rows.singleWhere((r) => r.label == 'Next dose').value, 'Dose 1');
   });
 
   test('a standard and a risk forecast of one group get a card each', () {

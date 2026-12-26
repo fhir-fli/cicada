@@ -16,9 +16,7 @@ class LiveVirusConflicts {
 
   final List<LiveVirusConflict>? liveVirusConflict;
 
-  LiveVirusConflicts copyWith({
-    List<LiveVirusConflict>? liveVirusConflict,
-  }) {
+  LiveVirusConflicts copyWith({List<LiveVirusConflict>? liveVirusConflict}) {
     return LiveVirusConflicts(
       liveVirusConflict: liveVirusConflict ?? this.liveVirusConflict,
     );

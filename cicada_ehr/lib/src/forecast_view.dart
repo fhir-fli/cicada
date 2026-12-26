@@ -191,10 +191,7 @@ class ForecastView {
         if (f.forecastVaccineDescriptions.isNotEmpty)
           (
             label: 'Vaccines',
-            value: _vaccines(
-              f.forecastVaccineDescriptions,
-              f.forecastCvxCodes,
-            ),
+            value: _vaccines(f.forecastVaccineDescriptions, f.forecastCvxCodes),
           ),
       ],
       if (f.contraindicatedCvxCodes.isNotEmpty)

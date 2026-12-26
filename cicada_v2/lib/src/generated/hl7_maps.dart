@@ -147,9 +147,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Additional Demographics',
         min: '0',
         max: '1',
-        condition: MapCondition(
-          antlr: 'IF PD1-7 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PD1-7 VALUED'),
         primaryTarget: 'Observation[3]',
         segmentMap: 'PD1[Observation-LivingWill]',
         references: 'Observation[3].subject.reference=Patient[1].id',
@@ -217,9 +215,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Patient Visit',
         min: '1',
         max: '1',
-        condition: MapCondition(
-          antlr: 'IF PV1-43 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PV1-43 VALUED'),
         primaryTarget: 'Basic',
         segmentMap: 'PV1[Basic-EncounterHistory]',
         references:
@@ -242,9 +238,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Patient Visit',
         min: '1',
         max: '1',
-        condition: MapCondition(
-          antlr: 'IF PV1-20 VALUE',
-        ),
+        condition: MapCondition(antlr: 'IF PV1-20 VALUE'),
         primaryTarget: 'Coverage[1]',
         segmentMap: 'PV1[Coverage]',
         references: 'Coverage.beneficiary.reference=Patient[1].id',
@@ -372,9 +366,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Participation (for Observation)',
         min: '0',
         max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-10 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-10 VALUED'),
         primaryTarget: 'Device[1]',
         segmentMap: 'PRT[Device]',
         references: 'Observation[1].device.reference=Device.id',
@@ -386,9 +378,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Participation (for Observation)',
         min: '0',
         max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-9 VALUED OR IF PRT-14 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-9 VALUED OR IF PRT-14 VALUED'),
         primaryTarget: 'Observation[1]',
         segmentMap: 'PRT[Observation-Location]',
         comments:
@@ -401,9 +391,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Participation (for Observation)',
         min: '0',
         max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-5 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-5 VALUED'),
         primaryTarget: 'PractitionerRole[1]',
         segmentMap: 'PRT[PractitionerRole]',
         references: 'Observation.performer.reference=PractitionerRole[1].id',
@@ -653,9 +641,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Participation (for Observation)',
         min: '0',
         max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-10 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-10 VALUED'),
         primaryTarget: 'Device[2]',
         segmentMap: 'PRT[Device]',
         references: 'Observation[2].device.reference=Device[2].id',
@@ -667,9 +653,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Participation (for Observation)',
         min: '0',
         max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-9 VALUED OR IF PRT-14 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-9 VALUED OR IF PRT-14 VALUED'),
         primaryTarget: 'Observation[2]',
         segmentMap: 'PRT[Observation-Location]',
       ),
@@ -680,9 +664,7 @@ const Map<String, MessageMap> hl7MessageMaps = {
         name: 'Participation (for Observation)',
         min: '0',
         max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-5 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-5 VALUED'),
         primaryTarget: 'PractitionerRole[4]',
         segmentMap: 'PRT[PractitionerRole]',
         references: 'Observation[2].performer.reference=PractitionerRole[4].id',
@@ -1019,9 +1001,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF MSH-24 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-24 NOT VALUED'),
         attribute: 'source[1].endpoint',
         fhirType: 'uri',
         fhirMin: '1',
@@ -1065,9 +1045,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF MSH-25 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-25 VALUED'),
         attribute: 'destination[1].name',
         fhirType: 'name',
         dataTypeMap: 'HD[MessageHeader.destination-name]',
@@ -1079,9 +1057,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF MSH-25 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-25 NOT VALUED'),
         attribute: 'destination[1].endpoint',
         fhirType: 'url',
         dataTypeMap: 'HD[MessageHeader.destination-endpoint]',
@@ -1093,9 +1069,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF MSH-23 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-23 NOT VALUED'),
         attribute: 'destination[1].receiver(Organization)',
         fhirType: 'Reference(Organization)',
         fhirMin: '0',
@@ -1521,9 +1495,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF MSH-3 AND MSH-24 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-3 AND MSH-24 VALUED'),
         attribute: 'entity[2].what(Device.identifier)',
         fhirType: 'Reference(Device)',
         dataTypeMap: 'HD[Identifier]',
@@ -1535,9 +1507,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF MSH-3 AND MSH-24 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-3 AND MSH-24 VALUED'),
         attribute: 'entity[2].role',
         fhirType: 'code',
         assignment: '"source"',
@@ -1549,9 +1519,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF MSH-22 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-22 NOT VALUED'),
         attribute: 'agent[1].who(Organization)',
         fhirType: 'Reference(Organization)',
         fhirMin: '1',
@@ -1565,9 +1533,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF MSH-22 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-22 NOT VALUED'),
         attribute: 'agent[1].type.coding.code',
         fhirType: 'code',
         fhirMin: '0',
@@ -1581,9 +1547,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF MSH-22 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF MSH-22 NOT VALUED'),
         attribute: 'agent[1].type.coding.system',
         fhirType: 'uri',
         fhirMin: '0',
@@ -3273,9 +3237,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "NM"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "NM"'),
         attribute: 'component[each].valueQuantity',
         fhirType: 'quantity',
         fhirMin: '0',
@@ -3306,9 +3268,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "CF"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "CF"'),
         attribute: 'component[each].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -3322,9 +3282,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "CNE"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "CNE"'),
         attribute: 'component[each].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -3338,9 +3296,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "CE"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "CE"'),
         attribute: 'component[each].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -3354,9 +3310,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "CWE"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "CWE"'),
         attribute: 'component[each].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -3370,9 +3324,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "IS"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "IS"'),
         attribute: 'component[each].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -3386,9 +3338,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "DR"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "DR"'),
         attribute: 'component[each].valuePeriod',
         fhirType: 'Period',
         fhirMin: '0',
@@ -3402,9 +3352,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 IN ("DTM", "DT")',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 IN ("DTM", "DT")'),
         attribute: 'component[each].valueDateTime',
         fhirType: 'dateTime',
         fhirMin: '0',
@@ -3417,9 +3365,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "NR"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "NR"'),
         attribute: 'component[each].valueRange',
         fhirType: 'Range',
         fhirMin: '0',
@@ -3433,9 +3379,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "VR"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "VR"'),
         attribute: 'component[each].valueString',
         fhirType: 'string',
         fhirMin: '0',
@@ -3449,9 +3393,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "TM"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "TM"'),
         attribute: 'component[each].valueTime',
         fhirType: 'time',
         fhirMin: '0',
@@ -3564,9 +3506,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "NA"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "NA"'),
         comments:
             'When OBX-2 is "NA" it cannot be mapped to Observation.component.  Use the guidance in HL7 Segment - FHIR R4: OBX[Observation].',
       ),
@@ -3634,9 +3574,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "EI"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "EI"'),
         comments:
             'Requires more work to properly map.  Use case: An OBX under OBR that points to the calibration/quality control/etc. settings/values/result/etc. that the other OBX-s under the OBR would be "subject" to.',
       ),
@@ -3702,9 +3640,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 IN ("NA", "NM")',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 IN ("NA", "NM")'),
         attribute: 'component[each].valueQuantity',
         fhirType: 'Quantity',
         dataTypeMap: 'CWE[Quantity]',
@@ -3867,9 +3803,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "X"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "X"'),
         attribute: 'status.extension[1].url',
         fhirType: 'uri',
         assignment: '"http://hl7.org/fhir/StructureDefinition/alternate-codes"',
@@ -3881,9 +3815,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "X"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "X"'),
         attribute: 'status.extension[1].valueCodeableConcept.coding.code',
         fhirType: 'CodeableConcept',
         assignment: '"X"',
@@ -3895,9 +3827,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "X"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "X"'),
         attribute: 'status.extension[1].valueCodeableConcept.coding.system',
         fhirType: 'string',
         assignment: '"http://terminology.hl7.org/CodeSystem/v2-0085"',
@@ -3909,9 +3839,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "N"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "N"'),
         attribute: 'dataAbsentReason.coding[2].code',
         assignment: '"not-asked"',
       ),
@@ -3922,9 +3850,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "N"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "N"'),
         attribute: 'dataAbsentReason.coding[2].system',
         assignment:
             '"http://terminology.hl7.org/CodeSystem/data-absent-reason"',
@@ -4117,9 +4043,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XON',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-25 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-25 NOT VALUED'),
         attribute: 'performer[2](Organization)',
         fhirType: 'Reference(Organization)',
         fhirMin: '0',
@@ -4133,9 +4057,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XON',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-25 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-25 VALUED'),
         attribute: 'performer[2](PractitionerRole.organization(Organization))',
         fhirType: 'Reference(Organization)',
         fhirMin: '0',
@@ -4149,9 +4071,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XAD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-25 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-25 NOT VALUED'),
         attribute: 'performer[2](Organization.address)',
         fhirType: 'Address',
         fhirMin: '0',
@@ -4165,9 +4085,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XAD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-25 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-25 VALUED'),
         attribute:
             'performer[2](PractitionerRole.organization(Organization.address))',
         fhirType: 'Address',
@@ -4321,9 +4239,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT>1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT>1'),
         attribute: 'extension[1].url',
         fhirType: 'Reference',
         fhirMin: '0',
@@ -4340,9 +4256,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT>1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT>1'),
         attribute:
             'extension[1].valueReference(Group.member.entity(Specimen.identifier[1]))',
         fhirMin: '0',
@@ -4355,9 +4269,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT>1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT>1'),
         attribute: 'extension[2].url',
         fhirMin: '0',
         fhirMax: '1',
@@ -4371,9 +4283,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT>1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT>1'),
         attribute:
             'extension[2].valueReference(Group.member.entity(Specimen.identifier[2]))',
         fhirMin: '0',
@@ -4386,9 +4296,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT=1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT=1'),
         attribute: 'specimen(Specimen.identifier[1])',
         fhirType: 'Identifier',
         dataTypeMap: 'EIP[Identifier-PlacerAssignedIdentifier]',
@@ -4400,9 +4308,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT=1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT=1'),
         attribute: 'specimen(Specimen.identifier[2])',
         fhirType: 'Identifier',
         dataTypeMap: 'EIP[Identifier-FillerAssignedIdentifier]',
@@ -4469,9 +4375,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "NM"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "NM"'),
         attribute: 'valueQuantity.value',
         fhirType: 'quantity',
         fhirMin: '0',
@@ -4502,9 +4406,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "CF"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "CF"'),
         attribute: 'valueCodeableConcept[1]',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -4518,9 +4420,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "CNE"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "CNE"'),
         attribute: 'valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -4534,9 +4434,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "CE"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "CE"'),
         attribute: 'valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -4550,9 +4448,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "CWE"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "CWE"'),
         attribute: 'valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -4566,9 +4462,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "IS"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "IS"'),
         attribute: 'valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '0',
@@ -4582,9 +4476,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "DR"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "DR"'),
         attribute: 'valuePeriod',
         fhirType: 'Period',
         fhirMin: '0',
@@ -4598,9 +4490,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 IN ("DTM", "DT")',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 IN ("DTM", "DT")'),
         attribute: 'valueDateTime',
         fhirType: 'dateTime',
         fhirMin: '0',
@@ -4613,9 +4503,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "NR"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "NR"'),
         attribute: 'valueRange',
         fhirType: 'Range',
         fhirMin: '0',
@@ -4629,9 +4517,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "VR"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "VR"'),
         attribute: 'valueString',
         fhirType: 'string',
         fhirMin: '0',
@@ -4645,9 +4531,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "TM"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "TM"'),
         attribute: 'valueTime',
         fhirType: 'time',
         fhirMin: '0',
@@ -4762,9 +4646,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "NA"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "NA"'),
         attribute: 'valueSampedData',
         fhirType: 'SampledData',
         fhirMin: '0',
@@ -4815,9 +4697,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "EI"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "EI"'),
         comments:
             'Requires more work to properly map.  Use case: An OBX under OBR that points to the calibration/quality control/etc. settings/values/result/etc. that the other OBX-s under the OBR would be "subject" to.',
       ),
@@ -4828,9 +4708,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "RP"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "RP"'),
         attribute: 'extension[1].url',
         fhirType: 'uri',
         fhirMin: '1',
@@ -4845,9 +4723,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'varies',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 EQUALS "RP"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 EQUALS "RP"'),
         attribute: 'extension[1].valueAttachment',
         fhirType: 'Attachment',
         fhirMin: '1',
@@ -4863,9 +4739,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-2 IN ("NA", "NM")',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-2 IN ("NA", "NM")'),
         attribute: 'valueQuantity[1]',
         fhirType: 'Quantity',
         dataTypeMap: 'CWE[Quantity]',
@@ -5033,9 +4907,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "X"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "X"'),
         attribute: 'status.extension[1].url',
         fhirType: 'uri',
         assignment: '"http://hl7.org/fhir/StructureDefinition/alternate-codes"',
@@ -5047,9 +4919,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "X"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "X"'),
         attribute: 'status.extension[1].valueCodeableConcept.coding.code',
         fhirType: 'CodeableConcept',
         assignment: '"X"',
@@ -5061,9 +4931,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "X"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "X"'),
         attribute: 'status.extension[1].valueCodeableConcept.coding.system',
         fhirType: 'string',
         assignment: '"http://terminology.hl7.org/CodeSystem/v2-0085"',
@@ -5075,9 +4943,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "N"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "N"'),
         attribute: 'dataAbsentReason.coding[2].code',
         assignment: '"not-asked"',
       ),
@@ -5088,9 +4954,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-11 IS "N"',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-11 IS "N"'),
         attribute: 'dataAbsentReason.coding[2].system',
         assignment:
             '"http://terminology.hl7.org/CodeSystem/data-absent-reason"',
@@ -5296,9 +5160,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XON',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-25 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-25 NOT VALUED'),
         attribute: 'performer[2](Organization)',
         fhirType: 'Reference(Organization)',
         fhirMin: '0',
@@ -5312,9 +5174,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XON',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-25 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-25 VALUED'),
         attribute:
             'performer[2](PractitionerRole[1].organization(Organization))',
         fhirType: 'Reference(Organization)',
@@ -5329,9 +5189,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XAD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-25 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-25 NOT VALUED'),
         attribute: 'performer[2](Organization.address)',
         fhirType: 'Address',
         fhirMin: '0',
@@ -5345,9 +5203,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XAD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF OBX-25 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-25 VALUED'),
         attribute:
             'performer[2](PractitionerRole[1].organization(Organization.address))',
         fhirType: 'Address',
@@ -5502,9 +5358,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT>1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT>1'),
         attribute: 'extension[1].url',
         fhirType: 'Reference',
         fhirMin: '0',
@@ -5521,9 +5375,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT>1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT>1'),
         attribute:
             'extension[1].valueReference(Group.member.entity(Specimen.identifier[1]))',
         fhirMin: '0',
@@ -5536,9 +5388,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT>1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT>1'),
         attribute: 'extension[2].url',
         fhirMin: '0',
         fhirMax: '1',
@@ -5552,9 +5402,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT>1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT>1'),
         attribute:
             'extension[2].valueReference(Group.member.entity(Specimen.identifier[2]))',
         fhirMin: '0',
@@ -5567,9 +5415,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT=1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT=1'),
         attribute: 'specimen(Specimen.identifier[1])',
         fhirType: 'Identifier',
         dataTypeMap: 'EIP[Identifier-PlacerAssignedIdentifier]',
@@ -5581,9 +5427,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF OBX-33 COUNT=1',
-        ),
+        condition: MapCondition(antlr: 'IF OBX-33 COUNT=1'),
         attribute: 'specimen(Specimen.identifier[2])',
         fhirType: 'Identifier',
         dataTypeMap: 'EIP[Identifier-FillerAssignedIdentifier]',
@@ -6186,9 +6030,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EI',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If ORC-4 data type "EI" is used',
-        ),
+        condition: MapCondition(narrative: 'If ORC-4 data type "EI" is used'),
         attribute: 'requisition[1].value',
         fhirType: 'Identifier',
         fhirMin: '0',
@@ -6201,9 +6043,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EI',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If ORC-4 data type "EI" is used',
-        ),
+        condition: MapCondition(narrative: 'If ORC-4 data type "EI" is used'),
         attribute: 'requisition[1].type.coding.code',
         fhirType: 'code',
         fhirMin: '0',
@@ -6215,9 +6055,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         identifier: 'ORC-4',
         name: 'Placer Group Number',
         v2Type: 'EI',
-        condition: MapCondition(
-          narrative: 'If ORC-4 data type "EI" is used',
-        ),
+        condition: MapCondition(narrative: 'If ORC-4 data type "EI" is used'),
         attribute: 'requisition[1].type.coding.system',
         fhirType: 'uri',
         fhirMin: '0',
@@ -6231,9 +6069,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If ORC-4 data type "EIP" is used',
-        ),
+        condition: MapCondition(narrative: 'If ORC-4 data type "EIP" is used'),
         attribute: 'requisition[2].value',
         fhirType: 'Identifier',
         fhirMin: '0',
@@ -6248,9 +6084,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If ORC-4 data type "EIP" is used',
-        ),
+        condition: MapCondition(narrative: 'If ORC-4 data type "EIP" is used'),
         attribute: 'requisition[2].type.coding.code',
         fhirType: 'code',
         fhirMin: '0',
@@ -6264,9 +6098,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EIP',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If ORC-4 data type "EIP" is used',
-        ),
+        condition: MapCondition(narrative: 'If ORC-4 data type "EIP" is used'),
         attribute: 'requisition[2].type.coding.system',
         fhirType: 'uri',
         fhirMin: '0',
@@ -6510,9 +6342,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF ORC-5 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF ORC-5 NOT VALUED'),
         attribute: 'extension[3].url',
         fhirType: 'uri',
         fhirMin: '1',
@@ -6527,9 +6357,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF ORC-5 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF ORC-5 NOT VALUED'),
         attribute: 'extension[3].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '1',
@@ -7421,9 +7249,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'DTM',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PID-7 LENGTH GREATER THAN 8',
-        ),
+        condition: MapCondition(antlr: 'IF PID-7 LENGTH GREATER THAN 8'),
         attribute: 'birthDate.extension[1].url',
         fhirType: 'uri',
         fhirMin: '1',
@@ -7438,9 +7264,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'DTM',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PID-7 LENGTH GREATER THAN 8',
-        ),
+        condition: MapCondition(antlr: 'IF PID-7 LENGTH GREATER THAN 8'),
         attribute: 'birthDate.extension[1].valueDateTime',
         fhirType: 'dateTime',
         fhirMin: '1',
@@ -7541,9 +7365,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PID-11 LST.COUNT GREATER THAN 1',
-        ),
+        condition: MapCondition(antlr: 'IF PID-11 LST.COUNT GREATER THAN 1'),
         attribute: 'address[2].district',
         fhirType: 'string',
         fhirMin: '0',
@@ -7557,9 +7379,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PID-11 IS NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PID-11 IS NOT VALUED'),
         attribute: 'address[1].district',
         fhirType: 'string',
         fhirMin: '0',
@@ -7586,9 +7406,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PID-13.2 IS NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PID-13.2 IS NOT VALUED'),
         attribute: 'telecom[1].use',
         assignment: '"home"',
       ),
@@ -7612,9 +7430,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PID-14.2 IS NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PID-14.2 IS NOT VALUED'),
         attribute: 'telecom[2].use',
         assignment: '"work"',
       ),
@@ -7831,9 +7647,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PID-25 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PID-25 NOT VALUED'),
         attribute: 'multipleBirthBoolean',
         fhirType: 'boolean',
         fhirMin: '0',
@@ -7967,9 +7781,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PID-29 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PID-29 NOT VALUED'),
         attribute: 'deceasedBoolean',
         fhirType: 'boolean',
         fhirMin: '0',
@@ -8727,9 +8539,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EI',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          narrative: 'If it represents a HRF or AIDC',
-        ),
+        condition: MapCondition(narrative: 'If it represents a HRF or AIDC'),
         attribute: 'udiCarrier[1]',
         fhirType: 'BackboneElement',
         fhirMin: '0',
@@ -8743,9 +8553,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'EI',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          narrative: 'If not an HRF or AIDC',
-        ),
+        condition: MapCondition(narrative: 'If not an HRF or AIDC'),
         attribute: 'identifier',
         fhirType: 'Identifier',
         fhirMin: '0',
@@ -9347,9 +9155,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 NOT VALUED'),
         attribute: 'telecom',
         fhirType: 'ContactPoint',
         fhirMin: '0',
@@ -9363,9 +9169,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "B"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "B"'),
         attribute: 'telecom[1]',
         fhirType: 'ContactPoint',
         fhirMin: '0',
@@ -9379,9 +9183,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "C"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "C"'),
         attribute: 'telecom[2]',
         fhirType: 'ContactPoint',
         fhirMin: '0',
@@ -9395,9 +9197,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "E"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "E"'),
         attribute: 'telecom[3]',
         fhirType: 'ContactPoint',
         fhirMin: '0',
@@ -9411,9 +9211,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "F"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "F"'),
         attribute: 'telecom[4]',
         fhirType: 'ContactPoint',
         fhirMin: '0',
@@ -9427,9 +9225,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "H"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "H"'),
         attribute: 'telecom[5]',
         fhirType: 'ContactPoint',
         fhirMin: '0',
@@ -9443,9 +9239,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XTN',
         v2Min: '0',
         v2Max: '-1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "O"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "O"'),
         attribute: 'telecom[6]',
         fhirType: 'ContactPoint',
         fhirMin: '0',
@@ -9515,9 +9309,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23.1 IS "B"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23.1 IS "B"'),
         attribute: 'telecom[1].extension[1].url',
         fhirType: 'uri',
         fhirMin: '0',
@@ -9532,9 +9324,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23.1 IS "B"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23.1 IS "B"'),
         attribute: 'telecom[1].extension[1].valueBoolean',
         fhirType: 'boolean',
         fhirMin: '0',
@@ -9548,9 +9338,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23.1 IS "C"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23.1 IS "C"'),
         attribute: 'telecom[2].extension[1].url',
         fhirType: 'uri',
         fhirMin: '0',
@@ -9565,9 +9353,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23.1 IS "C"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23.1 IS "C"'),
         attribute: 'telecom[2].extension[1].valueBoolean',
         fhirType: 'boolean',
         fhirMin: '0',
@@ -9581,9 +9367,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23.1 IS "E"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23.1 IS "E"'),
         attribute: 'telecom[3].extension[1].url',
         fhirType: 'uri',
         fhirMin: '0',
@@ -9598,9 +9382,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23.1 IS "E"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23.1 IS "E"'),
         attribute: 'telecom[3].extension[1].valueBoolean',
         fhirType: 'boolean',
         fhirMin: '0',
@@ -9614,9 +9396,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "F"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "F"'),
         attribute: 'telecom[4].extension[1].url',
         fhirType: 'uri',
         fhirMin: '0',
@@ -9631,9 +9411,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "F"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "F"'),
         attribute: 'telecom[4].extension[1].valueBoolean',
         fhirType: 'boolean',
         fhirMin: '0',
@@ -9647,9 +9425,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "H"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "H"'),
         attribute: 'telecom[5].extension[1].url',
         fhirType: 'uri',
         fhirMin: '0',
@@ -9664,9 +9440,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "H"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "H"'),
         attribute: 'telecom[5].extension[1].valueBoolean',
         fhirType: 'boolean',
         fhirMin: '0',
@@ -9680,9 +9454,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "O"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "O"'),
         attribute: 'telecom[6].extension[1].url',
         fhirType: 'uri',
         fhirMin: '0',
@@ -9697,9 +9469,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PRT-23 IS "O"',
-        ),
+        condition: MapCondition(antlr: 'IF PRT-23 IS "O"'),
         attribute: 'telecom[6].extension[1].valueBoolean',
         fhirType: 'boolean',
         fhirMin: '0',
@@ -10832,9 +10602,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PV1-45 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PV1-45 NOT VALUED'),
         attribute: 'status',
         fhirType: 'code',
         fhirMin: '1',
@@ -10864,9 +10632,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'PL',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PV1-2.1 NOT EQUALS "P"',
-        ),
+        condition: MapCondition(antlr: 'IF PV1-2.1 NOT EQUALS "P"'),
         attribute: 'location[1].status',
         fhirType: 'code',
         fhirMin: '0',
@@ -10880,9 +10646,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'PL',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PV1-2.1 EQUALS "P"',
-        ),
+        condition: MapCondition(antlr: 'IF PV1-2.1 EQUALS "P"'),
         attribute: 'location[1].status',
         fhirType: 'code',
         fhirMin: '0',
@@ -11538,9 +11302,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'IS',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PV1-3.2 OR PV1-3.3 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PV1-3.2 OR PV1-3.3 VALUED'),
         attribute: 'location[1].location(Location.operationalStatus)',
         fhirType: 'code',
         fhirMin: '0',
@@ -11623,9 +11385,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'DTM',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PV1-45 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PV1-45 VALUED'),
         attribute: 'status="finished"',
         fhirType: 'code',
         fhirMin: '1',
@@ -11909,9 +11669,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If person level VIP',
-        ),
+        condition: MapCondition(narrative: 'If person level VIP'),
         attribute: 'extension[1].url',
         fhirType: 'uri',
         fhirMin: '1',
@@ -11926,9 +11684,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'CWE',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If person level VIP',
-        ),
+        condition: MapCondition(narrative: 'If person level VIP'),
         attribute: 'extension[1].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '1',
@@ -13102,9 +12858,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF RXA-21 NOT EQUALS "D"',
-        ),
+        condition: MapCondition(antlr: 'IF RXA-21 NOT EQUALS "D"'),
         attribute: 'status',
         fhirType: 'code',
         fhirMin: '1',
@@ -13134,9 +12888,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF RXA-21 EQUALS "D"',
-        ),
+        condition: MapCondition(antlr: 'IF RXA-21 EQUALS "D"'),
         attribute: 'status',
         fhirType: 'code',
         fhirMin: '1',
@@ -13150,9 +12902,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'DTM',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF RXA-21 EQUALS "A"',
-        ),
+        condition: MapCondition(antlr: 'IF RXA-21 EQUALS "A"'),
         attribute: 'recorded',
         fhirType: 'dateTime',
         fhirMin: '0',
@@ -13325,9 +13075,7 @@ const Map<String, FieldMap> hl7SegmentMaps = {
         v2Type: 'XON',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XON.10 is valued',
-        ),
+        condition: MapCondition(antlr: 'IF XON.10 is valued'),
         comments:
             'extension[1].url to R6 Device.manufacturer with valueReference(Organization) once available',
       ),
@@ -14918,9 +14666,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'If CWE.2 IS NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'If CWE.2 IS NOT VALUED'),
         attribute: 'Quantity.unit',
         fhirType: 'string',
         fhirMin: '0',
@@ -15148,9 +14894,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF CWE.1 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF CWE.1 NOT VALUED'),
         attribute: '\$value',
         fhirType: 'code',
         fhirMin: '0',
@@ -15321,9 +15065,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF CWE.9 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF CWE.9 NOT VALUED'),
         attribute: '\$value',
         fhirType: 'string',
         fhirMin: '0',
@@ -15534,9 +15276,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF CWE.1 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF CWE.1 NOT VALUED'),
         attribute: '\$value',
         fhirType: 'url',
         fhirMin: '0',
@@ -16252,9 +15992,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF ED.3 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF ED.3 NOT VALUED'),
         attribute: 'extension[1].url',
         fhirType: 'uri',
         fhirMin: '1',
@@ -16269,9 +16007,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF ED.3 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF ED.3 NOT VALUED'),
         attribute: 'extension[1].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '1',
@@ -16319,11 +16055,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
     sourceFile:
         'datatypes/HL7 Data Type - FHIR R4_ ED[DocumentReference] - Sheet1.csv',
     rows: [
-      FieldMapRow(
-        sortOrder: '0',
-        attribute: 'status',
-        assignment: '"current"',
-      ),
+      FieldMapRow(sortOrder: '0', attribute: 'status', assignment: '"current"'),
       FieldMapRow(
         sortOrder: '1',
         identifier: 'ED.1',
@@ -16339,9 +16071,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF ED.3 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF ED.3 NOT VALUED'),
         attribute: 'content.attachment.extension[1].url',
         fhirType: 'uri',
         fhirMin: '1',
@@ -16356,9 +16086,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF ED.3 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF ED.3 NOT VALUED'),
         attribute: 'content.attachment.extension[1].valueCodeableConcept',
         fhirType: 'CodeableConcept',
         fhirMin: '1',
@@ -16906,9 +16634,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD.3 IN ("ISO", "UUID")',
-        ),
+        condition: MapCondition(antlr: 'IF HD.3 IN ("ISO", "UUID")'),
         attribute: 'identifier[2].system',
         fhirType: 'uri',
         assignment: '"urn:ietf:rfc:3986"',
@@ -16982,9 +16708,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD.3 IN ("ISO", "UUID")',
-        ),
+        condition: MapCondition(antlr: 'IF HD.3 IN ("ISO", "UUID")'),
         attribute: 'identifier.value',
         fhirType: 'string',
         fhirMin: '0',
@@ -17051,9 +16775,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD-3 = "ISO"',
-        ),
+        condition: MapCondition(antlr: 'IF HD-3 = "ISO"'),
         attribute: 'endpoint',
         fhirType: 'uri',
         fhirMin: '1',
@@ -17067,9 +16789,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD-3 = "UUID"',
-        ),
+        condition: MapCondition(antlr: 'IF HD-3 = "UUID"'),
         attribute: 'endpoint',
         fhirType: 'uri',
         fhirMin: '1',
@@ -17083,9 +16803,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD-3 NOT IN ("ISO", "UUID")',
-        ),
+        condition: MapCondition(antlr: 'IF HD-3 NOT IN ("ISO", "UUID")'),
         attribute: 'endpoint',
         fhirType: 'uri',
         fhirMin: '1',
@@ -17098,9 +16816,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF NOT VALUED'),
         attribute: 'endpoint.extension.url',
         fhirType: 'uri',
         assignment:
@@ -17113,9 +16829,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF NOT VALUED'),
         attribute: 'endpoint.extension.valueCode',
         fhirType: 'code',
         assignment: '"unknown"',
@@ -17182,9 +16896,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD-3 = "ISO"',
-        ),
+        condition: MapCondition(antlr: 'IF HD-3 = "ISO"'),
         attribute: 'endpoint',
         fhirType: 'uri',
         fhirMin: '1',
@@ -17198,9 +16910,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD-3 = "UUID"',
-        ),
+        condition: MapCondition(antlr: 'IF HD-3 = "UUID"'),
         attribute: 'endpoint',
         fhirType: 'uri',
         fhirMin: '1',
@@ -17214,9 +16924,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD-3 = "DNS"',
-        ),
+        condition: MapCondition(antlr: 'IF HD-3 = "DNS"'),
         attribute: 'endpoint',
         fhirType: 'uri',
         fhirMin: '1',
@@ -17230,9 +16938,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD-3 = "URI"',
-        ),
+        condition: MapCondition(antlr: 'IF HD-3 = "URI"'),
         attribute: 'endpoint',
         fhirType: 'uri',
         fhirMin: '1',
@@ -17364,9 +17070,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF HD.3 IN ("ISO", "UUID")',
-        ),
+        condition: MapCondition(antlr: 'IF HD.3 IN ("ISO", "UUID")'),
         attribute: 'identifier[2].system',
         fhirType: 'uri',
         assignment: '"urn:ietf:rfc:3986"',
@@ -17699,9 +17403,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         identifier: 'NM.1',
         name: 'Numeric',
         v2Type: 'ST',
-        condition: MapCondition(
-          narrative: 'If positive',
-        ),
+        condition: MapCondition(narrative: 'If positive'),
         attribute: 'value',
       ),
       FieldMapRow(
@@ -17709,9 +17411,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         identifier: 'NM.1',
         name: 'Numeric',
         v2Type: 'ST',
-        condition: MapCondition(
-          narrative: 'If positive',
-        ),
+        condition: MapCondition(narrative: 'If positive'),
         attribute: 'unit',
         assignment: '"days"',
       ),
@@ -17720,9 +17420,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         identifier: 'NM.1',
         name: 'Numeric',
         v2Type: 'ST',
-        condition: MapCondition(
-          narrative: 'If positive',
-        ),
+        condition: MapCondition(narrative: 'If positive'),
         attribute: 'system',
         assignment: '"http://unitsofmeasure.org/"',
       ),
@@ -17731,9 +17429,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         identifier: 'NM.1',
         name: 'Numeric',
         v2Type: 'ST',
-        condition: MapCondition(
-          narrative: 'If positive',
-        ),
+        condition: MapCondition(narrative: 'If positive'),
         attribute: 'code',
         assignment: '"d"',
       ),
@@ -17742,9 +17438,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         identifier: 'NM.1',
         name: 'Numeric',
         v2Type: 'ST',
-        condition: MapCondition(
-          narrative: 'If negative raise an error',
-        ),
+        condition: MapCondition(narrative: 'If negative raise an error'),
       ),
     ],
   ),
@@ -17775,9 +17469,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         identifier: 'NM.1',
         name: 'Numeric',
         v2Type: 'ST',
-        condition: MapCondition(
-          narrative: 'If positive',
-        ),
+        condition: MapCondition(narrative: 'If positive'),
         attribute: '\$value',
         fhirType: 'integer',
         fhirMin: '0',
@@ -17788,9 +17480,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         identifier: 'NM.1',
         name: 'Numeric',
         v2Type: 'ST',
-        condition: MapCondition(
-          narrative: 'If negative raise an error',
-        ),
+        condition: MapCondition(narrative: 'If negative raise an error'),
       ),
     ],
   ),
@@ -18398,9 +18088,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'EI',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PL.3 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PL.3 VALUED'),
         attribute: '[1].identifier[2]',
         fhirType: 'Identifier',
         dataTypeMap: 'EI[Identifier-Organization]',
@@ -18412,9 +18100,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'EI',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PL.2 VALUED AND PL.3 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PL.2 VALUED AND PL.3 NOT VALUED'),
         attribute: '[2].identifier[2]',
         fhirType: 'Identifier',
         dataTypeMap: 'EI[Identifier-Organization]',
@@ -18485,9 +18171,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'EI',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF PL.11 VALUED AND IF PL.3 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF PL.11 VALUED AND IF PL.3 VALUED'),
         attribute: '[1].identifier[2]',
         fhirType: 'Identifier',
         dataTypeMap: 'EI[Identifier-DefaultAssigner]',
@@ -18827,18 +18511,14 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
     rows: [
       FieldMapRow(
         sortOrder: '0',
-        condition: MapCondition(
-          antlr: 'If SN.3 OR SN.4 VALUED',
-        ),
+        condition: MapCondition(antlr: 'If SN.3 OR SN.4 VALUED'),
         attribute: 'extension[1].url',
         fhirType: 'uri',
         assignment: '"http://hl7.org/fhir/StructureDefinition/originalText"',
       ),
       FieldMapRow(
         sortOrder: '0',
-        condition: MapCondition(
-          antlr: 'If SN.3 OR SN.4 VALUED',
-        ),
+        condition: MapCondition(antlr: 'If SN.3 OR SN.4 VALUED'),
         attribute: 'extension[1].valueString',
         fhirType: 'string',
         assignment: 'SN.1+" "+SN.2+" "+SN.3+" "+SN.4',
@@ -18891,18 +18571,14 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
     rows: [
       FieldMapRow(
         sortOrder: '0',
-        condition: MapCondition(
-          antlr: 'If SN.1 OR SN.3 VALUED',
-        ),
+        condition: MapCondition(antlr: 'If SN.1 OR SN.3 VALUED'),
         attribute: 'extension[1].url',
         fhirType: 'uri',
         assignment: '"http://hl7.org/fhir/StructureDefinition/originalText"',
       ),
       FieldMapRow(
         sortOrder: '0',
-        condition: MapCondition(
-          antlr: 'If SN.1 OR SN.3 VALUED',
-        ),
+        condition: MapCondition(antlr: 'If SN.1 OR SN.3 VALUED'),
         attribute: 'extension[1].valueString',
         fhirType: 'string',
         assignment: 'SN.1+" "+SN.2+" "+SN.3+" "+SN.4',
@@ -18914,9 +18590,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF NOT EQUAL TO "="',
-        ),
+        condition: MapCondition(antlr: 'IF NOT EQUAL TO "="'),
       ),
       FieldMapRow(
         sortOrder: '2',
@@ -18958,18 +18632,14 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
     rows: [
       FieldMapRow(
         sortOrder: '0',
-        condition: MapCondition(
-          antlr: 'If SN.3 OR SN.4 VALUED',
-        ),
+        condition: MapCondition(antlr: 'If SN.3 OR SN.4 VALUED'),
         attribute: 'extension[1].url',
         fhirType: 'uri',
         assignment: '"http://hl7.org/fhir/StructureDefinition/originalText"',
       ),
       FieldMapRow(
         sortOrder: '0',
-        condition: MapCondition(
-          antlr: 'If SN.3 OR SN.4 VALUED',
-        ),
+        condition: MapCondition(antlr: 'If SN.3 OR SN.4 VALUED'),
         attribute: 'extension[1].valueString',
         fhirType: 'string',
         assignment: 'SN.1+" "+SN.2+" "+SN.3+" "+SN.4',
@@ -18981,9 +18651,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF NOT EQUAL TO "="',
-        ),
+        condition: MapCondition(antlr: 'IF NOT EQUAL TO "="'),
         attribute: 'numerator.comparator',
       ),
       FieldMapRow(
@@ -19339,9 +19007,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XAD.7 IN ("M", "SH")',
-        ),
+        condition: MapCondition(antlr: 'IF XAD.7 IN ("M", "SH")'),
         attribute: 'type',
         fhirType: 'code',
         fhirMin: '0',
@@ -19371,9 +19037,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XAD.7 EQUALS "HV"',
-        ),
+        condition: MapCondition(antlr: 'IF XAD.7 EQUALS "HV"'),
         attribute: 'extension[1].url',
         fhirType: 'uri',
         fhirMin: '1',
@@ -19387,9 +19051,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XAD.7 EQUALS "HV"',
-        ),
+        condition: MapCondition(antlr: 'IF XAD.7 EQUALS "HV"'),
         attribute: 'extension[1].valueCode',
         fhirType: 'code',
         fhirMin: '1',
@@ -19701,9 +19363,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If organization',
-        ),
+        condition: MapCondition(narrative: 'If organization'),
         attribute:
             'practitioner(Practitioner.identifier[1].assigner(Organization))',
         fhirType: 'Reference(Organization)',
@@ -19718,9 +19378,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If system',
-        ),
+        condition: MapCondition(narrative: 'If system'),
         attribute: 'practitioner(Practitioner.identifier[1].system)',
         fhirType: 'uri',
         fhirMin: '0',
@@ -20058,9 +19716,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If organization',
-        ),
+        condition: MapCondition(narrative: 'If organization'),
         attribute: 'identifier[1].assigner(Organization)',
         fhirType: 'Reference(Organization)',
         fhirMin: '0',
@@ -20074,9 +19730,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If system',
-        ),
+        condition: MapCondition(narrative: 'If system'),
         attribute: 'identifier[1].system',
         fhirType: 'uri',
         fhirMin: '0',
@@ -20342,9 +19996,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'NM',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XON-10 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF XON-10 NOT VALUED'),
         attribute: 'identifier.value',
         fhirType: 'identifier',
         fhirMin: '0',
@@ -20409,9 +20061,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If organization',
-        ),
+        condition: MapCondition(narrative: 'If organization'),
         attribute: 'identifier[1].assigner(Organization)',
         fhirType: 'Reference(Organization)',
         fhirMin: '0',
@@ -20425,9 +20075,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'HD',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          narrative: 'If system',
-        ),
+        condition: MapCondition(narrative: 'If system'),
         attribute: 'identifier[1].system',
         fhirType: 'uri',
         fhirMin: '0',
@@ -20586,9 +20234,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XON.1 NOT VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF XON.1 NOT VALUED'),
         attribute: '\$value',
         fhirType: 'string',
         fhirMin: '0',
@@ -21009,9 +20655,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ID',
         v2Min: '1',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XTN.3 NOT VALUED AND XTN.4 VALUED',
-        ),
+        condition: MapCondition(antlr: 'IF XTN.3 NOT VALUED AND XTN.4 VALUED'),
         attribute: 'system',
         fhirType: 'code',
         fhirMin: '0',
@@ -21045,9 +20689,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XTN.3 IN ("Internet", "X.400")',
-        ),
+        condition: MapCondition(antlr: 'IF XTN.3 IN ("Internet", "X.400")'),
         attribute: 'value',
         fhirType: 'string',
         fhirMin: '0',
@@ -21112,9 +20754,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'SNM',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XTN.3 NOT IN ("Internet", "X.400")',
-        ),
+        condition: MapCondition(antlr: 'IF XTN.3 NOT IN ("Internet", "X.400")'),
         attribute: 'extension[3].url',
         fhirType: 'uri',
         fhirMin: '0',
@@ -21129,9 +20769,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'SNM',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XTN.3 NOT IN ("Internet", "X.400")',
-        ),
+        condition: MapCondition(antlr: 'IF XTN.3 NOT IN ("Internet", "X.400")'),
         attribute: 'extension[3].valueString',
         fhirType: 'string',
         fhirMin: '0',
@@ -21266,9 +20904,7 @@ const Map<String, FieldMap> hl7DatatypeMaps = {
         v2Type: 'ST',
         v2Min: '0',
         v2Max: '1',
-        condition: MapCondition(
-          antlr: 'IF XTN.3 NOT IN ("Internet", "X.400")',
-        ),
+        condition: MapCondition(antlr: 'IF XTN.3 NOT IN ("Internet", "X.400")'),
         attribute: 'value',
         fhirType: 'string',
         fhirMin: '0',
@@ -21362,16 +20998,8 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Postal',
         fhirSystem: 'http://hl7.org/fhir/address-type',
       ),
-      VocabMapRow(
-        v2Code: 'BA',
-        v2Text: 'Bad address',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'BI',
-        v2Text: 'Billing Address',
-        v2System: 'HL70190',
-      ),
+      VocabMapRow(v2Code: 'BA', v2Text: 'Bad address', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'BI', v2Text: 'Billing Address', v2System: 'HL70190'),
       VocabMapRow(
         v2Code: 'N',
         v2Text: 'Birth (nee)  (birth address, not otherwise specified)',
@@ -21392,31 +21020,11 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Current Or Temporary',
         v2System: 'HL70190',
       ),
-      VocabMapRow(
-        v2Code: 'B',
-        v2Text: 'Firm/Business',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'H',
-        v2Text: 'Home',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'L',
-        v2Text: 'Legal Address',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'O',
-        v2Text: 'Office/Business',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'P',
-        v2Text: 'Permanent',
-        v2System: 'HL70190',
-      ),
+      VocabMapRow(v2Code: 'B', v2Text: 'Firm/Business', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'H', v2Text: 'Home', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'L', v2Text: 'Legal Address', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'O', v2Text: 'Office/Business', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'P', v2Text: 'Permanent', v2System: 'HL70190'),
       VocabMapRow(
         v2Code: 'RH',
         v2Text:
@@ -21428,21 +21036,9 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Residence at birth (home address at time of birth)',
         v2System: 'HL70190',
       ),
-      VocabMapRow(
-        v2Code: 'S',
-        v2Text: 'Service Location',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'TM',
-        v2Text: 'Tube Address',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'V',
-        v2Text: 'Vacation',
-        v2System: 'HL70190',
-      ),
+      VocabMapRow(v2Code: 'S', v2Text: 'Service Location', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'TM', v2Text: 'Tube Address', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'V', v2Text: 'Vacation', v2System: 'HL70190'),
     ],
   ),
   'AddressType[Use]': VocabMap(
@@ -21504,16 +21100,8 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Home',
         fhirSystem: 'http://hl7.org/fhir/address-use',
       ),
-      VocabMapRow(
-        v2Code: 'L',
-        v2Text: 'Legal Address',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'M',
-        v2Text: 'Mailing',
-        v2System: 'HL70190',
-      ),
+      VocabMapRow(v2Code: 'L', v2Text: 'Legal Address', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'M', v2Text: 'Mailing', v2System: 'HL70190'),
       VocabMapRow(
         v2Code: 'O',
         v2Text: 'Office/Business',
@@ -21522,11 +21110,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Work',
         fhirSystem: 'http://hl7.org/fhir/address-use',
       ),
-      VocabMapRow(
-        v2Code: 'P',
-        v2Text: 'Permanent',
-        v2System: 'HL70190',
-      ),
+      VocabMapRow(v2Code: 'P', v2Text: 'Permanent', v2System: 'HL70190'),
       VocabMapRow(
         v2Code: 'RH',
         v2Text:
@@ -21538,26 +21122,14 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Residence at birth (home address at time of birth)',
         v2System: 'HL70190',
       ),
-      VocabMapRow(
-        v2Code: 'S',
-        v2Text: 'Service Location',
-        v2System: 'HL70190',
-      ),
+      VocabMapRow(v2Code: 'S', v2Text: 'Service Location', v2System: 'HL70190'),
       VocabMapRow(
         v2Code: 'SH',
         v2Text: 'Shipping Address',
         v2System: 'HL70190',
       ),
-      VocabMapRow(
-        v2Code: 'TM',
-        v2Text: 'Tube Address',
-        v2System: 'HL70190',
-      ),
-      VocabMapRow(
-        v2Code: 'V',
-        v2Text: 'Vacation',
-        v2System: 'HL70190',
-      ),
+      VocabMapRow(v2Code: 'TM', v2Text: 'Tube Address', v2System: 'HL70190'),
+      VocabMapRow(v2Code: 'V', v2Text: 'Vacation', v2System: 'HL70190'),
     ],
   ),
   'AdministrativeSex': VocabMap(
@@ -30426,21 +29998,9 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Routine',
         fhirSystem: 'http://hl7.org/fhir/request-priority',
       ),
-      VocabMapRow(
-        v2Code: 'P',
-        v2Text: 'Preop',
-        v2System: 'HL70485',
-      ),
-      VocabMapRow(
-        v2Code: 'C',
-        v2Text: 'Callback',
-        v2System: 'HL70485',
-      ),
-      VocabMapRow(
-        v2Code: 'T',
-        v2Text: 'Timing critical',
-        v2System: 'HL70485',
-      ),
+      VocabMapRow(v2Code: 'P', v2Text: 'Preop', v2System: 'HL70485'),
+      VocabMapRow(v2Code: 'C', v2Text: 'Callback', v2System: 'HL70485'),
+      VocabMapRow(v2Code: 'T', v2Text: 'Timing critical', v2System: 'HL70485'),
       VocabMapRow(
         v2Code: 'TS<integer>',
         v2Text: 'Timing critical within <integer> seconds.',
@@ -30471,11 +30031,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Timing critical within <integer> months.',
         v2System: 'HL70485',
       ),
-      VocabMapRow(
-        v2Code: 'PRN',
-        v2Text: 'As needed',
-        v2System: 'HL70485',
-      ),
+      VocabMapRow(v2Code: 'PRN', v2Text: 'As needed', v2System: 'HL70485'),
     ],
   ),
   'FinancialClass': VocabMap(
@@ -35328,21 +34884,9 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Old',
         fhirSystem: 'http://hl7.org/fhir/name-use',
       ),
-      VocabMapRow(
-        v2Code: 'A',
-        v2Text: 'Assigned',
-        v2System: 'HL70200',
-      ),
-      VocabMapRow(
-        v2Code: 'B',
-        v2Text: 'Birth name',
-        v2System: 'HL70200',
-      ),
-      VocabMapRow(
-        v2Code: 'C',
-        v2Text: 'Adopted Name',
-        v2System: 'HL70200',
-      ),
+      VocabMapRow(v2Code: 'A', v2Text: 'Assigned', v2System: 'HL70200'),
+      VocabMapRow(v2Code: 'B', v2Text: 'Birth name', v2System: 'HL70200'),
+      VocabMapRow(v2Code: 'C', v2Text: 'Adopted Name', v2System: 'HL70200'),
       VocabMapRow(
         v2Code: 'D',
         v2Text: 'Customary Name',
@@ -35351,21 +34895,9 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Usual',
         fhirSystem: 'http://hl7.org/fhir/name-use',
       ),
-      VocabMapRow(
-        v2Code: 'F',
-        v2Text: 'Fathers Name',
-        v2System: 'HL70200',
-      ),
-      VocabMapRow(
-        v2Code: 'I',
-        v2Text: 'Licensing Name',
-        v2System: 'HL70200',
-      ),
-      VocabMapRow(
-        v2Code: 'K',
-        v2Text: 'Business name',
-        v2System: 'HL70200',
-      ),
+      VocabMapRow(v2Code: 'F', v2Text: 'Fathers Name', v2System: 'HL70200'),
+      VocabMapRow(v2Code: 'I', v2Text: 'Licensing Name', v2System: 'HL70200'),
+      VocabMapRow(v2Code: 'K', v2Text: 'Business name', v2System: 'HL70200'),
       VocabMapRow(
         v2Code: 'L',
         v2Text: 'Official Registry Name',
@@ -35406,11 +34938,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'temp',
         fhirSystem: 'http://hl7.org/fhir/name-use',
       ),
-      VocabMapRow(
-        v2Code: 'NB',
-        v2Text: 'Newborn Name',
-        v2System: 'HL70200',
-      ),
+      VocabMapRow(v2Code: 'NB', v2Text: 'Newborn Name', v2System: 'HL70200'),
       VocabMapRow(
         v2Code: 'NOUSE',
         v2Text: 'No Longer To Be Used',
@@ -35429,16 +34957,8 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Official',
         fhirSystem: 'http://hl7.org/fhir/name-use',
       ),
-      VocabMapRow(
-        v2Code: 'REL',
-        v2Text: 'Religious',
-        v2System: 'HL70200',
-      ),
-      VocabMapRow(
-        v2Code: 'S',
-        v2Text: 'Pseudonym',
-        v2System: 'HL70200',
-      ),
+      VocabMapRow(v2Code: 'REL', v2Text: 'Religious', v2System: 'HL70200'),
+      VocabMapRow(v2Code: 'S', v2Text: 'Pseudonym', v2System: 'HL70200'),
       VocabMapRow(
         v2Code: 'T',
         v2Text: 'Indigenous/Tribal',
@@ -35452,11 +34972,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Temp',
         fhirSystem: 'http://hl7.org/fhir/name-use',
       ),
-      VocabMapRow(
-        v2Code: 'U',
-        v2Text: 'Unknown',
-        v2System: 'HL70200',
-      ),
+      VocabMapRow(v2Code: 'U', v2Text: 'Unknown', v2System: 'HL70200'),
     ],
   ),
   'NatureOfAbnormalTesting': VocabMap(
@@ -35669,11 +35185,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Child order/service',
         v2System: 'HL70119',
       ),
-      VocabMapRow(
-        v2Code: 'CN',
-        v2Text: 'Combined result',
-        v2System: 'HL70119',
-      ),
+      VocabMapRow(v2Code: 'CN', v2Text: 'Combined result', v2System: 'HL70119'),
       VocabMapRow(
         v2Code: 'CP',
         v2Text: 'Cancel process step',
@@ -35695,11 +35207,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Revoked',
         fhirSystem: 'http://hl7.org/fhir/request-status',
       ),
-      VocabMapRow(
-        v2Code: 'DE',
-        v2Text: 'Data errors',
-        v2System: 'HL70119',
-      ),
+      VocabMapRow(v2Code: 'DE', v2Text: 'Data errors', v2System: 'HL70119'),
       VocabMapRow(
         v2Code: 'DF',
         v2Text: 'Order/service refill request denied',
@@ -35745,11 +35253,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Link order/service to patient care problem or goal',
         v2System: 'HL70119',
       ),
-      VocabMapRow(
-        v2Code: 'NA',
-        v2Text: 'Number assigned',
-        v2System: 'HL70119',
-      ),
+      VocabMapRow(v2Code: 'NA', v2Text: 'Number assigned', v2System: 'HL70119'),
       VocabMapRow(
         v2Code: 'NW',
         v2Text: 'New order/Service',
@@ -35880,11 +35384,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Replaced unsolicited',
         v2System: 'HL70119',
       ),
-      VocabMapRow(
-        v2Code: 'SC',
-        v2Text: 'Status changed',
-        v2System: 'HL70119',
-      ),
+      VocabMapRow(v2Code: 'SC', v2Text: 'Status changed', v2System: 'HL70119'),
       VocabMapRow(
         v2Code: 'SN',
         v2Text: 'Send order/service number',
@@ -36103,41 +35603,13 @@ const Map<String, VocabMap> hl7VocabMaps = {
     sourceFile:
         'codesystems/HL7 Concept Map_ ParticipantOrganizationUnitType - Sheet1.csv',
     rows: [
-      VocabMapRow(
-        v2Code: 'H',
-        v2Text: 'Home',
-        v2System: 'HL70406',
-      ),
-      VocabMapRow(
-        v2Code: 'O',
-        v2Text: 'Office',
-        v2System: 'HL70406',
-      ),
-      VocabMapRow(
-        v2Code: '1',
-        v2Text: 'Hospital',
-        v2System: 'HL70406',
-      ),
-      VocabMapRow(
-        v2Code: '2',
-        v2Text: 'Physician Clinic',
-        v2System: 'HL70406',
-      ),
-      VocabMapRow(
-        v2Code: '3',
-        v2Text: 'Long Term Care',
-        v2System: 'HL70406',
-      ),
-      VocabMapRow(
-        v2Code: '4',
-        v2Text: 'Acute Care',
-        v2System: 'HL70406',
-      ),
-      VocabMapRow(
-        v2Code: '5',
-        v2Text: 'Other',
-        v2System: 'HL70406',
-      ),
+      VocabMapRow(v2Code: 'H', v2Text: 'Home', v2System: 'HL70406'),
+      VocabMapRow(v2Code: 'O', v2Text: 'Office', v2System: 'HL70406'),
+      VocabMapRow(v2Code: '1', v2Text: 'Hospital', v2System: 'HL70406'),
+      VocabMapRow(v2Code: '2', v2Text: 'Physician Clinic', v2System: 'HL70406'),
+      VocabMapRow(v2Code: '3', v2Text: 'Long Term Care', v2System: 'HL70406'),
+      VocabMapRow(v2Code: '4', v2Text: 'Acute Care', v2System: 'HL70406'),
+      VocabMapRow(v2Code: '5', v2Text: 'Other', v2System: 'HL70406'),
       VocabMapRow(
         fhirCode: 'prov',
         fhirDisplay: 'Healthcare Provider',
@@ -36271,16 +35743,8 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Dispensing Provider',
         v2System: 'HL70912',
       ),
-      VocabMapRow(
-        v2Code: 'EP',
-        v2Text: 'Entering Person',
-        v2System: 'HL70912',
-      ),
-      VocabMapRow(
-        v2Code: 'EQUIP',
-        v2Text: 'Equipment',
-        v2System: 'HL70912',
-      ),
+      VocabMapRow(v2Code: 'EP', v2Text: 'Entering Person', v2System: 'HL70912'),
+      VocabMapRow(v2Code: 'EQUIP', v2Text: 'Equipment', v2System: 'HL70912'),
       VocabMapRow(
         v2Code: 'FHCP',
         v2Text: 'Family Health Care Professional',
@@ -36301,11 +35765,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Outside Site(s) Where Observation May Be Performed',
         v2System: 'HL70912',
       ),
-      VocabMapRow(
-        v2Code: 'PB',
-        v2Text: 'Packed by',
-        v2System: 'HL70912',
-      ),
+      VocabMapRow(v2Code: 'PB', v2Text: 'Packed by', v2System: 'HL70912'),
       VocabMapRow(
         v2Code: 'PI',
         v2Text: 'Primary Interpreter',
@@ -36351,21 +35811,13 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Referred to Provider',
         v2System: 'HL70912',
       ),
-      VocabMapRow(
-        v2Code: 'SB',
-        v2Text: 'Send by',
-        v2System: 'HL70912',
-      ),
+      VocabMapRow(v2Code: 'SB', v2Text: 'Send by', v2System: 'HL70912'),
       VocabMapRow(
         v2Code: 'SC',
         v2Text: 'Specimen Collector',
         v2System: 'HL70912',
       ),
-      VocabMapRow(
-        v2Code: 'TN',
-        v2Text: 'Technician',
-        v2System: 'HL70912',
-      ),
+      VocabMapRow(v2Code: 'TN', v2Text: 'Technician', v2System: 'HL70912'),
       VocabMapRow(
         v2Code: 'TR',
         v2Text: 'Transcriptionist',
@@ -36388,11 +35840,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
             'Verifying Treatment Supplier   (not sure how to dissect Pharmacist/Treatment Supplier\'s Verifier ID)',
         v2System: 'HL70912',
       ),
-      VocabMapRow(
-        v2Code: 'WAY',
-        v2Text: 'Waypoint',
-        v2System: 'HL70912',
-      ),
+      VocabMapRow(v2Code: 'WAY', v2Text: 'Waypoint', v2System: 'HL70912'),
       VocabMapRow(
         v2Code: 'WAYR',
         v2Text: 'Waypoint Recipient',
@@ -37093,226 +36541,61 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirDisplay: 'Arabic',
         fhirSystem: 'urn:ietf:bcp:47',
       ),
-      VocabMapRow(
-        fhirCode: 'bn',
-        fhirDisplay: 'Bengali',
-      ),
-      VocabMapRow(
-        fhirCode: 'cs',
-        fhirDisplay: 'Czech',
-      ),
-      VocabMapRow(
-        fhirCode: 'da',
-        fhirDisplay: 'Danish',
-      ),
-      VocabMapRow(
-        fhirCode: 'de',
-        fhirDisplay: 'German',
-      ),
-      VocabMapRow(
-        fhirCode: 'de-AT',
-        fhirDisplay: 'German (Austria)',
-      ),
-      VocabMapRow(
-        fhirCode: 'de-CH',
-        fhirDisplay: 'German (Switzerland)',
-      ),
-      VocabMapRow(
-        fhirCode: 'de-DE',
-        fhirDisplay: 'German (Germany)',
-      ),
-      VocabMapRow(
-        fhirCode: 'el',
-        fhirDisplay: 'Greek',
-      ),
-      VocabMapRow(
-        fhirCode: 'en',
-        fhirDisplay: 'English',
-      ),
-      VocabMapRow(
-        fhirCode: 'en-AU',
-        fhirDisplay: 'English (Australia)',
-      ),
-      VocabMapRow(
-        fhirCode: 'en-CA',
-        fhirDisplay: 'English (Canada)',
-      ),
-      VocabMapRow(
-        fhirCode: 'en-GB',
-        fhirDisplay: 'English (Great Britain)',
-      ),
-      VocabMapRow(
-        fhirCode: 'en-IN',
-        fhirDisplay: 'English (India)',
-      ),
-      VocabMapRow(
-        fhirCode: 'en-NZ',
-        fhirDisplay: 'English (New Zeland)',
-      ),
-      VocabMapRow(
-        fhirCode: 'en-SG',
-        fhirDisplay: 'English (Singapore)',
-      ),
-      VocabMapRow(
-        fhirCode: 'en-US',
-        fhirDisplay: 'English (United States)',
-      ),
-      VocabMapRow(
-        fhirCode: 'es',
-        fhirDisplay: 'Spanish',
-      ),
-      VocabMapRow(
-        fhirCode: 'es-AR',
-        fhirDisplay: 'Spanish (Argentina)',
-      ),
-      VocabMapRow(
-        fhirCode: 'es-ES',
-        fhirDisplay: 'Spanish (Spain)',
-      ),
-      VocabMapRow(
-        fhirCode: 'es-UY',
-        fhirDisplay: 'Spanish (Uruguay)',
-      ),
-      VocabMapRow(
-        fhirCode: 'fi',
-        fhirDisplay: 'Finnish',
-      ),
-      VocabMapRow(
-        fhirCode: 'fr',
-        fhirDisplay: 'French',
-      ),
-      VocabMapRow(
-        fhirCode: 'fr-BE',
-        fhirDisplay: 'French (Belgium)',
-      ),
-      VocabMapRow(
-        fhirCode: 'fr-CH',
-        fhirDisplay: 'French (Switzerland)',
-      ),
-      VocabMapRow(
-        fhirCode: 'fr-FR',
-        fhirDisplay: 'French (France)',
-      ),
-      VocabMapRow(
-        fhirCode: 'fy',
-        fhirDisplay: 'Frysian',
-      ),
-      VocabMapRow(
-        fhirCode: 'fy-NL',
-        fhirDisplay: 'Frysian (Netherlands)',
-      ),
-      VocabMapRow(
-        fhirCode: 'hi',
-        fhirDisplay: 'Hindi',
-      ),
-      VocabMapRow(
-        fhirCode: 'hr',
-        fhirDisplay: 'Croatian',
-      ),
-      VocabMapRow(
-        fhirCode: 'it',
-        fhirDisplay: 'Italian',
-      ),
-      VocabMapRow(
-        fhirCode: 'it-CH',
-        fhirDisplay: 'Italian (Switzerland)',
-      ),
-      VocabMapRow(
-        fhirCode: 'it-IT',
-        fhirDisplay: 'Italian (Italy)',
-      ),
-      VocabMapRow(
-        fhirCode: 'ja',
-        fhirDisplay: 'Japanese',
-      ),
-      VocabMapRow(
-        fhirCode: 'ko',
-        fhirDisplay: 'Korean',
-      ),
-      VocabMapRow(
-        fhirCode: 'nl',
-        fhirDisplay: 'Dutch',
-      ),
-      VocabMapRow(
-        fhirCode: 'nl-BE',
-        fhirDisplay: 'Dutch (Belgium)',
-      ),
-      VocabMapRow(
-        fhirCode: 'nl-NL',
-        fhirDisplay: 'Dutch (Netherlands)',
-      ),
-      VocabMapRow(
-        fhirCode: 'no',
-        fhirDisplay: 'Norwegian',
-      ),
-      VocabMapRow(
-        fhirCode: 'no-NO',
-        fhirDisplay: 'Norwegian (Norway)',
-      ),
-      VocabMapRow(
-        fhirCode: 'pa',
-        fhirDisplay: 'Punjabi',
-      ),
-      VocabMapRow(
-        fhirCode: 'pl',
-        fhirDisplay: 'Polish',
-      ),
-      VocabMapRow(
-        fhirCode: 'pt',
-        fhirDisplay: 'Portuguese',
-      ),
-      VocabMapRow(
-        fhirCode: 'pt-BR',
-        fhirDisplay: 'Portuguese (Brazil)',
-      ),
-      VocabMapRow(
-        fhirCode: 'ru',
-        fhirDisplay: 'Russian',
-      ),
-      VocabMapRow(
-        fhirCode: 'ru-RU',
-        fhirDisplay: 'Russian (Russia)',
-      ),
-      VocabMapRow(
-        fhirCode: 'sr',
-        fhirDisplay: 'Serbian',
-      ),
-      VocabMapRow(
-        fhirCode: 'sr-RS',
-        fhirDisplay: 'Serbian (Serbia)',
-      ),
-      VocabMapRow(
-        fhirCode: 'sv',
-        fhirDisplay: 'Swedish',
-      ),
-      VocabMapRow(
-        fhirCode: 'sv-SE',
-        fhirDisplay: 'Swedish (Sweden)',
-      ),
-      VocabMapRow(
-        fhirCode: 'te',
-        fhirDisplay: 'Telegu',
-      ),
-      VocabMapRow(
-        fhirCode: 'zh',
-        fhirDisplay: 'Chinese',
-      ),
-      VocabMapRow(
-        fhirCode: 'zh-CN',
-        fhirDisplay: 'Chinese (China)',
-      ),
-      VocabMapRow(
-        fhirCode: 'zh-HK',
-        fhirDisplay: 'Chinese (Hong Kong)',
-      ),
-      VocabMapRow(
-        fhirCode: 'zh-SG',
-        fhirDisplay: 'Chinese (Singapore)',
-      ),
-      VocabMapRow(
-        fhirCode: 'zh-TW',
-        fhirDisplay: 'Chinese (Taiwan)',
-      ),
+      VocabMapRow(fhirCode: 'bn', fhirDisplay: 'Bengali'),
+      VocabMapRow(fhirCode: 'cs', fhirDisplay: 'Czech'),
+      VocabMapRow(fhirCode: 'da', fhirDisplay: 'Danish'),
+      VocabMapRow(fhirCode: 'de', fhirDisplay: 'German'),
+      VocabMapRow(fhirCode: 'de-AT', fhirDisplay: 'German (Austria)'),
+      VocabMapRow(fhirCode: 'de-CH', fhirDisplay: 'German (Switzerland)'),
+      VocabMapRow(fhirCode: 'de-DE', fhirDisplay: 'German (Germany)'),
+      VocabMapRow(fhirCode: 'el', fhirDisplay: 'Greek'),
+      VocabMapRow(fhirCode: 'en', fhirDisplay: 'English'),
+      VocabMapRow(fhirCode: 'en-AU', fhirDisplay: 'English (Australia)'),
+      VocabMapRow(fhirCode: 'en-CA', fhirDisplay: 'English (Canada)'),
+      VocabMapRow(fhirCode: 'en-GB', fhirDisplay: 'English (Great Britain)'),
+      VocabMapRow(fhirCode: 'en-IN', fhirDisplay: 'English (India)'),
+      VocabMapRow(fhirCode: 'en-NZ', fhirDisplay: 'English (New Zeland)'),
+      VocabMapRow(fhirCode: 'en-SG', fhirDisplay: 'English (Singapore)'),
+      VocabMapRow(fhirCode: 'en-US', fhirDisplay: 'English (United States)'),
+      VocabMapRow(fhirCode: 'es', fhirDisplay: 'Spanish'),
+      VocabMapRow(fhirCode: 'es-AR', fhirDisplay: 'Spanish (Argentina)'),
+      VocabMapRow(fhirCode: 'es-ES', fhirDisplay: 'Spanish (Spain)'),
+      VocabMapRow(fhirCode: 'es-UY', fhirDisplay: 'Spanish (Uruguay)'),
+      VocabMapRow(fhirCode: 'fi', fhirDisplay: 'Finnish'),
+      VocabMapRow(fhirCode: 'fr', fhirDisplay: 'French'),
+      VocabMapRow(fhirCode: 'fr-BE', fhirDisplay: 'French (Belgium)'),
+      VocabMapRow(fhirCode: 'fr-CH', fhirDisplay: 'French (Switzerland)'),
+      VocabMapRow(fhirCode: 'fr-FR', fhirDisplay: 'French (France)'),
+      VocabMapRow(fhirCode: 'fy', fhirDisplay: 'Frysian'),
+      VocabMapRow(fhirCode: 'fy-NL', fhirDisplay: 'Frysian (Netherlands)'),
+      VocabMapRow(fhirCode: 'hi', fhirDisplay: 'Hindi'),
+      VocabMapRow(fhirCode: 'hr', fhirDisplay: 'Croatian'),
+      VocabMapRow(fhirCode: 'it', fhirDisplay: 'Italian'),
+      VocabMapRow(fhirCode: 'it-CH', fhirDisplay: 'Italian (Switzerland)'),
+      VocabMapRow(fhirCode: 'it-IT', fhirDisplay: 'Italian (Italy)'),
+      VocabMapRow(fhirCode: 'ja', fhirDisplay: 'Japanese'),
+      VocabMapRow(fhirCode: 'ko', fhirDisplay: 'Korean'),
+      VocabMapRow(fhirCode: 'nl', fhirDisplay: 'Dutch'),
+      VocabMapRow(fhirCode: 'nl-BE', fhirDisplay: 'Dutch (Belgium)'),
+      VocabMapRow(fhirCode: 'nl-NL', fhirDisplay: 'Dutch (Netherlands)'),
+      VocabMapRow(fhirCode: 'no', fhirDisplay: 'Norwegian'),
+      VocabMapRow(fhirCode: 'no-NO', fhirDisplay: 'Norwegian (Norway)'),
+      VocabMapRow(fhirCode: 'pa', fhirDisplay: 'Punjabi'),
+      VocabMapRow(fhirCode: 'pl', fhirDisplay: 'Polish'),
+      VocabMapRow(fhirCode: 'pt', fhirDisplay: 'Portuguese'),
+      VocabMapRow(fhirCode: 'pt-BR', fhirDisplay: 'Portuguese (Brazil)'),
+      VocabMapRow(fhirCode: 'ru', fhirDisplay: 'Russian'),
+      VocabMapRow(fhirCode: 'ru-RU', fhirDisplay: 'Russian (Russia)'),
+      VocabMapRow(fhirCode: 'sr', fhirDisplay: 'Serbian'),
+      VocabMapRow(fhirCode: 'sr-RS', fhirDisplay: 'Serbian (Serbia)'),
+      VocabMapRow(fhirCode: 'sv', fhirDisplay: 'Swedish'),
+      VocabMapRow(fhirCode: 'sv-SE', fhirDisplay: 'Swedish (Sweden)'),
+      VocabMapRow(fhirCode: 'te', fhirDisplay: 'Telegu'),
+      VocabMapRow(fhirCode: 'zh', fhirDisplay: 'Chinese'),
+      VocabMapRow(fhirCode: 'zh-CN', fhirDisplay: 'Chinese (China)'),
+      VocabMapRow(fhirCode: 'zh-HK', fhirDisplay: 'Chinese (Hong Kong)'),
+      VocabMapRow(fhirCode: 'zh-SG', fhirDisplay: 'Chinese (Singapore)'),
+      VocabMapRow(fhirCode: 'zh-TW', fhirDisplay: 'Chinese (Taiwan)'),
     ],
   ),
   'ProcessingID': VocabMap(
@@ -37743,11 +37026,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirSystem:
             'http://terminology.hl7.org/CodeSystem/v3-ReligiousAffiliation',
       ),
-      VocabMapRow(
-        v2Code: 'C',
-        v2Text: 'Catholic',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'C', v2Text: 'Catholic', v2System: 'HL70006'),
       VocabMapRow(
         v2Code: 'E',
         v2Text: 'Episcopalian',
@@ -37838,11 +37117,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirSystem:
             'http://terminology.hl7.org/CodeSystem/v3-ReligiousAffiliation',
       ),
-      VocabMapRow(
-        v2Code: 'BUD',
-        v2Text: 'Buddhist',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'BUD', v2Text: 'Buddhist', v2System: 'HL70006'),
       VocabMapRow(
         v2Code: 'BMA',
         v2Text: 'Buddhist: Mahayana',
@@ -38268,11 +37543,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Ethnic Religionist',
         v2System: 'HL70006',
       ),
-      VocabMapRow(
-        v2Code: 'HIN',
-        v2Text: 'Hindu',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'HIN', v2Text: 'Hindu', v2System: 'HL70006'),
       VocabMapRow(
         v2Code: 'HSH',
         v2Text: 'Hindu: Shaivites',
@@ -38309,11 +37580,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirSystem:
             'http://terminology.hl7.org/CodeSystem/v3-ReligiousAffiliation',
       ),
-      VocabMapRow(
-        v2Code: 'JEW',
-        v2Text: 'Jewish',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'JEW', v2Text: 'Jewish', v2System: 'HL70006'),
       VocabMapRow(
         v2Code: 'JCO',
         v2Text: 'Jewish: Conservative',
@@ -38329,21 +37596,13 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Jewish: Reconstructionist',
         v2System: 'HL70006',
       ),
-      VocabMapRow(
-        v2Code: 'JRF',
-        v2Text: 'Jewish: Reform',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'JRF', v2Text: 'Jewish: Reform', v2System: 'HL70006'),
       VocabMapRow(
         v2Code: 'JRN',
         v2Text: 'Jewish: Renewal',
         v2System: 'HL70006',
       ),
-      VocabMapRow(
-        v2Code: 'JOT',
-        v2Text: 'Jewish: Other',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'JOT', v2Text: 'Jewish: Other', v2System: 'HL70006'),
       VocabMapRow(
         v2Code: 'MOS',
         v2Text: 'Muslim',
@@ -38371,11 +37630,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirSystem:
             'http://terminology.hl7.org/CodeSystem/v3-ReligiousAffiliation',
       ),
-      VocabMapRow(
-        v2Code: 'MOT',
-        v2Text: 'Muslim: Other',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'MOT', v2Text: 'Muslim: Other', v2System: 'HL70006'),
       VocabMapRow(
         v2Code: 'NAM',
         v2Text: 'Native American',
@@ -38390,11 +37645,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'New Religionist',
         v2System: 'HL70006',
       ),
-      VocabMapRow(
-        v2Code: 'NOE',
-        v2Text: 'Nonreligious',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'NOE', v2Text: 'Nonreligious', v2System: 'HL70006'),
       VocabMapRow(
         v2Code: 'SHN',
         v2Text: 'Shintoist',
@@ -38422,16 +37673,8 @@ const Map<String, VocabMap> hl7VocabMaps = {
         fhirSystem:
             'http://terminology.hl7.org/CodeSystem/v3-ReligiousAffiliation',
       ),
-      VocabMapRow(
-        v2Code: 'OTH',
-        v2Text: 'Other',
-        v2System: 'HL70006',
-      ),
-      VocabMapRow(
-        v2Code: 'VAR',
-        v2Text: 'Unknown',
-        v2System: 'HL70006',
-      ),
+      VocabMapRow(v2Code: 'OTH', v2Text: 'Other', v2System: 'HL70006'),
+      VocabMapRow(v2Code: 'VAR', v2Text: 'Unknown', v2System: 'HL70006'),
       VocabMapRow(
         fhirCode: '1002',
         fhirDisplay: 'African Religions',
@@ -39467,11 +38710,7 @@ const Map<String, VocabMap> hl7VocabMaps = {
         v2Text: 'Network (email) Address',
         v2System: 'HL70201',
       ),
-      VocabMapRow(
-        v2Code: 'BPN',
-        v2Text: 'Beeper Number',
-        v2System: 'HL70201',
-      ),
+      VocabMapRow(v2Code: 'BPN', v2Text: 'Beeper Number', v2System: 'HL70201'),
       VocabMapRow(
         v2Code: 'PRS',
         v2Text: 'Personal',

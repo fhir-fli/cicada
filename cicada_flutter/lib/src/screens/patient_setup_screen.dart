@@ -8,7 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class PatientSetupScreen extends ConsumerStatefulWidget {
-  const PatientSetupScreen({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<PatientSetupScreen> createState() => _PatientSetupScreenState();
@@ -41,10 +41,7 @@ class _PatientSetupScreenState extends ConsumerState<PatientSetupScreen> {
                   const SizedBox(height: 32),
 
                   // Date of birth
-                  Text(
-                    'Date of Birth',
-                    style: theme.textTheme.titleSmall,
-                  ),
+                  Text('Date of Birth', style: theme.textTheme.titleSmall),
                   const SizedBox(height: 8),
                   InkWell(
                     onTap: _pickBirthDate,
@@ -62,10 +59,7 @@ class _PatientSetupScreenState extends ConsumerState<PatientSetupScreen> {
                   const SizedBox(height: 24),
 
                   // Sex
-                  Text(
-                    'Sex',
-                    style: theme.textTheme.titleSmall,
-                  ),
+                  Text('Sex', style: theme.textTheme.titleSmall),
                   const SizedBox(height: 8),
                   SegmentedButton<PatientSex>(
                     segments: PatientSex.values
@@ -117,10 +111,8 @@ class _PatientSetupScreenState extends ConsumerState<PatientSetupScreen> {
     ref.read(patientInfoProvider.notifier).value = info;
     ref.read(enteredDosesProvider.notifier).clear();
     ref.read(forecastResultProvider.notifier).clear();
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => const VaccineEntryScreen(),
-      ),
-    );
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const VaccineEntryScreen()));
   }
 }

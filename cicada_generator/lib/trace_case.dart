@@ -51,9 +51,7 @@ Parameters? findCase(String id) {
       final params = Parameters.fromJson(decoded);
       final patient =
           params.parameter
-                  ?.firstWhereOrNull(
-                    (e) => e.resource is Patient,
-                  )
+                  ?.firstWhereOrNull((e) => e.resource is Patient)
                   ?.resource
               as Patient?;
       if (patient?.id?.toString() == id) {
@@ -102,10 +100,7 @@ void main(List<String> args) {
 
   say('──────────── final vaccine group forecasts');
   if (result.vaccineGroupForecasts.isEmpty) say('  none');
-  result.vaccineGroupForecasts.forEach((
-    groupName,
-    fs,
-  ) {
+  result.vaccineGroupForecasts.forEach((groupName, fs) {
     if (filter != null &&
         !groupName.toLowerCase().contains(filter.toLowerCase())) {
       return;

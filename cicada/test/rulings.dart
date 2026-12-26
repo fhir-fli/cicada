@@ -35,9 +35,7 @@ const rulings = <String, Ruling>{
         'CDSI-OE-ADJUDICATED.md §9 (2026-08-24): no latest recommended '
         'interval exists on that MMR dose in 4.65-508 or 4.64; CDC-REPORT.md '
         '§5',
-    mismatches: [
-      '[MMR] pastDue: expected=2021/05/27 actual=2015/05/28',
-    ],
+    mismatches: ['[MMR] pastDue: expected=2021/05/27 actual=2015/05/28'],
   ),
   '2016-UC-0057': Ruling(
     citation:
@@ -299,8 +297,6 @@ const rulings = <String, Ruling>{
         'CDSI-OE-ADJUDICATED.md §2 (2026-08-19): ACIP defines no overdue '
         "date; past-due is CDSi FORECASTDT-3's minus-one-day convention, "
         'which CDC applies elsewhere; CDC-REPORT.md §5',
-    mismatches: [
-      '[HPV] pastDue: expected=2025/06/30 actual=2025/06/29',
-    ],
+    mismatches: ['[HPV] pastDue: expected=2025/06/30 actual=2025/06/29'],
   ),
 };

@@ -186,7 +186,7 @@ void main() {
         }
         await allArrived.future.timeout(const Duration(seconds: 2));
         inFlight -= 1;
-        return answer(request);
+        return await answer(request);
       });
       final read = await ChartReader(
         client: client,
@@ -216,9 +216,7 @@ void main() {
       expect(observations, hasLength(1));
       expect(
         read.reports.where((r) => r.search.startsWith('Observation?')),
-        everyElement(
-          isA<ChartSearchReport>().having((r) => r.kept, 'kept', 1),
-        ),
+        everyElement(isA<ChartSearchReport>().having((r) => r.kept, 'kept', 1)),
       );
     });
 

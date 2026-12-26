@@ -239,10 +239,9 @@ void main() {
       expect(immResource['manufacturer'], {'reference': '#1'});
       final contained = immResource['contained'] as List;
       expect((contained.single as Map)['resourceType'], 'Organization');
-      expect(
-        ((contained.single as Map)['identifier'] as List).single,
-        {'value': 'MSD'},
-      );
+      expect(((contained.single as Map)['identifier'] as List).single, {
+        'value': 'MSD',
+      });
 
       // Check vaccineCode coding
       final vaccineCode = immResource['vaccineCode'] as Map<String, dynamic>;
@@ -313,9 +312,7 @@ void main() {
     });
 
     test('handles empty Parameters', () {
-      final xml = fhirJsonToXml({
-        'resourceType': 'Parameters',
-      });
+      final xml = fhirJsonToXml({'resourceType': 'Parameters'});
       expect(xml, contains('<Parameters'));
       expect(xml, contains('xmlns="http://hl7.org/fhir"'));
     });

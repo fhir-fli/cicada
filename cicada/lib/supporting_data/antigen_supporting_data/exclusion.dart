@@ -1,8 +1,5 @@
 class Exclusion {
-  Exclusion({
-    this.exclusionCode,
-    this.exclusionTitle,
-  });
+  Exclusion({this.exclusionCode, this.exclusionTitle});
 
   factory Exclusion.fromJson(Map<String, dynamic> json) {
     return Exclusion(

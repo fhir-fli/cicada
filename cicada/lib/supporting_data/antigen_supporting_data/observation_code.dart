@@ -1,8 +1,5 @@
 class ObservationCode {
-  ObservationCode({
-    this.text,
-    this.code,
-  });
+  ObservationCode({this.text, this.code});
 
   factory ObservationCode.fromJson(Map<String, dynamic> json) {
     return ObservationCode(
@@ -15,10 +12,7 @@ class ObservationCode {
   final String? code;
 
   Map<String, dynamic> toJson() {
-    return {
-      if (text != null) 'text': text,
-      if (code != null) 'code': code,
-    };
+    return {if (text != null) 'text': text, if (code != null) 'code': code};
   }
 
   int? get codeAsInt => code == null ? null : int.tryParse(code!);

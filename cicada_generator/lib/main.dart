@@ -30,10 +30,10 @@ void main(List<String> args) {
 /// 2026-09-22 when the gate first ran on cicada: the old JSON-as-Dart
 /// output carried 34,882 lint hits.
 void _formatGenerated() {
-  final result = Process.runSync(
-    'dart',
-    ['format', repoPath('cicada/lib/generated_files')],
-  );
+  final result = Process.runSync('dart', [
+    'format',
+    repoPath('cicada/lib/generated_files'),
+  ]);
   stdout.write(result.stdout);
   stderr.write(result.stderr);
   if (result.exitCode != 0) {
@@ -118,9 +118,7 @@ void _generateCdc() {
   _writeObservationConceptMap();
 
   // Correct CDC's own typos before anything downstream reads them.
-  final scheduleJson = _correctCdcCodes(
-    scheduleData.toJson(),
-  );
+  final scheduleJson = _correctCdcCodes(scheduleData.toJson());
 
   // Write JSON
   final jsonPath = '${outputDir.path}/schedule_supporting_data.json';

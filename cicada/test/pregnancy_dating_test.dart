@@ -228,10 +228,7 @@ void main() {
       _dueDate('11781-2', '2026-12-01', '2026-03-01'),
       _dueDate('11781-2', '2026-12-15', '2026-06-01'),
     ]);
-    expect(
-      _d(r.patient.observations.pregnancyDating!.tdapWeek0),
-      '2026-02-24',
-    );
+    expect(_d(r.patient.observations.pregnancyDating!.tdapWeek0), '2026-02-24');
   });
 
   test('an older pregnancy with no outcome is flagged (1f)', () {
@@ -323,10 +320,7 @@ void main() {
 
   test('the notes state the full Tdap and RSV windows (OpenEvidence '
       '2026-12-25, v2-reply-2026-12-25.md, 7)', () {
-    final text =
-        buildImmdsResponse(
-          _forecast(straddle()),
-        ).toJson().toString();
+    final text = buildImmdsResponse(_forecast(straddle())).toJson().toString();
     expect(
       text,
       contains(
@@ -352,9 +346,8 @@ void main() {
   });
 
   test('no Tdap note after a Tdap dose in this pregnancy', () {
-    bool tdapNote(ForecastResult r) => buildImmdsResponse(
-      r,
-    ).toJson().toString().contains('tdap-in-pregnancy');
+    bool tdapNote(ForecastResult r) =>
+        buildImmdsResponse(r).toJson().toString().contains('tdap-in-pregnancy');
     final dated = [_condition('p', 'Z3A.30', '2026-10-10')];
     expect(tdapNote(_forecast(dated)), isTrue);
     final tdap = {

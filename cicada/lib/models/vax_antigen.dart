@@ -107,9 +107,7 @@ class VaxAntigen {
 
     /// We check to see if the patient has any listed conditions that could
     /// make them immune
-    final index = ag?.immunity?.clinicalHistory?.indexWhere((
-      element,
-    ) {
+    final index = ag?.immunity?.clinicalHistory?.indexWhere((element) {
       final code =
           element.guidelineCode == null
               ? null

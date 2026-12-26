@@ -37,9 +37,7 @@ class VaxDose {
     final dateGiven = VaxDate.fromDateTime(occurrence);
     final expired =
         (immunization.expirationDate?.valueDateTime != null) &&
-        immunization.expirationDate!.valueDateTime!.isBefore(
-          occurrence,
-        );
+        immunization.expirationDate!.valueDateTime!.isBefore(occurrence);
 
     return VaxDose(
       doseId: id.toString(),
@@ -326,10 +324,7 @@ class VaxDose {
     evalReason = newEvalReason ?? evalReason;
   }
 
-  bool isValidByAge(
-    List<VaxAge>? vaxAge,
-    int targetDose,
-  ) {
+  bool isValidByAge(List<VaxAge>? vaxAge, int targetDose) {
     if (vaxAge == null || vaxAge.isEmpty) {
       return true; // No age restrictions
     }
@@ -442,9 +437,7 @@ class VaxDose {
     for (final interval in intervals) {
       // Filter by effectiveDate/cessationDate — only evaluate intervals
       // whose date range covers the dose administration date.
-      final effective = VaxDate.fromNullableString(
-        interval.effectiveDate,
-      );
+      final effective = VaxDate.fromNullableString(interval.effectiveDate);
       final cessation = VaxDate.fromNullableString(
         interval.cessationDate,
         true,
@@ -453,11 +446,7 @@ class VaxDose {
         continue;
       }
 
-      final referenceDate = getReferenceDate(
-        interval,
-        targetDose,
-        doses,
-      );
+      final referenceDate = getReferenceDate(interval, targetDose, doses);
 
       // If the reference date cannot be determined, the interval cannot be
       // evaluated — skip it (it doesn't apply). This covers:
@@ -503,11 +492,7 @@ class VaxDose {
       return false;
     }
 
-    final referenceDate = getReferenceDate(
-      interval,
-      targetDose,
-      doses,
-    );
+    final referenceDate = getReferenceDate(interval, targetDose, doses);
 
     if (referenceDate == null) {
       updateAllowedInterval(valid: false);
@@ -618,9 +603,7 @@ class VaxDose {
     /// in the supporting data
     final liveVirusConflicts =
         activeScheduleData.liveVirusConflicts?.liveVirusConflict
-            ?.where(
-              (element) => element.current?.cvxAsInt == cvxAsInt,
-            )
+            ?.where((element) => element.current?.cvxAsInt == cvxAsInt)
             .toList();
 
     /// If it is not, then there can be no conflicts, and we return false
@@ -675,10 +658,7 @@ class VaxDose {
     return false;
   }
 
-  bool isPreferredType(
-    List<Vaccine>? vaccines,
-    VaxDate birthdate,
-  ) {
+  bool isPreferredType(List<Vaccine>? vaccines, VaxDate birthdate) {
     if (vaccines == null || vaccines.isEmpty) {
       preferredVaccine = false;
       preferredVaccineReason = PreferredAllowedReason.noPreferredTypes;
@@ -758,10 +738,7 @@ class VaxDose {
 
   /// Table 6-29: was the vaccine dose administered an allowable vaccine for
   /// the target dose? Vaccine type, then the allowable begin/end age range.
-  bool isAllowedType(
-    List<Vaccine>? vaccines,
-    VaxDate birthdate,
-  ) {
+  bool isAllowedType(List<Vaccine>? vaccines, VaxDate birthdate) {
     if (vaccines == null || vaccines.isEmpty) {
       allowedVaccine = false;
       allowedVaccineReason = PreferredAllowedReason.noAllowedTypes;
@@ -770,9 +747,8 @@ class VaxDose {
       return false;
     } else {
       final allowedList =
-          vaccines.toList()..retainWhere(
-            (element) => element.cvxAsInt == int.tryParse(cvx),
-          );
+          vaccines.toList()
+            ..retainWhere((element) => element.cvxAsInt == int.tryParse(cvx));
       if (allowedList.isEmpty) {
         allowedVaccine = false;
         allowedVaccineReason =

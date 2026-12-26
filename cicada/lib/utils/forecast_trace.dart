@@ -19,11 +19,7 @@ library;
 
 /// One recorded decision.
 class TraceEntry {
-  TraceEntry({
-    required this.step,
-    required this.subject,
-    required this.detail,
-  });
+  TraceEntry({required this.step, required this.subject, required this.detail});
 
   /// The CDSi step this belongs to, e.g. `'8.14 best patient series'`.
   final String step;

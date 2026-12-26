@@ -42,21 +42,9 @@ final AntigenSupportingData whoPneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'PCV13',
-              'cvx': '133',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'PCV15',
-              'cvx': '152',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'PCV20',
-              'cvx': '215',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'PCV13', 'cvx': '133', 'beginAge': '6 weeks'},
+            {'vaccineType': 'PCV15', 'cvx': '152', 'beginAge': '6 weeks'},
+            {'vaccineType': 'PCV20', 'cvx': '215', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'Pneumococcal conjugate, unspecified',
               'cvx': '152',
@@ -97,21 +85,9 @@ final AntigenSupportingData whoPneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'PCV13',
-              'cvx': '133',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'PCV15',
-              'cvx': '152',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'PCV20',
-              'cvx': '215',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'PCV13', 'cvx': '133', 'beginAge': '6 weeks'},
+            {'vaccineType': 'PCV15', 'cvx': '152', 'beginAge': '6 weeks'},
+            {'vaccineType': 'PCV20', 'cvx': '215', 'beginAge': '6 weeks'},
           ],
           'recurringDose': 'No',
         },
@@ -148,21 +124,9 @@ final AntigenSupportingData whoPneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'PCV13',
-              'cvx': '133',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'PCV15',
-              'cvx': '152',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'PCV20',
-              'cvx': '215',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'PCV13', 'cvx': '133', 'beginAge': '6 weeks'},
+            {'vaccineType': 'PCV15', 'cvx': '152', 'beginAge': '6 weeks'},
+            {'vaccineType': 'PCV20', 'cvx': '215', 'beginAge': '6 weeks'},
           ],
           'recurringDose': 'No',
         },
@@ -201,21 +165,9 @@ final AntigenSupportingData whoPneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'PCV13',
-              'cvx': '133',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'PCV15',
-              'cvx': '152',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'PCV20',
-              'cvx': '215',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'PCV13', 'cvx': '133', 'beginAge': '6 weeks'},
+            {'vaccineType': 'PCV15', 'cvx': '152', 'beginAge': '6 weeks'},
+            {'vaccineType': 'PCV20', 'cvx': '215', 'beginAge': '6 weeks'},
           ],
           'recurringDose': 'No',
         },
@@ -245,21 +197,9 @@ final AntigenSupportingData whoPneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'PCV13',
-              'cvx': '133',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'PCV15',
-              'cvx': '152',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'PCV20',
-              'cvx': '215',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'PCV13', 'cvx': '133', 'beginAge': '6 weeks'},
+            {'vaccineType': 'PCV15', 'cvx': '152', 'beginAge': '6 weeks'},
+            {'vaccineType': 'PCV20', 'cvx': '215', 'beginAge': '6 weeks'},
           ],
           'recurringDose': 'No',
         },
@@ -289,21 +229,9 @@ final AntigenSupportingData whoPneumococcal = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'PCV13',
-              'cvx': '133',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'PCV15',
-              'cvx': '152',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'PCV20',
-              'cvx': '215',
-              'beginAge': '6 weeks',
-            },
+            {'vaccineType': 'PCV13', 'cvx': '133', 'beginAge': '6 weeks'},
+            {'vaccineType': 'PCV15', 'cvx': '152', 'beginAge': '6 weeks'},
+            {'vaccineType': 'PCV20', 'cvx': '215', 'beginAge': '6 weeks'},
           ],
           'recurringDose': 'No',
         },

@@ -109,11 +109,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '4 weeks',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '4 weeks'},
           ],
           'preferableVaccine': [
             {
@@ -267,11 +263,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '4 weeks',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '4 weeks'},
           ],
           'preferableVaccine': [
             {
@@ -411,11 +403,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '4 weeks',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '4 weeks'},
           ],
           'preferableVaccine': [
             {
@@ -608,11 +596,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '4 weeks',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '4 weeks'},
           ],
           'preferableVaccine': [
             {
@@ -874,10 +858,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
           'beginAge': '10 years',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease',
           'beginAge': '10 years',
         },
@@ -893,11 +874,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '4 weeks',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '4 weeks'},
           ],
           'preferableVaccine': [
             {
@@ -1261,10 +1238,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
           'beginAge': '10 years',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease',
           'beginAge': '10 years',
         },
@@ -1280,11 +1254,7 @@ final AntigenSupportingData meningococcalB = AntigenSupportingData.fromJson({
             },
           ],
           'interval': [
-            {
-              'fromPrevious': 'Y',
-              'absMinInt': '0 days',
-              'minInt': '4 weeks',
-            },
+            {'fromPrevious': 'Y', 'absMinInt': '0 days', 'minInt': '4 weeks'},
           ],
           'preferableVaccine': [
             {

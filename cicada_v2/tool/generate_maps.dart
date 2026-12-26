@@ -305,10 +305,14 @@ Map<String, _Sheet> _load(String folder) {
         .readAsStringSync()
         .replaceAll('\r\n', '\n')
         .replaceAll('\r', '\n');
-    final raw = const CsvToListConverter(
-      shouldParseNumbers: false,
-      eol: '\n',
-    ).convert(text.startsWith('﻿') ? text.substring(1) : text);
+    // csv 9: Csv replaces CsvToListConverter; no number parsing is its
+    // default, the delimiter is fixed at ',' as before, and empty lines are
+    // kept as the old converter kept them.
+    final raw = Csv(
+      lineDelimiter: '\n',
+      autoDetect: false,
+      skipEmptyLines: false,
+    ).decode(text.startsWith('﻿') ? text.substring(1) : text);
     final name0 = m.group(1)!.trim();
     final rows = [
       for (final r in raw)

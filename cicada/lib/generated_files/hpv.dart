@@ -62,10 +62,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
       ],
       'seriesType': 'Standard',
       'equivalentSeriesGroups': '2',
-      'requiredGender': [
-        'Female',
-        'Unknown',
-      ],
+      'requiredGender': ['Female', 'Unknown'],
       'selectSeries': {
         'defaultSeries': 'Yes',
         'productPath': 'No',
@@ -124,9 +121,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'maxAge': '46 years',
-            },
+            {'maxAge': '46 years'},
           ],
           'interval': [
             {
@@ -198,10 +193,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
       ],
       'seriesType': 'Standard',
       'equivalentSeriesGroups': '2',
-      'requiredGender': [
-        'Female',
-        'Unknown',
-      ],
+      'requiredGender': ['Female', 'Unknown'],
       'selectSeries': {
         'defaultSeries': 'No',
         'productPath': 'No',
@@ -260,9 +252,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'maxAge': '46 years',
-            },
+            {'maxAge': '46 years'},
           ],
           'interval': [
             {
@@ -310,9 +300,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'maxAge': '46 years',
-            },
+            {'maxAge': '46 years'},
           ],
           'interval': [
             {
@@ -394,10 +382,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
       ],
       'seriesType': 'Standard',
       'equivalentSeriesGroups': '2',
-      'requiredGender': [
-        'Female',
-        'Unknown',
-      ],
+      'requiredGender': ['Female', 'Unknown'],
       'selectSeries': {
         'defaultSeries': 'No',
         'productPath': 'No',
@@ -465,9 +450,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'maxAge': '46 years',
-            },
+            {'maxAge': '46 years'},
           ],
           'interval': [
             {
@@ -515,9 +498,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'maxAge': '46 years',
-            },
+            {'maxAge': '46 years'},
           ],
           'interval': [
             {
@@ -599,9 +580,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
       ],
       'seriesType': 'Standard',
       'equivalentSeriesGroups': '2',
-      'requiredGender': [
-        'Male',
-      ],
+      'requiredGender': ['Male'],
       'selectSeries': {
         'defaultSeries': 'Yes',
         'productPath': 'No',
@@ -651,19 +630,14 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': '2vHPV',
-              'cvx': '118',
-            },
+            {'vaccineType': '2vHPV', 'cvx': '118'},
           ],
           'recurringDose': 'No',
         },
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'maxAge': '46 years',
-            },
+            {'maxAge': '46 years'},
           ],
           'interval': [
             {
@@ -708,10 +682,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': '2vHPV',
-              'cvx': '118',
-            },
+            {'vaccineType': '2vHPV', 'cvx': '118'},
           ],
           'recurringDose': 'No',
         },
@@ -736,9 +707,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
       ],
       'seriesType': 'Standard',
       'equivalentSeriesGroups': '2',
-      'requiredGender': [
-        'Male',
-      ],
+      'requiredGender': ['Male'],
       'selectSeries': {
         'defaultSeries': 'No',
         'productPath': 'No',
@@ -788,19 +757,14 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': '2vHPV',
-              'cvx': '118',
-            },
+            {'vaccineType': '2vHPV', 'cvx': '118'},
           ],
           'recurringDose': 'No',
         },
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'maxAge': '46 years',
-            },
+            {'maxAge': '46 years'},
           ],
           'interval': [
             {
@@ -839,19 +803,14 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': '2vHPV',
-              'cvx': '118',
-            },
+            {'vaccineType': '2vHPV', 'cvx': '118'},
           ],
           'recurringDose': 'No',
         },
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'maxAge': '46 years',
-            },
+            {'maxAge': '46 years'},
           ],
           'interval': [
             {
@@ -906,10 +865,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': '2vHPV',
-              'cvx': '118',
-            },
+            {'vaccineType': '2vHPV', 'cvx': '118'},
           ],
           'recurringDose': 'No',
         },
@@ -934,9 +890,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
       ],
       'seriesType': 'Standard',
       'equivalentSeriesGroups': '2',
-      'requiredGender': [
-        'Male',
-      ],
+      'requiredGender': ['Male'],
       'selectSeries': {
         'defaultSeries': 'No',
         'productPath': 'No',
@@ -995,19 +949,14 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': '2vHPV',
-              'cvx': '118',
-            },
+            {'vaccineType': '2vHPV', 'cvx': '118'},
           ],
           'recurringDose': 'No',
         },
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'maxAge': '46 years',
-            },
+            {'maxAge': '46 years'},
           ],
           'interval': [
             {
@@ -1046,19 +995,14 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': '2vHPV',
-              'cvx': '118',
-            },
+            {'vaccineType': '2vHPV', 'cvx': '118'},
           ],
           'recurringDose': 'No',
         },
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'maxAge': '46 years',
-            },
+            {'maxAge': '46 years'},
           ],
           'interval': [
             {
@@ -1113,10 +1057,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': '2vHPV',
-              'cvx': '118',
-            },
+            {'vaccineType': '2vHPV', 'cvx': '118'},
           ],
           'recurringDose': 'No',
         },
@@ -1128,10 +1069,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
       'vaccineGroup': 'HPV',
       'seriesType': 'Risk',
       'equivalentSeriesGroups': '1',
-      'requiredGender': [
-        'Female',
-        'Unknown',
-      ],
+      'requiredGender': ['Female', 'Unknown'],
       'selectSeries': {
         'defaultSeries': 'No',
         'productPath': 'No',
@@ -1368,9 +1306,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
       'vaccineGroup': 'HPV',
       'seriesType': 'Risk',
       'equivalentSeriesGroups': '1',
-      'requiredGender': [
-        'Male',
-      ],
+      'requiredGender': ['Male'],
       'selectSeries': {
         'defaultSeries': 'No',
         'productPath': 'No',
@@ -1434,10 +1370,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': '2vHPV',
-              'cvx': '118',
-            },
+            {'vaccineType': '2vHPV', 'cvx': '118'},
           ],
           'recurringDose': 'No',
         },
@@ -1480,10 +1413,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': '2vHPV',
-              'cvx': '118',
-            },
+            {'vaccineType': '2vHPV', 'cvx': '118'},
           ],
           'conditionalSkip': [
             {
@@ -1595,10 +1525,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': '2vHPV',
-              'cvx': '118',
-            },
+            {'vaccineType': '2vHPV', 'cvx': '118'},
           ],
           'recurringDose': 'No',
         },
@@ -1627,10 +1554,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
             '',
       ],
       'seriesType': 'Risk',
-      'requiredGender': [
-        'Female',
-        'Unknown',
-      ],
+      'requiredGender': ['Female', 'Unknown'],
       'selectSeries': {
         'defaultSeries': 'No',
         'productPath': 'No',
@@ -1779,27 +1703,18 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
           'beginAge': '9 years',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '9 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '9 years',
         },
         {
-          'observationCode': {
-            'text': 'Transplantation',
-            'code': '269',
-          },
+          'observationCode': {'text': 'Transplantation', 'code': '269'},
           'description':
               'Administer to persons who have received a transplant.',
           'beginAge': '9 years',
@@ -1854,9 +1769,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'maxAge': '46 Years',
-            },
+            {'maxAge': '46 Years'},
           ],
           'interval': [
             {
@@ -1904,9 +1817,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'maxAge': '46 Years',
-            },
+            {'maxAge': '46 Years'},
           ],
           'interval': [
             {
@@ -1992,9 +1903,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
             '',
       ],
       'seriesType': 'Risk',
-      'requiredGender': [
-        'Male',
-      ],
+      'requiredGender': ['Male'],
       'selectSeries': {
         'defaultSeries': 'No',
         'productPath': 'No',
@@ -2143,27 +2052,18 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
           'beginAge': '9 years',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '9 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '9 years',
         },
         {
-          'observationCode': {
-            'text': 'Transplantation',
-            'code': '269',
-          },
+          'observationCode': {'text': 'Transplantation', 'code': '269'},
           'description':
               'Administer to persons who have received a transplant.',
           'beginAge': '9 years',
@@ -2209,19 +2109,14 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': '2vHPV',
-              'cvx': '118',
-            },
+            {'vaccineType': '2vHPV', 'cvx': '118'},
           ],
           'recurringDose': 'No',
         },
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'maxAge': '46 Years',
-            },
+            {'maxAge': '46 Years'},
           ],
           'interval': [
             {
@@ -2260,19 +2155,14 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': '2vHPV',
-              'cvx': '118',
-            },
+            {'vaccineType': '2vHPV', 'cvx': '118'},
           ],
           'recurringDose': 'No',
         },
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'maxAge': '46 Years',
-            },
+            {'maxAge': '46 Years'},
           ],
           'interval': [
             {
@@ -2327,10 +2217,7 @@ final AntigenSupportingData hpv = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': '2vHPV',
-              'cvx': '118',
-            },
+            {'vaccineType': '2vHPV', 'cvx': '118'},
           ],
           'recurringDose': 'No',
         },

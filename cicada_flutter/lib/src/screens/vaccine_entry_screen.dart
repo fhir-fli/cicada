@@ -11,7 +11,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class VaccineEntryScreen extends ConsumerStatefulWidget {
-  const VaccineEntryScreen({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<VaccineEntryScreen> createState() => _VaccineEntryScreenState();
@@ -85,9 +85,7 @@ class _VaccineEntryScreenState extends ConsumerState<VaccineEntryScreen> {
                 itemBuilder: (context, index) {
                   final dose = doses[index];
                   return Dismissible(
-                    key: ValueKey(
-                      '$index-${dose.vaccineId}-${dose.dateGiven}',
-                    ),
+                    key: ValueKey('$index-${dose.vaccineId}-${dose.dateGiven}'),
                     direction: DismissDirection.endToStart,
                     background: Container(
                       alignment: Alignment.centerRight,
@@ -154,9 +152,8 @@ class _VaccineEntryScreenState extends ConsumerState<VaccineEntryScreen> {
         ),
       );
     } on Exception catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Forecast error: $e')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Forecast error: $e')));
     }
   }
 
@@ -207,10 +204,7 @@ class _VaccineEntryScreenState extends ConsumerState<VaccineEntryScreen> {
 }
 
 class _VaccinePickerSheet extends StatefulWidget {
-  const _VaccinePickerSheet({
-    required this.scrollController,
-    required this.onSelected,
-  });
+  const new({required this.scrollController, required this.onSelected});
 
   final ScrollController scrollController;
   final void Function(VaccineCardEntry entry, DateTime date) onSelected;
@@ -263,9 +257,7 @@ class _VaccinePickerSheetState extends State<_VaccinePickerSheet> {
               ),
               TextButton(
                 onPressed: () => setState(() => _showCombos = !_showCombos),
-                child: Text(
-                  _showCombos ? 'Individual' : 'Combo Vaccines',
-                ),
+                child: Text(_showCombos ? 'Individual' : 'Combo Vaccines'),
               ),
             ],
           ),
@@ -330,10 +322,7 @@ class _VaccinePickerSheetState extends State<_VaccinePickerSheet> {
 }
 
 class _VaccinePickerTile extends StatelessWidget {
-  const _VaccinePickerTile({
-    required this.entry,
-    required this.onSelected,
-  });
+  const new({required this.entry, required this.onSelected});
 
   final VaccineCardEntry entry;
   final void Function(VaccineCardEntry, DateTime) onSelected;

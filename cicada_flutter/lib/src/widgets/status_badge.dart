@@ -3,7 +3,7 @@ import 'package:cicada_flutter/src/theme/cicada_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class StatusBadge extends StatelessWidget {
-  const StatusBadge({super.key, required this.category});
+  const new({super.key, required this.category});
 
   final ForecastCategory category;
 
@@ -30,21 +30,12 @@ class StatusBadge extends StatelessWidget {
   }
 
   (Color, String) get _style => switch (category) {
-    ForecastCategory.complete => (
-      CicadaTheme.statusComplete,
-      'Complete',
-    ),
+    ForecastCategory.complete => (CicadaTheme.statusComplete, 'Complete'),
     ForecastCategory.immune => (CicadaTheme.statusImmune, 'Immune'),
     ForecastCategory.overdue => (CicadaTheme.statusOverdue, 'Overdue'),
     ForecastCategory.dueNow => (CicadaTheme.statusDue, 'Due Now'),
-    ForecastCategory.dueSoon => (
-      CicadaTheme.statusDue,
-      'Due Soon',
-    ),
-    ForecastCategory.upcoming => (
-      CicadaTheme.statusNotRecommended,
-      'Upcoming',
-    ),
+    ForecastCategory.dueSoon => (CicadaTheme.statusDue, 'Due Soon'),
+    ForecastCategory.upcoming => (CicadaTheme.statusNotRecommended, 'Upcoming'),
     ForecastCategory.contraindicated => (
       CicadaTheme.statusContraindicated,
       'Contraindicated',

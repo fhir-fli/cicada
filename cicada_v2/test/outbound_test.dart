@@ -18,10 +18,7 @@ import 'package:fhir_r4/fhir_r4.dart';
 import 'package:test/test.dart';
 
 final _now = DateTime.utc(2026, 12, 25, 15, 30, 5);
-const _sender = ReplySender(
-  facility: 'CICADA',
-  organization: 'CICADA',
-);
+const _sender = ReplySender(facility: 'CICADA', organization: 'CICADA');
 
 /// Field [n] of segment [line] (MSH-n counts MSH-1 as the separator).
 String _f(String line, int n) {
@@ -178,9 +175,7 @@ void main() {
           buildAck(
             unknown,
             code: AckCode.ar,
-            errors: const [
-              V2Error(hl7Code: 200, severity: ErrSeverity.error),
-            ],
+            errors: const [V2Error(hl7Code: 200, severity: ErrSeverity.error)],
             sender: _sender,
             now: _now,
             controlId: 'c3',
@@ -737,10 +732,7 @@ void main() {
       final i = s.indexOf('ORC|RE||9^A');
       expect(i, greaterThan(0));
       final mine = s.sublist(i, s.indexOf('ORC|RE||9999'));
-      expect(
-        mine.where((l) => _f(l, 3).startsWith('30982-3')),
-        isNotEmpty,
-      );
+      expect(mine.where((l) => _f(l, 3).startsWith('30982-3')), isNotEmpty);
       expect(mine.where((l) => _f(l, 3).startsWith('30956-7')), isNotEmpty);
       expect(mine.where((l) => _f(l, 3).startsWith('59779-9')), isNotEmpty);
     });
@@ -1172,10 +1164,7 @@ void main() {
       expect(v2Escape(r'a|b^c~d\e&f'), r'a\F\b\S\c\R\d\E\e\T\f');
     });
     test('other separators are refused (IZ-12, IZ-13)', () {
-      expect(
-        () => V2Inbound.parse(r'MSH#^~\&#A'),
-        throwsFormatException,
-      );
+      expect(() => V2Inbound.parse(r'MSH#^~\&#A'), throwsFormatException);
     });
   });
 }

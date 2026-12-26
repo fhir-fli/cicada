@@ -56,10 +56,7 @@ Future<List<Parameters>> loadTestCases(String filePath) async {
   return testCases;
 }
 
-String getSeriesStatusFromResult(
-  ForecastResult result,
-  String excelVg,
-) {
+String getSeriesStatusFromResult(ForecastResult result, String excelVg) {
   final engineVg = excelToEngine[excelVg];
   if (engineVg == null) return 'Not Complete';
 
@@ -204,9 +201,7 @@ void analyzeMismatch(
         stdout
           ..writeln('\n    Group: ${group.vaccineGroupName}')
           ..writeln('    Total series: ${group.series.length}')
-          ..writeln(
-            '    Prioritized series: ${group.prioritizedSeries.length}',
-          )
+          ..writeln('    Prioritized series: ${group.prioritizedSeries.length}')
           ..writeln(
             '    Best series: ${group.bestSeries?.series.seriesName ?? "NONE"}',
           )
@@ -251,9 +246,7 @@ void analyzeMismatch(
   for (final groupEntry in ag.groups.entries) {
     final group = groupEntry.value;
     stdout
-      ..writeln(
-        '\n  Group: ${group.vaccineGroupName} (Key: ${groupEntry.key})',
-      )
+      ..writeln('\n  Group: ${group.vaccineGroupName} (Key: ${groupEntry.key})')
       ..writeln('  Total series: ${group.series.length}')
       ..writeln('  Prioritized series: ${group.prioritizedSeries.length}')
       ..writeln(
@@ -286,9 +279,7 @@ void main() async {
     // Get patient ID from Patient resource, not from parameter
     final patient =
         testCase.parameter
-                ?.firstWhereOrNull(
-                  (e) => e.resource is Patient,
-                )
+                ?.firstWhereOrNull((e) => e.resource is Patient)
                 ?.resource
             as Patient?;
     final patientId = patient?.id?.toString();

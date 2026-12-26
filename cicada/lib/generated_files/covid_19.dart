@@ -351,9 +351,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 2',
@@ -627,9 +625,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 3',
@@ -846,9 +842,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 4',
@@ -1117,9 +1111,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 5',
@@ -1387,9 +1379,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'Yes',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
       ],
     },
@@ -1737,17 +1727,12 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'Yes',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'absMinAge': '65 years - 4 days',
-              'minAge': '65 years',
-            },
+            {'absMinAge': '65 years - 4 days', 'minAge': '65 years'},
           ],
           'interval': [
             {
@@ -1854,9 +1839,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
       ],
     },
@@ -1988,10 +1971,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
               'initiation or resumption of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '6 months',
@@ -2029,10 +2009,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
           'beginAge': '6 months',
         },
         {
-          'observationCode': {
-            'text': 'Islet transplantation',
-            'code': '268',
-          },
+          'observationCode': {'text': 'Islet transplantation', 'code': '268'},
           'description':
               'Administer to persons who have received an islet transplant.',
           'beginAge': '6 months',
@@ -2163,9 +2140,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 2',
@@ -2176,9 +2151,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
               'earliestRecAge': '6 months',
               'cessationDate': '2023-09-11',
             },
-            {
-              'effectiveDate': '2023-09-12',
-            },
+            {'effectiveDate': '2023-09-12'},
           ],
           'interval': [
             {
@@ -2288,9 +2261,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 3',
@@ -2301,9 +2272,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
               'earliestRecAge': '6 months',
               'cessationDate': '2023-09-11',
             },
-            {
-              'effectiveDate': '2023-09-12',
-            },
+            {'effectiveDate': '2023-09-12'},
           ],
           'interval': [
             {
@@ -2413,9 +2382,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 4',
@@ -2426,9 +2393,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
               'earliestRecAge': '6 months',
               'cessationDate': '2023-09-11',
             },
-            {
-              'effectiveDate': '2023-09-12',
-            },
+            {'effectiveDate': '2023-09-12'},
           ],
           'interval': [
             {
@@ -2697,9 +2662,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'Yes',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 5',
@@ -2813,9 +2776,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
       ],
     },
@@ -2948,10 +2909,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
               'initiation or resumption of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '5 years',
@@ -2989,10 +2947,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
           'beginAge': '5 years',
         },
         {
-          'observationCode': {
-            'text': 'Islet transplantation',
-            'code': '268',
-          },
+          'observationCode': {'text': 'Islet transplantation', 'code': '268'},
           'description':
               'Administer to persons who have received an islet transplant.',
           'beginAge': '5 years',
@@ -3121,9 +3076,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 2',
@@ -3247,9 +3200,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 3',
@@ -3380,9 +3331,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 4',
@@ -3651,9 +3600,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'Yes',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 5',
@@ -3767,9 +3714,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
       ],
     },
@@ -3901,10 +3846,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
               'initiation or resumption of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '12 years',
@@ -3942,10 +3884,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
           'beginAge': '12 years',
         },
         {
-          'observationCode': {
-            'text': 'Islet transplantation',
-            'code': '268',
-          },
+          'observationCode': {'text': 'Islet transplantation', 'code': '268'},
           'description':
               'Administer to persons who have received an islet transplant.',
           'beginAge': '12 years',
@@ -4021,9 +3960,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 2',
@@ -4103,9 +4040,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 3',
@@ -4319,9 +4254,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'Yes',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 4',
@@ -4414,9 +4347,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
       ],
     },
@@ -4548,10 +4479,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
               'initiation or resumption of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '18 years',
@@ -4589,10 +4517,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
           'beginAge': '18 years',
         },
         {
-          'observationCode': {
-            'text': 'Islet transplantation',
-            'code': '268',
-          },
+          'observationCode': {'text': 'Islet transplantation', 'code': '268'},
           'description':
               'Administer to persons who have received an islet transplant.',
           'beginAge': '18 years',
@@ -4664,9 +4589,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 2',
@@ -4816,9 +4739,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 3',
@@ -5022,9 +4943,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'Yes',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 4',
@@ -5117,9 +5036,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
       ],
     },
@@ -5262,10 +5179,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
               'initiation or resumption of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '6 months',
@@ -5307,10 +5221,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
           'endAge': '10 years',
         },
         {
-          'observationCode': {
-            'text': 'Islet transplantation',
-            'code': '268',
-          },
+          'observationCode': {'text': 'Islet transplantation', 'code': '268'},
           'description':
               'Administer to persons who have received an islet transplant.',
           'beginAge': '6 months',
@@ -5498,9 +5409,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 2',
@@ -5511,9 +5420,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
               'earliestRecAge': '6 months',
               'cessationDate': '2023-09-11',
             },
-            {
-              'effectiveDate': '2023-09-12',
-            },
+            {'effectiveDate': '2023-09-12'},
           ],
           'interval': [
             {
@@ -5747,9 +5654,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 3',
@@ -5760,9 +5665,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
               'earliestRecAge': '6 months',
               'cessationDate': '2023-09-11',
             },
-            {
-              'effectiveDate': '2023-09-12',
-            },
+            {'effectiveDate': '2023-09-12'},
           ],
           'interval': [
             {
@@ -5980,9 +5883,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 4',
@@ -5993,9 +5894,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
               'earliestRecAge': '6 months',
               'cessationDate': '2023-09-11',
             },
-            {
-              'effectiveDate': '2023-09-12',
-            },
+            {'effectiveDate': '2023-09-12'},
           ],
           'interval': [
             {
@@ -6258,9 +6157,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 5',
@@ -6271,9 +6168,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
               'earliestRecAge': '6 months',
               'cessationDate': '2023-09-11',
             },
-            {
-              'effectiveDate': '2023-09-12',
-            },
+            {'effectiveDate': '2023-09-12'},
           ],
           'interval': [
             {
@@ -6510,9 +6405,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'Yes',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 6',
@@ -6595,9 +6488,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
       ],
     },
@@ -6731,10 +6622,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
               'initiation or resumption of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '5 years',
@@ -6772,10 +6660,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
           'beginAge': '5 years',
         },
         {
-          'observationCode': {
-            'text': 'Islet transplantation',
-            'code': '268',
-          },
+          'observationCode': {'text': 'Islet transplantation', 'code': '268'},
           'description':
               'Administer to persons who have received an islet transplant.',
           'beginAge': '5 years',
@@ -6944,9 +6829,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 2',
@@ -7167,9 +7050,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 3',
@@ -7396,9 +7277,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 4',
@@ -7666,9 +7545,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'Yes',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 5',
@@ -7782,9 +7659,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
       ],
     },
@@ -7921,10 +7796,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
               'initiation or resumption of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '6 months',
@@ -7962,10 +7834,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
           'beginAge': '6 months',
         },
         {
-          'observationCode': {
-            'text': 'Islet transplantation',
-            'code': '268',
-          },
+          'observationCode': {'text': 'Islet transplantation', 'code': '268'},
           'description':
               'Administer to persons who have received an islet transplant.',
           'beginAge': '6 months',
@@ -8030,9 +7899,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 2',
@@ -8271,17 +8138,12 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'minAge': '5 years',
-              'earliestRecAge': '5 years',
-            },
+            {'minAge': '5 years', 'earliestRecAge': '5 years'},
           ],
           'interval': [
             {
@@ -8473,9 +8335,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 4',
@@ -8753,9 +8613,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'Yes',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 5',
@@ -8869,9 +8727,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
       ],
     },
@@ -9013,10 +8869,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
               'initiation or resumption of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '6 months',
@@ -9054,10 +8907,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
           'beginAge': '6 months',
         },
         {
-          'observationCode': {
-            'text': 'Islet transplantation',
-            'code': '268',
-          },
+          'observationCode': {'text': 'Islet transplantation', 'code': '268'},
           'description':
               'Administer to persons who have received an islet transplant.',
           'beginAge': '6 months',
@@ -9120,9 +8970,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 2',
@@ -9186,17 +9034,12 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 3',
           'age': [
-            {
-              'minAge': '5 years',
-              'earliestRecAge': '5 years',
-            },
+            {'minAge': '5 years', 'earliestRecAge': '5 years'},
           ],
           'interval': [
             {
@@ -9388,9 +9231,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 4',
@@ -9668,9 +9509,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'Yes',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
         {
           'doseNumber': 'Dose 5',
@@ -9763,9 +9602,7 @@ final AntigenSupportingData covid19 = AntigenSupportingData.fromJson({
             },
           ],
           'recurringDose': 'No',
-          'seasonalRecommendation': {
-            'startDate': '2026-09-23',
-          },
+          'seasonalRecommendation': {'startDate': '2026-09-23'},
         },
       ],
     },

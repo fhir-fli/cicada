@@ -28,11 +28,7 @@ VaxDate? _anchor(Period base, FhirDateTime? recordedDate) {
 
 /// One record asserting Pregnant, with the period its own dates give.
 typedef PregnancyRecord =
-    ({
-      CodeableConcept? code,
-      Period period,
-      FhirDateTime? recordedDate,
-    });
+    ({CodeableConcept? code, Period period, FhirDateTime? recordedDate});
 
 /// The period each pregnancy record counts, in the order given.
 ///
@@ -72,9 +68,7 @@ List<Period> pregnancyPeriods(
   List<PregnancyRecord> records,
   List<VaxDate> endDates,
 ) {
-  final anchors = [
-    for (final r in records) _anchor(r.period, r.recordedDate),
-  ];
+  final anchors = [for (final r in records) _anchor(r.period, r.recordedDate)];
   final ceilings = List<VaxDate?>.filled(records.length, null);
   // Continuing pregnancies, as (index, implied last menstrual period).
   final continuing = <(int, VaxDate)>[];

@@ -21,3 +21,8 @@ patch it parses and matches CDC's XML rendering exactly.
 
 Upstream: https://github.com/justkawal/excel . Not yet reported.
 Remove this directory and the override once a release carries the fix.
+
+Third touch (2026-12-25): `pubspec.yaml` accepts xml 7 (`<8.0.0`; upstream
+4.0.6 caps it below 7), so the generator can share xml 7.1 with cicada. Proved
+by rerunning `generate.sh` under xml 7.1: every generated file equals the old
+output once both are formatted the same way.

@@ -60,34 +60,13 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
               'disorder until a treatment regimen has been\r established '
               'and the condition has stabilized.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP',
-              'cvx': '20',
-            },
-            {
-              'vaccineType': 'DTaP, 5 pertussis antigens',
-              'cvx': '106',
-            },
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP', 'cvx': '20'},
+            {'vaccineType': 'DTaP, 5 pertussis antigens', 'cvx': '106'},
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'Tdap', 'cvx': '115'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -102,34 +81,13 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
               'administration of a previous dose of Tdap, DTP, or DTaP '
               'vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP',
-              'cvx': '20',
-            },
-            {
-              'vaccineType': 'DTaP, 5 pertussis antigens',
-              'cvx': '106',
-            },
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP', 'cvx': '20'},
+            {'vaccineType': 'DTaP, 5 pertussis antigens', 'cvx': '106'},
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'Tdap', 'cvx': '115'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -140,22 +98,10 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Polio vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -166,34 +112,13 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Pertussis vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP',
-              'cvx': '20',
-            },
-            {
-              'vaccineType': 'DTaP, 5 pertussis antigens',
-              'cvx': '106',
-            },
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP', 'cvx': '20'},
+            {'vaccineType': 'DTaP, 5 pertussis antigens', 'cvx': '106'},
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'Tdap', 'cvx': '115'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -204,14 +129,8 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Hepatitis B vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -222,14 +141,8 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Hib vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -239,22 +152,10 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to neomycin.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -264,22 +165,10 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to streptomycin.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -289,22 +178,10 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to polymyxin B.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -314,14 +191,8 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has a hypersensitivity to '
               'yeast.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -332,22 +203,10 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has a hypersensitivity to '
               'the preservative 2-phenoxyethanol.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-HepB-IPV',
-              'cvx': '110',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV',
-              'cvx': '130',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-HepB-IPV', 'cvx': '110'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
       ],
@@ -426,11 +285,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -508,26 +363,11 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'Td - Adult Adsorbed',
-              'cvx': '09',
-            },
-            {
-              'vaccineType': 'Td p-free',
-              'cvx': '113',
-            },
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
-            {
-              'vaccineType': 'Td - Adult',
-              'cvx': '138',
-            },
-            {
-              'vaccineType': 'Td - Adult Unspecified Formulation',
-              'cvx': '139',
-            },
+            {'vaccineType': 'Td - Adult Adsorbed', 'cvx': '09'},
+            {'vaccineType': 'Td p-free', 'cvx': '113'},
+            {'vaccineType': 'Tdap', 'cvx': '115'},
+            {'vaccineType': 'Td - Adult', 'cvx': '138'},
+            {'vaccineType': 'Td - Adult Unspecified Formulation', 'cvx': '139'},
             {
               'vaccineType': 'Td, adsorbed, p-free, Lf unspecified',
               'cvx': '196',
@@ -653,11 +493,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -735,26 +571,11 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'Td - Adult Adsorbed',
-              'cvx': '09',
-            },
-            {
-              'vaccineType': 'Td p-free',
-              'cvx': '113',
-            },
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
-            {
-              'vaccineType': 'Td - Adult',
-              'cvx': '138',
-            },
-            {
-              'vaccineType': 'Td - Adult Unspecified Formulation',
-              'cvx': '139',
-            },
+            {'vaccineType': 'Td - Adult Adsorbed', 'cvx': '09'},
+            {'vaccineType': 'Td p-free', 'cvx': '113'},
+            {'vaccineType': 'Tdap', 'cvx': '115'},
+            {'vaccineType': 'Td - Adult', 'cvx': '138'},
+            {'vaccineType': 'Td - Adult Unspecified Formulation', 'cvx': '139'},
             {
               'vaccineType': 'Td, adsorbed, p-free, Lf unspecified',
               'cvx': '196',
@@ -881,11 +702,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -963,26 +780,11 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'Td - Adult Adsorbed',
-              'cvx': '09',
-            },
-            {
-              'vaccineType': 'Td p-free',
-              'cvx': '113',
-            },
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
-            {
-              'vaccineType': 'Td - Adult',
-              'cvx': '138',
-            },
-            {
-              'vaccineType': 'Td - Adult Unspecified Formulation',
-              'cvx': '139',
-            },
+            {'vaccineType': 'Td - Adult Adsorbed', 'cvx': '09'},
+            {'vaccineType': 'Td p-free', 'cvx': '113'},
+            {'vaccineType': 'Tdap', 'cvx': '115'},
+            {'vaccineType': 'Td - Adult', 'cvx': '138'},
+            {'vaccineType': 'Td - Adult Unspecified Formulation', 'cvx': '139'},
             {
               'vaccineType': 'Td, adsorbed, p-free, Lf unspecified',
               'cvx': '196',
@@ -1097,11 +899,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'Td - Adult Adsorbed',
               'cvx': '09',
@@ -1318,11 +1116,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'Td - Adult Adsorbed',
               'cvx': '09',
@@ -1539,11 +1333,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'Td - Adult Adsorbed',
               'cvx': '09',
@@ -1747,11 +1537,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'Td - Adult Adsorbed',
               'cvx': '09',
@@ -1990,11 +1776,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'Td - Adult Adsorbed',
               'cvx': '09',
@@ -2175,11 +1957,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'Td - Adult Adsorbed',
               'cvx': '09',
@@ -2350,11 +2128,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'Td - Adult Adsorbed',
               'cvx': '09',
@@ -2527,11 +2301,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'Td - Adult Adsorbed',
               'cvx': '09',
@@ -2668,10 +2438,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 1',
           'age': [
-            {
-              'absMinAge': '12 months - 4 days',
-              'minAge': '12 months',
-            },
+            {'absMinAge': '12 months - 4 days', 'minAge': '12 months'},
           ],
           'preferableVaccine': [
             {
@@ -2716,11 +2483,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -2798,26 +2561,11 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'Td - Adult Adsorbed',
-              'cvx': '09',
-            },
-            {
-              'vaccineType': 'Td p-free',
-              'cvx': '113',
-            },
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
-            {
-              'vaccineType': 'Td - Adult',
-              'cvx': '138',
-            },
-            {
-              'vaccineType': 'Td - Adult Unspecified Formulation',
-              'cvx': '139',
-            },
+            {'vaccineType': 'Td - Adult Adsorbed', 'cvx': '09'},
+            {'vaccineType': 'Td p-free', 'cvx': '113'},
+            {'vaccineType': 'Tdap', 'cvx': '115'},
+            {'vaccineType': 'Td - Adult', 'cvx': '138'},
+            {'vaccineType': 'Td - Adult Unspecified Formulation', 'cvx': '139'},
             {
               'vaccineType': 'Td, adsorbed, p-free, Lf unspecified',
               'cvx': '196',
@@ -2935,11 +2683,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -3017,26 +2761,11 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'Td - Adult Adsorbed',
-              'cvx': '09',
-            },
-            {
-              'vaccineType': 'Td p-free',
-              'cvx': '113',
-            },
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
-            {
-              'vaccineType': 'Td - Adult',
-              'cvx': '138',
-            },
-            {
-              'vaccineType': 'Td - Adult Unspecified Formulation',
-              'cvx': '139',
-            },
+            {'vaccineType': 'Td - Adult Adsorbed', 'cvx': '09'},
+            {'vaccineType': 'Td p-free', 'cvx': '113'},
+            {'vaccineType': 'Tdap', 'cvx': '115'},
+            {'vaccineType': 'Td - Adult', 'cvx': '138'},
+            {'vaccineType': 'Td - Adult Unspecified Formulation', 'cvx': '139'},
             {
               'vaccineType': 'Td, adsorbed, p-free, Lf unspecified',
               'cvx': '196',
@@ -3155,11 +2884,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'DTaP',
               'cvx': '20',
@@ -3237,26 +2962,11 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'inadvertentVaccine': [
-            {
-              'vaccineType': 'Td - Adult Adsorbed',
-              'cvx': '09',
-            },
-            {
-              'vaccineType': 'Td p-free',
-              'cvx': '113',
-            },
-            {
-              'vaccineType': 'Tdap',
-              'cvx': '115',
-            },
-            {
-              'vaccineType': 'Td - Adult',
-              'cvx': '138',
-            },
-            {
-              'vaccineType': 'Td - Adult Unspecified Formulation',
-              'cvx': '139',
-            },
+            {'vaccineType': 'Td - Adult Adsorbed', 'cvx': '09'},
+            {'vaccineType': 'Td p-free', 'cvx': '113'},
+            {'vaccineType': 'Tdap', 'cvx': '115'},
+            {'vaccineType': 'Td - Adult', 'cvx': '138'},
+            {'vaccineType': 'Td - Adult Unspecified Formulation', 'cvx': '139'},
             {
               'vaccineType': 'Td, adsorbed, p-free, Lf unspecified',
               'cvx': '196',
@@ -3371,11 +3081,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'Td - Adult Adsorbed',
               'cvx': '09',
@@ -3592,11 +3298,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'Td - Adult Adsorbed',
               'cvx': '09',
@@ -3813,11 +3515,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'Td - Adult Adsorbed',
               'cvx': '09',
@@ -4021,11 +3719,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'Td - Adult Adsorbed',
               'cvx': '09',
@@ -4335,11 +4029,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'Td - Adult Adsorbed',
               'cvx': '09',
@@ -4520,11 +4210,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'Td - Adult Adsorbed',
               'cvx': '09',
@@ -4695,11 +4381,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'Td - Adult Adsorbed',
               'cvx': '09',
@@ -4872,11 +4554,7 @@ final AntigenSupportingData tetanus = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'DTP',
-              'cvx': '01',
-              'beginAge': '6 weeks - 4 days',
-            },
+            {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks - 4 days'},
             {
               'vaccineType': 'Td - Adult Adsorbed',
               'cvx': '09',

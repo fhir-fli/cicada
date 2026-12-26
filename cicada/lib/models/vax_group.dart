@@ -65,9 +65,7 @@ class VaxGroup {
     /// o It is a candidate scorable patient series.
     final riskSeries =
         relevantSeries
-            .where(
-              (element) => element.series.seriesType == SeriesType.risk,
-            )
+            .where((element) => element.series.seriesType == SeriesType.risk)
             .toList();
     if (riskSeries.isNotEmpty) {
       riskSeries.sortByCompare(
@@ -111,9 +109,7 @@ class VaxGroup {
         validDosesSeries.retainWhere(
           (series) =>
               series.evaluatedDoses
-                  .firstWhere(
-                    (dose) => dose.evalStatus == EvalStatus.valid,
-                  )
+                  .firstWhere((dose) => dose.evalStatus == EvalStatus.valid)
                   .dateGiven <
               dob.changeNullable(
                 series.series.selectSeries?.maxAgeToStart,
@@ -176,9 +172,7 @@ class VaxGroup {
     } else {
       final completeSeries =
           scorableSeries
-              .where(
-                (element) => element.seriesStatus == SeriesStatus.complete,
-              )
+              .where((element) => element.seriesStatus == SeriesStatus.complete)
               .toList();
       if (completeSeries.length == 1) {
         return completeSeries.first;
@@ -220,9 +214,7 @@ class VaxGroup {
     for (final series in completeSeries) {
       final numberOfValidDosesForSeries =
           series.evaluatedDoses
-              .where(
-                (element) => element.evalStatus == EvalStatus.valid,
-              )
+              .where((element) => element.evalStatus == EvalStatus.valid)
               .length;
       if (numberOfValidDosesForSeries > maxNumberOfValidDoses) {
         maxNumberOfValidDoses = numberOfValidDosesForSeries;
@@ -273,9 +265,7 @@ class VaxGroup {
     for (final series in inProcessSeries) {
       final numberOfValidDosesForSeries =
           series.evaluatedDoses
-              .where(
-                (element) => element.evalStatus == EvalStatus.valid,
-              )
+              .where((element) => element.evalStatus == EvalStatus.valid)
               .length;
 
       /// A scorable patient series is a product patient series and has all
@@ -362,9 +352,7 @@ class VaxGroup {
     for (final series in inProcessSeries) {
       final numberOfValidDosesForSeries =
           series.evaluatedDoses
-              .where(
-                (element) => element.evalStatus == EvalStatus.valid,
-              )
+              .where((element) => element.evalStatus == EvalStatus.valid)
               .length;
 
       /// A scorable patient series is a product patient series and has all
@@ -572,10 +560,7 @@ class VaxGroup {
 
     final relevantSeries = getRelevantSeries(series);
     final scorableSeries = getScorableSeries(relevantSeries);
-    final tempPrioritizedSeries = getPrioritizedSeries(
-      scorableSeries,
-      series,
-    );
+    final tempPrioritizedSeries = getPrioritizedSeries(scorableSeries, series);
     if (tempPrioritizedSeries != null) {
       prioritizedSeries.add(tempPrioritizedSeries);
     } else {
@@ -589,9 +574,7 @@ class VaxGroup {
   void classifyScorableSeries(List<VaxSeries> scorableSeries) {
     final completeScorableSeries =
         scorableSeries
-            .where(
-              (element) => element.seriesStatus == SeriesStatus.complete,
-            )
+            .where((element) => element.seriesStatus == SeriesStatus.complete)
             .toList();
     final scoredSeries = <VaxSeries>[];
     if (completeScorableSeries.length == 1) {
@@ -635,9 +618,7 @@ class VaxGroup {
         highestScore = series.score;
       }
     }
-    scoredSeries.retainWhere(
-      (element) => element.score == highestScore,
-    );
+    scoredSeries.retainWhere((element) => element.score == highestScore);
     if (scoredSeries.length != 1) {
       var preference = 10;
       for (final series in scoredSeries) {

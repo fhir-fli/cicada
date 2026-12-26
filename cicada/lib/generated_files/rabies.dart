@@ -51,10 +51,7 @@ final AntigenSupportingData rabies = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Rabies researchers',
-            'code': '053',
-          },
+          'observationCode': {'text': 'Rabies researchers', 'code': '053'},
           'description': 'Administer to rabies researchers',
           'beginAge': '0 days',
         },

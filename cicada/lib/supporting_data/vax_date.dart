@@ -12,9 +12,7 @@ class VaxDate extends DateTime {
 
   // JSON constructor with format validation and error handling
   VaxDate.fromJson(String date)
-    : this.fromDateTime(
-        DateTime.tryParse(date) ?? VaxDate.fromYYYYMMDD(date),
-      );
+    : this.fromDateTime(DateTime.tryParse(date) ?? VaxDate.fromYYYYMMDD(date));
 
   // Creating a VaxDate from a nullable string with default min or max dates
   VaxDate.fromNullableString(String? date, [bool useMax = false])
@@ -173,11 +171,7 @@ class VaxDate extends DateTime {
     // Step 1: add years and months (use day=1 to let Dart normalize month)
     final target = DateTime.utc(year + years, month + months);
     final daysInTargetMonth =
-        DateTime.utc(
-          target.year,
-          target.month + 1,
-          0,
-        ).day;
+        DateTime.utc(target.year, target.month + 1, 0).day;
 
     // Step 2: CALCDT-5 — if the original day exceeds the target month's
     // length, the date doesn't exist; move to first day of next month

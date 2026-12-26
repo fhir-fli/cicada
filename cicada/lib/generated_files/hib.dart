@@ -38,14 +38,8 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
               'disorder until a treatment regimen has been\r established '
               'and the condition has stabilized.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
           ],
         },
         {
@@ -60,14 +54,8 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
               'administration of a previous dose of Tdap, DTP, or DTaP '
               'vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
           ],
         },
         {
@@ -78,14 +66,8 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Polio vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -96,14 +78,8 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Pertussis vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -114,14 +90,8 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Diphtheria vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -132,14 +102,8 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Tetanus vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -150,10 +114,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Hepatitis B vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -163,14 +124,8 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to neomycin.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -180,14 +135,8 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to streptomycin.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -197,14 +146,8 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to polymyxin B.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -214,10 +157,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has a hypersensitivity to '
               'yeast.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
         {
@@ -228,14 +168,8 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has a hypersensitivity to '
               'the preservative 2-phenoxyethanol.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-            },
-            {
-              'vaccineType': 'DTaP-IPV-Hib-HepB',
-              'cvx': '146',
-            },
+            {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
+            {'vaccineType': 'DTaP-IPV-Hib-HepB', 'cvx': '146'},
           ],
         },
       ],
@@ -1030,9 +964,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'maxAge': '5 years',
-            },
+            {'maxAge': '5 years'},
           ],
           'interval': [
             {
@@ -1503,9 +1435,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'maxAge': '5 years',
-            },
+            {'maxAge': '5 years'},
           ],
           'interval': [
             {
@@ -2076,10 +2006,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
           'endAge': '5 years',
         },
         {
-          'observationCode': {
-            'text': 'Radiation therapy',
-            'code': '159',
-          },
+          'observationCode': {'text': 'Radiation therapy', 'code': '159'},
           'description':
               'Administer to persons who are undergoing radiation therapy.',
           'beginAge': '12 months',
@@ -2101,10 +2028,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
           'endAge': '5 years',
         },
         {
-          'observationCode': {
-            'text': 'Chemotherapy',
-            'code': '168',
-          },
+          'observationCode': {'text': 'Chemotherapy', 'code': '168'},
           'description':
               'Administer to persons who are undergoing chemotherapy.',
           'beginAge': '12 months',
@@ -2115,19 +2039,13 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
               'after the completion of therapy.',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '12 months',
           'endAge': '5 years',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease',
           'beginAge': '12 months',
           'endAge': '5 years',
@@ -2158,10 +2076,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 1',
           'age': [
-            {
-              'absMinAge': '12 months - 4 days',
-              'minAge': '12 months',
-            },
+            {'absMinAge': '12 months - 4 days', 'minAge': '12 months'},
           ],
           'interval': [
             {
@@ -2299,10 +2214,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 2',
           'age': [
-            {
-              'absMinAge': '12 months - 4 days',
-              'minAge': '12 months',
-            },
+            {'absMinAge': '12 months - 4 days', 'minAge': '12 months'},
           ],
           'interval': [
             {
@@ -2489,19 +2401,13 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
           'beginAge': '5 years',
         },
         {
-          'observationCode': {
-            'text': 'HIV Infection',
-            'code': '186',
-          },
+          'observationCode': {'text': 'HIV Infection', 'code': '186'},
           'description': 'Administer to persons with HIV Infection',
           'beginAge': '5 years',
           'endAge': '19 years',
         },
         {
-          'observationCode': {
-            'text': 'Sickle cell disease',
-            'code': '259',
-          },
+          'observationCode': {'text': 'Sickle cell disease', 'code': '259'},
           'description': 'Administer to persons with sickle cell disease',
           'beginAge': '5 years',
         },
@@ -2651,10 +2557,7 @@ final AntigenSupportingData hib = AntigenSupportingData.fromJson({
         {
           'doseNumber': 'Dose 1',
           'age': [
-            {
-              'absMinAge': '6 weeks - 4 days',
-              'minAge': '6 weeks',
-            },
+            {'absMinAge': '6 weeks - 4 days', 'minAge': '6 weeks'},
           ],
           'interval': [
             {

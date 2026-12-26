@@ -6,9 +6,7 @@ import 'package:cicada/cicada.dart';
 /// Run from cicada/cicada: dart run example/forecast_example.dart
 void main() {
   final input =
-      jsonDecode(
-            File('example/forecast-input.json').readAsStringSync(),
-          )
+      jsonDecode(File('example/forecast-input.json').readAsStringSync())
           as Map<String, dynamic>;
 
   final cdc = forecastFromMap(input); // CDC schedule (default)

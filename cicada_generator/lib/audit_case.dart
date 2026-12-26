@@ -174,9 +174,7 @@ void auditOne(String id) {
             .toList();
     final row = sheet.rows
         .skip(1)
-        .firstWhereOrNull(
-          (r) => cell(r, 0) == id || cell(r, 0) == id.trim(),
-        );
+        .firstWhereOrNull((r) => cell(r, 0) == id || cell(r, 0) == id.trim());
     if (row == null) {
       say('  no row with this id');
     } else {
@@ -288,10 +286,7 @@ void auditOne(String id) {
   say('');
   say('  vaccine group forecasts:');
   if (result.vaccineGroupForecasts.isEmpty) say('    (none)');
-  result.vaccineGroupForecasts.forEach((
-    groupName,
-    fs,
-  ) {
+  result.vaccineGroupForecasts.forEach((groupName, fs) {
     // A group can carry a risk forecast and a standard one. Show both.
     for (final f in fs) {
       final kind =

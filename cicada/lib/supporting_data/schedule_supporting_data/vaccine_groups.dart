@@ -14,12 +14,8 @@ class VaccineGroups {
 
   final List<VaccineGroup>? vaccineGroup;
 
-  VaccineGroups copyWith({
-    List<VaccineGroup>? vaccineGroup,
-  }) {
-    return VaccineGroups(
-      vaccineGroup: vaccineGroup ?? this.vaccineGroup,
-    );
+  VaccineGroups copyWith({List<VaccineGroup>? vaccineGroup}) {
+    return VaccineGroups(vaccineGroup: vaccineGroup ?? this.vaccineGroup);
   }
 
   Map<String, dynamic> toJson() {
@@ -31,10 +27,7 @@ class VaccineGroups {
 }
 
 class VaccineGroup {
-  VaccineGroup({
-    this.name,
-    this.administerFullVaccineGroup,
-  });
+  VaccineGroup({this.name, this.administerFullVaccineGroup});
 
   factory VaccineGroup.fromJson(Map<String, dynamic> json) {
     return VaccineGroup(
@@ -49,10 +42,7 @@ class VaccineGroup {
   final String? name;
   final Binary? administerFullVaccineGroup;
 
-  VaccineGroup copyWith({
-    String? name,
-    Binary? administerFullVaccineGroup,
-  }) {
+  VaccineGroup copyWith({String? name, Binary? administerFullVaccineGroup}) {
     return VaccineGroup(
       name: name ?? this.name,
       administerFullVaccineGroup:

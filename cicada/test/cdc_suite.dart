@@ -49,9 +49,7 @@ List<Parameters> loadCdcTestCases(String path) {
 String cdcCaseId(Parameters parameters, int index) {
   final patient =
       parameters.parameter
-              ?.firstWhereOrNull(
-                (e) => e.resource is Patient,
-              )
+              ?.firstWhereOrNull((e) => e.resource is Patient)
               ?.resource
           as Patient?;
   final id = patient?.id?.toString();
@@ -186,9 +184,7 @@ List<String> cdcMismatches({
               // and the interval has both, and which one their row
               // records is not something the specification decides.
               if (hasExpectedReason &&
-                  actualDose.evalReasons.contains(
-                    expectedDose.evalReason,
-                  )) {
+                  actualDose.evalReasons.contains(expectedDose.evalReason)) {
                 foundReasonMatch = true;
               }
             }

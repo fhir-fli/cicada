@@ -143,9 +143,7 @@ void main() {
       // The evaluation runs on each series' own copies of the doses.
       final series =
           r.agMap['HepB']!.groups.values.expand((g) => g.series).first;
-      final evaluated = {
-        for (final d in series.doses) d.doseId: d.evalStatus,
-      };
+      final evaluated = {for (final d in series.doses) d.doseId: d.evalStatus};
       expect(evaluated['a'], EvalStatus.subStandard);
       expect(evaluated['b'], EvalStatus.valid);
     },

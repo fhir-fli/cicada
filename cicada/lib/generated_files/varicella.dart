@@ -33,18 +33,9 @@ final AntigenSupportingData varicella = AntigenSupportingData.fromJson({
       'immunityBirthDate': '01/01/1980',
       'birthCountry': 'U.S.',
       'exclusion': [
-        {
-          'exclusionCode': '055',
-          'exclusionTitle': 'Health care personnel',
-        },
-        {
-          'exclusionCode': '007',
-          'exclusionTitle': 'Pregnant',
-        },
-        {
-          'exclusionCode': '003',
-          'exclusionTitle': 'Immunocompromised',
-        },
+        {'exclusionCode': '055', 'exclusionTitle': 'Health care personnel'},
+        {'exclusionCode': '007', 'exclusionTitle': 'Pregnant'},
+        {'exclusionCode': '003', 'exclusionTitle': 'Immunocompromised'},
       ],
     },
   },
@@ -348,10 +339,7 @@ final AntigenSupportingData varicella = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Measles vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'MMRV',
-              'cvx': '94',
-            },
+            {'vaccineType': 'MMRV', 'cvx': '94'},
           ],
         },
         {
@@ -362,10 +350,7 @@ final AntigenSupportingData varicella = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Mumps vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'MMRV',
-              'cvx': '94',
-            },
+            {'vaccineType': 'MMRV', 'cvx': '94'},
           ],
         },
         {
@@ -376,10 +361,7 @@ final AntigenSupportingData varicella = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Rubella vaccine.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'MMRV',
-              'cvx': '94',
-            },
+            {'vaccineType': 'MMRV', 'cvx': '94'},
           ],
         },
         {
@@ -391,10 +373,7 @@ final AntigenSupportingData varicella = AntigenSupportingData.fromJson({
               'recommendations for a definition of "severely '
               'immunocompromised").',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'MMRV',
-              'cvx': '94',
-            },
+            {'vaccineType': 'MMRV', 'cvx': '94'},
           ],
         },
         {
@@ -404,10 +383,7 @@ final AntigenSupportingData varicella = AntigenSupportingData.fromJson({
               'Do not vaccinate with MMRV if the patient has an HIV '
               'infection of any severity.',
           'contraindicatedVaccine': [
-            {
-              'vaccineType': 'MMRV',
-              'cvx': '94',
-            },
+            {'vaccineType': 'MMRV', 'cvx': '94'},
           ],
         },
       ],
@@ -501,10 +477,7 @@ final AntigenSupportingData varicella = AntigenSupportingData.fromJson({
               'latestRecInt': '6 years + 4 weeks',
             },
           ],
-          'allowableInterval': {
-            'fromPrevious': 'Y',
-            'absMinInt': '4 weeks',
-          },
+          'allowableInterval': {'fromPrevious': 'Y', 'absMinInt': '4 weeks'},
           'preferableVaccine': [
             {
               'vaccineType': 'Varicella',

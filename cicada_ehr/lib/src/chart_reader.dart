@@ -198,11 +198,7 @@ class ChartReader {
     }
     return (
       kept,
-      ChartSearchReport(
-        search: label,
-        pages: pages,
-        kept: kept.length,
-      ),
+      ChartSearchReport(search: label, pages: pages, kept: kept.length),
     );
   }
 

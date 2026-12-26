@@ -535,13 +535,9 @@ class AntigenSheetParser {
             latestRecAge: _nullIfNA(row[4]),
             maxAge: _nullIfNA(row[5]),
             effectiveDate:
-                _nullIfNA(
-                  row.length > 6 ? row[6] : '',
-                )?.simplifyDate,
+                _nullIfNA(row.length > 6 ? row[6] : '')?.simplifyDate,
             cessationDate:
-                _nullIfNA(
-                  row.length > 7 ? row[7] : '',
-                )?.simplifyDate,
+                _nullIfNA(row.length > 7 ? row[7] : '')?.simplifyDate,
           );
           // Replace the current dose with an updated copy
           final updatedAges = currentDose.age?.toList() ?? <VaxAge>[];
@@ -579,13 +575,9 @@ class AntigenSheetParser {
             latestRecInt: _nullIfNA(row.length > 8 ? row[8] : ''),
             intervalPriority: _nullIfNA(row.length > 9 ? row[9] : ''),
             effectiveDate:
-                _nullIfNA(
-                  row.length > 10 ? row[10] : '',
-                )?.simplifyDate,
+                _nullIfNA(row.length > 10 ? row[10] : '')?.simplifyDate,
             cessationDate:
-                _nullIfNA(
-                  row.length > 11 ? row[11] : '',
-                )?.simplifyDate,
+                _nullIfNA(row.length > 11 ? row[11] : '')?.simplifyDate,
           );
           if (!newInterval.isEmpty()) {
             final updatedPrefInt =

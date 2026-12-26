@@ -829,11 +829,7 @@ void main() {
         {'name': 'assessmentDate', 'valueDate': '2026-01-15'},
         {
           'name': 'patient',
-          'resource': {
-            'resourceType': 'Patient',
-            'id': '1',
-            'birthDate': dob,
-          },
+          'resource': {'resourceType': 'Patient', 'id': '1', 'birthDate': dob},
         },
       ],
     });
@@ -916,11 +912,7 @@ void main() {
         {'name': 'assessmentDate', 'valueDate': assessment},
         {
           'name': 'patient',
-          'resource': {
-            'resourceType': 'Patient',
-            'id': '1',
-            'birthDate': dob,
-          },
+          'resource': {'resourceType': 'Patient', 'id': '1', 'birthDate': dob},
         },
         {
           'name': 'immunization',
@@ -1016,11 +1008,7 @@ void main() {
         {'name': 'assessmentDate', 'valueDate': '2026-01-15'},
         {
           'name': 'patient',
-          'resource': {
-            'resourceType': 'Patient',
-            'id': '1',
-            'birthDate': dob,
-          },
+          'resource': {'resourceType': 'Patient', 'id': '1', 'birthDate': dob},
         },
         for (final MapEntry<int, String> e
             in <String>[cvx1, cvx2].asMap().entries)
@@ -1101,10 +1089,9 @@ void main() {
           ],
         },
       });
-      return observationsFromConditions(
-        <Condition>[condition],
-        VaxDate(2020, 1, 1),
-      ).map((o) => o.observationCode ?? '').toList();
+      return observationsFromConditions(<Condition>[
+        condition,
+      ], VaxDate(2020, 1, 1)).map((o) => o.observationCode ?? '').toList();
     }
 
     // 16360009 Delta beta thalassemia is a descendant of 40108008 Thalassemia,

@@ -832,9 +832,7 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
       if (earliestDates.isNotEmpty) {
         if (anyPriority) {
           // Branch 1: min of all earliests, floored at latest dose date
-          vgEarliest = earliestDates.reduce(
-            (a, b) => a < b ? a : b,
-          );
+          vgEarliest = earliestDates.reduce((a, b) => a < b ? a : b);
           VaxDate? latestDoseDate;
           for (final antigen in antigens) {
             for (final group in antigen.groups.values) {
@@ -853,9 +851,7 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
           }
         } else {
           // Branch 2: max of all earliests (latest earliest date)
-          vgEarliest = earliestDates.reduce(
-            (a, b) => a > b ? a : b,
-          );
+          vgEarliest = earliestDates.reduce((a, b) => a > b ? a : b);
         }
       }
 
@@ -979,9 +975,7 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
         );
       }
 
-      final multiDetail = _forecastDetail(
-        passBest.values.expand((l) => l),
-      );
+      final multiDetail = _forecastDetail(passBest.values.expand((l) => l));
       (result[groupName] ??= <VaccineGroupForecast>[]).add(
         VaccineGroupForecast(
           vaccineGroupName: groupName,
@@ -1043,9 +1037,7 @@ ForecastResult evaluateForForecast(
   final container = ProviderContainer();
 
   /// Parse out and organize all of the information from input parameters
-  final patient = container.read(
-    patientForAssessmentProvider(parameters),
-  );
+  final patient = container.read(patientForAssessmentProvider(parameters));
 
   container.read(observationsProvider.notifier).setValue(patient.observations);
 

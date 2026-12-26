@@ -74,11 +74,7 @@ void main() {
     test('RXA-20 PA is completed, subpotent, reason partial', () {
       // R4 immunization-subpotent-reason partial (4.0.1 package).
       final r = _convert(
-        _msg([
-          _msh,
-          _pid,
-          ..._order(rxa: '$_rxa|||||||||||PA'),
-        ]),
+        _msg([_msh, _pid, ..._order(rxa: '$_rxa|||||||||||PA')]),
       );
       final imm = _all(r, 'Immunization').single;
       expect(imm['status'], 'completed');
@@ -100,11 +96,7 @@ void main() {
 
     test('RXA-20 CP is not subpotent', () {
       final r = _convert(
-        _msg([
-          _msh,
-          _pid,
-          ..._order(rxa: '$_rxa|||||||||||CP'),
-        ]),
+        _msg([_msh, _pid, ..._order(rxa: '$_rxa|||||||||||CP')]),
       );
       final imm = _all(r, 'Immunization').single;
       expect(imm.containsKey('isSubpotent'), isFalse);
@@ -160,9 +152,10 @@ void main() {
           ..._order(),
         ]),
       );
-      final source = _all(r, 'Provenance').firstWhere(
-        (p) => (p['activity']['coding'][0] as Map)['code'] == null,
-      );
+      final source = _all(
+        r,
+        'Provenance',
+      ).firstWhere((p) => (p['activity']['coding'][0] as Map)['code'] == null);
       expect(source['occurredDateTime'], '2020-01-01T12:30:00Z');
       expect(source.containsKey('recorded'), isFalse);
       expect(source['_recorded'], {
@@ -195,9 +188,10 @@ void main() {
             ..._order(),
           ]),
         );
-        final source = _all(r, 'Provenance').firstWhere(
-          (p) => p.containsKey('_recorded'),
-        );
+        final source = _all(
+          r,
+          'Provenance',
+        ).firstWhere((p) => p.containsKey('_recorded'));
         expect(source['occurredDateTime'], occurred);
         expect(
           source['_recorded']['extension'][0]['valueCode'],
@@ -220,11 +214,7 @@ void main() {
     ]) {
       test('RXA-20 $rxa20 gives $status', () {
         final r = _convert(
-          _msg([
-            _msh,
-            _pid,
-            ..._order(rxa: '$_rxa|||||||||||$rxa20'),
-          ]),
+          _msg([_msh, _pid, ..._order(rxa: '$_rxa|||||||||||$rxa20')]),
         );
         expect(_all(r, 'ServiceRequest').single['status'], status);
       });
@@ -291,9 +281,7 @@ void main() {
 
   group('A9 merging', () {
     test('two identical doses stay two Immunizations', () {
-      final r = _convert(
-        _msg([_msh, _pid, ..._order(), ..._order()]),
-      );
+      final r = _convert(_msg([_msh, _pid, ..._order(), ..._order()]));
       expect(_all(r, 'Immunization'), hasLength(2));
     });
 
@@ -407,19 +395,13 @@ void main() {
       final ids =
           (_all(r, 'ServiceRequest').single['identifier'] as List)
               .cast<Map<dynamic, dynamic>>();
-      final fgn = ids.where(
-        (i) => i['type']['coding'][0]['code'] == 'FGN',
-      );
+      final fgn = ids.where((i) => i['type']['coding'][0]['code'] == 'FGN');
       expect([for (final i in fgn) i['value']], ['SYS']);
     });
 
     test('in 2.5.1 a subcomponent in ORC-4 is malformed', () {
       final r = _convert(
-        _msg([
-          _msh,
-          _pid,
-          ..._order(orc: 'ORC|RE||1^X|7&A^9&B'),
-        ]),
+        _msg([_msh, _pid, ..._order(orc: 'ORC|RE||1^X|7&A^9&B')]),
       );
       expect(
         r.issues.where((i) => i.error).map((i) => '$i'),
@@ -548,11 +530,7 @@ void main() {
 
     test('a typed universal ID is the system', () {
       final r = _convert(
-        _msg([
-          _msh,
-          _pid,
-          ..._order(rxa: rxa('&2.16.840.1.113883.4.6&ISO')),
-        ]),
+        _msg([_msh, _pid, ..._order(rxa: rxa('&2.16.840.1.113883.4.6&ISO'))]),
       );
       final id = nurse(r)['identifier'][0] as Map;
       expect(id['system'], 'urn:oid:2.16.840.1.113883.4.6');
@@ -642,11 +620,7 @@ void main() {
     test('D5 is a five-day bounds duration in UCUM', () {
       // HL7 v2.5.1 2.A.1.76.3: D days.
       final r = _convert(
-        _msg([
-          _msh,
-          _pid,
-          ..._order(orc: 'ORC|RE||1^X||||^^D5'),
-        ]),
+        _msg([_msh, _pid, ..._order(orc: 'ORC|RE||1^X||||^^D5')]),
       );
       final sr = _all(r, 'ServiceRequest').single;
       // R4 drt-1: "There SHALL be a code if there is a value".
@@ -660,11 +634,7 @@ void main() {
 
     test('X3 is not a duration', () {
       final r = _convert(
-        _msg([
-          _msh,
-          _pid,
-          ..._order(orc: 'ORC|RE||1^X||||^^X3'),
-        ]),
+        _msg([_msh, _pid, ..._order(orc: 'ORC|RE||1^X||||^^X3')]),
       );
       final sr = _all(r, 'ServiceRequest').single;
       expect(sr.containsKey('occurrenceTiming'), isFalse);
@@ -676,11 +646,7 @@ void main() {
       // HL7's RXA[Immunization] map: RXA-21 D gives status
       // entered-in-error.
       final r = _convert(
-        _msg([
-          _msh,
-          _pid,
-          ..._order(rxa: '$_rxa|||||||||||CP|D'),
-        ]),
+        _msg([_msh, _pid, ..._order(rxa: '$_rxa|||||||||||CP|D')]),
       );
       expect(_all(r, 'Immunization').single['status'], 'entered-in-error');
     });

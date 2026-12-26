@@ -358,12 +358,12 @@ class _Run {
       }
       final ctx = _Ctx(this, seg, null, null, occurrence: occ);
       _rowV2Type = null;
-      if (!_holds(
-        row.condition,
-        ctx,
-        where,
-        ('message', mapName, row.identifier, row.primaryTarget!),
-      )) {
+      if (!_holds(row.condition, ctx, where, (
+        'message',
+        mapName,
+        row.identifier,
+        row.primaryTarget!,
+      ))) {
         continue;
       }
       final FhirPath target;
@@ -1896,9 +1896,9 @@ class _Run {
     final c = r.condition;
     if (c.antlr == null) return true;
     try {
-      return parseMapCondition(c.antlr!).condition.evaluate(
-        _Ctx(this, _segment, value, null),
-      );
+      return parseMapCondition(
+        c.antlr!,
+      ).condition.evaluate(_Ctx(this, _segment, value, null));
     } on ConditionSyntaxError catch (e) {
       note(where, '$e');
       return false;

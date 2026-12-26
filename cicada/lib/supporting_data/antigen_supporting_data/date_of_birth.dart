@@ -1,11 +1,7 @@
 import 'package:cicada/supporting_data/antigen_supporting_data/exclusion.dart';
 
 class DateOfBirth {
-  DateOfBirth({
-    this.immunityBirthDate,
-    this.birthCountry,
-    this.exclusion,
-  });
+  DateOfBirth({this.immunityBirthDate, this.birthCountry, this.exclusion});
 
   factory DateOfBirth.fromJson(Map<String, dynamic> json) {
     return DateOfBirth(

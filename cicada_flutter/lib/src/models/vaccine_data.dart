@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 /// actually see and recognize.
 @immutable
 class VaccineCardEntry {
-  const VaccineCardEntry({
+  const new({
     required this.id,
     required this.label,
     required this.description,
@@ -53,7 +53,7 @@ enum VaccineCategory {
   adult('Adult'),
   travel('Travel & Other');
 
-  const VaccineCategory(this.displayName);
+  new(this.displayName);
   final String displayName;
 }
 
@@ -66,12 +66,7 @@ const List<VaccineCardEntry> vaccineCardEntries = [
     label: 'HepB',
     description: 'Hepatitis B',
     defaultCvx: '08',
-    searchTerms: [
-      'hepatitis b',
-      'hep b',
-      'engerix',
-      'recombivax',
-    ],
+    searchTerms: ['hepatitis b', 'hep b', 'engerix', 'recombivax'],
   ),
   VaccineCardEntry(
     id: 'rotavirus',

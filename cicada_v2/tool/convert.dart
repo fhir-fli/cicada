@@ -25,9 +25,9 @@ void main(List<String> args) {
   File(args[1]).writeAsStringSync(
     const JsonEncoder.withIndent('  ').convert(result.bundle),
   );
-  File('${args[1]}.issues.txt').writeAsStringSync(
-    result.issues.map((i) => '$i\n').join(),
-  );
+  File(
+    '${args[1]}.issues.txt',
+  ).writeAsStringSync(result.issues.map((i) => '$i\n').join());
   stdout.writeln(
     '${(result.bundle['entry'] as List? ?? const []).length} resources, '
     '${result.issues.length} issues',

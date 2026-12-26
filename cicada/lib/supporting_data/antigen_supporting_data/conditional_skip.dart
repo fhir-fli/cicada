@@ -1,11 +1,7 @@
 import 'package:cicada/cicada.dart';
 
 class ConditionalSkip {
-  ConditionalSkip({
-    this.context,
-    this.setLogic,
-    this.set_,
-  });
+  ConditionalSkip({this.context, this.setLogic, this.set_});
 
   factory ConditionalSkip.fromJson(Map<String, dynamic> json) {
     return ConditionalSkip(

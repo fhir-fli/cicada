@@ -8,7 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ForecastDashboardScreen extends ConsumerWidget {
-  const ForecastDashboardScreen({super.key, this.fromChart = false});
+  const new({super.key, this.fromChart = false});
 
   /// Whether the forecast was read from the EHR chart. The doses are the
   /// chart's, so there is nothing to edit and no screen to go back to.
@@ -254,10 +254,7 @@ class ForecastDashboardScreen extends ConsumerWidget {
           children: [
             CircleAvatar(
               backgroundColor: theme.colorScheme.primary,
-              child: Icon(
-                Icons.person,
-                color: theme.colorScheme.onPrimary,
-              ),
+              child: Icon(Icons.person, color: theme.colorScheme.onPrimary),
             ),
             const SizedBox(width: 12),
             Expanded(

@@ -116,9 +116,7 @@ Future<void> main(List<String> args) async {
       '/// The codes a code element with a required binding may hold, where '
       'the',
     )
-    ..writeln(
-      '/// bound value set lists them or includes whole code systems.',
-    )
+    ..writeln('/// bound value set lists them or includes whole code systems.')
     ..writeln('const Map<String, Set<String>> fhirR4RequiredCodes = {');
   for (final k in requiredCodes.keys.toList()..sort()) {
     b.writeln('  ${_q(k)}: {${requiredCodes[k]!.map(_q).join(', ')}},');

@@ -12,9 +12,7 @@ class VaccineGroupToAntigenMap {
 
   final List<VaccineGroupMap>? vaccineGroupMap;
 
-  VaccineGroupToAntigenMap copyWith({
-    List<VaccineGroupMap>? vaccineGroupMap,
-  }) {
+  VaccineGroupToAntigenMap copyWith({List<VaccineGroupMap>? vaccineGroupMap}) {
     return VaccineGroupToAntigenMap(
       vaccineGroupMap: vaccineGroupMap ?? this.vaccineGroupMap,
     );
@@ -42,10 +40,7 @@ class VaccineGroupMap {
   final String? name;
   final List<String>? antigen;
 
-  VaccineGroupMap copyWith({
-    String? name,
-    List<String>? antigen,
-  }) {
+  VaccineGroupMap copyWith({String? name, List<String>? antigen}) {
     return VaccineGroupMap(
       name: name ?? this.name,
       antigen: antigen ?? this.antigen,

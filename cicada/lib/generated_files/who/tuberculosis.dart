@@ -36,11 +36,7 @@ final AntigenSupportingData whoTuberculosis = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {
-              'vaccineType': 'BCG',
-              'cvx': '19',
-              'beginAge': '0 days',
-            },
+            {'vaccineType': 'BCG', 'cvx': '19', 'beginAge': '0 days'},
           ],
           'recurringDose': 'No',
         },

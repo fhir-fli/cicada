@@ -2,10 +2,7 @@ import 'package:cicada/supporting_data/antigen_supporting_data/vaccine_contraind
 import 'package:cicada/supporting_data/antigen_supporting_data/vaccine_group_contraindications.dart';
 
 class Contraindications {
-  Contraindications({
-    this.vaccineGroup,
-    this.vaccine,
-  });
+  Contraindications({this.vaccineGroup, this.vaccine});
 
   factory Contraindications.fromJson(Map<String, dynamic> json) {
     return Contraindications(

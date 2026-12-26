@@ -19,19 +19,13 @@ final AntigenSupportingData whoCovid19 = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
-          'observationCode': {
-            'text': 'Healthcare worker',
-            'code': '1020',
-          },
+          'observationCode': {'text': 'Healthcare worker', 'code': '1020'},
           'description':
               'Patient is a healthcare worker with occupational exposure '
               'risk',
         },
         {
-          'observationCode': {
-            'text': 'Older adult 60+ years',
-            'code': '1021',
-          },
+          'observationCode': {'text': 'Older adult 60+ years', 'code': '1021'},
           'description': 'Patient is an older adult (60 years or older)',
           'beginAge': '60 years',
         },

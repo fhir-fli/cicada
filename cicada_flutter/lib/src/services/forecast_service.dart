@@ -49,9 +49,7 @@ class ForecastService {
           resource: Immunization(
             id: 'dose-$i'.toFhirString,
             status: ImmunizationStatusCodes.completed,
-            patient: Reference(
-              reference: 'Patient/demo-patient'.toFhirString,
-            ),
+            patient: Reference(reference: 'Patient/demo-patient'.toFhirString),
             vaccineCode: CodeableConcept(
               coding: [
                 Coding(

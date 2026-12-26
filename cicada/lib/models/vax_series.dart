@@ -233,10 +233,7 @@ class VaxSeries {
       _traceDose(dose, 'counted: preferable vaccine');
       return true;
     }
-    final allowedType = dose.isAllowedType(
-      seriesDose.allowableVaccine,
-      dob,
-    );
+    final allowedType = dose.isAllowedType(seriesDose.allowableVaccine, dob);
     _traceDose(
       dose,
       allowedType
@@ -894,10 +891,7 @@ class VaxSeries {
     final seriesDose = series.seriesDose![targetDose];
 
     // Filter ages by effectiveDate/cessationDate
-    final filteredAges = _filterAges(
-      seriesDose.age,
-      assessmentDate,
-    );
+    final filteredAges = _filterAges(seriesDose.age, assessmentDate);
 
     final maximumAgeDate =
         filteredAges.firstOrNull?.maxAge == null
@@ -1274,9 +1268,7 @@ class VaxSeries {
       for (final interval in filteredIntervals) {
         final refDate = _getReferenceDateForForecast(interval);
         if (refDate != null) {
-          final earliest = refDate.changeNullable(
-            interval.earliestRecInt,
-          );
+          final earliest = refDate.changeNullable(interval.earliestRecInt);
           if (earliest != null) earliestRecIntDates.add(earliest);
           final latest = refDate.changeNullable(interval.latestRecInt);
           if (latest != null) latestRecIntDates.add(latest);

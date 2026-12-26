@@ -90,20 +90,17 @@ void main() {
     },
   );
 
-  test(
-    'Complex Example #2: HepB risk 3-dose, 60 years, Diabetes + HIV -> '
-    'High-Risk',
-    () {
-      final r = run(
-        antigen: 'HepB',
-        series: 'HepB risk 3-dose series',
-        age: '60 years',
-        dose: 1,
-        codes: {'014', '186'},
-      );
-      expect(r?.category, 'High-Risk');
-    },
-  );
+  test('Complex Example #2: HepB risk 3-dose, 60 years, Diabetes + HIV -> '
+      'High-Risk', () {
+    final r = run(
+      antigen: 'HepB',
+      series: 'HepB risk 3-dose series',
+      age: '60 years',
+      dose: 1,
+      codes: {'014', '186'},
+    );
+    expect(r?.category, 'High-Risk');
+  });
 
   test(
     'No Rows Determined: a series with no row for the patient has no category',
