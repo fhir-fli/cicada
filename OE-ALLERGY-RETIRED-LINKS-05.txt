@@ -1,0 +1,24 @@
+Open: 20 of 24 (this is 5 of 24).
+
+SNOMED CT once filed each concept below under a group of reactions that decides how an allergy record is read before a vaccine. SNOMED has since retired the link that put it there, so it is no longer a subtype of the group. For each, should it be in the group? I propose IN or OUT. Please confirm, or name each one you would move and why. A concept in no group is read as an unrecognised reaction.
+
+Group "allergic skin reactions". Allergic skin reactions: urticaria, wheal, angioedema, flushing, itching. Alone, the record counts as allergic but not severe; with dyspnea, syncope, collapse, vomiting or abdominal pain, as severe.
+Proposed OUT of "allergic skin reactions", abscesses and empyema (1): every concept whose name contains "abscess", "empyema" or "phlegmon", other than any proposed IN (for example: Abscess at puncture site due to and following peripheral nerve block).
+
+Proposed OUT of "allergic skin reactions", contact, atopic and other eczema and dermatitis (405): every one is an eczema, dermatitis, lichen, prurigo, dry-skin or mastocytosis disorder (for example: Acantholytic vesicular dermatitis; Acral persistent papular mucinosis; Actinic lichen planus; Acute atopic dermatitis of hand; Acute constitutional eczema; Acute contact dermatitis; Acute eczema; Acute eczematoid otitis externa).
+
+Proposed OUT of "allergic skin reactions", contact, atopic and other eczema and dermatitis, one by one (8): Allergic contact blepharoconjunctivitis; Allergic contact sensitization of skin and skin-associated mucous membrane; Allergic sensitization caused by patch test; Angry back syndrome; Complication of patch testing; Harara; Irritant contact blepharoconjunctivitis; Occupational allergic contact sensitization of skin and skin-associated mucous membrane.
+
+Proposed OUT of "allergic skin reactions", ear, hearing and balance (9): Allergic contact dermatitis of external auditory canal; Allergic contact dermatitis of pinna; Chronic eczema of external auditory canal; Contact dermatitis of external ear; Eczema of ear lobe; Eczema of external auditory canal; Irritant contact dermatitis of external ear; Irritation of ear; Neurodermatitis of external ear.
+
+Proposed OUT of "allergic skin reactions", erythema and erythroderma (8): Childhood generalized erythematous atopic dermatitis; Erythema fugax; Erythrodermic atopic dermatitis; Erythrodermic eczema; Lichen planus-lupus erythematosus overlap; Papuloerythroderma of Ofuji; Toxic erythema caused by drug; Toxic urticated erythema caused by drug.
+
+Proposed OUT of "allergic skin reactions", eye, retina and visual pathway, one by one (3): Caspase recruitment domain family member 11-associated atopy with dominant interference of nuclear factor kappa-B signaling syndrome; Maculopapular drug eruption; Maculopapular yaws.
+
+Proposed OUT of "allergic skin reactions", nerve, spinal and brain disorders (1): Idiopathic pure sudomotor failure.
+
+Proposed OUT of "allergic skin reactions", skin infections and infestations (8): every one is an infection or infestation (bacterial, viral, fungal, mycobacterial, parasitic) or its complication (for example: Diaper candidiasis; Infected discoid eczema; Infected eczema; Infective dermatitis associated with human T-cell lymphotropic virus 1 infection; Infective eczematoid dermatitis; Nodular candidiasis of diaper area; Tuberculosis cutis lichenoides; Zosteriform lichen planus).
+
+Proposed OUT of "allergic skin reactions", skin infections and infestations, one by one (5): Adult impetiginized atopic dermatitis; Childhood impetiginized atopic dermatitis; Impetiginized atopic dermatitis; Infantile impetiginized atopic dermatitis; Infectious mononucleosis ampicillin reaction.
+
+Proposed OUT of "allergic skin reactions", other (11): Autosomal recessive hyperimmunoglobulin E syndrome due to zinc finger protein 341 deficiency; Chronic podopompholyx; Drug exanthem; Exercise anaphylaxis; Exercise anaphylaxis induced by food; Frontal fibrosing alopecia; Graham Little Piccardi Lassueur syndrome; Immune complex small vessel vasculitis caused by drug; Postmenopausal frontal fibrosing alopecia; Symmetrical drug-related intertriginous and flexural exanthema; Vulvovaginal gingival syndrome.

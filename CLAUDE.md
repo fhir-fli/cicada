@@ -320,6 +320,15 @@ test cases send CDSi observation codes directly and never reach this path**;
   own codes, not CDSi codes, so `test_case_generator.dart` gives a severe-tier case's
   AllergyIntolerance the reaction the case asserts (anaphylaxis, severity severe); without
   it 23 condition cases fell to "verify".
+- 2026-12-26 (Grey "ok"): the allergy reaction groups (policy `allergy_rules` lists) widen along
+  live SNOMED links only. Retired "is a" links had filed acute myocardial infarction under shock,
+  acute contact dermatitis under the skin reactions and 2,454 concepts into skin alone; now 273.
+  Concepts that keep their group come back by name in the policy's `retired_link_back` (the
+  builder stops if one is not live or has live subtypes not named). The aminoglycoside walk still
+  uses every link (SNOMED moved the salts off "is a"). Census: `tool/allergy_retired_link_census.py`
+  -> `results/allergy_retired_links.tsv`; proposals for every dropped concept:
+  `tool/allergy_retired_link_proposals.py` -> `results/allergy_retired_link_proposals.tsv` and
+  OE-ALLERGY-RETIRED-LINKS-01..24.txt (repo root), applied now, confirmed by OpenEvidence after.
 - 2026-12-26 (Grey "yes"): CDC's coded values list only some products under each "after previous
   dose of" observation (113 Rabies lacked Imovax 175 and RabAvert 176). The builder adds every CVX
   CDC's own cvx-to-antigen map gives the observation's antigen (policy `previous_dose_cvx`;

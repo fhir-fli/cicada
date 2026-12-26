@@ -122,6 +122,35 @@ void main() {
     });
   });
 
+  group('reaction groups follow live SNOMED links only', () {
+    // SNOMED retired the links that once filed acute myocardial infarction
+    // and acute heart failure under a shock concept, and acute contact
+    // dermatitis under a skin-reaction concept. Concepts reached only that
+    // way are out unless the policy's retired_link_back puts them back.
+    AllergyIntolerance neo(String reaction) =>
+        _allergy(_sct, '294468006', reactions: [reaction]);
+    const acuteMi = '57054005';
+    const acuteHeartFailure = '56675007';
+    const acuteContactDermatitis = '111189002';
+
+    test('acute myocardial infarction alone is no severe reaction', () {
+      expect(severeAloneReactions, isNot(contains(acuteMi)));
+      expect(severeAloneReactions, isNot(contains(acuteHeartFailure)));
+      expect(_verdict(neo(acuteMi), '107'), AllergyAssertion.verify);
+    });
+    test('acute contact dermatitis is not an allergic skin reaction', () {
+      expect(skinReactions, isNot(contains(acuteContactDermatitis)));
+    });
+    test('concepts put back by name keep their group', () {
+      expect(
+        severeAloneReactions,
+        containsAll(<String>['5248000', '373674001']),
+      );
+      expect(skinReactions, contains('95394008'));
+      expect(_verdict(neo('5248000'), '107'), AllergyAssertion.met);
+    });
+  });
+
   group('substance codes the map now carries', () {
     test('RxNorm 7299 neomycin, unqualified, is a 107 candidate', () {
       expect(_verdict(_allergy(_rx, '7299'), '107'), AllergyAssertion.verify);
@@ -1072,13 +1101,15 @@ void main() {
         // neo() carries severity severe: an unrecognised code would be met.
         // A child reached only through a retired SNOMED link (Janeway
         // lesion, due to infective endocarditis, which a retired link put
-        // under Arteritis) does not join: it stays not met, as on 92df1580.
+        // under Arteritis) does not join. Since the reaction groups follow
+        // live links only it is in no group at all (it was in the override
+        // group by another retired link), so severity severe makes it met.
         expect(
           _verdict(
             _allergy(_rx, '7299', reactions: ['414550002'], severity: 'severe'),
             '107',
           ),
-          AllergyAssertion.notMet,
+          AllergyAssertion.met,
         );
         for (final c in ['1263517001', '317931000119101', '866047004']) {
           expect(_verdict(neo(c), '107'), AllergyAssertion.verify, reason: c);

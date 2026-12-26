@@ -1,0 +1,27 @@
+Open: 18 of 24 (this is 7 of 24).
+
+SNOMED CT once filed each concept below under a group of reactions that decides how an allergy record is read before a vaccine. SNOMED has since retired the link that put it there, so it is no longer a subtype of the group. For each, should it be in the group? I propose IN or OUT. Please confirm, or name each one you would move and why. A concept in no group is read as an unrecognised reaction.
+
+Group "allergic skin reactions". Allergic skin reactions: urticaria, wheal, angioedema, flushing, itching. Alone, the record counts as allergic but not severe; with dyspnea, syncope, collapse, vomiting or abdominal pain, as severe.
+Group "not an immediate allergy". Reactions that, when they are the only ones on the record, show it is not an immediate allergy: delayed-type (contact dermatitis, eczema, maculopapular or fixed drug eruption), injection-site disorders, immune-complex reactions (Arthus, serum sickness), and drug toxicity (ototoxicity, toxic nephropathy, neuromuscular blockade).
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy", contact, atopic and other eczema and dermatitis (101): Xeroderma; Xeroderma in genetic syndrome; Xeroderma of eyelid [3 by side or stage]; Xeroderma of lower eyelid [3 by side or stage]; Xeroderma of upper eyelid [3 by side or stage]; Xeroderma pigmentosum; Xeroderma pigmentosum, group A; Xeroderma pigmentosum, group B; Xeroderma pigmentosum, group C; Xeroderma pigmentosum, group D; Xeroderma pigmentosum, group E; Xeroderma pigmentosum, group F; Xeroderma pigmentosum, group G; Xeroderma pigmentosum, variant form; Xeroderma, talipes and enamel defect syndrome; Xerosis due to atopic dermatitis.
+
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy", ear, hearing and balance (1): Streptococcal cellulitis of external ear.
+
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy", erythema and erythroderma (25): Acral erythema due to cytotoxic therapy; Congenital lethal erythroderma; Erythema chronica migrans; Erythema elevatum diutinum; Erythema gyratum repens; Erythema multiforme, dermal type; Erythema multiforme, epidermal type; Erythema multiforme, mixed dermal-epidermal type; Erythema palmare hereditarium; Erythematosquamous dermatosis; Erythematous pinta plaque; Erythroderma; Erythroderma caused by drug; Erythroderma in infancy; Erythroderma of unknown etiology; Erythrodermic seborrheic dermatitis; Erythromelanosis follicularis of face AND/OR neck; Necrolytic acral erythema; Necrolytic migratory erythema; Neonatal erythroderma; Palmar erythema; Perineal erythema caused by streptococcal toxin; Pigmented peribuccal erythrosis of Brocq; Solar erythema; Toxic urticated erythema.
+
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy", eye, retina and visual pathway, one by one (1): Macular yaws.
+
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy", gut and liver (1): Liver palms.
+
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy", measles and rubella (35): every concept whose name contains "measles", "rubella", "rubeola", "panencephalitis" or "Van Bogaert", other than any proposed IN (for example: Atypical measles; Congenital pneumonia caused by rubella; Congenital rubella syndrome; Disorder of intestine due to measles; Encephalomyelitis due to rubella; Exanthem caused by Measles morbillivirus).
+
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy", pain and tenderness (1): Desert sore.
+
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy", skin infections and infestations (276): every one is an infection or infestation (bacterial, viral, fungal, mycobacterial, parasitic) or its complication (for example: Acne with gram negative folliculitis; Actinic folliculitis; Acute bacterial paronychia; Acute gonococcal bartholinitis; Acute miliary cutaneous tuberculosis; Acute sycosis barbae; Acute tuberculous ulcer; Arcanobacterium pyogenes infection of skin).
+
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy", skin infections and infestations, one by one (5): Eosinophilic folliculitis due to human immunodeficiency virus infection; Eosinophilic pustular folliculitis; Genitocrural intertrigo; Neonatal eosinophilic pustular folliculitis; Ulcerative pyoderma gangrenosum.
+
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy", ulcers and erosions (1): Inflammation of skin of right lower leg co-occurrent and due to varicose ulcer.
+
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy", other (37): Acne necrotica miliaris; Acute cheiropodopompholyx; Acute necrotizing stomatitis; Acute pyococcal bartholinitis; Anogenital hidradenitis suppurativa; Axillary hidradenitis suppurativa; Balanitis xerotica obliterans; Caruncle of labium; Cellulitis of flank; Cutaneous gonorrhea; Drug-induced ichthyosiform reaction; Exanthematous disorder.

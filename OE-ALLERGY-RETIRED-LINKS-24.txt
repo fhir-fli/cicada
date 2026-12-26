@@ -1,0 +1,6 @@
+Open: 1 of 24 (this is 24 of 24).
+
+SNOMED CT once filed each concept below under a group of reactions that decides how an allergy record is read before a vaccine. SNOMED has since retired the link that put it there, so it is no longer a subtype of the group. For each, should it be in the group? I propose IN or OUT. Please confirm, or name each one you would move and why. A concept in no group is read as an unrecognised reaction.
+
+Group "nailfold escalators". Beside a rheumatoid nailfold vasculitis, any of these makes the record "verify" instead of not met: digital gangrene, skin ulcer, neuropathy, peripheral nerve disease.
+Proposed OUT of "nailfold escalators", other (41): Vincent's tonsillitis; Vulval amebiasis.

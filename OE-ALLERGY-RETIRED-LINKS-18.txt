@@ -1,0 +1,25 @@
+Open: 7 of 24 (this is 18 of 24).
+
+SNOMED CT once filed each concept below under a group of reactions that decides how an allergy record is read before a vaccine. SNOMED has since retired the link that put it there, so it is no longer a subtype of the group. For each, should it be in the group? I propose IN or OUT. Please confirm, or name each one you would move and why. A concept in no group is read as an unrecognised reaction.
+
+Group "non-allergic manifestations". Non-allergic manifestations: nausea, vomiting, diarrhea, abdominal pain, bloating, indigestion, headache, myalgia, joint pain, fatigue, fever, chills, malaise, dizziness, injection-site pain, irritant contact dermatitis, vasovagal syncope, anxiety, hyperventilation, paresthesia. A record whose every reaction is one of these is not an allergy.
+Proposed OUT of "non-allergic manifestations", phobias and other psychiatric (91): Gynephobia; Heightened global phobia; Microphobia; Noise phobia; Nosophobia; Nyctophobia; Obsessional personality disorder; Obsessive compulsive disorder caused by cocaine; Obsessive compulsive disorder caused by psychoactive substance; Obsessive compulsive disorder caused by stimulant; Obsessive compulsive disorder caused by synthetic cathinone; Obsessive compulsive personality disorder; Obsessive-compulsive disorder; Olfactory reference disorder; Phobia; Phobia of choking; Phobic fear of skin cancer; Phonophobia; Photophobia; Pre-examination nerves; Primary tocophobia; Pyrophobia; Ritual hand washing; School phobia; Secondary tocophobia; Stockholm syndrome; Taphophobia; Teratophobia; Theophobia; Tocophobia; Toxicophobia; Unrealistic dental phobia; Xenophobia.
+
+Proposed OUT of "non-allergic manifestations", skin infections and infestations (12): every one is an infection or infestation (bacterial, viral, fungal, mycobacterial, parasitic) or its complication (for example: Acute Malayan filariasis; Chronic Malayan filarial lymphadenitis; Chronic Malayan filariasis; Chronic orofacial pain due to infectious disease; Colitis caused by Balantidium coli; Fulminant amebic colitis; Granulomatous amebic encephalitis; Infection caused by Balantidium coli).
+
+Proposed OUT of "non-allergic manifestations", skin infections and infestations, one by one (8): Congenital anomaly of organ of Corti; Cranial fasciitis; Intradermal nodular fasciitis; Intravascular fasciitis; Malayan elephantiasis; Nodular fasciitis; Ossifying fasciitis; Parosteal nodular fasciitis.
+
+Proposed OUT of "non-allergic manifestations", other (17): Achillodynia; Angiospastic ophthalmoauricular syndrome; Bradyopsia; Cheilodynia; Elongated styloid process syndrome; Frail elderly; Frailty; General health deterioration; Glossodynia; Glossopyrosis; Noise-induced permanent threshold shift; Oculootoradial syndrome; Otodental syndrome; Oval window fistula; Round window fistula; Salivary colic; Split-foot malformation, mesoaxial polydactyly syndrome.
+
+Group "non-allergic manifestations". Non-allergic manifestations: nausea, vomiting, diarrhea, abdominal pain, bloating, indigestion, headache, myalgia, joint pain, fatigue, fever, chills, malaise, dizziness, injection-site pain, irritant contact dermatitis, vasovagal syncope, anxiety, hyperventilation, paresthesia. A record whose every reaction is one of these is not an allergy.
+Group "nailfold escalators". Beside a rheumatoid nailfold vasculitis, any of these makes the record "verify" instead of not met: digital gangrene, skin ulcer, neuropathy, peripheral nerve disease.
+Proposed OUT of "non-allergic manifestations" and "nailfold escalators", nerve, spinal and brain disorders (2): Nasociliary neuralgia; Supraorbital neuralgia.
+
+Proposed OUT of "non-allergic manifestations" and "nailfold escalators", ulcers and erosions (1): Periodic fever and aphthous stomatitis with pharyngitis and cervical lymphadenitis syndrome.
+
+Proposed OUT of "non-allergic manifestations" and "nailfold escalators", other (1): Hutchinson's triad.
+
+Group "severe delayed, verify". Severe delayed reactions a clinician must verify: Stevens-Johnson syndrome, toxic epidermal necrolysis, DRESS, AGEP, and vasculitis.
+Proposed OUT of "severe delayed, verify", contact, atopic and other eczema and dermatitis (4): every one is an eczema, dermatitis, lichen, prurigo, dry-skin or mastocytosis disorder (for example: Superficial AND deep perivascular dermatitis; Superficial perivascular dermatitis; Varicose vein of lower leg co-occurrent with varicose ulcer and eczema; Varicose vein of lower limb co-occurrent with varicose ulcer and eczema).
+
+Proposed OUT of "severe delayed, verify", erythema and erythroderma (8): Acute erythema nodosum; Chronic erythema nodosum; Erythema nodosum; Erythema nodosum due to bacterial infection; Erythema nodosum due to coccidioidomycosis; Erythema nodosum due to sarcoidosis; Erythema nodosum due to systemic fungal infection; Erythema nodosum due to yersiniosis.
