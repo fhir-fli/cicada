@@ -60,7 +60,7 @@ def dart_set(name, doc, codes):
 def main(meta, policy_path, schedule_path, out_path):
     rules = json.load(open(policy_path, encoding='utf-8'))['allergy_rules']
     aui, names = umls_snomed.snomed_atoms(meta)
-    graph = umls_snomed.load_graph(meta, aui, relas=('isa', 'has_active_ingredient'))
+    graph = umls_snomed.load_graph(meta, aui, relas=('isa', 'has_active_ingredient', 'due_to'))
     inv = umls_snomed.inverted(graph)
 
     def subtypes(rows, key):
@@ -77,8 +77,19 @@ def main(meta, policy_path, schedule_path, out_path):
     # Vasculitis (OpenEvidence 2026-12-25, policy _vasculitis_comment): the
     # immune-complex and primary vasculitic subtypes leave the verify tier and
     # are not met, except the keep list, which stays verify.
-    keep = subtypes(rules['severe_delayed_except_keep'], 'severe_delayed_except_keep')
-    vasculitis_not_met = subtypes(rules['severe_delayed_except'], 'severe_delayed_except') - keep
+    def with_due_to(codes):
+        # Organ involvement is a due-to child, not a subtype (policy
+        # _except_due_to_comment): Glomerulonephritis due to Henoch-Schönlein
+        # purpura follows IgA vasculitis.
+        due = {c for c, causes in graph['due_to'].items() if causes & codes}
+        return codes | umls_snomed._descendants(list(due), inv['isa']) if due else codes
+
+    def retired(key):
+        return {code for code, _ in rules[key]}
+
+    keep = with_due_to(subtypes(rules['severe_delayed_except_keep'], 'severe_delayed_except_keep'))
+    vasculitis_not_met = (with_due_to(subtypes(rules['severe_delayed_except'], 'severe_delayed_except'))
+                          - keep) | retired('severe_delayed_except_retired')
     for key, dart in REACTION_SETS.items():
         codes = subtypes(rules[key], key)
         if key == 'other_system':
@@ -91,7 +102,8 @@ def main(meta, policy_path, schedule_path, out_path):
         roots = ', '.join(f'{c} {d}' for c, d in rules[key])
         out.append(dart_set(dart, f'SNOMED CT reactions, with subtypes: {roots}.', codes))
 
-    immune_complex = subtypes(rules['immune_complex'], 'immune_complex') - keep
+    immune_complex = ((with_due_to(subtypes(rules['immune_complex'], 'immune_complex')) - keep)
+                      | retired('severe_delayed_except_retired'))
     arthus = subtypes(rules['arthus'], 'arthus')
     sizes['immune_complex'] = len(immune_complex)
     sizes['arthus'] = len(arthus)
@@ -103,6 +115,18 @@ def main(meta, policy_path, schedule_path, out_path):
     out.append(dart_set('arthusReactions',
                         'SNOMED CT Arthus reactions, with subtypes: on a tetanus or diphtheria '
                         'toxoid record, ACIP\'s precaution (OpenEvidence 2026-12-25).', arthus))
+    nailfold = subtypes(rules['nailfold_vasculitis'], 'nailfold_vasculitis')
+    escalators = subtypes(rules['nailfold_escalators'], 'nailfold_escalators')
+    if not nailfold <= vasculitis_not_met:
+        raise SystemExit('allergy_rules: a nailfold concept is not in the not-met vasculitis')
+    sizes['nailfold escalators'] = len(escalators)
+    out.append(dart_set('nailfoldVasculitisReactions',
+                        'SNOMED CT nailfold rheumatoid vasculitis, with subtypes: not met unless '
+                        'the record also has a nailfoldEscalatorReactions manifestation '
+                        '(OpenEvidence 2026-12-25).', nailfold))
+    out.append(dart_set('nailfoldEscalatorReactions',
+                        'SNOMED CT gangrene, skin ulcer and neuropathy, with subtypes: beside a '
+                        'nailfold vasculitis, verify (OpenEvidence 2026-12-25).', escalators))
 
     schedule = json.load(open(schedule_path, encoding='utf-8'))
     observations = schedule['observations']
@@ -138,6 +162,17 @@ def main(meta, policy_path, schedule_path, out_path):
     out.append(dart_set('toxoidAllergyObservations',
                         'Observations of a tetanus or diphtheria toxoid dose or component, where '
                         'an Arthus reaction is ACIP\'s precaution.', set(rules['toxoid_observations'])))
+    for code in rules['arthus_covered_observations']:
+        if code not in dose_linked:
+            raise SystemExit(f'allergy_rules arthus_covered_observations: {code} is not dose-linked')
+    out.append(dart_set('arthusCoveredObservations',
+                        'Observations whose vaccines ACIP\'s Arthus precaution names (DT, Td, '
+                        'DTaP, Tdap: diphtheria, tetanus, pertussis).',
+                        set(rules['arthus_covered_observations'])))
+    out.append(dart_set('arthusCarrierCvx',
+                        'CVX codes of conjugate vaccines with a tetanus- or diphtheria-toxoid '
+                        'carrier: an Arthus reaction after one is verify (OpenEvidence 2026-12-25).',
+                        set(rules['arthus_carrier_cvx'])))
     out.append(dart_set('rabiesAllergyObservations',
                         'Observations of a previous rabies vaccine dose.', set(rules['rabies_observations'])))
     out.append(dart_set('nonSevereAllergyObservations',

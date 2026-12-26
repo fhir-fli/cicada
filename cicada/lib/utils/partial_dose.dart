@@ -153,6 +153,7 @@ Set<VaxDose> combinePartialDoses(
             'partial doses of CVX ${day.first.$2.cvx} that together reach the '
             'full ${full}mL; counted as one dose.',
         reference: ids.first,
+        observations: const <String>[],
       ));
     } else {
       notes.add((
@@ -161,6 +162,7 @@ Set<VaxDose> combinePartialDoses(
             'Two partial doses same day; review: ${ids.join(', ')} on '
             '${day.first.$2.dateGiven}. Neither is counted.',
         reference: ids.first,
+        observations: const <String>[],
       ));
     }
   }

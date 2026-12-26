@@ -322,6 +322,7 @@ const _noteGroups = <String, Set<String>>{
   // ACIP's Arthus precaution is for DT, Td, DTaP and Tdap; the rabies note
   // concerns further rabies vaccine doses.
   'arthus-precaution': {'DTaP/Tdap/Td'},
+  'arthus-carrier-verify': {'DTaP/Tdap/Td'},
   'rabies-immune-complex': {'Rabies'},
 };
 

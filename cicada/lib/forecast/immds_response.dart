@@ -423,16 +423,15 @@ List<OperationOutcomeIssue> _clinicalNoteIssues(ForecastResult result) => [
               system: '$_cicadaCs/clinical-check'.toFhirUri,
               code: note.code.toFhirCode,
             ),
-            // The dose-linked observations the note concerns, so a reader can
-            // put it with the vaccines sharing that antigen (OpenEvidence
+            // The observations the note concerns, so a reader can put it
+            // with the vaccines sharing that antigen (OpenEvidence
             // 2026-12-25: "warn only for the implicated vaccine and others
             // sharing its antigen").
-            if (note.code == 'immune-complex-after-dose')
-              for (final code in _noteObservations(result, note.reference))
-                Coding(
-                  system: '$_cicadaCs/cdsi-observation-codes'.toFhirUri,
-                  code: code.toFhirCode,
-                ),
+            for (final code in note.observations)
+              Coding(
+                system: '$_cicadaCs/cdsi-observation-codes'.toFhirUri,
+                code: code.toFhirCode,
+              ),
           ],
           text: note.text.toFhirString,
         ),
@@ -441,24 +440,6 @@ List<OperationOutcomeIssue> _clinicalNoteIssues(ForecastResult result) => [
             : <FhirString>[note.reference!.toFhirString],
       ),
 ];
-
-/// The observations whose immune-complex note ([allergyRecordNote]) the
-/// allergy record at [reference] carries, sorted.
-List<String> _noteObservations(ForecastResult result, String? reference) {
-  if (reference == null) return const <String>[];
-  final allergy = result.patient.allergies
-      .where((a) => 'AllergyIntolerance/${a.id}' == reference)
-      .firstOrNull;
-  if (allergy == null) return const <String>[];
-  return [
-    for (final v in allergyObservationVerdicts(allergy))
-      if (v.assertion == AllergyAssertion.notMet &&
-          v.observation.observationCode != null &&
-          allergyRecordNote(allergy, v.observation.observationCode!) ==
-              AllergyNote.immuneComplexAfterDose)
-        v.observation.observationCode!,
-  ]..sort();
-}
 
 /// Whether the assessment date falls in the maternal RSV series' season, CDSi's
 /// seasonal recommendation on the dose counting from observation 170.

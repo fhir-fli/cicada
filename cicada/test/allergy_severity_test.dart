@@ -836,6 +836,182 @@ void main() {
         );
       });
 
+      test('Pediarix: the Arthus precaution for DTaP, the general note for '
+          'polio and hepatitis B (review 2026-12-25)', () {
+        final n = notes(_allergy(cvx, '110', reactions: [arthus], id: 'ped'));
+        expect(n.map(code), ['arthus-precaution', 'immune-complex-after-dose']);
+        List<String?> obs(OperationOutcomeIssue i) => [
+          for (final c in i.details!.coding!.skip(1)) c.code!.valueString,
+        ];
+        expect(obs(n[0]), ['086', '087', '088']);
+        expect(obs(n[1]), ['081', '097']);
+        expect(
+          n[1].details!.text!.valueString,
+          contains('after a previous dose of Hepatitis B, Polio'),
+        );
+      });
+
+      test('a record with no id still lists its observations', () {
+        final rec = AllergyIntolerance.fromJson(
+          _allergy(cvx, '03', reactions: [serumSickness]).toJson()
+            ..remove('id'),
+        );
+        final n = notes(rec);
+        expect(n.single.expression, isNull);
+        expect(
+          [
+            for (final c in n.single.details!.coding!.skip(1))
+              c.code!.valueString,
+          ],
+          ['091', '092', '093'],
+        );
+      });
+
+      test(
+        'an observation another record meets is left out of text and codes',
+        () {
+          final n = notes(
+            _allergy(cvx, '94', reactions: [serumSickness], id: 'mmrv'),
+            doses: [
+              {
+                'name': 'allergy',
+                'resource': _allergy(
+                  cvx,
+                  '21',
+                  reactions: [_anaphylaxis],
+                  id: 'var',
+                ).toJson(),
+              },
+            ],
+          );
+          final general = n.singleWhere(
+            (i) => code(i) == 'immune-complex-after-dose',
+          );
+          expect(
+            [
+              for (final c in general.details!.coding!.skip(1))
+                c.code!.valueString,
+            ],
+            ['091', '092', '093'],
+          );
+          expect(
+            general.details!.text!.valueString,
+            isNot(contains('Varicella')),
+          );
+        },
+      );
+
+      test(
+        'organ involvement of IgA vasculitis follows it: not met, noted',
+        () {
+          for (final organ in ['236504007', '85381000119105', '880012008']) {
+            expect(
+              _verdict(neo(organ), '107'),
+              AllergyAssertion.notMet,
+              reason: organ,
+            );
+            final mmr = _allergy(
+              cvx,
+              '03',
+              reactions: [organ],
+              severity: 'severe',
+            );
+            expect(
+              _verdict(mmr, '091'),
+              AllergyAssertion.notMet,
+              reason: organ,
+            );
+            expect(
+              allergyRecordNote(mmr, '091'),
+              AllergyNote.immuneComplexAfterDose,
+              reason: organ,
+            );
+          }
+        },
+      );
+
+      test('the immune-complex parent concept and retired giant cell arteritis '
+          'are not met', () {
+        for (final c in ['83699005', '87511001', '155442004']) {
+          expect(_verdict(neo(c), '107'), AllergyAssertion.notMet, reason: c);
+        }
+        final mmr = _allergy(cvx, '03', reactions: ['83699005']);
+        expect(
+          allergyRecordNote(mmr, '091'),
+          AllergyNote.immuneComplexAfterDose,
+        );
+      });
+
+      test(
+        'nailfold vasculitis with gangrene, ulcer or neuropathy is verify',
+        () {
+          for (final extra in ['195304004', '46742003', '386033004']) {
+            final a = _allergy(
+              _rx,
+              '7299',
+              reactions: ['1149218009', extra],
+              severity: 'severe',
+            );
+            expect(_verdict(a, '107'), AllergyAssertion.verify, reason: extra);
+          }
+        },
+      );
+
+      test('Arthus after Hib PRP-T: the carrier verify note and the general '
+          'note for Hib', () {
+        final n = notes(
+          _allergy(cvx, '48', reactions: [arthus], id: 'hib'),
+          doses: [dose('i1', '09', '2021-06-10')],
+        );
+        expect(n.map(code), [
+          'arthus-carrier-verify',
+          'immune-complex-after-dose',
+        ]);
+        expect(
+          n[0].details!.text!.valueString,
+          contains('would defer them until 2031-06-10'),
+        );
+        expect(n[1].details!.text!.valueString, contains('dose of Hib'));
+      });
+
+      test('a dated deferral says to suppress reminders', () {
+        final n = notes(
+          _allergy(cvx, '09', reactions: [arthus]),
+          doses: [dose('i1', '09', '2021-06-10')],
+        );
+        expect(
+          n.single.details!.text!.valueString,
+          contains('suppress reminders until then'),
+        );
+      });
+
+      test(
+        'a tetanus dose reported from memory still starts the Arthus clock',
+        () {
+          final recalled = dose('i2', '09', '2023-02-01');
+          (recalled['resource'] as Map<String, dynamic>)['reportOrigin'] = {
+            'coding': [
+              {
+                'system':
+                    'http://terminology.hl7.org/CodeSystem/immunization-origin',
+                'code': 'recall',
+              },
+            ],
+          };
+          final n = notes(
+            _allergy(cvx, '09', reactions: [arthus]),
+            doses: [dose('i1', '09', '2019-06-10'), recalled],
+          );
+          final arthusNote = n.singleWhere(
+            (i) => code(i) == 'arthus-precaution',
+          );
+          expect(
+            arthusNote.details!.text!.valueString,
+            contains('until 2033-02-01'),
+          );
+        },
+      );
+
       test('a component-only immune-complex reaction gets no note', () {
         expect(notes(neo(igaVasculitis)), isEmpty);
       });

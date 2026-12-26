@@ -1237,6 +1237,74 @@ void main() {
         isEmpty,
       );
     });
+
+    // Review 2026-12-25: Arthus on Pediarix (CVX 110) left polio and
+    // hepatitis B with no note, and a record with no id sent its note to ERR.
+    List<String> segsFor(List<Map<String, dynamic>> records) => _segs(
+      buildRspZ42(
+        qbp,
+        pid: 'PID|1||1^^^A^MR||Doe^Jane||20241001|F',
+        history: const [],
+        response: forecastFromParameters(
+          Parameters.fromJson({
+            'resourceType': 'Parameters',
+            'parameter': [
+              {'name': 'assessmentDate', 'valueDate': '2026-10-15'},
+              {
+                'name': 'patient',
+                'resource': {
+                  'resourceType': 'Patient',
+                  'id': 'p1',
+                  'birthDate': '2024-10-01',
+                },
+              },
+              ...records,
+            ],
+          }),
+        ),
+        assessmentDate: DateTime(2026, 10, 15),
+        sender: _sender,
+        now: _now,
+        controlId: 'c',
+      ),
+    );
+    List<String> notesIn(List<String> segs, String groupCvx) {
+      final obx2 = segs.where((l) => l.startsWith('OBX|')).toList();
+      final sub = _f(
+        obx2.firstWhere(
+          (l) =>
+              _f(l, 3).startsWith('30956-7') &&
+              _f(l, 5).startsWith('$groupCvx^'),
+        ),
+        4,
+      );
+      return obx2
+          .where((l) => _f(l, 4) == sub && _f(l, 3).startsWith('30982-3'))
+          .map((l) => _f(l, 5).split('^').first)
+          .toList();
+    }
+
+    test('Pediarix Arthus: polio and hepatitis B carry the general note', () {
+      final segs = segsFor([reaction('ped', '110', '402413008')]);
+      // DTaP carries both: CDSi lists the polio and hepatitis B observations
+      // as vaccine-level contraindications of combinations such as Pediarix.
+      expect(notesIn(segs, '107'), [
+        'arthus-precaution',
+        'immune-complex-after-dose',
+      ]);
+      expect(notesIn(segs, '89'), ['immune-complex-after-dose']);
+      expect(notesIn(segs, '45'), ['immune-complex-after-dose']);
+    });
+    test('a record with no id: the note goes to MMR, not ERR', () {
+      final rec = reaction('x', '03', '403608009');
+      (rec['resource'] as Map<String, dynamic>).remove('id');
+      final segs = segsFor([rec]);
+      expect(notesIn(segs, '03'), ['immune-complex-after-dose']);
+      expect(
+        segs.where((l) => l.startsWith('ERR|') && l.contains('Immune-complex')),
+        isEmpty,
+      );
+    });
   });
 
   group('text', () {

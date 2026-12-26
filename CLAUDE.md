@@ -305,7 +305,13 @@ test cases send CDSi observation codes directly and never reach this path**;
   `_keep`). An immune-complex reaction on a previous-dose or toxoid record is not met but noted
   (`allergyRecordNote`; clinical-check arthus-precaution with a defer-until date 10 years after the
   last tetanus dose, rabies-immune-complex, immune-complex-after-dose); a component-only one
-  (neomycin) gets nothing. No UNII: no US Core
+  (neomycin) gets nothing. Review fixes the same day: organ involvement (SNOMED due-to children,
+  Henoch-Schönlein nephritis, myocarditis due to Kawasaki) follows its vasculitis; 83699005 and
+  both retired giant cell arteritis codes are not met; nailfold plus gangrene, skin ulcer or
+  neuropathy is verify; the Arthus note covers only DTaP-group observations, so Pediarix's polio
+  and hepatitis B get the general note; a toxoid-carrier conjugate (policy `arthus_carrier_cvx`,
+  not CRM197) gets arthus-carrier-verify; recalled tetanus doses count for the clock; each note
+  carries its observations (`ClinicalNote.observations`). No UNII: no US Core
   binding of AllergyIntolerance.code includes it. A direct CDSi observation code is met as
   stated, and WHO mode's own observation numbers are untouched. CDC's test cases send CDC's
   own codes, not CDSi codes, so `test_case_generator.dart` gives a severe-tier case's

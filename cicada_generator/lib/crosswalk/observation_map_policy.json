@@ -666,7 +666,14 @@
       ["75053002", "Acute febrile mucocutaneous lymph node syndrome (Kawasaki disease)"],
       ["414341000", "Giant cell arteritis"],
       ["400130008", "Temporal arteritis"],
-      ["359789008", "Takayasu's disease"]
+      ["359789008", "Takayasu's disease"],
+      ["236504007", "Henoch-Schönlein nephritis (no due-to link to IgA vasculitis in UMLS 2025AB)"],
+      ["83699005", "Hypersensitivity reaction mediated by immune complex"]
+    ],
+    "_except_due_to_comment": "Review 2026-12-25: organ involvement of a not-met vasculitis (Glomerulonephritis due to Henoch-Schönlein purpura, Myocarditis due to Kawasaki disease, ...) is a SNOMED due-to child, not a subtype, and fell to met under severity severe. Concepts due to a severe_delayed_except, immune_complex or keep concept follow that concept (OpenEvidence 2026-12-25: warn on all, 'coded records rarely state organ involvement'). severe_delayed_except_retired: retired SNOMED codes for a not-met concept that old records may still carry (both retired Giant cell arteritis codes; MRCONSO).",
+    "severe_delayed_except_retired": [
+      ["87511001", "Giant cell arteritis (retired)"],
+      ["155442004", "Giant cell arteritis (retired)"]
     ],
     "severe_delayed_except_keep": [
       ["722191003", "Antineutrophil cytoplasmic antibody positive vasculitis"],
@@ -697,13 +704,30 @@
       ["75053002", "Acute febrile mucocutaneous lymph node syndrome (Kawasaki disease)"],
       ["414341000", "Giant cell arteritis"],
       ["400130008", "Temporal arteritis"],
-      ["359789008", "Takayasu's disease"]
+      ["359789008", "Takayasu's disease"],
+      ["236504007", "Henoch-Schönlein nephritis"],
+      ["83699005", "Hypersensitivity reaction mediated by immune complex"]
     ],
     "arthus": [
       ["402413008", "Arthus type urticaria"],
       ["29548007", "Arthus reaction"]
     ],
     "toxoid_observations": ["087", "088", "117", "118"],
+    "_arthus_covered_comment": "ACIP's Arthus precaution names DT, Td, DTaP and Tdap (General Best Practices Table 4-1), whose antigens are diphtheria, tetanus and pertussis: on those observations the precaution note replaces the general one. A combination vaccine's other antigens (polio, hepatitis B, Hib) get the general note (OpenEvidence 2026-12-25: 'warn only for the implicated vaccine and others sharing its antigen'; review 2026-12-25 found Pediarix lost them).",
+    "arthus_covered_observations": ["086", "087", "088", "117", "118"],
+    "_arthus_carrier_comment": "OpenEvidence 2026-12-25: a conjugate vaccine whose carrier protein is tetanus or diphtheria toxoid, as the Arthus trigger: 'the table does not say whether these count. Verify is a reasonable policy choice.' CVX products with a tetanus- or diphtheria-toxoid carrier, from their CVX names and labels: Hib PRP-D (46) and PRP-T (48), MenACWY-D (114), Hib-MenCY-TT (148), PCV10 (177, protein D, TT and DT carriers), typhoid conjugate (190, TT), MenACWY-TT (203) and MenACWY-TT with MenB (316). CRM197 carriers (PCV13, PCV15, PCV20, PCV21, MenACWY-CRM) are a non-toxic mutant of diphtheria toxin, not a toxoid, and are not listed; unspecified formulations are not either.",
+    "arthus_carrier_cvx": ["46", "48", "114", "148", "177", "190", "203", "316"],
+    "_nailfold_comment": "OpenEvidence 2026-12-25: the two nailfold rheumatoid concepts are not met, but 'Digital gangrene, ulcers or neuropathy in the same record should move them to verify.' Escalators with subtypes: Gangrenous disorder, Skin ulcer, Neuropathy, Peripheral nerve disease.",
+    "nailfold_vasculitis": [
+      ["1149218009", "Rheumatoid arthritis with isolated nailfold vasculitis"],
+      ["402433007", "Rheumatoid arthritis with nailfold and finger-pulp infarcts"]
+    ],
+    "nailfold_escalators": [
+      ["372070002", "Gangrenous disorder"],
+      ["46742003", "Skin ulcer"],
+      ["386033004", "Neuropathy"],
+      ["302226006", "Peripheral nerve disease"]
+    ],
     "rabies_observations": ["113"],
     "egg_non_allergic": [
       ["116289008", "Abdominal bloating"],
