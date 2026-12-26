@@ -11,7 +11,7 @@ dependencies:
   # The forecaster itself: the RSP Z42 reply is written from its FHIR response.
   cicada:
     path: ../cicada
-  fhir_r4: ^0.17.0
+  fhir_r4: ^0.18.0
   hl7v2_parser: ^0.1.1
   meta: ^1.19.0
 

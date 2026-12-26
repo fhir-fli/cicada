@@ -192,7 +192,7 @@ Future<void> _generateTestCases(TestCaseConfig config) async {
         // It never goes in vaccineCode: no example, profile or mapping in
         // 31 sources puts it there.
         final imm = Immunization(
-          id: '${patient.id}_dose$idx'.toFhirString,
+          id: '${patient.id}_dose$idx'.toFhirId,
           patient: patient.thisReference,
           status: ImmunizationStatusCodes.completed,
           vaccineCode: CodeableConcept(
@@ -281,7 +281,7 @@ Future<void> _generateTestCases(TestCaseConfig config) async {
     // Build Parameters bundle
     parametersList.add(
       Parameters(
-        id: 'parameters-${patient.id}'.toFhirString,
+        id: 'parameters-${patient.id}'.toFhirId,
         parameter: [
           // ImmDS $immds-forecast inputs: assessmentDate (date), patient,
           // immunization. ImmDS has no input for clinical history; those
@@ -439,7 +439,7 @@ Resource _buildHistoryResource(
   if (entry == null) {
     throw StateError('CDSi observation $obsCode is not in the resource map');
   }
-  final id = '${patient.id}_obs${index + 1}'.toFhirString;
+  final id = '${patient.id}_obs${index + 1}'.toFhirId;
   final code = _concept(entry['code'] as List<dynamic>);
   final when = date == null ? null : FhirDateTime.fromString(date);
   switch (entry['resource'] as String) {
@@ -713,7 +713,7 @@ Patient _buildPatient(Map<String, dynamic> row) {
     // could not be looked up there. It went untriaged for the whole audit
     // because the id did not survive a copy-paste. The id is CDC's, the
     // whitespace is not.
-    id: row['CDC_Test_ID'].toString().trim().toFhirString,
+    id: row['CDC_Test_ID'].toString().trim().toFhirId,
     // No name: the workbook's Test_Case_Name is a description of the case,
     // not a person's name. Gender is AdministrativeGender: the workbooks
     // carry only F and M.

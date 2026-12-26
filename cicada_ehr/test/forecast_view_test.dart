@@ -13,12 +13,12 @@ import 'package:test/test.dart';
 /// series is complete and all three doses are valid.
 Parameters _chart() {
   final patient = Patient(
-    id: 'p1'.toFhirString,
+    id: 'p1'.toFhirId,
     gender: AdministrativeGender.female,
     birthDate: FhirDate.fromString('2025-01-15'),
   );
   Immunization dose(String id, String date) => Immunization(
-    id: id.toFhirString,
+    id: id.toFhirId,
     status: ImmunizationStatusCodes.completed,
     vaccineCode: CodeableConcept(
       coding: [
@@ -56,7 +56,7 @@ Parameters _chart() {
 /// pregnancy observation), assessed 2026-11-19.
 (Parameters, Patient) _pregnant() {
   final patient = Patient(
-    id: 'p2'.toFhirString,
+    id: 'p2'.toFhirId,
     gender: AdministrativeGender.female,
     birthDate: FhirDate.fromString('1983-05-01'),
   );
@@ -71,7 +71,7 @@ Parameters _chart() {
         ParametersParameter(
           name: 'condition'.toFhirString,
           resource: Condition(
-            id: 'c1'.toFhirString,
+            id: 'c1'.toFhirId,
             subject: Reference(reference: 'Patient/p2'.toFhirString),
             clinicalStatus: CodeableConcept(
               coding: [

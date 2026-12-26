@@ -654,7 +654,7 @@ List<ImmunizationEvaluation> _buildEvaluations(ForecastResult result) {
             // antigens produces several evaluations, and they shared this id.
             id:
                 'eval-${dose.doseId}-${_idToken(antigen.targetDisease)}'
-                    .toFhirString,
+                    .toFhirId,
             meta: FhirMeta(
               profile: <FhirCanonical>[
                 'http://hl7.org/fhir/us/immds/StructureDefinition/immds-immunizationevaluation'
@@ -799,14 +799,14 @@ FhirExtension? _recommendationCategoryExt(VaxSeries s, VaxPatient patient) {
   return FhirExtension(
     url:
         'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/vaccine-recommendation-category-ext'
-            .toFhirString,
+            .toFhirUri,
     extension_: [
       FhirExtension(
-        url: 'series'.toFhirString,
+        url: 'series'.toFhirUri,
         valueString: seriesName.toFhirString,
       ),
       FhirExtension(
-        url: 'category'.toFhirString,
+        url: 'category'.toFhirUri,
         valueCodeableConcept: CodeableConcept(
           coding: [
             Coding(
@@ -820,7 +820,7 @@ FhirExtension? _recommendationCategoryExt(VaxSeries s, VaxPatient patient) {
         ),
       ),
       for (final url in r.material)
-        FhirExtension(url: 'material'.toFhirString, valueUrl: url.toFhirUrl),
+        FhirExtension(url: 'material'.toFhirUri, valueUrl: url.toFhirUrl),
     ],
   );
 }
@@ -1120,7 +1120,7 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
                 FhirExtension(
                   url:
                       'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/series-group-ext'
-                          .toFhirString,
+                          .toFhirUri,
                   valueString: vgf.seriesGroupName!.toFhirString,
                 ),
               // Which antigens in this group actually need the dose. A
@@ -1131,7 +1131,7 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
                 FhirExtension(
                   url:
                       'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/antigen-needing-dose-ext'
-                          .toFhirString,
+                          .toFhirUri,
                   valueString: antigenName.toFhirString,
                 ),
               for (final VaxSeries s in vgf.contributingSeries)
@@ -1147,7 +1147,7 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
               FhirExtension(
                 url:
                     'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/series-type-ext'
-                        .toFhirString,
+                        .toFhirUri,
                 valueCodeableConcept: CodeableConcept(
                   coding: [
                     Coding(
@@ -1265,7 +1265,7 @@ FhirExtension? _dateExt(String url, VaxDate? date) =>
     date == null || _isSentinel(date)
         ? null
         : FhirExtension(
-          url: url.toFhirString,
+          url: url.toFhirUri,
           valueDateTime: date.toFhirDateTime(),
         );
 
@@ -1282,7 +1282,7 @@ FhirExtension _targetDoseStatusExt(TargetDoseStatus status) {
     TargetDoseStatus.notSatisfied => 'not-satisfied',
   };
   return FhirExtension(
-    url: '$_cicadaSd/target-dose-status-ext'.toFhirString,
+    url: '$_cicadaSd/target-dose-status-ext'.toFhirUri,
     valueCodeableConcept: CodeableConcept(
       coding: <Coding>[
         Coding(
@@ -1303,9 +1303,9 @@ FhirExtension _targetDoseStatusExt(TargetDoseStatus status) {
 /// Returns null when the evaluation recorded nothing beyond the status.
 FhirExtension? _evaluationDetailExt(VaxDose dose) {
   FhirExtension boolExt(String url, bool value) =>
-      FhirExtension(url: url.toFhirString, valueBoolean: value.toFhirBoolean);
+      FhirExtension(url: url.toFhirUri, valueBoolean: value.toFhirBoolean);
   FhirExtension codeExt(String url, String value) =>
-      FhirExtension(url: url.toFhirString, valueString: value.toFhirString);
+      FhirExtension(url: url.toFhirUri, valueString: value.toFhirString);
 
   final parts = <FhirExtension>[
     if (dose.inadvertent) boolExt('inadvertent', true),
@@ -1341,7 +1341,7 @@ FhirExtension? _evaluationDetailExt(VaxDose dose) {
   return parts.isEmpty
       ? null
       : FhirExtension(
-        url: '$_cicadaSd/evaluation-detail-ext'.toFhirString,
+        url: '$_cicadaSd/evaluation-detail-ext'.toFhirUri,
         extension_: parts,
       );
 }
@@ -1357,27 +1357,27 @@ FhirExtension _seriesDetailExt(VaxSeries series) {
   final parts = <FhirExtension?>[
     if (series.series.seriesName != null)
       FhirExtension(
-        url: 'seriesName'.toFhirString,
+        url: 'seriesName'.toFhirUri,
         valueString: series.series.seriesName!.toFhirString,
       ),
     if (series.series.selectSeries?.seriesGroupName != null)
       FhirExtension(
-        url: 'seriesGroupName'.toFhirString,
+        url: 'seriesGroupName'.toFhirUri,
         valueString: series.series.selectSeries!.seriesGroupName!.toFhirString,
       ),
     FhirExtension(
-      url: 'seriesType'.toFhirString,
+      url: 'seriesType'.toFhirUri,
       valueString:
           (series.series.seriesType == SeriesType.risk ? 'risk' : 'standard')
               .toFhirString,
     ),
     FhirExtension(
-      url: 'status'.toFhirString,
+      url: 'status'.toFhirUri,
       valueCodeableConcept: _mapForecastStatus(series.seriesStatus),
     ),
     if (series.targetDose > 0)
       FhirExtension(
-        url: 'targetDoseNumber'.toFhirString,
+        url: 'targetDoseNumber'.toFhirUri,
         valuePositiveInt: series.targetDose.toFhirPositiveInt,
       ),
     _dateExt('earliestDate', series.candidateEarliestDate),
@@ -1403,7 +1403,7 @@ FhirExtension _seriesDetailExt(VaxSeries series) {
   ];
 
   return FhirExtension(
-    url: '$_cicadaSd/series-detail-ext'.toFhirString,
+    url: '$_cicadaSd/series-detail-ext'.toFhirUri,
     extension_: parts.whereType<FhirExtension>().toList(),
   );
 }
@@ -1415,14 +1415,14 @@ FhirExtension _seriesDetailExt(VaxSeries series) {
 /// `dataSourceType`. Parameters is not a DomainResource and carries no
 /// extension, so the stamp goes on each evaluation and on the recommendation.
 FhirExtension _versionExt() => FhirExtension(
-  url: '$_cicadaSd/engine-version-ext'.toFhirString,
+  url: '$_cicadaSd/engine-version-ext'.toFhirUri,
   extension_: <FhirExtension>[
     FhirExtension(
-      url: 'engine'.toFhirString,
+      url: 'engine'.toFhirUri,
       valueString: 'cicada/$cicadaEngineVersion'.toFhirString,
     ),
     FhirExtension(
-      url: 'supportingData'.toFhirString,
+      url: 'supportingData'.toFhirUri,
       valueString: 'CDSi $cdsiSupportingDataVersion'.toFhirString,
     ),
   ],
@@ -1443,7 +1443,7 @@ FhirExtension? _dosesRemainingExt(VaccineGroupForecast vgf) {
   final recurring = doses.last.recurringDose?.toString() == 'Yes';
   if (recurring) {
     return FhirExtension(
-      url: '$_cicadaSd/doses-remaining-ext'.toFhirString,
+      url: '$_cicadaSd/doses-remaining-ext'.toFhirUri,
       valueString: 'Recurring'.toFhirString,
     );
   }
@@ -1452,7 +1452,7 @@ FhirExtension? _dosesRemainingExt(VaccineGroupForecast vgf) {
   final remaining = doses.length - next + 1;
   if (remaining < 0) return null;
   return FhirExtension(
-    url: '$_cicadaSd/doses-remaining-ext'.toFhirString,
+    url: '$_cicadaSd/doses-remaining-ext'.toFhirUri,
     valueString: remaining.toString().toFhirString,
   );
 }

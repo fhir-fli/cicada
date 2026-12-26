@@ -58,7 +58,7 @@ void main(List<String> args) {
           as ImmunizationRecommendation;
 
   final out = rec.copyWith(
-    id: exampleId.toFhirString,
+    id: exampleId.toFhirId,
     meta: FhirMeta(profile: [profile.toFhirCanonical]),
     patient: Reference(reference: 'Patient/2016-UC-0032'.toFhirString),
   );
@@ -144,7 +144,7 @@ void main(List<String> args) {
     if (p.name.valueString != 'evaluation') continue;
     final e = p.resource! as ImmunizationEvaluation;
     n++;
-    final j = e.copyWith(id: '2016-UC-0032-$n'.toFhirString).toJson();
+    final j = e.copyWith(id: '2016-UC-0032-$n'.toFhirId).toJson();
     // Point at the renamed Immunization example (underscore to hyphen).
     final ev = j['immunizationEvent'] as Map<String, dynamic>?;
     if (ev != null && ev['reference'] is String) {
