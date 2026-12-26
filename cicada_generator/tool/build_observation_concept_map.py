@@ -13,6 +13,9 @@ row graded (R4 equivalence, read target to source; 'equivalent' and 'wider'
 assert the observation, 'narrower' and 'relatedto' do not). Rows come from:
   * CDC's Coded Observations data (SNOMED, CVX, PHIN VS), graded 'equivalent'
     unless crosswalk/observation_map_policy.json says otherwise;
+  * every product CDC's own cvx-to-antigen map gives the antigen of a 'Severe
+    allergic reaction after previous dose of X' observation that CDC's coded
+    values leave out (policy previous_dose_cvx; Imovax and RabAvert under 113);
   * the current concept replacing each CDC SNOMED code SNOMED has retired
     (snomed_history.py), graded as the code it replaces; the build stops on a
     retired code nobody has decided. SNOMED subtypes are not rows here: the
@@ -105,6 +108,69 @@ def cdc_observations(schedule_path):
                  for cv in (obs.get('codedValues') or {}).get('codedValue', [])
                  if cv.get('codeSystem') in ('SNOMED', 'CVX', 'CDCPHINVS') and cv.get('code')]
         out[obs['observationCode']] = (' '.join((obs.get('observationTitle') or '').split()), coded)
+    return out
+
+
+def previous_dose_cvx(schedule_path, policy, grades, observations, cvx_names):
+    """[(observation, 'CVX', code, reason)] for the products CDC's Coded Observations
+    leave out of each 'after previous dose of' observation (policy previous_dose_cvx).
+
+    Stops if an observation with CDC CVX rows and 'previous dose' in its title is in
+    neither table; if a table names an observation that is not a previous-dose one, or
+    an antigen-table observation without CDC CVX rows; if a CDC-listed CVX that asserts
+    lacks the observation's antigen; or if a display text or excluded code matches
+    nothing."""
+    data = json.load(open(schedule_path, encoding='utf-8'))
+    antigens = {m['cvx']: {a['antigen'] for a in m.get('association', [])}
+                for m in data['cvxToAntigenMap']['cvxMap']}
+    section = policy['previous_dose_cvx']
+    by_antigen, products = section['antigen'], section['products']
+    both = set(by_antigen) & set(products)
+    if both:
+        raise SystemExit(f'previous_dose_cvx: {sorted(both)} in both antigen and products')
+    previous = {obs for obs, (title, _) in observations.items() if 'previous dose' in title.lower()}
+    with_cvx = {obs for obs in previous if any(s == 'CVX' for s, _, _ in observations[obs][1])}
+    named = set(by_antigen) | set(products)
+    problems = sorted(with_cvx - named), sorted(named - previous), sorted(set(by_antigen) - with_cvx)
+    if any(problems):
+        raise SystemExit(f'previous_dose_cvx: unlisted {problems[0]}, not previous-dose '
+                         f'observations {problems[1]}, antigen entries without CDC CVX {problems[2]}')
+
+    def with_antigen(antigen, text=None):
+        found = {c for c, a in antigens.items() if antigen in a and (text is None or text in cvx_names[c])}
+        if not found:
+            raise SystemExit(f'previous_dose_cvx: no {antigen} CVX' + (f' whose display holds "{text}"' if text else ''))
+        return found
+
+    out = []
+    for obs in sorted(named):
+        listed = {c for s, c, _ in observations[obs][1] if s == 'CVX'}
+        rule = by_antigen.get(obs) or products[obs]
+        if isinstance(rule, str):
+            rule = {'antigen': rule}
+        antigen = rule['antigen']
+        for c in sorted(listed):
+            grade = grades.get(f'CVX|{c}|{obs}') or grades.get(f'CVX|{c}|*')
+            if (not grade or grade[0] in ('equivalent', 'wider')) and antigen not in antigens.get(c, set()):
+                raise SystemExit(f'previous_dose_cvx {obs}: CDC lists CVX {c}, which the '
+                                 f'cvx-to-antigen map does not give {antigen}')
+        if 'none' in rule:
+            continue
+        if 'display_contains' in rule:
+            text = rule['display_contains']
+            why = f'a {antigen} product whose CVX display holds "{text}"'
+            wanted = with_antigen(antigen, text)
+        else:
+            why = f'carries {antigen}, the antigen of the observation'
+            wanted = with_antigen(antigen)
+            for text in rule.get('exclude_display', []):
+                wanted -= with_antigen(antigen, text)
+            for c in rule.get('exclude_cvx', {}):
+                if c not in wanted:
+                    raise SystemExit(f'previous_dose_cvx {obs}: exclude_cvx {c} is not a {antigen} CVX')
+                wanted.discard(c)
+        for c in sorted(wanted - listed, key=lambda x: (len(x), x)):
+            out.append((obs, 'CVX', c, why))
     return out
 
 
@@ -202,12 +268,19 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
             equivalence, reason = (grade if grade else ('equivalent', ''))
             add(system, code, text, obs, equivalence, f'CDC Coded Observations {cdsi}', reason)
 
+    # 1a. Every product CDC's cvx-to-antigen map gives a previous-dose
+    # observation's antigen (policy previous_dose_cvx).
+    added_cvx = previous_dose_cvx(schedule_path, policy, grades, observations, cvx_names)
+    for obs, system, code, why in added_cvx:
+        add(system, code, cvx_names[code], obs, 'equivalent', f'CDC cvx-to-antigen map {cdsi}', why)
+
     # 1b. What replaces each retired CDC SNOMED code.
     snomed_names = derive_icd.snomed_history.displays()
     if any(new not in snomed_names for _, new in replacements):
         # US-extension replacements (801201000124105) are only in UMLS.
         snomed_names = {**derive_icd.umls_snomed.snomed_atoms(meta)[1], **snomed_names}
     counts = defaultdict(int)
+    counts['CVX from the cvx-to-antigen map'] = len(added_cvx)
     for (obs, new), (old, how) in sorted(replacements.items()):
         grade = grades.get(f'SNOMED|{new}|{obs}')
         equivalence, reason = (grade if grade else ('equivalent', ''))

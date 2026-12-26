@@ -14625,6 +14625,18 @@
      ]
     },
     {
+     "code": "103",
+     "display": "meningococcal C conjugate",
+     "target": [
+      {
+       "code": "095",
+       "display": "Severe allergic reaction after previous dose of Meningococcal",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Meningococcal, the antigen of the observation"
+      }
+     ]
+    },
+    {
      "code": "104",
      "display": "Hep A-Hep B",
      "target": [
@@ -14715,6 +14727,18 @@
      ]
     },
     {
+     "code": "11",
+     "display": "pertussis",
+     "target": [
+      {
+       "code": "086",
+       "display": "Severe allergic reaction after previous dose of Pertussis",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Pertussis, the antigen of the observation"
+      }
+     ]
+    },
+    {
      "code": "110",
      "display": "DTaP-Hep B-IPV",
      "target": [
@@ -14759,6 +14783,18 @@
        "display": "Severe allergic reaction after previous dose of Influenza",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "112",
+     "display": "tetanus toxoid, unspecified formulation",
+     "target": [
+      {
+       "code": "088",
+       "display": "Severe allergic reaction after previous dose of Tetanus",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Tetanus, the antigen of the observation"
       }
      ]
     },
@@ -15135,6 +15171,18 @@
      ]
     },
     {
+     "code": "142",
+     "display": "tetanus toxoid, not adsorbed",
+     "target": [
+      {
+       "code": "088",
+       "display": "Severe allergic reaction after previous dose of Tetanus",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Tetanus, the antigen of the observation"
+      }
+     ]
+    },
+    {
      "code": "144",
      "display": "influenza, seasonal, intradermal, preservative free",
      "target": [
@@ -15423,6 +15471,18 @@
      ]
     },
     {
+     "code": "169",
+     "display": "Hep A, live attenuated",
+     "target": [
+      {
+       "code": "096",
+       "display": "Severe allergic reaction after previous dose of Hepatitis A",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries HepA, the antigen of the observation"
+      }
+     ]
+    },
+    {
      "code": "17",
      "display": "Hib, unspecified formulation",
      "target": [
@@ -15431,6 +15491,42 @@
        "display": "Severe allergic reaction after previous dose of Hib",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "170",
+     "display": "DTAP/IPV/HIB - non-US",
+     "target": [
+      {
+       "code": "081",
+       "display": "Severe allergic reaction after previous dose of Polio",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Polio, the antigen of the observation"
+      },
+      {
+       "code": "086",
+       "display": "Severe allergic reaction after previous dose of Pertussis",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Pertussis, the antigen of the observation"
+      },
+      {
+       "code": "087",
+       "display": "Severe allergic reaction after previous dose of Diphtheria",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Diphtheria, the antigen of the observation"
+      },
+      {
+       "code": "088",
+       "display": "Severe allergic reaction after previous dose of Tetanus",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Tetanus, the antigen of the observation"
+      },
+      {
+       "code": "098",
+       "display": "Severe allergic reaction after previous dose of Hib",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Hib, the antigen of the observation"
       }
      ]
     },
@@ -15471,6 +15567,66 @@
      ]
     },
     {
+     "code": "175",
+     "display": "Rabies - IM Diploid cell culture",
+     "target": [
+      {
+       "code": "113",
+       "display": "Severe allergic reaction after previous dose of Rabies",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Rabies, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "176",
+     "display": "Rabies - IM fibroblast culture",
+     "target": [
+      {
+       "code": "113",
+       "display": "Severe allergic reaction after previous dose of Rabies",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Rabies, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "177",
+     "display": "PCV10",
+     "target": [
+      {
+       "code": "094",
+       "display": "Severe allergic reaction after previous dose of Pneumococcal",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Pneumococcal, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "178",
+     "display": "OPV bivalent",
+     "target": [
+      {
+       "code": "081",
+       "display": "Severe allergic reaction after previous dose of Polio",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Polio, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "179",
+     "display": "OPV ,monovalent, unspecified",
+     "target": [
+      {
+       "code": "081",
+       "display": "Severe allergic reaction after previous dose of Polio",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Polio, the antigen of the observation"
+      }
+     ]
+    },
+    {
      "code": "18",
      "display": "rabies, intramuscular injection",
      "target": [
@@ -15483,6 +15639,42 @@
      ]
     },
     {
+     "code": "182",
+     "display": "OPV, Unspecified",
+     "target": [
+      {
+       "code": "081",
+       "display": "Severe allergic reaction after previous dose of Polio",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Polio, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "183",
+     "display": "Yellow fever vaccine live - alt",
+     "target": [
+      {
+       "code": "099",
+       "display": "Severe allergic reaction after previous dose of Yellow Fever",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Yellow Fever, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "184",
+     "display": "Yellow fever, unspecified",
+     "target": [
+      {
+       "code": "099",
+       "display": "Severe allergic reaction after previous dose of Yellow Fever",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Yellow Fever, the antigen of the observation"
+      }
+     ]
+    },
+    {
      "code": "187",
      "display": "zoster recombinant",
      "target": [
@@ -15491,6 +15683,150 @@
        "display": "Severe allergic reaction after previous dose of recombinant zoster",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "189",
+     "display": "HepB-CpG",
+     "target": [
+      {
+       "code": "097",
+       "display": "Severe allergic reaction after previous dose of Hepatitis B",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries HepB, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "190",
+     "display": "Typhoid conjugate vaccine (TCV)",
+     "target": [
+      {
+       "code": "084",
+       "display": "Severe allergic reaction after previous dose of Typhoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Typhoid, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "191",
+     "display": "meningococcal A polysaccharide (non-US)",
+     "target": [
+      {
+       "code": "095",
+       "display": "Severe allergic reaction after previous dose of Meningococcal",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Meningococcal, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "192",
+     "display": "meningococcal AC polysaccharide (non-US)",
+     "target": [
+      {
+       "code": "095",
+       "display": "Severe allergic reaction after previous dose of Meningococcal",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Meningococcal, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "193",
+     "display": "Hep A-Hep B, pediatric/adolescent",
+     "target": [
+      {
+       "code": "096",
+       "display": "Severe allergic reaction after previous dose of Hepatitis A",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries HepA, the antigen of the observation"
+      },
+      {
+       "code": "097",
+       "display": "Severe allergic reaction after previous dose of Hepatitis B",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries HepB, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "195",
+     "display": "DT, IPV adsorbed",
+     "target": [
+      {
+       "code": "081",
+       "display": "Severe allergic reaction after previous dose of Polio",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Polio, the antigen of the observation"
+      },
+      {
+       "code": "087",
+       "display": "Severe allergic reaction after previous dose of Diphtheria",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Diphtheria, the antigen of the observation"
+      },
+      {
+       "code": "088",
+       "display": "Severe allergic reaction after previous dose of Tetanus",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Tetanus, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "196",
+     "display": "Td, adsorbed, preservative free, adult use, Lf unspecified",
+     "target": [
+      {
+       "code": "087",
+       "display": "Severe allergic reaction after previous dose of Diphtheria",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Diphtheria, the antigen of the observation"
+      },
+      {
+       "code": "088",
+       "display": "Severe allergic reaction after previous dose of Tetanus",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Tetanus, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "198",
+     "display": "DTP-hepB-Hib Pentavalent Non-US",
+     "target": [
+      {
+       "code": "086",
+       "display": "Severe allergic reaction after previous dose of Pertussis",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Pertussis, the antigen of the observation"
+      },
+      {
+       "code": "087",
+       "display": "Severe allergic reaction after previous dose of Diphtheria",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Diphtheria, the antigen of the observation"
+      },
+      {
+       "code": "088",
+       "display": "Severe allergic reaction after previous dose of Tetanus",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Tetanus, the antigen of the observation"
+      },
+      {
+       "code": "097",
+       "display": "Severe allergic reaction after previous dose of Hepatitis B",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries HepB, the antigen of the observation"
+      },
+      {
+       "code": "098",
+       "display": "Severe allergic reaction after previous dose of Hib",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Hib, the antigen of the observation"
       }
      ]
     },
@@ -15519,6 +15855,30 @@
      ]
     },
     {
+     "code": "203",
+     "display": "meningococcal conjugate quadrivalent, MenACWY-TT (MCV4)",
+     "target": [
+      {
+       "code": "095",
+       "display": "Severe allergic reaction after previous dose of Meningococcal",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Meningococcal, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "207",
+     "display": "COVID-19, mRNA, LNP-S, PF, 100 mcg/0.5mL dose or 50 mcg/0.25mL dose",
+     "target": [
+      {
+       "code": "287",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
+      }
+     ]
+    },
+    {
      "code": "208",
      "display": "COVID-19, mRNA, LNP-S, PF, 30 mcg/0.3 mL dose",
      "target": [
@@ -15527,6 +15887,12 @@
        "display": "Severe allergic reaction after previous dose of COVID-19",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "287",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
       }
      ]
     },
@@ -15539,6 +15905,78 @@
        "display": "Severe allergic reaction after previous dose of Varicella",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "211",
+     "display": "COVID-19, subunit, rS-nanoparticle+Matrix-M1 Adjuvant, PF, 0.5 mL",
+     "target": [
+      {
+       "code": "288",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of a Novavax COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"rS-nanoparticle\""
+      }
+     ]
+    },
+    {
+     "code": "215",
+     "display": "Pneumococcal conjugate PCV15, polysaccharide CRM197 conjugate, adjuvant, PF",
+     "target": [
+      {
+       "code": "094",
+       "display": "Severe allergic reaction after previous dose of Pneumococcal",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Pneumococcal, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "216",
+     "display": "Pneumococcal conjugate PCV20, polysaccharide CRM197 conjugate, adjuvant, PF",
+     "target": [
+      {
+       "code": "094",
+       "display": "Severe allergic reaction after previous dose of Pneumococcal",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Pneumococcal, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "217",
+     "display": "COVID-19, mRNA, LNP-S, PF, 30 mcg/0.3 mL dose, tris-sucrose",
+     "target": [
+      {
+       "code": "287",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
+      }
+     ]
+    },
+    {
+     "code": "218",
+     "display": "COVID-19, mRNA, LNP-S, PF, 10 mcg/0.2 mL dose, tris-sucrose",
+     "target": [
+      {
+       "code": "287",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
+      }
+     ]
+    },
+    {
+     "code": "219",
+     "display": "COVID-19, mRNA, LNP-S, PF, 3 mcg/0.2 mL dose, tris-sucrose",
+     "target": [
+      {
+       "code": "287",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
       }
      ]
     },
@@ -15569,6 +16007,30 @@
        "display": "Severe allergic reaction after previous dose of Hib",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "220",
+     "display": "HepB recombinant, 3-antigen, Al(OH)3",
+     "target": [
+      {
+       "code": "097",
+       "display": "Severe allergic reaction after previous dose of Hepatitis B",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries HepB, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "221",
+     "display": "COVID-19, mRNA, LNP-S, PF, 50 mcg/0.5 mL dose",
+     "target": [
+      {
+       "code": "287",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
       }
      ]
     },
@@ -15609,6 +16071,54 @@
      ]
     },
     {
+     "code": "227",
+     "display": "COVID-19, mRNA, LNP-S, PF, pediatric 50 mcg/0.5 mL dose",
+     "target": [
+      {
+       "code": "287",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
+      }
+     ]
+    },
+    {
+     "code": "228",
+     "display": "COVID-19, mRNA, LNP-S, PF, pediatric 25 mcg/0.25 mL dose",
+     "target": [
+      {
+       "code": "287",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
+      }
+     ]
+    },
+    {
+     "code": "229",
+     "display": "COVID-19, mRNA, LNP-S, bivalent, PF, 50 mcg/0.5 mL or 25mcg/0.25 mL dose",
+     "target": [
+      {
+       "code": "287",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
+      }
+     ]
+    },
+    {
+     "code": "230",
+     "display": "COVID-19, mRNA, LNP-S, bivalent, PF, 10 mcg/0.2 mL",
+     "target": [
+      {
+       "code": "287",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
+      }
+     ]
+    },
+    {
      "code": "25",
      "display": "typhoid, oral",
      "target": [
@@ -15621,8 +16131,8 @@
       {
        "code": "099",
        "display": "Severe allergic reaction after previous dose of Yellow Fever",
-       "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "equivalence": "disjoint",
+       "comment": "CDC Coded Observations 4.66-508. CDC's Coded Observations data lists CVX 25 under 099 Yellow Fever with the text 'Yellow Fever', but CVX 25 is 'typhoid, oral' (CVX code system), and CDC's own cvx-to-antigen map gives it Typhoid only. Yellow fever is CVX 37, 183 and 184, added by previous_dose_cvx. CDC-REPORT.md finding 11."
       }
      ]
     },
@@ -15669,6 +16179,54 @@
      ]
     },
     {
+     "code": "300",
+     "display": "COVID-19, mRNA, LNP-S, bivalent, PF, 30 mcg/0.3 mL dose",
+     "target": [
+      {
+       "code": "287",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
+      }
+     ]
+    },
+    {
+     "code": "301",
+     "display": "COVID-19, mRNA, LNP-S, bivalent, PF, 10 mcg/0.2 mL dose",
+     "target": [
+      {
+       "code": "287",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
+      }
+     ]
+    },
+    {
+     "code": "302",
+     "display": "COVID-19, mRNA, LNP-S, bivalent, PF, 3 mcg/0.2 mL dose",
+     "target": [
+      {
+       "code": "287",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
+      }
+     ]
+    },
+    {
+     "code": "308",
+     "display": "COVID-19, mRNA, LNP-S, PF, tris-sucrose, 3 mcg/0.3 mL",
+     "target": [
+      {
+       "code": "287",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
+      }
+     ]
+    },
+    {
      "code": "309",
      "display": "COVID-19, mRNA, LNP-S, PF, tris-sucrose, 30 mcg/0.3 mL",
      "target": [
@@ -15677,6 +16235,18 @@
        "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "31",
+     "display": "Hep A, pediatric, unspecified formulation",
+     "target": [
+      {
+       "code": "096",
+       "display": "Severe allergic reaction after previous dose of Hepatitis A",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries HepA, the antigen of the observation"
       }
      ]
     },
@@ -15729,6 +16299,24 @@
      ]
     },
     {
+     "code": "316",
+     "display": "Meningococcal polysaccharide (MenACWY-TT conjugate), (MenB), PF",
+     "target": [
+      {
+       "code": "095",
+       "display": "Severe allergic reaction after previous dose of Meningococcal",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Meningococcal, the antigen of the observation"
+      },
+      {
+       "code": "116",
+       "display": "Severe allergic reaction after previous dose of Meningococcal B",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Meningococcal B, the antigen of the observation"
+      }
+     ]
+    },
+    {
      "code": "317",
      "display": "Chikungunya live attenuated vaccine, 0.5 mL, PF",
      "target": [
@@ -15749,6 +16337,60 @@
        "display": "Severe allergic reaction after previous dose of Meningococcal",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "324",
+     "display": "Poliovirus, inactivated, fractional-dose (fIPV)",
+     "target": [
+      {
+       "code": "081",
+       "display": "Severe allergic reaction after previous dose of Polio",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Polio, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "327",
+     "display": "Pneumococcal conjugate PCV21, polysaccharide CRM197 conjugate, PF",
+     "target": [
+      {
+       "code": "094",
+       "display": "Severe allergic reaction after previous dose of Pneumococcal",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Pneumococcal, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "328",
+     "display": "Meningococcal oligosaccharide (MenACWY), (MenB), PF",
+     "target": [
+      {
+       "code": "095",
+       "display": "Severe allergic reaction after previous dose of Meningococcal",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Meningococcal, the antigen of the observation"
+      },
+      {
+       "code": "116",
+       "display": "Severe allergic reaction after previous dose of Meningococcal B",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Meningococcal B, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "329",
+     "display": "Chikungunya, VLP, recombinant, 0.8 mL, PF",
+     "target": [
+      {
+       "code": "270",
+       "display": "Severe allergic reaction after previous dose of Chikungunya vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Chikungunya, the antigen of the observation"
       }
      ]
     },
@@ -15809,6 +16451,18 @@
        "display": "Varicella IG administration",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "37",
+     "display": "yellow fever live",
+     "target": [
+      {
+       "code": "099",
+       "display": "Severe allergic reaction after previous dose of Yellow Fever",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. carries Yellow Fever, the antigen of the observation"
       }
      ]
     },
@@ -16011,6 +16665,18 @@
      ]
     },
     {
+     "code": "519",
+     "display": "COVID-19 mRNA, bivalent, original/Omicron BA.1, Non-US Vaccine (Spikevax Bivalent), Moderna",
+     "target": [
+      {
+       "code": "287",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
+      }
+     ]
+    },
+    {
      "code": "52",
      "display": "Hep A, adult",
      "target": [
@@ -16019,6 +16685,18 @@
        "display": "Severe allergic reaction after previous dose of Hepatitis A",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "520",
+     "display": "COVID-19 mRNA, bivalent, original/Omicron BA.1, Non-US Vaccine Product, Pfizer-BioNTech",
+     "target": [
+      {
+       "code": "287",
+       "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
       }
      ]
     },

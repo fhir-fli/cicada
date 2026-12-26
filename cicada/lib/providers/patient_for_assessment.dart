@@ -41,6 +41,7 @@ class PatientForAssessment extends _$PatientForAssessment {
             String? reference,
             Period? period,
             Set<(String, String)> results,
+            bool medication,
           })
         >[];
     // Organizations sent with the request, so a manufacturer given as a
@@ -120,6 +121,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                       : 'Observation/${observation.id}',
                   period: _periodOf(observation.effectiveX),
                   // A laboratory row counts only with a positive result.
+                  medication: false,
                   results: resultsOfObservation(observation),
                 ));
               }
@@ -143,6 +145,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                       ? null
                       : 'Procedure/${resource.id}',
                   period: _periodOf(resource.performedX),
+                  medication: false,
                   results: const <(String, String)>{},
                 ));
               }
@@ -163,6 +166,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                       ? null
                       : 'MedicationStatement/${resource.id}',
                   period: _periodOf(resource.effectiveX),
+                  medication: true,
                   results: const <(String, String)>{},
                 ));
               }
@@ -179,6 +183,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                       ? null
                       : 'MedicationRequest/${resource.id}',
                   period: null,
+                  medication: true,
                   results: const <(String, String)>{},
                 ));
               }
@@ -195,6 +200,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                       ? null
                       : 'MedicationAdministration/${resource.id}',
                   period: _periodOf(resource.effectiveX),
+                  medication: true,
                   results: const <(String, String)>{},
                 ));
               }
@@ -436,6 +442,7 @@ class PatientForAssessment extends _$PatientForAssessment {
         String? reference,
         Period? period,
         Set<(String, String)> results,
+        bool medication,
       })
     >
     otherResourceCodes,
@@ -576,6 +583,18 @@ class PatientForAssessment extends _$PatientForAssessment {
         pair.code,
         results: pair.results,
       )) {
+        // DELIBERATE DEVIATION (no CDSi rule covers chart codes): a
+        // MedicationStatement, MedicationRequest or MedicationAdministration
+        // names a product given or ordered, never a reaction to it, so it
+        // asserts no allergy observation, not even "verify". OpenEvidence
+        // 2026-12-13: a CVX alone never meets an "after previous dose of"
+        // condition. Before 2026-12-26 a flu shot recorded as a
+        // MedicationAdministration raised "allergy to verify" for 085.
+        if (pair.medication &&
+            (severeAllergyObservations.contains(obs.observationCode) ||
+                nonSevereAllergyObservations.contains(obs.observationCode))) {
+          continue;
+        }
         // A Pregnant observation from a record other than a Condition counts
         // at most 42 weeks from its date, or until a delivery or loss code
         // (OpenEvidence 2026-12-19, [pregnancyPeriods]).

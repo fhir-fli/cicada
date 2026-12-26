@@ -283,7 +283,49 @@
     "SNOMED|13645005|017": ["wider", "COPD is a chronic lung disease; 214 is the exact observation."],
     "SNOMED|87433001|017": ["wider", "Emphysema is a chronic lung disease; 215 is the exact observation."],
     "SNOMED|31323000|147": ["wider", "SCID is a complete T-lymphocyte defect; 013 is the exact observation."],
-    "SNOMED|77128003|147": ["narrower", "OpenEvidence 2026-10-21: DiGeorge sequence spans the immunologic spectrum; complete DiGeorge (congenital athymia, 1-2%) needs immunologic evidence the code does not carry. The code is a partial defect (148) only."]
+    "SNOMED|77128003|147": ["narrower", "OpenEvidence 2026-10-21: DiGeorge sequence spans the immunologic spectrum; complete DiGeorge (congenital athymia, 1-2%) needs immunologic evidence the code does not carry. The code is a partial defect (148) only."],
+    "CVX|25|099": ["disjoint", "CDC's Coded Observations data lists CVX 25 under 099 Yellow Fever with the text 'Yellow Fever', but CVX 25 is 'typhoid, oral' (CVX code system), and CDC's own cvx-to-antigen map gives it Typhoid only. Yellow fever is CVX 37, 183 and 184, added by previous_dose_cvx. CDC-REPORT.md finding 11."]
+  },
+  "previous_dose_cvx": {
+    "_comment": [
+      "CDC's Coded Observations data lists only some products under each 'Severe allergic reaction after previous dose of X' observation (113 Rabies lacks Imovax 175 and RabAvert 176, the two US rabies vaccines). The builder adds, as 'equivalent', every CVX that CDC's own cvx-to-antigen map (ScheduleSupportingData cvxToAntigenMap) gives the observation's antigen, combination products included, the way CDC already files CVX 110 under 081, 086, 087, 088 and 097 (Grey 2026-12-26 'yes').",
+      "antigen: observation -> the cvxToAntigenMap antigen its title names. The build stops if a CDC-listed CVX for the observation lacks that antigen (unless code_grades makes the row non-asserting), or if an observation with CDC CVX rows and 'previous dose' in its title is in neither table.",
+      "An antigen entry may be an object: 'exclude_display' leaves out CVX whose display holds any of those texts, 'exclude_cvx' names single codes, each with the reason.",
+      "products: observations whose title names a formulation, or a generic observation whose formulations have their own; 'display_contains' adds the antigen's CVX whose CVX display holds that text (it must match one); 'none' adds nothing, with the reason. Every products entry names its antigen, against which CDC's own CVX for the observation are checked."
+    ],
+    "antigen": {
+      "081": "Polio",
+      "082": "Japanese Encephalitis",
+      "083": "Rotavirus",
+      "084": "Typhoid",
+      "086": "Pertussis",
+      "087": "Diphtheria",
+      "088": "Tetanus",
+      "089": "Varicella",
+      "090": "HPV",
+      "091": "Measles",
+      "092": "Mumps",
+      "093": "Rubella",
+      "094": "Pneumococcal",
+      "095": "Meningococcal",
+      "096": "HepA",
+      "097": "HepB",
+      "098": "Hib",
+      "099": "Yellow Fever",
+      "113": "Rabies",
+      "116": {"antigen": "Meningococcal B", "exclude_cvx": {"167": "'meningococcal, unknown serogroups' does not say MenB; CDC lists it under 095 only (review 2026-12-26)."}},
+      "119": "Cholera",
+      "252": "TBE",
+      "270": "Chikungunya"
+    },
+    "products": {
+      "085": {"antigen": "Influenza", "none": "085 blocks every influenza vaccine; 192 (egg-based IIV or LAIV), 193 (ccIIV) and 194 (RIV) block only some, and CDC gives none of the three a coded value. Which product belongs to which waits for OpenEvidence (OE-PREVIOUS-DOSE-CVX-QUESTION.txt); until then 085 keeps CDC's own list (review 2026-12-26)."},
+      "100": {"antigen": "Zoster", "none": "Live zoster: CVX 121 is the only live zoster product; 187 is recombinant and 188 'zoster, unspecified formulation' does not say which."},
+      "172": {"antigen": "Zoster", "none": "Recombinant zoster: CVX 187 is the only recombinant product; 188 'zoster, unspecified formulation' does not say which."},
+      "122": {"antigen": "COVID-19", "none": "122 blocks every COVID-19 vaccine. mRNA and Novavax products have their own observations (287, 288), which block only their type; under 122 a Novavax reaction would block mRNA vaccines too (review 2026-12-26). CDC lists 208 alone; other products wait for OpenEvidence (OE-PREVIOUS-DOSE-CVX-QUESTION.txt)."},
+      "287": {"antigen": "COVID-19", "display_contains": "mRNA"},
+      "288": {"antigen": "COVID-19", "display_contains": "rS-nanoparticle"}
+    }
   },
   "loinc": {
     "_comment": [
