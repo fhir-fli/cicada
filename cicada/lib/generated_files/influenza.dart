@@ -660,6 +660,18 @@ final AntigenSupportingData influenza = AntigenSupportingData.fromJson({
                   'admin, PF',
               'cvx': '333',
             },
+            {
+              'vaccineType': 'Influenza, split virus, trivalent, preservative',
+              'cvx': '141',
+            },
+            {
+              'vaccineType': 'Influenza, recombinant, trivalent, PF',
+              'cvx': '155',
+            },
+            {
+              'vaccineType': 'Influenza, adjuvanted, trivalent, PF',
+              'cvx': '168',
+            },
           ],
         },
       ],

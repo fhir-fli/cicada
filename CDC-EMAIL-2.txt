@@ -1,9 +1,9 @@
 To: IISinfo@cdc.gov
-Subject: CDSi 4.66 supporting data: two more problems (Tdap in pregnancy, yellow fever CVX)
+Subject: CDSi 4.66 supporting data: five more problems (Tdap in pregnancy, yellow fever CVX, influenza and COVID-19 allergy observations)
 
 Good day,
 
-Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found two more.
+Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found five more.
 
 Finding 10: Tdap in pregnancy falls past due a week before ACIP's window closes.
 
@@ -21,7 +21,27 @@ So a severe allergic reaction to oral typhoid vaccine reads as a contraindicatio
 
 Fix: under 099, replace CVX 25 with 37, 183 and 184.
 
-The full report, now with these as findings 10 and 11, is public:
+Finding 12: observation 194 (severe reaction to recombinant influenza vaccine) does not block recombinant vaccine.
+
+Its text says do not give RIV, egg-based IIV or LAIV, but its blocked list is CVX 111, 135, 140 and 333. So a patient who reacted to recombinant vaccine is forecast recombinant vaccine (155) again, and 141 and 168, which 192 and 193 block, are missing.
+
+Fix: blocked list 111, 135, 140, 141, 155, 168, 333.
+
+Finding 13: typed influenza products trigger 085, and 192-194 have no triggers.
+
+Observation 085 blocks every influenza vaccine and is meant for an unknown type, but its CVX list holds known types: egg-based 15, 16, 111, 135, 140, 141, 144, 149, 150, 158, 161, 166, cell-culture 153 and recombinant 155. Observations 192, 193 and 194 list no CVX. So a reaction to a known type blocks every type, turning the precautions in your 2026-27 Table 3 into contraindications.
+
+Fix: list egg-based products under 192, cell-culture under 193, recombinant under 194, and keep 085 for unknown types. Please also say how 338 (mRNA influenza), the Southern Hemisphere codes and 151 should be handled.
+
+Finding 14: CVX 208 (Pfizer mRNA) triggers 122, which blocks every COVID-19 vaccine.
+
+So a reaction to 208 blocks Novavax, which the adult schedule does not contraindicate after an mRNA reaction, and no other mRNA product is listed under 122.
+
+CDC's Interim Clinical Considerations for Use of COVID-19 Vaccines (November 2025) say not to vaccinate with the same COVID-19 vaccine type after a severe allergic reaction, and that the alternate type may be given.
+
+Fix: list 208 under 287, and list the CVX meant to trigger 122, 287 and 288. Please also say how 213 (unspecified formulation) and known non-US products of other types (vector, inactivated, subunit) should be handled.
+
+The full report, now with these as findings 10 to 14, is public:
 https://github.com/fhir-fli/cicada/blob/main/CDC-REPORT.md
 
 Thank you,

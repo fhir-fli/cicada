@@ -45,9 +45,15 @@ class PreviousDoseCvx(unittest.TestCase):
         # Formulation observations take their formulation only.
         self.assertIn(('288', '211'), rows)
         self.assertNotIn(('287', '211'), rows)
-        # Generic observations whose formulations have their own take nothing new;
-        # influenza's types (192, 193, 194) wait for OpenEvidence.
-        self.assertFalse({c for o, c in rows if o in ('122', '085', '192', '193', '194')})
+        # OpenEvidence 2026-12-26: influenza by type (CDC's 2026-27 Table 3);
+        # only unknown types under the generic 085 and 122.
+        by = lambda o: {c for x, c in rows if x == o}
+        self.assertEqual(by('193'), {'153', '171', '186', '320'})
+        self.assertEqual(by('194'), {'155', '185'})
+        self.assertTrue({'111', '151', '168', '231', '333', '337'} <= by('192'))
+        self.assertEqual(by('085'), {'194', '200', '201', '202', '331', '338'})
+        self.assertEqual(by('122'), {'213', '500'})
+        self.assertFalse(by('122') & by('287'))
         self.assertNotIn(('116', '167'), rows)
         self.assertFalse({c for o, c in rows if o in ('100', '172')})
 
@@ -62,6 +68,7 @@ class PreviousDoseCvx(unittest.TestCase):
                 {'113': {'antigen': 'Rabies', 'exclude_display': ['zzz']}}),
             'none entry whose CDC CVX lack its antigen': lambda s, g: s['products']['122'].update(antigen='Influenza'),
             'not a previous-dose observation': lambda s, g: s['products'].update({'007': {'none': 'x'}}),
+            'cvx entry naming a code without the antigen': lambda s, g: s['products']['193']['cvx'].append('03'),
             'in both tables': lambda s, g: s['products'].update({'113': {'none': 'x'}}),
         }
         for label, change in cases.items():

@@ -324,6 +324,11 @@ const _noteGroups = <String, Set<String>>{
   'arthus-precaution': {'DTaP/Tdap/Td'},
   'arthus-carrier-verify': {'DTaP/Tdap/Td'},
   'rabies-immune-complex': {'Rabies'},
+  // OpenEvidence 2026-12-26 (previous-dose-influenza-covid-2026-12-26.md):
+  // the precaution concerns the influenza types still allowed; the allergist
+  // note, further COVID-19 doses.
+  'influenza-type-precaution': {'Influenza'},
+  'covid-allergist-review': {'COVID-19'},
 };
 
 /// The issue's code in the forecaster's clinical-check or data-integrity

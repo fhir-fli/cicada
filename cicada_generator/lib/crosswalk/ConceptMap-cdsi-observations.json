@@ -14781,8 +14781,14 @@
       {
        "code": "085",
        "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "relatedto",
+       "comment": "CDC Coded Observations 4.66-508. Egg-based influenza: 192, not 085, which turns CDC's precautions for ccIIV3 and RIV3 into contraindications (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md); CDC 2026-27 influenza Table 3). CDC-REPORT.md finding 13."
+      },
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
        "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15081,8 +15087,14 @@
       {
        "code": "085",
        "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "relatedto",
+       "comment": "CDC Coded Observations 4.66-508. Egg-based influenza: 192, not 085, which turns CDC's precautions for ccIIV3 and RIV3 into contraindications (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md); CDC 2026-27 influenza Table 3). CDC-REPORT.md finding 13."
+      },
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
        "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15153,8 +15165,14 @@
       {
        "code": "085",
        "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "relatedto",
+       "comment": "CDC Coded Observations 4.66-508. Egg-based influenza: 192, not 085, which turns CDC's precautions for ccIIV3 and RIV3 into contraindications (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md); CDC 2026-27 influenza Table 3). CDC-REPORT.md finding 13."
+      },
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
        "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15165,8 +15183,14 @@
       {
        "code": "085",
        "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "relatedto",
+       "comment": "CDC Coded Observations 4.66-508. Egg-based influenza: 192, not 085, which turns CDC's precautions for ccIIV3 and RIV3 into contraindications (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md); CDC 2026-27 influenza Table 3). CDC-REPORT.md finding 13."
+      },
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
        "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15189,8 +15213,14 @@
       {
        "code": "085",
        "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "relatedto",
+       "comment": "CDC Coded Observations 4.66-508. Egg-based influenza: 192, not 085, which turns CDC's precautions for ccIIV3 and RIV3 into contraindications (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md); CDC 2026-27 influenza Table 3). CDC-REPORT.md finding 13."
+      },
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
        "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15273,8 +15303,14 @@
       {
        "code": "085",
        "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "relatedto",
+       "comment": "CDC Coded Observations 4.66-508. Egg-based influenza: 192, not 085, which turns CDC's precautions for ccIIV3 and RIV3 into contraindications (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md); CDC 2026-27 influenza Table 3). CDC-REPORT.md finding 13."
+      },
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
        "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15285,8 +15321,14 @@
       {
        "code": "085",
        "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "relatedto",
+       "comment": "CDC Coded Observations 4.66-508. Egg-based influenza: 192, not 085, which turns CDC's precautions for ccIIV3 and RIV3 into contraindications (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md); CDC 2026-27 influenza Table 3). CDC-REPORT.md finding 13."
+      },
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
        "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15297,8 +15339,14 @@
       {
        "code": "085",
        "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "relatedto",
+       "comment": "CDC Coded Observations 4.66-508. Egg-based influenza: 192, not 085, which turns CDC's precautions for ccIIV3 and RIV3 into contraindications (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md); CDC 2026-27 influenza Table 3). CDC-REPORT.md finding 13."
+      },
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
        "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15309,8 +15357,14 @@
       {
        "code": "085",
        "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "relatedto",
+       "comment": "CDC Coded Observations 4.66-508. Nasal influenza, formulation unspecified: US nasal influenza vaccines have been LAIV, egg-based, so 192 (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)). CDC-REPORT.md finding 13."
+      },
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
        "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15333,8 +15387,14 @@
       {
        "code": "085",
        "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "relatedto",
+       "comment": "CDC Coded Observations 4.66-508. Cell-culture influenza: 193 (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)). CDC-REPORT.md finding 13."
+      },
+      {
+       "code": "193",
+       "display": "Severe allergic reaction after previous dose of any ccIIV influenza vaccine",
        "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "comment": "CDC cvx-to-antigen map 4.66-508. Cell-culture IIV. OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15357,8 +15417,14 @@
       {
        "code": "085",
        "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "relatedto",
+       "comment": "CDC Coded Observations 4.66-508. Recombinant influenza: 194, now that the generator adds 155, 141 and 168 to 194's blocked list (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)). CDC-REPORT.md findings 12 and 13."
+      },
+      {
+       "code": "194",
+       "display": "Severe allergic reaction after previous dose of any RIV influenza vaccine",
        "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "comment": "CDC cvx-to-antigen map 4.66-508. Recombinant IIV; 194's blocked list is corrected in the generator (main.dart _cdcContraindicationAdditions). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15369,8 +15435,14 @@
       {
        "code": "085",
        "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "relatedto",
+       "comment": "CDC Coded Observations 4.66-508. Egg-based influenza: 192, not 085, which turns CDC's precautions for ccIIV3 and RIV3 into contraindications (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md); CDC 2026-27 influenza Table 3). CDC-REPORT.md finding 13."
+      },
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
        "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15381,8 +15453,14 @@
       {
        "code": "085",
        "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "relatedto",
+       "comment": "CDC Coded Observations 4.66-508. Egg-based influenza: 192, not 085, which turns CDC's precautions for ccIIV3 and RIV3 into contraindications (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md); CDC 2026-27 influenza Table 3). CDC-REPORT.md finding 13."
+      },
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
        "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15393,8 +15471,14 @@
       {
        "code": "085",
        "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "relatedto",
+       "comment": "CDC Coded Observations 4.66-508. Egg-based influenza: 192, not 085, which turns CDC's precautions for ccIIV3 and RIV3 into contraindications (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md); CDC 2026-27 influenza Table 3). CDC-REPORT.md finding 13."
+      },
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
        "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15453,8 +15537,14 @@
       {
        "code": "085",
        "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "relatedto",
+       "comment": "CDC Coded Observations 4.66-508. Egg-based influenza: 192, not 085, which turns CDC's precautions for ccIIV3 and RIV3 into contraindications (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md); CDC 2026-27 influenza Table 3). CDC-REPORT.md finding 13."
+      },
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
        "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15467,6 +15557,18 @@
        "display": "Severe allergic reaction after previous dose of Meningococcal",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "168",
+     "display": "Influenza, adjuvanted, trivalent, PF",
+     "target": [
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15527,6 +15629,18 @@
        "display": "Severe allergic reaction after previous dose of Hib",
        "equivalence": "equivalent",
        "comment": "CDC cvx-to-antigen map 4.66-508. carries Hib, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "171",
+     "display": "Influenza, MDCK, quadrivalent, PF",
+     "target": [
+      {
+       "code": "193",
+       "display": "Severe allergic reaction after previous dose of any ccIIV influenza vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Cell-culture IIV. OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15675,6 +15789,30 @@
      ]
     },
     {
+     "code": "185",
+     "display": "Influenza, recombinant, quadrivalent, PF",
+     "target": [
+      {
+       "code": "194",
+       "display": "Severe allergic reaction after previous dose of any RIV influenza vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Recombinant IIV; 194's blocked list is corrected in the generator (main.dart _cdcContraindicationAdditions). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
+      }
+     ]
+    },
+    {
+     "code": "186",
+     "display": "Influenza, MDCK, quadrivalent, preservative",
+     "target": [
+      {
+       "code": "193",
+       "display": "Severe allergic reaction after previous dose of any ccIIV influenza vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Cell-culture IIV. OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
+      }
+     ]
+    },
+    {
      "code": "187",
      "display": "zoster recombinant",
      "target": [
@@ -15753,6 +15891,18 @@
      ]
     },
     {
+     "code": "194",
+     "display": "Influenza, Southern Hemisphere",
+     "target": [
+      {
+       "code": "085",
+       "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Type unknown: Southern Hemisphere products whose CVX names no type, and mRNA influenza (338, approved 2026-08, no CDC row; a local interim rule, the only fail-safe since none of 192-194 blocks 338). 88 is CDC's own. OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
+      }
+     ]
+    },
+    {
      "code": "195",
      "display": "DT, IPV adsorbed",
      "target": [
@@ -15791,6 +15941,18 @@
        "display": "Severe allergic reaction after previous dose of Tetanus",
        "equivalence": "equivalent",
        "comment": "CDC cvx-to-antigen map 4.66-508. carries Tetanus, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "197",
+     "display": "Influenza, high-dose, quadrivalent, PF",
+     "target": [
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15855,6 +16017,42 @@
      ]
     },
     {
+     "code": "200",
+     "display": "influenza, Southern Hemisphere, pediatric, preservative free",
+     "target": [
+      {
+       "code": "085",
+       "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Type unknown: Southern Hemisphere products whose CVX names no type, and mRNA influenza (338, approved 2026-08, no CDC row; a local interim rule, the only fail-safe since none of 192-194 blocks 338). 88 is CDC's own. OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
+      }
+     ]
+    },
+    {
+     "code": "201",
+     "display": "Influenza, Southern Hemisphere, quadrivalent, PF",
+     "target": [
+      {
+       "code": "085",
+       "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Type unknown: Southern Hemisphere products whose CVX names no type, and mRNA influenza (338, approved 2026-08, no CDC row; a local interim rule, the only fail-safe since none of 192-194 blocks 338). 88 is CDC's own. OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
+      }
+     ]
+    },
+    {
+     "code": "202",
+     "display": "influenza, Southern Hemisphere, quadrivalent, with preservative",
+     "target": [
+      {
+       "code": "085",
+       "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Type unknown: Southern Hemisphere products whose CVX names no type, and mRNA influenza (338, approved 2026-08, no CDC row; a local interim rule, the only fail-safe since none of 192-194 blocks 338). 88 is CDC's own. OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
+      }
+     ]
+    },
+    {
      "code": "203",
      "display": "meningococcal conjugate quadrivalent, MenACWY-TT (MCV4)",
      "target": [
@@ -15863,6 +16061,18 @@
        "display": "Severe allergic reaction after previous dose of Meningococcal",
        "equivalence": "equivalent",
        "comment": "CDC cvx-to-antigen map 4.66-508. carries Meningococcal, the antigen of the observation"
+      }
+     ]
+    },
+    {
+     "code": "205",
+     "display": "Influenza, adjuvanted, quadrivalent, PF",
+     "target": [
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -15885,8 +16095,8 @@
       {
        "code": "122",
        "display": "Severe allergic reaction after previous dose of COVID-19",
-       "equivalence": "equivalent",
-       "comment": "CDC Coded Observations 4.66-508."
+       "equivalence": "relatedto",
+       "comment": "CDC Coded Observations 4.66-508. Pfizer mRNA COVID-19: 287 only; under 122 it blocks Novavax too, and no other mRNA product is listed there (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md); ACIP adult schedule addendum 2025-07-02). CDC-REPORT.md finding 14."
       },
       {
        "code": "287",
@@ -15917,6 +16127,18 @@
        "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of a Novavax COVID-19 vaccine",
        "equivalence": "equivalent",
        "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"rS-nanoparticle\""
+      }
+     ]
+    },
+    {
+     "code": "213",
+     "display": "SARS-COV-2 (COVID-19) vaccine, UNSPECIFIED",
+     "target": [
+      {
+       "code": "122",
+       "display": "Severe allergic reaction after previous dose of COVID-19",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Unspecified COVID-19 product: an mRNA or Novavax dose cannot be excluded (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)). Known other types (vector, inactivated, subunit, DNA, VLP) block nothing and get an allergist-review note (allergy_rules covid_other_type_cvx)."
       }
      ]
     },
@@ -16115,6 +16337,18 @@
        "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
        "equivalence": "equivalent",
        "comment": "CDC cvx-to-antigen map 4.66-508. a COVID-19 product whose CVX display holds \"mRNA\""
+      }
+     ]
+    },
+    {
+     "code": "231",
+     "display": "influenza, Southern Hemisphere, high-dose, quadrivalent",
+     "target": [
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -16341,6 +16575,18 @@
      ]
     },
     {
+     "code": "320",
+     "display": "Influenza, MDCK, trivalent, preservative",
+     "target": [
+      {
+       "code": "193",
+       "display": "Severe allergic reaction after previous dose of any ccIIV influenza vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Cell-culture IIV. OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
+      }
+     ]
+    },
+    {
      "code": "324",
      "display": "Poliovirus, inactivated, fractional-dose (fIPV)",
      "target": [
@@ -16407,6 +16653,30 @@
      ]
     },
     {
+     "code": "331",
+     "display": "Influenza, Southern Hemisphere, trivalent, PF",
+     "target": [
+      {
+       "code": "085",
+       "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Type unknown: Southern Hemisphere products whose CVX names no type, and mRNA influenza (338, approved 2026-08, no CDC row; a local interim rule, the only fail-safe since none of 192-194 blocks 338). 88 is CDC's own. OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
+      }
+     ]
+    },
+    {
+     "code": "333",
+     "display": "Influenza, live, trivalent, intranasal, self/caregiver admin, PF",
+     "target": [
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
+      }
+     ]
+    },
+    {
      "code": "334",
      "display": "COVID-19, mRNA, LNP-S, PF, 10 mcg/0.2 mL",
      "target": [
@@ -16415,6 +16685,30 @@
        "display": "Severe allergic reaction (e.g., anaphylaxis) after a previous dose or to a component of an mRNA COVID-19 vaccine",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "337",
+     "display": "Influenza, Southern Hemisphere, high-dose, trivalent, PF",
+     "target": [
+      {
+       "code": "192",
+       "display": "Severe allergic reaction after previous dose of any egg-based IIV or LAIV influenza vaccine",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Egg-based IIV or LAIV; 151 is nasal (LAIV), 231 and 337 are high-dose Southern Hemisphere (egg-based). OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
+      }
+     ]
+    },
+    {
+     "code": "338",
+     "display": "Influenza, mRNA, trivalent, PF",
+     "target": [
+      {
+       "code": "085",
+       "display": "Severe allergic reaction after previous dose of Influenza",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Type unknown: Southern Hemisphere products whose CVX names no type, and mRNA influenza (338, approved 2026-08, no CDC row; a local interim rule, the only fail-safe since none of 192-194 blocks 338). 88 is CDC's own. OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)."
       }
      ]
     },
@@ -16643,6 +16937,18 @@
        "display": "Severe allergic reaction after previous dose of Hib",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "500",
+     "display": "COVID-19 Non-US Vaccine, Product Unknown",
+     "target": [
+      {
+       "code": "122",
+       "display": "Severe allergic reaction after previous dose of COVID-19",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. Unspecified COVID-19 product: an mRNA or Novavax dose cannot be excluded (OpenEvidence 2026-12-26 (oe_answers/previous-dose-influenza-covid-2026-12-26.md)). Known other types (vector, inactivated, subunit, DNA, VLP) block nothing and get an allergist-review note (allergy_rules covid_other_type_cvx)."
       }
      ]
     },

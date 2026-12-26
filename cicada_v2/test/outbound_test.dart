@@ -1145,6 +1145,99 @@ void main() {
     },
   );
 
+  group('influenza and COVID-19 type notes go with their vaccines '
+      '(OpenEvidence 2026-12-26)', () {
+    // previous-dose-influenza-covid-2026-12-26.md: after a Flucelvax
+    // reaction, recombinant influenza vaccine is a precaution; after a
+    // Janssen reaction, an allergist-review note for further COVID-19 doses.
+    Map<String, dynamic> anaphylaxis(String id, String cvx) => {
+      'name': 'allergy',
+      'resource': {
+        'resourceType': 'AllergyIntolerance',
+        'id': id,
+        'patient': {'reference': 'Patient/p1'},
+        'code': {
+          'coding': [
+            {'system': 'http://hl7.org/fhir/sid/cvx', 'code': cvx},
+          ],
+        },
+        'reaction': [
+          {
+            'manifestation': [
+              {
+                'coding': [
+                  {'system': 'http://snomed.info/sct', 'code': '39579001'},
+                ],
+              },
+            ],
+            'severity': 'severe',
+          },
+        ],
+      },
+    };
+    final s = _segs(
+      buildRspZ42(
+        qbp,
+        pid: 'PID|1||1^^^A^MR||Doe^Jane||19800301|F',
+        history: const [],
+        response: forecastFromParameters(
+          Parameters.fromJson({
+            'resourceType': 'Parameters',
+            'parameter': [
+              {'name': 'assessmentDate', 'valueDate': '2026-10-15'},
+              {
+                'name': 'patient',
+                'resource': {
+                  'resourceType': 'Patient',
+                  'id': 'p1',
+                  'birthDate': '1980-03-01',
+                },
+              },
+              anaphylaxis('flu', '320'),
+              anaphylaxis('jj', '212'),
+            ],
+          }),
+        ),
+        assessmentDate: DateTime(2026, 10, 15),
+        sender: _sender,
+        now: _now,
+        controlId: 'c',
+      ),
+    );
+    final obx = s.where((l) => l.startsWith('OBX|')).toList();
+    List<String> notesOf(String groupCvx) {
+      final sub = _f(
+        obx.firstWhere(
+          (l) =>
+              _f(l, 3).startsWith('30956-7') &&
+              _f(l, 5).startsWith('$groupCvx^'),
+        ),
+        4,
+      );
+      return obx
+          .where((l) => _f(l, 4) == sub && _f(l, 3).startsWith('30982-3'))
+          .map((l) => _f(l, 5).split('^').first)
+          .toList();
+    }
+
+    test('influenza carries the precaution', () {
+      expect(notesOf('88'), contains('influenza-type-precaution'));
+    });
+    test('COVID-19 carries the allergist-review note', () {
+      expect(notesOf('213'), contains('covid-allergist-review'));
+    });
+    test('neither note is in ERR', () {
+      expect(
+        s.where(
+          (l) =>
+              l.startsWith('ERR|') &&
+              (l.contains('precaution') || l.contains('allergist')),
+        ),
+        isEmpty,
+      );
+    });
+  });
+
   group('immune-complex notes go with their vaccines (OpenEvidence '
       '2026-12-25)', () {
     // allergy-immune-complex-arthus-2026-12-25.md: an Arthus reaction after

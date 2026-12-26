@@ -156,7 +156,13 @@ def previous_dose_cvx(schedule_path, policy, grades, observations, cvx_names):
                                  f'cvx-to-antigen map does not give {antigen}')
         if 'none' in rule:
             continue
-        if 'display_contains' in rule:
+        if 'cvx' in rule:
+            why = rule['why']
+            wanted = set(rule['cvx'])
+            lacking = sorted(c for c in wanted if antigen not in antigens.get(c, set()))
+            if lacking:
+                raise SystemExit(f'previous_dose_cvx {obs}: CVX {lacking} do not carry {antigen}')
+        elif 'display_contains' in rule:
             text = rule['display_contains']
             why = f'a {antigen} product whose CVX display holds "{text}"'
             wanted = with_antigen(antigen, text)

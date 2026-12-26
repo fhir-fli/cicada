@@ -324,13 +324,19 @@ test cases send CDSi observation codes directly and never reach this path**;
   dose of" observation (113 Rabies lacked Imovax 175 and RabAvert 176). The builder adds every CVX
   CDC's own cvx-to-antigen map gives the observation's antigen (policy `previous_dose_cvx`;
   combination products go under each antigen they carry). A generic observation blocks the whole
-  group and a formulation's own observation only its type, so no added product reaches a generic
-  one: mRNA COVID-19 (display "mRNA") is 287 only, Novavax ("rS-nanoparticle") 288 only, 122 takes
-  nothing new; influenza takes nothing new (085 blocks all; 192, 193, 194 have no coded values and
-  194's blocked list names no recombinant product); 167 (unknown serogroups) is not 116; 100 and
-  172 take nothing (188 is unspecified). CDC's own rows still break the rule (153, 155 under 085;
-  208 under 122). Open with OpenEvidence (OE-PREVIOUS-DOSE-CVX-QUESTION.txt): the influenza
-  assignment, and COVID-19's 208 and products of no listed type.
+  group and a formulation's own observation only its type, so only an unknown type reaches a
+  generic one (OpenEvidence 2026-12-26, `oe_answers/previous-dose-influenza-covid-2026-12-26.md`,
+  built the same day, Grey "yes"). COVID-19: mRNA (display "mRNA", CDC's own 208 included) 287
+  only; Novavax 288 only; 213 and 500 (unspecified) 122; known other types (210, 212, 501-518,
+  521, allergy_rules `covid_other_type_cvx`) block nothing and get a covid-allergist-review note.
+  Influenza by CDC's 2026-27 Table 3: egg-based (CDC's own 15, 16, 111, ... moved off 085; nasal
+  151; high-dose Southern Hemisphere 231, 337) 192; cell-culture 193; recombinant 194; 88, the
+  other Southern Hemisphere codes and 338 (mRNA, a local interim rule) 085. CDC's 194 blocked no
+  recombinant vaccine: `main.dart` `_cdcContraindicationAdditions` adds 141, 155, 168 and stops
+  if CDC lists one. After 192, 193 or 194 the types still allowed (mRNA from CDC's 338 begin age,
+  50 years, since none of them blocks it) get an influenza-type-precaution note (supervised setting); none under 085.
+  The COVID-19 note is dropped when 122 holds; both read CVX from code and reaction substance. 167 (unknown serogroups) is not 116; 100
+  and 172 take nothing (188 is unspecified). CDC-REPORT.md findings 12-14.
   CDC lists CVX 25 (oral typhoid) under 099 Yellow Fever; graded `disjoint`, yellow fever is 37,
   183, 184 (CDC-REPORT.md finding 11). The build stops on any policy entry that matches nothing
   (tests in `cicada_generator/tool/tests/test_previous_dose_cvx.py`). Medication records
