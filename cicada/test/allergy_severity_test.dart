@@ -945,7 +945,12 @@ void main() {
       test(
         'nailfold vasculitis with gangrene, ulcer or neuropathy is verify',
         () {
-          for (final extra in ['195304004', '46742003', '386033004']) {
+          for (final extra in [
+            '195304004',
+            '195302000',
+            '46742003',
+            '386033004',
+          ]) {
             final a = _allergy(
               _rx,
               '7299',
@@ -972,6 +977,73 @@ void main() {
           contains('would defer them until 2031-06-10'),
         );
         expect(n[1].details!.text!.valueString, contains('dose of Hib'));
+      });
+
+      test('the carrier note needs no observation and no other record removes '
+          'it (second review 2026-12-25)', () {
+        // MenQuadfi (CVX 203) reaches no observation.
+        expect(notes(_allergy(cvx, '203', reactions: [arthus])).map(code), [
+          'arthus-carrier-verify',
+        ]);
+        final n = notes(
+          _allergy(cvx, '48', reactions: [arthus], id: 'a'),
+          doses: [
+            {
+              'name': 'allergy',
+              'resource': _allergy(
+                cvx,
+                '48',
+                reactions: [_anaphylaxis],
+                id: 'b',
+              ).toJson(),
+            },
+          ],
+        );
+        expect(n.map(code), ['arthus-carrier-verify']);
+      });
+
+      test('a due-to child of a verify vasculitis is verify, not met', () {
+        for (final c in ['1263517001', '317931000119101', '866047004']) {
+          expect(_verdict(neo(c), '107'), AllergyAssertion.verify, reason: c);
+        }
+      });
+
+      test('only digital gangrene triggers the nailfold rule; histioid '
+          'leprosy and blood-product urticaria are not immune-complex', () {
+        // Gangrenous disorder itself is unrecognised (verify, no severe
+        // reaction), not the nailfold rule's severe-delayed verify.
+        final hernia = _allergy(
+          _rx,
+          '7299',
+          reactions: ['1149218009', '372070002'],
+        );
+        expect(
+          allergyRecordDecision(hernia, '107', [hernia.code!]).reason,
+          VerifyReason.noSevereReaction,
+        );
+        final finger = _allergy(
+          _rx,
+          '7299',
+          reactions: ['1149218009', '195304004'],
+        );
+        expect(
+          allergyRecordDecision(finger, '107', [finger.code!]).reason,
+          VerifyReason.severeDelayedReaction,
+        );
+        expect(
+          allergyRecordNote(
+            _allergy(cvx, '03', reactions: ['402414002']),
+            '091',
+          ),
+          isNull,
+        );
+        expect(
+          allergyRecordNote(
+            _allergy(cvx, '03', reactions: ['240412005']),
+            '091',
+          ),
+          isNull,
+        );
       });
 
       test('a dated deferral says to suppress reminders', () {

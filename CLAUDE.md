@@ -311,7 +311,10 @@ test cases send CDSi observation codes directly and never reach this path**;
   neuropathy is verify; the Arthus note covers only DTaP-group observations, so Pediarix's polio
   and hepatitis B get the general note; a toxoid-carrier conjugate (policy `arthus_carrier_cvx`,
   not CRM197) gets arthus-carrier-verify; recalled tetanus doses count for the clock; each note
-  carries its observations (`ClinicalNote.observations`). No UNII: no US Core
+  carries its observations (`ClinicalNote.observations`). Second review: due-to children of
+  verify concepts (Meningitis due to GPA, 54 in all) are verify; the nailfold escalator is digital
+  gangrene only; Histioid leprosy and blood-product urticaria are excluded from immune-complex; CVX
+  190 left out (no product); the carrier note needs no observation. No UNII: no US Core
   binding of AllergyIntolerance.code includes it. A direct CDSi observation code is met as
   stated, and WHO mode's own observation numbers are untouched. CDC's test cases send CDC's
   own codes, not CDSi codes, so `test_case_generator.dart` gives a severe-tier case's

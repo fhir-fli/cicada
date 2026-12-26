@@ -524,12 +524,29 @@ class PatientForAssessment extends _$PatientForAssessment {
     // 2026-12-25, [allergyRecordNote]), by record, note and observation.
     final allergyNotes = <SupportingResource, Map<AllergyNote, Set<String>>>{};
     for (final allergy in allergies) {
+      // Arthus after a toxoid-carrier conjugate: about the DTaP-group
+      // vaccines, not the record's own observation, so it neither needs one
+      // (MenQuadfi reaches none) nor yields to another record meeting it.
+      if (arthusAfterToxoidCarrier(allergy)) {
+        final source = (
+          reference: allergy.id == null
+              ? null
+              : 'AllergyIntolerance/${allergy.id}',
+          display: _displayOf(
+            allergy.code ?? allergy.reaction?.firstOrNull?.substance,
+          ),
+        );
+        (allergyNotes[source] ??=
+                <AllergyNote, Set<String>>{})[AllergyNote.arthusCarrierVerify] =
+            <String>{};
+      }
+    }
+    for (final allergy in allergies) {
       for (final v in allergyObservationVerdicts(allergy)) {
         final observationCode = v.observation.observationCode;
         if (v.assertion == AllergyAssertion.notMet && observationCode != null) {
           final note = allergyRecordNote(allergy, observationCode);
-          final carrier = arthusAfterToxoidCarrier(allergy);
-          if (note != null || carrier) {
+          if (note != null) {
             final source = (
               reference: allergy.id == null
                   ? null
@@ -540,14 +557,7 @@ class PatientForAssessment extends _$PatientForAssessment {
             );
             final byNote = allergyNotes[source] ??=
                 <AllergyNote, Set<String>>{};
-            if (note != null) {
-              (byNote[note] ??= <String>{}).add(observationCode);
-            }
-            if (carrier) {
-              (byNote[AllergyNote.arthusCarrierVerify] ??= <String>{}).add(
-                observationCode,
-              );
-            }
+            (byNote[note] ??= <String>{}).add(observationCode);
           }
         }
         apply(
@@ -1013,7 +1023,8 @@ List<ClinicalNote> _allergyNoteTexts(
   for (final source in sources) {
     final byNote = <AllergyNote, List<String>>{
       for (final e in notes[source]!.entries)
-        if (e.value.any((c) => !metCodes.contains(c)))
+        if (e.key == AllergyNote.arthusCarrierVerify ||
+            e.value.any((c) => !metCodes.contains(c)))
           e.key: [
             for (final c in e.value)
               if (!metCodes.contains(c)) c,

@@ -88,21 +88,23 @@ def main(meta, policy_path, schedule_path, out_path):
         return {code for code, _ in rules[key]}
 
     keep = with_due_to(subtypes(rules['severe_delayed_except_keep'], 'severe_delayed_except_keep'))
-    vasculitis_not_met = (with_due_to(subtypes(rules['severe_delayed_except'], 'severe_delayed_except'))
-                          - keep) | retired('severe_delayed_except_retired')
+    excluded = subtypes(rules['immune_complex_exclude'], 'immune_complex_exclude')
+    vasculitis_not_met = ((with_due_to(subtypes(rules['severe_delayed_except'], 'severe_delayed_except'))
+                           - keep - excluded) | retired('severe_delayed_except_retired'))
     for key, dart in REACTION_SETS.items():
         codes = subtypes(rules[key], key)
         if key == 'other_system':
             codes -= subtypes(rules['other_system_except'], 'other_system_except')
         if key == 'severe_delayed':
-            codes -= vasculitis_not_met
+            # A due-to child of a verify concept is verify (keep included).
+            codes = (with_due_to(codes) | keep) - vasculitis_not_met
         if key == 'override':
             codes |= vasculitis_not_met
         sizes[key] = len(codes)
         roots = ', '.join(f'{c} {d}' for c, d in rules[key])
         out.append(dart_set(dart, f'SNOMED CT reactions, with subtypes: {roots}.', codes))
 
-    immune_complex = ((with_due_to(subtypes(rules['immune_complex'], 'immune_complex')) - keep)
+    immune_complex = ((with_due_to(subtypes(rules['immune_complex'], 'immune_complex')) - keep - excluded)
                       | retired('severe_delayed_except_retired'))
     arthus = subtypes(rules['arthus'], 'arthus')
     sizes['immune_complex'] = len(immune_complex)
