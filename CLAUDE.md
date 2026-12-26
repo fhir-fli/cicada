@@ -312,7 +312,7 @@ test cases send CDSi observation codes directly and never reach this path**;
   and hepatitis B get the general note; a toxoid-carrier conjugate (policy `arthus_carrier_cvx`,
   not CRM197) gets arthus-carrier-verify; recalled tetanus doses count for the clock; each note
   carries its observations (`ClinicalNote.observations`). Second review: due-to children of
-  verify concepts (Meningitis due to GPA, 54 in all) are verify; the nailfold escalator is digital
+  verify concepts (Meningitis due to GPA, 28 in all, along live SNOMED links only) are verify; the nailfold escalator is digital
   gangrene only; Histioid leprosy and blood-product urticaria are excluded from immune-complex; CVX
   190 left out (no product); the carrier note needs no observation. No UNII: no US Core
   binding of AllergyIntolerance.code includes it. A direct CDSi observation code is met as

@@ -60,7 +60,23 @@ def dart_set(name, doc, codes):
 def main(meta, policy_path, schedule_path, out_path):
     rules = json.load(open(policy_path, encoding='utf-8'))['allergy_rules']
     aui, names = umls_snomed.snomed_atoms(meta)
-    graph = umls_snomed.load_graph(meta, aui, relas=('isa', 'has_active_ingredient', 'due_to'))
+    relas = ('isa', 'has_active_ingredient', 'due_to')
+    graph = umls_snomed.load_graph(meta, aui, relas=relas)
+    # Live SNOMED links, plus retired links out of a retired concept (an old
+    # record's code keeps its place). A retired link between live concepts
+    # made Myocarditis a Vasculitis and Infective endocarditis an Arteritis:
+    # 452 of 839 Vasculitis subtypes came only that way (review 2026-12-25),
+    # the defect the pregnancy build fixed with active_only. The 2026-12-13
+    # sets were built and reviewed over every link and are left so (a live-
+    # only rebuild drops 2,182 skin and 1,535 override codes, abscesses and
+    # contact dermatitis alike, and needs its own review); the 2026-12-25
+    # additions, which widen through due-to links, use live links.
+    live = umls_snomed.load_graph(meta, aui, relas=relas, active_only=True)
+    for rela in relas:
+        for child, parents in graph[rela].items():
+            if child not in names:
+                live[rela][child] |= parents
+    live_inv = umls_snomed.inverted(live)
     inv = umls_snomed.inverted(graph)
 
     def subtypes(rows, key):
@@ -81,15 +97,21 @@ def main(meta, policy_path, schedule_path, out_path):
         # Organ involvement is a due-to child, not a subtype (policy
         # _except_due_to_comment): Glomerulonephritis due to Henoch-Schönlein
         # purpura follows IgA vasculitis.
-        due = {c for c, causes in graph['due_to'].items() if causes & codes}
-        return codes | umls_snomed._descendants(list(due), inv['isa']) if due else codes
+        due = {c for c, causes in live['due_to'].items() if causes & codes}
+        return codes | umls_snomed._descendants(list(due), live_inv['isa']) if due else codes
+
+    def widened(rows, key):
+        # Every-link subtypes as reviewed, plus the due-to children of the
+        # live-link subtypes.
+        return subtypes(rows, key) | with_due_to(
+            umls_snomed._descendants([code for code, _ in rows], live_inv['isa']))
 
     def retired(key):
         return {code for code, _ in rules[key]}
 
-    keep = with_due_to(subtypes(rules['severe_delayed_except_keep'], 'severe_delayed_except_keep'))
+    keep = widened(rules['severe_delayed_except_keep'], 'severe_delayed_except_keep')
     excluded = subtypes(rules['immune_complex_exclude'], 'immune_complex_exclude')
-    vasculitis_not_met = ((with_due_to(subtypes(rules['severe_delayed_except'], 'severe_delayed_except'))
+    vasculitis_not_met = ((widened(rules['severe_delayed_except'], 'severe_delayed_except')
                            - keep - excluded) | retired('severe_delayed_except_retired'))
     for key, dart in REACTION_SETS.items():
         codes = subtypes(rules[key], key)
@@ -97,14 +119,14 @@ def main(meta, policy_path, schedule_path, out_path):
             codes -= subtypes(rules['other_system_except'], 'other_system_except')
         if key == 'severe_delayed':
             # A due-to child of a verify concept is verify (keep included).
-            codes = (with_due_to(codes) | keep) - vasculitis_not_met
+            codes = (widened(rules[key], key) | keep) - vasculitis_not_met
         if key == 'override':
             codes |= vasculitis_not_met
         sizes[key] = len(codes)
         roots = ', '.join(f'{c} {d}' for c, d in rules[key])
         out.append(dart_set(dart, f'SNOMED CT reactions, with subtypes: {roots}.', codes))
 
-    immune_complex = ((with_due_to(subtypes(rules['immune_complex'], 'immune_complex')) - keep - excluded)
+    immune_complex = ((widened(rules['immune_complex'], 'immune_complex') - keep - excluded)
                       | retired('severe_delayed_except_retired'))
     arthus = subtypes(rules['arthus'], 'arthus')
     sizes['immune_complex'] = len(immune_complex)

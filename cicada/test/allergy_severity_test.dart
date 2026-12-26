@@ -1003,6 +1003,17 @@ void main() {
       });
 
       test('a due-to child of a verify vasculitis is verify, not met', () {
+        // neo() carries severity severe: an unrecognised code would be met.
+        // A child reached only through a retired SNOMED link (Janeway
+        // lesion, due to infective endocarditis, which a retired link put
+        // under Arteritis) does not join: it stays not met, as on 92df1580.
+        expect(
+          _verdict(
+            _allergy(_rx, '7299', reactions: ['414550002'], severity: 'severe'),
+            '107',
+          ),
+          AllergyAssertion.notMet,
+        );
         for (final c in ['1263517001', '317931000119101', '866047004']) {
           expect(_verdict(neo(c), '107'), AllergyAssertion.verify, reason: c);
         }

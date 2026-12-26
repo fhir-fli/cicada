@@ -668,9 +668,11 @@
       ["400130008", "Temporal arteritis"],
       ["359789008", "Takayasu's disease"],
       ["236504007", "Henoch-Schönlein nephritis (no due-to link to IgA vasculitis in UMLS 2025AB)"],
-      ["83699005", "Hypersensitivity reaction mediated by immune complex"]
+      ["83699005", "Hypersensitivity reaction mediated by immune complex"],
+      ["1149218009", "Rheumatoid arthritis with isolated nailfold vasculitis (named by the ruling)"],
+      ["402433007", "Rheumatoid arthritis with nailfold and finger-pulp infarcts (named by the ruling)"]
     ],
-    "_except_due_to_comment": "Review 2026-12-25: organ involvement of a not-met vasculitis (Glomerulonephritis due to Henoch-Schönlein purpura, Myocarditis due to Kawasaki disease, ...) is a SNOMED due-to child, not a subtype, and fell to met under severity severe. Concepts due to a severe_delayed_except, immune_complex or severe_delayed concept (keep included) follow that concept: a due-to child of a verify concept is verify (second review 2026-12-25: Meningitis due to GPA, Pulmonary disease due to EGPA and 52 others fell to met) (OpenEvidence 2026-12-25: warn on all, 'coded records rarely state organ involvement'). severe_delayed_except_retired: retired SNOMED codes for a not-met concept that old records may still carry (both retired Giant cell arteritis codes; MRCONSO).",
+    "_except_due_to_comment": "Review 2026-12-25: organ involvement of a not-met vasculitis (Glomerulonephritis due to Henoch-Schönlein purpura, Myocarditis due to Kawasaki disease, ...) is a SNOMED due-to child, not a subtype, and fell to met under severity severe. Concepts due to a severe_delayed_except, immune_complex or severe_delayed concept (keep included) follow that concept: a due-to child of a verify concept is verify (second review 2026-12-25: Meningitis due to GPA, Pulmonary disease due to EGPA and 26 others fell to met). Due-to children are taken along live SNOMED links only (third review 2026-12-25: retired links made Myocarditis a Vasculitis and pulled in Janeway lesion). (OpenEvidence 2026-12-25: warn on all, 'coded records rarely state organ involvement'). severe_delayed_except_retired: retired SNOMED codes for a not-met concept that old records may still carry (both retired Giant cell arteritis codes; MRCONSO).",
     "_immune_complex_exclude_comment": "Subtypes of 83699005 that are not a reaction to treat as immune-complex: Histioid leprosy is a form of leprosy, and Urticarial reaction to blood product is urticaria (a skin reaction). Both keep their earlier tiers.",
     "immune_complex_exclude": [
       ["240412005", "Histioid leprosy"],
@@ -711,7 +713,9 @@
       ["400130008", "Temporal arteritis"],
       ["359789008", "Takayasu's disease"],
       ["236504007", "Henoch-Schönlein nephritis"],
-      ["83699005", "Hypersensitivity reaction mediated by immune complex"]
+      ["83699005", "Hypersensitivity reaction mediated by immune complex"],
+      ["1149218009", "Rheumatoid arthritis with isolated nailfold vasculitis"],
+      ["402433007", "Rheumatoid arthritis with nailfold and finger-pulp infarcts"]
     ],
     "arthus": [
       ["402413008", "Arthus type urticaria"],
