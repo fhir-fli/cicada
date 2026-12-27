@@ -320,6 +320,24 @@ test cases send CDSi observation codes directly and never reach this path**;
   own codes, not CDSi codes, so `test_case_generator.dart` gives a severe-tier case's
   AllergyIntolerance the reaction the case asserts (anaphylaxis, severity severe); without
   it 23 condition cases fell to "verify".
+- 2026-12-26 (Grey "ok"): the allergy reaction groups that make a reaction count as allergic
+  (`severe_alone`, `skin`, `other_system`) widen along live SNOMED links only. Retired "is a" links
+  had filed acute myocardial infarction under shock and acute contact dermatitis under the skin
+  reactions; 2,182 of the 2,454 skin concepts came only that way (skin is now 277, severe alone 340,
+  other system 371). Concepts that keep their group come back by name in the policy's
+  `retired_link_back` (the builder stops if one is not live or has live subtypes not named). Every
+  other list (not an immediate allergy, non-allergic, severe delayed, latex/alum not counted,
+  nailfold escalators, vasculitis) keeps its retired-link members until OpenEvidence answers: two
+  reviews the same day found concepts dropped from them (drug erythema nodosum, SJS/TEN spectrum,
+  BCG granuloma, toxic myocarditis, ~25 after two rounds of put-backs) falling into no group, where
+  a severe record with an unrecognised reaction is met, so the vaccine would be withheld. Those
+  sets are unchanged from before this date. The aminoglycoside walk uses every link (SNOMED moved
+  the salts off "is a"). Census: `tool/allergy_retired_link_census.py` ->
+  `results/allergy_retired_links.tsv`; proposals for every dropped concept, all lists:
+  `tool/allergy_retired_link_proposals.py` -> `results/allergy_retired_link_proposals.tsv` and
+  OE-ALLERGY-RETIRED-LINKS-01..44.txt (repo root; every live concept printed by name, the tool stops
+  if one is missing). To apply OpenEvidence's answer for a protective list, write its OUT concepts
+  out explicitly; never flip that list to live links wholesale.
 - 2026-12-26 (Grey "yes"): CDC's coded values list only some products under each "after previous
   dose of" observation (113 Rabies lacked Imovax 175 and RabAvert 176). The builder adds every CVX
   CDC's own cvx-to-antigen map gives the observation's antigen (policy `previous_dose_cvx`;

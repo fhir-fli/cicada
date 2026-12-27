@@ -35,6 +35,17 @@ for f in $pkgs; do
   printf '=== %s (%s)\n' "$pkg" "$bin"
   ( cd "$dir" && $bin pub get >/dev/null 2>&1 )
 
+  # The same format gate as CI (.github/workflows/ci.yml), on the same
+  # directories. Found 2026-12-27: a regenerated allergy_rules.dart passed
+  # here and failed CI on formatting alone.
+  for sub in lib test example bin tool web; do
+    if [ -d "$dir/$sub" ]; then
+      if ! ( cd "$dir" && dart format --output=none --set-exit-if-changed "$sub" >/dev/null 2>&1 ); then
+        printf '    format: %s needs dart format\n' "$sub"; fail=1
+      fi
+    fi
+  done
+
   errs=$( cd "$dir" && $bin analyze 2>&1 | grep -cE "^ *error •| error - " )
   printf '    analyze errors: %s\n' "$errs"
   [ "$errs" -eq 0 ] || fail=1

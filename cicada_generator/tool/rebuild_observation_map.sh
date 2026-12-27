@@ -35,6 +35,7 @@ python3 -I cicada_generator/tool/build_allergy_rules.py "$META" \
   cicada_generator/lib/crosswalk/observation_map_policy.json \
   cicada_generator/lib/generated_files/schedule_supporting_data.json \
   cicada/lib/generated_files/allergy_rules.dart
+dart format cicada/lib/generated_files/allergy_rules.dart
 
 # How long each pregnancy code counts and which codes end a pregnancy
 # (OpenEvidence 2026-12-19), from the sheet's decided-yes Pregnant rows.

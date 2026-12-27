@@ -1,0 +1,30 @@
+Open: 22 of 44 (this is 23 of 44).
+
+SNOMED CT once filed each concept below under a group of reactions that decides how an allergy record is read before a vaccine. SNOMED has since retired the link that put it there, so it is no longer a subtype of the group. For each, should it be in the group? I propose IN or OUT. Please confirm, or name each one you would move and why. A concept in no group is read as an unrecognised reaction.
+
+Group "allergic skin reactions". Allergic skin reactions: urticaria, wheal, angioedema, flushing, itching. Alone, the record counts as allergic but not severe; with dyspnea, syncope, collapse, vomiting or abdominal pain, as severe.
+Group "not an immediate allergy". Reactions that, when they are the only ones on the record, show it is not an immediate allergy: delayed-type (contact dermatitis, eczema, maculopapular or fixed drug eruption), injection-site disorders, immune-complex reactions (Arthus, serum sickness), and drug toxicity (ototoxicity, toxic nephropathy, neuromuscular blockade).
+Group "severe delayed, verify". Severe delayed reactions a clinician must verify: Stevens-Johnson syndrome, toxic epidermal necrolysis, DRESS, AGEP, and vasculitis.
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy" and "severe delayed, verify", abscesses and empyema (2): Abscess of aortic root; Annular abscess of aortic root.
+
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy" and "severe delayed, verify", contact, atopic and other eczema and dermatitis (1): Febrile ulceronecrotic pityriasis lichenoides acuta.
+
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy" and "severe delayed, verify", erythema and erythroderma (5): Chronic erythema nodosum migrans; Erythema nodosum due to Yersinia enterocolitica; Erythema nodosum due to streptococcal infection; Erythema nodosum due to tuberculosis; Erythema nodosum migrans.
+
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy" and "severe delayed, verify", measles and rubella (2): Measles myocarditis; Rubella myocarditis.
+
+Group "allergic skin reactions". Allergic skin reactions: urticaria, wheal, angioedema, flushing, itching. Alone, the record counts as allergic but not severe; with dyspnea, syncope, collapse, vomiting or abdominal pain, as severe.
+Group "not an immediate allergy". Reactions that, when they are the only ones on the record, show it is not an immediate allergy: delayed-type (contact dermatitis, eczema, maculopapular or fixed drug eruption), injection-site disorders, immune-complex reactions (Arthus, serum sickness), and drug toxicity (ototoxicity, toxic nephropathy, neuromuscular blockade).
+Group "latex, not counted". For latex: a record whose only reactions are contact dermatitis (delayed, type IV) does not count as latex allergy.
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy" and "latex, not counted", burns and light reactions (3): Sunburn of first degree; Sunburn of second degree; Sunburn of third degree.
+
+Group "allergic skin reactions". Allergic skin reactions: urticaria, wheal, angioedema, flushing, itching. Alone, the record counts as allergic but not severe; with dyspnea, syncope, collapse, vomiting or abdominal pain, as severe.
+Group "not an immediate allergy". Reactions that, when they are the only ones on the record, show it is not an immediate allergy: delayed-type (contact dermatitis, eczema, maculopapular or fixed drug eruption), injection-site disorders, immune-complex reactions (Arthus, serum sickness), and drug toxicity (ototoxicity, toxic nephropathy, neuromuscular blockade).
+Group "nailfold escalators". Beside a rheumatoid nailfold vasculitis, any of these makes the record "verify" instead of not met: digital gangrene, skin ulcer, neuropathy, peripheral nerve disease.
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy" and "nailfold escalators", Stevens-Johnson syndrome, toxic epidermal necrolysis and AGEP (5): Photo-induced Stevens-Johnson syndrome; Stevens Johnson syndrome AND toxic epidermal necrolysis overlap; Stevens-Johnson and toxic epidermal necrolysis overlap syndrome caused by drug; Stevens-Johnson syndrome; Stevens-Johnson syndrome caused by drug.
+
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy" and "nailfold escalators", abscesses and empyema (1): Amebic abscess of skin.
+
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy" and "nailfold escalators", contact, atopic and other eczema and dermatitis (2): Stasis dermatitis of left lower extremity due to peripheral venous hypertension; Xeroderma pigmentosum and Cockayne syndrome complex.
+
+Proposed OUT of "allergic skin reactions" and "not an immediate allergy" and "nailfold escalators", skin infections and infestations (21): Bullous pyoderma gangrenosum; Complicated donovanosis; Dermatitis of eyelid due to herpes zoster [2 by side or stage]; Donovanosis - non-genital lesion.

@@ -122,6 +122,50 @@ void main() {
     });
   });
 
+  group('reaction groups follow live SNOMED links only', () {
+    // SNOMED retired the links that once filed acute myocardial infarction
+    // and acute heart failure under a shock concept, and acute contact
+    // dermatitis under a skin-reaction concept. Concepts reached only that
+    // way are out unless the policy's retired_link_back puts them back.
+    AllergyIntolerance neo(String reaction) =>
+        _allergy(_sct, '294468006', reactions: [reaction]);
+    const acuteMi = '57054005';
+    const acuteHeartFailure = '56675007';
+    const acuteContactDermatitis = '111189002';
+
+    test('acute myocardial infarction alone is no severe reaction', () {
+      expect(severeAloneReactions, isNot(contains(acuteMi)));
+      expect(severeAloneReactions, isNot(contains(acuteHeartFailure)));
+      expect(_verdict(neo(acuteMi), '107'), AllergyAssertion.verify);
+    });
+    test('acute contact dermatitis is not an allergic skin reaction', () {
+      expect(skinReactions, isNot(contains(acuteContactDermatitis)));
+    });
+    test('delayed reactions that lost their link stay out of "met"', () {
+      AllergyIntolerance severe(String r) =>
+          _allergy(_sct, '294468006', reactions: [r], severity: 'severe');
+      // Erythema nodosum caused by drug: delayed, verify.
+      expect(_verdict(severe('297940005'), '107'), AllergyAssertion.verify);
+      // BCG skin complication and prurigo nodularis: not an immediate allergy.
+      expect(_verdict(severe('238430004'), '107'), AllergyAssertion.notMet);
+      expect(_verdict(severe('63501000'), '107'), AllergyAssertion.notMet);
+      // Lists other than the three allergic ones keep their retired-link
+      // members until OpenEvidence answers: SJS/TEN spectrum and toxic
+      // myocarditis stay verify, a BCG granuloma not met.
+      expect(_verdict(severe('768946000'), '107'), AllergyAssertion.verify);
+      expect(_verdict(severe('31993003'), '107'), AllergyAssertion.verify);
+      expect(_verdict(severe('238431000'), '107'), AllergyAssertion.notMet);
+    });
+    test('concepts put back by name keep their group', () {
+      expect(
+        severeAloneReactions,
+        containsAll(<String>['5248000', '373674001']),
+      );
+      expect(skinReactions, contains('95394008'));
+      expect(_verdict(neo('5248000'), '107'), AllergyAssertion.met);
+    });
+  });
+
   group('substance codes the map now carries', () {
     test('RxNorm 7299 neomycin, unqualified, is a 107 candidate', () {
       expect(_verdict(_allergy(_rx, '7299'), '107'), AllergyAssertion.verify);
@@ -1072,7 +1116,8 @@ void main() {
         // neo() carries severity severe: an unrecognised code would be met.
         // A child reached only through a retired SNOMED link (Janeway
         // lesion, due to infective endocarditis, which a retired link put
-        // under Arteritis) does not join: it stays not met, as on 92df1580.
+        // under Arteritis) does not join: it stays not met, an embolic lesion
+        // the policy's retired_link_back keeps in the override group.
         expect(
           _verdict(
             _allergy(_rx, '7299', reactions: ['414550002'], severity: 'severe'),

@@ -14,8 +14,9 @@ the substances' own codes with no severity, so the rule lives in the engine
 and these sets, not in the map.
 
 Every list in the policy's allergy_rules section is SNOMED CT roots; each
-root and every subtype (UMLS isa, SNOMED CT US Edition in the release) goes
-into the set. The aminoglycoside lists are exact codes for the class and,
+root and every subtype along live links (UMLS isa rows SNOMED CT has not
+retired, SNOMED CT US Edition in the release) goes into the set, plus the
+concepts the policy's retired_link_back names for that list. The aminoglycoside lists are exact codes for the class and,
 for the named non-vaccine aminoglycosides, the substance with its subtypes,
 the products with it as an active ingredient, and the RxNorm ingredient with
 its PIN, MIN and BN concepts.
@@ -62,15 +63,14 @@ def main(meta, policy_path, schedule_path, out_path):
     aui, names = umls_snomed.snomed_atoms(meta)
     relas = ('isa', 'has_active_ingredient', 'due_to')
     graph = umls_snomed.load_graph(meta, aui, relas=relas)
-    # Live SNOMED links, plus retired links out of a retired concept (an old
-    # record's code keeps its place). A retired link between live concepts
-    # made Myocarditis a Vasculitis and Infective endocarditis an Arteritis:
-    # 452 of 839 Vasculitis subtypes came only that way (review 2026-12-25),
-    # the defect the pregnancy build fixed with active_only. The 2026-12-13
-    # sets were built and reviewed over every link and are left so (a live-
-    # only rebuild drops 2,182 skin and 1,535 override codes, abscesses and
-    # contact dermatitis alike, and needs its own review); the 2026-12-25
-    # additions, which widen through due-to links, use live links.
+    # Live SNOMED links only, plus retired links out of a retired concept (an
+    # old record's code keeps its place). Until 2026-12-26 the 2026-12-13
+    # sets walked every UMLS isa row, retired ones too, and so took in 2,859
+    # live concepts SNOMED no longer files under their roots: acute
+    # myocardial infarction under Shock, abscesses and sunburn under
+    # Urticaria (census: results/allergy_retired_links.tsv). The few real
+    # members among them come back by name from the policy's
+    # retired_link_back, each sent to OpenEvidence with the rest.
     live = umls_snomed.load_graph(meta, aui, relas=relas, active_only=True)
     for rela in relas:
         for child, parents in graph[rela].items():
@@ -79,12 +79,48 @@ def main(meta, policy_path, schedule_path, out_path):
     live_inv = umls_snomed.inverted(live)
     inv = umls_snomed.inverted(graph)
 
+    back = rules['retired_link_back']
+    for key, entries in back.items():
+        if key.startswith('_'):
+            continue
+        if key not in rules:
+            raise SystemExit(f'allergy_rules retired_link_back: no list {key}')
+        for code, _ in entries:
+            if code not in names:
+                raise SystemExit(f'allergy_rules retired_link_back {key}: SNOMED {code} not live')
+
+    ruled_out = umls_snomed._descendants(
+        [code for code, _ in rules['immune_complex_exclude']], live_inv['isa'])
+
+    # Only the lists that make a reaction count as allergic walk live links
+    # now. Every other list keeps its retired-link members until
+    # OpenEvidence answers: a concept dropped from one of them (drug
+    # erythema nodosum from severe delayed, a BCG granuloma from the
+    # not-immediate list) falls into no group, and a severe record with an
+    # unrecognised reaction is met, so dropping it would withhold a vaccine
+    # on a reaction that is not an immediate allergy. A 2026-12-26 review
+    # found about 25 such concepts after two rounds of put-backs by name.
+    live_only = {'severe_alone', 'skin', 'other_system'}
+
     def subtypes(rows, key):
         roots = [code for code, _ in rows]
         for code in roots:
             if code not in names:
                 raise SystemExit(f'allergy_rules {key}: SNOMED {code} not in UMLS')
-        return umls_snomed._descendants(roots, inv['isa'])
+        if key not in live_only:
+            return umls_snomed._descendants(roots, inv['isa'])
+        found = umls_snomed._descendants(roots, live_inv['isa'])
+        named = {code for code, _ in back.get(key, ())}
+        # A concept put back brings its retired subtypes (an old record's
+        # code); every live subtype must be put back by name itself.
+        under = umls_snomed._descendants(list(named), live_inv['isa']) if named else set()
+        # Immune-complex exclusions (blood-product urticaria) need no name:
+        # they are taken out of the not-met vasculitis and immune-complex
+        # sets, the only lists whose put-backs reach them.
+        stray = {c for c in under - named - found - ruled_out if c in names}
+        if stray:
+            raise SystemExit(f'allergy_rules retired_link_back {key}: live subtypes not named: {sorted(stray)}')
+        return found | under
 
     out = ['// GENERATED by cicada_generator/tool/build_allergy_rules.py from\n'
            '// observation_map_policy.json allergy_rules and UMLS. Do not hand-edit.\n'
@@ -101,10 +137,9 @@ def main(meta, policy_path, schedule_path, out_path):
         return codes | umls_snomed._descendants(list(due), live_inv['isa']) if due else codes
 
     def widened(rows, key):
-        # Every-link subtypes as reviewed, plus the due-to children of the
-        # live-link subtypes.
-        return subtypes(rows, key) | with_due_to(
-            umls_snomed._descendants([code for code, _ in rows], live_inv['isa']))
+        # Subtypes, plus the due-to children of the live-link subtypes.
+        live_subs = umls_snomed._descendants([code for code, _ in rows], live_inv['isa'])
+        return subtypes(rows, key) | with_due_to(live_subs)
 
     def retired(key):
         return {code for code, _ in rules[key]}
@@ -221,6 +256,9 @@ def main(meta, policy_path, schedule_path, out_path):
             # 2025AB release) and still sit on old records; it must exist.
             if code not in (names if with_subtypes else all_snomed):
                 raise SystemExit(f'allergy_rules {key}: SNOMED {code} not in UMLS')
+            # Every link here, retired ones too: SNOMED moved the salts
+            # (Tobramycin sulfate, Kanamycin sulfate) off is-a, and a salt is
+            # the drug for an allergy record (measured 2026-12-26).
             found = umls_snomed._descendants([code], inv['isa']) if with_subtypes else {code}
             if with_subtypes:
                 for substance in list(found):
