@@ -525,9 +525,12 @@ class PatientForAssessment extends _$PatientForAssessment {
         // re-checks it (OpenEvidence 2026-12-22, R3: "a default expiry or a
         // re-verify flag"; countsOnItsDateOnly).
         final end = v.observation.period?.end?.valueDateTime;
+        // An abatement (or version 2's expiration date) is the sender's own
+        // end: past it, the illness is over, not to re-check.
         final lapsed =
             v.assertion == AllergyAssertion.met &&
             countsOnItsDateOnly(condition.code) &&
+            condition.abatementX == null &&
             end != null &&
             VaxDate.fromDateTime(end) <= assessedDay;
         apply(
@@ -629,8 +632,24 @@ class PatientForAssessment extends _$PatientForAssessment {
             (byNote[note] ??= <String>{}).add(observationCode);
           }
         }
+        // B9 with a reaction date: encephalopathy within 7 days of a
+        // pertussis-containing dose is 079 itself (OpenEvidence 2026-12-22,
+        // "disorder of brain: yes; with no reaction date, 079 as possible,
+        // verify"; CDSi 079 "within 7 days of administration of a previous
+        // dose of Tdap, DTP, or DTaP").
+        final dated =
+            observationCode == '079' &&
+            v.assertion == AllergyAssertion.verify &&
+            v.reason == VerifyReason.possibleMatch &&
+            _brainDisorderWithin7Days(allergy, pastDoses);
         apply(
-          v,
+          dated
+              ? (
+                  observation: v.observation,
+                  assertion: AllergyAssertion.met,
+                  reason: null,
+                )
+              : v,
           allergy.id == null ? null : 'AllergyIntolerance/${allergy.id}',
           allergy.code ?? allergy.reaction?.firstOrNull?.substance,
           once: true,
@@ -652,7 +671,12 @@ class PatientForAssessment extends _$PatientForAssessment {
         // 2026-12-13: a CVX alone never meets an "after previous dose of"
         // condition. Before 2026-12-26 a flu shot recorded as a
         // MedicationAdministration raised "allergy to verify" for 085.
-        if (pair.medication &&
+        //
+        // The same for a Procedure or Observation coded with a CVX: it is a
+        // dose given, not a reaction (found 2026-12-27 by review: a DTaP
+        // Procedure raised "allergy to verify" for 086-088, and with R2's
+        // diphtheria rows for 117 on the pneumococcal recommendation too).
+        if ((pair.medication || _namesVaccine(pair.code)) &&
             (severeAllergyObservations.contains(obs.observationCode) ||
                 nonSevereAllergyObservations.contains(obs.observationCode))) {
           continue;
@@ -1216,10 +1240,13 @@ List<ClinicalNote> _allergyNoteTexts(
 /// - acute-illness-precaution (A7, A8: "display ACIP's acute-illness
 ///   precaution, which applies to every vaccine"): on the date the illness
 ///   was recorded, as VXC23's 030 counts (countsOnItsDateOnly), or while an
-///   abatement date has not passed; a record with no date, always.
+///   abatement date has not passed; a record with no date, never (nothing
+///   says the illness is current; VXC23's 030 goes to re-check instead).
 /// - rabies-exposure (E1: "an urgent clinician alert"): while the assessment
 ///   date is within the code's own 10 days of the record's date ("Rabies
-///   exposure in previous 10 days"); a record with no date, always.
+///   exposure in previous 10 days"). A record with no date is alerted, saying
+///   so: post-exposure prophylaxis missed is the worse error (our reading;
+///   no ruling covers an undated exposure).
 /// - mmr-thrombocytopenia-precaution (A22, A23: "display as an MMR
 ///   precaution"): always; the response shows it while an MMR series owes a
 ///   dose.
@@ -1251,9 +1278,9 @@ List<ClinicalNote> _recordCodeNotes(
       switch (kind) {
         case 'acute-illness-precaution':
           final current =
-              start == null ||
-              (start <= assessedOn &&
-                  assessedOn < (end ?? start.change('1 day')));
+              start != null &&
+              start <= assessedOn &&
+              assessedOn < (end ?? start.change('1 day'));
           if (!current) continue;
           out.add((
             code: kind,
@@ -1272,8 +1299,9 @@ List<ClinicalNote> _recordCodeNotes(
           out.add((
             code: kind,
             text:
-                'Urgent: rabies exposure recorded$dated ($record). Assess for '
-                'rabies post-exposure prophylaxis today; it is not part of '
+                'Urgent: rabies exposure recorded'
+                '${start == null ? ' with no date' : dated} ($record). Assess '
+                'for rabies post-exposure prophylaxis today; it is not part of '
                 'the routine forecast.',
             references: [?reference],
             observations: const <String>[],
@@ -1295,6 +1323,44 @@ List<ClinicalNote> _recordCodeNotes(
     }
   }
   return out;
+}
+
+/// Whether [code] carries a CVX coding (a vaccine product).
+bool _namesVaccine(CodeableConcept code) => (code.coding ?? const <Coding>[])
+    .any((c) => c.system?.toString() == 'http://hl7.org/fhir/sid/cvx');
+
+/// Whether [allergy] records a reaction coded as one of the reaction codes
+/// that reach 079 (SNOMED CT 81308009 Disorder of brain), dated by its own
+/// onset (AllergyIntolerance.reaction.onset) on or within 7 days after a
+/// dose carrying pertussis.
+bool _brainDisorderWithin7Days(
+  AllergyIntolerance allergy,
+  List<VaxDose> doses,
+) {
+  for (final r in allergy.reaction ?? const <AllergyIntoleranceReaction>[]) {
+    final onset = r.onset?.valueDateTime;
+    if (onset == null) continue;
+    final reaches079 = r.manifestation.any(
+      (m) => (m.coding ?? const <Coding>[]).any(
+        (c) =>
+            c.system != null &&
+            c.code != null &&
+            reactionObservations['${canonicalCodeSystem(c.system.toString())}'
+                        '|${c.code}']
+                    ?.observation ==
+                '079',
+      ),
+    );
+    if (!reaches079) continue;
+    final day = VaxDate.fromDateTime(onset);
+    for (final d in doses) {
+      if (!antigensFromCvx(d.cvx).contains('Pertussis')) continue;
+      if (d.dateGiven <= day && day <= d.dateGiven.change('7 days')) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 /// Guillain-Barre syndrome within 6 weeks of a dose of a vaccine carrying

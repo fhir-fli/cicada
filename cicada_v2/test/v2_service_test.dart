@@ -279,6 +279,70 @@ void main() {
       expect(rsp, isNot(contains('may meet CDSi observation')));
     });
 
+    // B9 rules a dated reaction apart from an undated one: the reaction's
+    // own OBX-14 dates the reaction, never the message date.
+    test('a reaction dated by its OBX-14 carries that date as its onset', () {
+      service.handle(
+        reaction('81308009').replaceFirst('|||||F', '|||||F|||20240113'),
+      );
+      Object? onset() => [
+        for (final r in service.patient(_key)!.records)
+          if (r['resourceType'] == 'AllergyIntolerance')
+            ((r['reaction']! as List).first as Map)['onset'],
+      ].single;
+      expect(onset(), '2024-01-13');
+    });
+
+    test('an undated reaction has no reaction onset', () {
+      service.handle(reaction('81308009'));
+      final allergy = service
+          .patient(_key)!
+          .records
+          .singleWhere((r) => r['resourceType'] == 'AllergyIntolerance');
+      expect(
+        ((allergy['reaction']! as List).first as Map).containsKey('onset'),
+        isFalse,
+      );
+    });
+
+    // C4: hepatitis A disease, "possible, verify": the note goes with the
+    // hepatitis A recommendation, not into ERR.
+    test('hepatitis A disease: the record to verify goes with HepA', () {
+      service.handle(
+        _vxu('m1', [
+          'ORC|RE||9999^CLINIC',
+          'RXA|0|1|20240110|20240110|998^No vaccine administered^CVX|999'
+              '||||||||||||||NA',
+          'OBX|1|CE|59784-9^Disease with presumed immunity^LN|1|'
+              '40468003^Viral hepatitis, type A^SCT||||||F',
+        ]),
+      );
+      final rsp = service.handle(_qbp('q1'));
+      expect(rsp, contains('possible match'));
+      final err = _segments(rsp).where((s) => s.first == 'ERR').join('|');
+      expect(err, isNot(contains('possible match')));
+    });
+
+    // A7: "ACIP's acute-illness precaution, which applies to every vaccine".
+    test('acute illness recorded today: the note in more than one set', () {
+      service.handle(
+        _vxu('m1', [
+          'ORC|RE||9999^CLINIC',
+          'RXA|0|1|20240115|20240115|998^No vaccine administered^CVX|999'
+              '||||||||||||||NA',
+          'OBX|1|CE|30945-0^Vaccination contraindication^LN|1|'
+              'VXC24^acute illness^CDCPHINVS||||||F',
+        ]),
+      );
+      final rsp = service.handle(_qbp('q1'));
+      expect(
+        'acute illness'.allMatches(rsp.toLowerCase()).length,
+        greaterThan(1),
+      );
+      final err = _segments(rsp).where((s) => s.first == 'ERR').join('|');
+      expect(err.toLowerCase(), isNot(contains('acute illness')));
+    });
+
     // B6: "display, only when the attached dose is tetanus-toxoid-containing
     // or influenza".
     test('GBS after DTaP: the note goes with the DTaP recommendation', () {

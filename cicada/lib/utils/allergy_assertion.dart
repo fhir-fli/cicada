@@ -278,6 +278,7 @@ class _Reactions {
       anySevere = (allergy.reaction ?? const <AllergyIntoleranceReaction>[])
           .any((r) => r.severity?.toString() == 'severe'),
       criticalityHigh = allergy.criticality?.toString() == 'high',
+      vaccineRecord = _recordCvx(allergy).isNotEmpty,
       intolerance = allergy.type?.toString() == 'intolerance',
       untyped = allergy.type == null;
 
@@ -285,6 +286,13 @@ class _Reactions {
   final bool anySevere;
   final bool criticalityHigh;
   final bool intolerance;
+
+  /// The record names a vaccine (a CVX on its code or a reaction's
+  /// substance): only there are CDC's reaction codes, which describe what
+  /// followed a dose, read as non-allergic (OpenEvidence 2026-12-22, B2-B9
+  /// answer 31044-1 "reaction" under a dose). On a gelatin or neomycin record
+  /// they decide nothing.
+  final bool vaccineRecord;
 
   /// AllergyIntolerance.type is absent: "unspecified", not "allergy".
   final bool untyped;
@@ -319,7 +327,9 @@ class _Reactions {
       manifestations.every(
         (m) =>
             _anyIn(m, set) ||
-            (identical(set, nonAllergicReactions) && _exactNonAllergic(m)),
+            (vaccineRecord &&
+                identical(set, nonAllergicReactions) &&
+                _exactNonAllergic(m)),
       );
 
   /// Every recorded reaction is delayed-type, immune-complex, dose toxicity,
@@ -331,7 +341,7 @@ class _Reactions {
         (m) =>
             _anyIn(m, overrideReactions) ||
             _anyIn(m, nonAllergicReactions) ||
-            _exactNonAllergic(m),
+            (vaccineRecord && _exactNonAllergic(m)),
       );
 }
 

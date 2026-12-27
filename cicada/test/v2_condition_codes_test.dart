@@ -402,6 +402,158 @@ void main() {
       expect(_withCode(mmr.issues, 'gbs-influenza-precaution'), isEmpty);
     });
 
+    test('VXC23 with an abatement date still to come: 030 holds, no '
+        're-check', () {
+      final c = _condition(_cdcUrl, 'VXC23', id: 'fever', onset: '2026-12-20')
+        ..['abatementDateTime'] = '2026-12-30';
+      final r = _respond(birthDate: '1990-01-01', conditions: [c]);
+      expect(_withCode(r.issues, 'record-to-verify'), isEmpty);
+      expect(_withCode(r.issues, 'acute-illness-precaution'), hasLength(1));
+    });
+
+    test('VXC23 with no date: re-check, never met, no acute-illness note', () {
+      final verdict = conditionObservationVerdicts(
+        Condition.fromJson(_condition(_cdcUrl, 'VXC23')),
+        VaxDate(2020, 1, 1),
+      ).single;
+      expect(verdict.assertion, AllergyAssertion.verify);
+      expect(verdict.reason, VerifyReason.illnessRecheck);
+      final r = _respond(
+        birthDate: '1990-01-01',
+        conditions: [_condition(_cdcUrl, 'VXC23', id: 'fever')],
+      );
+      expect(_withCode(r.issues, 'acute-illness-precaution'), isEmpty);
+    });
+
+    test('rabies exposure with no date: alerted, saying so', () {
+      final r = _respond(
+        birthDate: '1990-01-01',
+        conditions: [_condition(_cdcUrl, 'VXC7')],
+      );
+      expect(
+        _withCode(
+          r.issues,
+          'rabies-exposure',
+        ).single.details?.text?.valueString,
+        contains('with no date'),
+      );
+    });
+
+    // 079 contraindicates the pertussis-containing vaccines; DT and Td stay.
+    Set<String> blocked(ImmunizationRecommendation? rec) => {
+      for (final x
+          in rec?.recommendation ??
+              const <ImmunizationRecommendationRecommendation>[])
+        if (x.targetDisease?.text?.valueString == 'DTaP/Tdap/Td')
+          for (final c in x.contraindicatedVaccineCode ?? <CodeableConcept>[])
+            for (final k in c.coding ?? <Coding>[]) k.code.toString(),
+    };
+
+    test('disorder of brain 3 days after a DTaP dose: 079 met, DTaP '
+        'contraindicated', () {
+      final a = _doseReaction('20', _sct, '81308009').toJson();
+      ((a['reaction'] as List).first as Map)['onset'] = '2025-03-04';
+      final r = _respond(
+        birthDate: '2024-11-01',
+        allergies: [a],
+        doses: [('20', '2025-03-01')],
+      );
+      expect(_withCode(r.issues, 'record-to-verify'), isEmpty);
+      expect(blocked(r.rec), contains('20'));
+    });
+
+    test('disorder of brain 30 days after a DTaP dose: 079 to verify', () {
+      final a = _doseReaction('20', _sct, '81308009').toJson();
+      ((a['reaction'] as List).first as Map)['onset'] = '2025-03-31';
+      final r = _respond(
+        birthDate: '2024-11-01',
+        allergies: [a],
+        doses: [('20', '2025-03-01')],
+      );
+      expect(_withCode(r.issues, 'record-to-verify'), hasLength(1));
+      expect(blocked(r.rec), isNot(contains('20')));
+    });
+
+    test('GBS after an influenza dose: the influenza note', () {
+      final r = _respond(
+        birthDate: '1990-01-01',
+        allergies: [_doseReaction('150', _cdcUrl, 'VXC13').toJson()],
+      );
+      expect(_withCode(r.issues, 'gbs-influenza-precaution'), hasLength(1));
+      expect(_withCode(r.issues, 'gbs-tetanus-precaution'), isEmpty);
+    });
+
+    // CDC's reaction codes describe what followed a dose; on a substance
+    // record they decide nothing (review 2026-12-27).
+    test(
+      'gelatin allergy, severe, with a disorder of brain: 102 still met',
+      () {
+        final gelatin = AllergyIntolerance.fromJson(<String, dynamic>{
+          'resourceType': 'AllergyIntolerance',
+          'id': 'g',
+          'patient': {'reference': 'Patient/p1'},
+          'code': {
+            'coding': [
+              {'system': _sct, 'code': '294847001'},
+            ],
+          },
+          'reaction': [
+            {
+              'manifestation': [
+                {
+                  'coding': [
+                    {'system': _sct, 'code': '81308009'},
+                  ],
+                },
+              ],
+              'severity': 'severe',
+            },
+          ],
+        });
+        expect(_allergyVerdicts(gelatin)['102'], AllergyAssertion.met);
+      },
+    );
+
+    test('a DTaP recorded as a procedure raises no allergy to verify', () {
+      final out = forecastFromParameters(
+        Parameters.fromJson(<String, dynamic>{
+          'resourceType': 'Parameters',
+          'parameter': [
+            {'name': 'assessmentDate', 'valueDate': '2026-12-27'},
+            {
+              'name': 'patient',
+              'resource': {
+                'resourceType': 'Patient',
+                'id': 'p1',
+                'birthDate': '2024-01-01',
+              },
+            },
+            {
+              'name': 'procedure',
+              'resource': {
+                'resourceType': 'Procedure',
+                'id': 'pr1',
+                'status': 'completed',
+                'subject': {'reference': 'Patient/p1'},
+                'code': {
+                  'coding': [
+                    {'system': _cvx, 'code': '20'},
+                  ],
+                },
+                'performedDateTime': '2024-03-01',
+              },
+            },
+          ],
+        }),
+      );
+      final codes = [
+        for (final p in out.parameter ?? const <ParametersParameter>[])
+          if (p.resource case final OperationOutcome o)
+            for (final i in o.issue) _code(i),
+      ];
+      expect(codes, isNot(contains('allergy-to-verify')));
+    });
+
     test('fever after DTaP: no allergy to verify', () {
       final r = _respond(
         birthDate: '2024-01-01',

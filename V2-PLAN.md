@@ -264,12 +264,16 @@ OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/c
    they bear on): VXC20 and VXC19 -> 080, VXC26 -> 076, 66071002 -> 019, 40468003 -> 018, with
    their SNOMED subtypes. Reaction codes on a vaccine record (allergy_rules): VXC9-VXC15 and
    81308009 are non-allergic, exact (before, each made the vaccine an allergy to verify); VXC15 ->
-   028; 81308009 after a pertussis-containing dose -> 079 verify (the reaction date is not compared
-   with the dose date). R2: every diphtheria-containing CVX reaches 117 (policy cross_vaccine).
+   028; 81308009 after a pertussis-containing dose -> 079 verify, or met when its own date
+   (reaction.onset, from the reaction OBX's OBX-14, never the message date) is within 7 days after
+   a pertussis-containing dose. Only on a record naming a vaccine; a Procedure or Observation coded
+   with a CVX is a dose, never a reaction. VXC23 keeps a stated end (abatement, 30944-3); with no
+   date at all it is re-check, never met; VXC7 with no date is alerted, saying so. R2: every diphtheria-containing CVX reaches 117 (policy cross_vaccine).
    Notes (policy record_notes): acute illness (VXC23, VXC24) on its date, for every vaccine;
    VXC25 takes the Arthus note and clock; thrombocytopenia (161461006, 302215000 and its 152 live
    SNOMED subtypes, ICD-10-CM D69.3-D69.6) as an MMR precaution while a measles series owes a
    dose; VXC7 an urgent rabies alert within its 10 days; GBS (VXC13) after a tetanus or influenza
    dose, per vaccine type. Not built: B2-B5's optional "display without deferral", ICD-10-CM
-   codes for hepatitis A or B disease.
+   codes for hepatitis A or B disease. Review 2026-12-27 found six defects, all fixed before
+   merge (a time-zone slip that lapsed VXC23 on its own date east of UTC among them).
 4. Proof 2 with AIRA's connector, then the AIRA request.

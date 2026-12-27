@@ -242,6 +242,7 @@ CdcRecords cdcRecords(V2Message message, Map<String, Object?> bundle) {
             code: value,
             reaction: _resource(reactions.single.$2)['valueCodeableConcept'],
             onset: start,
+            reactionOnset: _date(_text(reactions.single.$1, 14)),
           );
         } else if (question == reactionLoinc &&
             !placeholder &&
@@ -261,6 +262,7 @@ CdcRecords cdcRecords(V2Message message, Map<String, Object?> bundle) {
             },
             reaction: value,
             onset: start,
+            reactionOnset: _date(_text(s, 14)),
           );
         } else if (question == serologyLoinc) {
           made = {
@@ -346,13 +348,20 @@ Map<String, Object?> _condition(
   'abatementDateTime': ?abatement,
 };
 
-/// An AllergyIntolerance, active.
+/// An AllergyIntolerance, active. [reactionOnset] is the reaction OBX's own
+/// OBX-14 (Date/Time of the Observation), never the message date. R4
+/// AllergyIntolerance.reaction.onset, read 2026-12-27 in
+/// hl7.fhir.r4.core#4.0.1 StructureDefinition-AllergyIntolerance.json,
+/// verbatim: "Record of the date and/or time of the onset of the Reaction."
+/// OpenEvidence 2026-12-22, B9, rules a dated and an undated reaction apart
+/// ("with no reaction date, 079 as possible, verify").
 Map<String, Object?> _allergy(
   String id,
   Object? patient, {
   required Object? code,
   required Object? reaction,
   required String? onset,
+  String? reactionOnset,
 }) => {
   'resourceType': 'AllergyIntolerance',
   'id': id,
@@ -371,6 +380,7 @@ Map<String, Object?> _allergy(
   'reaction': [
     {
       'manifestation': [reaction],
+      'onset': ?reactionOnset,
     },
   ],
 };

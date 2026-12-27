@@ -104,15 +104,24 @@ List<ObservationVerdict> conditionObservationVerdicts(
                   severity: condition.severity,
                 )
           case final AllergyDecision d)
-        (
-          observation: obs.copyWith(
-            period: countsOnItsDateOnly(condition.code)
-                ? _onItsDate(period)
-                : period,
+        if (countsOnItsDateOnly(condition.code) &&
+            period.start?.valueDateTime == null)
+          // No date to count from: re-check, never met for ever (R3).
+          (
+            observation: obs.copyWith(period: period),
+            assertion: AllergyAssertion.verify,
+            reason: VerifyReason.illnessRecheck,
+          )
+        else
+          (
+            observation: obs.copyWith(
+              period: countsOnItsDateOnly(condition.code)
+                  ? _onItsDate(period)
+                  : period,
+            ),
+            assertion: d.assertion,
+            reason: d.reason,
           ),
-          assertion: d.assertion,
-          reason: d.reason,
-        ),
   ];
   if (direct) return verdicts;
   final asserted = {for (final v in verdicts) v.observation.observationCode};
@@ -144,15 +153,18 @@ bool countsOnItsDateOnly(CodeableConcept? code) =>
           c.code?.toString() == 'VXC23',
     );
 
-/// [period] ended on the day it starts: the whole of its start date.
-/// A record with no start keeps [period].
-Period? _onItsDate(Period? period) {
-  final start = period?.start?.valueDateTime;
-  if (start == null) return period;
-  final day = DateTime(start.year, start.month, start.day);
+/// [period] ended on the day it starts: the whole of its start date, as a
+/// plain FHIR date (VaxDate.toFhirDateTime: a local midnight read back in
+/// UTC lands a day early east of UTC, measured 2026-12-27 under
+/// TZ=Africa/Kampala). A period that already ends (a Condition's abatement,
+/// or the expiration date version 2 sends as 30944-3) keeps its own end; a
+/// record with no start keeps [period].
+Period _onItsDate(Period period) {
+  final start = period.start?.valueDateTime;
+  if (start == null || period.end != null) return period;
   return Period(
-    start: period!.start,
-    end: FhirDateTime.fromDateTime(day.add(const Duration(days: 1))),
+    start: period.start,
+    end: VaxDate.fromDateTime(start).change('1 day').toFhirDateTime(),
   );
 }
 

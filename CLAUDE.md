@@ -640,7 +640,11 @@ test cases send CDSi observation codes directly and never reach this path**;
   medication record; the closure carries inexact roots too. Policy `cdcphinvs` holds CDC local
   codes CDC's Coded Observations omit (VXC15 028, VXC19 080 inexact, VXC23 030, VXC26 076
   inexact); `snomed` gains 018/019 inexact (hepatitis A/B disease) and 112 (402306009). VXC23
-  counts on its own date only (`countsOnItsDateOnly`), then re-check (`illnessRecheck`).
+  counts on its own date only (`countsOnItsDateOnly`), then re-check (`illnessRecheck`); a stated
+  end (abatement) is kept, and with no date it is re-check, never met. 81308009 on a pertussis
+  record meets 079 when `reaction.onset` is within 7 days after a pertussis dose (v2 writes OBX-14
+  there, never MSH-7). CDC reaction codes are non-allergic only on records naming a CVX; a Procedure
+  or Observation coded with a CVX asserts no allergy observation.
   `cross_vaccine` adds every diphtheria CVX to 117 (R2); a vaccine record's notes skip 117
   (`crossVaccineObservations`). `allergy_rules` `exact_non_allergic` (VXC9-VXC15, 81308009, exact),
   `reaction_observations` (VXC15 028, 81308009 079 verify after pertussis), `gbs_after_dose`.
