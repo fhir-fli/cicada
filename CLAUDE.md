@@ -341,7 +341,8 @@ test cases send CDSi observation codes directly and never reach this path**;
   the roots that keep subtypes (septic shock, orthostatic hypotension, hot flashes and dysmenorrhea had
   counted as allergic). Retired "on examination" and NOS codes count only when listed. OpenEvidence
   2026-12-26 (`oe_answers/allergy-roots-2026-12-26.md`, built the same day) confirmed it with changes:
-  asystole and electromechanical dissociation are cardiac arrest; physical and chronic urticarias,
+  asystole and electromechanical dissociation are cardiac arrest; physical and chronic urticarias
+  (traumatic and reflex urticaria too, Grey 2026-12-27),
   Skeeter syndrome, one-eye itching, injection-site urticaria, dialysis and contrast reactions and
   eczema terms go to the clinician (unrecognised); named-cause shock, arrest and hypotension,
   menopausal flushing, bradykinin angioedema and congenital stridor are `non_allergic` (an

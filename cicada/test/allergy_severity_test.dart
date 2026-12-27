@@ -256,6 +256,9 @@ void main() {
       for (final code in [
         '51611005', '7632005', '73098005', '10347006', '74774004', //
         '238694002', '1335905003', '16227771000119102', //
+        // Traumatic and reflex urticaria: physical triggers (Grey 2026-12-27,
+        // following the same ruling).
+        '74026008', '238693008', '403584000', //
       ]) {
         expect(skinReactions, isNot(contains(code)), reason: code);
       }
