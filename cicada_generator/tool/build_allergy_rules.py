@@ -14,9 +14,12 @@ the substances' own codes with no severity, so the rule lives in the engine
 and these sets, not in the map.
 
 Every list in the policy's allergy_rules section is SNOMED CT roots; each
-root and every subtype along live links (UMLS isa rows SNOMED CT has not
-retired, SNOMED CT US Edition in the release) goes into the set, plus the
-concepts the policy's retired_link_back names for that list. The aminoglycoside lists are exact codes for the class and,
+root and its subtypes go into the set. The three lists that make a reaction
+allergic (LIVE_ONLY) walk live links only (UMLS isa rows SNOMED CT has not
+retired), add the concepts the policy's retired_link_back names, take only
+the root and the listed codes for a root in root_only, and drop the
+allergic_exclude concepts with their subtypes; the other lists walk every
+link. The aminoglycoside lists are exact codes for the class and,
 for the named non-vaccine aminoglycosides, the substance with its subtypes,
 the products with it as an active ingredient, and the RxNorm ingredient with
 its PIN, MIN and BN concepts.
@@ -74,8 +77,8 @@ def main(meta, policy_path, schedule_path, out_path):
     # myocardial infarction under Shock, abscesses and sunburn under
     # Urticaria (census: results/allergy_retired_links.tsv). The few real
     # members among them come back by name from the policy's
-    # retired_link_back; the LIVE_ONLY lists' put-backs and drops go to
-    # OpenEvidence (tool/allergy_retired_link_proposals.py).
+    # retired_link_back; those put-backs were asked of OpenEvidence with the
+    # root_only rule (2026-12-26).
     live = umls_snomed.load_graph(meta, aui, relas=relas, active_only=True)
     for rela in relas:
         for child, parents in graph[rela].items():
@@ -106,6 +109,35 @@ def main(meta, policy_path, schedule_path, out_path):
     # on a reaction that is not an immediate allergy. A 2026-12-26 review
     # found about 25 such concepts after two rounds of put-backs by name.
 
+    # Broad roots (Shock, Hypotension, Itching, Abdominal pain, ...) count only
+    # themselves and the exact codes the policy's root_only names, and
+    # allergic_exclude takes non-allergic conditions (hereditary angioedema,
+    # urticarial vasculitis) with their subtypes out of the other roots:
+    # Claude's 2026-12-26 audit found septic shock, orthostatic hypotension,
+    # menopausal flushing and dysmenorrhea counting as allergic reactions.
+    root_only = rules['root_only']
+    live_roots = {code for key in LIVE_ONLY for code, _ in rules[key]}
+    for root, keeps in root_only.items():
+        if root not in live_roots:
+            raise SystemExit(f'allergy_rules root_only {root}: not a root of {LIVE_ONLY}')
+        # Retired codes (On examination ..., ... NOS) sit under their root
+        # through the links out of a retired concept that live keeps.
+        under_root = umls_snomed._descendants([root], live_inv['isa'])
+        for code, _ in keeps:
+            if code not in under_root:
+                raise SystemExit(f'allergy_rules root_only {root}: {code} is not a subtype')
+    # Urticarial reaction to blood product sits under Immune complex urticaria,
+    # but OpenEvidence took it out of the immune-complex reactions
+    # (immune_complex_exclude), so excluding that parent keeps it.
+    allergic_exclude = umls_snomed._descendants(
+        [code for code, _ in rules['allergic_exclude']], live_inv['isa']) - ruled_out
+    put_back = [code for key in LIVE_ONLY for code, _ in back.get(key, ())]
+    walked = set().union(*(umls_snomed._descendants([c], live_inv['isa'])
+                           for c in [*live_roots - set(root_only), *put_back]))
+    stale = {code for code, _ in rules['allergic_exclude'] if code not in walked}
+    if stale:
+        raise SystemExit(f'allergy_rules allergic_exclude: under no subtype-keeping root {sorted(stale)}')
+
     def subtypes(rows, key):
         roots = [code for code, _ in rows]
         for code in roots:
@@ -113,11 +145,18 @@ def main(meta, policy_path, schedule_path, out_path):
                 raise SystemExit(f'allergy_rules {key}: SNOMED {code} not in UMLS')
         if key not in LIVE_ONLY:
             return umls_snomed._descendants(roots, inv['isa'])
-        found = umls_snomed._descendants(roots, live_inv['isa'])
+        found = set()
+        for code in roots:
+            if code in root_only:
+                found |= {code} | {k for k, _ in root_only[code]}
+            else:
+                found |= umls_snomed._descendants([code], live_inv['isa'])
+        found -= allergic_exclude
         named = {code for code, _ in back.get(key, ())}
         # A concept put back brings its retired subtypes (an old record's
         # code); every live subtype must be put back by name itself.
-        under = umls_snomed._descendants(list(named), live_inv['isa']) if named else set()
+        under = (umls_snomed._descendants(list(named), live_inv['isa'])
+                 if named else set()) - allergic_exclude
         # Immune-complex exclusions (blood-product urticaria) need no name:
         # they are taken out of the not-met vasculitis and immune-complex
         # sets, the only lists whose put-backs reach them.
@@ -156,6 +195,12 @@ def main(meta, policy_path, schedule_path, out_path):
         codes = subtypes(rules[key], key)
         if key == 'other_system':
             codes -= subtypes(rules['other_system_except'], 'other_system_except')
+        if key in LIVE_ONLY:
+            lost = {k for c, _ in rules[key] if c in root_only
+                    for k, _ in root_only[c] if k not in codes}
+            if lost:
+                raise SystemExit(f'allergy_rules root_only: {key} keeps {sorted(lost)} '
+                                 'but a later rule removes them')
         if key == 'severe_delayed':
             # A due-to child of a verify concept is verify (keep included).
             codes = (widened(rules[key], key) | keep) - vasculitis_not_met
@@ -163,7 +208,13 @@ def main(meta, policy_path, schedule_path, out_path):
             codes |= vasculitis_not_met
         sizes[key] = len(codes)
         roots = ', '.join(f'{c} {d}' for c, d in rules[key])
-        out.append(dart_set(dart, f'SNOMED CT reactions, with subtypes: {roots}.', codes))
+        if key in LIVE_ONLY:
+            broad = ', '.join(c for c, _ in rules[key] if c in root_only)
+            doc = (f'SNOMED CT reactions, with subtypes: {roots}. Roots {broad} count only '
+                   'themselves and the codes in policy root_only; allergic_exclude is left out.')
+        else:
+            doc = f'SNOMED CT reactions, with subtypes: {roots}.'
+        out.append(dart_set(dart, doc, codes))
 
     immune_complex = ((widened(rules['immune_complex'], 'immune_complex') - keep - excluded)
                       | retired('severe_delayed_except_retired'))
