@@ -908,6 +908,11 @@ const _systemNames = <String, String>{
   'http://www.nlm.nih.gov/research/umls/rxnorm': 'RxNorm',
   'http://hl7.org/fhir/sid/icd-10-cm': 'ICD-10-CM',
   'http://loinc.org': 'LOINC',
+  // CDC's local codes (VXC18 and the like): HL7 Terminology's NamingSystem
+  // CDCLocal lists both forms, and _systemAliases reads both.
+  'urn:oid:2.16.840.1.114222.4.5.274': 'CDC',
+  'https://phinvads.cdc.gov/vads/ViewCodeSystem.action?id=2.16.840.1.114222.4.5.274':
+      'CDC',
 };
 
 /// Whether a Condition or AllergyIntolerance verificationStatus marks the

@@ -265,13 +265,67 @@ void main() {
       expect(r.json, contains('(the allergy record "CVX 212")'));
     });
 
+    test('a record coded only with a CDC code is named by it', () {
+      // HL7 version 2 senders code contraindications with CDC's VXC codes.
+      final r = evaluateForForecast(
+        Parameters.fromJson({
+          'resourceType': 'Parameters',
+          'parameter': [
+            {'name': 'assessmentDate', 'valueDate': '2026-10-15'},
+            {
+              'name': 'patient',
+              'resource': {
+                'resourceType': 'Patient',
+                'id': 'p1',
+                'birthDate': '2025-06-01',
+              },
+            },
+            {
+              'name': 'allergy',
+              'resource': {
+                'resourceType': 'AllergyIntolerance',
+                'id': 'a0',
+                'patient': {'reference': 'Patient/p1'},
+                'code': {
+                  'coding': [
+                    {
+                      'system':
+                          'https://phinvads.cdc.gov/vads/ViewCodeSystem'
+                          '.action?id=2.16.840.1.114222.4.5.274',
+                      'code': 'VXC18',
+                    },
+                  ],
+                },
+                // A reaction the rules do not class: an allergy to verify,
+                // whose note names the record.
+                'reaction': [
+                  {
+                    'manifestation': [
+                      {
+                        'coding': [
+                          {'system': 'urn:example:local', 'code': 'R1'},
+                        ],
+                      },
+                    ],
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+      );
+      final json = buildImmdsResponse(r).toJson().toString();
+      expect(json, contains('"CDC VXC18"'));
+      expect(json, isNot(contains('"https://phinvads')));
+    });
+
     test('Janssen: nothing blocked, an allergist-review note', () {
       final r = _run(['212']);
       expect(_wholeGroup(r.result, 'COVID-19'), isFalse);
       expect(_blocked(r.result, 'COVID-19'), isEmpty);
       expect(r.notes, contains('covid-allergist-review'));
       // The note names the record in its expression.
-      expect(r.json, contains("ofType(AllergyIntolerance).where(id=\'a0\')"));
+      expect(r.json, contains("ofType(AllergyIntolerance).where(id='a0')"));
     });
   });
 }
