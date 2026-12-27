@@ -37,6 +37,14 @@ python3 -I cicada_generator/tool/build_allergy_rules.py "$META" \
   cicada/lib/generated_files/allergy_rules.dart
 dart format cicada/lib/generated_files/allergy_rules.dart
 
+# Chart codes that meet no CDSi observation but carry a note for the
+# clinician (OpenEvidence 2026-12-22: acute illness, Arthus, thrombocytopenia,
+# rabies exposure).
+python3 -I cicada_generator/tool/build_record_note_codes.py "$META" \
+  cicada_generator/lib/crosswalk/observation_map_policy.json \
+  cicada/lib/generated_files/record_note_codes.dart
+dart format cicada/lib/generated_files/record_note_codes.dart
+
 # How long each pregnancy code counts and which codes end a pregnancy
 # (OpenEvidence 2026-12-19), from the sheet's decided-yes Pregnant rows.
 python3 -I cicada_generator/tool/build_pregnancy_rules.py CROSSWALK-REVIEW.tsv "$META" \

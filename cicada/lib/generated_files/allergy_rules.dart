@@ -11671,3 +11671,52 @@ const Set<String> otherAminoglycosideCodes = <String>{
 
 /// The observations otherAminoglycosideCodes reaches.
 const Set<String> otherAminoglycosideObservations = <String>{'106', '107'};
+
+/// Reaction codes (system|code, exact, no subtypes) that are non-allergic:
+/// CDC's reaction codes for crying, collapse, convulsions, fever, GBS, rash and
+/// intussusception after a dose, and SNOMED CT 81308009 Disorder of brain
+/// (OpenEvidence 2026-12-22, B2-B9).
+const Set<String> exactNonAllergicReactions = <String>{
+  'http://snomed.info/sct|81308009',
+  'urn:oid:2.16.840.1.114222.4.5.274|VXC10',
+  'urn:oid:2.16.840.1.114222.4.5.274|VXC11',
+  'urn:oid:2.16.840.1.114222.4.5.274|VXC12',
+  'urn:oid:2.16.840.1.114222.4.5.274|VXC13',
+  'urn:oid:2.16.840.1.114222.4.5.274|VXC14',
+  'urn:oid:2.16.840.1.114222.4.5.274|VXC15',
+  'urn:oid:2.16.840.1.114222.4.5.274|VXC9',
+};
+
+/// What a reaction code on a vaccine allergy record asserts, beside the
+/// allergy observations (OpenEvidence 2026-12-22, B8, B9): the observation,
+/// whether as "possible, verify", and the antigens the record's vaccine must
+/// carry (none: any record).
+const Map<String, ({String observation, bool verify, Set<String> antigens})>
+reactionObservations = {
+  'urn:oid:2.16.840.1.114222.4.5.274|VXC15': (
+    observation: '028',
+    verify: false,
+    antigens: <String>{},
+  ),
+  'http://snomed.info/sct|81308009': (
+    observation: '079',
+    verify: true,
+    antigens: <String>{'Pertussis'},
+  ),
+};
+
+/// Guillain-Barre syndrome within 6 weeks of a dose (system|code): a note when
+/// the vaccine carries a gbsAfterDoseAntigens antigen (OpenEvidence 2026-12-22,
+/// B6).
+const Set<String> gbsAfterDoseReactions = <String>{
+  'urn:oid:2.16.840.1.114222.4.5.274|VXC13',
+};
+
+/// Observations a vaccine record reaches through another vaccine's antigen
+/// (policy cross_vaccine; OpenEvidence 2026-12-22, R2: 117 after a
+/// diphtheria-containing dose). A vaccine record's notes stay with its own
+/// vaccine.
+const Set<String> crossVaccineObservations = <String>{'117'};
+
+/// The antigens whose dose GBS within 6 weeks makes a precaution for the next.
+const Set<String> gbsAfterDoseAntigens = <String>{'Influenza', 'Tetanus'};

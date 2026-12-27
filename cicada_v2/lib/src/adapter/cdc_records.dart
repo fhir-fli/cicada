@@ -42,12 +42,12 @@
 /// whether a severe-allergy contraindication is met.
 ///
 /// This file only decides which record each answer becomes. What a record
-/// means for the forecast is the forecaster's observation map. On 2026-12-27
-/// eight of the ruling's codes had no row there (VXC15, VXC20, VXC23, VXC26,
-/// 402306009, 81308009, 66071002, 40468003), the cross-vaccine part of R2
-/// (anaphylaxis after a diphtheria-toxoid dose asserting 117) was not built,
-/// and neither were the ruling's displays (A3, A7-A9, A22, A23, B6, E1);
-/// V2-PLAN.md, step 3b.
+/// means for the forecast is the forecaster's: its observation map (VXC15,
+/// VXC19, VXC20, VXC23, VXC26, 402306009, 66071002 and 40468003, some as
+/// "possible, verify"), its allergy rules (CDC's reaction codes, 81308009,
+/// and R2's 117 after a diphtheria-containing dose) and its notes for the
+/// clinician (A7-A9, A22, A23, B6, E1), all built 2026-12-27 (V2-PLAN.md,
+/// step 3b), so a FHIR caller sending CDC's codes gets the same.
 library;
 
 import 'package:cicada_v2/src/interpreter/v2_message.dart';

@@ -262,6 +262,34 @@ void main() {
     });
   });
 
+  group("CDC's reaction codes under a dose (V2-PLAN step 3b)", () {
+    String reaction(String code) => _vxu('m1', [
+      'ORC|RE||20240110-20^CLINIC\r'
+          'RXA|0|1|20240110|20240110|20^DTaP^CVX|999|||01^Historical^NIP001'
+          '||||||||PMC^^MVX|||CP|A',
+      'OBX|1|CE|31044-1^Reaction^LN|1|$code^reaction^CDCPHINVS||||||F',
+    ]);
+
+    // OpenEvidence 2026-12-22 (v2-condition-codes-2026-12-22.md), B4: fever
+    // over 40.5 C, "none"; before 2026-12-27 it made the DTaP record an
+    // allergy to verify.
+    test('fever after DTaP: no allergy to verify in the reply', () {
+      service.handle(reaction('VXC12'));
+      final rsp = service.handle(_qbp('q1'));
+      expect(rsp, isNot(contains('may meet CDSi observation')));
+    });
+
+    // B6: "display, only when the attached dose is tetanus-toxoid-containing
+    // or influenza".
+    test('GBS after DTaP: the note goes with the DTaP recommendation', () {
+      service.handle(reaction('VXC13'));
+      final rsp = service.handle(_qbp('q1'));
+      expect(rsp, contains('Guillain-Barre syndrome within 6 weeks'));
+      final err = _segments(rsp).where((s) => s.first == 'ERR').join('|');
+      expect(err, isNot(contains('Guillain-Barre')));
+    });
+  });
+
   group('a dose without a date', () {
     test('a VXU whose RXA-3 is empty: AE 101 at RXA-3, nothing kept', () {
       final ack = service.handle(

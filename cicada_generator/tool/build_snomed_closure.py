@@ -21,9 +21,10 @@ ConceptMap the builder just wrote, so the replacement codes are in it, and is
 run by rebuild_observation_map.sh after the builder.
 
 WHICH CODES. Every SNOMED source code in the ConceptMap with at least one
-asserting target ('equivalent' or 'wider'): a descendant of a code that
-asserts nothing would assert nothing either (the engine calls `asserted` on
-the ancestor).
+asserting target ('equivalent' or 'wider') or possible-match target
+('inexact', which a subtype carries as "possible, verify"): a descendant of a
+code that asserts nothing would assert nothing either (the engine calls
+`asserted` on the ancestor).
 
 SOURCE. tx.fhir.org ValueSet/$expand with filter concept is-a, paged, newest
 International release. A retired code has no descendants there, though older
@@ -102,7 +103,7 @@ def descendants(code):
 def asserting_snomed(concept_map_path):
     cm = json.load(open(concept_map_path, encoding='utf-8'))
     return sorted({e['code'] for g in cm['group'] if g['source'] == SNOMED for e in g['element']
-                   if any(t['equivalence'] in ('equivalent', 'wider') for t in e['target'])})
+                   if any(t['equivalence'] in ('equivalent', 'wider', 'inexact') for t in e['target'])})
 
 
 def retired_subtypes(meta, codes):

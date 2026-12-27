@@ -115,6 +115,18 @@ Description: "Records a clinician should check, reported as warnings in the outc
 * #pregnancy-dates-disagree "Pregnancy dates disagree" "Two pregnancy dating sources disagree by more than 7 days after allowing for the Z3A range; a general dating alert, separate from the RSV note (OpenEvidence 2026-12-25)."
 * #partial-doses-combined "Two partial doses combined" "Two partially administered doses of one product, manufacturer and route on one day, each below and together at least the full volume; counted as one dose (OpenEvidence 2026-12-24)."
 * #partial-doses-to-review "Two partial doses to review" "Two partially administered doses on one day that do not meet every test for combining into one dose; neither is counted."
+* #record-to-verify "Record to verify" "A record whose code is only a possible match for a CDSi observation (OpenEvidence 2026-12-22: thimerosal or an unnamed vaccine's components for 080, an unstable neurologic disorder for 076, hepatitis A or B disease for 018 or 019, disorder of brain after a pertussis-containing dose for 079), or an acute febrile illness (CDC VXC23) whose date has passed. Treated as not met and listed on each recommendation it bears on."
+* #arthus-precaution "Arthus reaction: tetanus or diphtheria toxoid precaution" "An Arthus reaction after a tetanus- or diphtheria-toxoid dose (an allergy record, or CDC's VXC25): defer until 10 years after the last tetanus-toxoid-containing dose (OpenEvidence 2026-12-25 and 2026-12-22)."
+* #arthus-carrier-verify "Arthus reaction after a toxoid-carrier conjugate" "An Arthus reaction after a conjugate vaccine with a tetanus- or diphtheria-toxoid carrier; whether ACIP's precaution applies is for the clinician (OpenEvidence 2026-12-25)."
+* #rabies-immune-complex "Immune-complex reaction after rabies vaccine" "Avoid further pre-exposure or booster doses unless risk is high; never withhold post-exposure prophylaxis on this basis (OpenEvidence 2026-12-25)."
+* #immune-complex-after-dose "Immune-complex reaction after a dose" "Not a contraindication; clinical review before the next dose (OpenEvidence 2026-12-25)."
+* #covid-allergist-review "COVID-19 reaction: allergist review" "A reaction to a COVID-19 vaccine that is neither mRNA nor Novavax: not a contraindication to either; refer to an allergist (OpenEvidence 2026-12-26)."
+* #influenza-type-precaution "Influenza vaccine type precaution" "After a severe allergic reaction to one influenza vaccine type, the types still allowed are given in a supervised setting (OpenEvidence 2026-12-26)."
+* #gbs-tetanus-precaution "Guillain-Barre syndrome after a tetanus-toxoid dose" "Guillain-Barre syndrome within 6 weeks of a tetanus-toxoid-containing dose: a precaution for further doses (OpenEvidence 2026-12-22, B6)."
+* #gbs-influenza-precaution "Guillain-Barre syndrome after an influenza dose" "Guillain-Barre syndrome within 6 weeks of an influenza dose: a precaution for further doses (OpenEvidence 2026-12-22, B6)."
+* #acute-illness-precaution "Moderate or severe acute illness" "Recorded on the assessment date (CDC VXC23, VXC24): a precaution for every vaccine; defer until it improves (OpenEvidence 2026-12-22, A7, A8)."
+* #mmr-thrombocytopenia-precaution "Thrombocytopenia: MMR precaution" "A history of thrombocytopenia or thrombocytopenic purpura: a precaution for MMR and MMRV vaccine, shown while a measles series owes a dose (OpenEvidence 2026-12-22, A22, A23)."
+* #rabies-exposure "Rabies exposure: urgent" "A rabies exposure recorded within the last 10 days (CDC VXC7): assess for post-exposure prophylaxis today (OpenEvidence 2026-12-22, E1)."
 
 ValueSet: ClinicalCheckVS
 Id: clinical-check-vs

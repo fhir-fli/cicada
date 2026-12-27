@@ -236,11 +236,13 @@ String buildRspZ42(
           .where(
             (i) =>
                 (_noteGroups[_issueCode(i)] ?? const {}).contains(group) ||
+                _everyGroupNotes.contains(_issueCode(i)) ||
                 // "Put 'verify this allergy record' in every
                 // recommendation set the allergy affects" (OpenEvidence
                 // 2026-12-25, 7): the engine lists the record on each
                 // recommendation it would contraindicate.
-                (_issueCode(i) == 'allergy-to-verify' &&
+                ((_issueCode(i) == 'allergy-to-verify' ||
+                        _issueCode(i) == 'record-to-verify') &&
                     _allergyBearsOn(i, group, supporting)) ||
                 // OpenEvidence 2026-12-25: "warn only for the implicated
                 // vaccine and others sharing its antigen".
@@ -329,7 +331,18 @@ const _noteGroups = <String, Set<String>>{
   // note, further COVID-19 doses.
   'influenza-type-precaution': {'Influenza'},
   'covid-allergist-review': {'COVID-19'},
+  // OpenEvidence 2026-12-22 (v2-condition-codes-2026-12-22.md): A22-A23 "an
+  // MMR precaution"; E1 rabies exposure; B6 GBS, for further doses of the
+  // vaccine type it followed.
+  'mmr-thrombocytopenia-precaution': {'MMR'},
+  'rabies-exposure': {'Rabies'},
+  'gbs-tetanus-precaution': {'DTaP/Tdap/Td'},
+  'gbs-influenza-precaution': {'Influenza'},
 };
+
+/// Notes for every recommendation set: OpenEvidence 2026-12-22, A7, "ACIP's
+/// acute-illness precaution, which applies to every vaccine".
+const _everyGroupNotes = {'acute-illness-precaution'};
 
 /// The issue's code in the forecaster's clinical-check or data-integrity
 /// code system.
@@ -417,7 +430,9 @@ List<String> _issueObservations(OperationOutcomeIssue i) => [
       c.code!.valueString!,
 ];
 
-/// Whether CDSi [observation] is a contraindication of an antigen in [group].
+/// Whether CDSi [observation] is a contraindication of an antigen in [group],
+/// or evidence of immunity to one (a hepatitis A disease record to verify,
+/// OpenEvidence 2026-12-22 C4, bears on the hepatitis A recommendation).
 bool _observationBearsOn(String observation, String? group) {
   for (final antigen in _groupAntigens[group] ?? const <String>[]) {
     final ci = antigenSupportingDataMap[antigen]?.contraindications;
@@ -429,6 +444,10 @@ bool _observationBearsOn(String observation, String? group) {
       for (final c
           in ci?.vaccine?.contraindication ?? const <VaccineContraindication>[])
         c.observationCode,
+      for (final h
+          in antigenSupportingDataMap[antigen]?.immunity?.clinicalHistory ??
+              const <ClinicalHistory>[])
+        h.guidelineCode,
     };
     if (codes.contains(observation)) return true;
   }

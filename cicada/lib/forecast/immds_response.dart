@@ -283,7 +283,7 @@ List<OperationOutcomeIssue> _allergyToVerifyIssues(ForecastResult result) {
             coding: <Coding>[
               Coding(
                 system: '$_cicadaCs/clinical-check'.toFhirUri,
-                code: 'allergy-to-verify'.toFhirCode,
+                code: _verifyIssueCode(reasons[(entry.key, source)]).toFhirCode,
               ),
               // The CDSi observation the record may meet, in the system the
               // observation ConceptMap targets.
@@ -296,8 +296,8 @@ List<OperationOutcomeIssue> _allergyToVerifyIssues(ForecastResult result) {
                 '${_capitalized(recordName(source))} may meet CDSi '
                         'observation ${entry.key} "${titles[entry.key]}", but '
                         '${_verifyReasonsText(reasons[(entry.key, source)])}. '
-                        'It was treated as not met. Check it before giving a '
-                        'vaccine it would contraindicate.'
+                        'It was treated as not met. '
+                        '${_lastSentence(entry.key)}'
                     .toFhirString,
           ),
           // The record at fault, as a FHIRPath into the request (R4
@@ -313,6 +313,16 @@ List<OperationOutcomeIssue> _allergyToVerifyIssues(ForecastResult result) {
         ),
   ];
 }
+
+/// The last sentence of a record-to-verify warning, for an observation that
+/// is evidence of immunity and for one that is a contraindication.
+const _ifImmune =
+    'If it is confirmed, the vaccine against that disease is not needed.';
+const _ifContraindication =
+    'Check it before giving a vaccine it would contraindicate.';
+
+String _lastSentence(String observation) =>
+    _immunityCodes().contains(observation) ? _ifImmune : _ifContraindication;
 
 /// Why the record was left to verify, as the warning says it
 /// ([VerifyReason]; each path is OpenEvidence's, 2026-12-13, cicada/CLAUDE.md).
@@ -354,12 +364,43 @@ String _verifyReasonText(VerifyReason? reason) => switch (reason) {
   VerifyReason.unclassifiedReaction =>
     'it records no allergy or intolerance type, and its reaction cannot be '
         'classed as allergic or non-allergic',
+  // OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md):
+  // "possible, verify".
+  VerifyReason.possibleMatch => 'its code is only a possible match for it',
+  VerifyReason.illnessRecheck =>
+    'it counts only on the date it was recorded, which has passed; confirm '
+        'the illness has resolved',
   null => 'its record could not be classed',
 };
 
-/// The allergy records to verify ([_allergyToVerifyIssues]) whose
-/// observation is a contraindication of a vaccine group or vaccine in
-/// [vgf]'s series.
+/// The issue code of a record to verify: allergy-to-verify for an allergy
+/// record's reasons, record-to-verify when every reason is a possible match
+/// or a re-check, which are not about an allergy (hepatitis A disease, an
+/// acute illness).
+String _verifyIssueCode(Set<VerifyReason>? reasons) =>
+    reasons != null &&
+        reasons.isNotEmpty &&
+        reasons.every(
+          (r) =>
+              r == VerifyReason.possibleMatch ||
+              r == VerifyReason.illnessRecheck,
+        )
+    ? 'record-to-verify'
+    : 'allergy-to-verify';
+
+/// The CDSi observations that are evidence of immunity (each antigen's
+/// immunity clinical history), where a record to verify would stop a
+/// recommendation rather than a contraindication.
+Set<String> _immunityCodes() => {
+  for (final ag in activeAntigenMap.values)
+    for (final h in ag.immunity?.clinicalHistory ?? const <ClinicalHistory>[])
+      ?h.guidelineCode,
+};
+
+/// The records to verify ([_allergyToVerifyIssues]) whose observation is a
+/// contraindication of a vaccine group or vaccine in [vgf]'s series, or
+/// evidence of immunity to its disease (hepatitis A disease to verify, on
+/// the hepatitis A recommendation).
 List<SupportingResource> _allergiesToVerify(
   VaccineGroupForecast vgf,
   VaxPatient patient,
@@ -376,6 +417,11 @@ List<SupportingResource> _allergiesToVerify(
     for (final c
         in ci?.vaccine?.contraindication ?? const <VaccineContraindication>[]) {
       if (c.observationCode != null) codes.add(c.observationCode!);
+    }
+    for (final h
+        in activeAntigenMap[s.targetDisease]?.immunity?.clinicalHistory ??
+            const <ClinicalHistory>[]) {
+      if (h.guidelineCode != null) codes.add(h.guidelineCode!);
     }
   }
   final refs = <SupportingResource>{
@@ -412,6 +458,13 @@ List<OperationOutcomeIssue> _clinicalNoteIssues(ForecastResult result) => [
   for (final note in result.patient.clinicalNotes)
     if (switch (note.code) {
       'tdap-in-pregnancy' => _pregnancySeriesOwes(result, 'Pertussis'),
+      // OpenEvidence 2026-12-22, A22-A23: "display as an MMR precaution",
+      // so only while a measles series owes a dose.
+      'mmr-thrombocytopenia-precaution' =>
+        result.agMap['Measles']?.groups.values
+                .expand((g) => g.series)
+                .any((s) => s.shouldRecieveAnotherDose) ??
+            false,
       // "Season: show it only when RSV vaccine is in season" (OpenEvidence
       // 2026-12-25). The same code carries 1c's third-trimester note, which
       // also asks for confirmation "before giving RSV vaccine"; out of season

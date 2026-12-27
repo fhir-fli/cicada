@@ -51,7 +51,8 @@ def asserting(concept_map_path):
             continue
         for e in g['element']:
             for t in e['target']:
-                if t['equivalence'] in ('equivalent', 'wider'):
+                # 'inexact' (possible, verify) too: a subtype carries it as such.
+                if t['equivalence'] in ('equivalent', 'wider', 'inexact'):
                     out[e['code']][t['code']] = e.get('display', '')
     return out
 

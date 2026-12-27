@@ -633,6 +633,22 @@ test cases send CDSi observation codes directly and never reach this path**;
   CVX (`vaccineGroupCvx`, now checked against CDC's VG table in `test/cdc_tables/VG.txt` by
   `test/vaccine_group_cvx_test.dart`).
 
+- 2026-12-27 (Grey "yes"), the rest of OpenEvidence's 2026-12-22 ruling on CDC's IIS value sets
+  (`oe_answers/v2-condition-codes-2026-12-22.md`, V2-PLAN.md step 3b). ConceptMap equivalence
+  `inexact` is "possible, verify": a Condition or allergy record gets a verify verdict
+  (`VerifyReason.possibleMatch`, issue code record-to-verify), never an Observation, Procedure or
+  medication record; the closure carries inexact roots too. Policy `cdcphinvs` holds CDC local
+  codes CDC's Coded Observations omit (VXC15 028, VXC19 080 inexact, VXC23 030, VXC26 076
+  inexact); `snomed` gains 018/019 inexact (hepatitis A/B disease) and 112 (402306009). VXC23
+  counts on its own date only (`countsOnItsDateOnly`), then re-check (`illnessRecheck`).
+  `cross_vaccine` adds every diphtheria CVX to 117 (R2); a vaccine record's notes skip 117
+  (`crossVaccineObservations`). `allergy_rules` `exact_non_allergic` (VXC9-VXC15, 81308009, exact),
+  `reaction_observations` (VXC15 028, 81308009 079 verify after pertussis), `gbs_after_dose`.
+  `record_notes` -> `generated_files/record_note_codes.dart` (`tool/build_record_note_codes.py`):
+  acute-illness-precaution, arthus-precaution (VXC25), mmr-thrombocytopenia-precaution,
+  rabies-exposure. Measured before: fever, crying, collapse, convulsions, rash or GBS after a dose
+  made the vaccine "allergy to verify".
+
 ### ImmDS Server
 
 `bin/server.dart` runs a Shelf HTTP server implementing the ImmDS forecast operations:
