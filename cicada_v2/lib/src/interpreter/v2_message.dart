@@ -91,8 +91,26 @@ class V2Message {
         .replaceAll('\n', '\r')
         .split('\r')
         .where((l) => l.trim().isNotEmpty)
+        // A segment of its name alone ("RXA") is a segment with no fields;
+        // hl7v2_parser 0.1.1 throws a RangeError on it, so it gets its field
+        // separator first.
+        .map((l) => l.length == 3 && !l.startsWith('MSH') ? '$l|' : l)
         .join('\r');
-    final m = Message.parse(normalised);
+    final Message m;
+    try {
+      m = Message.parse(normalised);
+    } on FormatException {
+      rethrow;
+    } on Hl7ParseException catch (e) {
+      throw FormatException('The HL7 text could not be read: $e');
+      // The parser signals some malformed text with Errors (RangeError on a
+      // bare segment name); they are the text's fault, so they are caught.
+      // ignore: avoid_catching_errors
+    } on Error catch (e) {
+      // Any other failure inside the parser is malformed text, the sender's
+      // fault, not ours.
+      throw FormatException('The HL7 text could not be read: $e');
+    }
     final sep = m.separators;
     String leaf(String raw) => Hl7Escape.unescape(raw, sep);
     final segments = <V2Segment>[];

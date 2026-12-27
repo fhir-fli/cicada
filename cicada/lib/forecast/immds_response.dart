@@ -8,7 +8,13 @@ import 'package:fhir_r4/fhir_r4.dart';
 /// the vaccine group a forecast recommendation applies to. Public because the
 /// HL7 version 2 reply (cicada_v2) names the vaccine group of each evaluated
 /// dose with the same code (OBX 30956-7).
+///
+/// Every CDSi vaccine group has one; test/vaccine_group_cvx_test.dart checks
+/// both against CDC's table (test/cdc_tables/VG.txt, downloaded 2026-12-27).
+/// Chikungunya was missing until 2026-12-27, so its recommendations named no
+/// vaccine and the version 2 reply opened its OBX set with no 30956-7.
 const vaccineGroupCvx = <String, (String cvx, String display)>{
+  'Chikungunya': ('317', 'Chikungunya live attenuated vaccine, 0.5 mL, PF'),
   'Cholera': ('26', 'cholera, unspecified formulation'),
   'COVID-19': ('213', 'SARS-COV-2 (COVID-19) vaccine, unspecified'),
   'Dengue': ('330', 'Dengue Fever, unspecified'),
@@ -208,8 +214,8 @@ OperationOutcome? _implausibleDoseOutcome(ForecastResult result) {
       final (String code, String detail) = switch (entry.reason) {
         ImplausibleDoseReason.beforeBirth => (
           'dose-before-birth',
-          'Immunization/${entry.dose.doseId} is dated '
-              '${entry.dose.dateGiven}, before the patient date of birth '
+          'The CVX ${entry.dose.cvx} dose dated '
+              '${entry.dose.dateGiven} is before the patient date of birth '
               '$dob. It was not evaluated. Check the birth date, the '
               'administration date, and that the record belongs to this '
               'patient.',
@@ -499,7 +505,7 @@ List<OperationOutcomeIssue> _afterAssessmentIssues(ForecastResult result) {
               ),
             ],
             text:
-                'Immunization/${dose.doseId} is dated ${dose.dateGiven}, '
+                'The CVX ${dose.cvx} dose dated ${dose.dateGiven} is '
                         'after the assessment date $assessment. It was '
                         'evaluated and counted. Check both dates if this was '
                         'not intended.'
@@ -565,7 +571,8 @@ List<OperationOutcomeIssue> _sameDayIssues(ForecastResult result) {
 
     for (final day in byDate.entries) {
       if (day.value.length < 2) continue;
-      final ids = day.value.map((d) => d.doseId).join(', ');
+      // The records are named in `expression`; the sentence, which a
+      // clinician reads (and HL7 version 2 replies carry), names vaccines.
       final cvxs = day.value.map((d) => 'CVX ${d.cvx}').toSet().join(' and ');
       issues.add(
         OperationOutcomeIssue(
@@ -580,7 +587,7 @@ List<OperationOutcomeIssue> _sameDayIssues(ForecastResult result) {
             ],
             text:
                 '${day.value.length} doses covering ${antigen.targetDisease} '
-                        'were administered on ${day.key}: $ids, $cvxs. Each is '
+                        'were administered on ${day.key}: $cvxs. Each is '
                         'evaluated on its own merits. If these are one '
                         'injection '
                         'recorded twice, or one product recorded alongside a '

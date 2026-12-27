@@ -379,7 +379,7 @@ class PatientForAssessment extends _$PatientForAssessment {
           clinicalNotes.add((
             code: 'recalled-live-dose',
             text:
-                'Immunization/${dose.doseId} (CVX ${dose.cvx}) on '
+                'CVX ${dose.cvx} on '
                 '${dose.dateGiven} follows a live dose reported from memory '
                 'on $recalled by under 28 days. Counted; review.',
             reference: 'Immunization/${dose.doseId}',

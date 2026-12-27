@@ -28,3 +28,17 @@ Thigh") and with nothing where it falls inside a value ("20130309", "MD"
 after its 18 component separators, "69764-9^Document type"). MSH-7 is
 "201201130000-500" as the guide prints it; the zone is not corrected to
 -0500.
+
+## `cdc_ig_1_5/rsp_z42_example.hl7`
+
+The one RSP^K11 Z42 in the same guide (2018 update of Release 1.5),
+Appendix B, "Complete Example Of Evaluation And Forecasting" (guide pages 29
+to 31). Transcribed from the guide's text on 2026-12-27 and checked against a
+second extraction of the PDF (`pdftotext -raw`), which agrees character for
+character, spaces included. Wraps joined with a space between words
+("Immunization history", "10 East Main St", "Dabig Clinical System", "Hep B
+Peds NOS", "Schedule used", "new immunization record") and with nothing inside
+a value ("200910311452-0500", "20090214", "HIB PRP-T", "DTAP-Hep B-IPV", "CP",
+ORC-12's 20 component separators, the forecast RXA's empty fields). Nothing
+else is corrected: what the guide prints wrong stays wrong, and
+`test/cdc_z42_example_test.dart` lists each defect.

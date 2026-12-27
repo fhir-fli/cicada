@@ -95,7 +95,8 @@ from fhirant.
 - SOAP endpoint: `submitSingleMessage` and `connectivityTest`, per CDC's WSDL.
 - VXU Z22: translated by the generated code into Patient, Immunization and Observation. Then the
   hand-written CDC rule maps OBX 30945-0, 31044-1 and 59785-6 to Condition, and 59784-9 and
-  75505-8 to Observation, for the existing ConceptMap to read. The result is held in memory,
+  75505-8 to Observation, for the existing ConceptMap to read (as built, 59784-9 is a Condition
+  and 31044-1 under a vaccine an AllergyIntolerance; see step 3). The result is held in memory,
   keyed by the patient identifier (ID, assigning authority, type), and the adapter replies with
   ACK Z23.
 - QBP Z44: look up by QPD-3. An exact match is the same identifier (our local rule).
@@ -211,5 +212,56 @@ OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/c
    |---|---|---|
    | 99IMD | HL7 US ImmDS dose status reasons | http://hl7.org/fhir/us/immds/CodeSystem/StatusReason (hl7.fhir.us.immds 1.0.0) |
    | 99CIC | The forecaster's own codes | http://fhirfli.dev/fhir/ig/cicada/CodeSystem: forecast reasons, clinical-check and data-integrity notes, EvalStatus extraneous (cicada_ig) |
-3. Read CDC's WSDL; SOAP, the memory store, VXU and QBP handling; proofs 1 and 4.
+3. Read CDC's WSDL; SOAP, the memory store, VXU and QBP handling; proofs 1 and 4. Built
+   2026-12-27 (cicada_v2/lib/src/adapter/, bin/server.dart):
+   - SOAP 1.2 per CDC's WSDL (third_party/cdc-iis-2011/cdc.wsdl, copied from NIST's
+     hit-iz-tool): connectivityTest echoes; submitSingleMessage hands hl7Message to the
+     service. Faults carry the WSDL's elements; their Code values are AIRA's own server's
+     (smm-tester FaultDetail.java), and HTTP status follows SOAP 1.2 Part 2 Table 20. More than
+     one MSH in a call is MessageTooLargeFault, as AIRA's server answers. username, password
+     and facilityID are read and not checked (no accounts).
+   - The store is in memory only, keyed by PID-3 (ID, authority, type). A dose is found again by
+     ORC-3, or without one by CVX, date, RXA-20 and amount (local rule): RXA-21 D deletes it
+     (Appendix B, Deletions), A, U or empty replaces it, so a resent dose never doubles. A VXU
+     listing two held identifiers merges them. OBX-11 other than F asserts nothing (IZ-22). A
+     must-understand SOAP header is answered env:MustUnderstand; a message the parser chokes on
+     is a fault, never a stopped server. VXU: AA, AE 101 (no PID-3), AE 207 (converter error);
+     QBP Z44: Z42, Z33 NF, Z33 AE 103 (any other profile); anything else AR 200.
+   - CDC's patient-level OBX become the records the forecaster reads (adapter/cdc_records.dart,
+     OpenEvidence 2026-12-22 R1-R4 and tables A-F): 30945-0 and 59785-6 a Condition coded with
+     the answer, dated by 30946-8, OBX-14 or MSH-7 and ended by 30944-3 in the same sub-ID;
+     31044-1 under a vaccine an AllergyIntolerance to that CVX, under CVX 998 a Condition;
+     59784-9 a Condition (the plan said Observation, but an Observation's code would have to be
+     the disease); 75505-8 an Observation coded with the result; VXC15 a Condition under any
+     RXA (B8). Local rule: under CVX 998 one
+     30945-0 and one 31044-1 in the same sub-ID are one AllergyIntolerance (substance and
+     reaction).
+   - Proof 1 (test/cdc_cases_both_ways_test.dart): all 1,425 cases give the same forecast both
+     ways, and each Z42 is the one the FHIR forecast gives for the same query (stamp and
+     control id aside). 147 need a local code system (99CDSI, set per sender with
+     `V2ToFhir(localCodingSystems:)`, OpenEvidence N55), 39 the local rule above, and 4 carry a
+     planned splenectomy (ServiceRequest) that version 2 cannot send, so both sides are compared
+     without it. The comparison found three engine defects, fixed with tests seen failing on
+     main: vaccine-level contraindications read today's date instead of the assessment date
+     (Table 7-6; 2016-UC-0029, 0130, 0131, 0202 differed); CDC's VXC codes under their PHIN VADS
+     address (HL7 Terminology NamingSystem CDCLocal) matched nothing; Chikungunya had no
+     vaccine group CVX (CDC's table: 317), so its recommendation named no vaccine and its Z42
+     set had no 30956-7. Comparing the Z42 itself found a fourth: five clinician sentences named
+     a dose by its record id, which in a Z42 is an id the sender never sent; they now name the
+     vaccine (the id stays in the issue's expression).
+   - Proof 4 (test/cdc_z42_example_test.dart, fixture cdc_ig_1_5/rsp_z42_example.hl7): every
+     field survives the reader. A checker of the guide's rules (test/support/z42_checks.dart:
+     IZ-20, IZ-31, IZ-45, IZ-47, RXA-9's code system, Appendix B note 2, date and code form)
+     finds the four defects named above and four more kinds: codes with a space (" Z44", "CVX "
+     eight times, "A ", "NA "), RXA-9's code system printed NIP0001 (three times), nine-digit
+     OBX-14 under three more dates, and the forecast's ORC-3 197023 where IZ-45 requires 9999.
+     25 findings in all. Our own Z42 passes the same checker for all 1,425 cases.
+3b. Not yet built: the rest of the 2026-12-22 ruling in the forecaster. Eight of its codes have no
+   row in the observation map (VXC15 -> 028, VXC23 -> 030 with an expiry, VXC20 -> 080 verify,
+   VXC26 -> 076 verify, 402306009 -> 112, 81308009 -> 079 verify, 66071002 -> 019 verify,
+   40468003 -> 018 verify); R2's cross-vaccine rule (anaphylaxis after any diphtheria-toxoid dose
+   asserts 117, a pneumococcal contraindication) is not built; nor are the displays (A3
+   thimerosal, A7-A8 acute illness, A9 Arthus, A22-A23 purpura for MMR, B6 GBS, E1 rabies
+   exposure alert). "Verify" exists today only for allergy records. These reach FHIR callers
+   too, since CDC's codes can arrive over FHIR.
 4. Proof 2 with AIRA's connector, then the AIRA request.

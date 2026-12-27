@@ -624,6 +624,15 @@ test cases send CDSi observation codes directly and never reach this path**;
   graded 'narrower' or 'relatedto' is also no longer a root for the ICD-10-CM derivation
   (`derive_icd10_observation_rows.asserting_roots`).
 
+- 2026-12-27, found by sending every CDC case through HL7 version 2 as well (V2-PLAN.md step 3):
+  vaccine-level contraindications (Table 7-6) were tested against today's date, not the
+  assessment date, so a dated pregnancy did not contraindicate LAIV
+  (`models/vax_series.dart`, `test/vaccine_contraindication_date_test.dart`); CDC's VXC codes
+  under the PHIN VADS URI that HL7 Terminology's NamingSystem CDCLocal lists matched nothing
+  (`_systemAliases`, `test/cdc_local_system_alias_test.dart`); Chikungunya had no vaccine group
+  CVX (`vaccineGroupCvx`, now checked against CDC's VG table in `test/cdc_tables/VG.txt` by
+  `test/vaccine_group_cvx_test.dart`).
+
 ### ImmDS Server
 
 `bin/server.dart` runs a Shelf HTTP server implementing the ImmDS forecast operations:

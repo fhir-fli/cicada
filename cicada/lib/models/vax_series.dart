@@ -300,7 +300,14 @@ class VaxSeries {
     }
 
     evaluateConditionalSkip(assessmentDate: assessmentDate);
+    // Table 7-6 tests "contraindication begin age date <= assessment date <
+    // contraindication end age date" and the observations active then; Table
+    // 7-4 assumes the current date only when the assessment date is empty.
+    // Leaving it out made every vaccine contraindication use today: a
+    // pregnancy recorded with a date (2016-UC-0029 dated 2015-05-01, assessed
+    // 2015-06-19) had ended by today, so LAIV was not contraindicated.
     determineContraindications(
+      assessmentDate: assessmentDate,
       vaccineContraindications: vaccineContraindications,
     );
     determineForecastNeed(evidenceOfImmunity);

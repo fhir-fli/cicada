@@ -123,6 +123,8 @@ Set<VaxDose> combinePartialDoses(
   }
   for (final day in groups.values) {
     if (day.length < 2) continue;
+    // The records are named by reference; the sentence, which a clinician
+    // reads (and HL7 version 2 replies carry), names them by vaccine.
     final ids = [for (final (_, d) in day) 'Immunization/${d.doseId}'];
     final full = fullVolume(day.first.$2.cvx);
     final routes = {for (final (i, _) in day) _route(i)};
@@ -149,9 +151,9 @@ Set<VaxDose> combinePartialDoses(
       notes.add((
         code: 'partial-doses-combined',
         text:
-            '${ids.join(' and ')} on ${day.first.$2.dateGiven} are two '
-            'partial doses of CVX ${day.first.$2.cvx} that together reach the '
-            'full ${full}mL; counted as one dose.',
+            'Two partial doses of CVX ${day.first.$2.cvx} on '
+            '${day.first.$2.dateGiven} together reach the full ${full}mL; '
+            'counted as one dose.',
         reference: ids.first,
         observations: const <String>[],
       ));
@@ -159,7 +161,8 @@ Set<VaxDose> combinePartialDoses(
       notes.add((
         code: 'partial-doses-to-review',
         text:
-            'Two partial doses same day; review: ${ids.join(', ')} on '
+            'Two partial doses same day; review: '
+            '${[for (final (_, d) in day) 'CVX ${d.cvx}'].join(', ')} on '
             '${day.first.$2.dateGiven}. Neither is counted.',
         reference: ids.first,
         observations: const <String>[],

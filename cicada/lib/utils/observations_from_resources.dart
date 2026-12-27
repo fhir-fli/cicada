@@ -14,8 +14,17 @@ const _snomedSystemUri = 'http://snomed.info/sct';
 
 /// Incoming system URIs that name a system the map keys under another URI.
 /// CDC's PHIN VS codes arrive under either; the map uses the OID.
+///
+/// HL7 Terminology's NamingSystem CDCLocal (hl7.terminology.r4 7.2.0, read
+/// 2026-12-27) marks two identifiers preferred for this code system: the OID
+/// 2.16.840.1.114222.4.5.274 and the URI
+/// https://phinvads.cdc.gov/vads/ViewCodeSystem.action?id=2.16.840.1.114222.4.5.274.
+/// HL7 Version 2 to FHIR conversions (cicada_v2's among them) write the URI,
+/// so until 2026-12-27 a VXC code converted from a VXU matched nothing.
 const Map<String, String> _systemAliases = {
   'http://www.cdc.gov/vaccines/acip': 'urn:oid:2.16.840.1.114222.4.5.274',
+  'https://phinvads.cdc.gov/vads/ViewCodeSystem.action?id=2.16.840.1.114222.4.5.274':
+      'urn:oid:2.16.840.1.114222.4.5.274',
 };
 
 /// The CDSi coded-value system names WHO's schedule data uses, as FHIR URIs.

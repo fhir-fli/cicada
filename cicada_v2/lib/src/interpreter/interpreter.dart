@@ -155,6 +155,7 @@ class V2ToFhir {
     String Function()? newId,
     this.sftIsOriginalSource = true,
     this.assigningAuthoritySystems = const {},
+    this.localCodingSystems = const {},
   }) : _clock = clock ?? DateTime.now,
        _newId = newId ?? _uuid;
 
@@ -177,6 +178,14 @@ class V2ToFhir {
   /// NPI". CDC's guide leaves table 0363 to each registry, so no name is
   /// known by default beyond table 0396's.
   final Map<String, String> assigningAuthoritySystems;
+
+  /// Local coding-system names (HL7 Table 0396 "99zzz") this sender uses for
+  /// a code system that has a known FHIR system, with that system's URI:
+  /// {'99CDSI': 'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes'}.
+  /// The same per-sender configuration as [assigningAuthoritySystems]
+  /// (OpenEvidence 2026-12-24, N55: "few enough to list in configuration").
+  /// A local name not listed keeps a system scoped to the sender (A2).
+  final Map<String, String> localCodingSystems;
 
   /// Converts [text], whose message structure must have a message map
   /// (VXU_V04 today).
@@ -1725,7 +1734,9 @@ class _Run {
         }
         var uri = system == null
             ? null
-            : systemForCodingSystem(system) ?? _localSystem(system);
+            : systemForCodingSystem(system) ??
+                  owner.localCodingSystems[system] ??
+                  _localSystem(system);
         // OpenEvidence 2026-12-24 (A8): a code with no system is LOINC when
         // the field is OBX-3, the check digit is valid and the code is on
         // the CDC guide's list; "Report it as inferred." Text alone would
