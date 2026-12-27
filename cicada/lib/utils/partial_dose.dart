@@ -123,8 +123,9 @@ Set<VaxDose> combinePartialDoses(
   }
   for (final day in groups.values) {
     if (day.length < 2) continue;
-    // The records are named by reference; the sentence, which a clinician
-    // reads (and HL7 version 2 replies carry), names them by vaccine.
+    // Every record is named in the note's references; the sentence, which a
+    // clinician reads (and HL7 version 2 replies carry), names each dose by
+    // vaccine and amount, never by id.
     final ids = [for (final (_, d) in day) 'Immunization/${d.doseId}'];
     final full = fullVolume(day.first.$2.cvx);
     final routes = {for (final (i, _) in day) _route(i)};
@@ -154,7 +155,7 @@ Set<VaxDose> combinePartialDoses(
             'Two partial doses of CVX ${day.first.$2.cvx} on '
             '${day.first.$2.dateGiven} together reach the full ${full}mL; '
             'counted as one dose.',
-        reference: ids.first,
+        references: ids,
         observations: const <String>[],
       ));
     } else {
@@ -162,9 +163,9 @@ Set<VaxDose> combinePartialDoses(
         code: 'partial-doses-to-review',
         text:
             'Two partial doses same day; review: '
-            '${[for (final (_, d) in day) 'CVX ${d.cvx}'].join(', ')} on '
+            '${[for (final (_, d) in day) _named(d)].join(', ')} on '
             '${day.first.$2.dateGiven}. Neither is counted.',
-        reference: ids.first,
+        references: ids,
         observations: const <String>[],
       ));
     }
@@ -174,3 +175,7 @@ Set<VaxDose> combinePartialDoses(
 
 String? _route(Immunization imm) =>
     imm.route?.coding?.firstOrNull?.code?.valueString;
+
+/// A dose as a sentence names it: vaccine and amount.
+String _named(VaxDose d) =>
+    'CVX ${d.cvx}${d.volume == null ? '' : ' ${d.volume}mL'}';

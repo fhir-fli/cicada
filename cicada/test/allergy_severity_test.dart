@@ -1047,7 +1047,13 @@ void main() {
         );
         expect(n.map(code), ['arthus-precaution']);
         final text = n.single.details!.text!.valueString!;
-        expect(text, contains('AllergyIntolerance/td'));
+        // The record is named in the expression, never by id in the text.
+        expect(text, isNot(contains('AllergyIntolerance/')));
+        expect(
+          n.single.expression!.single.valueString,
+          'Parameters.parameter.resource.ofType(AllergyIntolerance)'
+          ".where(id='td')",
+        );
         expect(text, contains('Defer DTaP, Tdap, DT and Td until 2031-06-10'));
         expect(text, contains('(2021-06-10)'));
       });

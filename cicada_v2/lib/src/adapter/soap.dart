@@ -219,8 +219,17 @@ String _qualified(XmlElement b) => '{${b.namespaceUri ?? ''}}${b.name.local}';
 
 String _notUnderstood((int, XmlElement) entry) {
   final (i, b) = entry;
+  final ns = b.namespaceUri ?? '';
+  // A block in no namespace gets an unprefixed name. Namespaces in XML 1.0,
+  // "No Prefix Undeclaring" (read 2026-12-27 at www.w3.org/TR/xml-names/,
+  // verbatim): "In a namespace declaration for a prefix (i.e., where the
+  // NSAttName is a PrefixedAttName), the attribute value MUST NOT be empty."
+  // The reply declares no default namespace, so the bare name is in none.
+  if (ns.isEmpty) {
+    return '<env:NotUnderstood qname="${b.name.local}"/>';
+  }
   return '<env:NotUnderstood qname="nu$i:${b.name.local}" '
-      'xmlns:nu$i="${_xmlText(b.namespaceUri ?? '').replaceAll('"', '&quot;')}"/>';
+      'xmlns:nu$i="${_xmlText(ns).replaceAll('"', '&quot;')}"/>';
 }
 
 /// Text for an XML element. A carriage return, which ends each HL7 segment,

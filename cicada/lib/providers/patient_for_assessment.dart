@@ -313,9 +313,9 @@ class PatientForAssessment extends _$PatientForAssessment {
                 'CVX $cvx on ${dose.dateGiven}: reported from memory, no '
                 'written record; counted for ${countsFor.join(', ')} only. '
                 'Request the record.',
-            reference: immunization.id == null
-                ? null
-                : 'Immunization/${immunization.id}',
+            references: [
+              if (immunization.id != null) 'Immunization/${immunization.id}',
+            ],
             observations: const <String>[],
           ));
         }
@@ -382,7 +382,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                 'CVX ${dose.cvx} on '
                 '${dose.dateGiven} follows a live dose reported from memory '
                 'on $recalled by under 28 days. Counted; review.',
-            reference: 'Immunization/${dose.doseId}',
+            references: ['Immunization/${dose.doseId}'],
             observations: const <String>[],
           ));
         }
@@ -761,7 +761,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                 'Tdap: recommended from 27 weeks 0 days through 36 weeks 6 '
                 'days of pregnancy, as early in that window as possible; may '
                 'still be given until delivery.',
-            reference: null,
+            references: const <String>[],
             observations: const <String>[],
           ),
         if (dating != null && dating.confirmGestationalAge)
@@ -778,7 +778,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                 '${dating.rsvNote ?? 'Pregnancy dated only by '
                         '${dating.source}. Confirm gestational age before '
                         'giving RSV vaccine.'} $rsvMaternalWindow',
-            reference: null, observations: const <String>[],
+            references: const <String>[], observations: const <String>[],
           ),
         // OpenEvidence 2026-12-25: "Keep the 7-day flag as a separate,
         // general dating alert."
@@ -788,7 +788,7 @@ class PatientForAssessment extends _$PatientForAssessment {
             text:
                 'Pregnancy dating sources disagree by more than 7 days; '
                 'dated from ${dating.source}. Confirm the due date.',
-            reference: null,
+            references: const <String>[],
             observations: const <String>[],
           ),
         // 1f: "flag the missing outcome".
@@ -801,7 +801,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                 'Confirm the pregnancy due ${dating.missingOutcomeDue} ended: '
                 'no delivery or loss is recorded. This pregnancy is dated '
                 'from ${dating.source}.',
-            reference: null, observations: const <String>[],
+            references: const <String>[], observations: const <String>[],
           ),
         if (pregnantNow && !onsetSent && dating == null)
           (
@@ -810,7 +810,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                 'Pregnant, with no due date or gestational age in the record: '
                 'Tdap and RSV vaccine are indicated, timing unknown. Enter a '
                 'due date or gestational age.',
-            reference: null,
+            references: const <String>[],
             observations: const <String>[],
           ),
       ],
@@ -858,7 +858,7 @@ List<ClinicalNote> _countedRecallNotes(
             'Influenza on ${dose.dateGiven} is reported from memory and '
             'counted; it is from an earlier season and decides 1 versus 2 '
             'doses. Confirm it.',
-        reference: reference,
+        references: [?reference],
         observations: const <String>[],
       ),
     if (!isLiveForSpacing(dose.cvx) &&
@@ -871,7 +871,7 @@ List<ClinicalNote> _countedRecallNotes(
             'Influenza of unknown type on ${dose.dateGiven} is reported from '
             'memory. If it was the nasal (live) vaccine, wait until '
             '${dose.dateGiven.change('28 days')} before another live vaccine.',
-        reference: reference,
+        references: [?reference],
         observations: const <String>[],
       ),
   ];
@@ -1068,13 +1068,13 @@ List<ClinicalNote> _allergyNoteTexts(
               if (!metCodes.contains(c)) c,
           ]..sort(),
     };
-    final record = source.reference ?? source.display ?? 'An allergy record';
+    final record = recordName(source);
     final arthus = byNote[AllergyNote.arthusPrecaution];
     if (arthus != null) {
       out.add((
         code: 'arthus-precaution',
         text: _arthusText(record, clock),
-        reference: source.reference,
+        references: [?source.reference],
         observations: arthus,
       ));
     }
@@ -1083,7 +1083,7 @@ List<ClinicalNote> _allergyNoteTexts(
       out.add((
         code: 'arthus-carrier-verify',
         text: _arthusCarrierText(record, clock),
-        reference: source.reference,
+        references: [?source.reference],
         observations: const <String>[],
       ));
     }
@@ -1097,7 +1097,7 @@ List<ClinicalNote> _allergyNoteTexts(
             'is high and titer is unsatisfactory. Do not withhold '
             'post-exposure prophylaxis on this basis; seek specialist or '
             'health department advice.',
-        reference: source.reference,
+        references: [?source.reference],
         observations: rabies,
       ));
     }
@@ -1112,7 +1112,7 @@ List<ClinicalNote> _allergyNoteTexts(
             'either type: refer to an allergist before the next COVID-19 '
             'dose. A confirmed severe allergy to a shared component, such as '
             'polysorbate 80, contraindicates any vaccine containing it.',
-        reference: source.reference,
+        references: [?source.reference],
         observations: const <String>[],
       ));
     }
@@ -1127,7 +1127,7 @@ List<ClinicalNote> _allergyNoteTexts(
             '($record): clinical review before the next dose. Confirm '
             'diagnosis, timing, organ involvement and other causes; consider '
             'whether the dose is still needed (antibody titer where useful).',
-        reference: source.reference,
+        references: [?source.reference],
         observations: general,
       ));
     }
@@ -1281,7 +1281,7 @@ List<ClinicalNote> influenzaTypePrecautionNotes(
           'vaccine. ${left.join(', ')} influenza vaccine is a precaution, '
           'not routinely due: generally defer, or give in a supervised '
           'setting able to manage severe allergic reactions.',
-      reference: null,
+      references: const <String>[],
       observations: met,
     ),
   ];

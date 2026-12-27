@@ -196,6 +196,35 @@ void main() {
     });
   });
 
+  group('records under a placeholder dose', () {
+    String visit(String date, {String obx14 = ''}) => _vxu('m$date', [
+      'ORC|RE||9999^CLINIC',
+      'RXA|0|1|$date|$date|998^No vaccine administered^CVX|999'
+          '||||||||||||||NA',
+      'OBX|1|CE|30945-0^Vaccination contraindication^LN|1|'
+          'VXC21^history of intussusception^CDCPHINVS||||||F|||$obx14',
+    ]).replaceFirst('|20240115||', '|$date||');
+
+    List<Object?> onsets() => [
+      for (final r in service.patient(_key)!.records)
+        if (r['resourceType'] == 'Condition') r['onsetDateTime'],
+    ];
+
+    test('dated only by its message, a resend each visit keeps one', () {
+      for (final d in ['20240601', '20240701', '20240801']) {
+        expect(_seg(service.handle(visit(d)), 'MSA')[1], 'AA');
+      }
+      expect(onsets(), ['2024-06-01']);
+    });
+
+    test('dated by OBX-14, two different dates are two records', () {
+      service
+        ..handle(visit('20240601', obx14: '20240501'))
+        ..handle(visit('20240701', obx14: '20240620'));
+      expect(onsets(), ['2024-05-01', '2024-06-20']);
+    });
+  });
+
   group('other messages', () {
     test('an unknown type: AR with ERR 200 at MSH-9', () {
       final ack = service.handle(
@@ -376,6 +405,22 @@ void main() {
         only(r, 'NotUnderstood').getAttribute('qname'),
         endsWith(':Security'),
       );
+    });
+
+    test('a must-understand header in no namespace: a well-formed fault', () {
+      // Namespaces in XML 1.0, "No Prefix Undeclaring": no xmlns:p="".
+      final r = handleSoap(
+        '<?xml version="1.0"?><soap:Envelope xmlns:soap="$soap12Namespace" '
+        'xmlns:cdc="$cdcNamespace">'
+        '<soap:Header><Security soap:mustUnderstand="true"/></soap:Header>'
+        '<soap:Body><cdc:connectivityTest><cdc:echoBack>x</cdc:echoBack>'
+        '</cdc:connectivityTest></soap:Body></soap:Envelope>',
+        service,
+      );
+      expect(r.status, 500);
+      expect(r.body, isNot(contains('=""')));
+      final nu = only(r, 'NotUnderstood');
+      expect(nu.getAttribute('qname'), 'Security');
     });
 
     test('a header not to be understood, or for no one, is ignored', () {

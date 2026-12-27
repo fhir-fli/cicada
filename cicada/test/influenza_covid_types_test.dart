@@ -263,7 +263,8 @@ void main() {
       expect(_wholeGroup(r.result, 'COVID-19'), isFalse);
       expect(_blocked(r.result, 'COVID-19'), isEmpty);
       expect(r.notes, contains('covid-allergist-review'));
-      expect(r.json, contains('AllergyIntolerance/a0'));
+      // The note names the record in its expression.
+      expect(r.json, contains("ofType(AllergyIntolerance).where(id=\'a0\')"));
     });
   });
 }

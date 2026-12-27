@@ -86,19 +86,27 @@ class StoredPatient {
 
   /// Adds [record] unless the same record (ignoring its id and the
   /// per-message references to the Patient and the placeholder) is held.
-  void addOther(Map<String, Object?> record) {
-    final key = _contentKey(record);
-    if (otherRecords.every((r) => _contentKey(r) != key)) {
+  /// An [undated] record, dated only by its message, is the same record as
+  /// one held with any date: resending it each visit keeps one.
+  void addOther(Map<String, Object?> record, {bool undated = false}) {
+    final key = _contentKey(record, undated: undated);
+    if (otherRecords.every((r) => _contentKey(r, undated: undated) != key)) {
       otherRecords.add(record);
     }
   }
 }
 
-String _contentKey(Map<String, Object?> record) => jsonEncode({
-  for (final e in record.entries)
-    if (!const {'id', 'subject', 'patient', 'partOf'}.contains(e.key))
-      e.key: e.value,
-});
+String _contentKey(Map<String, Object?> record, {bool undated = false}) =>
+    jsonEncode({
+      for (final e in record.entries)
+        if (!const {'id', 'subject', 'patient', 'partOf'}.contains(e.key) &&
+            !(undated && _dateKeys.contains(e.key)))
+          e.key: e.value,
+    });
+
+/// The start dates [cdcRecords] writes (Condition, AllergyIntolerance,
+/// Observation).
+const _dateKeys = {'onsetDateTime', 'effectiveDateTime'};
 
 /// The version 2 service.
 class V2Service {
@@ -280,7 +288,9 @@ class V2Service {
       final imm = immunizations[i];
       final records = groupRecords[i] ?? const [];
       if (_isPlaceholder(imm) || i >= orders.length || i >= parsed.length) {
-        records.forEach(stored.addOther);
+        for (final r in records) {
+          stored.addOther(r, undated: cdc.undated.contains(r['id']));
+        }
         continue;
       }
       final order = orders[i];

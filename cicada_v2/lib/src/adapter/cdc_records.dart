@@ -81,7 +81,13 @@ const Set<String> _rewritten = {
 
 /// What [cdcRecords] found.
 class CdcRecords {
-  const new(this.resources, this.replaced, this.notes, this.orderGroups);
+  const new(
+    this.resources,
+    this.replaced,
+    this.notes,
+    this.orderGroups,
+    this.undated,
+  );
 
   /// The new records, as FHIR R4 JSON.
   final List<Map<String, Object?>> resources;
@@ -89,6 +95,11 @@ class CdcRecords {
   /// For each of [resources], the order group it came from: the index of its
   /// RXA among the message's RXA segments (0 for the first).
   final List<int> orderGroups;
+
+  /// The ids of [resources] dated only by the message (MSH-7, R3's "else
+  /// message date"): a resend of the same record carries a new date that
+  /// says nothing new about the patient.
+  final Set<String> undated;
 
   /// The fullUrls of the Observations they replace.
   final Set<String> replaced;
@@ -117,6 +128,7 @@ CdcRecords cdcRecords(V2Message message, Map<String, Object?> bundle) {
   final notes = <String>[];
   final resources = <Map<String, Object?>>[];
   final orderGroups = <int>[];
+  final undated = <String>{};
   final replaced = <String>{};
   final msh7 = _date(message.segments.first.field(7).first.text);
 
@@ -266,11 +278,14 @@ CdcRecords cdcRecords(V2Message message, Map<String, Object?> bundle) {
         if (made != null) {
           resources.add(made);
           orderGroups.add(g.rxaIndex);
+          if (effective == null && _date(_text(s, 14)) == null) {
+            undated.add(made['id']! as String);
+          }
         }
       }
     }
   }
-  return CdcRecords(resources, replaced, notes, orderGroups);
+  return CdcRecords(resources, replaced, notes, orderGroups, undated);
 }
 
 class _Group {

@@ -293,7 +293,7 @@ List<OperationOutcomeIssue> _allergyToVerifyIssues(ForecastResult result) {
               ),
             ],
             text:
-                '${source.reference ?? source.display} may meet CDSi '
+                '${_capitalized(recordName(source))} may meet CDSi '
                         'observation ${entry.key} "${titles[entry.key]}", but '
                         '${_verifyReasonsText(reasons[(entry.key, source)])}. '
                         'It was treated as not met. Check it before giving a '
@@ -441,9 +441,15 @@ List<OperationOutcomeIssue> _clinicalNoteIssues(ForecastResult result) => [
           ],
           text: note.text.toFhirString,
         ),
-        expression: note.reference == null
+        // Each record as a FHIRPath into the request, as the other issues
+        // name theirs (R4 OperationOutcome.issue.expression is "A simple
+        // subset of FHIRPath"); the sentence no longer names it.
+        expression: note.references.isEmpty
             ? null
-            : <FhirString>[note.reference!.toFhirString],
+            : [
+                for (final r in note.references)
+                  ..._requestPath(r) ?? [r.toFhirString],
+              ],
       ),
 ];
 
@@ -529,6 +535,9 @@ List<FhirString>? _requestPath(String? reference) {
         .toFhirString,
   ];
 }
+
+String _capitalized(String s) =>
+    s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 
 /// A FHIRPath naming one Immunization in the request.
 FhirString _immunizationPath(String doseId) =>
