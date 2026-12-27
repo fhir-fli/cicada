@@ -333,11 +333,16 @@ test cases send CDSi observation codes directly and never reach this path**;
   a severe record with an unrecognised reaction is met, so the vaccine would be withheld. Those
   sets are unchanged from before this date. The aminoglycoside walk uses every link (SNOMED moved
   the salts off "is a"). Census: `tool/allergy_retired_link_census.py` ->
-  `results/allergy_retired_links.tsv`; proposals for every concept dropped from the three changed lists
-  (`build_allergy_rules.LIVE_ONLY`; asking about unchanged lists confirms nothing):
-  `tool/allergy_retired_link_proposals.py` -> `results/allergy_retired_link_proposals.tsv` and
-  OE-ALLERGY-RETIRED-LINKS-01..18.txt (repo root; every live concept printed by name, the tool stops
-  if one is missing). Never flip a protective list to live links wholesale; drop a concept from one
+  `results/allergy_retired_links.tsv`. Same day (Grey "yes", after Claude's audit replaced the
+  18 retired-link pastes): broad roots of the three allergic groups (Shock, Hypotension, Wheezing,
+  respiratory and cardiac arrest, Flushing, Itching, Dyspnea, Syncope, Collapse, Vomiting, Abdominal
+  pain) count only themselves and the exact codes in the policy's `root_only`; `allergic_exclude`
+  takes hereditary and ACE-inhibitor angioedema, urticarial vasculitis, laryngitis and the like out of
+  the roots that keep subtypes (septic shock, orthostatic hypotension, hot flashes and dysmenorrhea had
+  counted as allergic). Retired "on examination" and NOS codes count only when listed. severe alone 151, skin 129, other system 43. Asked in OE-ALLERGY-ROOTS-1/2.txt
+  with the audit's other findings (contact urticaria in latex not counted, injection-site urticaria
+  in alum not counted, cheese dishes under egg, argininosuccinic acid under arginine, antacids under
+  alum, newborn findings ending a pregnancy), not yet applied. Never flip a protective list to live links wholesale; drop a concept from one
   only by name.
 - 2026-12-26 (Grey "yes"): CDC's coded values list only some products under each "after previous
   dose of" observation (113 Rabies lacked Imovax 175 and RabAvert 176). The builder adds every CVX

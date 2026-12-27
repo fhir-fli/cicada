@@ -166,6 +166,57 @@ void main() {
     });
   });
 
+  group('broad reaction roots count only themselves', () {
+    // Claude's 2026-12-26 audit: Shock, Hypotension, Flushing, Itching,
+    // Dyspnea, Vomiting and Abdominal pain brought in every condition SNOMED
+    // files under them; policy root_only and allergic_exclude.
+    AllergyIntolerance neo(String reaction) =>
+        _allergy(_sct, '294468006', reactions: [reaction]);
+    const septicShock = '76571007';
+    const cardiogenicShock = '89138009';
+    const orthostaticHypotension = '28651003';
+    const hereditaryAngioedema = '82966003';
+    const menopausalFlushing = '198436008';
+    const dysmenorrhea = '266599000';
+
+    test('septic shock and orthostatic hypotension are no severe reaction', () {
+      expect(severeAloneReactions, isNot(contains(septicShock)));
+      expect(severeAloneReactions, isNot(contains(cardiogenicShock)));
+      expect(severeAloneReactions, isNot(contains(orthostaticHypotension)));
+      expect(_verdict(neo(septicShock), '107'), AllergyAssertion.verify);
+      expect(_verdict(neo('27942005'), '107'), AllergyAssertion.met);
+    });
+    test('hereditary angioedema and hot flashes are not allergic skin', () {
+      expect(skinReactions, isNot(contains(hereditaryAngioedema)));
+      expect(skinReactions, isNot(contains(menopausalFlushing)));
+      expect(skinReactions, containsAll(<String>['41291007', '402387002']));
+    });
+    test('dysmenorrhea is not a second organ system', () {
+      expect(otherSystemReactions, isNot(contains(dysmenorrhea)));
+      expect(otherSystemReactions, contains('21522001'));
+    });
+    test('urticaria from a blood product stays allergic skin', () {
+      expect(skinReactions, contains('402414002'));
+    });
+    test('listed subtypes, old-record codes and anaphylactic shock stay', () {
+      // Expiratory wheezing, drug-induced hypotension, Shock unspecified
+      // (retired), Skeeter syndrome.
+      expect(
+        severeAloneReactions,
+        containsAll(<String>['9763007', '234171009', '274729009']),
+      );
+      expect(skinReactions, contains('1335905003'));
+      // On examination - BP reading very low (retired), under a kept code.
+      expect(severeAloneReactions, contains('163022004'));
+      expect(_verdict(neo('735173007'), '107'), AllergyAssertion.met);
+    });
+    test('excluded concepts stay out, put-back subtypes included', () {
+      // Mastocytosis (retired); Hunger pain, a subtype of a put-back.
+      expect(skinReactions, isNot(contains('78745000')));
+      expect(otherSystemReactions, isNot(contains('162043005')));
+    });
+  });
+
   group('substance codes the map now carries', () {
     test('RxNorm 7299 neomycin, unqualified, is a 107 candidate', () {
       expect(_verdict(_allergy(_rx, '7299'), '107'), AllergyAssertion.verify);
