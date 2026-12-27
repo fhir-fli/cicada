@@ -333,9 +333,10 @@ test cases send CDSi observation codes directly and never reach this path**;
   a severe record with an unrecognised reaction is met, so the vaccine would be withheld. Those
   sets are unchanged from before this date. The aminoglycoside walk uses every link (SNOMED moved
   the salts off "is a"). Census: `tool/allergy_retired_link_census.py` ->
-  `results/allergy_retired_links.tsv`; proposals for every dropped concept, all lists:
+  `results/allergy_retired_links.tsv`; proposals for every concept dropped from the three changed lists
+  (`build_allergy_rules.LIVE_ONLY`; asking about unchanged lists confirms nothing):
   `tool/allergy_retired_link_proposals.py` -> `results/allergy_retired_link_proposals.tsv` and
-  OE-ALLERGY-RETIRED-LINKS-01..44.txt (repo root; every live concept printed by name, the tool stops
+  OE-ALLERGY-RETIRED-LINKS-01..18.txt (repo root; every live concept printed by name, the tool stops
   if one is missing). To apply OpenEvidence's answer for a protective list, write its OUT concepts
   out explicitly; never flip that list to live links wholesale.
 - 2026-12-26 (Grey "yes"): CDC's coded values list only some products under each "after previous

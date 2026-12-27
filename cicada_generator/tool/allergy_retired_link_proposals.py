@@ -9,7 +9,10 @@ It now walks live links only for the three lists that make a reaction count as a
 (severe_alone, skin, other_system) and puts back, by exact code, the concepts the policy's
 retired_link_back names. The other lists keep their retired-link members until OpenEvidence
 answers (a concept dropped from them falls into no group, and a severe record with an
-unrecognised reaction is met); their proposals are asked but not yet applied. Grey (2026-12-26): every mapping proposal goes to OpenEvidence too.
+unrecognised reaction is met). Only the three changed lists are asked: a question about a
+list that did not change asks OpenEvidence to confirm nothing (the first run asked all lists,
+44 pastes; Grey 2026-12-26 objected). Grey (2026-12-26): every mapping proposal goes to
+OpenEvidence too.
 
 Input is the census (allergy_retired_link_census.py): one row per (list, concept) the old walk
 reached and the live walk does not. A live concept is proposed 'in' when the policy puts it
@@ -145,6 +148,10 @@ FAMILIES = [
 ]
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_allergy_rules import LIVE_ONLY as APPLIED  # noqa: E402
+
+
 def family(name):
     low = name.lower()
     for label, pattern in FAMILIES:
@@ -175,7 +182,9 @@ def main(census_path, policy_path, out_path, prefix):
     rules = json.load(open(policy_path, encoding='utf-8'))['allergy_rules']
     back = {k: {c for c, _ in v} for k, v in rules['retired_link_back'].items()
             if not k.startswith('_')}
-    rows = list(csv.DictReader(open(census_path, encoding='utf-8'), delimiter='\t'))
+    rows = [r for r in csv.DictReader(open(census_path, encoding='utf-8'), delimiter='\t')
+            if r['list'] in APPLIED]
+    back = {k: v for k, v in back.items() if k in APPLIED}
     per_list = defaultdict(lambda: {'in': [], 'out': defaultdict(list), 'retired': 0})
     with open(out_path, 'w', encoding='utf-8') as out:
         out.write('list\tcode\tstatus\tname\tproposal\tfamily\n')
