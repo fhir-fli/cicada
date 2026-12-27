@@ -87,7 +87,9 @@ Supraglottic edema, anaphylactic urticaria and all the non-allergic anaphylaxis 
   removed. Papular urticaria is a synonym of 55608001 Prurigo simplex: taken out of "not an
   immediate allergy" (protective_exclude), so it is unrecognised.
 - Chronic, physical, dermatographic, cholinergic, solar, pressure, heat, aquagenic and cold
-  urticaria; physical and vibratory angioedema: allergic_exclude (unrecognised).
+  urticaria; physical and vibratory angioedema: allergic_exclude (unrecognised). Traumatic and
+  reflex urticaria (and contact urticaria artefacta under traumatic) added 2026-12-27 on Grey's go:
+  physical triggers, so the same reason applies; SNOMED does not file them under physical urticaria.
 - Named-cause shock, arrest and hypotension, menopausal (also climacteric and postmenopausal)
   flushing, bradykinin angioedema, congenital laryngeal stridor: non_allergic roots. The
   non-allergic list follows every SNOMED link, so these roots also brought in 93 subtypes, all
