@@ -36,6 +36,10 @@ SNOMED = 'http://snomed.info/sct'
 RXNORM = 'http://www.nlm.nih.gov/research/umls/rxnorm'
 
 # policy key -> Dart name, for the reaction sets.
+# The lists that make a reaction count as allergic widen along live SNOMED links only; every
+# other list keeps its retired-link members (see subtypes()).
+LIVE_ONLY = ('severe_alone', 'skin', 'other_system')
+
 REACTION_SETS = {
     'severe_alone': 'severeAloneReactions',
     'skin': 'skinReactions',
@@ -70,7 +74,8 @@ def main(meta, policy_path, schedule_path, out_path):
     # myocardial infarction under Shock, abscesses and sunburn under
     # Urticaria (census: results/allergy_retired_links.tsv). The few real
     # members among them come back by name from the policy's
-    # retired_link_back, each sent to OpenEvidence with the rest.
+    # retired_link_back; the LIVE_ONLY lists' put-backs and drops go to
+    # OpenEvidence (tool/allergy_retired_link_proposals.py).
     live = umls_snomed.load_graph(meta, aui, relas=relas, active_only=True)
     for rela in relas:
         for child, parents in graph[rela].items():
@@ -93,21 +98,20 @@ def main(meta, policy_path, schedule_path, out_path):
         [code for code, _ in rules['immune_complex_exclude']], live_inv['isa'])
 
     # Only the lists that make a reaction count as allergic walk live links
-    # now. Every other list keeps its retired-link members until
-    # OpenEvidence answers: a concept dropped from one of them (drug
+    # now. Every other list keeps its retired-link members, as OpenEvidence
+    # ruled them, and is not asked again: a concept dropped from one of them (drug
     # erythema nodosum from severe delayed, a BCG granuloma from the
     # not-immediate list) falls into no group, and a severe record with an
     # unrecognised reaction is met, so dropping it would withhold a vaccine
     # on a reaction that is not an immediate allergy. A 2026-12-26 review
     # found about 25 such concepts after two rounds of put-backs by name.
-    live_only = {'severe_alone', 'skin', 'other_system'}
 
     def subtypes(rows, key):
         roots = [code for code, _ in rows]
         for code in roots:
             if code not in names:
                 raise SystemExit(f'allergy_rules {key}: SNOMED {code} not in UMLS')
-        if key not in live_only:
+        if key not in LIVE_ONLY:
             return umls_snomed._descendants(roots, inv['isa'])
         found = umls_snomed._descendants(roots, live_inv['isa'])
         named = {code for code, _ in back.get(key, ())}
