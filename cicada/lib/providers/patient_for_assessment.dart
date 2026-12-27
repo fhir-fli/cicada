@@ -525,12 +525,14 @@ class PatientForAssessment extends _$PatientForAssessment {
         // re-checks it (OpenEvidence 2026-12-22, R3: "a default expiry or a
         // re-verify flag"; countsOnItsDateOnly).
         final end = v.observation.period?.end?.valueDateTime;
-        // An abatement (or version 2's expiration date) is the sender's own
-        // end: past it, the illness is over, not to re-check.
+        // A stated end (an abatement read by periodOfCondition, or version
+        // 2's expiration date) is the sender's own: past it, the illness is
+        // over, not to re-check. An abatement on an active Condition
+        // (con-4 broken) is not read, so it re-checks.
         final lapsed =
             v.assertion == AllergyAssertion.met &&
             countsOnItsDateOnly(condition.code) &&
-            condition.abatementX == null &&
+            periodOfCondition(condition, bd).end == null &&
             end != null &&
             VaxDate.fromDateTime(end) <= assessedDay;
         apply(
@@ -1240,8 +1242,10 @@ List<ClinicalNote> _allergyNoteTexts(
 /// - acute-illness-precaution (A7, A8: "display ACIP's acute-illness
 ///   precaution, which applies to every vaccine"): on the date the illness
 ///   was recorded, as VXC23's 030 counts (countsOnItsDateOnly), or while an
-///   abatement date has not passed; a record with no date, never (nothing
-///   says the illness is current; VXC23's 030 goes to re-check instead).
+///   abatement date has not passed. A record with no onset is dated by its
+///   recorded date (illnessPeriod); one with no date at all gets the note
+///   asking the clinician to confirm the illness is current (R3, "a
+///   re-verify flag"; VXC24 has no observation to re-check).
 /// - rabies-exposure (E1: "an urgent clinician alert"): while the assessment
 ///   date is within the code's own 10 days of the record's date ("Rabies
 ///   exposure in previous 10 days"). A record with no date is alerted, saying
@@ -1268,7 +1272,7 @@ List<ClinicalNote> _recordCodeNotes(
     final reference = condition.id == null ? null : 'Condition/${condition.id}';
     final source = (reference: reference, display: _displayOf(condition.code));
     final record = recordName(source);
-    final period = periodOfCondition(condition, birthdate);
+    final period = illnessPeriod(condition, birthdate);
     final startTime = period.start?.valueDateTime;
     final endTime = period.end?.valueDateTime;
     final start = startTime == null ? null : VaxDate.fromDateTime(startTime);
@@ -1278,16 +1282,20 @@ List<ClinicalNote> _recordCodeNotes(
       switch (kind) {
         case 'acute-illness-precaution':
           final current =
-              start != null &&
-              start <= assessedOn &&
-              assessedOn < (end ?? start.change('1 day'));
+              start == null ||
+              (start <= assessedOn &&
+                  assessedOn < (end ?? start.change('1 day')));
           if (!current) continue;
           out.add((
             code: kind,
-            text:
-                'Moderate or severe acute illness, with or without fever, '
-                'recorded$dated ($record): a precaution for every vaccine. '
-                'Defer vaccination until the illness improves.',
+            text: start == null
+                ? 'Moderate or severe acute illness, with or without fever, '
+                      'recorded with no date ($record): a precaution for '
+                      'every vaccine. Confirm whether it is current; if it '
+                      'is, defer vaccination until the illness improves.'
+                : 'Moderate or severe acute illness, with or without fever, '
+                      'recorded$dated ($record): a precaution for every '
+                      'vaccine. Defer vaccination until the illness improves.',
             references: [?reference],
             observations: const <String>[],
           ));

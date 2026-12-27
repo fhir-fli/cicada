@@ -268,12 +268,14 @@ OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/c
    (reaction.onset, from the reaction OBX's OBX-14, never the message date) is within 7 days after
    a pertussis-containing dose. Only on a record naming a vaccine; a Procedure or Observation coded
    with a CVX is a dose, never a reaction. VXC23 keeps a stated end (abatement, 30944-3); with no
-   date at all it is re-check, never met; VXC7 with no date is alerted, saying so. R2: every diphtheria-containing CVX reaches 117 (policy cross_vaccine).
+   onset its recorded date dates it; with no date at all it is listed to confirm, never met, and
+   VXC23/VXC24 give the acute-illness note asking whether it is current; VXC7 with no date is
+   alerted, saying so. R2: every diphtheria-containing CVX reaches 117 (policy cross_vaccine).
    Notes (policy record_notes): acute illness (VXC23, VXC24) on its date, for every vaccine;
    VXC25 takes the Arthus note and clock; thrombocytopenia (161461006, 302215000 and its 152 live
    SNOMED subtypes, ICD-10-CM D69.3-D69.6) as an MMR precaution while a measles series owes a
    dose; VXC7 an urgent rabies alert within its 10 days; GBS (VXC13) after a tetanus or influenza
    dose, per vaccine type. Not built: B2-B5's optional "display without deferral", ICD-10-CM
-   codes for hepatitis A or B disease. Review 2026-12-27 found six defects, all fixed before
+   codes for hepatitis A or B disease. Two reviews 2026-12-27 found nine defects, all fixed before
    merge (a time-zone slip that lapsed VXC23 on its own date east of UTC among them).
 4. Proof 2 with AIRA's connector, then the AIRA request.

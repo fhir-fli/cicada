@@ -641,7 +641,8 @@ test cases send CDSi observation codes directly and never reach this path**;
   codes CDC's Coded Observations omit (VXC15 028, VXC19 080 inexact, VXC23 030, VXC26 076
   inexact); `snomed` gains 018/019 inexact (hepatitis A/B disease) and 112 (402306009). VXC23
   counts on its own date only (`countsOnItsDateOnly`), then re-check (`illnessRecheck`); a stated
-  end (abatement) is kept, and with no date it is re-check, never met. 81308009 on a pertussis
+  end (abatement) is kept, a missing onset falls back to recordedDate (`illnessPeriod`), and with
+  no date at all it is `illnessUndated` (listed, never met) plus a note asking whether it is current. 81308009 on a pertussis
   record meets 079 when `reaction.onset` is within 7 days after a pertussis dose (v2 writes OBX-14
   there, never MSH-7). CDC reaction codes are non-allergic only on records naming a CVX; a Procedure
   or Observation coded with a CVX asserts no allergy observation.

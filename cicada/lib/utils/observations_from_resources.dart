@@ -93,6 +93,9 @@ List<ObservationVerdict> conditionObservationVerdicts(
   VaxDate birthdate,
 ) {
   final period = periodOfCondition(condition, birthdate);
+  final illness = countsOnItsDateOnly(condition.code)
+      ? illnessPeriod(condition, birthdate)
+      : period;
   final direct = isDirectCdsiCode(condition.code);
   final verdicts = <ObservationVerdict>[
     for (final obs in _matchCodingsToObservations(condition.code?.coding))
@@ -105,18 +108,18 @@ List<ObservationVerdict> conditionObservationVerdicts(
                 )
           case final AllergyDecision d)
         if (countsOnItsDateOnly(condition.code) &&
-            period.start?.valueDateTime == null)
-          // No date to count from: re-check, never met for ever (R3).
+            illness.start?.valueDateTime == null)
+          // No date to count from: listed, never met for ever (R3).
           (
             observation: obs.copyWith(period: period),
             assertion: AllergyAssertion.verify,
-            reason: VerifyReason.illnessRecheck,
+            reason: VerifyReason.illnessUndated,
           )
         else
           (
             observation: obs.copyWith(
               period: countsOnItsDateOnly(condition.code)
-                  ? _onItsDate(period)
+                  ? _onItsDate(illness)
                   : period,
             ),
             assertion: d.assertion,
@@ -152,6 +155,21 @@ bool countsOnItsDateOnly(CodeableConcept? code) =>
               'urn:oid:2.16.840.1.114222.4.5.274' &&
           c.code?.toString() == 'VXC23',
     );
+
+/// The period of a Condition that dates a current state (an acute illness, a
+/// rabies exposure): [periodOfCondition], started by the recorded date when
+/// it has no onset. Onset is preferred over the recorded date, as
+/// OpenEvidence 2026-12-19 ruled for a pregnancy's date (CLAUDE.md, the
+/// policy answer); a Condition recorded today with only a recordedDate is
+/// today's illness.
+Period illnessPeriod(Condition condition, VaxDate birthdate) {
+  final period = periodOfCondition(condition, birthdate);
+  final recorded = condition.recordedDate;
+  if (period.start?.valueDateTime != null || recorded?.valueDateTime == null) {
+    return period;
+  }
+  return Period(start: recorded, end: period.end);
+}
 
 /// [period] ended on the day it starts: the whole of its start date, as a
 /// plain FHIR date (VaxDate.toFhirDateTime: a local midnight read back in

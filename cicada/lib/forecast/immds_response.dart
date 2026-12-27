@@ -370,6 +370,8 @@ String _verifyReasonText(VerifyReason? reason) => switch (reason) {
   VerifyReason.illnessRecheck =>
     'it counts only on the date it was recorded, which has passed; confirm '
         'the illness has resolved',
+  VerifyReason.illnessUndated =>
+    'it has no date; confirm whether the illness is current',
   null => 'its record could not be classed',
 };
 
@@ -383,7 +385,8 @@ String _verifyIssueCode(Set<VerifyReason>? reasons) =>
         reasons.every(
           (r) =>
               r == VerifyReason.possibleMatch ||
-              r == VerifyReason.illnessRecheck,
+              r == VerifyReason.illnessRecheck ||
+              r == VerifyReason.illnessUndated,
         )
     ? 'record-to-verify'
     : 'allergy-to-verify';

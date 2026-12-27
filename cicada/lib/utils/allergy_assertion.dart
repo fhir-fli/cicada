@@ -61,6 +61,11 @@ enum VerifyReason {
   /// it was recorded, and that date has passed: OpenEvidence 2026-12-22, R3,
   /// "a default expiry or a re-verify flag".
   illnessRecheck,
+
+  /// CDC's VXC23 with no date at all (no onset, no recorded date): nothing
+  /// says the illness is current, so it is listed for the clinician and never
+  /// met (R3, "a re-verify flag").
+  illnessUndated,
 }
 
 /// A note a not-met allergy record still carries (OpenEvidence 2026-12-25,

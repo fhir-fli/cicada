@@ -293,6 +293,47 @@ void main() {
       expect(onset(), '2024-01-13');
     });
 
+    // B9 end to end, coded as CDC's guide codes it (SNOMED CT): dated
+    // within 7 days of the DTaP dose, 079 is met; undated, "possible,
+    // verify".
+    String brain({String? obx14}) => _vxu('m1', [
+      'ORC|RE||20240110-20^CLINIC\r'
+          'RXA|0|1|20240110|20240110|20^DTaP^CVX|999|||01^Historical^NIP001'
+          '||||||||PMC^^MVX|||CP|A',
+      'OBX|1|CE|31044-1^Reaction^LN|1|81308009^Disorder of brain^SCT'
+          '||||||F${obx14 == null ? '' : '|||$obx14'}',
+    ]);
+
+    test('disorder of brain 3 days after DTaP: 079 met, nothing to verify', () {
+      service.handle(brain(obx14: '20240113'));
+      expect(service.handle(_qbp('q1')), isNot(contains('possible match')));
+    });
+
+    test('disorder of brain with no date: 079 to verify', () {
+      service.handle(brain());
+      expect(service.handle(_qbp('q1')), contains('possible match'));
+    });
+
+    // R1 pairs 30944-3 with its condition; R3's expiry is the sender's own.
+    test('acute illness with an expiration date to come: no re-check', () {
+      service.handle(
+        _vxu('m1', [
+          'ORC|RE||9999^CLINIC',
+          'RXA|0|1|20240110|20240110|998^No vaccine administered^CVX|999'
+              '||||||||||||||NA',
+          'OBX|1|CE|30945-0^Vaccination contraindication^LN|1|'
+              'VXC23^current fever^CDCPHINVS||||||F',
+          'OBX|2|DT|30946-8^Contraindication effective date^LN|1|'
+              '20240110||||||F',
+          'OBX|3|DT|30944-3^Contraindication expiration date^LN|1|'
+              '20240201||||||F',
+        ]),
+      );
+      final rsp = service.handle(_qbp('q1'));
+      expect(rsp, isNot(contains('which has passed')));
+      expect(rsp.toLowerCase(), contains('acute illness'));
+    });
+
     test('an undated reaction has no reaction onset', () {
       service.handle(reaction('81308009'));
       final allergy = service

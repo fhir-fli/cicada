@@ -411,18 +411,86 @@ void main() {
       expect(_withCode(r.issues, 'acute-illness-precaution'), hasLength(1));
     });
 
-    test('VXC23 with no date: re-check, never met, no acute-illness note', () {
+    test('VXC23 with no date: listed to confirm, never met, with the note', () {
       final verdict = conditionObservationVerdicts(
         Condition.fromJson(_condition(_cdcUrl, 'VXC23')),
         VaxDate(2020, 1, 1),
       ).single;
       expect(verdict.assertion, AllergyAssertion.verify);
-      expect(verdict.reason, VerifyReason.illnessRecheck);
+      expect(verdict.reason, VerifyReason.illnessUndated);
       final r = _respond(
         birthDate: '1990-01-01',
         conditions: [_condition(_cdcUrl, 'VXC23', id: 'fever')],
       );
+      final text = _withCode(
+        r.issues,
+        'record-to-verify',
+      ).single.details?.text?.valueString;
+      expect(text, contains('has no date'));
+      expect(text, isNot(contains('has passed')));
+      expect(
+        _withCode(
+          r.issues,
+          'acute-illness-precaution',
+        ).single.details?.text?.valueString,
+        contains('with no date'),
+      );
+    });
+
+    // R3 asks VXC24 for "a default expiry or a re-verify flag" too; it has
+    // no observation, so the note asks.
+    test('VXC24 with no date: the note asks to confirm it is current', () {
+      final r = _respond(
+        birthDate: '1990-01-01',
+        conditions: [_condition(_cdcUrl, 'VXC24', id: 'ill')],
+      );
+      expect(
+        _withCode(
+          r.issues,
+          'acute-illness-precaution',
+        ).single.details?.text?.valueString,
+        contains('Confirm whether it is current'),
+      );
+    });
+
+    test('VXC23 dated only by its recorded date, today: 030 met, the note', () {
+      final c = _condition(_cdcUrl, 'VXC23', id: 'fever')
+        ..['recordedDate'] = '2026-12-27';
+      final r = _respond(birthDate: '1990-01-01', conditions: [c]);
+      expect(_withCode(r.issues, 'record-to-verify'), isEmpty);
+      expect(_withCode(r.issues, 'acute-illness-precaution'), hasLength(1));
+    });
+
+    test('VXC23 whose abatement has passed: neither re-check nor note', () {
+      final c = _condition(_cdcUrl, 'VXC23', id: 'fever', onset: '2026-12-01')
+        ..['abatementDateTime'] = '2026-12-10';
+      final r = _respond(birthDate: '1990-01-01', conditions: [c]);
+      expect(_withCode(r.issues, 'record-to-verify'), isEmpty);
       expect(_withCode(r.issues, 'acute-illness-precaution'), isEmpty);
+    });
+
+    // An abatement on an active Condition breaks con-4 and is not read, so
+    // the record re-checks rather than vanishing.
+    test('VXC23 active with an abatement date: re-checked after its date', () {
+      final c = _condition(_cdcUrl, 'VXC23', id: 'fever', onset: '2026-12-20')
+        ..['abatementDateTime'] = '2026-12-30'
+        ..['clinicalStatus'] = {
+          'coding': [
+            {
+              'system':
+                  'http://terminology.hl7.org/CodeSystem/condition-clinical',
+              'code': 'active',
+            },
+          ],
+        };
+      final r = _respond(birthDate: '1990-01-01', conditions: [c]);
+      expect(
+        _withCode(
+          r.issues,
+          'record-to-verify',
+        ).single.details?.text?.valueString,
+        contains('has passed'),
+      );
     });
 
     test('rabies exposure with no date: alerted, saying so', () {
