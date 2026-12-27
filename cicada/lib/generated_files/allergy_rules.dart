@@ -7154,10 +7154,7 @@ const Set<String> immuneComplexReactions = <String>{
 
 /// SNOMED CT Arthus reactions, with subtypes: on a tetanus or diphtheria toxoid
 /// record, ACIP's precaution (OpenEvidence 2026-12-25).
-const Set<String> arthusReactions = <String>{
-  '29548007',
-  '402413008',
-};
+const Set<String> arthusReactions = <String>{'29548007', '402413008'};
 
 /// SNOMED CT nailfold rheumatoid vasculitis, with subtypes: not met unless the
 /// record also has a nailfoldEscalatorReactions manifestation (OpenEvidence
@@ -12093,9 +12090,7 @@ const Set<String> covidOtherTypeCvx = <String>{
 };
 
 /// Observations of a previous rabies vaccine dose.
-const Set<String> rabiesAllergyObservations = <String>{
-  '113',
-};
+const Set<String> rabiesAllergyObservations = <String>{'113'};
 
 /// CDSi allergy observations met by the substance alone.
 const Set<String> nonSevereAllergyObservations = <String>{
@@ -12284,7 +12279,4 @@ const Set<String> otherAminoglycosideCodes = <String>{
 };
 
 /// The observations otherAminoglycosideCodes reaches.
-const Set<String> otherAminoglycosideObservations = <String>{
-  '106',
-  '107',
-};
+const Set<String> otherAminoglycosideObservations = <String>{'106', '107'};
