@@ -339,10 +339,20 @@ test cases send CDSi observation codes directly and never reach this path**;
   pain) count only themselves and the exact codes in the policy's `root_only`; `allergic_exclude`
   takes hereditary and ACE-inhibitor angioedema, urticarial vasculitis, laryngitis and the like out of
   the roots that keep subtypes (septic shock, orthostatic hypotension, hot flashes and dysmenorrhea had
-  counted as allergic). Retired "on examination" and NOS codes count only when listed. severe alone 151, skin 129, other system 43. Asked in OE-ALLERGY-ROOTS-1/2.txt
-  with the audit's other findings (contact urticaria in latex not counted, injection-site urticaria
-  in alum not counted, cheese dishes under egg, argininosuccinic acid under arginine, antacids under
-  alum, newborn findings ending a pregnancy), not yet applied. Never flip a protective list to live links wholesale; drop a concept from one
+  counted as allergic). Retired "on examination" and NOS codes count only when listed. OpenEvidence
+  2026-12-26 (`oe_answers/allergy-roots-2026-12-26.md`, built the same day) confirmed it with changes:
+  asystole and electromechanical dissociation are cardiac arrest; physical and chronic urticarias,
+  Skeeter syndrome, one-eye itching, injection-site urticaria, dialysis and contrast reactions and
+  eczema terms go to the clinician (unrecognised); named-cause shock, arrest and hypotension,
+  menopausal flushing, bradykinin angioedema and congenital stridor are `non_allergic` (an
+  unrecognised term on a severe record is met, so septic shock had still counted). The protective
+  lists lose a named concept and its subtypes, less any subtype in `_keep` (injection site
+  erythema stays in alum not counted), in the policy's `protective_exclude` (papular urticaria is
+  unrecognised; latex contact urticaria and
+  protein contact dermatitis are skin signs; allergic diarrhea and headache are not non-allergic).
+  Substances: `closure_exclude` drops egg dishes (not cheese pudding), argininosuccinic acid and
+  alum combination products from the SNOMED subtypes, and alum's `single_ingredient` drops RxNorm
+  multi-ingredient concepts and brands; newborn findings no longer end a pregnancy. Never flip a protective list to live links wholesale; drop a concept from one
   only by name.
 - 2026-12-26 (Grey "yes"): CDC's coded values list only some products under each "after previous
   dose of" observation (113 Rabies lacked Imovax 175 and RabAvert 176). The builder adds every CVX

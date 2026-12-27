@@ -161,7 +161,9 @@ void main() {
         severeAloneReactions,
         containsAll(<String>['5248000', '373674001']),
       );
-      expect(skinReactions, contains('95394008'));
+      // Injection site urticaria was put back as skin until OpenEvidence
+      // 2026-12-26 ruled it unrecognised.
+      expect(skinReactions, contains('1172686000'));
       expect(_verdict(neo('5248000'), '107'), AllergyAssertion.met);
     });
   });
@@ -183,7 +185,21 @@ void main() {
       expect(severeAloneReactions, isNot(contains(septicShock)));
       expect(severeAloneReactions, isNot(contains(cardiogenicShock)));
       expect(severeAloneReactions, isNot(contains(orthostaticHypotension)));
-      expect(_verdict(neo(septicShock), '107'), AllergyAssertion.verify);
+      // OpenEvidence 2026-12-26: a term naming another cause is non-allergic,
+      // so a record marked severe does not count either.
+      expect(_verdict(neo(septicShock), '107'), AllergyAssertion.notMet);
+      expect(
+        _verdict(
+          _allergy(
+            _sct,
+            '294468006',
+            reactions: [septicShock],
+            severity: 'severe',
+          ),
+          '107',
+        ),
+        AllergyAssertion.notMet,
+      );
       expect(_verdict(neo('27942005'), '107'), AllergyAssertion.met);
     });
     test('hereditary angioedema and hot flashes are not allergic skin', () {
@@ -200,12 +216,11 @@ void main() {
     });
     test('listed subtypes, old-record codes and anaphylactic shock stay', () {
       // Expiratory wheezing, drug-induced hypotension, Shock unspecified
-      // (retired), Skeeter syndrome.
+      // (retired).
       expect(
         severeAloneReactions,
         containsAll(<String>['9763007', '234171009', '274729009']),
       );
-      expect(skinReactions, contains('1335905003'));
       // On examination - BP reading very low (retired), under a kept code.
       expect(severeAloneReactions, contains('163022004'));
       expect(_verdict(neo('735173007'), '107'), AllergyAssertion.met);
@@ -214,6 +229,110 @@ void main() {
       // Mastocytosis (retired); Hunger pain, a subtype of a put-back.
       expect(skinReactions, isNot(contains('78745000')));
       expect(otherSystemReactions, isNot(contains('162043005')));
+    });
+  });
+
+  group('OpenEvidence 2026-12-26 reaction rulings', () {
+    AllergyIntolerance neo(String reaction, {String? severity}) =>
+        _allergy(_sct, '294468006', reactions: [reaction], severity: severity);
+    test('asystole and pulseless electrical activity are cardiac arrest', () {
+      expect(
+        severeAloneReactions,
+        containsAll(<String>['397829000', '234172002']),
+      );
+      expect(_verdict(neo('397829000'), '107'), AllergyAssertion.met);
+    });
+    test('ventricular fibrillation and hypotonic-hyporesponsive episode go '
+        'to the clinician', () {
+      for (final code in ['71908006', '890091002']) {
+        expect(severeAloneReactions, isNot(contains(code)));
+        expect(nonAllergicReactions, isNot(contains(code)));
+        expect(overrideReactions, isNot(contains(code)));
+      }
+      expect(_verdict(neo('71908006'), '107'), AllergyAssertion.verify);
+    });
+    test('physical, chronic and insect-bite urticaria and one-eye itching are '
+        'not allergic skin', () {
+      for (final code in [
+        '51611005', '7632005', '73098005', '10347006', '74774004', //
+        '238694002', '1335905003', '16227771000119102', //
+      ]) {
+        expect(skinReactions, isNot(contains(code)), reason: code);
+      }
+      // Papular urticaria (prurigo simplex) is not cleared either.
+      expect(overrideReactions, isNot(contains('55608001')));
+      // Itching of eye stays.
+      expect(skinReactions, contains('74776002'));
+    });
+    test('named-cause shock, arrest, flushing and bradykinin angioedema are '
+        'non-allergic', () {
+      expect(
+        nonAllergicReactions,
+        containsAll(<String>[
+          '76571007', '424571008', '198436008', '403607004', '82966003', //
+          '55490007',
+        ]),
+      );
+      expect(
+        _verdict(neo('403607004', severity: 'severe'), '107'),
+        AllergyAssertion.notMet,
+      );
+    });
+    test('latex contact urticaria counts as skin, not cleared', () {
+      for (final code in ['402304007', '1172686000']) {
+        expect(latexNotCountedReactions, isNot(contains(code)));
+        expect(overrideReactions, isNot(contains(code)));
+        expect(skinReactions, contains(code));
+      }
+    });
+    test('injection-site urticaria goes to the clinician', () {
+      expect(skinReactions, isNot(contains('95394008')));
+      expect(overrideReactions, isNot(contains('95394008')));
+      expect(alumNotCountedReactions, isNot(contains('95394008')));
+      expect(alumNotCountedReactions, isNot(contains('863894003')));
+      expect(overrideReactions, contains('863894003'));
+      // Injection site erythema, a subtype the ruling did not name, stays.
+      expect(alumNotCountedReactions, contains('213338000'));
+    });
+    test('allergic diarrhea and headache are not non-allergic', () {
+      for (final code in ['49237006', '4448006', '145611000119107']) {
+        expect(nonAllergicReactions, isNot(contains(code)));
+      }
+    });
+    test('dialysis and contrast reactions and eczema terms go to the '
+        'clinician', () {
+      for (final code in ['402396002', '241951000', '236540009', '236539007']) {
+        expect(severeAloneReactions, isNot(contains(code)));
+      }
+      for (final code in ['84479000', '402188000']) {
+        expect(skinReactions, isNot(contains(code)));
+        expect(overrideReactions, isNot(contains(code)));
+      }
+      expect(severeAloneReactions, contains('35001004'));
+    });
+  });
+
+  group('OpenEvidence 2026-12-26 substance rulings', () {
+    test('egg dishes and argininosuccinic acid are not the substance', () {
+      for (final code in ['226021002', '227638008', '75871008']) {
+        expect(snomedClosure[code], isNull, reason: code);
+      }
+      expect(snomedClosure['227630001'], contains('102263004'));
+    });
+    test('aluminium hydroxide combination antacids are not alum', () {
+      // Single-ingredient aluminium hydroxide stays, in SNOMED and RxNorm.
+      expect(snomedClosure['774506007'], contains('80399002'));
+      expect(observationConceptMap[_rx]!['612'], isNotNull);
+      expect(observationConceptMap[_rx]!['1009149'], isNull);
+      expect(
+        snomedClosure['418373003'] ?? const <String>[],
+        isNot(contains('80399002')),
+      );
+    });
+    test('newborn findings do not end a pregnancy', () {
+      for (final code in ['30828007', '22137006', '390959009']) {
+        expect(pregnancyEndSnomed, isNot(contains(code)));
+      }
     });
   });
 

@@ -87,6 +87,10 @@ SNOMED_END_EXCLUDE = {
     '609525000': 'Miscarriage of tubal ectopic pregnancy (disorder)',
     '102878001': 'Recurrent miscarriage (disorder)',
     '1351929005': 'Single live birth from multiple pregnancy (finding)',
+    # The infant, not the end of this pregnancy (OpenEvidence 2026-12-26).
+    '30828007': 'Anoxia, in liveborn infant (disorder)',
+    '22137006': 'Hypoxia, in liveborn infant (disorder)',
+    '390959009': 'Live birth surviving more than one year (finding)',
 }
 # Any name saying the pregnancy may go on, or naming another time or person.
 CONTINUES = re.compile(r'ectopic|tubal pregnancy|recurrent|habitual|threaten|history|risk|'
