@@ -262,6 +262,139 @@ void main() {
     });
   });
 
+  group("CDC's reaction codes under a dose (V2-PLAN step 3b)", () {
+    String reaction(String code) => _vxu('m1', [
+      'ORC|RE||20240110-20^CLINIC\r'
+          'RXA|0|1|20240110|20240110|20^DTaP^CVX|999|||01^Historical^NIP001'
+          '||||||||PMC^^MVX|||CP|A',
+      'OBX|1|CE|31044-1^Reaction^LN|1|$code^reaction^CDCPHINVS||||||F',
+    ]);
+
+    // OpenEvidence 2026-12-22 (v2-condition-codes-2026-12-22.md), B4: fever
+    // over 40.5 C, "none"; before 2026-12-27 it made the DTaP record an
+    // allergy to verify.
+    test('fever after DTaP: no allergy to verify in the reply', () {
+      service.handle(reaction('VXC12'));
+      final rsp = service.handle(_qbp('q1'));
+      expect(rsp, isNot(contains('may meet CDSi observation')));
+    });
+
+    // B9 rules a dated reaction apart from an undated one: the reaction's
+    // own OBX-14 dates the reaction, never the message date.
+    test('a reaction dated by its OBX-14 carries that date as its onset', () {
+      service.handle(
+        reaction('81308009').replaceFirst('|||||F', '|||||F|||20240113'),
+      );
+      Object? onset() => [
+        for (final r in service.patient(_key)!.records)
+          if (r['resourceType'] == 'AllergyIntolerance')
+            ((r['reaction']! as List).first as Map)['onset'],
+      ].single;
+      expect(onset(), '2024-01-13');
+    });
+
+    // B9 end to end, coded as CDC's guide codes it (SNOMED CT): dated
+    // within 7 days of the DTaP dose, 079 is met; undated, "possible,
+    // verify".
+    String brain({String? obx14}) => _vxu('m1', [
+      'ORC|RE||20240110-20^CLINIC\r'
+          'RXA|0|1|20240110|20240110|20^DTaP^CVX|999|||01^Historical^NIP001'
+          '||||||||PMC^^MVX|||CP|A',
+      'OBX|1|CE|31044-1^Reaction^LN|1|81308009^Disorder of brain^SCT'
+          '||||||F${obx14 == null ? '' : '|||$obx14'}',
+    ]);
+
+    test('disorder of brain 3 days after DTaP: 079 met, nothing to verify', () {
+      service.handle(brain(obx14: '20240113'));
+      expect(service.handle(_qbp('q1')), isNot(contains('possible match')));
+    });
+
+    test('disorder of brain with no date: 079 to verify', () {
+      service.handle(brain());
+      expect(service.handle(_qbp('q1')), contains('possible match'));
+    });
+
+    // R1 pairs 30944-3 with its condition; R3's expiry is the sender's own.
+    test('acute illness with an expiration date to come: no re-check', () {
+      service.handle(
+        _vxu('m1', [
+          'ORC|RE||9999^CLINIC',
+          'RXA|0|1|20240110|20240110|998^No vaccine administered^CVX|999'
+              '||||||||||||||NA',
+          'OBX|1|CE|30945-0^Vaccination contraindication^LN|1|'
+              'VXC23^current fever^CDCPHINVS||||||F',
+          'OBX|2|DT|30946-8^Contraindication effective date^LN|1|'
+              '20240110||||||F',
+          'OBX|3|DT|30944-3^Contraindication expiration date^LN|1|'
+              '20240201||||||F',
+        ]),
+      );
+      final rsp = service.handle(_qbp('q1'));
+      expect(rsp, isNot(contains('which has passed')));
+      expect(rsp.toLowerCase(), contains('acute illness'));
+    });
+
+    test('an undated reaction has no reaction onset', () {
+      service.handle(reaction('81308009'));
+      final allergy = service
+          .patient(_key)!
+          .records
+          .singleWhere((r) => r['resourceType'] == 'AllergyIntolerance');
+      expect(
+        ((allergy['reaction']! as List).first as Map).containsKey('onset'),
+        isFalse,
+      );
+    });
+
+    // C4: hepatitis A disease, "possible, verify": the note goes with the
+    // hepatitis A recommendation, not into ERR.
+    test('hepatitis A disease: the record to verify goes with HepA', () {
+      service.handle(
+        _vxu('m1', [
+          'ORC|RE||9999^CLINIC',
+          'RXA|0|1|20240110|20240110|998^No vaccine administered^CVX|999'
+              '||||||||||||||NA',
+          'OBX|1|CE|59784-9^Disease with presumed immunity^LN|1|'
+              '40468003^Viral hepatitis, type A^SCT||||||F',
+        ]),
+      );
+      final rsp = service.handle(_qbp('q1'));
+      expect(rsp, contains('possible match'));
+      final err = _segments(rsp).where((s) => s.first == 'ERR').join('|');
+      expect(err, isNot(contains('possible match')));
+    });
+
+    // A7: "ACIP's acute-illness precaution, which applies to every vaccine".
+    test('acute illness recorded today: the note in more than one set', () {
+      service.handle(
+        _vxu('m1', [
+          'ORC|RE||9999^CLINIC',
+          'RXA|0|1|20240115|20240115|998^No vaccine administered^CVX|999'
+              '||||||||||||||NA',
+          'OBX|1|CE|30945-0^Vaccination contraindication^LN|1|'
+              'VXC24^acute illness^CDCPHINVS||||||F',
+        ]),
+      );
+      final rsp = service.handle(_qbp('q1'));
+      expect(
+        'acute illness'.allMatches(rsp.toLowerCase()).length,
+        greaterThan(1),
+      );
+      final err = _segments(rsp).where((s) => s.first == 'ERR').join('|');
+      expect(err.toLowerCase(), isNot(contains('acute illness')));
+    });
+
+    // B6: "display, only when the attached dose is tetanus-toxoid-containing
+    // or influenza".
+    test('GBS after DTaP: the note goes with the DTaP recommendation', () {
+      service.handle(reaction('VXC13'));
+      final rsp = service.handle(_qbp('q1'));
+      expect(rsp, contains('Guillain-Barre syndrome within 6 weeks'));
+      final err = _segments(rsp).where((s) => s.first == 'ERR').join('|');
+      expect(err, isNot(contains('Guillain-Barre')));
+    });
+  });
+
   group('a dose without a date', () {
     test('a VXU whose RXA-3 is empty: AE 101 at RXA-3, nothing kept', () {
       final ack = service.handle(

@@ -66,7 +66,8 @@ def dart_set(name, doc, codes):
 
 
 def main(meta, policy_path, schedule_path, out_path):
-    rules = json.load(open(policy_path, encoding='utf-8'))['allergy_rules']
+    policy = json.load(open(policy_path, encoding='utf-8'))
+    rules = policy['allergy_rules']
     aui, names = umls_snomed.snomed_atoms(meta)
     relas = ('isa', 'has_active_ingredient', 'due_to')
     graph = umls_snomed.load_graph(meta, aui, relas=relas)
@@ -351,6 +352,59 @@ def main(meta, policy_path, schedule_path, out_path):
         out.append(dart_set(dart, doc, codes))
         out.append(dart_set(f'{dart[:-5]}Observations',
                             f'The observations {dart} reaches.', set(entry['observations'])))
+
+    # CDC's reaction codes on a vaccine allergy record (OpenEvidence
+    # 2026-12-22): exact system|code keys, never walked.
+    cvx_antigens = {}
+    for m in schedule['cvxToAntigenMap']['cvxMap']:
+        cvx_antigens[m['cvx']] = {a['antigen'] for a in m.get('association', [])}
+    antigens = set().union(*cvx_antigens.values())
+    exact = set()
+    for system, code, _ in rules['exact_non_allergic']:
+        if system == SNOMED and code not in names:
+            raise SystemExit(f'allergy_rules exact_non_allergic: SNOMED {code} not live in UMLS')
+        exact.add(f'{system}|{code}')
+    sizes['exact non-allergic reactions'] = len(exact)
+    out.append(dart_set('exactNonAllergicReactions',
+                        'Reaction codes (system|code, exact, no subtypes) that are non-allergic: '
+                        "CDC's reaction codes for crying, collapse, convulsions, fever, GBS, rash "
+                        'and intussusception after a dose, and SNOMED CT 81308009 Disorder of '
+                        'brain (OpenEvidence 2026-12-22, B2-B9).', exact))
+    rows = []
+    for r in rules['reaction_observations']:
+        key = f"{r['system']}|{r['code']}"
+        if key not in exact:
+            raise SystemExit(f'allergy_rules reaction_observations: {key} not in exact_non_allergic')
+        if r['observation'] not in titles:
+            raise SystemExit(f"allergy_rules reaction_observations: observation {r['observation']} not in the schedule data")
+        if not set(r['antigens']) <= antigens:
+            raise SystemExit(f"allergy_rules reaction_observations: unknown antigens {sorted(set(r['antigens']) - antigens)}")
+        ants = ', '.join(f"'{a}'" for a in sorted(r['antigens']))
+        rows.append(f"  '{key}': (\n    observation: '{r['observation']}',\n    verify: "
+                    f"{'true' if r['verify'] else 'false'},\n    antigens: <String>{{{ants}}},\n  ),\n")
+    out.append('/// What a reaction code on a vaccine allergy record asserts, beside the\n'
+               '/// allergy observations (OpenEvidence 2026-12-22, B8, B9): the observation,\n'
+               '/// whether as "possible, verify", and the antigens the record\'s vaccine must\n'
+               '/// carry (none: any record).\n'
+               'const Map<String, ({String observation, bool verify, Set<String> antigens})>\n'
+               'reactionObservations = {\n' + ''.join(rows) + '};\n\n')
+    g = rules['gbs_after_dose']
+    gkey = f"{g['system']}|{g['code']}"
+    if gkey not in exact or not set(g['antigens']) <= antigens:
+        raise SystemExit('allergy_rules gbs_after_dose: code not in exact_non_allergic or unknown antigen')
+    out.append(dart_set('gbsAfterDoseReactions',
+                        'Guillain-Barre syndrome within 6 weeks of a dose (system|code): a note '
+                        'when the vaccine carries a gbsAfterDoseAntigens antigen (OpenEvidence '
+                        '2026-12-22, B6).', {gkey}))
+    cross = {k for k in policy.get('cross_vaccine', {}) if not k.startswith('_')}
+    out.append(dart_set('crossVaccineObservations',
+                        "Observations a vaccine record reaches through another vaccine's antigen "
+                        "(policy cross_vaccine; OpenEvidence 2026-12-22, R2: 117 after a "
+                        "diphtheria-containing dose). A vaccine record's notes stay with its own "
+                        'vaccine.', cross))
+    out.append(dart_set('gbsAfterDoseAntigens',
+                        'The antigens whose dose GBS within 6 weeks makes a precaution for the next.',
+                        set(g['antigens'])))
 
     Path(out_path).write_text(''.join(out).rstrip('\n') + '\n', encoding='utf-8')
     for k, v in sizes.items():

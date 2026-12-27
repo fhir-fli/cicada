@@ -6,10 +6,12 @@ import 'package:cicada/cicada.dart';
 const Map<String, Map<String, List<ObservationMapTarget>>>
 observationConceptMap = {
   'urn:oid:2.16.840.1.114222.4.5.274': {
+    'VXC15': [ObservationMapTarget('028', 'equivalent')],
     'VXC17': [ObservationMapTarget('111', 'equivalent')],
     'VXC18': [ObservationMapTarget('110', 'equivalent')],
+    'VXC19': [ObservationMapTarget('080', 'inexact')],
     'VXC20': [
-      ObservationMapTarget('080', 'relatedto'),
+      ObservationMapTarget('080', 'inexact'),
       ObservationMapTarget('081', 'relatedto'),
       ObservationMapTarget('082', 'relatedto'),
       ObservationMapTarget('083', 'relatedto'),
@@ -39,6 +41,8 @@ observationConceptMap = {
     ],
     'VXC21': [ObservationMapTarget('028', 'equivalent')],
     'VXC22': [ObservationMapTarget('079', 'equivalent')],
+    'VXC23': [ObservationMapTarget('030', 'equivalent')],
+    'VXC26': [ObservationMapTarget('076', 'inexact')],
     'VXC27': [ObservationMapTarget('003', 'equivalent')],
   },
   'urn:oid:2.16.840.1.113883.6.238': {
@@ -1229,6 +1233,7 @@ observationConceptMap = {
       ObservationMapTarget('086', 'equivalent'),
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '02': [ObservationMapTarget('081', 'equivalent')],
     '03': [
@@ -1247,6 +1252,7 @@ observationConceptMap = {
     '09': [
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '10': [ObservationMapTarget('081', 'equivalent')],
     '100': [ObservationMapTarget('094', 'equivalent')],
@@ -1257,6 +1263,7 @@ observationConceptMap = {
       ObservationMapTarget('088', 'equivalent'),
       ObservationMapTarget('097', 'equivalent'),
       ObservationMapTarget('098', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '103': [ObservationMapTarget('095', 'equivalent')],
     '104': [
@@ -1267,11 +1274,13 @@ observationConceptMap = {
       ObservationMapTarget('086', 'equivalent'),
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '107': [
       ObservationMapTarget('086', 'equivalent'),
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '108': [ObservationMapTarget('095', 'equivalent')],
     '109': [ObservationMapTarget('094', 'equivalent')],
@@ -1282,6 +1291,7 @@ observationConceptMap = {
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
       ObservationMapTarget('097', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '111': [
       ObservationMapTarget('085', 'relatedto'),
@@ -1291,12 +1301,14 @@ observationConceptMap = {
     '113': [
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '114': [ObservationMapTarget('095', 'equivalent')],
     '115': [
       ObservationMapTarget('086', 'equivalent'),
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '116': [ObservationMapTarget('083', 'equivalent')],
     '118': [ObservationMapTarget('090', 'equivalent')],
@@ -1307,6 +1319,7 @@ observationConceptMap = {
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
       ObservationMapTarget('098', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '121': [
       ObservationMapTarget('089', 'equivalent'),
@@ -1320,6 +1333,7 @@ observationConceptMap = {
       ObservationMapTarget('086', 'equivalent'),
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '132': [
       ObservationMapTarget('081', 'equivalent'),
@@ -1328,6 +1342,7 @@ observationConceptMap = {
       ObservationMapTarget('088', 'equivalent'),
       ObservationMapTarget('097', 'equivalent'),
       ObservationMapTarget('098', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '133': [ObservationMapTarget('094', 'equivalent')],
     '134': [ObservationMapTarget('082', 'equivalent')],
@@ -1340,10 +1355,12 @@ observationConceptMap = {
     '138': [
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '139': [
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '140': [
       ObservationMapTarget('085', 'relatedto'),
@@ -1365,6 +1382,7 @@ observationConceptMap = {
       ObservationMapTarget('088', 'equivalent'),
       ObservationMapTarget('097', 'equivalent'),
       ObservationMapTarget('098', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '147': [ObservationMapTarget('095', 'equivalent')],
     '148': [
@@ -1427,6 +1445,7 @@ observationConceptMap = {
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
       ObservationMapTarget('098', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '171': [ObservationMapTarget('193', 'equivalent')],
     '172': [ObservationMapTarget('119', 'equivalent')],
@@ -1457,10 +1476,12 @@ observationConceptMap = {
       ObservationMapTarget('081', 'equivalent'),
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '196': [
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '197': [ObservationMapTarget('192', 'equivalent')],
     '198': [
@@ -1469,11 +1490,13 @@ observationConceptMap = {
       ObservationMapTarget('088', 'equivalent'),
       ObservationMapTarget('097', 'equivalent'),
       ObservationMapTarget('098', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '20': [
       ObservationMapTarget('086', 'equivalent'),
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '200': [ObservationMapTarget('085', 'equivalent')],
     '201': [ObservationMapTarget('085', 'equivalent')],
@@ -1498,6 +1521,7 @@ observationConceptMap = {
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
       ObservationMapTarget('098', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '220': [ObservationMapTarget('097', 'equivalent')],
     '221': [ObservationMapTarget('287', 'equivalent')],
@@ -1517,6 +1541,7 @@ observationConceptMap = {
     '28': [
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '30': [ObservationMapTarget('127', 'equivalent')],
     '300': [ObservationMapTarget('287', 'equivalent')],
@@ -1573,6 +1598,7 @@ observationConceptMap = {
       ObservationMapTarget('087', 'equivalent'),
       ObservationMapTarget('088', 'equivalent'),
       ObservationMapTarget('098', 'equivalent'),
+      ObservationMapTarget('117', 'equivalent'),
     ],
     '500': [ObservationMapTarget('122', 'equivalent')],
     '51': [
@@ -16697,7 +16723,9 @@ observationConceptMap = {
       ObservationMapTarget('205', 'equivalent'),
       ObservationMapTarget('258', 'equivalent'),
     ],
+    '402306009': [ObservationMapTarget('112', 'equivalent')],
     '403746009': [ObservationMapTarget('041', 'equivalent')],
+    '40468003': [ObservationMapTarget('018', 'inexact')],
     '405742008': [ObservationMapTarget('034', 'relatedto')],
     '408512008': [ObservationMapTarget('257', 'equivalent')],
     '40877002': [ObservationMapTarget('108', 'wider')],
@@ -16785,6 +16813,7 @@ observationConceptMap = {
     '65198009': [ObservationMapTarget('254', 'equivalent')],
     '65853000': [ObservationMapTarget('063', 'relatedto')],
     '65880007': [ObservationMapTarget('145', 'equivalent')],
+    '66071002': [ObservationMapTarget('019', 'inexact')],
     '67324005': [ObservationMapTarget('124', 'wider')],
     '67362008': [ObservationMapTarget('254', 'equivalent')],
     '67569000': [ObservationMapTarget('280', 'equivalent')],

@@ -42,12 +42,12 @@
 /// whether a severe-allergy contraindication is met.
 ///
 /// This file only decides which record each answer becomes. What a record
-/// means for the forecast is the forecaster's observation map. On 2026-12-27
-/// eight of the ruling's codes had no row there (VXC15, VXC20, VXC23, VXC26,
-/// 402306009, 81308009, 66071002, 40468003), the cross-vaccine part of R2
-/// (anaphylaxis after a diphtheria-toxoid dose asserting 117) was not built,
-/// and neither were the ruling's displays (A3, A7-A9, A22, A23, B6, E1);
-/// V2-PLAN.md, step 3b.
+/// means for the forecast is the forecaster's: its observation map (VXC15,
+/// VXC19, VXC20, VXC23, VXC26, 402306009, 66071002 and 40468003, some as
+/// "possible, verify"), its allergy rules (CDC's reaction codes, 81308009,
+/// and R2's 117 after a diphtheria-containing dose) and its notes for the
+/// clinician (A7-A9, A22, A23, B6, E1), all built 2026-12-27 (V2-PLAN.md,
+/// step 3b), so a FHIR caller sending CDC's codes gets the same.
 library;
 
 import 'package:cicada_v2/src/interpreter/v2_message.dart';
@@ -242,6 +242,7 @@ CdcRecords cdcRecords(V2Message message, Map<String, Object?> bundle) {
             code: value,
             reaction: _resource(reactions.single.$2)['valueCodeableConcept'],
             onset: start,
+            reactionOnset: _date(_text(reactions.single.$1, 14)),
           );
         } else if (question == reactionLoinc &&
             !placeholder &&
@@ -261,6 +262,7 @@ CdcRecords cdcRecords(V2Message message, Map<String, Object?> bundle) {
             },
             reaction: value,
             onset: start,
+            reactionOnset: _date(_text(s, 14)),
           );
         } else if (question == serologyLoinc) {
           made = {
@@ -346,13 +348,20 @@ Map<String, Object?> _condition(
   'abatementDateTime': ?abatement,
 };
 
-/// An AllergyIntolerance, active.
+/// An AllergyIntolerance, active. [reactionOnset] is the reaction OBX's own
+/// OBX-14 (Date/Time of the Observation), never the message date. R4
+/// AllergyIntolerance.reaction.onset, read 2026-12-27 in
+/// hl7.fhir.r4.core#4.0.1 StructureDefinition-AllergyIntolerance.json,
+/// verbatim: "Record of the date and/or time of the onset of the Reaction."
+/// OpenEvidence 2026-12-22, B9, rules a dated and an undated reaction apart
+/// ("with no reaction date, 079 as possible, verify").
 Map<String, Object?> _allergy(
   String id,
   Object? patient, {
   required Object? code,
   required Object? reaction,
   required String? onset,
+  String? reactionOnset,
 }) => {
   'resourceType': 'AllergyIntolerance',
   'id': id,
@@ -371,6 +380,7 @@ Map<String, Object?> _allergy(
   'reaction': [
     {
       'manifestation': [reaction],
+      'onset': ?reactionOnset,
     },
   ],
 };

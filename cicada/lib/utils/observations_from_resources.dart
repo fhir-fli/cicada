@@ -27,6 +27,9 @@ const Map<String, String> _systemAliases = {
       'urn:oid:2.16.840.1.114222.4.5.274',
 };
 
+/// [system] under the URI the observation map keys it by ([_systemAliases]).
+String canonicalCodeSystem(String system) => _systemAliases[system] ?? system;
+
 /// The CDSi coded-value system names WHO's schedule data uses, as FHIR URIs.
 const Map<String, String> _cdsiSystemToFhir = {
   'SNOMED': 'http://snomed.info/sct',
@@ -90,8 +93,11 @@ List<ObservationVerdict> conditionObservationVerdicts(
   VaxDate birthdate,
 ) {
   final period = periodOfCondition(condition, birthdate);
+  final illness = countsOnItsDateOnly(condition.code)
+      ? illnessPeriod(condition, birthdate)
+      : period;
   final direct = isDirectCdsiCode(condition.code);
-  return [
+  final verdicts = <ObservationVerdict>[
     for (final obs in _matchCodingsToObservations(condition.code?.coding))
       if (direct
               ? (assertion: AllergyAssertion.met, reason: null)
@@ -101,12 +107,110 @@ List<ObservationVerdict> conditionObservationVerdicts(
                   severity: condition.severity,
                 )
           case final AllergyDecision d)
+        // A Condition stating the illness is over (inactive, resolved,
+        // remission) with no end date to bound it meets nothing and asks
+        // nothing. With an end date the date decides: con-4 makes every
+        // abated Condition inactive, and version 2 writes 30944-3 (an
+        // expiry, possibly still to come) as the abatement.
+        if (countsOnItsDateOnly(condition.code) &&
+            conditionStatedOver(condition) &&
+            illness.end?.valueDateTime == null)
+          ...<ObservationVerdict>[]
+        else if (countsOnItsDateOnly(condition.code) &&
+            illness.start?.valueDateTime == null &&
+            illness.end?.valueDateTime == null)
+          // No date to count from: listed, never met for ever (R3).
+          (
+            observation: obs.copyWith(period: period),
+            assertion: AllergyAssertion.verify,
+            reason: VerifyReason.illnessUndated,
+          )
+        else
+          (
+            observation: obs.copyWith(
+              period: countsOnItsDateOnly(condition.code)
+                  ? _onItsDate(illness)
+                  : period,
+            ),
+            assertion: d.assertion,
+            reason: d.reason,
+          ),
+  ];
+  if (direct) return verdicts;
+  final asserted = {for (final v in verdicts) v.observation.observationCode};
+  return [
+    ...verdicts,
+    for (final obs in possibleMatchObservations(condition.code?.coding))
+      if (!asserted.contains(obs.observationCode))
         (
           observation: obs.copyWith(period: period),
-          assertion: d.assertion,
-          reason: d.reason,
+          assertion: AllergyAssertion.verify,
+          reason: VerifyReason.possibleMatch,
         ),
   ];
+}
+
+/// CDC's VXC23, current fever with moderate-to-severe illness, meets 030
+/// acute febrile illness only on the date it was recorded. OpenEvidence
+/// 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), A7: "030: yes,
+/// with an expiry (R3)", and R3: temporary-by-definition conditions "need a
+/// default expiry or a re-verify flag". No source gives a length, so the
+/// record counts on its own date, and after it is listed for the clinician
+/// to re-check (patient_for_assessment.dart, VerifyReason.illnessRecheck).
+bool countsOnItsDateOnly(CodeableConcept? code) =>
+    (code?.coding ?? const <Coding>[]).any(
+      (c) =>
+          c.system != null &&
+          canonicalCodeSystem(c.system.toString()) ==
+              'urn:oid:2.16.840.1.114222.4.5.274' &&
+          c.code?.toString() == 'VXC23',
+    );
+
+/// Whether [condition]'s clinicalStatus says it is over: inactive, resolved
+/// or remission. R4 condition-clinical, read 2026-12-27 in
+/// hl7.fhir.r4.core#4.0.1 CodeSystem-condition-clinical.json, verbatim:
+/// inactive "The subject is no longer experiencing the symptoms of the
+/// condition or there is no longer evidence of the condition."
+bool conditionStatedOver(Condition condition) =>
+    (condition.clinicalStatus?.coding ?? const <Coding>[]).any(
+      (c) =>
+          c.system?.toString() ==
+              'http://terminology.hl7.org/CodeSystem/condition-clinical' &&
+          const {
+            'inactive',
+            'resolved',
+            'remission',
+          }.contains(c.code?.toString().toLowerCase()),
+    );
+
+/// The period of a Condition that dates a current state (an acute illness, a
+/// rabies exposure): [periodOfCondition], started by the recorded date when
+/// it has no onset. Onset is preferred over the recorded date, as
+/// OpenEvidence 2026-12-19 ruled for a pregnancy's date (CLAUDE.md, the
+/// policy answer); a Condition recorded today with only a recordedDate is
+/// today's illness.
+Period illnessPeriod(Condition condition, VaxDate birthdate) {
+  final period = periodOfCondition(condition, birthdate);
+  final recorded = condition.recordedDate;
+  if (period.start?.valueDateTime != null || recorded?.valueDateTime == null) {
+    return period;
+  }
+  return Period(start: recorded, end: period.end);
+}
+
+/// [period] ended on the day it starts: the whole of its start date, as a
+/// plain FHIR date (VaxDate.toFhirDateTime: a local midnight read back in
+/// UTC lands a day early east of UTC, measured 2026-12-27 under
+/// TZ=Africa/Kampala). A period that already ends (a Condition's abatement,
+/// or the expiration date version 2 sends as 30944-3) keeps its own end; a
+/// record with no start keeps [period].
+Period _onItsDate(Period period) {
+  final start = period.start?.valueDateTime;
+  if (start == null || period.end != null) return period;
+  return Period(
+    start: period.start,
+    end: VaxDate.fromDateTime(start).change('1 day').toFhirDateTime(),
+  );
 }
 
 /// The verdicts of each of [conditions], in order
@@ -208,7 +312,25 @@ List<ObservationVerdict> allergyObservationVerdicts(
       );
     }
   }
-  final extra = aminoglycosideDecisions(allergy, recordCodes);
+  // A code the map gives the observation only as a possible match
+  // ('inexact').
+  for (final concept in recordCodes) {
+    if (isDirectCdsiCode(concept)) continue;
+    for (final obs in possibleMatchObservations(concept.coding)) {
+      record(obs, (
+        assertion: AllergyAssertion.verify,
+        reason: VerifyReason.possibleMatch,
+      ));
+    }
+  }
+  // CDC's reaction codes that assert an observation of their own
+  // (OpenEvidence 2026-12-22, B8 VXC15 -> 028, B9 disorder of brain after a
+  // pertussis-containing dose -> 079 as possible, verify).
+  final reactionDecisions = reactionObservationDecisions(allergy);
+  final extra = {
+    ...reactionDecisions,
+    ...aminoglycosideDecisions(allergy, recordCodes),
+  };
   if (extra.isNotEmpty) {
     for (final obs
         in activeScheduleData.observations?.observation ??
@@ -314,6 +436,43 @@ Set<(String, String)> resultsOfObservation(Observation observation) {
   };
 }
 
+/// Every CDSi observation the map gives one of [codings] only as a possible
+/// match (R4 ConceptMap equivalence 'inexact'; OpenEvidence's "possible,
+/// verify", 2026-12-22), less those it asserts: the exact (system, code),
+/// then the SNOMED CT concepts the code falls under, as
+/// [_matchCodingsToObservations] passes 2 and 3. Only a Condition or an
+/// allergy record carries one, as a verify verdict; Observations, Procedures
+/// and medication records read asserting rows only.
+List<VaxObservation> possibleMatchObservations(List<Coding>? codings) {
+  if (codings == null || codings.isEmpty) return const <VaxObservation>[];
+  final allObservations =
+      activeScheduleData.observations?.observation ?? const <VaxObservation>[];
+  final asserted = {
+    for (final o in _matchCodingsToObservations(codings)) o.observationCode,
+  };
+  Iterable<String> possible(String system, String code) =>
+      (_activeMap[system]?[code] ?? const <ObservationMapTarget>[])
+          .where((t) => t.equivalence == 'inexact')
+          .map((t) => t.observationCode);
+  final found = <String>{
+    for (final coding in codings)
+      if (coding.system != null && coding.code != null) ...[
+        ...possible(
+          canonicalCodeSystem(coding.system.toString()),
+          coding.code.toString(),
+        ),
+        if (coding.system.toString() == _snomedSystemUri)
+          for (final ancestor
+              in snomedClosure[coding.code.toString()] ?? const <String>[])
+            ...possible(_snomedSystemUri, ancestor),
+      ],
+  }..removeAll(asserted);
+  return [
+    for (final obs in allObservations)
+      if (found.contains(obs.observationCode)) obs,
+  ];
+}
+
 /// Core matching: every CDSi observation the map asserts for one of
 /// [codings], each returned once, in supporting-data order.
 ///
@@ -370,7 +529,7 @@ List<VaxObservation> _matchCodingsToObservations(
     for (final coding in codings)
       if (coding.system != null && coding.code != null)
         ...asserted(
-          _systemAliases[coding.system.toString()] ?? coding.system.toString(),
+          canonicalCodeSystem(coding.system.toString()),
           coding.code.toString(),
         ),
   };

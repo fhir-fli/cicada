@@ -48,6 +48,24 @@ enum VerifyReason {
   /// No type, and a reaction that is neither clearly allergic nor clearly
   /// non-allergic (unrecognised, free text, or vomiting after egg).
   unclassifiedReaction,
+
+  /// The code is only a possible match for the observation (the observation
+  /// map's 'inexact' rows, OpenEvidence 2026-12-22 "possible, verify":
+  /// thimerosal and an unnamed vaccine's components for 080, an unstable
+  /// neurologic disorder for 076, hepatitis A or B disease for 018 or 019),
+  /// or a CDC reaction code that is (disorder of brain after a
+  /// pertussis-containing dose, 079).
+  possibleMatch,
+
+  /// CDC's VXC23 (fever with moderate-to-severe illness) met 030 on the date
+  /// it was recorded, and that date has passed: OpenEvidence 2026-12-22, R3,
+  /// "a default expiry or a re-verify flag".
+  illnessRecheck,
+
+  /// CDC's VXC23 with no date at all (no onset, no recorded date): nothing
+  /// says the illness is current, so it is listed for the clinician and never
+  /// met (R3, "a re-verify flag").
+  illnessUndated,
 }
 
 /// A note a not-met allergy record still carries (OpenEvidence 2026-12-25,
@@ -91,6 +109,13 @@ AllergyNote? allergyRecordNote(
   String observationCode,
 ) {
   if (!doseLinkedAllergyObservations.contains(observationCode)) return null;
+  // 117 reached from a vaccine record through R2 (a diphtheria-containing
+  // dose): the note is about that vaccine, whose own observations carry it,
+  // not the pneumococcal vaccines 117 contraindicates.
+  if (crossVaccineObservations.contains(observationCode) &&
+      _recordCvx(allergy).isNotEmpty) {
+    return null;
+  }
   final manifestations = _Reactions(allergy).manifestations;
   if (!manifestations.any((m) => _anyIn(m, immuneComplexReactions))) {
     return null;
@@ -150,6 +175,68 @@ Set<String> _recordCvx(AllergyIntolerance allergy) => {
         c.code.toString(),
 };
 
+/// The CVX codes of [allergy]'s code and reaction substances, for callers
+/// outside this file.
+Set<String> recordCvx(AllergyIntolerance allergy) => _recordCvx(allergy);
+
+/// Every coding of [concept] as system|code, the system under the URI the
+/// observation map uses ([canonicalCodeSystem]).
+Set<String> _systemCodes(CodeableConcept? concept) => <String>{
+  for (final c in concept?.coding ?? const <Coding>[])
+    if (c.system != null && c.code != null)
+      '${canonicalCodeSystem(c.system.toString())}|${c.code}',
+};
+
+/// Whether [concept] is one of CDC's non-allergic reaction codes, or SNOMED
+/// CT 81308009 Disorder of brain, exactly ([exactNonAllergicReactions];
+/// OpenEvidence 2026-12-22, B2-B9).
+bool _exactNonAllergic(CodeableConcept? concept) =>
+    _systemCodes(concept).any(exactNonAllergicReactions.contains);
+
+/// The antigens of every CVX [allergy] names.
+Set<String> _recordAntigens(AllergyIntolerance allergy) => {
+  for (final cvx in _recordCvx(allergy)) ...antigensFromCvx(cvx),
+};
+
+/// What [allergy]'s reaction codes assert beside the allergy observations
+/// (OpenEvidence 2026-12-22, oe_answers/v2-condition-codes-2026-12-22.md):
+/// B8, "VXC15 -> 028, whatever the attached vaccine"; B9, disorder of brain,
+/// "079 as possible, verify", only when the record's vaccine carries
+/// pertussis (079 is encephalopathy after DTP, DTaP or Tdap). The reaction
+/// date is not compared with a dose date.
+Map<String, AllergyDecision> reactionObservationDecisions(
+  AllergyIntolerance allergy,
+) {
+  final antigens = _recordAntigens(allergy);
+  final out = <String, AllergyDecision>{};
+  for (final m in _Reactions(allergy).manifestations) {
+    for (final key in _systemCodes(m)) {
+      final rule = reactionObservations[key];
+      if (rule == null) continue;
+      if (rule.antigens.isNotEmpty && !rule.antigens.any(antigens.contains)) {
+        continue;
+      }
+      final decision = rule.verify ? _verify(VerifyReason.possibleMatch) : _met;
+      final before = out[rule.observation];
+      out[rule.observation] = before == null
+          ? decision
+          : strongerDecision(before, decision);
+    }
+  }
+  return out;
+}
+
+/// The antigens of [allergy]'s vaccine whose next dose Guillain-Barre
+/// syndrome within 6 weeks of a dose is a precaution for, or empty:
+/// OpenEvidence 2026-12-22, B6, "display, only when the attached dose is
+/// tetanus-toxoid-containing or influenza".
+Set<String> gbsAfterDoseAntigensOf(AllergyIntolerance allergy) {
+  final gbs = _Reactions(allergy).manifestations
+      .any((m) => _systemCodes(m).any(gbsAfterDoseReactions.contains));
+  if (!gbs) return const <String>{};
+  return _recordAntigens(allergy).where(gbsAfterDoseAntigens.contains).toSet();
+}
+
 /// A verdict, with its reason when it is [AllergyAssertion.verify].
 typedef AllergyDecision = ({AllergyAssertion assertion, VerifyReason? reason});
 
@@ -196,6 +283,7 @@ class _Reactions {
       anySevere = (allergy.reaction ?? const <AllergyIntoleranceReaction>[])
           .any((r) => r.severity?.toString() == 'severe'),
       criticalityHigh = allergy.criticality?.toString() == 'high',
+      vaccineRecord = _recordCvx(allergy).isNotEmpty,
       intolerance = allergy.type?.toString() == 'intolerance',
       untyped = allergy.type == null;
 
@@ -203,6 +291,13 @@ class _Reactions {
   final bool anySevere;
   final bool criticalityHigh;
   final bool intolerance;
+
+  /// The record names a vaccine (a CVX on its code or a reaction's
+  /// substance): only there are CDC's reaction codes, which describe what
+  /// followed a dose, read as non-allergic (OpenEvidence 2026-12-22, B2-B9
+  /// answer 31044-1 "reaction" under a dose). On a gelatin or neomycin record
+  /// they decide nothing.
+  final bool vaccineRecord;
 
   /// AllergyIntolerance.type is absent: "unspecified", not "allergy".
   final bool untyped;
@@ -229,8 +324,18 @@ class _Reactions {
       manifestations.any((m) => _anyIn(m, severeDelayedReactions));
 
   /// Every recorded reaction is one of [set]; false when none is recorded.
+  /// CDC's non-allergic reaction codes count as members of
+  /// [nonAllergicReactions] ([exactNonAllergicReactions]), not of the egg
+  /// list, which only non-specific complaints clear.
   bool allIn(Set<String> set) =>
-      manifestations.isNotEmpty && manifestations.every((m) => _anyIn(m, set));
+      manifestations.isNotEmpty &&
+      manifestations.every(
+        (m) =>
+            _anyIn(m, set) ||
+            (vaccineRecord &&
+                identical(set, nonAllergicReactions) &&
+                _exactNonAllergic(m)),
+      );
 
   /// Every recorded reaction is delayed-type, immune-complex, dose toxicity,
   /// vasovagal or otherwise non-allergic: these override criticality high and
@@ -238,7 +343,10 @@ class _Reactions {
   bool get allOverride =>
       manifestations.isNotEmpty &&
       manifestations.every(
-        (m) => _anyIn(m, overrideReactions) || _anyIn(m, nonAllergicReactions),
+        (m) =>
+            _anyIn(m, overrideReactions) ||
+            _anyIn(m, nonAllergicReactions) ||
+            (vaccineRecord && _exactNonAllergic(m)),
       );
 }
 

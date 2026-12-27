@@ -116,10 +116,12 @@ void main() {
 
     test('a combination product reaches each antigen it carries', () {
       // DTaP-IPV/Hib, non-US (CVX 170): polio, pertussis, diphtheria,
-      // tetanus, Hib.
+      // tetanus, Hib; and 117, the pneumococcal contraindication a severe
+      // reaction after any diphtheria-containing dose asserts (OpenEvidence
+      // 2026-12-22, R2; policy cross_vaccine).
       expect(
         _codes(_cvx, '170'),
-        unorderedEquals(<String>['081', '086', '087', '088', '098']),
+        unorderedEquals(<String>['081', '086', '087', '088', '098', '117']),
       );
     });
 

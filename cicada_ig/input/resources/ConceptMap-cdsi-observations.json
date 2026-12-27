@@ -7,13 +7,25 @@
  "status": "draft",
  "experimental": false,
  "publisher": "FHIR-FLI",
- "description": "Every code system Cicada reads, mapped to CDSi observation codes. 'equivalent' and 'wider' rows assert the observation; 'narrower' and 'relatedto' rows link it for clinical judgement and are not asserted. Built by cicada_generator/tool/build_observation_concept_map.py.",
+ "description": "Every code system Cicada reads, mapped to CDSi observation codes. 'equivalent' and 'wider' rows assert the observation; 'inexact' rows are possible matches, forecast as not met and listed for the clinician to verify; 'narrower' and 'relatedto' rows link it for clinical judgement and are not asserted. Built by cicada_generator/tool/build_observation_concept_map.py.",
  "targetCanonical": "http://fhirfli.dev/fhir/ig/cicada/ValueSet/cdsi-observation-codes-vs",
  "group": [
   {
    "source": "urn:oid:2.16.840.1.114222.4.5.274",
    "target": "http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes",
    "element": [
+    {
+     "code": "VXC15",
+     "display": "Intussusception within 30 days of dose",
+     "target": [
+      {
+       "code": "028",
+       "display": "Intussusception",
+       "equivalence": "equivalent",
+       "comment": "Cicada policy. B8: 'VXC15 -> 028, whatever the attached vaccine.'"
+      }
+     ]
+    },
     {
      "code": "VXC17",
      "display": "Allergy [anaphylactic] to 2-phenoxyethanol",
@@ -39,14 +51,26 @@
      ]
     },
     {
+     "code": "VXC19",
+     "display": "Allergy to thimerosal (anaphylactic)",
+     "target": [
+      {
+       "code": "080",
+       "display": "Adverse reaction to vaccine component",
+       "equivalence": "inexact",
+       "comment": "Cicada policy. A3: 'No thimerosal observation exists, so 080 as possible, verify, displayed.'"
+      }
+     ]
+    },
+    {
      "code": "VXC20",
      "display": "Allergy to previous dose of this vaccine or to any of its unlisted vaccine components [anaphylactic]",
      "target": [
       {
        "code": "080",
        "display": "Adverse reaction to vaccine component",
-       "equivalence": "relatedto",
-       "comment": "CDC Coded Observations 4.66-508. 'Allergy to previous dose of THIS vaccine': names no vaccine, so it cannot say which antigen."
+       "equivalence": "inexact",
+       "comment": "CDC Coded Observations 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), A4: '080 is verify, not a hard block across all antigens.' An 'inexact' row is a possible match: the engine forecasts it as not met and lists the record for the clinician to verify."
       },
       {
        "code": "081",
@@ -227,6 +251,30 @@
        "display": "Encephalopathy not attributable to another identifiable cause within 7 days of administration of a previous dose of Tdap, DTP, or DTaP vaccine",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "VXC23",
+     "display": "Current fever with moderate-to-severe illness",
+     "target": [
+      {
+       "code": "030",
+       "display": "Acute febrile illness",
+       "equivalence": "equivalent",
+       "comment": "Cicada policy. A7: '-> 030: yes, with an expiry (R3).' The engine counts it on its own date only and asks for a re-check after (R3: 'a default expiry or a re-verify flag')."
+      }
+     ]
+    },
+    {
+     "code": "VXC26",
+     "display": "Underlying unstable, evolving neurologic disorders",
+     "target": [
+      {
+       "code": "076",
+       "display": "Progressive neurologic disorder",
+       "equivalence": "inexact",
+       "comment": "Cicada policy. A10: '-> 076 as possible, verify'."
       }
      ]
     },
@@ -14429,6 +14477,12 @@
        "display": "Severe allergic reaction after previous dose of Tetanus",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -14549,6 +14603,12 @@
        "display": "Severe allergic reaction after previous dose of Tetanus",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -14621,6 +14681,12 @@
        "display": "Severe allergic reaction after previous dose of Hib",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -14675,6 +14741,12 @@
        "display": "Severe allergic reaction after previous dose of Tetanus",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -14699,6 +14771,12 @@
        "display": "Severe allergic reaction after previous dose of Tetanus",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -14771,6 +14849,12 @@
        "display": "Severe allergic reaction after previous dose of Hepatitis B",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -14819,6 +14903,12 @@
        "display": "Severe allergic reaction after previous dose of Tetanus",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -14855,6 +14945,12 @@
        "display": "Severe allergic reaction after previous dose of Tetanus",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -14927,6 +15023,12 @@
        "display": "Severe allergic reaction after previous dose of Hib",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -15011,6 +15113,12 @@
        "display": "Severe allergic reaction after previous dose of Tetanus",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -15053,6 +15161,12 @@
        "display": "Severe allergic reaction after previous dose of Hib",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -15137,6 +15251,12 @@
        "display": "Severe allergic reaction after previous dose of Tetanus",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -15155,6 +15275,12 @@
        "display": "Severe allergic reaction after previous dose of Tetanus",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -15263,6 +15389,12 @@
        "display": "Severe allergic reaction after previous dose of Hib",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -15629,6 +15761,12 @@
        "display": "Severe allergic reaction after previous dose of Hib",
        "equivalence": "equivalent",
        "comment": "CDC cvx-to-antigen map 4.66-508. carries Hib, the antigen of the observation"
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -15923,6 +16061,12 @@
        "display": "Severe allergic reaction after previous dose of Tetanus",
        "equivalence": "equivalent",
        "comment": "CDC cvx-to-antigen map 4.66-508. carries Tetanus, the antigen of the observation"
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -15941,6 +16085,12 @@
        "display": "Severe allergic reaction after previous dose of Tetanus",
        "equivalence": "equivalent",
        "comment": "CDC cvx-to-antigen map 4.66-508. carries Tetanus, the antigen of the observation"
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -15989,6 +16139,12 @@
        "display": "Severe allergic reaction after previous dose of Hib",
        "equivalence": "equivalent",
        "comment": "CDC cvx-to-antigen map 4.66-508. carries Hib, the antigen of the observation"
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -16013,6 +16169,12 @@
        "display": "Severe allergic reaction after previous dose of Tetanus",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -16229,6 +16391,12 @@
        "display": "Severe allergic reaction after previous dose of Hib",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -16397,6 +16565,12 @@
        "display": "Severe allergic reaction after previous dose of Tetanus",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -16937,6 +17111,12 @@
        "display": "Severe allergic reaction after previous dose of Hib",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      },
+      {
+       "code": "117",
+       "display": "Severe allergic reaction to diphtheria toxoid",
+       "equivalence": "equivalent",
+       "comment": "CDC cvx-to-antigen map 4.66-508. OpenEvidence 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), R2: 'a severe allergic reaction after any diphtheria-toxoid vaccine is a PCV contraindication. In 4.66 that is observation 117 ... so anaphylaxis after a diphtheria-containing dose also asserts 117.'"
       }
      ]
     },
@@ -126909,6 +127089,18 @@
      ]
     },
     {
+     "code": "402306009",
+     "display": "Allergy to aluminum (disorder)",
+     "target": [
+      {
+       "code": "112",
+       "display": "Hypersensitivity to alum",
+       "equivalence": "equivalent",
+       "comment": "Cicada policy. OpenEvidence 2026-12-22, A13: '402306009 -> 112: yes'."
+      }
+     ]
+    },
+    {
      "code": "403746009",
      "display": "Skin lesion due to intravenous drug abuse [disorder]",
      "target": [
@@ -126917,6 +127109,18 @@
        "display": "Illicit injection drug use",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "40468003",
+     "display": "Viral hepatitis, type A (disorder)",
+     "target": [
+      {
+       "code": "018",
+       "display": "Laboratory Evidence of Immunity or confirmation of Hepatitis A disease",
+       "equivalence": "inexact",
+       "comment": "Cicada policy. OpenEvidence 2026-12-22, C4: 'hep A disease -> 018 as possible, verify'."
       }
      ]
     },
@@ -127811,6 +128015,18 @@
        "display": "B-lymphocyte [humoral] - Severe antibody deficiencies",
        "equivalence": "equivalent",
        "comment": "CDC Coded Observations 4.66-508."
+      }
+     ]
+    },
+    {
+     "code": "66071002",
+     "display": "Type B viral hepatitis (disorder)",
+     "target": [
+      {
+       "code": "019",
+       "display": "Laboratory Evidence of Immunity or confirmation of Hepatitis B disease",
+       "equivalence": "inexact",
+       "comment": "Cicada policy. OpenEvidence 2026-12-22, C3: 'hep B disease -> 019 ... as possible, verify'."
       }
      ]
     },

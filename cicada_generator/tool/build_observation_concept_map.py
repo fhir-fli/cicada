@@ -10,7 +10,9 @@ directly, so none of this was exercised.
 
 WHAT. One FHIR R4 ConceptMap, source code -> CDSi observation code, with every
 row graded (R4 equivalence, read target to source; 'equivalent' and 'wider'
-assert the observation, 'narrower' and 'relatedto' do not). Rows come from:
+assert the observation, 'inexact' is a possible match the engine lists for the
+clinician to verify and forecasts as not met, 'narrower' and 'relatedto' do
+not assert). Rows come from:
   * CDC's Coded Observations data (SNOMED, CVX, PHIN VS), graded 'equivalent'
     unless crosswalk/observation_map_policy.json says otherwise;
   * every product CDC's own cvx-to-antigen map gives the antigen of a 'Severe
@@ -69,6 +71,11 @@ SYSTEMS = {
     'CPT': 'http://www.ama-assn.org/go/cpt',
     'CDCREC': 'urn:oid:2.16.840.1.113883.6.238',
 }
+# R4 ConceptMap equivalence codes (ConceptMap.group.element.target.equivalence).
+# 'inexact' rows are possible matches ("possible, verify"): the engine
+# forecasts them as not met and lists the record for the clinician.
+GRADES = {'relatedto', 'equivalent', 'equal', 'wider', 'subsumes', 'narrower',
+          'specializes', 'inexact', 'unmatched', 'disjoint'}
 INTERPRETATION = 'http://hl7.org/fhir/StructureDefinition/Observation#Observation.interpretation'
 VALUE = 'http://hl7.org/fhir/StructureDefinition/Observation#Observation.value[x]'
 
@@ -274,18 +281,36 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
             equivalence, reason = (grade if grade else ('equivalent', ''))
             add(system, code, text, obs, equivalence, f'CDC Coded Observations {cdsi}', reason)
 
+    counts = defaultdict(int)
+
     # 1a. Every product CDC's cvx-to-antigen map gives a previous-dose
     # observation's antigen (policy previous_dose_cvx).
     added_cvx = previous_dose_cvx(schedule_path, policy, grades, observations, cvx_names)
     for obs, system, code, why in added_cvx:
         add(system, code, cvx_names[code], obs, 'equivalent', f'CDC cvx-to-antigen map {cdsi}', why)
 
+    # 1b'. Observations a reaction to another vaccine's antigen asserts
+    # (policy cross_vaccine): every CVX carrying the antigen.
+    cvx_antigens = {m['cvx']: {a['antigen'] for a in m.get('association', [])}
+                    for m in json.load(open(schedule_path, encoding='utf-8'))['cvxToAntigenMap']['cvxMap']}
+    for obs, rule in sorted(policy.get('cross_vaccine', {}).items()):
+        if obs.startswith('_'):
+            continue
+        if obs not in observations:
+            raise SystemExit(f'cross_vaccine: observation {obs} not in the schedule data')
+        carriers = sorted((c for c, a in cvx_antigens.items() if rule['antigen'] in a),
+                          key=lambda x: (len(x), x))
+        if not carriers:
+            raise SystemExit(f"cross_vaccine {obs}: no CVX carries {rule['antigen']}")
+        for c in carriers:
+            add('CVX', c, cvx_names[c], obs, 'equivalent', f'CDC cvx-to-antigen map {cdsi}', rule['why'])
+        counts[f'CVX for cross_vaccine {obs}'] = len(carriers)
+
     # 1b. What replaces each retired CDC SNOMED code.
     snomed_names = derive_icd.snomed_history.displays()
     if any(new not in snomed_names for _, new in replacements):
         # US-extension replacements (801201000124105) are only in UMLS.
         snomed_names = {**derive_icd.umls_snomed.snomed_atoms(meta)[1], **snomed_names}
-    counts = defaultdict(int)
     counts['CVX from the cvx-to-antigen map'] = len(added_cvx)
     for (obs, new), (old, how) in sorted(replacements.items()):
         grade = grades.get(f'SNOMED|{new}|{obs}')
@@ -408,14 +433,20 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
 
     # 4. RxNorm, CPT, and SNOMED codes a ruling adds to an observation CDC
     # gives no code that reaches them (policy 'snomed').
-    for key in ('rxnorm', 'cpt', 'snomed'):
+    # 'cdcphinvs': CDC local codes of CDC's IIS value sets that its Coded
+    # Observations data leaves out (OpenEvidence 2026-12-22). A fourth
+    # column, when present, is the reason.
+    for key in ('rxnorm', 'cpt', 'snomed', 'cdcphinvs'):
         for obs, rows in policy.get(key, {}).items():
             if obs.startswith('_'):
                 continue
             for row in rows:
                 code, display = row[0], row[1]
                 equivalence = row[2] if len(row) > 2 else 'equivalent'
-                add(key.upper(), code, display, obs, equivalence, 'Cicada policy', '')
+                if equivalence not in GRADES:
+                    raise SystemExit(f'policy {key} {obs} {code}: unknown equivalence {equivalence}')
+                add(key.upper(), code, display, obs, equivalence, 'Cicada policy',
+                    row[3] if len(row) > 3 else '')
 
     # 5. CDC Race and Ethnicity: each policy row, then every code under it,
     # graded 'wider' (the category is wider than the tribe or village).
@@ -503,8 +534,10 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
         'experimental': False,
         'publisher': 'FHIR-FLI',
         'description': ('Every code system Cicada reads, mapped to CDSi observation codes. '
-                        "'equivalent' and 'wider' rows assert the observation; 'narrower' and "
-                        "'relatedto' rows link it for clinical judgement and are not asserted. "
+                        "'equivalent' and 'wider' rows assert the observation; 'inexact' rows are "
+                        "possible matches, forecast as not met and listed for the clinician to "
+                        "verify; 'narrower' and 'relatedto' rows link it for clinical judgement "
+                        "and are not asserted. "
                         'Built by cicada_generator/tool/build_observation_concept_map.py.'),
         'targetCanonical': CDSI_VS,
         'group': [{'source': SYSTEMS[s], 'target': CDSI_CS, 'element': els}
@@ -516,7 +549,7 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
     total = sum(len(e['target']) for els in groups.values() for e in els)
     print(f'{total} targets on {sum(len(v) for v in groups.values())} source codes -> {out_map}', flush=True)
     for k, v in sorted(counts.items()):
-        print(f'  {"" if k.startswith(("SNOMED", "CDCREC", "RxNorm")) else "ICD-10-CM "}{k}: {v}', flush=True)
+        print(f'  {"" if k.startswith(("SNOMED", "CDCREC", "RxNorm", "CVX")) else "ICD-10-CM "}{k}: {v}', flush=True)
 
 
 if __name__ == '__main__':
