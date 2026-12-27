@@ -149,6 +149,12 @@ void main() {
       // BCG skin complication and prurigo nodularis: not an immediate allergy.
       expect(_verdict(severe('238430004'), '107'), AllergyAssertion.notMet);
       expect(_verdict(severe('63501000'), '107'), AllergyAssertion.notMet);
+      // Lists other than the three allergic ones keep their retired-link
+      // members until OpenEvidence answers: SJS/TEN spectrum and toxic
+      // myocarditis stay verify, a BCG granuloma not met.
+      expect(_verdict(severe('768946000'), '107'), AllergyAssertion.verify);
+      expect(_verdict(severe('31993003'), '107'), AllergyAssertion.verify);
+      expect(_verdict(severe('238431000'), '107'), AllergyAssertion.notMet);
     });
     test('concepts put back by name keep their group', () {
       expect(

@@ -5,8 +5,11 @@ the OpenEvidence questions that check them.
 WHY. Until 2026-12-26 build_allergy_rules.py widened each reaction list along every UMLS isa
 row, retired ones too, and so took in thousands of concepts SNOMED CT no longer files under the
 list's roots (acute myocardial infarction under Shock, abscesses and sunburn under Urticaria).
-It now walks live links only and puts back, by exact code, the concepts the policy's
-retired_link_back names. Grey (2026-12-26): every mapping proposal goes to OpenEvidence too.
+It now walks live links only for the three lists that make a reaction count as allergic
+(severe_alone, skin, other_system) and puts back, by exact code, the concepts the policy's
+retired_link_back names. The other lists keep their retired-link members until OpenEvidence
+answers (a concept dropped from them falls into no group, and a severe record with an
+unrecognised reaction is met); their proposals are asked but not yet applied. Grey (2026-12-26): every mapping proposal goes to OpenEvidence too.
 
 Input is the census (allergy_retired_link_census.py): one row per (list, concept) the old walk
 reached and the live walk does not. A live concept is proposed 'in' when the policy puts it

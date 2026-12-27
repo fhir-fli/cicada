@@ -707,7 +707,7 @@
       ["91019004", "Paresthesia"]
     ],
     "severe_delayed": [
-      ["73442001", "Stevens-Johnson syndrome"],
+      ["73442001", "Stevens-Johnson syndrome"], ["768946000", "Stevens-Johnson syndrome, toxic epidermal necrolysis spectrum"],
       ["768962006", "Lyell syndrome"],
       ["702809001", "Drug reaction with eosinophilia and systemic symptoms"],
       ["702617007", "Acute generalized exanthematous pustulosis"],

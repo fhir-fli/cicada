@@ -92,11 +92,23 @@ def main(meta, policy_path, schedule_path, out_path):
     ruled_out = umls_snomed._descendants(
         [code for code, _ in rules['immune_complex_exclude']], live_inv['isa'])
 
+    # Only the lists that make a reaction count as allergic walk live links
+    # now. Every other list keeps its retired-link members until
+    # OpenEvidence answers: a concept dropped from one of them (drug
+    # erythema nodosum from severe delayed, a BCG granuloma from the
+    # not-immediate list) falls into no group, and a severe record with an
+    # unrecognised reaction is met, so dropping it would withhold a vaccine
+    # on a reaction that is not an immediate allergy. A 2026-12-26 review
+    # found about 25 such concepts after two rounds of put-backs by name.
+    live_only = {'severe_alone', 'skin', 'other_system'}
+
     def subtypes(rows, key):
         roots = [code for code, _ in rows]
         for code in roots:
             if code not in names:
                 raise SystemExit(f'allergy_rules {key}: SNOMED {code} not in UMLS')
+        if key not in live_only:
+            return umls_snomed._descendants(roots, inv['isa'])
         found = umls_snomed._descendants(roots, live_inv['isa'])
         named = {code for code, _ in back.get(key, ())}
         # A concept put back brings its retired subtypes (an old record's
@@ -125,8 +137,9 @@ def main(meta, policy_path, schedule_path, out_path):
         return codes | umls_snomed._descendants(list(due), live_inv['isa']) if due else codes
 
     def widened(rows, key):
-        # Live-link subtypes, plus their due-to children.
-        return with_due_to(subtypes(rows, key))
+        # Subtypes, plus the due-to children of the live-link subtypes.
+        live_subs = umls_snomed._descendants([code for code, _ in rows], live_inv['isa'])
+        return subtypes(rows, key) | with_due_to(live_subs)
 
     def retired(key):
         return {code for code, _ in rules[key]}
