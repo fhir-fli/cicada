@@ -461,6 +461,69 @@ void main() {
       expect(_withCode(r.issues, 'acute-illness-precaution'), hasLength(1));
     });
 
+    Map<String, dynamic> status(String code) => {
+      'coding': [
+        {
+          'system': 'http://terminology.hl7.org/CodeSystem/condition-clinical',
+          'code': code,
+        },
+      ],
+    };
+
+    // Third review 2026-12-27: an end date alone is a date.
+    test('VXC23 with only a past abatement: nothing to verify, no note', () {
+      final c = _condition(_cdcUrl, 'VXC23', id: 'fever')
+        ..['abatementDateTime'] = '2020-01-10'
+        ..['clinicalStatus'] = status('inactive');
+      final r = _respond(birthDate: '1990-01-01', conditions: [c]);
+      expect(_withCode(r.issues, 'record-to-verify'), isEmpty);
+      expect(_withCode(r.issues, 'acute-illness-precaution'), isEmpty);
+    });
+
+    test('VXC23 with only an abatement still to come: met, the dated note', () {
+      final c = _condition(_cdcUrl, 'VXC23', id: 'fever')
+        ..['abatementDateTime'] = '2026-12-30'
+        ..['clinicalStatus'] = status('inactive');
+      final r = _respond(birthDate: '1990-01-01', conditions: [c]);
+      expect(_withCode(r.issues, 'record-to-verify'), isEmpty);
+      expect(
+        _withCode(
+          r.issues,
+          'acute-illness-precaution',
+        ).single.details?.text?.valueString,
+        isNot(contains('no date')),
+      );
+    });
+
+    test('resolved with no date: VXC23 and VXC24 ask nothing', () {
+      final r = _respond(
+        birthDate: '1990-01-01',
+        conditions: [
+          _condition(_cdcUrl, 'VXC23', id: 'fever')
+            ..['clinicalStatus'] = status('resolved'),
+          _condition(_cdcUrl, 'VXC24', id: 'ill')
+            ..['clinicalStatus'] = status('resolved'),
+        ],
+      );
+      expect(_withCode(r.issues, 'record-to-verify'), isEmpty);
+      expect(_withCode(r.issues, 'acute-illness-precaution'), isEmpty);
+    });
+
+    // "Rabies exposure in previous 10 days": a record dated only by its
+    // recorded date is dated by it.
+    test('rabies exposure recorded 7 days ago, no onset: alerted, dated', () {
+      final c = _condition(_cdcUrl, 'VXC7', id: 'bite')
+        ..['recordedDate'] = '2026-12-20';
+      final r = _respond(birthDate: '1990-01-01', conditions: [c]);
+      expect(
+        _withCode(
+          r.issues,
+          'rabies-exposure',
+        ).single.details?.text?.valueString,
+        contains('on 2026/12/20'),
+      );
+    });
+
     test('VXC23 whose abatement has passed: neither re-check nor note', () {
       final c = _condition(_cdcUrl, 'VXC23', id: 'fever', onset: '2026-12-01')
         ..['abatementDateTime'] = '2026-12-10';

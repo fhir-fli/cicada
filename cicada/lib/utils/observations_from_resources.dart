@@ -107,8 +107,18 @@ List<ObservationVerdict> conditionObservationVerdicts(
                   severity: condition.severity,
                 )
           case final AllergyDecision d)
+        // A Condition stating the illness is over (inactive, resolved,
+        // remission) with no end date to bound it meets nothing and asks
+        // nothing. With an end date the date decides: con-4 makes every
+        // abated Condition inactive, and version 2 writes 30944-3 (an
+        // expiry, possibly still to come) as the abatement.
         if (countsOnItsDateOnly(condition.code) &&
-            illness.start?.valueDateTime == null)
+            conditionStatedOver(condition) &&
+            illness.end?.valueDateTime == null)
+          ...<ObservationVerdict>[]
+        else if (countsOnItsDateOnly(condition.code) &&
+            illness.start?.valueDateTime == null &&
+            illness.end?.valueDateTime == null)
           // No date to count from: listed, never met for ever (R3).
           (
             observation: obs.copyWith(period: period),
@@ -154,6 +164,23 @@ bool countsOnItsDateOnly(CodeableConcept? code) =>
           canonicalCodeSystem(c.system.toString()) ==
               'urn:oid:2.16.840.1.114222.4.5.274' &&
           c.code?.toString() == 'VXC23',
+    );
+
+/// Whether [condition]'s clinicalStatus says it is over: inactive, resolved
+/// or remission. R4 condition-clinical, read 2026-12-27 in
+/// hl7.fhir.r4.core#4.0.1 CodeSystem-condition-clinical.json, verbatim:
+/// inactive "The subject is no longer experiencing the symptoms of the
+/// condition or there is no longer evidence of the condition."
+bool conditionStatedOver(Condition condition) =>
+    (condition.clinicalStatus?.coding ?? const <Coding>[]).any(
+      (c) =>
+          c.system?.toString() ==
+              'http://terminology.hl7.org/CodeSystem/condition-clinical' &&
+          const {
+            'inactive',
+            'resolved',
+            'remission',
+          }.contains(c.code?.toString().toLowerCase()),
     );
 
 /// The period of a Condition that dates a current state (an acute illness, a

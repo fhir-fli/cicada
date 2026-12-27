@@ -1281,14 +1281,19 @@ List<ClinicalNote> _recordCodeNotes(
     for (final kind in kinds.toList()..sort()) {
       switch (kind) {
         case 'acute-illness-precaution':
+          // Undated means no start and no end; an end alone holds until it.
+          final undated = start == null && end == null;
           final current =
-              start == null ||
-              (start <= assessedOn &&
-                  assessedOn < (end ?? start.change('1 day')));
+              !(conditionStatedOver(condition) && end == null) &&
+              (undated ||
+                  (start == null
+                      ? assessedOn < end!
+                      : start <= assessedOn &&
+                            assessedOn < (end ?? start.change('1 day'))));
           if (!current) continue;
           out.add((
             code: kind,
-            text: start == null
+            text: undated
                 ? 'Moderate or severe acute illness, with or without fever, '
                       'recorded with no date ($record): a precaution for '
                       'every vaccine. Confirm whether it is current; if it '
