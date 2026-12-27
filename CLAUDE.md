@@ -327,7 +327,7 @@ test cases send CDSi observation codes directly and never reach this path**;
   other system 371). Concepts that keep their group come back by name in the policy's
   `retired_link_back` (the builder stops if one is not live or has live subtypes not named). Every
   other list (not an immediate allergy, non-allergic, severe delayed, latex/alum not counted,
-  nailfold escalators, vasculitis) keeps its retired-link members until OpenEvidence answers: two
+  nailfold escalators, vasculitis) keeps its retired-link members and is not asked again: two
   reviews the same day found concepts dropped from them (drug erythema nodosum, SJS/TEN spectrum,
   BCG granuloma, toxic myocarditis, ~25 after two rounds of put-backs) falling into no group, where
   a severe record with an unrecognised reaction is met, so the vaccine would be withheld. Those
@@ -337,8 +337,8 @@ test cases send CDSi observation codes directly and never reach this path**;
   (`build_allergy_rules.LIVE_ONLY`; asking about unchanged lists confirms nothing):
   `tool/allergy_retired_link_proposals.py` -> `results/allergy_retired_link_proposals.tsv` and
   OE-ALLERGY-RETIRED-LINKS-01..18.txt (repo root; every live concept printed by name, the tool stops
-  if one is missing). To apply OpenEvidence's answer for a protective list, write its OUT concepts
-  out explicitly; never flip that list to live links wholesale.
+  if one is missing). Never flip a protective list to live links wholesale; drop a concept from one
+  only by name.
 - 2026-12-26 (Grey "yes"): CDC's coded values list only some products under each "after previous
   dose of" observation (113 Rabies lacked Imovax 175 and RabAvert 176). The builder adds every CVX
   CDC's own cvx-to-antigen map gives the observation's antigen (policy `previous_dose_cvx`;

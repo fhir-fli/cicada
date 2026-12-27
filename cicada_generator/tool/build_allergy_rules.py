@@ -74,7 +74,8 @@ def main(meta, policy_path, schedule_path, out_path):
     # myocardial infarction under Shock, abscesses and sunburn under
     # Urticaria (census: results/allergy_retired_links.tsv). The few real
     # members among them come back by name from the policy's
-    # retired_link_back, each sent to OpenEvidence with the rest.
+    # retired_link_back; the LIVE_ONLY lists' put-backs and drops go to
+    # OpenEvidence (tool/allergy_retired_link_proposals.py).
     live = umls_snomed.load_graph(meta, aui, relas=relas, active_only=True)
     for rela in relas:
         for child, parents in graph[rela].items():
@@ -97,8 +98,8 @@ def main(meta, policy_path, schedule_path, out_path):
         [code for code, _ in rules['immune_complex_exclude']], live_inv['isa'])
 
     # Only the lists that make a reaction count as allergic walk live links
-    # now. Every other list keeps its retired-link members until
-    # OpenEvidence answers: a concept dropped from one of them (drug
+    # now. Every other list keeps its retired-link members, as OpenEvidence
+    # ruled them, and is not asked again: a concept dropped from one of them (drug
     # erythema nodosum from severe delayed, a BCG granuloma from the
     # not-immediate list) falls into no group, and a severe record with an
     # unrecognised reaction is met, so dropping it would withhold a vaccine

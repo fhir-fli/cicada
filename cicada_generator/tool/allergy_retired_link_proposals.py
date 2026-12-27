@@ -7,11 +7,12 @@ row, retired ones too, and so took in thousands of concepts SNOMED CT no longer 
 list's roots (acute myocardial infarction under Shock, abscesses and sunburn under Urticaria).
 It now walks live links only for the three lists that make a reaction count as allergic
 (severe_alone, skin, other_system) and puts back, by exact code, the concepts the policy's
-retired_link_back names. The other lists keep their retired-link members until OpenEvidence
-answers (a concept dropped from them falls into no group, and a severe record with an
-unrecognised reaction is met). Only the three changed lists are asked: a question about a
-list that did not change asks OpenEvidence to confirm nothing (the first run asked all lists,
-44 pastes; Grey 2026-12-26 objected). Grey (2026-12-26): every mapping proposal goes to
+retired_link_back names. The other lists keep their retired-link members unchanged (a concept
+dropped from them falls into no group, and a severe record with an unrecognised reaction is
+met). Only the three changed lists are asked: a question about a list that did not change
+asks OpenEvidence to confirm nothing (the first run asked all lists, 44 pastes; Grey
+2026-12-26 objected). The policy's put-backs for the other lists are not read by the builder
+and would matter only if one of those lists moved to live links. Grey (2026-12-26): every mapping proposal goes to
 OpenEvidence too.
 
 Input is the census (allergy_retired_link_census.py): one row per (list, concept) the old walk
