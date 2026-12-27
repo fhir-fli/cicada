@@ -5,6 +5,22 @@ import 'package:fhir_r4/fhir_r4.dart';
 /// it: a literal reference when the resource had an id, a display otherwise.
 typedef SupportingResource = ({String? reference, String? display});
 
+/// How a sentence for the clinician names a chart record: by what it says,
+/// never by its id. Lower case; a sentence starting with it capitalizes
+/// it. The id is the sender's (or, for HL7 version 2, one the
+/// adapter made up); it travels in the issue's expression instead.
+String recordName(SupportingResource source) {
+  final type = source.reference?.split('/').first;
+  final kind = switch (type) {
+    'AllergyIntolerance' => 'allergy record',
+    'Condition' => 'condition record',
+    'Observation' => 'observation record',
+    'Procedure' => 'procedure record',
+    _ => 'record',
+  };
+  return source.display == null ? 'an $kind' : 'the $kind "${source.display}"';
+}
+
 /// Why a dose could not be evaluated as a record of an administration.
 ///
 /// Not a clinical verdict. A dose dated before birth was not administered to
@@ -34,7 +50,8 @@ typedef ImplausibleDose = ({VaxDose dose, ImplausibleDoseReason reason});
 typedef ClinicalNote = ({
   String code,
   String text,
-  String? reference,
+  // Every record the note is about (two partial doses name both).
+  List<String> references,
   List<String> observations,
 });
 

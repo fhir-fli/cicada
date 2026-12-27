@@ -123,6 +123,19 @@ void main() {
     expect(_notes(r), contains('partial-doses-to-review'));
   });
 
+  test('the review note names both doses, by record and by amount', () {
+    final r = _forecast([
+      _dose('a', '08', '2025-09-01', partial: true, ml: 0.2, mvx: 'MSD'),
+      _dose('b', '08', '2025-09-01', partial: true, ml: 0.1, mvx: 'MSD'),
+    ]);
+    final note = r.patient.clinicalNotes.singleWhere(
+      (n) => n.code == 'partial-doses-to-review',
+    );
+    expect(note.references, ['Immunization/a', 'Immunization/b']);
+    expect(note.text, contains('CVX 08 0.2mL, CVX 08 0.1mL'));
+    expect(note.text, isNot(contains('Immunization/')));
+  });
+
   test('an unknown amount never combines', () {
     final r = _forecast([
       _dose('a', '08', '2025-09-01', partial: true, ml: 0.25, mvx: 'MSD'),

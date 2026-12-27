@@ -82,7 +82,7 @@ List<ClinicalNote> recalledDoseNotes(
       text:
           '$name on $given: reported from memory, no written record; not '
           'counted. Request the record.',
-      reference: reference,
+      references: [?reference],
       observations: const <String>[],
     ),
     if (isLiveForSpacing(cvx) &&
@@ -94,7 +94,7 @@ List<ClinicalNote> recalledDoseNotes(
             'Parent reports $name on $given; not documented and not used for '
             'spacing. Verify before giving a live vaccine. If it was given, '
             'wait until ${given.change('28 days')}.',
-        reference: reference,
+        references: [?reference],
         observations: const <String>[],
       ),
   ];
