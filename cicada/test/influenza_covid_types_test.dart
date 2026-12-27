@@ -258,6 +258,13 @@ void main() {
       expect(r.notes, isNot(contains('covid-allergist-review')));
     });
 
+    test('two records with no words read apart by their codes', () {
+      // The sentence reaches HL7 version 2 replies, which carry no expression.
+      final r = _run(['210', '212']);
+      expect(r.json, contains('(the allergy record "CVX 210")'));
+      expect(r.json, contains('(the allergy record "CVX 212")'));
+    });
+
     test('Janssen: nothing blocked, an allergist-review note', () {
       final r = _run(['212']);
       expect(_wholeGroup(r.result, 'COVID-19'), isFalse);

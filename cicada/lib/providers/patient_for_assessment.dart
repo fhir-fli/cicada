@@ -889,8 +889,26 @@ String? _displayOf(CodeableConcept? code) {
     final display = coding.display?.valueString;
     if (display != null && display.isNotEmpty) return display;
   }
+  // No words at all: the code itself, so two records still read apart in a
+  // sentence (an HL7 version 2 reply carries the sentence, not the record).
+  for (final coding in code?.coding ?? <Coding>[]) {
+    final c = coding.code?.valueString;
+    if (c == null || c.isEmpty) continue;
+    final system = coding.system?.valueString;
+    return '${_systemNames[system] ?? system ?? 'code'} $c';
+  }
   return null;
 }
+
+/// Short names for the code systems a record most often carries, as HL7
+/// Terminology names them.
+const _systemNames = <String, String>{
+  'http://hl7.org/fhir/sid/cvx': 'CVX',
+  'http://snomed.info/sct': 'SNOMED CT',
+  'http://www.nlm.nih.gov/research/umls/rxnorm': 'RxNorm',
+  'http://hl7.org/fhir/sid/icd-10-cm': 'ICD-10-CM',
+  'http://loinc.org': 'LOINC',
+};
 
 /// Whether a Condition or AllergyIntolerance verificationStatus marks the
 /// record as not valid.

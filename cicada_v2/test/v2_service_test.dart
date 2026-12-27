@@ -210,11 +210,48 @@ void main() {
         if (r['resourceType'] == 'Condition') r['onsetDateTime'],
     ];
 
-    test('dated only by its message, a resend each visit keeps one', () {
+    test('dated only by its message, a resend keeps one, newest date', () {
       for (final d in ['20240601', '20240701', '20240801']) {
         expect(_seg(service.handle(visit(d)), 'MSA')[1], 'AA');
       }
-      expect(onsets(), ['2024-06-01']);
+      expect(onsets(), ['2024-08-01']);
+    });
+
+    test('an undated pregnancy 17 months later still contraindicates MMR', () {
+      // A pregnancy counts only for 42 weeks 6 days from its date; keeping
+      // the first date would forecast MMR to a pregnant patient.
+      String pregnant(String date) => _vxu('m$date', [
+        'ORC|RE||9999^CLINIC',
+        'RXA|0|1|$date|$date|998^No vaccine administered^CVX|999'
+            '||||||||||||||NA',
+        'OBX|1|CE|30945-0^Vaccination contraindication^LN|1|'
+            '77386006^Pregnant^SCT||||||F',
+      ]).replaceFirst('|20240115||', '|$date||');
+      service
+        ..handle(pregnant('20250101'))
+        ..handle(pregnant('20260601'));
+      expect(onsets(), ['2026-06-01']);
+      final rsp = service.handle(
+        _qbp('q1').replaceFirst('|20240115||', '|20260602||'),
+      );
+      // The forecast's vaccine group and its status share an OBX-4 sub-ID.
+      final mmr = _segments(rsp).singleWhere(
+        (s) =>
+            s.first == 'OBX' &&
+            s[3].startsWith('30956-7') &&
+            s[5].startsWith('03^'),
+      );
+      final status = _segments(rsp).singleWhere(
+        (s) => s.first == 'OBX' && s[3].startsWith('59783-1') && s[4] == mmr[4],
+      );
+      expect(status[5], startsWith('LA4216-3'), reason: rsp);
+    });
+
+    test('an undated resend never takes over a record with its own date', () {
+      service
+        ..handle(visit('20240601', obx14: '20240501'))
+        ..handle(visit('20240701'));
+      expect(onsets(), ['2024-05-01', '2024-07-01']);
     });
 
     test('dated by OBX-14, two different dates are two records', () {
@@ -222,6 +259,24 @@ void main() {
         ..handle(visit('20240601', obx14: '20240501'))
         ..handle(visit('20240701', obx14: '20240620'));
       expect(onsets(), ['2024-05-01', '2024-06-20']);
+    });
+  });
+
+  group('a dose without a date', () {
+    test('a VXU whose RXA-3 is empty: AE 101 at RXA-3, nothing kept', () {
+      final ack = service.handle(
+        _vxu('m1', [
+          _dose('20240110', '20', 'PMC'),
+          'ORC|RE||X^CLINIC\rRXA|0|1|||08^HepB^CVX|999|||01^Historical^NIP001'
+              '||||||||MSD^^MVX|||CP|A',
+        ]),
+      );
+      expect(_seg(ack, 'MSA')[1], 'AE');
+      expect(_seg(ack, 'ERR')[2], 'RXA^2^3');
+      expect(_seg(ack, 'ERR')[3], startsWith('101'));
+      expect(service.patient(_key), isNull);
+      final rsp = service.handle(_qbp('q1'));
+      expect(_seg(rsp, 'QAK')[2], 'NF');
     });
   });
 

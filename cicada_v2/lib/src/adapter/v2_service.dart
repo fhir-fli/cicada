@@ -84,16 +84,49 @@ class StoredPatient {
   /// Each dose's ORC, RXA and RXR as received, in order.
   List<HistoryDose> get history => [for (final d in doses) d.history];
 
+  /// The [otherRecords] dated only by the message that brought them.
+  final Set<Map<String, Object?>> _undated = Set.identity();
+
   /// Adds [record] unless the same record (ignoring its id and the
   /// per-message references to the Patient and the placeholder) is held.
-  /// An [undated] record, dated only by its message, is the same record as
-  /// one held with any date: resending it each visit keeps one.
+  ///
+  /// An [undated] record, dated only by its message (R3's "else message
+  /// date"), replaces a held undated record that differs only in that date:
+  /// resending it each visit keeps one, dated by the latest message. The
+  /// latest date, not the first, because some records count only for a time
+  /// after their date (a pregnancy ends 42 weeks 6 days after it), and a
+  /// resend is the sender saying the record holds as of this message. A
+  /// record with its own date (OBX-14, 30946-8) is never merged with
+  /// another date.
   void addOther(Map<String, Object?> record, {bool undated = false}) {
-    final key = _contentKey(record, undated: undated);
-    if (otherRecords.every((r) => _contentKey(r, undated: undated) != key)) {
+    if (undated) {
+      final key = _contentKey(record, undated: true);
+      for (var i = 0; i < otherRecords.length; i++) {
+        final held = otherRecords[i];
+        if (_undated.contains(held) &&
+            _contentKey(held, undated: true) == key) {
+          if (_later(record, held)) {
+            _undated.remove(held);
+            otherRecords[i] = record;
+            _undated.add(record);
+          }
+          return;
+        }
+      }
+    }
+    final key = _contentKey(record);
+    if (otherRecords.every((r) => _contentKey(r) != key)) {
       otherRecords.add(record);
+      if (undated) _undated.add(record);
     }
   }
+}
+
+/// Whether [a]'s start date is after [b]'s (ISO dates compare as text).
+bool _later(Map<String, Object?> a, Map<String, Object?> b) {
+  String date(Map<String, Object?> r) =>
+      (r['onsetDateTime'] ?? r['effectiveDateTime'] ?? '') as String;
+  return date(a).compareTo(date(b)) > 0;
 }
 
 String _contentKey(Map<String, Object?> record, {bool undated = false}) =>
@@ -193,7 +226,9 @@ class V2Service {
         );
         if (!same) stored.doses.add(d);
       }
-      other.otherRecords.forEach(stored.addOther);
+      for (final r in other.otherRecords) {
+        stored.addOther(r, undated: other._undated.contains(r));
+      }
       stored.keys.addAll(other.keys);
     }
     stored
@@ -218,6 +253,24 @@ class V2Service {
           userMessage: 'PID-3 (patient identifier) is missing.',
         ),
       ]);
+    }
+    // RXA-3, Date/Time Start of Administration, is R [1..1] in the CDC guide's
+    // RXA table (release 1.5, chapter 5; read 2026-12-27 in its text). A dose
+    // without it cannot be evaluated, so the message is refused before
+    // anything is stored.
+    final rxas = message.segments.where((s) => s.name == 'RXA').toList();
+    for (var i = 0; i < rxas.length; i++) {
+      if (rxas[i].field(3).firstOrNull?.text?.isEmpty ?? true) {
+        return _ack(inbound, AckCode.ae, [
+          ?processing,
+          V2Error(
+            hl7Code: 101,
+            severity: ErrSeverity.error,
+            location: ['RXA', '${i + 1}', '3'],
+            userMessage: 'RXA-3 (date given) is missing.',
+          ),
+        ]);
+      }
     }
     final converted = converter.convert(text);
     final errors = [
