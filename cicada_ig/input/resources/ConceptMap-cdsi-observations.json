@@ -117891,18 +117891,6 @@
      ]
     },
     {
-     "code": "1006995",
-     "display": "aluminum hydroxide / aspirin / caffeine",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "1007028",
      "display": "alanine / arginine / aspartate / glutamate / glycine / histidine / isoleucine / leucine / lysine / methionine / phenylalanine / proline / serine / taurine / threonine / tryptophan / tyrosine / valine",
      "target": [
@@ -117971,18 +117959,6 @@
        "display": "Severe allergic reaction to neomycin",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 7299)"
-      }
-     ]
-    },
-    {
-     "code": "1007228",
-     "display": "aluminum hydroxide / silicon dioxide",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
       }
      ]
     },
@@ -118089,30 +118065,6 @@
      ]
     },
     {
-     "code": "1007367",
-     "display": "aluminum hydroxide / carbenoxolone",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "1007379",
-     "display": "aluminum hydroxide / bismuth subnitrate / magnesium hydroxide",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "1007459",
      "display": "arginine / malate",
      "target": [
@@ -118121,18 +118073,6 @@
        "display": "Severe allergic reaction to arginine",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 1091)"
-      }
-     ]
-    },
-    {
-     "code": "1007471",
-     "display": "aluminum hydroxide / simethicone",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
       }
      ]
     },
@@ -118317,18 +118257,6 @@
      ]
     },
     {
-     "code": "1007631",
-     "display": "aluminum hydroxide / magnesium trisilicate / sodium bicarbonate",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "1007718",
      "display": "chloramphenicol / neomycin",
      "target": [
@@ -118389,18 +118317,6 @@
      ]
     },
     {
-     "code": "1007911",
-     "display": "aluminum hydroxide / aluminum subacetate",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "1007980",
      "display": "alanine / arginine / glucose / glycine / histidine / isoleucine / leucine / lysine / methionine / phenylalanine / proline / threonine / tryptophan / tyrosine / valine",
      "target": [
@@ -118421,18 +118337,6 @@
        "display": "Severe allergic reaction to neomycin",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 7299)"
-      }
-     ]
-    },
-    {
-     "code": "1008077",
-     "display": "aluminum hydroxide / magnesium oxide",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
       }
      ]
     },
@@ -118557,18 +118461,6 @@
      ]
     },
     {
-     "code": "1008412",
-     "display": "alginic acid / aluminum hydroxide",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "1008427",
      "display": "acexamic acid / neomycin",
      "target": [
@@ -118577,18 +118469,6 @@
        "display": "Severe allergic reaction to neomycin",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 7299)"
-      }
-     ]
-    },
-    {
-     "code": "1008445",
-     "display": "aluminum hydroxide / theophylline",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
       }
      ]
     },
@@ -118637,18 +118517,6 @@
        "display": "Severe allergic reaction to arginine",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 1091)"
-      }
-     ]
-    },
-    {
-     "code": "1008590",
-     "display": "aluminum hydroxide / calcium carbonate / magnesium hydroxide / simethicone",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
       }
      ]
     },
@@ -118827,30 +118695,6 @@
      ]
     },
     {
-     "code": "1008969",
-     "display": "alginic acid / aluminum hydroxide / magnesium carbonate",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "1008974",
-     "display": "aluminum hydroxide / niflumic acid / orphenadrine",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "1008982",
      "display": "alanine / arginine / aspartate / glutamate / glycine / histidine / isoleucine / leucine / lysine / methionine / phenylalanine / proline / serine / threonine / tryptophan / tyrosine / valine",
      "target": [
@@ -118883,18 +118727,6 @@
        "display": "Severe allergic reaction to neomycin",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 7299)"
-      }
-     ]
-    },
-    {
-     "code": "1009081",
-     "display": "aluminum hydroxide / calcium carbonate",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
       }
      ]
     },
@@ -118955,18 +118787,6 @@
        "display": "Severe allergic reaction to neomycin",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 7299)"
-      }
-     ]
-    },
-    {
-     "code": "1009149",
-     "display": "aluminum hydroxide / magnesium hydroxide",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
       }
      ]
     },
@@ -119103,18 +118923,6 @@
      ]
     },
     {
-     "code": "1029441",
-     "display": "aluminum hydroxide / magnesium carbonate",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "1039274",
      "display": "Avitears",
      "target": [
@@ -119127,18 +118935,6 @@
      ]
     },
     {
-     "code": "1040045",
-     "display": "Milantex",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "1049420",
      "display": "GentleLax",
      "target": [
@@ -119147,18 +118943,6 @@
        "display": "Known allergy to Polyethylene glycol [PEG]",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 221147)"
-      }
-     ]
-    },
-    {
-     "code": "1049912",
-     "display": "aluminum hydroxide / dimethicone / magnesium hydroxide",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
       }
      ]
     },
@@ -119231,18 +119015,6 @@
        "display": "Severe allergic reaction to neomycin",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 7299)"
-      }
-     ]
-    },
-    {
-     "code": "1087177",
-     "display": "Riginic",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
       }
      ]
     },
@@ -119417,18 +119189,6 @@
        "display": "Known allergy to Polyethylene glycol [PEG]",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 8513)"
-      }
-     ]
-    },
-    {
-     "code": "1112683",
-     "display": "Maldroxal Maximum Strength",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
       }
      ]
     },
@@ -120219,18 +119979,6 @@
      ]
     },
     {
-     "code": "1372739",
-     "display": "Gaviscon Chewable",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "1372753",
      "display": "Cortratigen",
      "target": [
@@ -120245,18 +119993,6 @@
        "display": "Severe allergic reaction to polymyxin B",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 8536)"
-      }
-     ]
-    },
-    {
-     "code": "1393087",
-     "display": "aluminum hydroxide / calcium carbonate / magnesium hydroxide",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
       }
      ]
     },
@@ -120383,18 +120119,6 @@
        "display": "Known allergy to Polyethylene glycol [PEG]",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 221147)"
-      }
-     ]
-    },
-    {
-     "code": "152000",
-     "display": "Maalox Plus",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
       }
      ]
     },
@@ -121185,18 +120909,6 @@
      ]
     },
     {
-     "code": "214208",
-     "display": "aluminum hydroxide / mineral oil",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "214930",
      "display": "AK-Neo-Dex",
      "target": [
@@ -121241,78 +120953,6 @@
        "display": "Severe allergic reaction to polymyxin B",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 8536)"
-      }
-     ]
-    },
-    {
-     "code": "214974",
-     "display": "Acid Gone Antacid",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "215073",
-     "display": "Alamag",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "215074",
-     "display": "Alamag Plus",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "215093",
-     "display": "Alenic Alka",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "215104",
-     "display": "Alginic Compound",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "215155",
-     "display": "Almacone",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
       }
      ]
     },
@@ -121391,30 +121031,6 @@
        "display": "Severe allergic reaction to polymyxin B",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 8536)"
-      }
-     ]
-    },
-    {
-     "code": "215550",
-     "display": "Balanta",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "215552",
-     "display": "Balox Plus",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
       }
      ]
     },
@@ -121587,18 +121203,6 @@
      ]
     },
     {
-     "code": "216558",
-     "display": "Di-Gel",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "21659",
      "display": "Cortisporin",
      "target": [
@@ -121625,18 +121229,6 @@
        "display": "Severe allergic reaction to gentamicin",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 1596450)"
-      }
-     ]
-    },
-    {
-     "code": "216681",
-     "display": "Dixlanta",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
       }
      ]
     },
@@ -121685,66 +121277,6 @@
        "display": "Severe allergic reaction to gentamicin",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 1596450)"
-      }
-     ]
-    },
-    {
-     "code": "217178",
-     "display": "Foamicon",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "217277",
-     "display": "Gen-Alox",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "217278",
-     "display": "Gen-Lanta",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "217305",
-     "display": "Genaton",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "217306",
-     "display": "Genaton Chewable",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
       }
      ]
     },
@@ -121803,138 +121335,6 @@
      ]
     },
     {
-     "code": "217932",
-     "display": "Kudrox",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "218097",
-     "display": "Low Sodium Plus",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "218134",
-     "display": "M.A.H.",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "218165",
-     "display": "Magaant",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "218166",
-     "display": "Magagel",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "218167",
-     "display": "Magagel Plus",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "218169",
-     "display": "Magalox Plus",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "218173",
-     "display": "Magnalox",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "218194",
-     "display": "Maldroxal",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "218195",
-     "display": "Maldroxal Plus",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "218229",
-     "display": "Masanti",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "218234",
      "display": "Masporin Otic",
      "target": [
@@ -121971,42 +121371,6 @@
      ]
     },
     {
-     "code": "218348",
-     "display": "Mi-Acid",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "218394",
-     "display": "Mintox",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "218395",
-     "display": "Mintox Plus",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "218504",
      "display": "Myciguent",
      "target": [
@@ -122033,42 +121397,6 @@
        "display": "Severe allergic reaction to polymyxin B",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 8536)"
-      }
-     ]
-    },
-    {
-     "code": "218517",
-     "display": "Mygel",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "218520",
-     "display": "Mylagel",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "218522",
-     "display": "Mylagen",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
       }
      ]
     },
@@ -122201,18 +121529,6 @@
        "display": "Severe allergic reaction to polymyxin B",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 8536)"
-      }
-     ]
-    },
-    {
-     "code": "218698",
-     "display": "Nephrox",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
       }
      ]
     },
@@ -122451,30 +121767,6 @@
      ]
     },
     {
-     "code": "219666",
-     "display": "Ri-Mox",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "219667",
-     "display": "Ri-Mox Plus",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "219874",
      "display": "Septa",
      "target": [
@@ -122489,18 +121781,6 @@
        "display": "Severe allergic reaction to polymyxin B",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 8536)"
-      }
-     ]
-    },
-    {
-     "code": "219908",
-     "display": "Simaal Gel",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
       }
      ]
     },
@@ -122585,78 +121865,6 @@
        "display": "Severe allergic reaction to polymyxin B",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 8536)"
-      }
-     ]
-    },
-    {
-     "code": "220627",
-     "display": "Uni-Antacid",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "220641",
-     "display": "Uni-Lan",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "220678",
-     "display": "Urban tradename",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "220679",
-     "display": "Urban DS",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "220728",
-     "display": "Valu-Foam",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "220730",
-     "display": "Valumag Plus",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
       }
      ]
     },
@@ -122877,30 +122085,6 @@
      ]
     },
     {
-     "code": "25655",
-     "display": "Gaviscon",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "25689",
-     "display": "Gelusil",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "261463",
      "display": "Betadine Plus Antibiotic and Pain Reliever",
      "target": [
@@ -123099,30 +122283,6 @@
      ]
     },
     {
-     "code": "282053",
-     "display": "Tempo brand of antacid",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "29115",
-     "display": "Maalox",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "32699",
      "display": "oxypolygelatine",
      "target": [
@@ -123143,18 +122303,6 @@
        "display": "Hypersensitivity to yeast",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine"
-      }
-     ]
-    },
-    {
-     "code": "352396",
-     "display": "Acid Gone",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
       }
      ]
     },
@@ -123423,18 +122571,6 @@
      ]
     },
     {
-     "code": "405186",
-     "display": "Maalox Max",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "41656",
      "display": "NuLytely",
      "target": [
@@ -123527,18 +122663,6 @@
        "display": "Known allergy to Polyethylene glycol [PEG]",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 8516)"
-      }
-     ]
-    },
-    {
-     "code": "466588",
-     "display": "aluminum hydroxide / magnesium hydroxide / simethicone",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
       }
      ]
     },
@@ -123879,18 +123003,6 @@
      ]
     },
     {
-     "code": "643493",
-     "display": "Comfort Gel",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "645555",
      "display": "bacitracin / polymyxin B",
      "target": [
@@ -123947,18 +123059,6 @@
        "display": "Severe allergic reaction to tetanus toxoid",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 798306)"
-      }
-     ]
-    },
-    {
-     "code": "687198",
-     "display": "aluminum hydroxide / magnesium trisilicate",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
       }
      ]
     },
@@ -124077,18 +123177,6 @@
      ]
     },
     {
-     "code": "689502",
-     "display": "aluminum hydroxide / aspirin / calcium carbonate / magnesium hydroxide",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "689623",
      "display": "bacitracin / hydrocortisone / neomycin / polymyxin B",
      "target": [
@@ -124203,54 +123291,6 @@
      ]
     },
     {
-     "code": "690771",
-     "display": "aluminum hydroxide / magnesium trisilicate / phenylbutazone",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "690996",
-     "display": "aluminum hydroxide / aspirin / codeine / magnesium hydroxide",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "690997",
-     "display": "aluminum hydroxide / aspirin / magnesium hydroxide",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
-     "code": "692568",
-     "display": "aluminum hydroxide / magnesium hydroxide / magnesium trisilicate",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "692570",
      "display": "bacitracin / diperodon / neomycin / polymyxin B",
      "target": [
@@ -124313,18 +123353,6 @@
        "display": "Severe allergic reaction to neomycin",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (MIN naming RxNorm 7299)"
-      }
-     ]
-    },
-    {
-     "code": "702164",
-     "display": "Aldroxicon",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
       }
      ]
     },
@@ -125007,18 +124035,6 @@
      ]
     },
     {
-     "code": "807353",
-     "display": "Alenic Alka Chewable Tablet",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
-      }
-     ]
-    },
-    {
      "code": "807368",
      "display": "Novamine 15%",
      "target": [
@@ -125177,18 +124193,6 @@
        "display": "Severe allergic reaction to arginine",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 1091)"
-      }
-     ]
-    },
-    {
-     "code": "831528",
-     "display": "Tempo brand of antacid Reformulated Feb 2009",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
       }
      ]
     },
@@ -125513,18 +124517,6 @@
        "display": "Severe allergic reaction to rice protein",
        "equivalence": "wider",
        "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine"
-      }
-     ]
-    },
-    {
-     "code": "903976",
-     "display": "Alamag Plus Reformulated Mar 2010",
-     "target": [
-      {
-       "code": "112",
-       "display": "Hypersensitivity to alum",
-       "equivalence": "wider",
-       "comment": "Cicada policy. allergy record naming the substance; severity decided by the engine (BN naming RxNorm 612)"
       }
      ]
     },

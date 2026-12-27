@@ -438,6 +438,12 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
     if allergy:
         snomed_fn = derive_icd.umls_snomed.snomed_atoms(meta)[1]
         naming, rx_names = umls_rxnorm.naming_concepts(meta)
+        # A brand name naming more than one ingredient is a combination.
+        brand_ingredients = defaultdict(set)
+        for ingredient, named in naming.items():
+            for rxcui, tty in named:
+                if tty == 'BN':
+                    brand_ingredients[rxcui].add(ingredient)
         for obs, systems in sorted(allergy.items()):
             seen = {(s, c) for (s, c), el in elements.items()
                     for t in el['targets'] if t['code'] == obs}
@@ -449,11 +455,21 @@ def main(schedule_path, meta, policy_path, review_path, out_map, out_tsv):
                     add('SNOMED', code, display, obs, 'wider', 'Cicada policy',
                         'allergy record naming the substance; severity decided by the engine')
                     counts['SNOMED allergy substance'] += 1
+            stray = set(systems.get('single_ingredient', ())) - {c for c, _ in systems.get('rxnorm', [])}
+            if stray:
+                raise SystemExit(f'allergy_substances {obs}: single_ingredient {sorted(stray)} not in rxnorm')
             for code, display in systems.get('rxnorm', []):
                 if 'IN' not in rx_names.get(code, {}):
                     raise SystemExit(f'allergy_substances {obs}: RxNorm {code} is not an IN in UMLS')
                 for rxcui, tty in [(code, 'IN'), *sorted(naming.get(code, ()))]:
                     if ('RXNORM', rxcui) in seen:
+                        continue
+                    # OpenEvidence 2026-12-26: an aluminium hydroxide
+                    # combination product (antacids) is out; the record cannot
+                    # say which ingredient caused the reaction.
+                    if code in systems.get('single_ingredient', ()) and (
+                            tty == 'MIN' or len(brand_ingredients.get(rxcui, ())) > 1):
+                        counts['RxNorm combination left out'] += 1
                         continue
                     seen.add(('RXNORM', rxcui))
                     add('RXNORM', rxcui, rx_names[rxcui][tty], obs, 'wider', 'Cicada policy',

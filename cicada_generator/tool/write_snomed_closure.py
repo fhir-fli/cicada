@@ -78,6 +78,29 @@ def main(concept_map_path, closure_tsv, policy_path, schedule_path, sheet_path, 
         names[r['descendant']] = r['display']
         sources.add(r['source'])
 
+    # OpenEvidence 2026-12-26: subtypes of an allergy substance root that are
+    # not that substance (cheese dishes under Eggs, combination antacids under
+    # aluminium hydroxide) lose that route.
+    for root, rule in policy.get('closure_exclude', {}).items():
+        if root.startswith('_'):
+            continue
+        under = {d for d, a in closure.items() if root in a}
+        if not under:
+            raise SystemExit(f'closure_exclude {root}: nothing is under it')
+        drop = {c for c, _ in rule.get('codes', ())}
+        if drop - under:
+            raise SystemExit(f'closure_exclude {root}: not under it {sorted(drop - under)}')
+        text = rule.get('display_contains')
+        if text:
+            matched = {d for d in under if text in names[d]}
+            if not matched:
+                raise SystemExit(f'closure_exclude {root}: no subtype display contains {text!r}')
+            drop |= matched
+        for d in drop:
+            closure[d].discard(root)
+        print(f'closure_exclude {root}: {len(drop)} subtypes dropped', flush=True)
+    closure = defaultdict(set, {d: a for d, a in closure.items() if a})
+
     rows = {}
     for d, ancestors in closure.items():
         routes = defaultdict(set)

@@ -414,6 +414,12 @@
     "_comment": "CDC Race and Ethnicity (CDCREC, urn:oid:2.16.840.1.113883.6.238) codes, read from the Patient's US Core race extension (ombCategory and detailed). The builder adds every code under each row from UMLS's CDCREC hierarchy as 'wider'. CDC's only code for 245, SNOMED 413490006, is retired with no successor, and charts carry race on the Patient, not as a coded condition. 245 is used once, the RSV risk under-20-months series (nirsevimab in the second season). Grey, 2026-12-13: race is acceptable here only because it adds a dose; any other race-based rule goes to him first.",
     "245": [["1002-5", "American Indian or Alaska Native", "equivalent"]]
   },
+  "closure_exclude": {
+    "_comment": "OpenEvidence 2026-12-26 (oe_answers/allergy-roots-2026-12-26.md): SNOMED subtypes of an allergy substance root that are not that substance. Codes by name, or every subtype whose display contains the text (alum: combination antacids, since the record cannot say which ingredient caused the reaction; single-ingredient aluminium hydroxide stays). write_snomed_closure.py drops the route and stops if a code is not under its root.",
+    "102263004": {"codes": [["226021002", "Cauliflower cheese"], ["226022009", "Cheese pastry"], ["227629006", "Cheese and potato pie"], ["227638008", "Welsh rarebit"]]},
+    "52625008": {"codes": [["75871008", "Argininosuccinic acid"]]},
+    "80399002": {"display_contains": " and "}
+  },
   "allergy_substances": {
     "_comment": "Substance codes an allergy record names, per CDC vaccine-component allergy observation (OpenEvidence 2026-12-13, two answers, recorded in cicada/CLAUDE.md). The codes US Core binds AllergyIntolerance.code to: RxNorm ingredients (IN; the builder adds each one's precise ingredients, multiple-ingredient concepts and brand names from UMLS) and SNOMED CT substances and 'Product containing' concepts (subtypes follow through the SNOMED closure). Each row is graded 'wider': it makes the record a candidate, and the engine decides from the record's reactions, severity and criticality whether the 'Severe allergic reaction to' observations are met (tool/build_allergy_rules.py). No UNII: no US Core binding of AllergyIntolerance.code includes it (VSAC 2.16.840.1.113762.1.4.1267.43 and the 1186.x sets read 2026-12-13).",
     "101": {
@@ -541,7 +547,9 @@
         ["612", "aluminum hydroxide"],
         ["17618", "aluminum phosphate"],
         ["1423457", "aluminum hydroxyphosphate"]
-      ]
+      ],
+      "_single_ingredient_comment": "OpenEvidence 2026-12-26: aluminium hydroxide combination products are out (the record cannot say which ingredient caused the reaction); the ruling named aluminium hydroxide only, so other alum salts keep their combinations.",
+      "single_ingredient": ["612"]
     },
     "115": {
       "snomed": [
@@ -675,9 +683,9 @@
       "45007003": [["234171009", "Drug-induced hypotension"], ["67763001", "Hypotensive episode"], ["94501000119106", "Transient hypotension"], ["163023009", "O/E - BP reading low (retired)"], ["163022004", "On examination - BP reading very low (retired)"], ["195508000", "Hypotension NOS (retired)"], ["271870002", "Low blood pressure reading (retired)"]],
       "27942005": [["274729009", "Shock, unspecified (retired)"], ["111737003", "Anaphylactic shock due to adverse effect of correct drug or medicament properly administered (retired)"]],
       "87317003": [["410430005", "Cardiorespiratory arrest"], ["699748007", "Cardiorespiratory arrest with successful resuscitation"], ["276259003", "Respiratory arrest preceding cardiac arrest"], ["274282003", "On examination - respiratory arrest (retired)"], ["162711000", "On examination - collapse - respiratory arrest (retired)"]],
-      "410429000": [["233927002", "Cardiac arrest with successful resuscitation"], ["261195002", "Circulatory arrest"], ["309810002", "Cardiac arrest, unspecified (retired)"], ["162710004", "O/E - collapse -cardiac arrest (retired)"]],
+      "410429000": [["233927002", "Cardiac arrest with successful resuscitation"], ["261195002", "Circulatory arrest"], ["309810002", "Cardiac arrest, unspecified (retired)"], ["162710004", "O/E - collapse -cardiac arrest (retired)"], ["397829000", "Asystole"], ["234172002", "Electromechanical dissociation"], ["309809007", "Electromechanical dissociation with successful resuscitation"]],
       "238810007": [],
-      "418290006": [["418363000", "Itching of skin"], ["276444007", "Generalized pruritus"], ["74776002", "Itching of eye"], ["16227811000119102", "Itching of bilateral eyes"], ["16227771000119102", "Itching of left eye"], ["16227851000119101", "Itching of right eye"], ["1141793000", "Pruritus of tongue"], ["1137376007", "Pruritus of oral soft tissues"], ["890090001", "Itching of bilateral hands"], ["1335905003", "Skeeter syndrome"], ["267105001", "C/O: itching (retired)"], ["162288000", "Has an itchy eye (retired)"]],
+      "418290006": [["418363000", "Itching of skin"], ["276444007", "Generalized pruritus"], ["74776002", "Itching of eye"], ["16227811000119102", "Itching of bilateral eyes"], ["1141793000", "Pruritus of tongue"], ["1137376007", "Pruritus of oral soft tissues"], ["890090001", "Itching of bilateral hands"], ["267105001", "C/O: itching (retired)"], ["162288000", "Has an itchy eye (retired)"]],
       "267036007": [["161941007", "Dyspnea at rest"], ["23141003", "Gasping for breath"], ["407588003", "Unable to complete a sentence in one breath"], ["297216006", "Increasing breathlessness"], ["34560001", "Expiratory dyspnea"], ["25209001", "Inspiratory dyspnea"], ["161951008", "Breathlessness NOS (retired)"], ["162890008", "O/E - dyspnea (retired)"]],
       "271594007": [["309585006", "Syncope and collapse"], ["58077008", "Hypotensive syncope"], ["418648005", "Blackout (retired)"], ["267087005", "Had a blackout (retired)"], ["162713002", "O/E - collapse - syncope (retired)"]],
       "271787007": [["309585006", "Syncope and collapse"], ["162709009", "O/E - collapsed (retired)"], ["162714008", "On examination - collapse NOS (retired)"], ["162711000", "On examination - collapse - respiratory arrest (retired)"]],
@@ -690,8 +698,19 @@
       ["241955009", "Acquired C1 esterase inhibitor deficiency"], ["703802001", "Acquired angioedema due to C1 inhibitor autoantibody"], ["703801008", "Acquired angioedema due to lymphoproliferative disorder"], ["1251370001", "Acquired angioedema type I"], ["1251369002", "Acquired angioedema type II"], ["403607004", "Angioedema caused by angiotensin-converting-enzyme inhibitor"], ["703795004", "Angioedema due to disorder of kinin metabolism"], ["1197183009", "Angioedema of gingiva due to deficiency of C1 esterase inhibitor"], ["371627004", "Angiotensin converting enzyme inhibitor-aggravated angioedema"], ["402404006", "Episodic angioedema with eosinophilia"], ["234619000", "Hereditary C1 esterase inhibitor deficiency - deficient factor"], ["234620006", "Hereditary C1 esterase inhibitor deficiency - dysfunctional factor"], ["82966003", "Hereditary angioedema"], ["1230015008", "Hereditary angioedema with C1 esterase inhibitor deficiency"], ["427167008", "Hereditary angioedema with normal C1 esterase inhibitor activity"], ["737557007", "Intestinal angioedema caused by angiotensin-converting enzyme inhibitor"],
       ["402656007", "Urticarial vasculitis"], ["239945009", "Hypocomplementemic urticarial vasculitis"], ["403510002", "Lupus erythematosus-associated urticarial vasculitis"], ["402855009", "Normocomplementemic urticarial vasculitis"], ["402416000", "Urticarial vasculitis with monoclonal immunoglobulin M component, Schnitzler"], ["402415001", "Schnitzler syndrome"], ["1348303000", "Coagulation factor XII-associated cold autoinflammatory syndrome"], ["773646003", "Phospholipase C gamma 2 associated antibody deficiency and immune dysregulation"], ["238687000", "Familial cold urticaria"], ["1252747005", "Polymorphic eruption of pregnancy"], ["403608009", "Serum sickness caused by drug"], ["402658008", "Serum sickness type vasculitis"], ["238697009", "Immune complex urticaria"], ["402413008", "Arthus type urticaria"], ["402305008", "Non-immunological contact urticaria"], ["1254899001", "Occupational non-allergic contact urticaria"],
       ["162043005", "Hunger pain"], ["88697005", "Polymorphic eruption of pregnancy (retired twin)"], ["707440005", "Exercise induced bronchospasm"],
-      ["78745000", "Mastocytosis (retired)"], ["111586003", "Progressive systemic mastocytosis (retired)"], ["42613003", "Urticaria pigmentosa, diffuse erythrodermic type (retired)"], ["79564001", "Urticaria pigmentosa, maculopapular type (retired)"], ["46332002", "Urticaria pigmentosa, multiple nodules or plaques (retired)"], ["8400002", "Urticaria pigmentosa, solitary cutaneous nodule (retired)"], ["6883004", "Urticaria pigmentosa, telangiectasia macularis eruptiva perstans (retired)"], ["4244005", "Urticaria neonatorum (retired)"], ["238507008", "Cold erythema (retired)"], ["68312001", "Cold erythema associated with cold agglutinins (retired)"], ["47149005", "Cold erythema associated with cryoglobulin (retired)"], ["30048004", "Cold erythema associated with hemolysins (retired)"], ["41432000", "Laryngismus stridulus (retired)"]
+      ["78745000", "Mastocytosis (retired)"], ["111586003", "Progressive systemic mastocytosis (retired)"], ["42613003", "Urticaria pigmentosa, diffuse erythrodermic type (retired)"], ["79564001", "Urticaria pigmentosa, maculopapular type (retired)"], ["46332002", "Urticaria pigmentosa, multiple nodules or plaques (retired)"], ["8400002", "Urticaria pigmentosa, solitary cutaneous nodule (retired)"], ["6883004", "Urticaria pigmentosa, telangiectasia macularis eruptiva perstans (retired)"], ["4244005", "Urticaria neonatorum (retired)"], ["238507008", "Cold erythema (retired)"], ["68312001", "Cold erythema associated with cold agglutinins (retired)"], ["47149005", "Cold erythema associated with cryoglobulin (retired)"], ["30048004", "Cold erythema associated with hemolysins (retired)"], ["41432000", "Laryngismus stridulus (retired)"],
+      ["51611005", "Chronic urticaria"], ["402601007", "Physical urticaria"], ["724831003", "Physical angioedema"], ["7632005", "Dermatographic urticaria"], ["73098005", "Cholinergic urticaria"], ["10347006", "Solar urticaria"], ["387787005", "Pressure urticaria"], ["62211002", "Urticaria caused by heat"], ["89870006", "Aquagenic urticaria"], ["74774004", "Urticaria caused by cold"], ["238694002", "Vibratory angioedema"],
+      ["241951000", "Non-allergic hypersensitivity reaction caused by dialysis membrane"], ["236540009", "Non-allergic hypersensitivity reaction during dialysis"], ["236539007", "First use syndrome of dialysis"]
     ],
+    "_protective_exclude_comment": "OpenEvidence 2026-12-26 (oe_answers/allergy-roots-2026-12-26.md): concepts taken, with their subtypes (except those in _keep), out of a list that walks every link. Latex contact urticaria and protein contact dermatitis are immediate skin signs, not cleared; injection-site urticaria, pruritus, hypersensitivity and eruption are not 'only nodules' for alum; injection-site urticaria, allergic inhalant dermatitis and atopic dermatitis aggravated by type 1 immune reaction are unrecognised (verify), not cleared; allergic diarrhea, headache and migraine are not non-allergic; papular urticaria (prurigo simplex) is unrecognised.",
+    "protective_exclude": {
+      "override": [["402304007", "Allergic contact urticaria"], ["1172686000", "Protein contact dermatitis"], ["1254898009", "Occupational protein contact dermatitis"], ["95394008", "Injection site urticaria"], ["84479000", "Allergic inhalant dermatitis"], ["402188000", "Atopic dermatitis aggravated by type 1 immune reaction"], ["298138003", "Micropapular wheal"], ["55608001", "Prurigo simplex (papular urticaria)"]],
+      "latex_not_counted": [["402304007", "Allergic contact urticaria"], ["1172686000", "Protein contact dermatitis"], ["1254898009", "Occupational protein contact dermatitis"]],
+      "alum_not_counted": [["95394008", "Injection site urticaria"], ["863894003", "Injection site pruritus"], ["95378001", "Injection site hypersensitivity"], ["860897009", "Injection site eruption"]],
+      "_keep_comment": "Subtypes of an excluded concept that the ruling did not name stay in the list.",
+      "_keep": {"alum_not_counted": [["213338000", "Injection site erythema"]]},
+      "non_allergic": [["49237006", "Allergic diarrhea"], ["4448006", "Allergic headache"], ["145611000119107", "Allergic migraine"], ["121881000119102", "Intractable allergic migraine"]]
+    },
     "override": [
       ["40275004", "Contact dermatitis"],
       ["43116000", "Eczema"],
@@ -708,6 +727,12 @@
       ["67725009", "Antibiotic-induced neuromuscular blocking"]
     ],
     "non_allergic": [
+      ["76571007", "Septic shock"], ["89138009", "Cardiogenic shock"], ["39419009", "Hypovolemic shock"], ["355001", "Hemorrhagic shock"], ["18504008", "Toxic shock syndrome"], ["31327004", "Burn shock"], ["64169002", "Traumatic shock"], ["129577007", "Neurogenic shock"],
+      ["422970001", "Cardiac arrest due to trauma"], ["424571008", "Cardiac arrest due to drowning"], ["78240009", "Cardiac arrest due to pacemaker failure"],
+      ["28651003", "Orthostatic hypotension"], ["408667000", "Hemodialysis-associated hypotension"], ["10901000087102", "Hypotension during surgery"], ["7431000175109", "Post-surgical refractory hypotension"], ["16055431000119108", "Hypotension following procedure"], ["718685006", "Orthostatic hypotension co-occurrent and due to Parkinson's disease"], ["72585000", "Parkinsonian syndrome with idiopathic orthostatic hypotension"], ["84438001", "Pure autonomic failure"],
+      ["198436008", "Menopausal flushing"], ["427368007", "Climacteric flushing"], ["403389006", "Postmenopausal flushing"],
+      ["82966003", "Hereditary angioedema"], ["234619000", "Hereditary C1 esterase inhibitor deficiency - deficient factor"], ["234620006", "Hereditary C1 esterase inhibitor deficiency - dysfunctional factor"], ["1197183009", "Angioedema of gingiva due to deficiency of C1 esterase inhibitor"], ["241955009", "Acquired C1 esterase inhibitor deficiency"], ["703802001", "Acquired angioedema due to C1 inhibitor autoantibody"], ["703801008", "Acquired angioedema due to lymphoproliferative disorder"], ["1251370001", "Acquired angioedema type I"], ["1251369002", "Acquired angioedema type II"], ["403607004", "Angioedema caused by angiotensin-converting-enzyme inhibitor"], ["371627004", "Angiotensin converting enzyme inhibitor-aggravated angioedema"], ["737557007", "Intestinal angioedema caused by angiotensin-converting enzyme inhibitor"],
+      ["55490007", "Congenital laryngeal stridor"],
       ["422587007", "Nausea"],
       ["422400008", "Vomiting"],
       ["62315008", "Diarrhea"],
@@ -814,9 +839,7 @@
     "_retired_link_back_comment": "2026-12-26 (Grey 'ok'): the reaction lists widen along live SNOMED links only (build_allergy_rules.py). These are the concepts the old every-link walk reached only through a retired link that Claude proposed are real members of the list, put back by exact code; each brings its retired subtypes, and its live subtypes must be listed too. Every other concept that walk reached is out. Only severe_alone, skin and other_system walk live links (build_allergy_rules.LIVE_ONLY); the put-backs were asked of OpenEvidence 2026-12-26 with the root_only rule. The entries for every other list are not read by the builder and matter only if that list moves to live links.",
     "retired_link_back": {
       "severe_alone": [
-        ["402396002", "Non-allergic hypersensitivity reaction caused by radiocontrast media"],
         ["373674001", "Anaphylactic urticaria"],
-        ["236539007", "First use syndrome of dialysis"],
         ["402395003", "Iatrogenic non-allergic anaphylaxis"],
         ["35001004", "Non-allergic anaphylaxis"],
         ["241949004", "Non-allergic anaphylaxis caused by aspirin"],
@@ -828,8 +851,6 @@
         ["1155990006", "Non-allergic anaphylaxis caused by parasympathomimetic agent"],
         ["241944009", "Non-allergic anaphylaxis caused by whole blood"],
         ["871554001", "Non-allergic anaphylaxis due to transfusion of blood product"],
-        ["241951000", "Non-allergic hypersensitivity reaction caused by dialysis membrane"],
-        ["236540009", "Non-allergic hypersensitivity reaction during dialysis"],
         ["5248000", "Supraglottic edema"]
       ],
       "other_system": [
@@ -984,10 +1005,7 @@
       ],
       "skin": [
         ["1172686000", "Protein contact dermatitis"],
-        ["1254898009", "Occupational protein contact dermatitis"],
-        ["84479000", "Allergic inhalant dermatitis"],
-        ["402188000", "Atopic dermatitis aggravated by type 1 immune reaction"],
-        ["95394008", "Injection site urticaria"]
+        ["1254898009", "Occupational protein contact dermatitis"]
       ],
       "severe_delayed_except": [
         ["238697009", "Immune complex urticaria"],

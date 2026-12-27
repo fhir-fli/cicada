@@ -195,6 +195,18 @@ def main(meta, policy_path, schedule_path, out_path):
         codes = subtypes(rules[key], key)
         if key == 'other_system':
             codes -= subtypes(rules['other_system_except'], 'other_system_except')
+        if key in rules['protective_exclude']:
+            if key in LIVE_ONLY:
+                raise SystemExit(f'allergy_rules protective_exclude: {key} uses allergic_exclude')
+            drop = umls_snomed._descendants(
+                [c for c, _ in rules['protective_exclude'][key]], inv['isa'])
+            unused = [c for c, _ in rules['protective_exclude'][key] if c not in codes]
+            if unused:
+                raise SystemExit(f'allergy_rules protective_exclude {key}: not in the list {unused}')
+            kept_subs = {c for c, _ in rules['protective_exclude'].get('_keep', {}).get(key, ())}
+            if kept_subs - drop:
+                raise SystemExit(f'allergy_rules protective_exclude _keep {key}: not excluded {sorted(kept_subs - drop)}')
+            codes = (codes - drop) | (kept_subs & codes)
         if key in LIVE_ONLY:
             lost = {k for c, _ in rules[key] if c in root_only
                     for k, _ in root_only[c] if k not in codes}
