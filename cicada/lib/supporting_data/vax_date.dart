@@ -27,6 +27,15 @@ class VaxDate extends DateTime {
   new fromDateTime(DateTime dateTime)
     : super.utc(dateTime.year, dateTime.month, dateTime.day);
 
+  /// The calendar date a FHIR date, dateTime or instant states, as written.
+  /// A time with an offset keeps its own day: 2026-12-27T01:00:00+03:00 is
+  /// the 27th. FhirDateTimeBase.valueDateTime turns that value into the
+  /// instant 2026-12-26T22:00:00Z, and [VaxDate.fromDateTime] of it gave the
+  /// 26th, whatever the machine's zone (measured 2026-12-27). A missing month
+  /// or day is 1, as valueDateTime has it.
+  new fromFhir(FhirDateTimeBase value)
+    : super.utc(value.year!, value.month ?? 1, value.day ?? 1);
+
   new fromNullableDateTime(DateTime? dateTime, bool useMax)
     : super.utc(
         dateTime?.year ?? (useMax ? 2999 : 1900),
@@ -87,6 +96,10 @@ class VaxDate extends DateTime {
       return useMax ? VaxDate.max() : VaxDate.min();
     }
   }
+
+  /// [VaxDate.fromFhir] of [value], or null when it has no year.
+  static VaxDate? tryFhir(FhirDateTimeBase? value) =>
+      value?.year == null ? null : VaxDate.fromFhir(value!);
 
   // A plain FHIR date, read without building a DateTime.
   static final _plainDate = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$');

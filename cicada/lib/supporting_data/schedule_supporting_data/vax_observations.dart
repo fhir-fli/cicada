@@ -127,9 +127,8 @@ class VaxObservation {
   /// vaccine-level contraindication check applies (Table 7-5 at the
   /// assessment date).
   bool isCurrentOn(VaxDate date) =>
-      VaxDate.fromNullableDateTime(period?.start?.valueDateTime, false) <=
-          date &&
-      date < VaxDate.fromNullableDateTime(period?.end?.valueDateTime, true);
+      (VaxDate.tryFhir(period?.start) ?? VaxDate.min()) <= date &&
+      date < (VaxDate.tryFhir(period?.end) ?? VaxDate.max());
 
   VaxObservation copyWith({
     String? observationCode,

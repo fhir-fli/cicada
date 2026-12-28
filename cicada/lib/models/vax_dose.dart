@@ -25,19 +25,26 @@ class VaxDose {
     // CDSi Logic Spec v4.6 Tables 3-4 and 6-2: Date Administered has no
     // assumed value. This used to substitute 2999-01-01; the patient parser
     // refuses such a dose before it gets here.
-    final occurrence = immunization.occurrenceDateTime?.valueDateTime;
+    final dateGiven = VaxDate.tryFhir(immunization.occurrenceDateTime);
     final id = immunization.id;
-    if (occurrence == null || id == null) {
+    if (dateGiven == null || id == null) {
       throw ArgumentError.value(
         immunization.id,
         'immunization',
         'a dose needs an id and an occurrenceDateTime',
       );
     }
-    final dateGiven = VaxDate.fromDateTime(occurrence);
+    // Table 6-3: "Date administered > lot number expiration date?", the
+    // expiration date by CALCDTLOTEXP-1 (a month and year only: the last day
+    // of that month; anything less: the 12/31/2999 default, never expired).
+    final expiration = immunization.expirationDate;
     final expired =
-        (immunization.expirationDate?.valueDateTime != null) &&
-        immunization.expirationDate!.valueDateTime!.isBefore(occurrence);
+        expiration?.year != null &&
+        expiration?.month != null &&
+        dateGiven >
+            (expiration!.day != null
+                ? VaxDate.fromFhir(expiration)
+                : VaxDate(expiration.year!, expiration.month! + 1, 0));
 
     return VaxDose(
       doseId: id.toString(),
@@ -590,13 +597,8 @@ class VaxDose {
     final obs = observations!.observation![obsIndex];
     // CALCDTINT-9: Use period.start (the date the observation occurred),
     // fallback to period.end
-    if (obs.period?.start != null && obs.period!.start!.valueDateTime != null) {
-      return VaxDate.fromDateTime(obs.period!.start!.valueDateTime!);
-    }
-    if (obs.period?.end != null && obs.period!.end!.valueDateTime != null) {
-      return VaxDate.fromDateTime(obs.period!.end!.valueDateTime!);
-    }
-    return null;
+    return VaxDate.tryFhir(obs.period?.start) ??
+        VaxDate.tryFhir(obs.period?.end);
   }
 
   bool isLiveVirusConflict(

@@ -62,7 +62,7 @@ class PatientForAssessment extends _$PatientForAssessment {
             {
               patient = parameter.resource as Patient?;
               birthdate = (patient?.birthDate?.valueDateTime != null)
-                  ? VaxDate.fromDateTime(patient!.birthDate!.valueDateTime!)
+                  ? VaxDate.fromFhir(patient!.birthDate!)
                   : null;
               break;
             }
@@ -524,7 +524,7 @@ class PatientForAssessment extends _$PatientForAssessment {
         // CDC's VXC23 met 030 on its own date only; after it, the clinician
         // re-checks it (OpenEvidence 2026-12-22, R3: "a default expiry or a
         // re-verify flag"; countsOnItsDateOnly).
-        final end = v.observation.period?.end?.valueDateTime;
+        final end = VaxDate.tryFhir(v.observation.period?.end);
         // A stated end (an abatement read by periodOfCondition, or version
         // 2's expiration date) is the sender's own: past it, the illness is
         // over, not to re-check. An abatement on an active Condition
@@ -534,7 +534,7 @@ class PatientForAssessment extends _$PatientForAssessment {
             countsOnItsDateOnly(condition.code) &&
             periodOfCondition(condition, bd).end == null &&
             end != null &&
-            VaxDate.fromDateTime(end) <= assessedDay;
+            end <= assessedDay;
         apply(
           lapsed
               ? (
@@ -1273,10 +1273,8 @@ List<ClinicalNote> _recordCodeNotes(
     final source = (reference: reference, display: _displayOf(condition.code));
     final record = recordName(source);
     final period = illnessPeriod(condition, birthdate);
-    final startTime = period.start?.valueDateTime;
-    final endTime = period.end?.valueDateTime;
-    final start = startTime == null ? null : VaxDate.fromDateTime(startTime);
-    final end = endTime == null ? null : VaxDate.fromDateTime(endTime);
+    final start = VaxDate.tryFhir(period.start);
+    final end = VaxDate.tryFhir(period.end);
     final dated = start == null ? '' : ' on $start';
     for (final kind in kinds.toList()..sort()) {
       switch (kind) {
@@ -1351,8 +1349,8 @@ bool _brainDisorderWithin7Days(
   List<VaxDose> doses,
 ) {
   for (final r in allergy.reaction ?? const <AllergyIntoleranceReaction>[]) {
-    final onset = r.onset?.valueDateTime;
-    if (onset == null) continue;
+    final day = VaxDate.tryFhir(r.onset);
+    if (day == null) continue;
     final reaches079 = r.manifestation.any(
       (m) => (m.coding ?? const <Coding>[]).any(
         (c) =>
@@ -1365,7 +1363,6 @@ bool _brainDisorderWithin7Days(
       ),
     );
     if (!reaches079) continue;
-    final day = VaxDate.fromDateTime(onset);
     for (final d in doses) {
       if (!antigensFromCvx(d.cvx).contains('Pertussis')) continue;
       if (d.dateGiven <= day && day <= d.dateGiven.change('7 days')) {
