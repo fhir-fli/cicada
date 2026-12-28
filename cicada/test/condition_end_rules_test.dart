@@ -7,8 +7,9 @@ import 'package:test/test.dart';
 /// on that date; a permanent history "Does not clear; flag for clinician
 /// review"; a transplant's end date does "Nothing"; a partial end date is the
 /// last day of its month. For an interval from an event known only by its end
-/// date: a transplant is timed from that end, labelled provisional, and never
-/// invalidates a past dose; antiretroviral therapy is never timed from it,
+/// date: a transplant is timed from that end, labelled provisional, and doses
+/// before the end are not counted (no "cannot evaluate" status exists; see
+/// observationEventDate); antiretroviral therapy is never timed from it,
 /// and MMR is not forecast from the ART series.
 
 const _cdsi =
@@ -165,6 +166,13 @@ void main() {
             .every((o) => o.isCurrentOn(VaxDate(2026, 3, 1))),
         isTrue,
       );
+    });
+
+    test('the note fires on the abatement date itself', () {
+      final r = _forecast('2025-12-01', '2026-03-01', [
+        _condition('i', '028', onset: '2026-01-05', abatement: '2026-03-01'),
+      ]);
+      expect(_notes(r), contains('ended-record-still-counts'));
     });
 
     test('no note while the record is open', () {
@@ -339,5 +347,61 @@ void main() {
     ]);
     expect(pregnantOn(r.patient, VaxDate(2026, 3, 15)), isTrue);
     expect(pregnantOn(r.patient, VaxDate(2026, 4, 1)), isFalse);
+  });
+
+  test('or on its recorded date, when that falls inside the month', () {
+    final r = _forecast('1995-01-01', '2026-03-10', [
+      {
+        'name': 'condition',
+        'resource': {
+          'resourceType': 'Condition',
+          'id': 'p',
+          'code': {
+            'coding': [
+              {'system': 'http://hl7.org/fhir/sid/icd-10-cm', 'code': 'Z3A.38'},
+            ],
+          },
+          'subject': {'reference': 'Patient/1'},
+          'onsetDateTime': '2026-02-20',
+        },
+      },
+      {
+        'name': 'condition',
+        'resource': {
+          'resourceType': 'Condition',
+          'id': 'd',
+          'code': {
+            'coding': [
+              {'system': 'http://hl7.org/fhir/sid/icd-10-cm', 'code': 'Z37.0'},
+            ],
+          },
+          'subject': {'reference': 'Patient/1'},
+          'onsetDateTime': '2026-03',
+          'recordedDate': '2026-03-05',
+        },
+      },
+    ]);
+    expect(pregnantOn(r.patient, VaxDate(2026, 3, 10)), isFalse);
+  });
+
+  test('a Hib dose after the real transplant but before the recorded end is '
+      'not counted, and the note says so', () {
+    final r = _forecast('2020-01-01', '2026-03-01', [
+      _dose('h1', '48', '2025-07-15'),
+      _dose('h2', '48', '2025-09-15'),
+      _dose('h3', '48', '2025-11-15'),
+      _condition('h', '004', onset: '2025-01-10'),
+      _condition('d', '171', abatement: '2026-02-01'),
+    ]);
+    expect(
+      _group(r, 'Hib').map((f) => f.earliestDate),
+      contains(VaxDate(2026, 8, 1)),
+    );
+    expect(
+      r.patient.clinicalNotes
+          .singleWhere((n) => n.code == 'transplant-date-needed')
+          .text,
+      contains('were not counted'),
+    );
   });
 }

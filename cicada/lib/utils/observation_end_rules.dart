@@ -74,7 +74,15 @@ List<ClinicalNote> endedLastingNotes(
   };
   for (final code in codes.toList()..sort()) {
     final mine = observations.where((o) => o.observationCode == code);
-    if (mine.any((o) => o.isCurrentOn(assessedOn))) continue;
+    // Open on [assessedOn]: started, and no end on or before it (a
+    // Condition's end here is its abatement as written, the first day over).
+    bool open(VaxObservation o) {
+      final start = VaxDate.tryFhir(o.period?.start) ?? VaxDate.min();
+      final end = VaxDate.tryFhirEnd(o.period?.end);
+      return start <= assessedOn && (end == null || assessedOn < end);
+    }
+
+    if (mine.any(open)) continue;
     final ended = mine.where(
       (o) =>
           o.period?.end != null &&
@@ -109,9 +117,13 @@ List<ClinicalNote> endedLastingNotes(
 /// nothing else is. Evaluation uses it too: without it, Hib doses given
 /// before the transplant satisfied the series after it and the revaccination
 /// disappeared, which the ruling forbids ("An end date must not make it
-/// inactive, or the revaccination recommendation could disappear"). A dose
-/// after the end is never too early for the 0-day absolute minimum interval,
-/// so no dose given after the transplant can be marked not valid by it.
+/// inactive, or the revaccination recommendation could disappear"). The cost:
+/// a dose given after the real transplant but before the recorded end is not
+/// counted, so it is repeated, where the ruling says "Do not invalidate a past
+/// dose using the end date alone. Mark it 'cannot evaluate'". Neither CDSi
+/// nor the ImmDS response has a "cannot evaluate" status; a repeated Hib dose
+/// is the safe side of the two (a lost revaccination is not), and the
+/// transplant-date-needed note says those doses were not counted.
 VaxDate? observationEventDate(
   List<VaxObservation>? observations,
   String? code,
