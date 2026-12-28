@@ -237,8 +237,8 @@ List<VaxDate> pregnancyEndDates(
 }
 
 /// Whether [patient] is pregnant on [date]: an observation 007 whose period
-/// covers it, by the test contraindications use (start inclusive, end
-/// exclusive, a missing end open).
+/// covers it, by the test contraindications use ([VaxObservation.isCurrentOn]:
+/// start and end both included, a missing end open).
 bool pregnantOn(VaxPatient patient, VaxDate date) =>
     patient.observations.observation?.any(
       (o) => o.observationCode == pregnantObservation && o.isCurrentOn(date),

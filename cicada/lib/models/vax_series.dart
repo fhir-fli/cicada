@@ -1066,14 +1066,7 @@ class VaxSeries {
       // for the given assessmentDate
       final currentObservations =
           (observations.observation?.toList() ?? <VaxObservation>[])
-            ..retainWhere(
-              (element) =>
-                  (VaxDate.tryFhir(element.period?.start) ?? VaxDate.min()) <=
-                      assessmentDate! &&
-                  // R4 Period.end includes its date (isCurrentOn).
-                  assessmentDate <=
-                      (VaxDate.tryFhir(element.period?.end) ?? VaxDate.max()),
-            );
+            ..retainWhere((element) => element.isCurrentOn(assessmentDate!));
 
       /// Get the list of the ints associated with the observations
       final obsInts = currentObservations.map((e) => e.codeAsInt ?? -1).toList()
