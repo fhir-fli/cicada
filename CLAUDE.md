@@ -666,7 +666,13 @@ test cases send CDSi observation codes directly and never reach this path**;
   no start, ended or not begun drops the ART series (note art-start-date-needed). Waiting periods
   after immune globulin, blood products, antivirals, antimicrobials and chemotherapy come from
   CDC's own contraindication text (`waitingPeriods`; an Immunization with an IG CVX asserts 125-129);
-  immunosuppressive and radiation therapy have none yet (OE-THERAPY-WAIT-QUESTION.txt).
+  immunosuppressive (158) and radiation (159) therapy block from 14 days before the start to 3 months
+  after the end, with notes therapy-starting-soon (15-28 days before) and anti-b-cell-wait (158, 3-6
+  months after), OpenEvidence 2026-12-28 (`oe_answers/therapy-wait-hiv-mmr-2026-12-28.md`). HIV (186)
+  with no stated immune status (154, 155, 026) holds MMR and varicella as contraindicated with note
+  hiv-cd4-unconfirmed (`utils/hiv_cd4_hold.dart`); no CDC case checks MMR or varicella with plain
+  HIV. Not built: drug-specific waits (anti-B-cell 6 months, leflunomide, alemtuzumab, cladribine,
+  steroid dose) and reading CD4 results; both need drug and lab codes mapped first.
 
 ### ImmDS Server
 

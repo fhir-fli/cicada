@@ -28,6 +28,13 @@ Map<String, VaxAntigen> antigenMap(VaxPatient patient) {
                   ) ??
                   false,
             );
+      // DELIBERATE DEVIATION (Table 7-5 applies only CDC's listed
+      // contraindications): HIV with no CD4 result holds MMR and varicella
+      // (OpenEvidence 2026-12-28, [hivCd4Unconfirmed]).
+      if (hivHeldAntigens.contains(data.series!.first.targetDisease) &&
+          hivCd4Unconfirmed(observations.observation)) {
+        groupContraindications.add(hivCd4Hold);
+      }
       final vaccineContraindications =
           (data.contraindications?.vaccine?.contraindication?.toList() ??
                 <VaccineContraindication>[])

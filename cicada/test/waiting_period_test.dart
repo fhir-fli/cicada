@@ -288,7 +288,15 @@ void main() {
       '035',
       for (var c = 125; c <= 141; c++) '$c',
       '168',
+      // Not in CDC's text: OpenEvidence 2026-12-28 (therapy_wait_hiv_test).
+      '158',
+      '159',
     });
+    expect(waitingPeriods['158'], (
+      before: '14 days',
+      afterEvent: null,
+      afterEnd: '3 months',
+    ));
     expect(waitingPeriods['125']?.afterEvent, '3 months');
     expect(waitingPeriods['033']?.afterEnd, '48 hours');
     expect(waitingPeriods['035']?.afterEnd, '72 hours');
