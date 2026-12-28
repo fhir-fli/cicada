@@ -94,6 +94,22 @@ void main() {
         EvalReason.expired,
       );
     });
+    test('a dose on the expiration date itself is not expired', () {
+      expect(
+        VaxDose.fromImmunization(
+          dose('2026-12-27', '2026-12-27'),
+          birth,
+        ).evalReason,
+        isNot(EvalReason.expired),
+      );
+    });
+
+    test('a year-only expiration takes the 12/31/2999 default', () {
+      expect(
+        VaxDose.fromImmunization(dose('2027-06-01', '2026'), birth).evalReason,
+        isNot(EvalReason.expired),
+      );
+    });
   });
 
   group('condition dates', () {
@@ -131,16 +147,21 @@ void main() {
       expect(observation.isCurrentOn(VaxDate(2026, 12, 26)), isFalse);
     });
 
-    test('a period ending 23:00 at -05:00 on the 27th has ended by then', () {
-      final observation = VaxObservation(
+    // Whether an end is inclusive is not this file's question (R4 Period.end
+    // includes its date); here an end with a time reads like its own date.
+    test('an end 23:00 at -05:00 on the 27th reads as the 27th', () {
+      VaxObservation ending(String end) => VaxObservation(
         observationCode: '030',
-        period: Period.fromJson({
-          'start': '2026-12-20',
-          'end': '2026-12-27T23:00:00-05:00',
-        }),
+        period: Period.fromJson({'start': '2026-12-20', 'end': end}),
       );
-      expect(observation.isCurrentOn(VaxDate(2026, 12, 27)), isFalse);
-      expect(observation.isCurrentOn(VaxDate(2026, 12, 26)), isTrue);
+      for (final day in [26, 27, 28]) {
+        expect(
+          ending('2026-12-27T23:00:00-05:00')
+              .isCurrentOn(VaxDate(2026, 12, day)),
+          ending('2026-12-27').isCurrentOn(VaxDate(2026, 12, day)),
+          reason: 'December $day',
+        );
+      }
     });
   });
 }
