@@ -876,13 +876,8 @@ class VaxSeries {
     if (obsIndex == null || obsIndex == -1) return null;
     final obs = observations.observation![obsIndex];
     // Use period.start (the date the observation occurred), fallback to end
-    if (obs.period?.start != null && obs.period!.start!.valueDateTime != null) {
-      return VaxDate.fromDateTime(obs.period!.start!.valueDateTime!);
-    }
-    if (obs.period?.end != null && obs.period!.end!.valueDateTime != null) {
-      return VaxDate.fromDateTime(obs.period!.end!.valueDateTime!);
-    }
-    return null;
+    return VaxDate.tryFhir(obs.period?.start) ??
+        VaxDate.tryFhir(obs.period?.end);
   }
 
   /// Compute candidateEarliestDate for the current targetDose.
@@ -1073,16 +1068,10 @@ class VaxSeries {
           (observations.observation?.toList() ?? <VaxObservation>[])
             ..retainWhere(
               (element) =>
-                  VaxDate.fromNullableDateTime(
-                        element.period?.start?.valueDateTime,
-                        false,
-                      ) <=
+                  (VaxDate.tryFhir(element.period?.start) ?? VaxDate.min()) <=
                       assessmentDate! &&
                   assessmentDate <
-                      VaxDate.fromNullableDateTime(
-                        element.period?.end?.valueDateTime,
-                        true,
-                      ),
+                      (VaxDate.tryFhir(element.period?.end) ?? VaxDate.max()),
             );
 
       /// Get the list of the ints associated with the observations

@@ -205,11 +205,11 @@ Period illnessPeriod(Condition condition, VaxDate birthdate) {
 /// or the expiration date version 2 sends as 30944-3) keeps its own end; a
 /// record with no start keeps [period].
 Period _onItsDate(Period period) {
-  final start = period.start?.valueDateTime;
+  final start = VaxDate.tryFhir(period.start);
   if (start == null || period.end != null) return period;
   return Period(
     start: period.start,
-    end: VaxDate.fromDateTime(start).change('1 day').toFhirDateTime(),
+    end: start.change('1 day').toFhirDateTime(),
   );
 }
 

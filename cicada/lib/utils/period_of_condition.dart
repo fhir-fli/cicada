@@ -18,7 +18,7 @@ Period periodOfCondition(Condition condition, VaxDate birthdate) {
 
   /// If there's a valid onsetDateTime it's easy
   if (condition.onsetDateTime?.valueDateTime != null) {
-    startDate = VaxDate.fromDateTime(condition.onsetDateTime!.valueDateTime!);
+    startDate = VaxDate.tryFhir(condition.onsetDateTime);
   }
   /// If it's an age, we have to look through the age Object
   else if (condition.onsetAge != null) {
@@ -34,16 +34,14 @@ Period periodOfCondition(Condition condition, VaxDate birthdate) {
       condition.onsetString!.valueString,
     );
     if (fhirDateTime?.valueDateTime != null) {
-      startDate = VaxDate.fromDateTime(fhirDateTime!.valueDateTime!);
+      startDate = VaxDate.tryFhir(fhirDateTime);
     }
   }
 
   if (activeIndex == null || activeIndex == -1) {
     /// If there's a valid abatementDateTime it's easy
     if (condition.abatementDateTime?.valueDateTime != null) {
-      endDate = VaxDate.fromDateTime(
-        condition.abatementDateTime!.valueDateTime!,
-      );
+      endDate = VaxDate.tryFhir(condition.abatementDateTime);
     }
     /// If it's an age, we have to look through the age Object
     else if (condition.abatementAge != null) {
@@ -55,12 +53,9 @@ Period periodOfCondition(Condition condition, VaxDate birthdate) {
         endDate = dateFromQuantity(birthdate, condition.abatementRange!.high!);
       }
     } else if (condition.abatementString?.valueString != null) {
-      if (FhirDateTime.tryParse(condition.abatementString!.valueString) !=
-          null) {
-        endDate = VaxDate.fromDateTime(
-          FhirDateTime.tryParse(condition.abatementString)!.valueDateTime!,
-        );
-      }
+      endDate = VaxDate.tryFhir(
+        FhirDateTime.tryParse(condition.abatementString!.valueString),
+      );
     }
   }
 

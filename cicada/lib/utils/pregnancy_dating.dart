@@ -482,22 +482,16 @@ PregnancyDating? pregnancyDating({
   );
 }
 
-VaxDate? _date(FhirDateTime? d) {
-  final v = d?.valueDateTime;
-  return v == null ? null : VaxDate.fromDateTime(v);
-}
+VaxDate? _date(FhirDateTimeBase? d) => VaxDate.tryFhir(d);
 
 VaxDate? _effective(Observation o) =>
     switch (o.effectiveX) {
       final FhirDateTime d => _date(d),
       final Period p => _date(p.end) ?? _date(p.start),
-      final FhirInstant i =>
-        i.valueDateTime == null ? null : VaxDate.fromDateTime(i.valueDateTime!),
+      final FhirInstant i => _date(i),
       _ => null,
     } ??
-    (o.issued?.valueDateTime == null
-        ? null
-        : VaxDate.fromDateTime(o.issued!.valueDateTime!));
+    _date(o.issued);
 
 /// A gestational age as (days, uncertainty in days): weeks in whole numbers
 /// carry 6 days (1d), days carry none. UCUM wk and d, and the words.

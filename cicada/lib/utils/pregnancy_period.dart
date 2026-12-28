@@ -20,10 +20,7 @@ String? _icd10cmCode(CodeableConcept? concept) {
 /// was recorded (OpenEvidence 2026-12-19: "prefer the onset date over the
 /// recorded date when both exist").
 VaxDate? _anchor(Period base, FhirDateTime? recordedDate) {
-  final start = base.start?.valueDateTime;
-  if (start != null) return VaxDate.fromDateTime(start);
-  final recorded = recordedDate?.valueDateTime;
-  return recorded == null ? null : VaxDate.fromDateTime(recorded);
+  return VaxDate.tryFhir(base.start) ?? VaxDate.tryFhir(recordedDate);
 }
 
 /// One record asserting Pregnant, with the period its own dates give.
@@ -146,8 +143,7 @@ List<Period> pregnancyPeriods(
                     ? week0[i]!.change('4 weeks') <= d
                     : anchors[i]! <= d,
               ),
-            if (records[i].period.end?.valueDateTime != null)
-              VaxDate.fromDateTime(records[i].period.end!.valueDateTime!),
+            ?VaxDate.tryFhir(records[i].period.end),
           ]).toFhirDateTime(),
         ),
   ];
@@ -228,8 +224,9 @@ List<VaxDate> pregnancyEndDates(
   }
   for (final r in others) {
     if (!endsPregnancy(r.code)) continue;
-    final date = r.period?.end?.valueDateTime ?? r.period?.start?.valueDateTime;
-    if (date != null) dates.add(VaxDate.fromDateTime(date));
+    final date =
+        VaxDate.tryFhir(r.period?.end) ?? VaxDate.tryFhir(r.period?.start);
+    if (date != null) dates.add(date);
   }
   return dates;
 }
