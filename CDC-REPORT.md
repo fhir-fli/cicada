@@ -17,6 +17,8 @@ the 4.64 release, so none is new to 4.65.
 
 ## 1. Orthopox observation 235 is defined but named by no series
 
+**CDC's reply (pasted 2026-12-28; verbatim in cicada_generator/lib/crosswalk/cdc_answers/cdsi-findings-1-9-reply.md): this finding was wrong.** 235 and 240 were removed on purpose because the recommendation changed; the cases will be updated or removed. Checked: in 4.66 the less virulent series names 236-239, not 240 as written below, and ACIP 2023 (MMWR 2025;74(22), PMID 40531798) puts health care personnel caring for mpox patients on a case-by-case basis after a site-specific biosafety risk assessment. The text below is kept as sent.
+
 **Cases:** `2022-UC-0030`, `2022-UC-0031`
 
 **The data already carries the recommendation in prose and fails to wire it to a
@@ -45,6 +47,8 @@ series.
 
 ## 2. The meningococcal 2–23 month series has no maximum age to start
 
+**CDC's reply (pasted 2026-12-28):** a known issue; a maximum age to start would change nothing, since the logic specification does not apply it to risk series; to be addressed in a future release (cicada_generator/lib/crosswalk/cdc_answers/cdsi-findings-1-9-reply.md).
+
 **Case:** `2016-UC-0198` — currently failing, and correctly so
 
 "Meningococcal ACWY risk 2-23 month" carries **no maximum age to start**, and
@@ -70,6 +74,8 @@ then any conformant engine will hand this adult an infant's schedule.
 
 ## 3. The pneumococcal 2–5 year risk series serves two different children on one dose
 
+**CDC's reply (pasted 2026-12-28):** under investigation; the 2-year mark has many edge cases (cicada_generator/lib/crosswalk/cdc_answers/cdsi-findings-1-9-reply.md).
+
 **Case:** `2016-UC-0153`
 
 Dose 1 of "Pneumococcal risk 2-5 years Chronic Medical Conditions PCV-PCV-PPSV"
@@ -94,6 +100,8 @@ floor; the fresh-start child still needs it.
 
 ## 4. `2018-0022` expects an evaluation reason the data cannot produce
 
+**CDC's reply (pasted 2026-12-28):** will be corrected; logic specification 5.0 will make a product given outside its allowable age an inadvertent administration (cicada_generator/lib/crosswalk/cdc_answers/cdsi-findings-1-9-reply.md).
+
 **Case:** `2018-0022` — *defective test row, not a data defect. Lower severity.*
 
 The row expects a HepB dose to evaluate as **"Inadvertent Vaccine"**.
@@ -117,6 +125,8 @@ self-consistent and needs no inadvertent-vaccine definition added.
 ---
 
 ## 5. The underlying-conditions test cases predate the supporting data
+
+**CDC's reply (pasted 2026-12-28):** CDC is updating the underlying-conditions cases, release date not set, and will compare this analysis with that work (cicada_generator/lib/crosswalk/cdc_answers/cdsi-findings-1-9-reply.md).
 
 **Cases:** `2016-UC-0032`, `2016-UC-0057`, `2016-UC-0079`, `2016-UC-0087`,
 `2016-UC-0088`, `2016-UC-0110`, `2016-UC-0130`, `2016-UC-0173`, `2016-UC-0178`,
@@ -167,6 +177,8 @@ this problem: cicada matches 1,087 of 1,088 of those.
 
 ## 6. `2023-UC-0047` sends an observation no RSV series can apply to that child
 
+**CDC's reply (pasted 2026-12-28):** agreed; already fixed in CDC's internal version (cicada_generator/lib/crosswalk/cdc_answers/cdsi-findings-1-9-reply.md).
+
 **Case:** `2023-UC-0047` — chronic lung disease, age 9 months 21 days at
 assessment. Independent of the season problem above.
 
@@ -195,6 +207,8 @@ is meant to qualify.
 ---
 
 ## 7. Tdap in pregnancy is gated on recorded sex as well as on pregnancy
+
+**CDC's reply (pasted 2026-12-28):** agreed; the gender settings can be removed, 007 is sufficient (cicada_generator/lib/crosswalk/cdc_answers/cdsi-findings-1-9-reply.md).
 
 **Series:** `Pertussis risk 1-dose series`, in
 `AntigenSupportingData- Pertussis-508.xml`.
@@ -239,6 +253,8 @@ doses, ages and intervals, where the gate routes rather than excludes.
 
 ## 8. A SNOMED code in the schedule supporting data has an extra leading digit
 
+**CDC's reply (pasted 2026-12-28):** acknowledged (cicada_generator/lib/crosswalk/cdc_answers/cdsi-findings-1-9-reply.md).
+
 **Observation:** 095, "Severe allergic reaction after previous dose of
 Meningococcal", in `ScheduleSupportingData.xml`.
 
@@ -265,6 +281,8 @@ Found by expanding SNOMED with a text filter on "meningococcal", which returns
 ---
 
 ## 9. Nineteen SNOMED coded values in the schedule supporting data are inactive concepts
+
+**CDC's reply (pasted 2026-12-28):** CDC will update the inactive codes (cicada_generator/lib/crosswalk/cdc_answers/cdsi-findings-1-9-reply.md).
 
 **Where:** the SNOMED `codedValue`s of the CDSi observations in the schedule
 supporting data. Of the 277 SNOMED coded values CDC publishes in 4.66-508, 21 (19 distinct

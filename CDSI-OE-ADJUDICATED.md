@@ -23,7 +23,7 @@ case is a real defect in cicada.**
 |---|---|---|
 | 1. `2016-UC-0130` Tdap year | **cicada** | no ACIP basis for a Tdap dated before conception; CDC cell defective |
 | 1./2. past-due minus-1-day | **cicada** (convention) | ACIP defines no overdue date; it is CDSi's FORECASTDT-3, and CDC applies it elsewhere |
-| 3. orthopox HCP (obs 235) | **recommendation stands → CDSi data defect** | ACIP 2022 still lists HCP caring for orthopox patients (SCDM); report to CDC |
+| 3. orthopox HCP (obs 235) | **superseded 2026-12-28: CDC data right, CDC row stale** | CDC removed 235 and 240 on purpose; ACIP 2023 (MMWR 2025;74(22), PMID 40531798) puts health care personnel caring for mpox patients on a case-by-case basis after a site biosafety risk assessment; cicada_generator/lib/crosswalk/cdc_answers/cdsi-findings-1-9-reply.md |
 | 4. RSV chronic lung disease | **cicada / current data** | the criterion is CLD **of prematurity requiring medical support**, not generic CLD |
 | 5. cholera minimum age | **cicada** | ACIP extended CVD 103-HgR to ages 2–17 in Feb 2022; the 18-year row predates it |
 | 6. `2016-UC-0198` meningococcal | 🔴 **CDC row — cicada was clinically wrong** | a 39-year-old microbiologist gets **1 MenACWY dose**, boosted every 5 years; not an infant schedule — **fixed in `228b8935`** |
@@ -42,7 +42,10 @@ engine defects:
    more virulent orthopoxviruses) is defined in the schedule supporting data
    and named by no series in 4.65-508, though ACIP still recommends JYNNEOS
    pre-exposure vaccination for that group on a shared-clinical-decision-making
-   basis.
+   basis. **Superseded 2026-12-28:** CDC replied that 235 and 240 were removed on purpose
+   ("a change in the recommendation language"); ACIP 2023 (MMWR 2025;74(22)) puts health care
+   personnel caring for mpox patients on a case-by-case basis after a site-specific biosafety
+   risk assessment. Not a defect (cicada_generator/lib/crosswalk/cdc_answers/cdsi-findings-1-9-reply.md).
 2. The **"Meningococcal ACWY risk 2-23 month" series carries no maximum age to
    start**, and none of its doses carry a maximum age, so a 39-year-old is
    scorable in it — and it outranks the adult 1-dose series on series priority.
@@ -292,7 +295,7 @@ asks for a reason CDC's own data does not define.
    reviewer reading the record, and they differ in what should be done next.
 2. If "inadvertent" is right, then 4.65-508's HepB supporting data is missing an
    inadvertent-vaccine definition that CDC's own test row depends on, and this
-   is a fourth data defect to report alongside orthopox observation 235.
+   is a fourth data defect to report alongside orthopox observation 235 (since withdrawn: CDC removed 235 on purpose, reply 2026-12-28).
 
 🔑 **Report this as a defective test EXPECTATION, not as missing data.** The HepB
 supporting data is self-consistent: it defines no inadvertent vaccines, and no
@@ -301,6 +304,7 @@ clinically correct reason anyway, there is **no reason to populate an
 inadvertent-vaccine definition** to satisfy the row — the row's reason is simply
 wrong. That makes it a **lesser-severity** finding than the orthopox
 observation-235 gap, where the data really is missing something ACIP recommends.
+(Withdrawn 2026-12-28: CDC removed 235 on purpose; see the summary row for §3.)
 
 **Do not conform.** cicada is right on status, forecast number, all three dates and the reason.
 
