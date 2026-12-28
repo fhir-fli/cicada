@@ -102,6 +102,24 @@ class PatientForAssessment extends _$PatientForAssessment {
               // dose (test/invalid_status_test.dart).
               if (immunization.status.toString() != 'completed') break;
               immunizations.add(immunization);
+              // An immune globulin given (CVX 13, 30, 34, 36, 154) is CDSi
+              // observation 125-129, "IG administration", which blocks live
+              // vaccines for CDC's waiting period ([waitingPeriods]). The
+              // ConceptMap maps those CVX codes, but until 2026-12-28 an
+              // Immunization never reached it: tetanus immune globulin on
+              // 2026-01-10 left MMR unblocked on 2026-02-01 (measured). Read
+              // as a medication record, so a CVX asserts no allergy
+              // observation (OpenEvidence 2026-12-13: "A CVX alone never
+              // meets an 'after previous dose of' condition").
+              otherResourceCodes.add((
+                code: immunization.vaccineCode,
+                reference: immunization.id == null
+                    ? null
+                    : 'Immunization/${immunization.id}',
+                period: _periodOf(immunization.occurrenceX),
+                medication: true,
+                results: const <(String, String)>{},
+              ));
               // Doses are built after the loop, not here. A dose needs the
               // birth date, and the Patient parameter is not guaranteed to
               // arrive before the Immunization ones; building inline dated

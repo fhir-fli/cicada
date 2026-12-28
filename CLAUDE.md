@@ -664,7 +664,9 @@ test cases send CDSi observation codes directly and never reach this path**;
   transplants 004, 157, 268, 269 ignore an end; CALCDTINT-9 takes the latest start, and a 171 with
   only an end is the latest possible transplant date (note transplant-date-needed); ART (120) with
   no start, ended or not begun drops the ART series (note art-start-date-needed). Waiting periods
-  after therapy, immune globulin and blood products are not built yet.
+  after immune globulin, blood products, antivirals, antimicrobials and chemotherapy come from
+  CDC's own contraindication text (`waitingPeriods`; an Immunization with an IG CVX asserts 125-129);
+  immunosuppressive and radiation therapy have none yet (OE-THERAPY-WAIT-QUESTION.txt).
 
 ### ImmDS Server
 

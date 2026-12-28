@@ -10,8 +10,8 @@ import 'package:fhir_r4/fhir_r4.dart';
 /// end date; a one-time event (transplant) is timed from the event, so an end
 /// date does "Nothing"; a permanent history (anaphylaxis to a vaccine
 /// component, intussusception or SCID for rotavirus) "Does not clear; flag
-/// for clinician review". States with a waiting period after they end are
-/// not built yet.
+/// for clinician review"; a state with a waiting period "Starts the waiting
+/// period; does not clear the condition" ([waitingPeriods]).
 
 /// Observations that last: an end date never clears them. Every allergy
 /// observation, plus family history of altered immunocompetence (012), SCID
@@ -49,15 +49,96 @@ const String artBeginObservation = '120';
 bool observationIgnoresEnd(String? code) =>
     lastingObservations.contains(code) || transplantObservations.contains(code);
 
-/// [observations] with the end dropped from every one that ignores it
-/// ([observationIgnoresEnd]).
-List<VaxObservation> withEndRules(List<VaxObservation> observations) => [
-  for (final o in observations)
-    if (observationIgnoresEnd(o.observationCode) && o.period?.end != null)
-      o.copyWith(period: Period(start: o.period!.start))
-    else
-      o,
-];
+/// How long an observation keeps its contraindication around the record's
+/// dates, in [VaxDate.change] terms: [before] a therapy starts, [afterEvent]
+/// from the event (or, for a period, its end), [afterEnd] after a therapy's
+/// end only.
+typedef WaitingPeriod = ({
+  String? before,
+  String? afterEvent,
+  String? afterEnd,
+});
+
+/// CDC's own waiting periods, read from each observation's contraindication
+/// text in the active schedule supporting data (4.66: 17 immune globulin and
+/// blood products "in the previous N months"; 033 influenza antivirals and
+/// 035 antimicrobials "within the previous 48/72 hours"; 168 chemotherapy
+/// "including 14 days before the start of therapy and 3 months after the
+/// completion of therapy"). Hours are rounded up to whole days.
+Map<String, WaitingPeriod> get waitingPeriods {
+  final out = <String, WaitingPeriod>{};
+  final event = RegExp(
+    r'in the previous (\d+) (month|hour)s?',
+    caseSensitive: false,
+  );
+  final afterEnd = RegExp(
+    r'(\d+) (month|day)s? after the completion',
+    caseSensitive: false,
+  );
+  final before = RegExp(
+    r'(\d+) (day|week)s? before the start',
+    caseSensitive: false,
+  );
+  String span(RegExpMatch m) {
+    final n = int.parse(m.group(1)!);
+    final unit = m.group(2)!.toLowerCase();
+    return unit == 'hour' ? '${(n + 23) ~/ 24} days' : '$n ${unit}s';
+  }
+
+  for (final o
+      in activeScheduleData.observations?.observation ??
+          const <VaxObservation>[]) {
+    final code = o.observationCode;
+    final text = o.contraindicationText;
+    if (code == null || text == null) continue;
+    final e = event.firstMatch(text);
+    final a = afterEnd.firstMatch(text);
+    final b = before.firstMatch(text);
+    if (e == null && a == null && b == null) continue;
+    out[code] = (
+      before: b == null ? null : span(b),
+      afterEvent: e == null ? null : span(e),
+      afterEnd: a == null ? null : span(a),
+    );
+  }
+  return out;
+}
+
+/// [observations] with the end rules applied (OpenEvidence 2026-12-27): the
+/// end dropped from every one that ignores it ([observationIgnoresEnd]), and
+/// CDC's waiting periods ([waitingPeriods]) added. An event blocks from its
+/// date through the day before the period has passed (a dose on the day the
+/// interval ends is not early, as for CDSi's minimum intervals); a therapy
+/// with no end is ongoing.
+List<VaxObservation> withEndRules(List<VaxObservation> observations) {
+  final waits = waitingPeriods;
+  return [
+    for (final o in observations)
+      if (observationIgnoresEnd(o.observationCode) && o.period?.end != null)
+        o.copyWith(period: Period(start: o.period!.start))
+      else if (waits[o.observationCode] case final w?)
+        o.copyWith(period: _waited(o.period, w))
+      else
+        o,
+  ];
+}
+
+/// [period] widened by [wait].
+Period? _waited(Period? period, WaitingPeriod wait) {
+  final start = VaxDate.tryFhir(period?.start);
+  final end = VaxDate.tryFhirEnd(period?.end);
+  final from = wait.before != null && start != null
+      ? start.change('-${wait.before}')
+      : start;
+  var to = end;
+  if (wait.afterEvent != null && (end ?? start) != null) {
+    to = (end ?? start)!.change(wait.afterEvent!).change('-1 day');
+  } else if (wait.afterEnd != null && end != null) {
+    to = end.change(wait.afterEnd!).change('-1 day');
+  }
+  if (from == null && to == null) return period;
+  return Period(start: from?.toFhirDateTime(), end: to?.toFhirDateTime());
+}
 
 /// A note for each lasting observation that counts on [assessedOn] only
 /// because its end date is ignored: OpenEvidence 2026-12-27, "flag for
