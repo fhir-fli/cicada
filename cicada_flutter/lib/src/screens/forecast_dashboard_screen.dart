@@ -44,6 +44,9 @@ class ForecastDashboardScreen extends ConsumerWidget {
 
     // Counts for the summary strip.
     final actionableCount = categorized.where((e) => e.$2.isActionable).length;
+    final onHoldCount = categorized
+        .where((e) => e.$2 == ForecastCategory.onHold)
+        .length;
     final upcomingCount = categorized
         .where((e) => e.$2 == ForecastCategory.upcoming)
         .length;
@@ -57,6 +60,11 @@ class ForecastDashboardScreen extends ConsumerWidget {
 
     // Group for section headers.
     final actionable = categorized.where((e) => e.$2.isActionable).toList();
+    // OpenEvidence 2026-12-28: an on-hold dose "should appear as an urgent
+    // task"; it is not due, so it has its own section.
+    final onHold = categorized
+        .where((e) => e.$2 == ForecastCategory.onHold)
+        .toList();
     final upcoming = categorized
         .where((e) => e.$2 == ForecastCategory.upcoming)
         .toList();
@@ -101,6 +109,7 @@ class ForecastDashboardScreen extends ConsumerWidget {
             _summaryStrip(
               context,
               actionableCount,
+              onHoldCount,
               upcomingCount,
               completeCount,
             ),
@@ -119,6 +128,17 @@ class ForecastDashboardScreen extends ConsumerWidget {
                 theme.colorScheme.error,
               ),
               ...actionable.map((e) => _buildCard(e, assessmentDate)),
+              const SizedBox(height: 16),
+            ],
+
+            if (onHold.isNotEmpty) ...[
+              _sectionHeader(
+                context,
+                'On hold: check first',
+                Icons.pause_circle_outline,
+                theme.colorScheme.error,
+              ),
+              ...onHold.map((e) => _buildCard(e, assessmentDate)),
               const SizedBox(height: 16),
             ],
 
@@ -288,6 +308,7 @@ class ForecastDashboardScreen extends ConsumerWidget {
   Widget _summaryStrip(
     BuildContext context,
     int actionableCount,
+    int onHoldCount,
     int upcomingCount,
     int completeCount,
   ) {
@@ -300,6 +321,12 @@ class ForecastDashboardScreen extends ConsumerWidget {
           _summaryChip(
             context,
             '$actionableCount due now',
+            theme.colorScheme.error,
+          ),
+        if (onHoldCount > 0)
+          _summaryChip(
+            context,
+            '$onHoldCount on hold',
             theme.colorScheme.error,
           ),
         _summaryChip(

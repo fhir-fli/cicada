@@ -36,12 +36,12 @@
       border-left: 4px solid var(--other); border-radius: 6px;
       padding: 8px 12px; margin: 0 0 6px;
     }
-    .card.overdue, .card.dueNow { border-left-color: var(--due); }
+    .card.overdue, .card.dueNow, .card.onHold { border-left-color: var(--due); }
     .card.dueSoon { border-left-color: var(--soon); }
     .card.complete, .card.immune { border-left-color: var(--done); }
     .card-head { display: flex; justify-content: space-between; gap: 8px; }
     .badge { font-size: 12px; font-weight: 600; color: var(--other); }
-    .badge.overdue, .badge.dueNow { color: var(--due); }
+    .badge.overdue, .badge.dueNow, .badge.onHold { color: var(--due); }
     .badge.dueSoon { color: var(--soon); }
     .badge.complete, .badge.immune { color: var(--done); }
     .subtitle, .note { margin: 2px 0 0; font-size: 13px; }

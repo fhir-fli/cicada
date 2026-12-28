@@ -49,8 +49,9 @@ enum ForecastCategory {
   };
 
   /// Whether this category represents a vaccine the patient should act on.
-  bool get isActionable =>
-      this == overdue || this == dueNow || this == dueSoon || this == onHold;
+  /// [onHold] is not: its vaccine is not to be given yet; it has its own
+  /// section.
+  bool get isActionable => this == overdue || this == dueNow || this == dueSoon;
 }
 
 /// Categorize a [VaccineGroupForecast] relative to the [assessmentDate].

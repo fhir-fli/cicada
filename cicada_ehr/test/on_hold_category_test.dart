@@ -44,6 +44,6 @@ void main() {
     final mmr = r.vaccineGroupForecasts['MMR']!.single;
     final category = categorize(mmr, VaxDate(2026, 3, 1));
     expect(category, ForecastCategory.onHold);
-    expect(category.isActionable, isTrue);
+    expect(category.isActionable, isFalse);
   });
 }
