@@ -59,9 +59,13 @@ Period periodOfCondition(Condition condition, VaxDate birthdate) {
     }
   }
 
+  // The abatement is the date the condition resolved, so the period's last
+  // day is the day before: R4 Period.end, read 2026-12-27 in
+  // hl7.fhir.r4.core#4.0.1 StructureDefinition-Period.json, verbatim: "The
+  // high value includes any matching date/time."
   return Period(
     start: startDate?.toFhirDateTime(),
-    end: endDate?.toFhirDateTime(),
+    end: endDate?.change('-1 day').toFhirDateTime(),
   );
 }
 

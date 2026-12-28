@@ -135,14 +135,19 @@ List<Period> pregnancyPeriods(
       else
         Period(
           start: records[i].period.start,
+          // A ceiling and an end code are the first day not pregnant; the
+          // record's own end is its last day pregnant (R4 Period.end, read
+          // 2026-12-27 in hl7.fhir.r4.core#4.0.1
+          // StructureDefinition-Period.json, verbatim: "The high value
+          // includes any matching date/time.").
           end: _earliest([
-            ceilings[i]!,
+            ceilings[i]!.change('-1 day'),
             if (!short[i])
-              ...endDates.where(
-                (d) => dated[i]
+              for (final d in endDates)
+                if (dated[i]
                     ? week0[i]!.change('4 weeks') <= d
-                    : anchors[i]! <= d,
-              ),
+                    : anchors[i]! <= d)
+                  d.change('-1 day'),
             ?VaxDate.tryFhir(records[i].period.end),
           ]).toFhirDateTime(),
         ),

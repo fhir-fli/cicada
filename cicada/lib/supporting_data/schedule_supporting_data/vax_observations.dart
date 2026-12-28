@@ -123,12 +123,14 @@ class VaxObservation {
   final Period? period;
 
   /// Whether this observation holds on [date]: its period starts on or before
-  /// it and ends after it, a missing start or end open. The test the
-  /// vaccine-level contraindication check applies (Table 7-5 at the
-  /// assessment date).
+  /// it and ends on or after it, a missing start or end open. The end is the
+  /// last day it holds: R4 Period.end, read 2026-12-27 in
+  /// hl7.fhir.r4.core#4.0.1 StructureDefinition-Period.json, verbatim: "The
+  /// high value includes any matching date/time." The test the vaccine-level
+  /// contraindication check applies (Table 7-5 at the assessment date).
   bool isCurrentOn(VaxDate date) =>
       (VaxDate.tryFhir(period?.start) ?? VaxDate.min()) <= date &&
-      date < (VaxDate.tryFhir(period?.end) ?? VaxDate.max());
+      date <= (VaxDate.tryFhir(period?.end) ?? VaxDate.max());
 
   VaxObservation copyWith({
     String? observationCode,

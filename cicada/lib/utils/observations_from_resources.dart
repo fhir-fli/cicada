@@ -198,7 +198,8 @@ Period illnessPeriod(Condition condition, VaxDate birthdate) {
   return Period(start: recorded, end: period.end);
 }
 
-/// [period] ended on the day it starts: the whole of its start date, as a
+/// [period] ended on the day it starts: the whole of its start date (R4
+/// Period.end includes its date, so the end is the start date), as a
 /// plain FHIR date (VaxDate.toFhirDateTime: a local midnight read back in
 /// UTC lands a day early east of UTC, measured 2026-12-27 under
 /// TZ=Africa/Kampala). A period that already ends (a Condition's abatement,
@@ -207,10 +208,7 @@ Period illnessPeriod(Condition condition, VaxDate birthdate) {
 Period _onItsDate(Period period) {
   final start = VaxDate.tryFhir(period.start);
   if (start == null || period.end != null) return period;
-  return Period(
-    start: period.start,
-    end: start.change('1 day').toFhirDateTime(),
-  );
+  return Period(start: period.start, end: start.toFhirDateTime());
 }
 
 /// The verdicts of each of [conditions], in order

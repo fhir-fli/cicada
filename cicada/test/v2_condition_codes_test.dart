@@ -262,7 +262,10 @@ void main() {
       final v = verdicts.single;
       expect(v.observation.observationCode, '030');
       expect(v.assertion, AllergyAssertion.met);
-      expect(v.observation.period?.end?.valueString, startsWith('2026-12-21'));
+      // R4 Period.end includes its date: the period is that day alone.
+      expect(v.observation.period?.end?.valueString, startsWith('2026-12-20'));
+      expect(v.observation.isCurrentOn(VaxDate(2026, 12, 20)), isTrue);
+      expect(v.observation.isCurrentOn(VaxDate(2026, 12, 21)), isFalse);
     });
   });
 

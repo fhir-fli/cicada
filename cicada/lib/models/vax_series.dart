@@ -1070,7 +1070,8 @@ class VaxSeries {
               (element) =>
                   (VaxDate.tryFhir(element.period?.start) ?? VaxDate.min()) <=
                       assessmentDate! &&
-                  assessmentDate <
+                  // R4 Period.end includes its date (isCurrentOn).
+                  assessmentDate <=
                       (VaxDate.tryFhir(element.period?.end) ?? VaxDate.max()),
             );
 

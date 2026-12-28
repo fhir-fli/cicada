@@ -534,7 +534,7 @@ class PatientForAssessment extends _$PatientForAssessment {
             countsOnItsDateOnly(condition.code) &&
             periodOfCondition(condition, bd).end == null &&
             end != null &&
-            end <= assessedDay;
+            end < assessedDay;
         apply(
           lapsed
               ? (
@@ -1285,9 +1285,8 @@ List<ClinicalNote> _recordCodeNotes(
               !(conditionStatedOver(condition) && end == null) &&
               (undated ||
                   (start == null
-                      ? assessedOn < end!
-                      : start <= assessedOn &&
-                            assessedOn < (end ?? start.change('1 day'))));
+                      ? assessedOn <= end!
+                      : start <= assessedOn && assessedOn <= (end ?? start)));
           if (!current) continue;
           out.add((
             code: kind,

@@ -19,7 +19,12 @@ PregnancyRecord _rec(String code, {String? onset, String? recorded}) => (
   recordedDate: recorded == null ? null : FhirDateTime.fromString(recorded),
 );
 
-String? _end(Period p) => p.end?.valueString;
+/// The first day the record no longer counts as pregnant. Period.end is the
+/// last day it does (R4 Period.end includes its date), so this is the day
+/// after it; the expected dates below are first days not pregnant.
+String? _end(Period p) => p.end == null
+    ? null
+    : VaxDate.fromFhir(p.end!).change('1 day').toFhirDateTime().valueString;
 
 Map<String, dynamic> _condition(
   String id,
