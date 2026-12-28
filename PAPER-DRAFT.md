@@ -60,8 +60,8 @@ condition, were turned down by one reviewer.
 
 **Results.** The engine agreed with CDC on 1,087 of 1,088 healthy cases and
 312 of 337 condition cases. [TO DO: the split of the 26 disagreements by
-ruling.] The work found nine problems in CDC's supporting data and test
-cases. The chart-code review covered 3,600 SNOMED CT code–condition pairs (1,281 accepted)
+ruling.] The work reported nine problems in CDC's supporting data and test
+cases to CDC; CDC accepted or is examining eight, and one was our error. The chart-code review covered 3,600 SNOMED CT code–condition pairs (1,281 accepted)
 and 25,185 ICD-10-CM code–condition pairs (9,783 accepted). NIST's
 Forecasting for Immunization Test Suite (FITS) graded 1,150 test cases with 0
 errors; it did not grade dose evaluations (a known problem in its FHIR
@@ -172,9 +172,11 @@ evaluation and forecast field, or which fields.]
 **Disagreements.** Each disagreeing case was printed with every populated
 column of CDC's row and the engine's answer [src: CDSI-DISPUTED-CASES.md] and
 put to an evidence review (OpenEvidence) against current ACIP
-recommendations. 21 of the 26 rulings cite that review; 2016-UC-0060 rests
-on our own classification, and four RSV cases (2023-UC-0047, -0048, -0050,
--0051) on the season mismatch in CDC-REPORT.md finding 5. Where the review
+recommendations. 19 of the 26 rulings cite that review; 2016-UC-0060 rests
+on our own classification, four RSV cases (2023-UC-0047, -0048, -0050,
+-0051) on the season mismatch in CDC-REPORT.md finding 5, and two
+orthopoxvirus cases (2022-UC-0030, -0031) on CDC's reply that the case is out
+of date. Where the review
 ruled against the engine, the engine was changed, except in two cases:
 2016-UC-0153, where the engine stays with the CDSi specification, and
 2016-UC-0198, where the change had no specification rule and was removed. In
@@ -248,18 +250,20 @@ row; CDC data defect; ruled against cicada and engine changed; no
 specification rule. Source: CDSI-OE-ADJUDICATED.md, CDSI-DISPUTED-CASES.md.]
 
 **Problems reported to CDC** (sent 2026-12-20; CDC replied by 2026-12-28).
-Nine reported. CDC agreed with or will act on seven: a meningococcal infant
+Nine reported. CDC agreed with or will act on six: a meningococcal infant
 series with no maximum start age (a known issue, for a future release), a test
-case expecting an evaluation reason the data cannot produce, the
-underlying-conditions test cases (version 4.6) predating the supporting data
-(4.66) (CDC is updating them), a case sending an observation no RSV series
+case expecting an evaluation reason the data cannot produce, a case sending an observation no RSV series
 can use for that child (already fixed internally), Tdap in pregnancy also
 gated on recorded sex, a SNOMED CT code with an extra leading digit, and
-nineteen inactive SNOMED CT concepts. One is under investigation (a
-pneumococcal age floor that also stops a continuing series). One was our
-error: an orthopoxvirus observation for health care personnel that no series
-uses was removed on purpose, because ACIP no longer routinely recommends that
-group (MMWR 2025;74(22)). [src: CDC-REPORT.md findings 1-9;
+nineteen inactive SNOMED CT concepts. For one, the underlying-conditions test
+cases (version 4.6) predating the supporting data (4.66), CDC is updating the
+cases and will compare our analysis with that work. One is under
+investigation (a pneumococcal age floor that also stops a continuing series).
+One was our error: an orthopoxvirus observation for health care personnel
+caring for infected patients, used by no series, was removed on purpose ("a
+change in the recommendation language"); ACIP 2023 moved that group from
+shared decision-making to case by case after a site-specific biosafety risk
+assessment (MMWR 2025;74(22)). [src: CDC-REPORT.md findings 1-9;
 cicada_generator/lib/crosswalk/cdc_answers/cdsi-findings-1-9-reply.md]
 [TO DO: findings 10-14, sent when?]
 

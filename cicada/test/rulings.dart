@@ -213,8 +213,8 @@ const rulings = <String, Ruling>{
         'CDC reply to CDC-REPORT.md §1 '
         '(cdc_answers/cdsi-findings-1-9-reply.md): observations 235 and 240 '
         'were removed on purpose, the data is right and the case will be '
-        'updated or removed; ACIP 2023 (MMWR 2025;74(22)) does not routinely '
-        'recommend mpox vaccine for HCP',
+        'updated or removed; ACIP 2023 (MMWR 2025;74(22)) made HCP caring '
+        'for mpox patients case by case',
     mismatches: [
       'dose 2022-UC-0030_dose1: not found in any evaluated series (expected Valid, seriesType=risk)',
       '[Orthopoxvirus] no forecast produced',
@@ -225,8 +225,8 @@ const rulings = <String, Ruling>{
         'CDC reply to CDC-REPORT.md §1 '
         '(cdc_answers/cdsi-findings-1-9-reply.md): observations 235 and 240 '
         'were removed on purpose, the data is right and the case will be '
-        'updated or removed; ACIP 2023 (MMWR 2025;74(22)) does not routinely '
-        'recommend mpox vaccine for HCP',
+        'updated or removed; ACIP 2023 (MMWR 2025;74(22)) made HCP caring '
+        'for mpox patients case by case',
     mismatches: [
       'dose 2022-UC-0031_dose1: not found in any evaluated series (expected Valid, seriesType=risk)',
       'dose 2022-UC-0031_dose2: not found in any evaluated series (expected Valid, seriesType=risk)',

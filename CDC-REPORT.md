@@ -17,7 +17,7 @@ the 4.64 release, so none is new to 4.65.
 
 ## 1. Orthopox observation 235 is defined but named by no series
 
-**CDC's reply (pasted 2026-12-28; verbatim in cicada_generator/lib/crosswalk/cdc_answers/cdsi-findings-1-9-reply.md): this finding was wrong.** 235 and 240 were removed on purpose because the recommendation changed; the cases will be updated or removed. Checked: in 4.66 the less virulent series names 236-239, not 240 as written below, and ACIP 2023 (MMWR 2025;74(22), PMID 40531798) does not routinely recommend mpox vaccine for health care personnel. The text below is kept as sent.
+**CDC's reply (pasted 2026-12-28; verbatim in cicada_generator/lib/crosswalk/cdc_answers/cdsi-findings-1-9-reply.md): this finding was wrong.** 235 and 240 were removed on purpose because the recommendation changed; the cases will be updated or removed. Checked: in 4.66 the less virulent series names 236-239, not 240 as written below, and ACIP 2023 (MMWR 2025;74(22), PMID 40531798) puts health care personnel caring for mpox patients on a case-by-case basis after a site-specific biosafety risk assessment. The text below is kept as sent.
 
 **Cases:** `2022-UC-0030`, `2022-UC-0031`
 

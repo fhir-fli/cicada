@@ -14,11 +14,20 @@ a release date, but we will make sure your feedback is incorporated."
    longer apply. These test cases will be updated or removed. Therefore, the supporting data is
    correct in this case."
    Our finding was wrong. Checked 2026-12-28 in cicada/lib/generated_files/orthopoxvirus.dart:
-   the less virulent series names 236-239, not 240, so neither healthcare-personnel observation
-   is used, as CDC says. ACIP 2023 (MMWR 2025;74(22):385-392, PMID 40531798, abstract read
-   2026-12-28), verbatim: "Mpox vaccination is not routinely recommended for health care
-   personnel during mpox outbreaks, including during the ongoing clade IIb outbreak." Our
-   2026-08-19 ruling rested on the 2022 recommendation (MMWR 71(22)). The engine already gives no
+   the less virulent series names 236-239, not 240, so neither "care for patients" observation
+   (235, 240) is used, as CDC says; 239 (health care personnel who administer ACAM2000) still is.
+   ACIP 2022 (MMWR 71(22), PMC9169520, read 2026-12-28) gave JYNNEOS by shared clinical
+   decision-making to health care personnel who care for patients infected with orthopoxviruses.
+   ACIP 2023 (MMWR 2025;74(22):385-392, PMID 40531798, full text PMC12176103 read 2026-12-28),
+   verbatim: "for health care personnel and clinical laboratorians at occupational risk
+   exclusively during an mpox outbreak, the committee concurred that data support JYNNEOS not
+   being routinely recommended. Vaccination of a small number of these persons could be
+   considered on a case-by-case basis if site- and activity-specific biosafety" risk assessments
+   support it; its table puts "Health care personnel who care for patients infected with mpox" on
+   a case-by-case basis. The same report keeps the 2022 recommendations for persons at
+   occupational risk outside outbreaks. CDC's own stated reason is only "a change in the
+   recommendation language"; the link to the 2023 report is ours. Our 2026-08-19 ruling rested on
+   the 2022 recommendation. The engine already gives no
    orthopox forecast for 235; 2022-UC-0030 and 2022-UC-0031 stay ruled, now because CDC will
    update or remove them.
 
