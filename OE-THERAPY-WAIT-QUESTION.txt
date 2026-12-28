@@ -5,7 +5,7 @@ An immunization forecasting engine implementing CDC's Clinical Decision Support 
 - "Immunosuppressive therapy": "Do not vaccinate if the patient is undergoing immunosuppressive therapy. Immunosuppressive medications include those given to prevent solid organ transplant rejection, human immune mediators like interleukins and colony-stimulating factors, immune modulators like levamisol and BCG bladder-tumor therapy, and medicines like tumor necrosis factor alpha inhibitors and anti-B cell antibodies." It applies to MMR, varicella, yellow fever, dengue, live influenza (LAIV) and oral typhoid.
 - "Radiation therapy": "Do not vaccinate if the patient is undergoing radiation therapy." Same vaccines.
 
-For chemotherapy, the same data does give one: "including 14 days before the start of therapy and 3 months after the completion of therapy."
+For chemotherapy, the same data does give one: "including 14 days before the start of therapy and 3 months after the completion of therapy." For radiation therapy, CDC's data gives the same window only in its guidance for Hib vaccine in children aged 12 months to 5 years: "Do not vaccinate if the patient is undergoing radiation therapy, including 14 days before the start of therapy and 3 months after the completion of therapy." Its contraindication text for live vaccines gives none.
 
 The engine knows the therapy's start and end dates from the record. It may also know the medication (for example RxNorm for rituximab, prednisone, tacrolimus), but often only a general code such as "immunosuppressive therapy".
 
@@ -13,7 +13,7 @@ Question 1: after the recorded end date, how long should each contraindication k
 
 Our proposal:
 a) Immunosuppressive therapy: 3 months after it ends. For anti-B-cell antibodies (rituximab, ocrelizumab, ofatumumab, obinutuzumab and similar) when the medication is known, 6 months. For high-dose corticosteroids alone (at least 20 mg/day prednisone or equivalent, or 2 mg/kg/day for a child under 10 kg, for 14 days or more), 1 month. When the medication is unknown, 3 months.
-b) Radiation therapy: 3 months after it ends, as for chemotherapy.
+b) Radiation therapy: from 14 days before it starts to 3 months after it ends, as CDC's Hib guidance and chemotherapy say.
 c) A therapy with no end date counts as ongoing.
 
 Is that right? If not, give the period for each, and say whether any of these should also start before the therapy begins (as chemotherapy's 14 days do).

@@ -84,6 +84,61 @@ bool _mmrBlocked(String assessmentDate, List<Map<String, dynamic>> records) {
   return r.agMap['Measles']?.contraindication ?? false;
 }
 
+Map<String, dynamic> _medication(
+  String type,
+  String id,
+  String code,
+  Map<String, dynamic> effective,
+) => {
+  'name': 'medication',
+  'resource': {
+    'resourceType': type,
+    'id': id,
+    'status': 'completed',
+    'medicationCodeableConcept': {
+      'coding': [
+        {'system': _cdsi, 'code': code},
+      ],
+    },
+    'subject': {'reference': 'Patient/1'},
+    ...effective,
+  },
+};
+
+/// Whether live intranasal influenza vaccine (CVX 111) is contraindicated.
+bool _laivBlocked(String assessmentDate, List<Map<String, dynamic>> records) {
+  final out = forecastFromParameters(
+    Parameters.fromJson(<String, dynamic>{
+      'resourceType': 'Parameters',
+      'parameter': [
+        {'name': 'assessmentDate', 'valueDate': assessmentDate},
+        {
+          'name': 'patient',
+          'resource': {
+            'resourceType': 'Patient',
+            'id': '1',
+            'birthDate': '2015-01-01',
+            'gender': 'female',
+          },
+        },
+        ...records,
+      ],
+    }),
+  );
+  for (final p in out.parameter ?? const <ParametersParameter>[]) {
+    final r = p.resource;
+    if (r is! ImmunizationRecommendation) continue;
+    for (final rec in r.recommendation) {
+      for (final c in rec.contraindicatedVaccineCode ?? <CodeableConcept>[]) {
+        for (final coding in c.coding ?? <Coding>[]) {
+          if (coding.code.toString() == '111') return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
 void main() {
   group('tetanus immune globulin (3 months)', () {
     final ig = [_procedure('ig', '125', '2026-01-10')];
@@ -128,6 +183,46 @@ void main() {
     expect(_mmrBlocked('2026-04-10', ig), isFalse);
   });
 
+  test("an immune globulin's end date does nothing: timed from the day "
+      'given', () {
+    final ig = [
+      _condition('ig', '125', onset: '2025-01-10', abatement: '2026-01-01'),
+    ];
+    expect(_mmrBlocked('2025-04-09', ig), isTrue);
+    expect(_mmrBlocked('2025-04-10', ig), isFalse);
+  });
+
+  group('influenza antivirals (48 hours) and live influenza vaccine', () {
+    test('one dose on a day blocks through the second day after', () {
+      final dose = [
+        _medication('MedicationAdministration', 'a', '033', {
+          'effectiveDateTime': '2026-01-10',
+        }),
+      ];
+      expect(_laivBlocked('2026-01-12', dose), isTrue);
+      expect(_laivBlocked('2026-01-13', dose), isFalse);
+    });
+
+    test('a course with no end is ongoing', () {
+      final course = [
+        _medication('MedicationStatement', 's', '033', {
+          'effectivePeriod': {'start': '2026-01-15'},
+        }),
+      ];
+      expect(_laivBlocked('2026-02-15', course), isTrue);
+    });
+
+    test('a course with an end blocks through the second day after it', () {
+      final course = [
+        _medication('MedicationStatement', 's', '033', {
+          'effectivePeriod': {'start': '2026-01-15', 'end': '2026-01-20'},
+        }),
+      ];
+      expect(_laivBlocked('2026-01-22', course), isTrue);
+      expect(_laivBlocked('2026-01-23', course), isFalse);
+    });
+  });
+
   test('IGIV for Kawasaki disease blocks MMR for 11 months', () {
     final ig = [_procedure('ig', '141', '2026-01-10')];
     expect(_mmrBlocked('2026-12-09', ig), isTrue);
@@ -168,7 +263,8 @@ void main() {
       '168',
     });
     expect(waitingPeriods['125']?.afterEvent, '3 months');
-    expect(waitingPeriods['033']?.afterEvent, '2 days');
+    expect(waitingPeriods['033']?.afterEnd, '48 hours');
+    expect(waitingPeriods['035']?.afterEnd, '72 hours');
     expect(waitingPeriods['168']?.afterEnd, '3 months');
     expect(waitingPeriods['168']?.before, '14 days');
   });

@@ -40,6 +40,8 @@ class PatientForAssessment extends _$PatientForAssessment {
             CodeableConcept code,
             String? reference,
             Period? period,
+            // The record gives a single date, not a period ([_isPoint]).
+            bool point,
             Set<(String, String)> results,
             bool medication,
           })
@@ -117,6 +119,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                     ? null
                     : 'Immunization/${immunization.id}',
                 period: _periodOf(immunization.occurrenceX),
+                point: _isPoint(immunization.occurrenceX),
                 medication: true,
                 results: const <(String, String)>{},
               ));
@@ -138,6 +141,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                       ? null
                       : 'Observation/${observation.id}',
                   period: _periodOf(observation.effectiveX),
+                  point: _isPoint(observation.effectiveX),
                   // A laboratory row counts only with a positive result.
                   medication: false,
                   results: resultsOfObservation(observation),
@@ -163,6 +167,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                       ? null
                       : 'Procedure/${resource.id}',
                   period: _periodOf(resource.performedX),
+                  point: _isPoint(resource.performedX),
                   medication: false,
                   results: const <(String, String)>{},
                 ));
@@ -184,6 +189,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                       ? null
                       : 'MedicationStatement/${resource.id}',
                   period: _periodOf(resource.effectiveX),
+                  point: _isPoint(resource.effectiveX),
                   medication: true,
                   results: const <(String, String)>{},
                 ));
@@ -201,6 +207,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                       ? null
                       : 'MedicationRequest/${resource.id}',
                   period: null,
+                  point: false,
                   medication: true,
                   results: const <(String, String)>{},
                 ));
@@ -218,6 +225,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                       ? null
                       : 'MedicationAdministration/${resource.id}',
                   period: _periodOf(resource.effectiveX),
+                  point: _isPoint(resource.effectiveX),
                   medication: true,
                   results: const <(String, String)>{},
                 ));
@@ -459,6 +467,7 @@ class PatientForAssessment extends _$PatientForAssessment {
         CodeableConcept code,
         String? reference,
         Period? period,
+        bool point,
         Set<(String, String)> results,
         bool medication,
       })
@@ -709,6 +718,11 @@ class PatientForAssessment extends _$PatientForAssessment {
             ? pregnancyPeriods([
                 (code: pair.code, period: pair.period!, recordedDate: null),
               ], pregnancyEnds).single
+            // A dose taken on one day ends that day, so a waiting period
+            // after the last dose runs from it ([waitingPeriods]).
+            : pair.point &&
+                  waitingPeriods[obs.observationCode]?.afterEnd != null
+            ? Period(start: pair.period?.start, end: pair.period?.start)
             : pair.period;
         apply(
           (
@@ -1128,6 +1142,13 @@ CodeableConcept? _observationConcept(Observation observation) {
 /// 171 "Date of hematopoietic stem cell transplant") are read from here when
 /// they arrive on an Observation, Procedure or medication record rather
 /// than as a Condition's onset.
+/// Whether a resource's `effective[x]`, `performed[x]` or `occurrence[x]` is
+/// a single date or instant: a dose taken on a day, not a course. R4
+/// Period.end (hl7.fhir.r4.core#4.0.1 StructureDefinition-Period.json, read
+/// 2026-12-28, verbatim): "If the end of the period is missing, it means no
+/// end was known or planned", so only a Period without an end is ongoing.
+bool _isPoint(dynamic value) => value is FhirDateTime || value is FhirInstant;
+
 Period? _periodOf(dynamic value) => switch (value) {
   final FhirDateTime d => Period(start: d),
   final FhirInstant i => Period(start: FhirDateTime.tryParse(i.valueString)),
