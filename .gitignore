@@ -68,3 +68,6 @@ pubspec_overrides.yaml
 
 # Python bytecode from the generator tools (umls_snomed.py is imported by derive_icd10_observation_rows.py)
 __pycache__/
+
+# Maven build output of cicada_v2/tool/aira_proof (rebuilt by run_aira_proof.sh)
+cicada_v2/tool/aira_proof/target/

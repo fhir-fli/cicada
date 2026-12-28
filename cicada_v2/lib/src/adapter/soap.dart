@@ -245,10 +245,28 @@ String _xmlText(String s) => s
 
 const _head = '<?xml version="1.0" encoding="UTF-8"?>';
 
+/// The reply's text in a CDATA section, carriage returns kept as they are.
+///
+/// AIRA's reference CDC server (immregistries/smm-tester, `cdc/Processor.java`
+/// at f48e5ae6, read 2026-12-28, verbatim:
+/// `out.print("        <return><![CDATA[");`)
+/// writes the HL7 reply this way, and its own description says it "responds
+/// exactly as expected by NIST test cases". AIRA's forecast reader
+/// (VaccineForecastConnector `IISConnector.sendRequest`, ff8008ba) is no XML
+/// parser: it takes the text from "MSH|" to the next "</", strips "]]>", undoes
+/// only "&amp;", and splits segments at line ends, so a carriage return written
+/// as "&#13;" left the whole reply one segment and nothing in it was read
+/// (measured 2026-12-28, tool/run_aira_proof.sh). The cost, by XML 1.0 section
+/// 2.11: an XML parser hands its caller a line feed for each carriage return.
+/// A "]]>" in the text is split across two sections. The connectivityTest
+/// echo goes the same way (smm-tester writes that one as plain text).
+String _cdata(String s) =>
+    '<![CDATA[${s.replaceAll(']]>', ']]]]><![CDATA[>')}]]>';
+
 SoapReply _reply(String element, String value) => SoapReply(
   200,
   '$_head<env:Envelope xmlns:env="$soap12Namespace"><env:Body>'
-      '<$element xmlns="$cdcNamespace"><return>${_xmlText(value)}</return>'
+      '<$element xmlns="$cdcNamespace"><return>${_cdata(value)}</return>'
       '</$element></env:Body></env:Envelope>',
   // The WSDL's wsaw:Action for each output.
   'application/soap+xml; charset=UTF-8; action="$cdcNamespace:$element"',

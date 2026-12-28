@@ -59,6 +59,27 @@ void main() {
       expect(service.patient(_key)!.history, hasLength(1));
     });
 
+    // Table 11-3, "Exactly one high confidence match found": "Response
+    // includes a complete immunization history" (CDC guide release 1.5, read
+    // 2026-12-28 in the guide's text, verbatim). A dose CDSi has no schedule
+    // for (typhoid, CVX 91) is still history; until 2026-12-28 the Z42 left
+    // it out (found by AIRA's connector, which adds a typhoid dose to a case
+    // with none).
+    test('the Z42 history keeps a dose the forecaster does not evaluate', () {
+      service.handle(
+        _vxu('m1', [
+          _dose('20240110', '08', 'MSD'),
+          _dose('20231115', '91', 'PMC'),
+        ]),
+      );
+      final rsp = service.handle(_qbp('q1'));
+      final cvx = [
+        for (final s in _segments(rsp))
+          if (s.first == 'RXA') s[5].split('^').first,
+      ];
+      expect(cvx, ['08', '91', '998']);
+    });
+
     test('a second VXU for the patient adds its doses', () {
       service
         ..handle(_vxu('m1', [_dose('20240110', '08', 'MSD')]))
@@ -482,6 +503,43 @@ void main() {
       final response = only(r, 'connectivityTestResponse');
       expect(response.namespaceUri, cdcNamespace);
       expect(response.getElement('return')!.innerText, 'hi & bye');
+    });
+
+    // AIRA's forecast reader (VaccineForecastConnector IISConnector
+    // .sendRequest, ff8008ba) reads the reply as text, not XML: lines joined
+    // with carriage returns, from "MSH|" to the next "</", "&amp;" undone,
+    // "]]>" stripped. AIRA's reference CDC server writes the reply as CDATA
+    // (smm-tester cdc/Processor.java, f48e5ae6).
+    test("the HL7 reply reads as segments the way AIRA's reader takes it", () {
+      final r = handleSoap(
+        envelope(
+          '<cdc:submitSingleMessage><cdc:hl7Message>'
+          '${_xml(_vxu('m1', [_dose('20240110', '08', 'MSD')]))}'
+          '</cdc:hl7Message></cdc:submitSingleMessage>',
+        ),
+        service,
+      );
+      final joined = '${r.body.split(RegExp('\r\n|\r|\n')).join('\r')}\r';
+      var s = joined.substring(joined.indexOf('MSH|'));
+      s = s.substring(0, s.indexOf('</')).replaceAll('&amp;', r'\&');
+      if (s.endsWith(']]>')) s = s.substring(0, s.length - 3);
+      final segments = s.split('\r').where((x) => x.isNotEmpty).toList();
+      expect(segments.map((x) => x.substring(0, 3)), ['MSH', 'MSA']);
+      expect(segments[1].split('|').sublist(1, 3), ['AA', 'm1']);
+    });
+
+    test('a "]]>" in the reply text survives the CDATA section', () {
+      final r = handleSoap(
+        envelope(
+          '<cdc:connectivityTest><cdc:echoBack>a ]]&gt; b'
+          '</cdc:echoBack></cdc:connectivityTest>',
+        ),
+        service,
+      );
+      expect(
+        only(r, 'connectivityTestResponse').getElement('return')!.innerText,
+        'a ]]> b',
+      );
     });
 
     test('submitSingleMessage returns the HL7 reply, segments intact', () {

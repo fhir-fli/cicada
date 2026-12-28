@@ -278,4 +278,28 @@ OpenEvidence ruled on the 63 condition codes 2026-12-22: `cicada_generator/lib/c
    dose, per vaccine type. Not built: B2-B5's optional "display without deferral", ICD-10-CM
    codes for hepatitis A or B disease. Three reviews 2026-12-27 found eleven defects, all fixed before
    merge (a time-zone slip that lapsed VXC23 on its own date east of UTC among them).
-4. Proof 2 with AIRA's connector, then the AIRA request.
+4. Proof 2 with AIRA's connector, then the AIRA request. Built 2026-12-28
+   (`cicada_v2/tool/run_aira_proof.sh`: AIRA's IISConnector at ff8008ba, driven by
+   `tool/aira_proof/` in Java, against `bin/server.dart`; `tool/aira_compare.dart` checks each
+   case against the FHIR forecast for the VXU actually sent, assessed on its QBP's MSH-7).
+   The connector stamps today's date and keeps the real birth date, so each case's dates are
+   moved by the days from its assessment date to today (a whole-month age changes in 154
+   cases; the comparison forecasts the dates as sent, so it is unaffected). First run: every reply read as one
+   segment and nothing was read, because the SOAP reply wrote each carriage return as "&#13;"
+   and the reader is not an XML parser; the reply text is now a CDATA section with raw carriage
+   returns, as AIRA's reference CDC server (smm-tester `cdc/Processor.java`) writes it (an XML
+   parser then hands its caller line feeds). Result: 1,425 cases, 0 reader issues, 0 PROBLEM
+   or NOT_READ lines other than the known limit below, one query each, every forecast and
+   evaluation equal to FHIR. Known limits, listed per case in
+   `review/aira_proof_differences.tsv`: 3,202 series names (59780-7) in evaluation sets the
+   reader has no branch for (1,123 cases); 46 dose numbers of recurring doses the reply leaves
+   out on purpose (influenza dose 2, COVID-19 2 years+ doses); 158 series statuses AIRA has no
+   code for (157 Immune, 1 Not Recommended; no Contraindicated, since the connector sends no
+   conditions). The connector sends no conditions (337 condition cases arrive as doses only)
+   and adds a typhoid dose (CVX 91) to the 137 cases with none. The review found the Z42 left
+   out every dose with no evaluation and no note (233 doses in 191 cases: those typhoid doses,
+   rabies, Japanese encephalitis and others), against Table 11-3's "complete immunization
+   history"; every dose is now echoed (0 missing on the rerun). The comparator also checks each
+   forecast set's status code on the wire, since the reader drops codes it does not know. It
+   writes the FHIR answer with the reply's own grouping rules and does not compare reasons, so
+   it shows AIRA reads what the reply means; proof 1 checks the encoding line by line.

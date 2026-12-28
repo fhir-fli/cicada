@@ -1,0 +1,4 @@
+1425 cases, 1425 with no difference other than the known limits (rows starting "known: ")
+known: series name (59780-7) in an evaluation, not read: 3202 in 1123 cases
+known: dose number of a recurring dose left out: 46 in 46 cases
+known: series status AIRA has no code for: 158 in 141 cases

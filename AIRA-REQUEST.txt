@@ -1,0 +1,21 @@
+To: reply in the 22 December thread with AIRA (the analyst who answered about AART)
+Subject: Re: CDS Testing with AIRA - ready for Product Testing and Validation
+
+Hi,
+
+Thank you for explaining that AART tests HL7 version 2 only and that a standalone forecaster goes through Product Testing and Validation. Cicada now has that interface, and we would like to start.
+
+What is built:
+- CDC's IIS SOAP web service (urn:cdc:iisb:2011): submitSingleMessage and connectivityTest, with CDC's WSDL served at ?wsdl.
+- VXU^V04 is accepted and acknowledged (ACK Z23). QBP^Q11 Z44 is answered with RSP Z42 (evaluated history and forecast), or Z33 when no patient matches.
+- We pointed AIRA's own VaccineForecastConnector (IISConnector, current GitHub version) at it and ran all 1,425 CDC CDSi test cases. Its reader raised no issues, every forecast and evaluation it read matched our FHIR answer, and each case needed one query. The reader has no code for the Immune and Contraindicated series statuses (LA27183-5, LA4216-3), so those are not read.
+
+What we need from you:
+1. What Product Testing and Validation needs from us to register the endpoint: URL, user name, password, facility ID, or anything else.
+2. Whether AART can reach an HTTPS endpoint on the public internet. We will host one for the testing period.
+3. Sample VXU and QBP messages as AART sends them, so we can check ours against them before the first run.
+4. The cost and the usual time to a report, if there is one.
+
+Thank you,
+
+Grey Faulkenberry, MD MPH
