@@ -111,8 +111,9 @@ Validation program, but its test tool (AART) speaks only HL7 version 2, not
 FHIR; its Immunization Integration Program tests EHR interfaces, not
 forecasters, and is on hold. [src: AIRA technical analyst,
 email 2026-12-22] The engine therefore now also answers HL7 version 2 (see
-Methods); the request to AIRA for Product Testing was sent [TO DO: date sent,
-AIRA's answer]. [TO DO: confirm whether risk-based recommendations are
+Methods). A request to AIRA asks what Product Testing needs (registration,
+whether AART can reach a public endpoint, sample messages, cost and time).
+[TO DO: date sent, AIRA's answer.] [TO DO: confirm whether risk-based recommendations are
 excluded; the report says only "routine age-based".]
 
 No published engine reports its agreement with CDC's test cases, explains each
@@ -223,11 +224,12 @@ with evaluations and forecast (RSP, profile Z42), over CDC's SOAP web service.
 A separate package reads each message into the same FHIR input, runs the same
 engine and writes the reply. Two checks: every CDC case was sent both ways and
 the forecasts compared (proof 1), and AIRA's own open-source forecast
-connector (VaccineForecastConnector, ForecastConnector 3.21.4), which AIRA
-uses to query registries, sent every case and read the replies (proof 2).
+connector (VaccineForecastConnector, ForecastConnector 3.21.4) sent every case and read the replies (proof 2).
 The connector sends doses only, so the 337 condition cases went through it on
-their doses alone; it is given today's date, so each case's dates were moved
-by the days between its assessment date and the run. [src: V2-PLAN.md steps 3
+their doses alone. The connector stamps each query with today's date, so each
+case's dates were moved by the days between its assessment date and the run;
+that changes a whole-month age in 154 cases, which does not affect the
+comparison, since both answers come from the same shifted dates. [src: V2-PLAN.md steps 3
 and 4; cicada_v2/tool/run_aira_proof.sh; github.com/immregistries/
 VaccineForecastConnector commit ff8008ba]
 
@@ -316,9 +318,11 @@ evaluation connector, and re-run.]
 as through FHIR, and each version 2 reply matched the one written from the
 FHIR forecast. Sending both ways found three engine defects, fixed with tests:
 vaccine-level contraindications read today's date instead of the assessment
-date (four condition cases differed), CDC's own local codes under the address
-CDC publishes for them matched nothing, and chikungunya had no vaccine group
-code. 147 cases need a local code system and 4 carry a planned splenectomy
+date (four condition cases differed), CDC's local codes under the PHIN VADS
+address that HL7 Terminology lists for them (NamingSystem CDCLocal) matched
+nothing, and chikungunya had no vaccine group code. It also found five
+clinician notes that named a dose by its record id, which a version 2 sender
+never sees; they now name the vaccine. 147 cases need a local code system and 4 carry a planned splenectomy
 that version 2 cannot send. AIRA's connector read all 1,425 replies with no
 reader errors, one query per case, and every forecast, evaluation and status
 it read matched the engine's FHIR answer. Three things it cannot read: series
