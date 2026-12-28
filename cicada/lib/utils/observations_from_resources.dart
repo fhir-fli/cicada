@@ -130,7 +130,7 @@ List<ObservationVerdict> conditionObservationVerdicts(
             observation: obs.copyWith(
               period: countsOnItsDateOnly(condition.code)
                   ? _onItsDate(illness)
-                  : period,
+                  : _byEndRule(obs.observationCode, condition, period),
             ),
             assertion: d.assertion,
             reason: d.reason,
@@ -148,6 +148,31 @@ List<ObservationVerdict> conditionObservationVerdicts(
           reason: VerifyReason.possibleMatch,
         ),
   ];
+}
+
+/// [period] as the end rules read it (OpenEvidence 2026-12-27,
+/// oe_answers/condition-end-date-2026-12-27.md). A lasting history, a
+/// transplant or a transplant date keeps the abatement as written: the end is
+/// the record's own date, the latest possible transplant date for 171 ("end
+/// date + 6 months"), not the day before. Antiretroviral therapy (120) stated
+/// over with no end date ended by its start: "a recorded end date means the
+/// 'on ART for at least 6 months' condition is not currently met".
+Period _byEndRule(String? code, Condition condition, Period period) {
+  final end = VaxDate.tryFhir(period.end);
+  if ((observationIgnoresEnd(code) || code == transplantDateObservation) &&
+      end != null) {
+    return Period(
+      start: period.start,
+      end: end.change('1 day').toFhirDateTime(),
+    );
+  }
+  if (code == artBeginObservation &&
+      end == null &&
+      period.start != null &&
+      conditionStatedOver(condition)) {
+    return Period(start: period.start, end: period.start);
+  }
+  return period;
 }
 
 /// CDC's VXC23, current fever with moderate-to-severe illness, meets 030
@@ -198,7 +223,8 @@ Period illnessPeriod(Condition condition, VaxDate birthdate) {
   return Period(start: recorded, end: period.end);
 }
 
-/// [period] ended on the day it starts: the whole of its start date, as a
+/// [period] ended on the day it starts: the whole of its start date (R4
+/// Period.end includes its date, so the end is the start date), as a
 /// plain FHIR date (VaxDate.toFhirDateTime: a local midnight read back in
 /// UTC lands a day early east of UTC, measured 2026-12-27 under
 /// TZ=Africa/Kampala). A period that already ends (a Condition's abatement,
@@ -207,10 +233,7 @@ Period illnessPeriod(Condition condition, VaxDate birthdate) {
 Period _onItsDate(Period period) {
   final start = VaxDate.tryFhir(period.start);
   if (start == null || period.end != null) return period;
-  return Period(
-    start: period.start,
-    end: start.change('1 day').toFhirDateTime(),
-  );
+  return Period(start: period.start, end: start.toFhirDateTime());
 }
 
 /// The verdicts of each of [conditions], in order

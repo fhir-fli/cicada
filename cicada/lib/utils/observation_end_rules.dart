@@ -1,0 +1,219 @@
+import 'package:cicada/cicada.dart';
+import 'package:fhir_r4/fhir_r4.dart';
+
+/// What a record's end date does to a CDSi observation. CDSi gives a patient
+/// observation one date ("A patient observation must have exactly one
+/// observation date", logic specification v4.6 DEFPATIENT-012, read
+/// 2026-12-27 in logic-spec-acip-rec-4.6.txt, verbatim) and no rule for an
+/// end. OpenEvidence 2026-12-27 (oe_answers/condition-end-date-2026-12-27.md)
+/// ruled by type: a temporary state (acute illness, pregnancy) clears on its
+/// end date; a one-time event (transplant) is timed from the event, so an end
+/// date does "Nothing"; a permanent history (anaphylaxis to a vaccine
+/// component, intussusception or SCID for rotavirus) "Does not clear; flag
+/// for clinician review". States with a waiting period after they end are
+/// not built yet.
+
+/// Observations that last: an end date never clears them. Every allergy
+/// observation, plus family history of altered immunocompetence (012), SCID
+/// (013), intussusception (028), encephalopathy within 7 days of a pertussis
+/// vaccine dose (079), thrombosis with thrombocytopenia after a COVID-19
+/// vaccine (209), history or presence of atopic dermatitis in the patient
+/// (224) or a household contact (225) and birth mother given RSV vaccine in
+/// pregnancy (278).
+final Set<String> lastingObservations = {
+  ...severeAllergyObservations,
+  ...nonSevereAllergyObservations,
+  '012',
+  '013',
+  '028',
+  '079',
+  '209',
+  '224',
+  '225',
+  '278',
+};
+
+/// Transplants, timed from the event: an end date does nothing. 004
+/// Recipient of a hematopoietic stem cell transplant, 157 Solid organ
+/// transplantation, 268 Islet transplantation, 269 Transplantation. 171, the
+/// transplant's date, keeps its end for [observationEventDate].
+const Set<String> transplantObservations = {'004', '157', '268', '269'};
+
+/// CDSi 171, Date of hematopoietic stem cell transplant.
+const String transplantDateObservation = '171';
+
+/// CDSi 120, Begin Date of antiviral therapy [ART].
+const String artBeginObservation = '120';
+
+/// Whether an end date leaves observation [code] as it was.
+bool observationIgnoresEnd(String? code) =>
+    lastingObservations.contains(code) || transplantObservations.contains(code);
+
+/// [observations] with the end dropped from every one that ignores it
+/// ([observationIgnoresEnd]).
+List<VaxObservation> withEndRules(List<VaxObservation> observations) => [
+  for (final o in observations)
+    if (observationIgnoresEnd(o.observationCode) && o.period?.end != null)
+      o.copyWith(period: Period(start: o.period!.start))
+    else
+      o,
+];
+
+/// A note for each lasting observation that counts on [assessedOn] only
+/// because its end date is ignored: OpenEvidence 2026-12-27, "flag for
+/// clinician review". [observations] are as read, before [withEndRules].
+List<ClinicalNote> endedLastingNotes(
+  List<VaxObservation> observations,
+  VaxDate assessedOn,
+  Map<String, Set<SupportingResource>> sources,
+) {
+  final notes = <ClinicalNote>[];
+  final codes = {
+    for (final o in observations)
+      if (lastingObservations.contains(o.observationCode)) o.observationCode!,
+  };
+  for (final code in codes.toList()..sort()) {
+    final mine = observations.where((o) => o.observationCode == code);
+    // Open on [assessedOn]: started, and no end on or before it. A
+    // Condition's end here is its abatement as written, the first day over;
+    // another record's end is its own last day, so its note comes a day
+    // early, which only shows the review note on that day.
+    bool open(VaxObservation o) {
+      final start = VaxDate.tryFhir(o.period?.start) ?? VaxDate.min();
+      final end = VaxDate.tryFhirEnd(o.period?.end);
+      return start <= assessedOn && (end == null || assessedOn < end);
+    }
+
+    if (mine.any(open)) continue;
+    final ended = mine.where(
+      (o) =>
+          o.period?.end != null &&
+          (VaxDate.tryFhir(o.period?.start) ?? VaxDate.min()) <= assessedOn,
+    );
+    if (ended.isEmpty) continue;
+    final title = mine.first.observationTitle ?? 'Observation $code';
+    final end = ended
+        .map((o) => VaxDate.tryFhirEnd(o.period!.end)!)
+        .reduce((a, b) => a > b ? a : b);
+    notes.add((
+      code: 'ended-record-still-counts',
+      text:
+          '$title: the record ends on $end, but this does not clear, so it '
+          'still counts. Review the record.',
+      references: [
+        for (final s in sources[code] ?? const <SupportingResource>{})
+          ?s.reference,
+      ],
+      observations: [code],
+    ));
+  }
+  return notes;
+}
+
+/// CALCDTINT-9: "the observation date of the most recent active patient
+/// observation" [code]: the latest start among [observations]. With no start
+/// anywhere, OpenEvidence 2026-12-27 (question 2): "An end date is never
+/// substituted for a missing event date. It may be used only as the latest
+/// possible date of a one-time event, and any resulting forecast is labelled
+/// provisional." So a transplant (171) is timed from its latest end, and
+/// nothing else is. Evaluation uses it too: without it, Hib doses given
+/// before the transplant satisfied the series after it and the revaccination
+/// disappeared, which the ruling forbids ("An end date must not make it
+/// inactive, or the revaccination recommendation could disappear"). The cost:
+/// a dose given after the real transplant but before the recorded end is not
+/// counted, so it is repeated, where the ruling says "Do not invalidate a past
+/// dose using the end date alone. Mark it 'cannot evaluate'". Neither CDSi
+/// nor the ImmDS response has a "cannot evaluate" status; a repeated Hib dose
+/// is the safe side of the two (a lost revaccination is not), and the
+/// transplant-date-needed note says those doses were not counted.
+VaxDate? observationEventDate(
+  List<VaxObservation>? observations,
+  String? code,
+) {
+  if (code == null || observations == null) return null;
+  final mine = observations.where((o) => o.codeAsInt == int.tryParse(code));
+  VaxDate? latest(Iterable<VaxDate?> dates) => dates
+      .whereType<VaxDate>()
+      .fold<VaxDate?>(null, (a, b) => a == null || b > a ? b : a);
+  final start = latest(mine.map((o) => VaxDate.tryFhir(o.period?.start)));
+  if (start != null) return start;
+  if (int.tryParse(code) != int.parse(transplantDateObservation)) return null;
+  return latest(mine.map((o) => VaxDate.tryFhirEnd(o.period?.end)));
+}
+
+/// Whether antiretroviral therapy is recorded (120) but none of it is known
+/// to be under way on [on]: every record has no start, or has ended.
+/// OpenEvidence 2026-12-27 (question 2, ART): "Never measure from the end
+/// date, and do not forecast MMR from this rule", and "a recorded end date
+/// means the 'on ART for at least 6 months' condition is not currently met".
+bool artNotUnderWay(List<VaxObservation>? observations, VaxDate on) {
+  final art = (observations ?? const <VaxObservation>[]).where(
+    (o) => o.observationCode == artBeginObservation,
+  );
+  if (art.isEmpty) return false;
+  return !art.any(
+    (o) => VaxDate.tryFhir(o.period?.start) != null && o.isCurrentOn(on),
+  );
+}
+
+/// Whether [series] measures an interval from antiretroviral therapy's begin
+/// date (120): the measles, mumps and rubella ART series.
+bool seriesTimedFromArt(Series series) =>
+    series.seriesDose?.any(
+      (d) =>
+          d.preferableInterval?.any(
+            (i) => i.fromRelevantObs?.code == artBeginObservation,
+          ) ??
+          false,
+    ) ??
+    false;
+
+/// Notes when a date the forecast measures from is missing (OpenEvidence
+/// 2026-12-27, question 2): a transplant known only by an end date, and
+/// antiretroviral therapy not known to be under way.
+List<ClinicalNote> eventDateNotes(
+  List<VaxObservation> observations,
+  VaxDate assessedOn,
+  Map<String, Set<SupportingResource>> sources,
+) {
+  List<String> refs(String code) => [
+    for (final s in sources[code] ?? const <SupportingResource>{}) ?s.reference,
+  ];
+  final transplant = observations.where(
+    (o) => o.observationCode == transplantDateObservation,
+  );
+  final transplantEnd =
+      transplant.isNotEmpty &&
+          transplant.every((o) => VaxDate.tryFhir(o.period?.start) == null)
+      ? observationEventDate(observations, transplantDateObservation)
+      : null;
+  final artStopped = artNotUnderWay(observations, assessedOn);
+  return [
+    if (transplantEnd != null)
+      (
+        code: 'transplant-date-needed',
+        // OpenEvidence 2026-12-27: "show 'transplant date needed'"; "Treat
+        // the end date as the latest possible transplant date".
+        text:
+            'Hematopoietic stem cell transplant date needed: the record gives '
+            'only an end date, $transplantEnd, used as the latest possible '
+            'transplant date. Hib timing from it is provisional, and Hib '
+            'doses given before it were not counted.',
+        references: refs(transplantDateObservation),
+        observations: const [transplantDateObservation],
+      ),
+    if (artStopped)
+      (
+        code: 'art-start-date-needed',
+        // OpenEvidence 2026-12-27: "Ask for the ART start date, whether the
+        // patient is currently on ART, and recent CD4 results."
+        text:
+            'Antiretroviral therapy is recorded without a start date, as '
+            'ended, or as not yet started, so MMR revaccination after ART is '
+            'not forecast. Enter the ART start date, whether the patient is '
+            'on ART now, and recent CD4 results.',
+        references: refs(artBeginObservation),
+        observations: const [artBeginObservation],
+      ),
+  ];
+}

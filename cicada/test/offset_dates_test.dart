@@ -133,7 +133,9 @@ void main() {
         birth,
       );
       expect(period.start.toString(), '2026-12-27');
-      expect(period.end.toString(), '2027-01-05');
+      // Resolved on the 5th: the last day of the condition is the 4th (R4
+      // Period.end includes its date).
+      expect(period.end.toString(), '2027-01-04');
     });
   });
 

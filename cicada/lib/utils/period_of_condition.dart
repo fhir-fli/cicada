@@ -41,7 +41,7 @@ Period periodOfCondition(Condition condition, VaxDate birthdate) {
   if (activeIndex == null || activeIndex == -1) {
     /// If there's a valid abatementDateTime it's easy
     if (condition.abatementDateTime?.valueDateTime != null) {
-      endDate = VaxDate.tryFhir(condition.abatementDateTime);
+      endDate = VaxDate.tryFhirEnd(condition.abatementDateTime);
     }
     /// If it's an age, we have to look through the age Object
     else if (condition.abatementAge != null) {
@@ -53,15 +53,25 @@ Period periodOfCondition(Condition condition, VaxDate birthdate) {
         endDate = dateFromQuantity(birthdate, condition.abatementRange!.high!);
       }
     } else if (condition.abatementString?.valueString != null) {
-      endDate = VaxDate.tryFhir(
+      endDate = VaxDate.tryFhirEnd(
         FhirDateTime.tryParse(condition.abatementString!.valueString),
       );
     }
   }
 
+  // The abatement is the first day the condition no longer applies
+  // (OpenEvidence 2026-12-27, oe_answers/condition-end-date-2026-12-27.md,
+  // question 1: "the end date should be the first day the condition no longer
+  // applies"; CDSi gives an observation one date and no end-date rule, logic
+  // specification v4.6 DEFPATIENT-012), so the period's last day is the day
+  // before: R4 Period.end, read 2026-12-27 in hl7.fhir.r4.core#4.0.1
+  // StructureDefinition-Period.json, verbatim: "The high value includes any
+  // matching date/time." An abatement without a day is the last day of its
+  // month ([VaxDate.tryFhirEnd]). Lasting histories and transplants ignore it
+  // ([observationIgnoresEnd]).
   return Period(
     start: startDate?.toFhirDateTime(),
-    end: endDate?.toFhirDateTime(),
+    end: endDate?.change('-1 day').toFhirDateTime(),
   );
 }
 

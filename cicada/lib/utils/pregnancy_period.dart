@@ -135,15 +135,20 @@ List<Period> pregnancyPeriods(
       else
         Period(
           start: records[i].period.start,
+          // A ceiling and an end code are the first day not pregnant; the
+          // record's own end is its last day pregnant (R4 Period.end, read
+          // 2026-12-27 in hl7.fhir.r4.core#4.0.1
+          // StructureDefinition-Period.json, verbatim: "The high value
+          // includes any matching date/time.").
           end: _earliest([
-            ceilings[i]!,
+            ceilings[i]!.change('-1 day'),
             if (!short[i])
-              ...endDates.where(
-                (d) => dated[i]
+              for (final d in endDates)
+                if (dated[i]
                     ? week0[i]!.change('4 weeks') <= d
-                    : anchors[i]! <= d,
-              ),
-            ?VaxDate.tryFhir(records[i].period.end),
+                    : anchors[i]! <= d)
+                  d.change('-1 day'),
+            ?VaxDate.tryFhirEnd(records[i].period.end),
           ]).toFhirDateTime(),
         ),
   ];
@@ -219,21 +224,29 @@ List<VaxDate> pregnancyEndDates(
   final dates = <VaxDate>[];
   for (final c in conditions) {
     if (!endsPregnancy(c.code)) continue;
-    final date = _anchor(periodOfCondition(c, birthdate), c.recordedDate);
+    // A delivery or loss dated only to the month ends the pregnancy on the
+    // month's last day (OpenEvidence 2026-12-27, condition-end-date: "use the
+    // last day of that month"; "only a confirmed end of pregnancy should
+    // clear"). Not capped at the recorded date: a missed abortion or a
+    // delivery encounter can be recorded before the pregnancy ends.
+    final date =
+        VaxDate.tryFhirEnd(c.onsetDateTime) ??
+        _anchor(periodOfCondition(c, birthdate), c.recordedDate);
     if (date != null) dates.add(date);
   }
   for (final r in others) {
     if (!endsPregnancy(r.code)) continue;
     final date =
-        VaxDate.tryFhir(r.period?.end) ?? VaxDate.tryFhir(r.period?.start);
+        VaxDate.tryFhirEnd(r.period?.end) ??
+        VaxDate.tryFhirEnd(r.period?.start);
     if (date != null) dates.add(date);
   }
   return dates;
 }
 
 /// Whether [patient] is pregnant on [date]: an observation 007 whose period
-/// covers it, by the test contraindications use (start inclusive, end
-/// exclusive, a missing end open).
+/// covers it, by the test contraindications use ([VaxObservation.isCurrentOn]:
+/// start and end both included, a missing end open).
 bool pregnantOn(VaxPatient patient, VaxDate date) =>
     patient.observations.observation?.any(
       (o) => o.observationCode == pregnantObservation && o.isCurrentOn(date),
