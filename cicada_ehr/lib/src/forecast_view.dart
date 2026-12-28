@@ -96,6 +96,9 @@ class ForecastView {
       ForecastCategory.dueNow,
       ForecastCategory.dueSoon,
     });
+    // OpenEvidence 2026-12-28: an on-hold dose "should appear as an urgent
+    // task".
+    final onHold = cardsIn({ForecastCategory.onHold});
     final upcoming = cardsIn({ForecastCategory.upcoming});
     final done = cardsIn({ForecastCategory.complete, ForecastCategory.immune});
     final other = cardsIn({
@@ -108,12 +111,15 @@ class ForecastView {
       banner: _banner(patient, assessmentDate),
       summary: [
         if (actionable.isNotEmpty) '${actionable.length} due now',
+        if (onHold.isNotEmpty) '${onHold.length} on hold',
         '${upcoming.length} upcoming',
         '${done.length} complete',
       ],
       sections: [
         if (actionable.isNotEmpty)
           ForecastSection(title: 'Action needed', cards: actionable),
+        if (onHold.isNotEmpty)
+          ForecastSection(title: 'On hold: check first', cards: onHold),
         if (upcoming.isNotEmpty)
           ForecastSection(title: 'Upcoming', cards: upcoming),
         if (done.isNotEmpty) ForecastSection(title: 'Complete', cards: done),

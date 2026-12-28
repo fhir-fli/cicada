@@ -1408,4 +1408,60 @@ void main() {
       expect(() => V2Inbound.parse(r'MSH#^~\&#A'), throwsFormatException);
     });
   });
+
+  test('a dose on hold for CD4 still carries a series status (59783-1)', () {
+    // HIV (CDSi 186) with no immune status: MMR and varicella are needed but
+    // on hold (OpenEvidence 2026-12-28); version 2 carries status only as
+    // LOINC, Not Recommended being the nearest of LL940-8's seven answers.
+    final response = forecastFromParameters(
+      Parameters.fromJson({
+        'resourceType': 'Parameters',
+        'parameter': [
+          {'name': 'assessmentDate', 'valueDate': '2026-03-01'},
+          {
+            'name': 'patient',
+            'resource': {
+              'resourceType': 'Patient',
+              'id': '1',
+              'birthDate': '2020-01-01',
+              'gender': 'female',
+            },
+          },
+          {
+            'name': 'condition',
+            'resource': {
+              'resourceType': 'Condition',
+              'id': 'h',
+              'code': {
+                'coding': [
+                  {
+                    'system': 'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes',
+                    'code': '186',
+                  },
+                ],
+              },
+              'subject': {'reference': 'Patient/1'},
+              'onsetDateTime': '2020-06-01',
+            },
+          },
+        ],
+      }),
+    );
+    final text = buildRspZ42(
+      qbp44,
+      pid: 'PID|1||123456^^^MYEHR^MR||Child^Bobbie^Q^^^^L||20200101|F',
+      history: const [],
+      response: response,
+      assessmentDate: DateTime(2026, 3),
+      sender: _sender,
+      now: _now,
+      controlId: 'c10',
+    );
+    final obx = _segs(text).where((l) => l.startsWith('OBX|')).toList();
+    final types = obx.where((l) => l.contains('|30956-7^')).length;
+    final statuses = obx.where((l) => l.contains('|59783-1^')).toList();
+    expect(types, greaterThan(0));
+    expect(statuses, hasLength(types));
+    expect(statuses.where((l) => l.contains('LA4695-8')), isNotEmpty);
+  });
 }

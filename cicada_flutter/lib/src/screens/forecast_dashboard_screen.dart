@@ -418,14 +418,15 @@ class ForecastDashboardScreen extends ConsumerWidget {
 
   int _categoryPriority(ForecastCategory cat) => switch (cat) {
     ForecastCategory.overdue => 0,
-    ForecastCategory.dueNow => 1,
-    ForecastCategory.dueSoon => 2,
-    ForecastCategory.upcoming => 3,
-    ForecastCategory.complete => 4,
-    ForecastCategory.immune => 5,
-    ForecastCategory.contraindicated => 6,
-    ForecastCategory.agedOut => 7,
-    ForecastCategory.notRecommended => 8,
+    ForecastCategory.onHold => 1,
+    ForecastCategory.dueNow => 2,
+    ForecastCategory.dueSoon => 3,
+    ForecastCategory.upcoming => 4,
+    ForecastCategory.complete => 5,
+    ForecastCategory.immune => 6,
+    ForecastCategory.contraindicated => 7,
+    ForecastCategory.agedOut => 8,
+    ForecastCategory.notRecommended => 9,
   };
 
   String _formatAge(DateTime birthDate) {

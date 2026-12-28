@@ -1675,8 +1675,9 @@ CodeableConcept _mapForecastReason(ForecastReason reason) {
 /// For [SeriesStatus.notComplete], pass [isOverdue] = true when the assessment
 /// date is past the past due date to distinguish `due` from `overdue`, and
 /// [conditional] = true for a dose needed but on hold
-/// ([ForecastReason.cd4ResultNeeded]): ImmDS `conditional` only, since
-/// neither HL7's recommendation status nor LOINC LL940-8 has such a code.
+/// ([ForecastReason.cd4ResultNeeded]): ImmDS `conditional`, and LOINC Not
+/// Recommended for HL7 version 2; HL7's recommendation status has no such
+/// code.
 CodeableConcept _mapForecastStatus(
   SeriesStatus status, {
   bool isOverdue = false,
@@ -1695,6 +1696,16 @@ CodeableConcept _mapForecastStatus(
           system: cdsiSystem.toFhirUri,
           code: 'conditional'.toFhirCode,
           display: 'Conditional'.toFhirString,
+        ),
+        // LL940-8 has seven answers (tx.fhir.org $expand, read 2026-12-28)
+        // and none is "on hold"; HL7 version 2 carries status only as LOINC
+        // (OBX 59783-1). OpenEvidence 2026-12-28: "If the engine can only
+        // show 'due' or 'not recommended,' use 'not recommended until
+        // confirmed'".
+        Coding(
+          system: loincSystem.toFhirUri,
+          code: 'LA4695-8'.toFhirCode,
+          display: 'Not Recommended'.toFhirString,
         ),
       ],
       text: 'Needed, on hold until CD4 is confirmed'.toFhirString,
