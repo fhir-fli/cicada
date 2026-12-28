@@ -1,4 +1,4 @@
-1 open question.
+2 open questions.
 
 An immunization forecasting engine implementing CDC's Clinical Decision Support for Immunization (CDSi) logic must decide how long two contraindications to live vaccines last after the therapy ends. CDC's CDSi data gives no waiting period for either:
 
@@ -9,7 +9,7 @@ For chemotherapy, the same data does give one: "including 14 days before the sta
 
 The engine knows the therapy's start and end dates from the record. It may also know the medication (for example RxNorm for rituximab, prednisone, tacrolimus), but often only a general code such as "immunosuppressive therapy".
 
-Question: after the recorded end date, how long should each contraindication keep blocking live vaccines?
+Question 1: after the recorded end date, how long should each contraindication keep blocking live vaccines?
 
 Our proposal:
 a) Immunosuppressive therapy: 3 months after it ends. For anti-B-cell antibodies (rituximab, ocrelizumab, ofatumumab, obinutuzumab and similar) when the medication is known, 6 months. For high-dose corticosteroids alone (at least 20 mg/day prednisone or equivalent, or 2 mg/kg/day for a child under 10 kg, for 14 days or more), 1 month. When the medication is unknown, 3 months.
@@ -17,3 +17,14 @@ b) Radiation therapy: 3 months after it ends, as for chemotherapy.
 c) A therapy with no end date counts as ongoing.
 
 Is that right? If not, give the period for each, and say whether any of these should also start before the therapy begins (as chemotherapy's 14 days do).
+
+Question 2. A child with perinatal HIV infection has antiretroviral therapy (ART) recorded, but it has ended, or it has no start date. No CD4 result is in the record, and no severe immunosuppression is recorded. CDC's CDSi data has an MMR series for children vaccinated before ART was established, timed 6 months from the ART start date. Following your earlier advice, the engine no longer uses that series when ART is not known to be under way, and shows a note asking for the ART start date, current ART status and recent CD4 results.
+
+If the child has never had MMR, CDC's routine schedule still forecasts MMR as due now. You said earlier that HIV guidelines advise against MMR when HIV is uncontrolled, including when the patient is not on ART.
+
+Options:
+a) Keep forecasting MMR from the routine schedule, with the note asking the clinician to confirm the CD4 count and ART status before giving it.
+b) Withhold MMR (show it as not recommended until confirmed) whenever HIV infection is recorded and ART is not known to be under way.
+c) Something else.
+
+Our proposal: (a), because CDSi already withholds MMR when severe immunosuppression is recorded, and MMR is recommended for people with HIV without severe immunosuppression. Is that right?

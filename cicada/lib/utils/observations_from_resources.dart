@@ -130,7 +130,7 @@ List<ObservationVerdict> conditionObservationVerdicts(
             observation: obs.copyWith(
               period: countsOnItsDateOnly(condition.code)
                   ? _onItsDate(illness)
-                  : period,
+                  : _byEndRule(obs.observationCode, condition, period),
             ),
             assertion: d.assertion,
             reason: d.reason,
@@ -148,6 +148,31 @@ List<ObservationVerdict> conditionObservationVerdicts(
           reason: VerifyReason.possibleMatch,
         ),
   ];
+}
+
+/// [period] as the end rules read it (OpenEvidence 2026-12-27,
+/// oe_answers/condition-end-date-2026-12-27.md). A lasting history, a
+/// transplant or a transplant date keeps the abatement as written: the end is
+/// the record's own date, the latest possible transplant date for 171 ("end
+/// date + 6 months"), not the day before. Antiretroviral therapy (120) stated
+/// over with no end date ended by its start: "a recorded end date means the
+/// 'on ART for at least 6 months' condition is not currently met".
+Period _byEndRule(String? code, Condition condition, Period period) {
+  final end = VaxDate.tryFhir(period.end);
+  if ((observationIgnoresEnd(code) || code == transplantDateObservation) &&
+      end != null) {
+    return Period(
+      start: period.start,
+      end: end.change('1 day').toFhirDateTime(),
+    );
+  }
+  if (code == artBeginObservation &&
+      end == null &&
+      period.start != null &&
+      conditionStatedOver(condition)) {
+    return Period(start: period.start, end: period.start);
+  }
+  return period;
 }
 
 /// CDC's VXC23, current fever with moderate-to-severe illness, meets 030

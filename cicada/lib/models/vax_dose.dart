@@ -588,12 +588,8 @@ class VaxDose {
 
   VaxDate? getObservationDate(ObservationCode? relevantObs) {
     // CALCDTINT-9: the most recent observation's date; an end date alone
-    // never dates it in evaluation ([observationEventDate]).
-    return observationEventDate(
-      observations?.observation,
-      relevantObs?.code,
-      forecast: false,
-    );
+    // dates only a transplant ([observationEventDate]).
+    return observationEventDate(observations?.observation, relevantObs?.code);
   }
 
   bool isLiveVirusConflict(

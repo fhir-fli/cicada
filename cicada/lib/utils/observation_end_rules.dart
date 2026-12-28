@@ -15,15 +15,19 @@ import 'package:fhir_r4/fhir_r4.dart';
 
 /// Observations that last: an end date never clears them. Every allergy
 /// observation, plus family history of altered immunocompetence (012), SCID
-/// (013), intussusception (028), history or presence of atopic dermatitis in
-/// the patient (224) or a household contact (225) and birth mother given RSV
-/// vaccine in pregnancy (278).
+/// (013), intussusception (028), encephalopathy within 7 days of a pertussis
+/// vaccine dose (079), thrombosis with thrombocytopenia after a COVID-19
+/// vaccine (209), history or presence of atopic dermatitis in the patient
+/// (224) or a household contact (225) and birth mother given RSV vaccine in
+/// pregnancy (278).
 final Set<String> lastingObservations = {
   ...severeAllergyObservations,
   ...nonSevereAllergyObservations,
   '012',
   '013',
   '028',
+  '079',
+  '209',
   '224',
   '225',
   '278',
@@ -101,14 +105,17 @@ List<ClinicalNote> endedLastingNotes(
 /// anywhere, OpenEvidence 2026-12-27 (question 2): "An end date is never
 /// substituted for a missing event date. It may be used only as the latest
 /// possible date of a one-time event, and any resulting forecast is labelled
-/// provisional." So a forecast ([forecast] true) times a transplant (171) from
-/// its latest end, and nothing else; evaluation never does ("Do not
-/// invalidate a past dose using the end date alone").
+/// provisional." So a transplant (171) is timed from its latest end, and
+/// nothing else is. Evaluation uses it too: without it, Hib doses given
+/// before the transplant satisfied the series after it and the revaccination
+/// disappeared, which the ruling forbids ("An end date must not make it
+/// inactive, or the revaccination recommendation could disappear"). A dose
+/// after the end is never too early for the 0-day absolute minimum interval,
+/// so no dose given after the transplant can be marked not valid by it.
 VaxDate? observationEventDate(
   List<VaxObservation>? observations,
-  String? code, {
-  required bool forecast,
-}) {
+  String? code,
+) {
   if (code == null || observations == null) return null;
   final mine = observations.where((o) => o.codeAsInt == int.tryParse(code));
   VaxDate? latest(Iterable<VaxDate?> dates) => dates
@@ -116,9 +123,7 @@ VaxDate? observationEventDate(
       .fold<VaxDate?>(null, (a, b) => a == null || b > a ? b : a);
   final start = latest(mine.map((o) => VaxDate.tryFhir(o.period?.start)));
   if (start != null) return start;
-  if (!forecast || int.tryParse(code) != int.parse(transplantDateObservation)) {
-    return null;
-  }
+  if (int.tryParse(code) != int.parse(transplantDateObservation)) return null;
   return latest(mine.map((o) => VaxDate.tryFhirEnd(o.period?.end)));
 }
 
@@ -166,11 +171,7 @@ List<ClinicalNote> eventDateNotes(
   final transplantEnd =
       transplant.isNotEmpty &&
           transplant.every((o) => VaxDate.tryFhir(o.period?.start) == null)
-      ? observationEventDate(
-          observations,
-          transplantDateObservation,
-          forecast: true,
-        )
+      ? observationEventDate(observations, transplantDateObservation)
       : null;
   final artStopped = artNotUnderWay(observations, assessedOn);
   return [
@@ -182,8 +183,8 @@ List<ClinicalNote> eventDateNotes(
         text:
             'Hematopoietic stem cell transplant date needed: the record gives '
             'only an end date, $transplantEnd, used as the latest possible '
-            'transplant date. Hib timing from it is provisional, and past Hib '
-            'doses were not checked against it.',
+            'transplant date. Hib timing from it is provisional, and Hib '
+            'doses given before it were not counted.',
         references: refs(transplantDateObservation),
         observations: const [transplantDateObservation],
       ),
@@ -193,10 +194,10 @@ List<ClinicalNote> eventDateNotes(
         // OpenEvidence 2026-12-27: "Ask for the ART start date, whether the
         // patient is currently on ART, and recent CD4 results."
         text:
-            'Antiretroviral therapy is recorded without a start date, or as '
-            'ended, so MMR revaccination after ART is not forecast. Enter the '
-            'ART start date, whether the patient is on ART now, and recent '
-            'CD4 results.',
+            'Antiretroviral therapy is recorded without a start date, as '
+            'ended, or as not yet started, so MMR revaccination after ART is '
+            'not forecast. Enter the ART start date, whether the patient is '
+            'on ART now, and recent CD4 results.',
         references: refs(artBeginObservation),
         observations: const [artBeginObservation],
       ),

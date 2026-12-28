@@ -656,6 +656,16 @@ test cases send CDSi observation codes directly and never reach this path**;
   rabies-exposure. Measured before: fever, crying, collapse, convulsions, rash or GBS after a dose
   made the vaccine "allergy to verify".
 
+- 2026-12-27 (Grey "yes"), end dates (`oe_answers/condition-end-date-2026-12-27.md`; CDSi gives an
+  observation one date and no end rule, DEFPATIENT-012). A sender's Period.end includes its date; a
+  Condition's abatement is the first day over; a month- or year-only end is the month's or year's
+  last day (`VaxDate.tryFhirEnd`). `utils/observation_end_rules.dart`: allergy observations, 012, 013,
+  028, 079, 209, 224, 225 and 278 last (an end never clears them; note ended-record-still-counts);
+  transplants 004, 157, 268, 269 ignore an end; CALCDTINT-9 takes the latest start, and a 171 with
+  only an end is the latest possible transplant date (note transplant-date-needed); ART (120) with
+  no start, ended or not begun drops the ART series (note art-start-date-needed). Waiting periods
+  after therapy, immune globulin and blood products are not built yet.
+
 ### ImmDS Server
 
 `bin/server.dart` runs a Shelf HTTP server implementing the ImmDS forecast operations:

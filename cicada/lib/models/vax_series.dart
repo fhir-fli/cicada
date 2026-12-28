@@ -871,11 +871,7 @@ class VaxSeries {
   VaxDate? _getObservationDateForForecast(ObservationCode? relevantObs) {
     // The most recent observation's date; a transplant known only by its end
     // is timed from that end, labelled provisional ([observationEventDate]).
-    return observationEventDate(
-      observations.observation,
-      relevantObs?.code,
-      forecast: true,
-    );
+    return observationEventDate(observations.observation, relevantObs?.code);
   }
 
   /// Compute candidateEarliestDate for the current targetDose.

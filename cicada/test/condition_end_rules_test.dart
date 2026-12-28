@@ -144,6 +144,29 @@ void main() {
       expect(note.references, ['Condition/i']);
     });
 
+    test('the note gives the date the record states', () {
+      final note = ended.patient.clinicalNotes.singleWhere(
+        (n) => n.code == 'ended-record-still-counts',
+      );
+      expect(note.text, contains(VaxDate(2026, 1, 20).toString()));
+    });
+
+    test('encephalopathy after a pertussis dose that "resolved" still '
+        'contraindicates DTaP', () {
+      final r = _forecast('2024-01-01', '2026-03-01', [
+        _dose('d1', '20', '2024-03-01'),
+        _dose('d2', '20', '2024-05-01'),
+        _condition('e', '079', onset: '2024-05-03', abatement: '2024-05-20'),
+      ]);
+      expect(_notes(r), contains('ended-record-still-counts'));
+      expect(
+        r.patient.observations.observation
+            ?.where((o) => o.observationCode == '079')
+            .every((o) => o.isCurrentOn(VaxDate(2026, 3, 1))),
+        isTrue,
+      );
+    });
+
     test('no note while the record is open', () {
       final open = _forecast('2025-12-01', '2026-03-01', [
         _condition('i', '028', onset: '2026-01-05'),
@@ -173,35 +196,21 @@ void main() {
     ];
 
     test('times a forecast from that end', () {
-      expect(
-        observationEventDate(observations, '171', forecast: true),
-        VaxDate(2026, 1, 31),
-      );
-    });
-
-    test('never dates a past dose', () {
-      expect(
-        observationEventDate(observations, '171', forecast: false),
-        isNull,
-      );
+      expect(observationEventDate(observations, '171'), VaxDate(2026, 1, 31));
     });
 
     test('the most recent of several transplants', () {
       expect(
-        observationEventDate(
-          [
-            VaxObservation(
-              observationCode: '171',
-              period: Period.fromJson({'start': '2024-03-01'}),
-            ),
-            VaxObservation(
-              observationCode: '171',
-              period: Period.fromJson({'start': '2025-09-01'}),
-            ),
-          ],
-          '171',
-          forecast: false,
-        ),
+        observationEventDate([
+          VaxObservation(
+            observationCode: '171',
+            period: Period.fromJson({'start': '2024-03-01'}),
+          ),
+          VaxObservation(
+            observationCode: '171',
+            period: Period.fromJson({'start': '2025-09-01'}),
+          ),
+        ], '171'),
         VaxDate(2025, 9, 1),
       );
     });
@@ -212,10 +221,25 @@ void main() {
         _condition('d', '171', abatement: '2026-02-01'),
       ]);
       final hib = _group(r, 'Hib').map((f) => f.earliestDate).toList();
-      // The Condition's last day applying is the day before its abatement;
-      // 6 months from it (Hib's minimum interval from 171).
-      expect(hib, contains(VaxDate(2026, 7, 31)));
+      // "end date + 6 months" (Hib's minimum interval from 171).
+      expect(hib, contains(VaxDate(2026, 8, 1)));
       expect(_notes(r), contains('transplant-date-needed'));
+    });
+
+    test('childhood Hib doses before it do not complete the series after '
+        'the transplant', () {
+      final r = _forecast('2020-01-01', '2026-03-01', [
+        _dose('h1', '48', '2020-03-01'),
+        _dose('h2', '48', '2020-05-01'),
+        _dose('h3', '48', '2020-07-01'),
+        _dose('h4', '48', '2021-01-01'),
+        _condition('h', '004', onset: '2026-01-15'),
+        _condition('d', '171', abatement: '2026-02-01'),
+      ]);
+      expect(
+        _group(r, 'Hib').map((f) => f.earliestDate),
+        contains(VaxDate(2026, 8, 1)),
+      );
     });
   });
 
@@ -255,6 +279,23 @@ void main() {
       expect(_notes(r), contains('art-start-date-needed'));
     });
 
+    test('marked inactive with no end date: the same', () {
+      final c = _condition('art', '120', onset: '2025-01-01');
+      ((c['resource'] as Map<String, dynamic>)['clinicalStatus']
+          as Map<String, dynamic>)['coding'] = [
+        {
+          'system': 'http://terminology.hl7.org/CodeSystem/condition-clinical',
+          'code': 'inactive',
+        },
+      ];
+      final r = _forecast('2018-01-01', '2026-03-01', records(c));
+      expect(
+        _group(r, 'MMR').map((f) => f.status),
+        everyElement(SeriesStatus.complete),
+      );
+      expect(_notes(r), contains('art-start-date-needed'));
+    });
+
     test('ended: the same', () {
       final r = _forecast(
         '2018-01-01',
@@ -274,5 +315,29 @@ void main() {
       );
       expect(_notes(r), contains('art-start-date-needed'));
     });
+  });
+
+  test('a delivery dated only to the month ends the pregnancy on its last '
+      'day', () {
+    Map<String, dynamic> icd(String id, String code, String onset) => {
+      'name': 'condition',
+      'resource': {
+        'resourceType': 'Condition',
+        'id': id,
+        'code': {
+          'coding': [
+            {'system': 'http://hl7.org/fhir/sid/icd-10-cm', 'code': code},
+          ],
+        },
+        'subject': {'reference': 'Patient/1'},
+        'onsetDateTime': onset,
+      },
+    };
+    final r = _forecast('1995-01-01', '2026-03-15', [
+      icd('p', 'Z3A.30', '2026-01-01'),
+      icd('d', 'Z39.2', '2026-03'),
+    ]);
+    expect(pregnantOn(r.patient, VaxDate(2026, 3, 15)), isTrue);
+    expect(pregnantOn(r.patient, VaxDate(2026, 4, 1)), isFalse);
   });
 }

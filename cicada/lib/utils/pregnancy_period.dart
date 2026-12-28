@@ -224,13 +224,20 @@ List<VaxDate> pregnancyEndDates(
   final dates = <VaxDate>[];
   for (final c in conditions) {
     if (!endsPregnancy(c.code)) continue;
-    final date = _anchor(periodOfCondition(c, birthdate), c.recordedDate);
+    // A delivery or loss dated only to the month ends the pregnancy on the
+    // month's last day (OpenEvidence 2026-12-27, condition-end-date: "use the
+    // last day of that month"; "only a confirmed end of pregnancy should
+    // clear").
+    final date =
+        VaxDate.tryFhirEnd(c.onsetDateTime) ??
+        _anchor(periodOfCondition(c, birthdate), c.recordedDate);
     if (date != null) dates.add(date);
   }
   for (final r in others) {
     if (!endsPregnancy(r.code)) continue;
     final date =
-        VaxDate.tryFhirEnd(r.period?.end) ?? VaxDate.tryFhir(r.period?.start);
+        VaxDate.tryFhirEnd(r.period?.end) ??
+        VaxDate.tryFhirEnd(r.period?.start);
     if (date != null) dates.add(date);
   }
   return dates;
