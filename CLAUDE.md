@@ -669,11 +669,13 @@ test cases send CDSi observation codes directly and never reach this path**;
   immunosuppressive (158) and radiation (159) therapy block from 14 days before the start to 3 months
   after the end, with notes therapy-starting-soon (15-28 days before) and anti-b-cell-wait (158, 3-6
   months after), OpenEvidence 2026-12-28 (`oe_answers/therapy-wait-hiv-mmr-2026-12-28.md`). HIV (186)
-  with no stated immune status (154, 155, 026) makes MMR and varicella Not Recommended, reason
-  cd4-result-needed, unless immune or complete (`utils/hiv_cd4_hold.dart`, `VaxAntigen._holdForCd4`;
-  CDC mode only), with note hiv-cd4-unconfirmed; no CDC case checks MMR or varicella with plain HIV.
-  A multi-antigen group whose antigens are all aged out or not recommended is now reported with that
-  status (`_terminalForecast`), as single-antigen groups were. Not built: drug-specific waits (anti-B-cell 6 months, leflunomide, alemtuzumab, cladribine,
+  with no stated immune status (154, 155, 026) keeps a still-needed MMR or varicella series Not Complete
+  with no dates, reason cd4-result-needed, ImmDS forecast status `conditional` ("Needed, on hold"),
+  unless immune or complete (`utils/hiv_cd4_hold.dart`, `VaxAntigen._holdForCd4`; CDC mode only), with
+  note hiv-cd4-unconfirmed; no CDC case checks MMR or varicella with plain HIV. Status Not Recommended
+  was tried and dropped, measured 2026-12-28: with measles immunity (020) MMR read Immune and the mumps
+  and rubella hold vanished; a health care worker's held risk dose hid behind the complete standard
+  series. Not built: drug-specific waits (anti-B-cell 6 months, leflunomide, alemtuzumab, cladribine,
   steroid dose) and reading CD4 results; both need drug and lab codes mapped first.
 
 ### ImmDS Server
