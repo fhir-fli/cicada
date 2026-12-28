@@ -149,8 +149,12 @@ Period? _waited(Period? period, WaitingPeriod wait) {
       : start;
   VaxDate? to;
   if (wait.afterEvent != null) {
-    // Timed from the event; its end does nothing.
-    to = start == null ? end : _lastBlocked(start, wait.afterEvent!);
+    // Timed from the event; its end does nothing, except as the latest
+    // possible date of an event with no date of its own (OpenEvidence
+    // 2026-12-27: "It may be used only as the latest possible date of a
+    // one-time event").
+    final event = start ?? end;
+    to = event == null ? null : _lastBlocked(event, wait.afterEvent!);
   } else if (wait.afterEnd != null) {
     // Ongoing while it has no end.
     to = end == null ? null : _lastBlocked(end, wait.afterEnd!);

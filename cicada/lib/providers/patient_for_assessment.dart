@@ -189,7 +189,18 @@ class PatientForAssessment extends _$PatientForAssessment {
                       ? null
                       : 'MedicationStatement/${resource.id}',
                   period: _periodOf(resource.effectiveX),
-                  point: _isPoint(resource.effectiveX),
+                  // R4 medication-statement-status (hl7.fhir.r4.core#4.0.1
+                  // CodeSystem-medication-statement-status.json, read
+                  // 2026-12-28, verbatim): active "The medication is still
+                  // being taken." A single date on such a statement is not
+                  // one dose.
+                  point:
+                      _isPoint(resource.effectiveX) &&
+                      !const {
+                        'active',
+                        'intended',
+                        'on-hold',
+                      }.contains(resource.status.toString()),
                   medication: true,
                   results: const <(String, String)>{},
                 ));

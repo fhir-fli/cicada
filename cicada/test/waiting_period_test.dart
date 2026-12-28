@@ -192,6 +192,33 @@ void main() {
     expect(_mmrBlocked('2025-04-10', ig), isFalse);
   });
 
+  test('an immune globulin known only by an end date is timed from it', () {
+    final ig = [_condition('ig', '125', abatement: '2026-01-01')];
+    expect(_mmrBlocked('2026-03-30', ig), isTrue);
+    expect(_mmrBlocked('2026-04-01', ig), isFalse);
+  });
+
+  test('an active MedicationStatement with one date is still being taken', () {
+    final chemo = [
+      {
+        'name': 'medication',
+        'resource': {
+          'resourceType': 'MedicationStatement',
+          'id': 's',
+          'status': 'active',
+          'medicationCodeableConcept': {
+            'coding': [
+              {'system': _cdsi, 'code': '168'},
+            ],
+          },
+          'subject': {'reference': 'Patient/1'},
+          'effectiveDateTime': '2026-01-10',
+        },
+      },
+    ];
+    expect(_mmrBlocked('2026-06-01', chemo), isTrue);
+  });
+
   group('influenza antivirals (48 hours) and live influenza vaccine', () {
     test('one dose on a day blocks through the second day after', () {
       final dose = [
