@@ -171,7 +171,11 @@ String buildRspZ42(
         .toList();
     final notes = issues.where((i) => _expressions(i).contains(ref)).toList();
     usedIssues.addAll(notes);
-    if (evals.isEmpty && notes.isEmpty) continue;
+    // Every dose stays in the history, evaluated or not: Table 11-3, "Exactly
+    // one high confidence match found": "Response includes a complete
+    // immunization history" (CDC guide release 1.5, read 2026-12-28,
+    // verbatim). A dose with neither evaluation nor note is its ORC, RXA and
+    // RXR alone (Table 12-1 brackets the observation group).
     body
       ..add(dose.orc)
       ..add(rxa);

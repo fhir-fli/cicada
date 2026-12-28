@@ -43,3 +43,15 @@ files or the errata.
 - `source_defects.tsv` (by hand): defects in HL7's maps that cicada reports
   and does not correct, each with why; the corrected ones are in
   lib/src/maps/errata.dart.
+- `aira_proof_summary.txt`, `aira_proof_differences.tsv` (`run_aira_proof.sh
+  <work dir>`): proof 2 of V2-PLAN.md. AIRA's own forecast reader
+  (VaccineForecastConnector `IISConnector`, commit ff8008ba) sends every CDC
+  case to the SOAP service as a VXU and a QBP Z44; `aira_compare.dart` checks
+  what it read against the FHIR forecast for the history it sent. Rows
+  starting "known: " are the reader's limits, not differences. 2026-12-28:
+  1,425 cases, no reader issue, no PROBLEM line, one query each, every
+  forecast and evaluation equal; known: 3,202 series names (59780-7) in
+  evaluation sets the reader has no branch for, 46 recurring-dose numbers the
+  reply leaves out (OpenEvidence 2026-12-25), 158 series statuses it has no
+  code for (157 Immune LA27183-5, 1 Not Recommended LA4695-8); every series
+  status code on the wire equal to FHIR's; every dose sent echoed in the reply.
