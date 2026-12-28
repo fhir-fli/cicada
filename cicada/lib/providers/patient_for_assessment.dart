@@ -796,6 +796,13 @@ class PatientForAssessment extends _$PatientForAssessment {
             assessmentDate: assessedOn,
           )
         : null;
+    // OpenEvidence 2026-12-27 (oe_answers/condition-end-date-2026-12-27.md):
+    // a lasting history or a transplant is not cleared by an end date
+    // ([withEndRules]); the notes read the observations as sent.
+    final endNotes = [
+      ...endedLastingNotes(observations, assessedOn, observationSources),
+      ...eventDateNotes(observations, assessedOn, observationSources),
+    ];
     return VaxPatient(
       assessmentDate: assessedOn,
       birthdate: birthdate ?? VaxDate(1900, 01, 01),
@@ -804,7 +811,7 @@ class PatientForAssessment extends _$PatientForAssessment {
       conditions: conditions,
       immunizations: immunizations,
       observations: VaxObservations(
-        observation: observations,
+        observation: withEndRules(observations),
         pregnancyDating: dating,
       ),
       allergies: allergies,
@@ -817,6 +824,7 @@ class PatientForAssessment extends _$PatientForAssessment {
       clinicalNotes: [
         ...clinicalNotes,
         ...immuneComplexNotes,
+        ...endNotes,
         ...influenzaTypePrecautionNotes(
           metCodes,
           mrnaAllowed: _mrnaInfluenzaAllowed(bd, assessedOn),

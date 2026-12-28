@@ -7,6 +7,7 @@ export 'fhir_xml_to_json.dart';
 export 'forecast_trace.dart';
 export 'gender_from_patient.dart';
 export 'is_substandard.dart';
+export 'observation_end_rules.dart';
 export 'observations_from_resources.dart';
 export 'parameters_from_bundle.dart';
 export 'partial_dose.dart';

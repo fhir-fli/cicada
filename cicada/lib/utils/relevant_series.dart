@@ -24,6 +24,17 @@ List<Series> relevantSeries(VaxPatient patient, List<Series> oldSeries) {
       return true;
     }
     if (s.seriesType == SeriesType.risk) {
+      // DELIBERATE DEVIATION (CDSi has no end-date rule, logic specification
+      // v4.6 DEFPATIENT-012): an ART series is not relevant while recorded
+      // antiretroviral therapy is not known to be under way (OpenEvidence
+      // 2026-12-27, [artNotUnderWay]).
+      if (seriesTimedFromArt(s) &&
+          artNotUnderWay(
+            patient.observations.observation,
+            patient.assessmentDate,
+          )) {
+        return false;
+      }
       return applicable(s, requireBeginAge: requireBeginAge).isNotEmpty;
     }
     return false;

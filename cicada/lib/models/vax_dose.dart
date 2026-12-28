@@ -587,18 +587,13 @@ class VaxDose {
   }
 
   VaxDate? getObservationDate(ObservationCode? relevantObs) {
-    if (relevantObs == null || observations == null) return null;
-    final obsIndex = observations!.codesAsInt?.indexWhere(
-      (element) => element == relevantObs.codeAsInt,
+    // CALCDTINT-9: the most recent observation's date; an end date alone
+    // never dates it in evaluation ([observationEventDate]).
+    return observationEventDate(
+      observations?.observation,
+      relevantObs?.code,
+      forecast: false,
     );
-    if (obsIndex == null || obsIndex == -1) {
-      return null;
-    }
-    final obs = observations!.observation![obsIndex];
-    // CALCDTINT-9: Use period.start (the date the observation occurred),
-    // fallback to period.end
-    return VaxDate.tryFhir(obs.period?.start) ??
-        VaxDate.tryFhir(obs.period?.end);
   }
 
   bool isLiveVirusConflict(

@@ -869,15 +869,13 @@ class VaxSeries {
   /// Per CALCDTINT-9: Get the observation date from the most recent active
   /// patient observation matching the given observation code.
   VaxDate? _getObservationDateForForecast(ObservationCode? relevantObs) {
-    if (relevantObs == null) return null;
-    final obsIndex = observations.codesAsInt?.indexWhere(
-      (element) => element == relevantObs.codeAsInt,
+    // The most recent observation's date; a transplant known only by its end
+    // is timed from that end, labelled provisional ([observationEventDate]).
+    return observationEventDate(
+      observations.observation,
+      relevantObs?.code,
+      forecast: true,
     );
-    if (obsIndex == null || obsIndex == -1) return null;
-    final obs = observations.observation![obsIndex];
-    // Use period.start (the date the observation occurred), fallback to end
-    return VaxDate.tryFhir(obs.period?.start) ??
-        VaxDate.tryFhir(obs.period?.end);
   }
 
   /// Compute candidateEarliestDate for the current targetDose.

@@ -515,7 +515,26 @@ void main() {
       expect(r.agMap['Measles']?.contraindication, isTrue);
     });
 
+    // 031 Tuberculosis: a state that clears on its end date (OpenEvidence
+    // 2026-12-27, oe_answers/condition-end-date-2026-12-27.md, question 1).
     test('an abated group contraindication no longer applies', () {
+      final r = _forecast([
+        _condition(
+          'x',
+          '031',
+          '2025-05-01',
+          system: cdsi,
+          abatement: '2025-06-01',
+        ),
+      ]);
+      expect(r.agMap['Measles']?.contraindication, isFalse);
+    });
+
+    // Until 2026-12-27 this record (091, severe allergic reaction after a
+    // measles dose) stopped counting at its abatement. OpenEvidence
+    // 2026-12-27: a permanent history "Does not clear; flag for clinician
+    // review".
+    test('an abated allergy contraindication still applies', () {
       final r = _forecast([
         _condition(
           'x',
@@ -525,7 +544,7 @@ void main() {
           abatement: '2025-06-01',
         ),
       ]);
-      expect(r.agMap['Measles']?.contraindication, isFalse);
+      expect(r.agMap['Measles']?.contraindication, isTrue);
     });
 
     test('a delivery code ends a current pregnancy', () {

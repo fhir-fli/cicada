@@ -101,6 +101,19 @@ class VaxDate extends DateTime {
   static VaxDate? tryFhir(FhirDateTimeBase? value) =>
       value?.year == null ? null : VaxDate.fromFhir(value!);
 
+  /// [value] read as an end date: a missing day is the last day of its
+  /// month, a missing month 31 December. OpenEvidence 2026-12-27
+  /// (oe_answers/condition-end-date-2026-12-27.md, safeguards): "if only the
+  /// month is known, use the last day of that month as the end date." Null
+  /// when it has no year.
+  static VaxDate? tryFhirEnd(FhirDateTimeBase? value) {
+    final year = value?.year;
+    if (year == null) return null;
+    if (value!.month == null) return VaxDate(year, 12, 31);
+    if (value.day == null) return VaxDate(year, value.month! + 1, 0);
+    return VaxDate.fromFhir(value);
+  }
+
   // A plain FHIR date, read without building a DateTime.
   static final _plainDate = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$');
 

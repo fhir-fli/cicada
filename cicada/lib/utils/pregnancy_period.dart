@@ -148,7 +148,7 @@ List<Period> pregnancyPeriods(
                     ? week0[i]!.change('4 weeks') <= d
                     : anchors[i]! <= d)
                   d.change('-1 day'),
-            ?VaxDate.tryFhir(records[i].period.end),
+            ?VaxDate.tryFhirEnd(records[i].period.end),
           ]).toFhirDateTime(),
         ),
   ];
@@ -230,7 +230,7 @@ List<VaxDate> pregnancyEndDates(
   for (final r in others) {
     if (!endsPregnancy(r.code)) continue;
     final date =
-        VaxDate.tryFhir(r.period?.end) ?? VaxDate.tryFhir(r.period?.start);
+        VaxDate.tryFhirEnd(r.period?.end) ?? VaxDate.tryFhir(r.period?.start);
     if (date != null) dates.add(date);
   }
   return dates;
