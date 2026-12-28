@@ -23,7 +23,7 @@ case is a real defect in cicada.**
 |---|---|---|
 | 1. `2016-UC-0130` Tdap year | **cicada** | no ACIP basis for a Tdap dated before conception; CDC cell defective |
 | 1./2. past-due minus-1-day | **cicada** (convention) | ACIP defines no overdue date; it is CDSi's FORECASTDT-3, and CDC applies it elsewhere |
-| 3. orthopox HCP (obs 235) | **recommendation stands → CDSi data defect** | ACIP 2022 still lists HCP caring for orthopox patients (SCDM); report to CDC |
+| 3. orthopox HCP (obs 235) | **superseded 2026-12-28: CDC data right, CDC row stale** | CDC removed 235 and 240 on purpose; ACIP 2023 (MMWR 2025;74(22), PMID 40531798) does not routinely recommend mpox vaccine for health care personnel; cicada_generator/lib/crosswalk/cdc_answers/cdsi-findings-1-9-reply.md |
 | 4. RSV chronic lung disease | **cicada / current data** | the criterion is CLD **of prematurity requiring medical support**, not generic CLD |
 | 5. cholera minimum age | **cicada** | ACIP extended CVD 103-HgR to ages 2–17 in Feb 2022; the 18-year row predates it |
 | 6. `2016-UC-0198` meningococcal | 🔴 **CDC row — cicada was clinically wrong** | a 39-year-old microbiologist gets **1 MenACWY dose**, boosted every 5 years; not an infant schedule — **fixed in `228b8935`** |

@@ -210,9 +210,11 @@ const rulings = <String, Ruling>{
   ),
   '2022-UC-0030': Ruling(
     citation:
-        'CDSI-OE-ADJUDICATED.md §3 (2026-08-19): observation 235 (HCP caring '
-        'for orthopox patients) is defined in the data and named by no '
-        'series, a CDSi data defect; CDC-REPORT.md §1',
+        'CDC reply to CDC-REPORT.md §1 '
+        '(cdc_answers/cdsi-findings-1-9-reply.md): observations 235 and 240 '
+        'were removed on purpose, the data is right and the case will be '
+        'updated or removed; ACIP 2023 (MMWR 2025;74(22)) does not routinely '
+        'recommend mpox vaccine for HCP',
     mismatches: [
       'dose 2022-UC-0030_dose1: not found in any evaluated series (expected Valid, seriesType=risk)',
       '[Orthopoxvirus] no forecast produced',
@@ -220,9 +222,11 @@ const rulings = <String, Ruling>{
   ),
   '2022-UC-0031': Ruling(
     citation:
-        'CDSI-OE-ADJUDICATED.md §3 (2026-08-19): observation 235 (HCP caring '
-        'for orthopox patients) is defined in the data and named by no '
-        'series, a CDSi data defect; CDC-REPORT.md §1',
+        'CDC reply to CDC-REPORT.md §1 '
+        '(cdc_answers/cdsi-findings-1-9-reply.md): observations 235 and 240 '
+        'were removed on purpose, the data is right and the case will be '
+        'updated or removed; ACIP 2023 (MMWR 2025;74(22)) does not routinely '
+        'recommend mpox vaccine for HCP',
     mismatches: [
       'dose 2022-UC-0031_dose1: not found in any evaluated series (expected Valid, seriesType=risk)',
       'dose 2022-UC-0031_dose2: not found in any evaluated series (expected Valid, seriesType=risk)',

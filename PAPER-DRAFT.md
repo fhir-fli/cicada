@@ -247,12 +247,21 @@ VaccineForecastConnector commit ff8008ba]
 row; CDC data defect; ruled against cicada and engine changed; no
 specification rule. Source: CDSI-OE-ADJUDICATED.md, CDSI-DISPUTED-CASES.md.]
 
-**Problems found in CDC's materials** (sent to CDC 2026-12-20): nine,
-including a condition defined but used by no series, a meningococcal series
-with no maximum start age, a SNOMED CT code with an extra leading digit, and
-nineteen inactive SNOMED CT concepts in the supporting data. The
-underlying-conditions test cases (version 4.6) predate the supporting data
-(4.66). [src: CDC-REPORT.md, findings 1–9]
+**Problems reported to CDC** (sent 2026-12-20; CDC replied by 2026-12-28).
+Nine reported. CDC agreed with or will act on seven: a meningococcal infant
+series with no maximum start age (a known issue, for a future release), a test
+case expecting an evaluation reason the data cannot produce, the
+underlying-conditions test cases (version 4.6) predating the supporting data
+(4.66) (CDC is updating them), a case sending an observation no RSV series
+can use for that child (already fixed internally), Tdap in pregnancy also
+gated on recorded sex, a SNOMED CT code with an extra leading digit, and
+nineteen inactive SNOMED CT concepts. One is under investigation (a
+pneumococcal age floor that also stops a continuing series). One was our
+error: an orthopoxvirus observation for health care personnel that no series
+uses was removed on purpose, because ACIP no longer routinely recommends that
+group (MMWR 2025;74(22)). [src: CDC-REPORT.md findings 1-9;
+cicada_generator/lib/crosswalk/cdc_answers/cdsi-findings-1-9-reply.md]
+[TO DO: findings 10-14, sent when?]
 
 **Chart codes.**
 
