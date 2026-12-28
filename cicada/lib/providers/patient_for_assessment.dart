@@ -845,6 +845,20 @@ class PatientForAssessment extends _$PatientForAssessment {
     final endNotes = [
       ...endedLastingNotes(observations, assessedOn, observationSources),
       ...eventDateNotes(observations, assessedOn, observationSources),
+      ...therapyWaitNotes(observations, assessedOn, observationSources),
+      // OpenEvidence 2026-12-28: "this should appear as an urgent task".
+      if (hivCd4Unconfirmed(observations))
+        (
+          code: 'hiv-cd4-unconfirmed',
+          text: hivCd4HoldText,
+          references: [
+            for (final c in hivObservations)
+              for (final s
+                  in observationSources[c] ?? const <SupportingResource>{})
+                ?s.reference,
+          ],
+          observations: const ['186'],
+        ),
     ];
     return VaxPatient(
       assessmentDate: assessedOn,

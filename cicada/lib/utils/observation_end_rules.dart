@@ -107,7 +107,79 @@ Map<String, WaitingPeriod> get waitingPeriods {
       afterEnd: span(t) ?? span(c),
     );
   }
+  // CDC's contraindication text gives immunosuppressive (158) and radiation
+  // (159) therapy no waiting period. OpenEvidence 2026-12-28
+  // (oe_answers/therapy-wait-hiv-mmr-2026-12-28.md): "Immunosuppressive
+  // therapy, drug unknown | 3 months"; "Radiation therapy | 3 months"; before
+  // therapy, "Days 1-14 before the start: block".
+  for (final code in therapyObservations) {
+    out[code] ??= (before: '14 days', afterEvent: null, afterEnd: '3 months');
+  }
   return out;
+}
+
+/// CDSi 158 Immunosuppressive therapy and 159 Radiation therapy.
+const Set<String> therapyObservations = {'158', '159'};
+
+/// Notes around immunosuppressive and radiation therapy (OpenEvidence
+/// 2026-12-28): "Days 15-28 before the start: show a caution, not a block";
+/// and for immunosuppressive therapy, "From 3 to 6 months, add a note: 'If
+/// this was an anti-B-cell drug, wait at least 6 months.'" [observations]
+/// are as read, before [withEndRules].
+List<ClinicalNote> therapyWaitNotes(
+  List<VaxObservation> observations,
+  VaxDate assessedOn,
+  Map<String, Set<SupportingResource>> sources,
+) {
+  List<String> refs(String code) => [
+    for (final s in sources[code] ?? const <SupportingResource>{}) ?s.reference,
+  ];
+  final notes = <ClinicalNote>[];
+  for (final code in therapyObservations) {
+    final mine = observations.where((o) => o.observationCode == code);
+    if (mine.isEmpty) continue;
+    final title = mine.first.observationTitle ?? 'Therapy';
+    final soon = mine
+        .map((o) => VaxDate.tryFhir(o.period?.start))
+        .whereType<VaxDate>()
+        .where(
+          (s) =>
+              s.change('-28 days') <= assessedOn &&
+              assessedOn < s.change('-14 days'),
+        )
+        .toList();
+    if (soon.isNotEmpty) {
+      notes.add((
+        code: 'therapy-starting-soon',
+        text:
+            '$title starts on ${soon.reduce((a, b) => a < b ? a : b)}. Live '
+            'vaccines are best given at least 4 weeks before it starts and '
+            'are not given in the 14 days before.',
+        references: refs(code),
+        observations: [code],
+      ));
+    }
+    if (code != '158') continue;
+    final ends = mine
+        .map((o) => VaxDate.tryFhirEnd(o.period?.end))
+        .whereType<VaxDate>()
+        .toList();
+    final ongoing = mine.any((o) => o.period?.end == null);
+    if (ongoing || ends.isEmpty) continue;
+    final end = ends.reduce((a, b) => a > b ? a : b);
+    if (end.change('3 months') <= assessedOn &&
+        assessedOn < end.change('6 months')) {
+      notes.add((
+        code: 'anti-b-cell-wait',
+        text:
+            'Immunosuppressive therapy ended on $end. If this was an '
+            'anti-B-cell drug, wait at least 6 months before a live vaccine.',
+        references: refs(code),
+        observations: [code],
+      ));
+    }
+  }
+  return notes;
 }
 
 /// [observations] with the end rules applied (OpenEvidence 2026-12-27): the

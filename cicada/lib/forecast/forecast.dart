@@ -475,6 +475,11 @@ _forecastDetail(Iterable<VaxSeries> series) {
   final guidance = <String>{};
   final contraCvx = <String>{};
   for (final s in series) {
+    // A dose on hold for CD4 speaks for the group over any other reason
+    // (OpenEvidence 2026-12-28, [ForecastReason.cd4ResultNeeded]).
+    if (s.forecastReason == ForecastReason.cd4ResultNeeded) {
+      reason = s.forecastReason;
+    }
     reason ??= s.forecastReason;
     if (s.administrativeGuidance.trim().isNotEmpty) {
       guidance.add(s.administrativeGuidance.trim());

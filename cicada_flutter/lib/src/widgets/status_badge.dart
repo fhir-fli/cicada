@@ -36,6 +36,7 @@ class StatusBadge extends StatelessWidget {
     ForecastCategory.dueNow => (CicadaTheme.statusDue, 'Due Now'),
     ForecastCategory.dueSoon => (CicadaTheme.statusDue, 'Due Soon'),
     ForecastCategory.upcoming => (CicadaTheme.statusNotRecommended, 'Upcoming'),
+    ForecastCategory.onHold => (CicadaTheme.statusDue, 'On Hold'),
     ForecastCategory.contraindicated => (
       CicadaTheme.statusContraindicated,
       'Contraindicated',

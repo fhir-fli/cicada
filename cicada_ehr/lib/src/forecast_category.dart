@@ -15,6 +15,11 @@ enum ForecastCategory {
   /// Recommended date is more than 30 days out.
   upcoming,
 
+  /// Needed, but on hold until something is confirmed: no dates
+  /// ([ForecastReason.cd4ResultNeeded], OpenEvidence 2026-12-28: "Needed, on
+  /// hold: confirm CD4").
+  onHold,
+
   /// Series is complete.
   complete,
 
@@ -35,6 +40,7 @@ enum ForecastCategory {
     dueNow => 'Due Now',
     dueSoon => 'Due Soon',
     upcoming => 'Upcoming',
+    onHold => 'On Hold',
     complete => 'Complete',
     immune => 'Immune',
     contraindicated => 'Contraindicated',
@@ -43,6 +49,8 @@ enum ForecastCategory {
   };
 
   /// Whether this category represents a vaccine the patient should act on.
+  /// [onHold] is not: its vaccine is not to be given yet; it has its own
+  /// section.
   bool get isActionable => this == overdue || this == dueNow || this == dueSoon;
 }
 
@@ -63,6 +71,9 @@ ForecastCategory categorize(
     case SeriesStatus.notRecommended:
       return ForecastCategory.notRecommended;
     case SeriesStatus.notComplete:
+      if (forecast.forecastReason == ForecastReason.cd4ResultNeeded) {
+        return ForecastCategory.onHold;
+      }
       // Check past due first
       final pastDue = forecast.pastDueDate;
       if (_isValid(pastDue) && assessmentDate.isAfter(pastDue!)) {

@@ -70,12 +70,37 @@ class VaxAntigen {
       for (final key in groups.keys) {
         groups[key]!.forecast(evidenceOfImmunity, vaccineContraindications);
       }
+      _holdForCd4();
     } else {
       // Propagate contraindicated status to all series
       for (final key in groups.keys) {
         for (final s in groups[key]!.series) {
           s.seriesStatus = SeriesStatus.contraindicated;
         }
+      }
+    }
+  }
+
+  /// 🛑 DELIBERATE DEVIATION FROM CDSi (OpenEvidence 2026-12-28,
+  /// [hivCd4Unconfirmed]): with HIV recorded and no immune status, a series
+  /// that still needs a dose stays needed with no dates, reason
+  /// [ForecastReason.cd4ResultNeeded]: the ruling's row is "Needed, on hold:
+  /// confirm CD4". An immune patient or a complete series is left alone.
+  void _holdForCd4() {
+    if (evidenceOfImmunity ||
+        !hivHeldAntigens.contains(targetDisease) ||
+        !hivCd4Unconfirmed(observations.observation)) {
+      return;
+    }
+    for (final group in groups.values) {
+      for (final s in group.series) {
+        if (s.seriesStatus != SeriesStatus.notComplete) continue;
+        s
+          ..candidateEarliestDate = null
+          ..adjustedRecommendedDate = null
+          ..adjustedPastDueDate = null
+          ..latestDate = null
+          ..forecastReason = ForecastReason.cd4ResultNeeded;
       }
     }
   }

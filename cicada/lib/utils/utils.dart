@@ -6,6 +6,7 @@ export 'fhir_json_to_xml.dart';
 export 'fhir_xml_to_json.dart';
 export 'forecast_trace.dart';
 export 'gender_from_patient.dart';
+export 'hiv_cd4_hold.dart';
 export 'is_substandard.dart';
 export 'observation_end_rules.dart';
 export 'observations_from_resources.dart';
