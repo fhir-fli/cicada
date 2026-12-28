@@ -74,8 +74,10 @@ List<ClinicalNote> endedLastingNotes(
   };
   for (final code in codes.toList()..sort()) {
     final mine = observations.where((o) => o.observationCode == code);
-    // Open on [assessedOn]: started, and no end on or before it (a
-    // Condition's end here is its abatement as written, the first day over).
+    // Open on [assessedOn]: started, and no end on or before it. A
+    // Condition's end here is its abatement as written, the first day over;
+    // another record's end is its own last day, so its note comes a day
+    // early, which only shows the review note on that day.
     bool open(VaxObservation o) {
       final start = VaxDate.tryFhir(o.period?.start) ?? VaxDate.min();
       final end = VaxDate.tryFhirEnd(o.period?.end);

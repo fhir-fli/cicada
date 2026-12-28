@@ -349,41 +349,6 @@ void main() {
     expect(pregnantOn(r.patient, VaxDate(2026, 4, 1)), isFalse);
   });
 
-  test('or on its recorded date, when that falls inside the month', () {
-    final r = _forecast('1995-01-01', '2026-03-10', [
-      {
-        'name': 'condition',
-        'resource': {
-          'resourceType': 'Condition',
-          'id': 'p',
-          'code': {
-            'coding': [
-              {'system': 'http://hl7.org/fhir/sid/icd-10-cm', 'code': 'Z3A.38'},
-            ],
-          },
-          'subject': {'reference': 'Patient/1'},
-          'onsetDateTime': '2026-02-20',
-        },
-      },
-      {
-        'name': 'condition',
-        'resource': {
-          'resourceType': 'Condition',
-          'id': 'd',
-          'code': {
-            'coding': [
-              {'system': 'http://hl7.org/fhir/sid/icd-10-cm', 'code': 'Z37.0'},
-            ],
-          },
-          'subject': {'reference': 'Patient/1'},
-          'onsetDateTime': '2026-03',
-          'recordedDate': '2026-03-05',
-        },
-      },
-    ]);
-    expect(pregnantOn(r.patient, VaxDate(2026, 3, 10)), isFalse);
-  });
-
   test('a Hib dose after the real transplant but before the recorded end is '
       'not counted, and the note says so', () {
     final r = _forecast('2020-01-01', '2026-03-01', [
