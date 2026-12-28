@@ -554,10 +554,14 @@ void main() {
         service,
       );
       expect(r.status, 200);
+      // An XML parser that follows XML 1.0 section 2.11 hands back a line
+      // feed for each carriage return in the CDATA section (package:xml does
+      // from some release on; CI's did on 2026-12-28), so either ends a
+      // segment here.
       final reply = only(
         r,
         'submitSingleMessageResponse',
-      ).getElement('return')!.innerText;
+      ).getElement('return')!.innerText.replaceAll('\n', '\r');
       expect(reply.split('\r').first, startsWith(r'MSH|^~\&|'));
       expect(_seg(reply, 'MSA').sublist(1, 3), ['AA', 'm1']);
       // The query goes through the same service.
@@ -572,7 +576,7 @@ void main() {
       final rsp = only(
         q,
         'submitSingleMessageResponse',
-      ).getElement('return')!.innerText;
+      ).getElement('return')!.innerText.replaceAll('\n', '\r');
       expect(_seg(rsp, 'MSH')[20], startsWith('Z42^'));
     });
 
