@@ -1,0 +1,21 @@
+2 open questions.
+
+Context: an immunization forecasting engine implementing CDC's Clinical Decision Support for Immunization (CDSi) logic reads conditions from the medical record. A record can carry a date the condition began and a date it ended (resolved, or the pregnancy ended). CDSi gives each patient observation a single "observation date" ("the date which a clinician determined the patient observation occurred or will occur") and calls an observation active when it is "applicable to a patient at the time of an evaluation or forecast". It never says how long an observation stays applicable or how to treat an end date.
+
+Question 1. When a record says a condition ended on a given date, does the condition still apply on that date itself?
+
+Examples:
+a) Moderate or severe acute illness, recorded as resolved on 1 March. Is vaccination on 1 March still deferred for the illness?
+b) Pregnancy, recorded as ended (delivery) on 1 March. Is MMR or varicella vaccine contraindicated on 1 March?
+c) Any other contraindication or precaution recorded with an end date.
+
+Our proposal: the end date is the first day the condition no longer applies. So vaccination is not deferred for (a) on 1 March, and (b) postpartum MMR and varicella can be given on 1 March. Our reasons: CDC says to vaccinate as soon as the acute illness has improved, and Immunize.org says MMR can be given any time after delivery, before discharge. Is that right, or should the end date itself still count as affected?
+
+Question 2. Some CDSi intervals are measured from the date of an event rather than from a previous dose: Hib doses after a hematopoietic stem cell transplant are timed from the transplant date, and measles, mumps and rubella doses from the date antiretroviral therapy began. If the record gives only an end date for that event (no start or onset date), what should the engine do?
+
+Options:
+a) Measure the interval from the end date. The interval then starts later than it really did, so the next dose comes later than it would with the true date.
+b) Treat the event date as unknown, and forecast without that interval, with a note asking the clinician for the date.
+c) Something else.
+
+Our proposal: (a), because a later start never brings a dose earlier than recommended. Is that right?
