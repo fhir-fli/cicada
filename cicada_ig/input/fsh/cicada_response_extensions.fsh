@@ -32,6 +32,7 @@ Description: "Why the engine forecast what it did. The ImmDS ForecastReason code
 * #shared-clinical-decision-making "Recommended by shared clinical decision-making" "ACIP recommends this series by shared clinical decision-making rather than routinely, so it is not a care gap. Read from CDC's own marking in the series name, and for HPV from the 27-45 year band CDC states in its guidance. No CDSi or ImmDS concept; ICE calls it CLINICAL_PATIENT_DISCRETION."
 * #pregnancy-timing-unknown "Indicated in pregnancy; timing unknown" "The patient is pregnant and the series counts from the onset of pregnancy (CDSi observation 170), but nothing in the chart dates the pregnancy. Indicated, not due; no dates are forecast. Enter a due date or gestational age."
 * #pregnancy-window-closed "Window closed; plan infant RSV antibody" "The maternal RSV vaccine window, 32 weeks 0 days through 36 weeks 6 days of gestation, has passed or falls wholly outside CDC's maternal RSV season. Never shown as overdue (OpenEvidence 2026-12-24). Plan RSV monoclonal antibody for the infant."
+* #cd4-result-needed "Not recommended until CD4 is confirmed" "HIV infection is recorded with no immune status, so MMR and varicella vaccine are needed but on hold until CD4 percentage and count are confirmed (OpenEvidence 2026-12-28). Not shown when the patient is immune or the series is complete."
 
 ValueSet: CicadaForecastReasonVS
 Id: forecast-reason-vs

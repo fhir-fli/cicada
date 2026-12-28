@@ -1634,6 +1634,7 @@ CodeableConcept _mapForecastReason(ForecastReason reason) {
       null,
       null,
     ),
+    ForecastReason.cd4ResultNeeded => ('cd4-result-needed', null, null),
   };
 
   return CodeableConcept(

@@ -75,7 +75,17 @@ enum ForecastReason {
   /// 🛑 DELIBERATE DEVIATION FROM CDSi, OpenEvidence 2026-12-24
   /// (engine-pregnancy-dating-recall-2026-12-24.md 1b): "From 37 weeks 0
   /// days show 'window closed; plan infant RSV antibody', never 'overdue'."
-  pregnancyWindowClosed;
+  pregnancyWindowClosed,
+
+  /// HIV infection is recorded with no immune status (CDSi 154, 155, 026),
+  /// so MMR and varicella are not recommended until CD4 is confirmed.
+  ///
+  /// 🛑 DELIBERATE DEVIATION FROM CDSi, OpenEvidence 2026-12-28
+  /// (therapy-wait-hiv-mmr-2026-12-28.md): "No CD4 result ... Needed, on
+  /// hold: confirm CD4"; "If the engine can only show 'due' or 'not
+  /// recommended,' use 'not recommended until confirmed' for the no-CD4
+  /// row."
+  cd4ResultNeeded;
 
   static ForecastReason? fromString(String? string) {
     switch (string) {
@@ -105,6 +115,8 @@ enum ForecastReason {
         return ForecastReason.pregnancyTimingUnknown;
       case 'Window closed; plan infant RSV antibody':
         return ForecastReason.pregnancyWindowClosed;
+      case 'Not recommended until CD4 is confirmed':
+        return ForecastReason.cd4ResultNeeded;
       default:
         return null;
     }
@@ -141,6 +153,8 @@ enum ForecastReason {
         return 'Indicated in pregnancy; timing unknown';
       case pregnancyWindowClosed:
         return 'Window closed; plan infant RSV antibody';
+      case cd4ResultNeeded:
+        return 'Not recommended until CD4 is confirmed';
     }
   }
 

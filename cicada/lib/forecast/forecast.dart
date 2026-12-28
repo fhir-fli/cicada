@@ -488,6 +488,44 @@ _forecastDetail(Iterable<VaxSeries> series) {
   );
 }
 
+/// FORECASTVG-1, status aggregated per Table 9-4: when no series of any of
+/// [antigens] is a best patient series, but every prioritized series is aged
+/// out or not recommended, the vaccine group carries that terminal status, so
+/// consumers know why it has no forecast.
+VaccineGroupForecast? _terminalForecast(
+  String groupName,
+  List<VaxAntigen> antigens,
+) {
+  final allPrioritized = <VaxSeries>[];
+  for (final antigen in antigens) {
+    for (final group in antigen.groups.values) {
+      if (group.prioritizedSeries.isNotEmpty) {
+        allPrioritized.add(group.prioritizedSeries.first);
+      } else if (group.series.isNotEmpty) {
+        allPrioritized.add(group.series.first);
+      }
+    }
+  }
+  if (allPrioritized.isEmpty) return null;
+  final aggregated = _aggregateStatus(
+    allPrioritized.map((s) => s.seriesStatus).toList(),
+  );
+  if (aggregated != SeriesStatus.agedOut &&
+      aggregated != SeriesStatus.notRecommended) {
+    return null;
+  }
+  final detail = _forecastDetail(allPrioritized);
+  return VaccineGroupForecast(
+    vaccineGroupName: groupName,
+    status: aggregated,
+    antigenNames: [for (final a in antigens) a.targetDisease],
+    forecastReason: detail.reason,
+    administrativeGuidance: detail.guidance,
+    contraindicatedCvxCodes: detail.contraCvx,
+    contributingSeries: allPrioritized,
+  );
+}
+
 Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
   Map<String, VaxAntigen> agMap,
   VaxPatient patient,
@@ -511,35 +549,9 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
       final antigen = antigens.first;
       final bestList = _determineBestPatientSeries(antigen);
       if (bestList.isEmpty) {
-        // No best series — but if all prioritized series are aged out or
-        // not recommended, emit a VG forecast with that terminal status
-        // so consumers know the patient has aged out of this vaccine group.
-        final allPrioritized = <VaxSeries>[];
-        for (final group in antigen.groups.values) {
-          if (group.prioritizedSeries.isNotEmpty) {
-            allPrioritized.add(group.prioritizedSeries.first);
-          } else if (group.series.isNotEmpty) {
-            allPrioritized.add(group.series.first);
-          }
-        }
-        if (allPrioritized.isNotEmpty) {
-          final statuses = allPrioritized.map((s) => s.seriesStatus).toList();
-          final aggregated = _aggregateStatus(statuses);
-          if (aggregated == SeriesStatus.agedOut ||
-              aggregated == SeriesStatus.notRecommended) {
-            final detail = _forecastDetail(allPrioritized);
-            (result[groupName] ??= <VaccineGroupForecast>[]).add(
-              VaccineGroupForecast(
-                vaccineGroupName: groupName,
-                status: aggregated,
-                antigenNames: [antigen.targetDisease],
-                forecastReason: detail.reason,
-                administrativeGuidance: detail.guidance,
-                contraindicatedCvxCodes: detail.contraCvx,
-                contributingSeries: allPrioritized,
-              ),
-            );
-          }
+        final terminal = _terminalForecast(groupName, antigens);
+        if (terminal != null) {
+          (result[groupName] ??= <VaccineGroupForecast>[]).add(terminal);
         }
         continue;
       }
@@ -733,6 +745,16 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
       if (typePresent(risk: true)) true,
       if (typePresent(risk: false)) false,
     ];
+    if (passes.isEmpty) {
+      // No antigen has a best series: the same terminal forecast as a
+      // single-antigen group, so a vaccine group every antigen of which is
+      // aged out or not recommended is reported, not left out.
+      final terminal = _terminalForecast(groupName, antigens);
+      if (terminal != null) {
+        (result[groupName] ??= <VaccineGroupForecast>[]).add(terminal);
+      }
+      continue;
+    }
 
     for (final forRisk in passes) {
       final passBest = <String, List<VaxSeries>>{

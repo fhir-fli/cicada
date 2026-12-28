@@ -28,8 +28,10 @@ const Set<String> hivHeldAntigens = {
   'Varicella',
 };
 
-/// Whether HIV infection is recorded with no immune status (154, 155).
+/// Whether HIV infection is recorded with no immune status. CDC mode only:
+/// WHO mode numbers its observations its own way.
 bool hivCd4Unconfirmed(List<VaxObservation>? observations) {
+  if (currentForecastMode != ForecastMode.cdc) return false;
   final codes = {
     for (final o in observations ?? const <VaxObservation>[]) o.observationCode,
   };
@@ -37,17 +39,12 @@ bool hivCd4Unconfirmed(List<VaxObservation>? observations) {
       !codes.any(hivStatusObservations.contains);
 }
 
-/// OpenEvidence's suggested note, with varicella added as it ruled.
+/// OpenEvidence's suggested note, with varicella added as it ruled, and
+/// "if still needed" because the patient-level note is written before the
+/// forecast knows whether the patient is immune or complete.
 const String hivCd4HoldText =
-    'MMR and varicella vaccine are needed but on hold. HIV infection is '
-    'recorded with no current CD4 result, and ART is not confirmed. Check '
+    'MMR and varicella vaccine, if still needed, are on hold. HIV infection '
+    'is recorded with no current CD4 result, and ART is not confirmed. Check '
     'CD4 percentage and count now, and confirm ART status and dates. Give '
     'MMR promptly if CD4 criteria are met. If exposed to measles, seek urgent '
     'advice about immune globulin.';
-
-/// The contraindication that holds [hivHeldAntigens], on observation 186.
-final GroupContraindication hivCd4Hold = GroupContraindication(
-  observationCode: '186',
-  observationTitle: 'HIV Infection',
-  contraindicationText: hivCd4HoldText,
-);
