@@ -1089,7 +1089,11 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
         contraindicatedVaccineCode: contraindicatedList.isNotEmpty
             ? contraindicatedList
             : null,
-        forecastStatus: _mapForecastStatus(vgf.status, isOverdue: isOverdue),
+        forecastStatus: _mapForecastStatus(
+          vgf.status,
+          isOverdue: isOverdue,
+          conditional: vgf.forecastReason == ForecastReason.cd4ResultNeeded,
+        ),
         // Why the engine forecast this. The reason was computed on the series
         // and thrown away, so a reader saw "Not Complete, due <date>" with no
         // statement of why, and "Immune" with no statement of what made the
@@ -1424,7 +1428,10 @@ FhirExtension _seriesDetailExt(VaxSeries series) {
     ),
     FhirExtension(
       url: 'status'.toFhirUri,
-      valueCodeableConcept: _mapForecastStatus(series.seriesStatus),
+      valueCodeableConcept: _mapForecastStatus(
+        series.seriesStatus,
+        conditional: series.forecastReason == ForecastReason.cd4ResultNeeded,
+      ),
     ),
     if (series.targetDose > 0)
       FhirExtension(
@@ -1666,10 +1673,14 @@ CodeableConcept _mapForecastReason(ForecastReason reason) {
 ///    series"
 ///
 /// For [SeriesStatus.notComplete], pass [isOverdue] = true when the assessment
-/// date is past the past due date to distinguish `due` from `overdue`.
+/// date is past the past due date to distinguish `due` from `overdue`, and
+/// [conditional] = true for a dose needed but on hold
+/// ([ForecastReason.cd4ResultNeeded]): ImmDS `conditional` only, since
+/// neither HL7's recommendation status nor LOINC LL940-8 has such a code.
 CodeableConcept _mapForecastStatus(
   SeriesStatus status, {
   bool isOverdue = false,
+  bool conditional = false,
 }) {
   const cdsiSystem = 'http://hl7.org/fhir/us/immds/CodeSystem/ForecastStatus';
   const hl7System =
@@ -1677,6 +1688,18 @@ CodeableConcept _mapForecastStatus(
   const loincSystem = 'http://loinc.org';
 
   final codings = <Coding>[];
+  if (conditional && status == SeriesStatus.notComplete) {
+    return CodeableConcept(
+      coding: [
+        Coding(
+          system: cdsiSystem.toFhirUri,
+          code: 'conditional'.toFhirCode,
+          display: 'Conditional'.toFhirString,
+        ),
+      ],
+      text: 'Needed, on hold until CD4 is confirmed'.toFhirString,
+    );
+  }
 
   // Primary: the ImmDS ForecastStatus CodeSystem (hl7.fhir.us.immds 1.0.0).
   // Its codes are camelCase and its displays are the CDSi status text; the

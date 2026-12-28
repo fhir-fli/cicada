@@ -78,13 +78,15 @@ enum ForecastReason {
   pregnancyWindowClosed,
 
   /// HIV infection is recorded with no immune status (CDSi 154, 155, 026),
-  /// so MMR and varicella are not recommended until CD4 is confirmed.
+  /// so MMR and varicella are needed but on hold until CD4 is confirmed: no
+  /// dates, and ImmDS forecast status `conditional` ("The patient may be
+  /// recommended for vaccination depending on other attributes",
+  /// hl7.fhir.us.immds#1.0.0 CodeSystem-ForecastStatus.json, read
+  /// 2026-12-28, verbatim).
   ///
   /// 🛑 DELIBERATE DEVIATION FROM CDSi, OpenEvidence 2026-12-28
   /// (therapy-wait-hiv-mmr-2026-12-28.md): "No CD4 result ... Needed, on
-  /// hold: confirm CD4"; "If the engine can only show 'due' or 'not
-  /// recommended,' use 'not recommended until confirmed' for the no-CD4
-  /// row."
+  /// hold: confirm CD4".
   cd4ResultNeeded;
 
   static ForecastReason? fromString(String? string) {
@@ -115,7 +117,7 @@ enum ForecastReason {
         return ForecastReason.pregnancyTimingUnknown;
       case 'Window closed; plan infant RSV antibody':
         return ForecastReason.pregnancyWindowClosed;
-      case 'Not recommended until CD4 is confirmed':
+      case 'Needed, on hold until CD4 is confirmed':
         return ForecastReason.cd4ResultNeeded;
       default:
         return null;
@@ -154,7 +156,7 @@ enum ForecastReason {
       case pregnancyWindowClosed:
         return 'Window closed; plan infant RSV antibody';
       case cd4ResultNeeded:
-        return 'Not recommended until CD4 is confirmed';
+        return 'Needed, on hold until CD4 is confirmed';
     }
   }
 

@@ -83,9 +83,9 @@ class VaxAntigen {
 
   /// 🛑 DELIBERATE DEVIATION FROM CDSi (OpenEvidence 2026-12-28,
   /// [hivCd4Unconfirmed]): with HIV recorded and no immune status, a series
-  /// that still needs a dose is not recommended until CD4 is confirmed. An
-  /// immune patient or a complete series is left alone: the ruling's row is
-  /// "Needed, on hold".
+  /// that still needs a dose stays needed with no dates, reason
+  /// [ForecastReason.cd4ResultNeeded]: the ruling's row is "Needed, on hold:
+  /// confirm CD4". An immune patient or a complete series is left alone.
   void _holdForCd4() {
     if (evidenceOfImmunity ||
         !hivHeldAntigens.contains(targetDisease) ||
@@ -96,8 +96,10 @@ class VaxAntigen {
       for (final s in group.series) {
         if (s.seriesStatus != SeriesStatus.notComplete) continue;
         s
-          ..shouldRecieveAnotherDose = false
-          ..seriesStatus = SeriesStatus.notRecommended
+          ..candidateEarliestDate = null
+          ..adjustedRecommendedDate = null
+          ..adjustedPastDueDate = null
+          ..latestDate = null
           ..forecastReason = ForecastReason.cd4ResultNeeded;
       }
     }

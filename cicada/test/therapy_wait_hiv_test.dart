@@ -174,11 +174,15 @@ void main() {
     ForecastReason? reason(ForecastResult r, String group) =>
         r.vaccineGroupForecasts[group]?.first.forecastReason;
 
-    test('MMR and varicella not recommended until CD4 is confirmed', () {
+    test('MMR and varicella needed, on hold, with no dates', () {
       final r = _forecast('2026-03-01', hiv);
       for (final group in ['MMR', 'Varicella']) {
-        expect(status(r, group), SeriesStatus.notRecommended, reason: group);
-        expect(reason(r, group), ForecastReason.cd4ResultNeeded, reason: group);
+        final f = r.vaccineGroupForecasts[group]!.single;
+        expect(f.status, SeriesStatus.notComplete, reason: group);
+        expect(f.forecastReason, ForecastReason.cd4ResultNeeded, reason: group);
+        expect(f.earliestDate, isNull, reason: group);
+        expect(f.recommendedDate, isNull, reason: group);
+        expect(f.pastDueDate, isNull, reason: group);
       }
       expect(_notes(r), contains('hiv-cd4-unconfirmed'));
     });
@@ -197,12 +201,71 @@ void main() {
           },
         },
       ]);
-      expect(status(r, 'MMR'), SeriesStatus.notRecommended);
+      expect(reason(r, 'MMR'), ForecastReason.cd4ResultNeeded);
     });
 
-    test('the ImmDS response says why', () {
+    test('the ImmDS recommendation is conditional, with the reason and no '
+        'dates', () {
       final out = buildImmdsResponse(_forecast('2026-03-01', hiv));
-      expect(out.toJson().toString(), contains('cd4-result-needed'));
+      final recs = [
+        for (final p in out.parameter ?? const <ParametersParameter>[])
+          if (p.resource case final ImmunizationRecommendation ir)
+            ...ir.recommendation,
+      ];
+      final mmr = recs.where(
+        (r) =>
+            r.vaccineCode?.any(
+              (c) => c.coding?.any((x) => x.code.toString() == '03') ?? false,
+            ) ??
+            false,
+      );
+      expect(mmr, hasLength(1));
+      final rec = mmr.single;
+      expect(rec.forecastStatus.coding!.first.code.toString(), 'conditional');
+      expect(
+        rec.forecastReason!.first.coding!.map((c) => c.code.toString()),
+        contains('cd4-result-needed'),
+      );
+      expect(rec.dateCriterion ?? const [], isEmpty);
+    });
+
+    test('one antigen immune: the others are still held', () {
+      final r = _forecast('2026-03-01', [
+        ...hiv,
+        _condition('i', '020', onset: '2025-01-01'),
+      ]);
+      final f = r.vaccineGroupForecasts['MMR']!.single;
+      expect(f.status, SeriesStatus.notComplete);
+      expect(f.forecastReason, ForecastReason.cd4ResultNeeded);
+      expect(f.antigensNeedingDose, containsAll(['Mumps', 'Rubella']));
+    });
+
+    test('a risk series still needing a dose is held', () {
+      final r = _forecast('2026-03-01', [
+        ...hiv,
+        _condition('hcp', '055', onset: '2020-01-01'),
+        {
+          'name': 'immunization',
+          'resource': {
+            'resourceType': 'Immunization',
+            'id': 'm1',
+            'status': 'completed',
+            'vaccineCode': {
+              'coding': [
+                {'system': 'http://hl7.org/fhir/sid/cvx', 'code': '03'},
+              ],
+            },
+            'patient': {'reference': 'Patient/1'},
+            'occurrenceDateTime': '1991-06-01',
+          },
+        },
+      ], birthDate: '1990-01-01');
+      final risk = r.vaccineGroupForecasts['MMR']!.where(
+        (f) => f.isRiskForecast,
+      );
+      expect(risk, hasLength(1));
+      expect(risk.single.status, SeriesStatus.notComplete);
+      expect(risk.single.forecastReason, ForecastReason.cd4ResultNeeded);
     });
 
     test('an immune adult stays immune', () {
@@ -242,7 +305,7 @@ void main() {
         ...hiv,
         _condition('s', '155', onset: '2025-06-01'),
       ]);
-      expect(status(r, 'MMR'), isNot(SeriesStatus.notRecommended));
+      expect(reason(r, 'MMR'), isNot(ForecastReason.cd4ResultNeeded));
       expect(_notes(r), isNot(contains('hiv-cd4-unconfirmed')));
     });
 
@@ -273,7 +336,7 @@ void main() {
 
     test('nothing without HIV', () {
       final r = _forecast('2026-03-01', const []);
-      expect(status(r, 'MMR'), isNot(SeriesStatus.notRecommended));
+      expect(reason(r, 'MMR'), isNot(ForecastReason.cd4ResultNeeded));
       expect(_notes(r), isNot(contains('hiv-cd4-unconfirmed')));
     });
   });
