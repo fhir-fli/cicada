@@ -1,0 +1,1127 @@
+fits_request	sex	age_days	doses (days before assessment:CVX:MVX)	closest	cdc_case_in_order	how_close	cdc_cases_matched (id suite condition_records how_close)
+272	female	245		none			
+273	female	0		exact	2013-0001	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+274	female	65	0:107: 26:107:	exact	2013-0002	exact	2013-0002 healthy 0 exact; 2013-0003 healthy 0 near
+275	female	66	0:107: 24:107:	exact	2013-0003	exact	2013-0003 healthy 0 exact; 2013-0002 healthy 0 near
+276	female	70	0:107: 28:107:	exact	2013-0004	exact	2013-0004 healthy 0 exact
+277	female	123	0:107: 61:107:	near	2013-0005	near	2013-0005 healthy 0 near
+278	female	2557	0:115:SKB 2496:107:	exact	2013-0007	exact	2013-0007 healthy 0 exact
+279	female	2557	0:115:SKB 2191:107:	exact	2013-0008	exact	2013-0008 healthy 0 exact
+280	female	3041	0:115:SKB 24:9:MBL	exact	2013-0010	exact	2013-0010 healthy 0 exact
+281	female	93	0:107: 23:107: 51:107:	exact	2013-0011	exact	2013-0011 healthy 0 exact; 2013-0013 healthy 0 near
+282	female	2191		exact	2013-0012	exact	2013-0012 healthy 0 exact
+283	female	94	0:107: 26:107: 52:107:	exact	2013-0013	exact	2013-0013 healthy 0 exact; 2013-0011 healthy 0 near
+284	female	98	0:107: 28:107: 56:107:	exact	2013-0014	exact	2013-0014 healthy 0 exact
+285	female	184	0:107: 92:107: 123:107:	near	2013-0015	near	2013-0015 healthy 0 near
+286	female	2588	0:115:SKB 31:9:MBL 2344:107:	near	2013-0016	near	2013-0016 healthy 0 near
+287	female	2849	0:115:SKB 284:9:MBL 2422:107:	near	2013-0017	near	2013-0017 healthy 0 near
+288	female	2775	4:9:MBL 187:9:MBL 217:115:SKB	exact	2013-0019	exact	2013-0019 healthy 0 exact
+289	female	3136	5:9:MBL 184:9:MBL 214:115:SKB	near	2013-0020	near	2013-0020 healthy 0 near
+290	female	2802	4:9:MBL 184:115:SKB 245:9:MBL	near	2013-0021	near	2013-0021 healthy 0 near
+291	female	2557	2372:107: 2469:107:	exact	2013-0022	exact	2013-0022 healthy 0 exact
+292	female	2557		exact	2013-0023	exact	2013-0023 healthy 0 exact
+293	female	2557	1824:107: 2344:107: 2465:107:	exact	2013-0024	exact	2013-0024 healthy 0 exact
+294	female	360	0:107: 183:107: 240:107: 299:107:	near	2013-0025	near	2013-0025 healthy 0 near; 2013-0026 healthy 0 near
+295	female	361	0:107: 183:107: 241:107: 300:107:	near	2013-0026	near	2013-0026 healthy 0 near
+296	female	365	0:107: 184:107: 245:107: 304:107:	near	2013-0027	near	2013-0027 healthy 0 near
+297	female	1461	0:107: 1254:107: 1315:107: 1374:107:	exact	2013-0028	exact	2013-0028 healthy 0 exact
+298	female	2257	0:107: 186:107: 370:107: 431:107:	exact	2013-0029	exact	2013-0029 healthy 0 exact
+299	female	1456	0:107: 1090:107: 1305:107: 1364:107: 1395:107:	exact	2013-0030	exact	2013-0030 healthy 0 exact; 2013-0031 healthy 0 near
+300	female	1457	0:107: 1091:107: 1306:107: 1365:107: 1396:107:	exact	2013-0031	exact	2013-0031 healthy 0 exact; 2013-0030 healthy 0 near
+301	female	1461	0:107: 651:107: 1217:107: 1297:107: 1400:107:	near	2013-0032	near	2013-0032 healthy 0 near
+302	female	37	0:107:	exact	2013-0033	exact	2013-0033 healthy 0 exact; 2013-0044 healthy 0 near
+303	female	1280	0:107: 457:107: 549:107: 1096:107: 1157:107: 1219:107:	near	2013-0034	near	2013-0034 healthy 0 near
+304	female	4633	0:9:MBL 2720:107: 4176:107: 4452:107: 4513:107: 4574:107:	exact	2013-0035	exact	2013-0035 healthy 0 exact
+305	female	184	0:107: 61:107: 153:107:	near	2013-0036	near	2013-0036 healthy 0 near
+306	female	184	0:107: 102:107: 124:107:	near	2013-0037	near	2013-0037 healthy 0 near
+307	female	366	0:107: 274:107: 299:107: 324:107:	exact	2013-0038	exact	2013-0038 healthy 0 exact
+308	female	1461	0:107: 1101:107: 1286:107: 1341:107: 1400:107:	near	2013-0039	near	2013-0039 healthy 0 near
+309	female	4018	0:115:SKB 2896:107: 3560:107: 3822:107: 3894:107: 3956:107:	near	2013-0040	near	2013-0040 healthy 0 near
+310	female	85	1:107: 24:107:	near	2013-0041	near	2013-0041 healthy 0 near; 2013-0042 healthy 0 near
+311	female	85	0:107: 24:107:	near	2013-0042	near	2013-0041 healthy 0 near; 2013-0042 healthy 0 near
+312	female	123	9:107: 37:107:	near	2013-0043	near	2013-0043 healthy 0 near
+313	female	38	0:107:	exact	2013-0044	exact	2013-0044 healthy 0 exact; 2013-0033 healthy 0 near
+314	female	150	5:107: 28:107: 89:107:	near	2013-0045	near	2013-0045 healthy 0 near
+315	female	113	11:107: 35:107: 73:107:	exact	2013-0046	exact	2013-0046 healthy 0 exact
+316	female	106	9:107: 37:107: 66:107:	exact	2013-0047	exact	2013-0047 healthy 0 exact
+317	female	371	3:107: 183:107: 247:107: 309:107:	near	2013-0049	near	2013-0049 healthy 0 near; 2013-0050 healthy 0 near
+318	female	373	1:107: 185:107: 249:107: 311:107:	near	2013-0050	near	2013-0049 healthy 0 near; 2013-0050 healthy 0 near
+319	female	365	0:107: 123:107: 245:107: 304:107:	near	2013-0052	near	2013-0052 healthy 0 near
+320	female	369	0:107: 187:107: 288:107: 308:107:	exact	2013-0053	exact	2013-0053 healthy 0 exact
+321	female	428	0:107: 287:107: 309:107: 367:107:	exact	2013-0054	exact	2013-0054 healthy 0 exact
+322	female	42	0:107:	exact	2013-0055	exact	2013-0055 healthy 0 exact
+323	female	365	0:107: 101:107: 153:107: 214:107:	near	2013-0056	near	2013-0056 healthy 0 near
+324	female	4019	0:115:SKB 2557:107: 2662:107: 3837:107: 3898:107: 3958:107:	near	2013-0057	near	2013-0057 healthy 0 near
+325	female	395	0:107: 209:107: 270:107: 334:115:SKB	near	2013-0058	near	2013-0058 healthy 0 near
+326	female	365	0:107: 180:107: 243:115:SKB 304:107:	near	2013-0059	near	2013-0059 healthy 0 near
+327	female	273	0:115:SKB 123:107: 184:107:	near	2013-0060	near	2013-0060 healthy 0 near
+328	female	461	0:115:SKB 187:107: 308:107: 369:107:	exact	2013-0061	exact	2013-0061 healthy 0 exact
+329	female	1456	0:115:SKB 974:107: 1194:107: 1316:107: 1375:107:	exact	2013-0062	exact	2013-0062 healthy 0 exact; 2013-0063 healthy 0 near
+330	female	1457	0:115:SKB 975:107: 1195:107: 1317:107: 1376:107:	exact	2013-0063	exact	2013-0063 healthy 0 exact; 2013-0062 healthy 0 near
+331	female	1461	0:115:SKB 979:107: 1199:107: 1321:107: 1380:107:	near	2013-0064	near	2013-0064 healthy 0 near
+332	female	2557	0:115:SKB	exact	2013-0065	exact	2013-0065 healthy 0 exact
+333	female	61	0:107:	exact	2013-0066	exact	2013-0066 healthy 0 exact; 2016-UC-0002 condition 1 exact
+334	female	2615	0:115:SKB 28:9:MBL	near	2013-0067	near	2013-0067 healthy 0 near
+335	female	2782	4:115:SKB 187:107: 215:107:	near	2013-0068	near	2013-0068 healthy 0 near
+336	female	2557	5:115:SKB	exact	2013-0069	exact	2013-0069 healthy 0 exact
+337	female	4085	0:115:SKB 2557:107: 3687:107: 3895:107: 3959:107: 4022:107:	exact	2013-0070	exact	2013-0070 healthy 0 exact
+338	female	2557	2038:22: 2373:22: 2434:22: 2496:22:	exact	2013-0074	exact	2013-0074 healthy 0 exact
+339	female	1816	0:107: 1385:22: 1630:22: 1691:22: 1751:22:	exact	2013-0075	exact	2013-0075 healthy 0 exact
+340	female	4032	0:115:SKB 3270:22: 3725:22: 3874:22: 3969:22:	exact	2013-0076	exact	2013-0076 healthy 0 exact
+341	female	2375	0:107:	near	2013-0077	near	2013-0077 healthy 0 near
+342	female	61	0:50:PMC	exact	2013-0078	exact	2013-0078 healthy 0 exact
+343	female	472	0:50:PMC 284:107: 347:107: 410:107:	exact	2013-0079	exact	2013-0079 healthy 0 exact
+344	female	1462	0:50:PMC 980:110:SKB 1290:110:SKB 1349:110:SKB 1410:110:SKB	exact	2013-0080	exact	2013-0080 healthy 0 exact
+345	female	435	0:170: 192:170: 251:170: 313:170:	near	2013-0081	near	2013-0081 healthy 0 near
+346	female	61	0:130:SKB	exact	2013-0082	exact	2013-0082 healthy 0 exact; 2013-0664 healthy 0 exact
+347	female	123	0:130:SKB 55:107:	near	2013-0083	near	2013-0083 healthy 0 near
+348	female	184	0:130:SKB 57:107: 121:107:	near	2013-0084	near	2013-0084 healthy 0 near
+349	female	365	0:130:SKB 192:107: 241:107: 302:107:	near	2013-0085	near	2013-0085 healthy 0 near
+350	female	1461	0:130:SKB 1096:110:SKB 1278:110:SKB 1341:110:SKB 1398:110:SKB	near	2013-0086	near	2013-0086 healthy 0 near
+351	female	1456	0:130:SKB 958:110:SKB 1217:110:SKB 1347:110:SKB 1403:110:SKB	near	2013-0087	near	2013-0087 healthy 0 near
+352	female	2557	0:107:	exact	2013-0088	exact	2013-0088 healthy 0 exact
+353	female	1457	0:130:SKB 1022:110:SKB 1289:110:SKB 1348:110:SKB 1408:110:SKB	near	2013-0089	near	2013-0089 healthy 0 near
+354	female	0		exact	2013-0090	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+355	female	2541	0:110:SKB 1461:110:SKB	near	2013-0091	near	2013-0091 healthy 0 near; 2013-0234 healthy 0 near; 2013-0677 healthy 0 near
+356	female	2557	0:110:SKB 2465:110:SKB	exact	2013-0092	exact	2013-0092 healthy 0 exact; 2013-0235 healthy 0 exact; 2013-0678 healthy 0 exact
+357	female	2557	0:110:SKB 2161:110:SKB	near	2013-0093	near	2013-0093 healthy 0 near; 2013-0236 healthy 0 near; 2013-0679 healthy 0 near
+358	female	2585	0:110:SKB 28:110:SKB	exact	2013-0094	exact	2013-0094 healthy 0 exact; 2013-0237 healthy 0 exact; 2013-0680 healthy 0 exact
+359	female	93	0:110:SKB 27:110:SKB 55:110:SKB	exact	2013-0095	exact	2013-0095 healthy 0 exact; 2013-0238 healthy 0 exact; 2013-0681 healthy 0 exact; 2013-0096 healthy 0 near; 2013-0239 healthy 0 near; 2013-0682 healthy 0 near
+360	female	94	0:110:SKB 26:110:SKB 54:110:SKB	exact	2013-0096	exact	2013-0096 healthy 0 exact; 2013-0239 healthy 0 exact; 2013-0682 healthy 0 exact; 2013-0095 healthy 0 near; 2013-0238 healthy 0 near; 2013-0681 healthy 0 near
+361	female	163	0:110:SKB 60:110:SKB 121:110:SKB	exact	2013-0097	exact	2013-0097 healthy 0 exact; 2013-0683 healthy 0 exact; 2013-0684 healthy 0 near
+362	female	2544	0:110:SKB 1052:110:SKB 1512:110:SKB	near	2013-0099	near	2013-0099 healthy 0 near; 2013-0685 healthy 0 near
+363	female	360	0:110:SKB 173:110:SKB 240:110:SKB 299:110:SKB	near	2013-0100	near	2013-0100 healthy 0 near; 2013-0686 healthy 0 near
+364	female	37	0:110:SKB	exact	2013-0101	exact	2013-0101 healthy 0 exact; 2013-0244 healthy 0 exact; 2013-0687 healthy 0 exact; 2013-0112 healthy 0 near; 2013-0255 healthy 0 near; 2013-0698 healthy 0 near
+365	female	361	0:110:SKB 135:110:SKB 210:110:SKB 300:110:SKB	exact	2013-0102	exact	2013-0102 healthy 0 exact; 2013-0688 healthy 0 exact
+366	female	1444	0:110:SKB 1202:110:SKB 1293:110:SKB 1383:110:SKB	near	2013-0103	near	2013-0103 healthy 0 near; 2013-0689 healthy 0 near
+367	female	1461	0:110:SKB 665:110:SKB 1163:110:SKB 1338:110:SKB	near	2013-0104	near	2013-0104 healthy 0 near; 2013-0690 healthy 0 near
+368	female	1456	0:110:SKB 990:110:SKB 1243:110:SKB 1364:110:SKB 1395:110:SKB	exact	2013-0105	exact	2013-0105 healthy 0 exact; 2013-0691 healthy 0 exact; 2013-0106 healthy 0 near; 2013-0692 healthy 0 near
+369	female	1457	0:110:SKB 991:110:SKB 1244:110:SKB 1365:110:SKB 1396:110:SKB	exact	2013-0106	exact	2013-0106 healthy 0 exact; 2013-0692 healthy 0 exact; 2013-0105 healthy 0 near; 2013-0691 healthy 0 near
+370	female	2540	0:110:SKB 2144:110:SKB 2358:110:SKB 2419:110:SKB 2479:110:SKB	near	2013-0107	near	2013-0107 healthy 0 near; 2013-0693 healthy 0 near
+371	female	2557	0:110:SKB 1995:110:SKB 2283:110:SKB 2375:110:SKB 2465:110:SKB	near	2013-0108	near	2013-0108 healthy 0 near; 2013-0251 healthy 0 near; 2013-0694 healthy 0 near
+372	female	92	0:110:SKB 55:110:SKB	exact	2013-0109	exact	2013-0109 healthy 0 exact; 2013-0695 healthy 0 near
+373	female	184	0:110:SKB 120:110:SKB 146:110:SKB	near	2013-0110	near	2013-0110 healthy 0 near; 2013-0696 healthy 0 near
+374	female	365	0:110:SKB 273:110:SKB 295:110:SKB 321:110:SKB	exact	2013-0111	exact	2013-0111 healthy 0 exact; 2013-0697 healthy 0 exact
+375	female	38	0:110:SKB	exact	2013-0112	exact	2013-0112 healthy 0 exact; 2013-0255 healthy 0 exact; 2013-0698 healthy 0 exact; 2013-0101 healthy 0 near; 2013-0244 healthy 0 near; 2013-0687 healthy 0 near
+376	female	86	0:110:SKB 23:110:SKB	exact	2013-0113	exact	2013-0113 healthy 0 exact; 2013-0699 healthy 0 exact; 2013-0114 healthy 0 near; 2013-0256 healthy 0 near; 2013-0257 healthy 0 near; 2013-0700 healthy 0 near
+377	female	83	0:110:SKB 24:110:SKB	exact	2013-0114	exact	2013-0114 healthy 0 exact; 2013-0113 healthy 0 near; 2013-0256 healthy 0 near; 2013-0257 healthy 0 near; 2013-0699 healthy 0 near; 2013-0700 healthy 0 near
+378	female	145	0:110:SKB 23:110:SKB 84:110:SKB	near	2013-0115	near	2013-0115 healthy 0 near; 2013-0116 healthy 0 near; 2013-0701 healthy 0 near
+379	female	146	0:110:SKB 24:110:SKB 85:110:SKB	near	2013-0116	near	2013-0115 healthy 0 near; 2013-0116 healthy 0 near; 2013-0701 healthy 0 near; 2013-0702 healthy 0 near
+380	female	426	5:110:SKB 184:110:SKB 304:110:SKB 365:110:SKB	near	2013-0117	near	2013-0117 healthy 0 near; 2013-0118 healthy 0 near
+381	female	426	4:110:SKB 184:110:SKB 304:110:SKB 365:110:SKB	near	2013-0118	near	2013-0117 healthy 0 near; 2013-0118 healthy 0 near
+382	female	426	0:110:SKB 123:110:SKB 304:110:SKB 365:110:SKB	near	2013-0120	near	2013-0120 healthy 0 near; 2013-0262 healthy 0 near
+383	female	123	0:110:SKB 42:110:SKB 61:110:SKB	near	2013-0121	near	2013-0121 healthy 0 near; 2013-0264 healthy 0 near; 2013-0707 healthy 0 near
+384	female	365	0:110:SKB 222:110:SKB 245:110:SKB 304:110:SKB	near	2013-0122	near	2013-0122 healthy 0 near; 2013-0708 healthy 0 near
+385	female	42	0:110:SKB	exact	2013-0123	exact	2013-0123 healthy 0 exact; 2013-0266 healthy 0 exact; 2013-0709 healthy 0 exact
+386	female	1463	0:110:SKB 1017:110:SKB 1134:110:SKB 1342:110:SKB 1402:110:SKB	near	2013-0124	near	2013-0124 healthy 0 near
+387	female	2541	0:110:SKB	near	2013-0127	near	2013-0127 healthy 0 near; 2013-0267 healthy 0 near; 2013-0712 healthy 0 near
+388	female	2557	0:110:SKB	exact	2013-0128	exact	2013-0128 healthy 0 exact; 2013-0268 healthy 0 exact; 2013-0713 healthy 0 exact
+389	female	65	0:110:SKB 27:110:SKB	exact	2013-0129	exact	2013-0129 healthy 0 exact; 2013-0269 healthy 0 exact; 2013-0714 healthy 0 exact; 2013-0130 healthy 0 near; 2013-0715 healthy 0 near
+390	female	66	0:110:SKB 24:110:SKB	exact	2013-0130	exact	2013-0130 healthy 0 exact; 2013-0129 healthy 0 near; 2013-0269 healthy 0 near; 2013-0714 healthy 0 near; 2013-0715 healthy 0 near
+391	female	70	0:110:SKB 28:110:SKB	exact	2013-0131	exact	2013-0131 healthy 0 exact; 2013-0716 healthy 0 near
+392	female	0		exact	2013-0132	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+393	female	2557	17:120:PMC 1563:120:PMC	near	2013-0133	near	2013-0133 healthy 0 near
+394	female	2561	0:120:PMC 2400:20:SKB	exact	2013-0134	exact	2013-0134 healthy 0 exact
+395	female	2561	0:120:PMC 2131:120:PMC	exact	2013-0135	exact	2013-0135 healthy 0 exact
+396	female	93	0:120:PMC 27:120:PMC 55:120:PMC	exact	2013-0136	exact	2013-0136 healthy 0 exact; 2013-0357 healthy 0 exact; 2013-0721 healthy 0 exact; 2013-0137 healthy 0 near; 2013-0370 healthy 0 near; 2013-0722 healthy 0 near
+397	female	94	0:120:PMC 28:120:PMC 56:120:PMC	exact	2013-0137	exact	2013-0137 healthy 0 exact; 2013-0370 healthy 0 exact; 2013-0722 healthy 0 exact; 2013-0136 healthy 0 near; 2013-0357 healthy 0 near; 2013-0721 healthy 0 near
+398	female	2541	0:120:PMC 1294:120: 2485:120:	near	2013-0138	near	2013-0138 healthy 0 near
+399	female	360	0:120:PMC 179:120:PMC 240:120:PMC 299:120:PMC	near	2013-0139	near	2013-0139 healthy 0 near; 2013-0140 healthy 0 near; 2013-0372 healthy 0 near; 2013-0724 healthy 0 near; 2013-0725 healthy 0 near
+400	female	361	0:120:PMC 180:120:PMC 241:120:PMC 300:120:PMC	near	2013-0140	near	2013-0140 healthy 0 near; 2013-0372 healthy 0 near; 2013-0725 healthy 0 near
+401	female	365	0:120:PMC 184:120:PMC 245:120:PMC 304:120:PMC	near	2013-0141	near	2013-0141 healthy 0 near; 2013-0371 healthy 0 near; 2013-0726 healthy 0 near
+402	female	1461	0:120:PMC 187:120:PMC 1105:120:PMC 1332:120:PMC	near	2013-0142	near	2013-0142 healthy 0 near
+403	female	1483	0:120:PMC 812:120:PMC 966:120:PMC 1057:120:PMC 1148:120:PMC	near	2013-0143	near	2013-0143 healthy 0 near; 2013-0376 healthy 0 near; 2013-0729 healthy 0 near
+404	female	1826	0:120:PMC 1463:120:PMC 1526:120:PMC 1706:120:PMC	near	2013-0144	near	2013-0144 healthy 0 near; 2013-0375 healthy 0 near; 2013-0730 healthy 0 near
+405	female	367	0:120:PMC 226:120:PMC 302:120:PMC 329:120:PMC	near	2013-0145	near	2013-0145 healthy 0 near; 2013-0380 healthy 0 near; 2013-0732 healthy 0 near
+406	female	401	0:120:PMC 308:120:PMC 335:120:PMC 363:120:PMC	exact	2013-0146	exact	2013-0146 healthy 0 exact; 2013-0381 healthy 0 exact; 2013-0733 healthy 0 exact
+407	female	78	0:120:PMC 23:120:PMC	exact	2013-0147	exact	2013-0147 healthy 0 exact; 2013-0378 healthy 0 exact; 2013-0734 healthy 0 exact
+408	female	87	0:120:PMC 24:120:PMC	exact	2013-0148	exact	2013-0148 healthy 0 exact; 2013-0359 healthy 0 exact; 2013-0735 healthy 0 exact
+409	female	148	3:120:PMC 26:120:PMC 87:120:PMC	near	2013-0149	near	2013-0149 healthy 0 near; 2013-0150 healthy 0 near; 2013-0360 healthy 0 near; 2013-0379 healthy 0 near; 2013-0736 healthy 0 near; 2013-0737 healthy 0 near
+410	female	149	3:120:PMC 27:120:PMC 88:120:PMC	near	2013-0150	near	2013-0149 healthy 0 near; 2013-0150 healthy 0 near; 2013-0360 healthy 0 near; 2013-0379 healthy 0 near; 2013-0737 healthy 0 near
+411	female	38	0:120:PMC	exact	2013-0152	exact	2013-0152 healthy 0 exact; 2013-0366 healthy 0 exact; 2013-0739 healthy 0 exact; 2013-0367 healthy 0 near; 2013-0728 healthy 0 near
+412	female	423	1:120:PMC 181:120:PMC 242:120:PMC 362:120:PMC	near	2013-0153	near	2013-0153 healthy 0 near; 2013-0740 healthy 0 near
+413	female	398	3:120:PMC 125:120:PMC 217:120:PMC 337:120:PMC	exact	2013-0155	exact	2013-0155 healthy 0 exact
+414	female	174	0:120:PMC 90:120:PMC 113:120:PMC	exact	2013-0156	exact	2013-0156 healthy 0 exact; 2013-0382 healthy 0 exact; 2013-0743 healthy 0 exact
+415	female	368	0:120:PMC 225:120:PMC 246:120:PMC 307:120:PMC	near	2013-0157	near	2013-0157 healthy 0 near; 2013-0744 healthy 0 near
+416	female	42	0:120:PMC	exact	2013-0161	exact	2013-0161 healthy 0 exact; 2013-0365 healthy 0 exact; 2013-0747 healthy 0 exact
+417	female	2544	0:120:PMC	near	2013-0162	near	2013-0162 healthy 0 near; 2013-0748 healthy 0 near
+418	female	2557	0:120:PMC	exact	2013-0163	exact	2013-0163 healthy 0 exact; 2013-0749 healthy 0 exact
+419	female	65	0:120:PMC 27:120:PMC	exact	2013-0164	exact	2013-0164 healthy 0 exact; 2013-0369 healthy 0 exact; 2013-0750 healthy 0 exact; 2013-0165 healthy 0 near; 2013-0368 healthy 0 near; 2013-0751 healthy 0 near
+420	female	66	0:120:PMC 28:120:PMC	exact	2013-0165	exact	2013-0165 healthy 0 exact; 2013-0368 healthy 0 exact; 2013-0751 healthy 0 exact; 2013-0164 healthy 0 near; 2013-0369 healthy 0 near; 2013-0750 healthy 0 near
+421	female	2191	0:120:PMC 1826:120:PMC	exact	2013-0166	exact	2013-0166 healthy 0 exact; 2013-0752 healthy 0 exact
+422	female	2557	1461:107: 1826:107: 2314:107: 2436:107:	near	2016-0001	near	2016-0001 healthy 0 near
+423	female	2557	944:107: 1386:107: 1765:107:	exact	2016-0002	exact	2016-0002 healthy 0 exact
+424	female	2557	2314:107: 2436:107: 2496:107:	near	2016-0003	near	2016-0003 healthy 0 near
+425	female	2557	2405:107:	exact	2016-0004	exact	2016-0004 healthy 0 exact
+426	female	2557	1461:107: 1826:107: 2191:107: 2465:107:	exact	2016-0005	exact	2016-0005 healthy 0 exact
+427	female	2557	1826:107: 2202:107: 2405:107:	near	2016-0006	near	2016-0006 healthy 0 near
+428	female	2557	730:107: 1826:107: 2283:107:	exact	2016-0007	exact	2016-0007 healthy 0 exact
+429	female	2557	1826:107: 2496:107:	exact	2016-0008	exact	2016-0008 healthy 0 exact
+430	female	2557	2040:107: 2314:107: 2375:107: 2496:107:	near	2016-0009	near	2016-0009 healthy 0 near
+431	female	2557	1417:107: 1814:107: 2283:107: 2465:107:	near	2016-0010	near	2016-0010 healthy 0 near
+432	female	396	4:107: 123:107: 273:107: 335:107:	near	2017-0003	near	2017-0003 healthy 0 near; 2017-0005 healthy 0 near
+433	female	396	5:107: 123:107: 273:107: 335:107:	near	2017-0005	near	2017-0003 healthy 0 near; 2017-0005 healthy 0 near
+434	female	8035	0:115: 3652:115: 6574:107: 7578:107: 7854:107: 7915:107: 7974:107:	near	2020-0002	near	2020-0002 healthy 0 near
+435	female	11323		exact	2020-0003	exact	2020-0003 healthy 0 exact
+436	female	11323	0:115:	exact	2020-0004	exact	2020-0004 healthy 0 exact
+437	female	11351	0:139: 28:115:	exact	2020-0005	exact	2020-0005 healthy 0 exact
+438	female	11347	0:139: 24:115:	exact	2020-0006	exact	2020-0006 healthy 0 exact; 2020-0007 healthy 0 near
+439	female	11346	0:139: 23:115:	exact	2020-0007	exact	2020-0007 healthy 0 exact; 2020-0006 healthy 0 near
+440	female	11537	3:139: 186:139: 214:115:	exact	2020-0008	exact	2020-0008 healthy 0 exact
+441	female	11537	7:139: 186:139: 214:115:	exact	2020-0009	exact	2020-0009 healthy 0 exact; 2020-0010 healthy 0 near
+442	female	11537	8:139: 186:139: 214:115:	exact	2020-0010	exact	2020-0010 healthy 0 exact; 2020-0009 healthy 0 near
+443	male	3652	0:113:PMC 217:113:PMC 245:115:SKB	near	2022-0001	near	2022-0001 healthy 0 near
+444	male	3652	0:115:SKB 217:113:PMC 245:115:SKB	near	2022-0002	near	2022-0002 healthy 0 near
+445	female	2040	0:20:SKB 571:20:SKB 1642:20:SKB 1857:20:SKB 1979:20:SKB	near	2024-0016	near	2024-0016 healthy 0 near
+446	female	2030	0:28:PMC 908:20:SKB 1750:20:SKB 1778:20:SKB 1839:20:SKB	exact	2024-0058	exact	2024-0058 healthy 0 exact
+447	female	2557	681:28:PMC 1421:20:SKB 2303:20:SKB 2368:20:SKB 2435:20:SKB	exact	2024-0059	exact	2024-0059 healthy 0 exact
+448	female	3648	0:115:SKB 2187:20:SKB 3467:20:PMC 3528:20:PMC 3587:20:PMC	near	2024-0070	near	2024-0070 healthy 0 near
+449	female	7670	0:115:SKB 3652:115:SKB 6209:20:SKB 7213:20:SKB 7489:20:SKB 7550:20:SKB 7609:20:SKB	near	2026-0080	near	2026-0080 healthy 0 near
+450	female	0		exact	2013-0167	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+451	female	457	215:88: 243:88:	none			
+452	female	2557	0:140:SEQ	no-mvx	2013-0169	no-mvx	2013-0169 healthy 0 no-mvx
+453	female	2386	0:88:	near	2013-0170	near	2013-0170 healthy 0 near
+454	female	2309	0:88: 34:88:	near	2013-0171	near	2013-0171 healthy 0 near
+455	female	123	0:140:SKB	exact	2013-0172	exact	2013-0172 healthy 0 exact
+456	female	179	0:88:	exact	2013-0178	exact	2013-0178 healthy 0 exact
+457	female	183	0:88:	exact	2013-0179	exact	2013-0179 healthy 0 exact
+458	female	235	0:88: 23:88:	exact	2013-0183	exact	2013-0183 healthy 0 exact
+459	female	259	0:88: 24:88:	exact	2013-0184	exact	2013-0184 healthy 0 exact
+460	male	457	0:88: 274:88:	exact	2016-0012	exact	2016-0012 healthy 0 exact
+461	male	3762		near	2018-0024	near	2018-0024 healthy 0 near
+462	male	3318	0:88:	exact	2018-0025	exact	2018-0025 healthy 0 exact
+463	male	1278	0:88: 1057:88: 1085:88:	exact	2018-0026	exact	2018-0026 healthy 0 exact
+464	male	3295	0:88:	exact	2019-0004	exact	2019-0004 healthy 0 exact
+465	male	3287	1:88:	exact	2019-0005	exact	2019-0005 healthy 0 exact
+466	male	13514		exact	2019-0015	exact	2019-0015 healthy 0 exact
+467	male	13514	0:140:PMC	exact	2019-0016	exact	2019-0016 healthy 0 exact
+468	female	10241	0:333:MED	exact	2025-0020	exact	2025-0020 healthy 0 exact
+469	female	0		exact	2013-0185	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+470	female	612	5:85: 188:85:	near	2013-0186	near	2013-0186 healthy 0 near
+471	female	365	0:52:SKB	exact	2013-0188	exact	2013-0188 healthy 0 exact
+472	female	360	0:85:	exact	2013-0189	exact	2013-0189 healthy 0 exact; 2013-0190 healthy 0 near
+473	female	361	0:85:	exact	2013-0190	exact	2013-0190 healthy 0 exact; 2013-0189 healthy 0 near
+474	female	365	0:85:	exact	2013-0191	exact	2013-0191 healthy 0 exact
+475	female	544	0:85: 179:85:	near	2013-0192	near	2013-0192 healthy 0 near
+476	female	1641	0:85: 180:85:	near	2013-0193	near	2013-0193 healthy 0 near
+477	female	549	0:85: 184:85:	near	2013-0194	near	2013-0194 healthy 0 near
+478	female	610	5:85: 184:85:	near	2013-0196	near	2013-0186 healthy 0 near; 2013-0196 healthy 0 near; 2013-0197 healthy 0 near
+479	female	610	4:85: 184:85:	near	2013-0197	near	2013-0186 healthy 0 near; 2013-0196 healthy 0 near; 2013-0197 healthy 0 near
+480	female	6574		exact	2019-0010	exact	2019-0010 healthy 0 exact
+481	female	6574	0:52:	exact	2019-0011	exact	2019-0011 healthy 0 exact
+482	female	6758	0:52:SKB 184:52:SKB	near	2019-0012	near	2019-0012 healthy 0 near
+483	female	6758	4:52:SKB 184:52:SKB	near	2019-0013	near	2019-0013 healthy 0 near; 2019-0014 healthy 0 near
+484	female	6758	5:52:SKB 184:52:SKB	near	2019-0014	near	2019-0013 healthy 0 near; 2019-0014 healthy 0 near
+485	female	549	0:85: 31:85: 184:85:	near	2020-0001	near	2020-0001 healthy 0 near
+486	female	6936	0:52:SKB	exact	2026-0001	exact	2026-0001 healthy 0 exact
+487	female	7124	5:52:SKB 188:52:SKB	near	2026-0002	near	2026-0002 healthy 0 near
+488	male	6940		exact	2026-0003	exact	2026-0003 healthy 0 exact
+489	female	7124	5:52:MSD 184:52:MSD	near	2026-0004	near	2026-0002 healthy 0 near; 2026-0004 healthy 0 near
+490	female	6270	0:104:SKB	exact	2026-0005	exact	2026-0005 healthy 0 exact
+491	male	9862	0:104:SKB	exact	2026-0006	exact	2026-0006 healthy 0 exact
+492	male	9886	0:104:SKB 24:104:SKB	exact	2026-0007	exact	2026-0007 healthy 0 exact; 2026-0008 healthy 0 near
+493	male	9885	0:104:SKB 23:104:SKB	exact	2026-0008	exact	2026-0008 healthy 0 exact; 2026-0007 healthy 0 near
+494	male	10043	5:104:SKB 158:104:SKB 181:104:SKB	exact	2026-0009	exact	2026-0009 healthy 0 exact
+495	female	7698	8:104:SKB 21:104:SKB 28:104:SKB	exact	2026-0010	exact	2026-0010 healthy 0 exact
+496	male	15159	31:52:SKB 184:104:SKB 214:104:SKB	near	2026-0011	near	2026-0011 healthy 0 near
+497	female	14975	0:52:SKB 153:52:SKB 184:104:SKB	near	2026-0012	near	2026-0012 healthy 0 near
+498	male	21372	7:52:MSD 160:85: 188:104:SKB	exact	2026-0013	exact	2026-0013 healthy 0 exact
+499	male	12812	4:52:MSD 28:104:SKB	exact	2026-0014	exact	2026-0014 healthy 0 exact
+500	female	7881	28:104:SKB 183:104:SKB 211:52:MSD	near	2026-0017	near	2026-0017 healthy 0 near
+501	male	9315	4:104:SKB 156:104:SKB 184:52:MSD	near	2026-0018	near	2026-0018 healthy 0 near
+502	male	15364	0:104:SKB 24:52:MSD	exact	2026-0019	exact	2026-0019 healthy 0 exact
+503	male	21368	0:52:MSD 156:104:SKB 184:52:MSD	near	2026-0020	near	2026-0020 healthy 0 near
+504	female	6940	0:52:SKB 365:83:SKB	exact	2026-0021	exact	2026-0021 healthy 0 exact
+505	male	17195	0:85: 28:52:MSD	exact	2026-0023	exact	2026-0023 healthy 0 exact
+506	male	8585	0:85: 184:52:MSD	near	2026-0024	near	2026-0024 healthy 0 near
+507	female	11507	4:85: 184:52:SKB	near	2026-0025	near	2026-0025 healthy 0 near
+508	male	10406	0:85: 179:52:SKB	near	2026-0026	near	2026-0026 healthy 0 near
+509	male	14638	0:52:MSD 28:52:MSD	exact	2026-0027	exact	2026-0027 healthy 0 exact
+510	male	22666	0:104:SKB 14:104:SKB 21:104:SKB	exact	2026-0028	exact	2026-0028 healthy 0 exact
+511	female	23011	0:104:SKB 344:104:SKB 358:104:SKB 365:104:SKB	exact	2026-0029	exact	2026-0029 healthy 0 exact
+512	male	7305	4:104:SKB 344:104:SKB 358:104:SKB 365:104:SKB	exact	2026-0031	exact	2026-0031 healthy 0 exact
+513	female	0		exact	2013-0198	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+514	female	53	0:8:MSD 23:8:MSD	near	2013-0199	near	2013-0199 healthy 0 near
+515	female	24	0:8: 24:8:MSD	exact	2013-0200	exact	2013-0200 healthy 0 exact; 2013-0228 healthy 0 no-mvx; 2013-0227 healthy 0 near
+516	female	28	0:8:MSD 28:8:MSD	exact	2013-0201	exact	2013-0201 healthy 0 exact; 2013-0229 healthy 0 exact
+517	female	235	0:8:MSD 51:8:MSD 143:8:MSD	near	2013-0202	near	2013-0202 healthy 0 near
+518	female	225	2:8: 54:8: 207:8:	near	2013-0203	near	2013-0203 healthy 0 near
+519	female	245	5:8: 61:8: 184:8:	near	2013-0204	near	2013-0204 healthy 0 near
+520	female	199	0:8:MSD 70:8:MSD 107:8:MSD	exact	2013-0205	exact	2013-0205 healthy 0 exact
+521	female	197	0:8:MSD 54:8:MSD 108:8:MSD	exact	2013-0206	exact	2013-0206 healthy 0 exact
+522	female	204	0:8: 66:8: 112:8:	exact	2013-0207	exact	2013-0207 healthy 0 exact
+523	female	4586	0:43:MSD	near	2013-0208	near	2013-0208 healthy 0 near
+524	female	0	0:45:	exact	2013-0209	exact	2013-0209 healthy 0 exact
+525	female	4693	6:43:MSD 128:43:MSD	exact	2013-0210	exact	2013-0210 healthy 0 exact
+526	female	4136	0:43:MSD 118:43:MSD	near	2013-0211	near	2013-0211 healthy 0 near
+527	female	5021	10:8:MSD 61:43:MSD 153:43:MSD	exact	2013-0212	exact	2013-0212 healthy 0 exact
+528	female	182	0:51:MSD 144:51:MSD 182:8:MSD	exact	2013-0213	exact	2013-0213 healthy 0 exact
+529	female	181	0:51:MSD 153:51:MSD 181:45:	exact	2013-0216	exact	2013-0216 healthy 0 exact
+530	female	205	0:51:MSD 52:51:MSD 205:8:MSD	exact	2013-0219	exact	2013-0219 healthy 0 exact
+531	female	1	0:8:MSD	exact	2013-0220	exact	2013-0220 healthy 0 exact
+532	female	209	0:51:MSD 56:51:MSD 209:8:MSD	exact	2013-0221	exact	2013-0221 healthy 0 exact
+533	female	185	0:51:MSD 57:51:MSD 107:51:MSD	exact	2013-0222	exact	2013-0222 healthy 0 exact
+534	female	211	0:51:MSD 56:51:MSD 108:51:MSD	exact	2013-0223	exact	2013-0223 healthy 0 exact
+535	female	196	0:51:MSD 60:51:MSD 112:51:MSD	exact	2013-0224	exact	2013-0224 healthy 0 exact
+536	female	0	0:51:MSD	exact	2013-0225	exact	2013-0225 healthy 0 exact
+537	female	23	0:8:MSD 23:8:MSD	exact	2013-0227	exact	2013-0227 healthy 0 exact; 2013-0200 healthy 0 near; 2013-0228 healthy 0 near
+538	female	24	0:8:MSD 24:8:MSD	exact	2013-0228	exact	2013-0228 healthy 0 exact; 2013-0200 healthy 0 no-mvx; 2013-0227 healthy 0 near
+539	female	28	0:8:MSD 28:8:MSD	exact	2013-0229	exact	2013-0201 healthy 0 exact; 2013-0229 healthy 0 exact
+540	female	163	0:8:SKB 135:8:SKB 163:8:SKB	exact	2013-0230	exact	2013-0230 healthy 0 exact; 2013-0231 healthy 0 near
+541	female	164	0:8:MSD 133:8:MSD 164:8:MSD	near	2013-0231	near	2013-0230 healthy 0 near; 2013-0231 healthy 0 near
+542	female	168	0:45: 107:8:MSD 168:8:MSD	exact	2013-0232	exact	2013-0232 healthy 0 exact
+543	female	0		exact	2013-0233	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+544	female	2540	0:110:SKB 1460:110:SKB	near	2013-0234	near	2013-0091 healthy 0 near; 2013-0234 healthy 0 near; 2013-0677 healthy 0 near
+545	female	2557	0:110:SKB 2465:110:SKB	exact	2013-0235	exact	2013-0092 healthy 0 exact; 2013-0235 healthy 0 exact; 2013-0678 healthy 0 exact
+546	female	2557	0:110:SKB 2161:110:SKB	near	2013-0236	near	2013-0093 healthy 0 near; 2013-0236 healthy 0 near; 2013-0679 healthy 0 near
+547	female	2585	0:110:SKB 28:110:SKB	exact	2013-0237	exact	2013-0094 healthy 0 exact; 2013-0237 healthy 0 exact; 2013-0680 healthy 0 exact
+548	female	93	0:110:SKB 27:110:SKB 55:110:SKB	exact	2013-0238	exact	2013-0095 healthy 0 exact; 2013-0238 healthy 0 exact; 2013-0681 healthy 0 exact; 2013-0096 healthy 0 near; 2013-0239 healthy 0 near; 2013-0682 healthy 0 near
+549	female	94	0:110:SKB 26:110:SKB 54:110:SKB	exact	2013-0239	exact	2013-0096 healthy 0 exact; 2013-0239 healthy 0 exact; 2013-0682 healthy 0 exact; 2013-0095 healthy 0 near; 2013-0238 healthy 0 near; 2013-0681 healthy 0 near
+550	female	164	0:110:SKB 61:8: 122:8:	exact	2013-0241	exact	2013-0241 healthy 0 exact
+551	female	37	0:110:SKB	exact	2013-0244	exact	2013-0101 healthy 0 exact; 2013-0244 healthy 0 exact; 2013-0687 healthy 0 exact; 2013-0112 healthy 0 near; 2013-0255 healthy 0 near; 2013-0698 healthy 0 near
+552	female	2557	0:110:SKB 1995:110:SKB 2283:110:SKB 2375:110:SKB 2465:110:SKB	near	2013-0251	near	2013-0108 healthy 0 near; 2013-0251 healthy 0 near; 2013-0694 healthy 0 near
+553	female	38	0:110:SKB	exact	2013-0255	exact	2013-0112 healthy 0 exact; 2013-0255 healthy 0 exact; 2013-0698 healthy 0 exact; 2013-0101 healthy 0 near; 2013-0244 healthy 0 near; 2013-0687 healthy 0 near
+554	female	84	0:110:SKB 23:110:SKB	near	2013-0256	near	2013-0113 healthy 0 near; 2013-0114 healthy 0 near; 2013-0256 healthy 0 near; 2013-0257 healthy 0 near; 2013-0699 healthy 0 near; 2013-0700 healthy 0 near
+555	female	85	0:110:SKB 24:110:SKB	near	2013-0257	near	2013-0113 healthy 0 near; 2013-0114 healthy 0 near; 2013-0256 healthy 0 near; 2013-0257 healthy 0 near; 2013-0699 healthy 0 near; 2013-0700 healthy 0 near
+556	female	168	0:110:SKB 51:110:SKB 114:110:SKB	exact	2013-0258	exact	2013-0258 healthy 0 exact; 2013-0259 healthy 0 near
+557	female	168	0:110:SKB 52:110:SKB 113:110:SKB	exact	2013-0259	exact	2013-0259 healthy 0 exact; 2013-0258 healthy 0 near
+558	female	426	1:110:SKB 123:110:SKB 304:110:SKB 365:110:SKB	near	2013-0262	near	2013-0120 healthy 0 near; 2013-0262 healthy 0 near
+559	female	123	0:110:SKB 42:110:SKB 61:110:SKB	near	2013-0264	near	2013-0121 healthy 0 near; 2013-0264 healthy 0 near; 2013-0707 healthy 0 near
+560	female	42	0:110:SKB	exact	2013-0266	exact	2013-0123 healthy 0 exact; 2013-0266 healthy 0 exact; 2013-0709 healthy 0 exact
+561	female	2541	0:110:SKB	near	2013-0267	near	2013-0127 healthy 0 near; 2013-0267 healthy 0 near; 2013-0712 healthy 0 near
+562	female	2557	0:110:SKB	exact	2013-0268	exact	2013-0128 healthy 0 exact; 2013-0268 healthy 0 exact; 2013-0713 healthy 0 exact
+563	female	65	0:110:SKB 27:110:SKB	exact	2013-0269	exact	2013-0129 healthy 0 exact; 2013-0269 healthy 0 exact; 2013-0714 healthy 0 exact; 2013-0130 healthy 0 near; 2013-0715 healthy 0 near
+564	female	66	0:110:SKB 35:110:SKB	exact	2013-0270	exact	2013-0270 healthy 0 exact
+565	female	70	0:110:SKB 39:110:SKB	exact	2013-0271	exact	2013-0271 healthy 0 exact
+566	female	235	3:8:MSD 30:8:MSD 80:8:MSD 143:8:MSD	near	2016-0022	near	2016-0022 healthy 0 near
+567	female	255	0:110:SKB 56:110:SKB 105:110:SKB 166:110:SKB	near	2017-0002	near	2017-0002 healthy 0 near
+568	female	6574	0:189:	exact	2018-0015	exact	2018-0015 healthy 0 exact
+569	female	6602	0:189: 28:189:	exact	2018-0016	exact	2018-0016 healthy 0 exact
+570	female	6597	0:189: 23:189:	exact	2018-0017	exact	2018-0017 healthy 0 exact; 2018-0018 healthy 0 near
+571	female	6598	0:189: 24:189:	exact	2018-0018	exact	2018-0018 healthy 0 exact; 2018-0017 healthy 0 near
+572	female	6570	0:189:	exact	2018-0019	exact	2018-0019 healthy 0 exact; 2018-0022 healthy 0 near
+573	female	6574	0:189:DVX 1096:8:MSD	exact	2018-0020	exact	2018-0020 healthy 0 exact
+574	female	6630	0:189:DVX 56:189:DVX 1152:8:	exact	2018-0021	exact	2018-0021 healthy 0 exact
+575	female	6569	0:189:DVX	exact	2018-0022	exact	2018-0022 healthy 0 exact; 2018-0019 healthy 0 near
+576	male	6602	0:8:MSD 28:189:DVX	exact	2018-0023	exact	2018-0023 healthy 0 exact
+577	male	8429		exact	2022-0013	exact	2022-0013 healthy 0 exact
+578	male	8429	0:189:DVX 28:189:DVX	exact	2022-0014	exact	2022-0014 healthy 0 exact
+579	male	15098	11:189:DVX 67:43:SKB 95:189:DVX 123:43:SKB	near	2022-0015	near	2022-0015 healthy 0 near
+580	male	22645	0:43:SKB	exact	2022-0047	exact	2022-0047 healthy 0 exact
+581	male	22673	0:43:SKB 28:43:SKB	exact	2022-0048	exact	2022-0048 healthy 0 exact
+582	male	22829	3:43:SKB 156:43:SKB 184:43:SKB	exact	2022-0049	exact	2022-0049 healthy 0 exact
+583	female	8984	5:220:VBI 190:220:VBI 218:104:SKB	exact	2024-0013	exact	2024-0013 healthy 0 exact
+584	female	12425	7:104:SKB	exact	2024-0045	exact	2024-0045 healthy 0 exact
+585	female	12425	0:104:SKB 7:104:SKB	exact	2024-0046	exact	2024-0046 healthy 0 exact
+586	female	12439	0:104:SKB 14:104:SKB 21:104:SKB	exact	2024-0047	exact	2024-0047 healthy 0 exact
+587	female	12805	21:104:SKB 365:104:SKB 379:104:SKB 386:104:SKB	exact	2024-0048	exact	2024-0048 healthy 0 exact
+588	female	16824	23:220:VBI 367:104:SKB 381:104:SKB 388:104:SKB	exact	2024-0061	exact	2024-0061 healthy 0 exact
+589	male	7489	3:43:SKB 64:43:SKB 156:43:SKB 184:43:SKB	exact	2025-0023	exact	2025-0023 healthy 0 exact
+590	female	365	0:193:	exact	2026-0032	exact	2026-0032 healthy 0 exact
+591	female	393	0:193: 28:193:	exact	2026-0033	exact	2026-0033 healthy 0 exact
+592	male	488	11:193: 95:193: 123:193:	near	2026-0034	near	2026-0034 healthy 0 near
+593	male	389	0:193: 24:193:	exact	2026-0035	exact	2026-0035 healthy 0 exact
+594	male	753	0:193: 23:193:	exact	2026-0036	exact	2026-0036 healthy 0 exact
+595	male	3014	12:193: 64:193: 92:193:	exact	2026-0037	exact	2026-0037 healthy 0 exact
+596	male	3744	13:193: 64:193: 92:193:	exact	2026-0038	exact	2026-0038 healthy 0 exact
+597	male	5936	8:193: 64:193: 92:193:	exact	2026-0039	exact	2026-0039 healthy 0 exact
+598	male	6568	0:193:	near	2026-0040	near	2026-0040 healthy 0 near
+599	male	6666	70:189:DVX 98:193:	near	2026-0041	near	2026-0041 healthy 0 near
+600	female	0		exact	2013-0273	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+601	female	37	0:48:PMC	exact	2013-0274	exact	2013-0274 healthy 0 exact; 2013-0275 healthy 0 near; 2013-0276 healthy 0 near
+602	female	38	0:48:PMC	exact	2013-0275	exact	2013-0275 healthy 0 exact; 2013-0274 healthy 0 near; 2013-0276 healthy 0 near
+603	female	39	0:48:PMC	exact	2013-0276	exact	2013-0276 healthy 0 exact; 2013-0274 healthy 0 near; 2013-0275 healthy 0 near
+604	female	92	0:48:PMC	exact	2013-0277	exact	2013-0277 healthy 0 exact; 2013-0278 healthy 0 near
+605	female	95	0:48:PMC	exact	2013-0278	exact	2013-0278 healthy 0 exact; 2013-0277 healthy 0 near
+606	female	184	0:48:PMC	near	2013-0279	near	2013-0279 healthy 0 near
+607	female	214	0:48:PMC	exact	2013-0280	exact	2013-0280 healthy 0 exact; 2013-0328 healthy 0 near
+608	female	365	0:48:PMC	exact	2013-0281	exact	2013-0281 healthy 0 exact; 2013-0333 healthy 0 near
+609	female	457	0:48:PMC	exact	2013-0282	exact	2013-0282 healthy 0 exact; 2013-0352 healthy 0 near
+610	female	1096	0:48:PMC	exact	2013-0283	exact	2013-0283 healthy 0 exact
+611	female	1826	0:48:PMC	exact	2013-0284	exact	2013-0284 healthy 0 exact; 2013-0353 healthy 0 near
+612	female	2191	0:48:PMC	exact	2013-0285	exact	2013-0285 healthy 0 exact
+613	female	65	0:48:PMC 27:48:PMC	exact	2013-0286	exact	2013-0286 healthy 0 exact; 2013-0287 healthy 0 near; 2013-0288 healthy 0 near
+614	female	66	0:48:PMC 28:48:PMC	exact	2013-0287	exact	2013-0287 healthy 0 exact; 2013-0286 healthy 0 near; 2013-0288 healthy 0 near
+615	female	67	0:48:PMC 29:48:PMC	exact	2013-0288	exact	2013-0288 healthy 0 exact; 2013-0286 healthy 0 near; 2013-0287 healthy 0 near
+616	female	123	0:48:PMC 61:48:PMC	near	2013-0289	near	2013-0289 healthy 0 near
+617	female	153	0:48:PMC 92:48:PMC	exact	2013-0290	exact	2013-0290 healthy 0 exact; 2013-0355 healthy 0 exact; 2013-0291 healthy 0 near
+618	female	156	0:48:PMC 95:48:PMC	exact	2013-0291	exact	2013-0291 healthy 0 exact; 2013-0290 healthy 0 near; 2013-0355 healthy 0 near
+619	female	360	0:48:PMC 299:48:PMC	exact	2013-0292	exact	2013-0292 healthy 0 exact; 2013-0293 healthy 0 near
+620	female	361	0:48:PMC 300:48:PMC	exact	2013-0293	exact	2013-0293 healthy 0 exact; 2013-0292 healthy 0 near
+621	female	457	0:48:PMC 396:48:PMC	near	2013-0294	near	2013-0294 healthy 0 near
+622	female	1826	0:48:PMC 1765:48:PMC	exact	2013-0295	exact	2013-0295 healthy 0 exact
+623	female	84	0:48:PMC 23:48:PMC	near	2013-0296	near	2013-0296 healthy 0 near; 2013-0297 healthy 0 near; 2013-0298 healthy 0 near
+624	female	85	0:48:PMC 24:48:PMC	near	2013-0297	near	2013-0296 healthy 0 near; 2013-0297 healthy 0 near; 2013-0298 healthy 0 near
+625	female	86	0:48:PMC 25:48:PMC	near	2013-0298	near	2013-0296 healthy 0 near; 2013-0297 healthy 0 near; 2013-0298 healthy 0 near
+626	female	93	0:48:PMC 27:48:PMC 55:48:PMC	exact	2013-0299	exact	2013-0299 healthy 0 exact
+627	female	184	0:48:PMC 61:48:PMC 123:48:PMC	near	2013-0300	near	2013-0300 healthy 0 near
+628	female	148	3:48:PMC 26:48:PMC 87:48:PMC	near	2013-0301	near	2013-0301 healthy 0 near; 2013-0302 healthy 0 near; 2013-0303 healthy 0 near
+629	female	149	3:48:PMC 27:48:PMC 88:48:PMC	near	2013-0302	near	2013-0301 healthy 0 near; 2013-0302 healthy 0 near; 2013-0303 healthy 0 near
+630	female	150	0:48:PMC 28:48:PMC 89:48:PMC	near	2013-0303	near	2013-0301 healthy 0 near; 2013-0302 healthy 0 near; 2013-0303 healthy 0 near
+631	female	360	0:48:PMC 179:48:PMC 240:48:PMC 299:48:PMC	near	2013-0304	near	2013-0304 healthy 0 near; 2013-0305 healthy 0 near; 2013-0306 healthy 0 near
+632	female	361	0:48:PMC 180:48:PMC 241:48:PMC 300:48:PMC	near	2013-0305	near	2013-0305 healthy 0 near; 2013-0306 healthy 0 near
+633	female	362	0:48:PMC 181:48:PMC 242:48:PMC 301:48:PMC	near	2013-0306	near	2013-0306 healthy 0 near
+634	female	457	0:48:PMC 273:48:PMC 335:48:PMC 396:48:PMC	near	2013-0307	near	2013-0307 healthy 0 near
+635	female	365	0:48:PMC 51:48:PMC 245:48:PMC 304:48:PMC	near	2013-0308	near	2013-0308 healthy 0 near; 2013-0309 healthy 0 near
+636	female	365	0:48:PMC 52:48:PMC 245:48:PMC 304:48:PMC	near	2013-0309	near	2013-0308 healthy 0 near; 2013-0309 healthy 0 near
+637	female	460	1:48:PMC 246:48:PMC 337:48:PMC 398:48:PMC	near	2013-0310	near	2013-0310 healthy 0 near
+638	female	1826	0:48:PMC 1614:48:PMC 1706:48:PMC 1765:48:PMC	near	2013-0313	near	2013-0313 healthy 0 near
+639	female	2191	0:48:PMC 1949:48:PMC 2071:48:PMC 2130:48:PMC	near	2013-0314	near	2013-0314 healthy 0 near
+640	female	0		exact	2013-0315	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+641	female	66	0:49:MSD 28:49:MSD	exact	2013-0317	exact	2013-0317 healthy 0 exact; 2013-0318 healthy 0 near
+642	female	67	0:49:MSD 29:49:MSD	exact	2013-0318	exact	2013-0318 healthy 0 exact; 2013-0317 healthy 0 near
+643	female	365	0:48:PMC 304:48:PMC	exact	2013-0319	exact	2013-0319 healthy 0 exact
+644	female	153	0:48:PMC 31:49:MSD 92:48:PMC	near	2013-0320	near	2013-0320 healthy 0 near
+645	female	313	0:49:MSD 223:48:PMC 251:48:PMC	near	2013-0321	near	2013-0321 healthy 0 near
+646	female	335	0:48:PMC 214:49:MSD 273:48:PMC	near	2013-0322	near	2013-0322 healthy 0 near
+647	female	360	0:49:MSD 240:48:PMC 299:48:PMC	near	2013-0323	near	2013-0323 healthy 0 near
+648	female	362	0:48:PMC 242:48:PMC 301:48:PMC	near	2013-0324	near	2013-0324 healthy 0 near
+649	female	457	0:48:PMC 335:48:PMC 396:48:PMC	near	2013-0325	near	2013-0325 healthy 0 near
+650	female	1825	0:48:PMC 1705:49:MSD 1764:48:PMC	near	2013-0326	near	2013-0326 healthy 0 near
+651	female	209	0:48:PMC	exact	2013-0327	exact	2013-0327 healthy 0 exact; 2013-0328 healthy 0 near; 2013-0330 healthy 0 near
+652	female	211	0:48:PMC	exact	2013-0328	exact	2013-0328 healthy 0 exact; 2013-0280 healthy 0 near; 2013-0327 healthy 0 near; 2013-0330 healthy 0 near
+653	female	371	0:48:PMC 53:48:PMC 310:48:PMC	exact	2013-0329	exact	2013-0329 healthy 0 exact
+654	female	210	0:48:PMC	exact	2013-0330	exact	2013-0330 healthy 0 exact; 2013-0327 healthy 0 near; 2013-0328 healthy 0 near
+655	female	360	0:48:PMC	exact	2013-0331	exact	2013-0331 healthy 0 exact; 2013-0332 healthy 0 near; 2013-0333 healthy 0 near
+656	female	361	0:48:PMC	exact	2013-0332	exact	2013-0332 healthy 0 exact; 2013-0331 healthy 0 near; 2013-0333 healthy 0 near
+657	female	362	0:48:PMC	exact	2013-0333	exact	2013-0333 healthy 0 exact; 2013-0281 healthy 0 near; 2013-0331 healthy 0 near; 2013-0332 healthy 0 near
+658	female	237	0:48:PMC 23:48:PMC	near	2013-0334	near	2013-0334 healthy 0 near; 2013-0335 healthy 0 near
+659	female	238	0:48:PMC 24:48:PMC	near	2013-0335	near	2013-0334 healthy 0 near; 2013-0335 healthy 0 near
+660	female	335	0:48:PMC 123:48:PMC	near	2013-0336	near	2013-0336 healthy 0 near
+661	female	365	0:48:PMC 153:48:PMC	exact	2013-0337	exact	2013-0337 healthy 0 exact
+662	female	360	0:48:PMC 118:48:PMC 148:48:PMC	near	2013-0338	near	2013-0338 healthy 0 near; 2013-0339 healthy 0 near; 2013-0340 healthy 0 near
+663	female	361	0:48:PMC 119:48:PMC 149:48:PMC	near	2013-0339	near	2013-0338 healthy 0 near; 2013-0339 healthy 0 near; 2013-0340 healthy 0 near
+664	female	362	0:48:PMC 120:48:PMC 150:48:PMC	near	2013-0340	near	2013-0338 healthy 0 near; 2013-0339 healthy 0 near; 2013-0340 healthy 0 near
+665	female	1796	0:48:PMC 1553:48:PMC 1584:48:PMC	near	2013-0341	near	2013-0341 healthy 0 near
+666	female	1826	0:48:PMC 1584:48:PMC 1614:48:PMC	near	2013-0342	near	2013-0342 healthy 0 near
+667	female	402	3:49:MSD 54:49:MSD 341:48:PMC	exact	2013-0343	exact	2013-0343 healthy 0 exact; 2013-0344 healthy 0 near
+668	female	402	2:49:MSD 54:49:MSD 341:48:PMC	exact	2013-0344	exact	2013-0344 healthy 0 exact; 2013-0343 healthy 0 near
+669	female	452	0:48:PMC	exact	2013-0346	exact	2013-0346 healthy 0 exact; 2013-0347 healthy 0 near; 2013-0352 healthy 0 near
+670	female	453	0:48:PMC	exact	2013-0347	exact	2013-0347 healthy 0 exact; 2013-0346 healthy 0 near; 2013-0352 healthy 0 near
+671	female	416	0:49:MSD 51:48:PMC	exact	2013-0348	exact	2013-0348 healthy 0 exact; 2013-0350 healthy 0 near
+672	female	417	0:48:SKB 52:48:SKB	exact	2013-0349	exact	2013-0349 healthy 0 exact
+673	female	418	0:49: 53:48:PMC	exact	2013-0350	exact	2013-0350 healthy 0 exact; 2013-0348 healthy 0 near
+674	female	513	0:48:PMC 56:48:PMC 148:48:PMC	exact	2013-0351	exact	2013-0351 healthy 0 exact
+675	female	454	0:48:PMC	exact	2013-0352	exact	2013-0352 healthy 0 exact; 2013-0282 healthy 0 near; 2013-0346 healthy 0 near; 2013-0347 healthy 0 near
+676	female	1825	0:48:PMC	exact	2013-0353	exact	2013-0353 healthy 0 exact; 2013-0284 healthy 0 near
+677	female	730	0:48:PMC 273:48:PMC	exact	2013-0354	exact	2013-0354 healthy 0 exact
+678	female	153	0:48:PMC 92:48:PMC	exact	2013-0355	exact	2013-0290 healthy 0 exact; 2013-0355 healthy 0 exact; 2013-0291 healthy 0 near
+679	female	2540	0:120:PMC 1546:120:PMC	near	2013-0356	near	2013-0356 healthy 0 near; 2013-0718 healthy 0 near
+680	female	93	0:120:PMC 27:120:PMC 55:120:PMC	exact	2013-0357	exact	2013-0136 healthy 0 exact; 2013-0357 healthy 0 exact; 2013-0721 healthy 0 exact; 2013-0137 healthy 0 near; 2013-0370 healthy 0 near; 2013-0722 healthy 0 near
+681	female	184	0:120:PMC 61:120:PMC 149:120:PMC	near	2013-0358	near	2013-0358 healthy 0 near; 2013-0731 healthy 0 near
+682	female	87	0:120:PMC 24:120:PMC	exact	2013-0359	exact	2013-0148 healthy 0 exact; 2013-0359 healthy 0 exact; 2013-0735 healthy 0 exact
+683	female	147	2:120:PMC 25:120:PMC 86:120:PMC	near	2013-0360	near	2013-0149 healthy 0 near; 2013-0150 healthy 0 near; 2013-0360 healthy 0 near; 2013-0379 healthy 0 near; 2013-0736 healthy 0 near; 2013-0737 healthy 0 near
+684	female	42	0:120:PMC	exact	2013-0365	exact	2013-0161 healthy 0 exact; 2013-0365 healthy 0 exact; 2013-0747 healthy 0 exact
+685	female	38	0:120:PMC	exact	2013-0366	exact	2013-0152 healthy 0 exact; 2013-0366 healthy 0 exact; 2013-0739 healthy 0 exact; 2013-0367 healthy 0 near; 2013-0728 healthy 0 near
+686	female	37	0:120:PMC	exact	2013-0367	exact	2013-0367 healthy 0 exact; 2013-0728 healthy 0 exact; 2013-0152 healthy 0 near; 2013-0366 healthy 0 near; 2013-0739 healthy 0 near
+687	female	66	0:120:PMC 28:120:PMC	exact	2013-0368	exact	2013-0165 healthy 0 exact; 2013-0368 healthy 0 exact; 2013-0751 healthy 0 exact; 2013-0164 healthy 0 near; 2013-0369 healthy 0 near; 2013-0750 healthy 0 near
+688	female	65	0:120:PMC 27:120:PMC	exact	2013-0369	exact	2013-0164 healthy 0 exact; 2013-0369 healthy 0 exact; 2013-0750 healthy 0 exact; 2013-0165 healthy 0 near; 2013-0368 healthy 0 near; 2013-0751 healthy 0 near
+689	female	94	0:120:PMC 28:120:PMC 56:120:PMC	exact	2013-0370	exact	2013-0137 healthy 0 exact; 2013-0370 healthy 0 exact; 2013-0722 healthy 0 exact; 2013-0136 healthy 0 near; 2013-0357 healthy 0 near; 2013-0721 healthy 0 near
+690	female	365	0:120:PMC 184:120:PMC 245:120:PMC 304:120:PMC	near	2013-0371	near	2013-0141 healthy 0 near; 2013-0371 healthy 0 near; 2013-0726 healthy 0 near
+691	female	361	0:120:PMC 180:120:PMC 241:120:PMC 300:120:PMC	near	2013-0372	near	2013-0140 healthy 0 near; 2013-0372 healthy 0 near; 2013-0725 healthy 0 near
+692	female	360	0:120:PMC 198:120:PMC 240:120:PMC 299:120:PMC	near	2013-0373	near	2013-0373 healthy 0 near
+693	female	1465	0:120:PMC 151:120:PMC 1108:120:PMC 1333:120:PMC	exact	2013-0374	exact	2013-0374 healthy 0 exact
+694	female	1826	0:120:PMC 1466:120:PMC 1526:120:PMC 1706:120:PMC	near	2013-0375	near	2013-0144 healthy 0 near; 2013-0375 healthy 0 near; 2013-0730 healthy 0 near
+695	female	1483	0:120:PMC 812:120:PMC 966:120:PMC 1057:120:PMC 1148:120:PMC	near	2013-0376	near	2013-0143 healthy 0 near; 2013-0376 healthy 0 near; 2013-0729 healthy 0 near
+696	female	78	0:120:PMC 23:120:PMC	exact	2013-0378	exact	2013-0147 healthy 0 exact; 2013-0378 healthy 0 exact; 2013-0734 healthy 0 exact
+697	female	148	2:120:PMC 26:120:PMC 87:120:PMC	near	2013-0379	near	2013-0149 healthy 0 near; 2013-0150 healthy 0 near; 2013-0360 healthy 0 near; 2013-0379 healthy 0 near; 2013-0736 healthy 0 near; 2013-0737 healthy 0 near
+698	female	367	0:120:PMC 226:120:PMC 302:120:PMC 329:120:PMC	near	2013-0380	near	2013-0145 healthy 0 near; 2013-0380 healthy 0 near; 2013-0732 healthy 0 near
+699	female	401	0:120:PMC 308:120:PMC 335:120:PMC 363:120:PMC	exact	2013-0381	exact	2013-0146 healthy 0 exact; 2013-0381 healthy 0 exact; 2013-0733 healthy 0 exact
+700	female	174	0:120:PMC 90:120:PMC 113:120:PMC	exact	2013-0382	exact	2013-0156 healthy 0 exact; 2013-0382 healthy 0 exact; 2013-0743 healthy 0 exact
+701	female	0		exact	2013-0383	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+702	female	2191	0:120:PMC 2031:120:PMC	exact	2013-0384	exact	2013-0384 healthy 0 exact
+703	female	3283	0:165:	exact	2013-0392	exact	2013-0392 healthy 0 exact; 2013-0485 healthy 0 exact; 2013-0484 healthy 0 near
+704	female	3287	0:165:	exact	2013-0394	exact	2013-0394 healthy 0 exact; 2013-0486 healthy 0 exact
+705	female	4018	0:165:	exact	2013-0395	exact	2013-0395 healthy 0 exact
+706	male	3283	0:165:	exact	2013-0396	exact	2013-0396 healthy 0 exact
+707	male	3287	0:165:	exact	2013-0398	exact	2013-0398 healthy 0 exact
+708	male	4018	0:165:	exact	2013-0399	exact	2013-0399 healthy 0 exact
+709	female	3311	0:165: 28:165:	exact	2013-0400	exact	2013-0400 healthy 0 exact; 2013-0462 healthy 0 near
+710	female	3315	0:165: 28:165:	exact	2013-0402	exact	2013-0402 healthy 0 exact; 2013-0463 healthy 0 exact
+711	female	4079	0:165: 61:165:	exact	2013-0403	exact	2013-0403 healthy 0 exact; 2013-0443 healthy 0 exact
+712	male	3311	0:165: 27:165:	exact	2013-0404	exact	2013-0404 healthy 0 exact
+713	male	3306	0:165: 23:165:	exact	2013-0405	exact	2013-0405 healthy 0 exact
+714	male	3315	0:165: 28:165:	exact	2013-0406	exact	2013-0406 healthy 0 exact
+715	male	4079	0:165: 61:165:	exact	2013-0407	exact	2013-0407 healthy 0 exact
+716	female	3398	0:62:MSD 84:62:MSD 112:62:MSD	exact	2013-0409	exact	2013-0409 healthy 0 exact
+717	female	3455	0:165: 140:165: 168:165:	exact	2013-0410	exact	2013-0410 healthy 0 exact
+718	female	4202	0:165: 123:165: 184:165:	near	2013-0411	near	2013-0411 healthy 0 near; 2013-0447 healthy 0 near
+719	male	3398	0:62:MSD 84:62:MSD 112:62:MSD	exact	2013-0413	exact	2013-0413 healthy 0 exact
+720	male	3455	0:165: 140:165: 168:165:	exact	2013-0414	exact	2013-0414 healthy 0 exact
+721	male	4202	0:165: 123:165: 184:165:	near	2013-0415	near	2013-0415 healthy 0 near
+722	female	9497	0:165:	exact	2013-0416	exact	2013-0416 healthy 0 exact
+723	female	3283	0:118:SKB	exact	2013-0418	exact	2013-0418 healthy 0 exact
+724	female	3287	0:118:SKB	exact	2013-0421	exact	2013-0421 healthy 0 exact
+725	female	4017	0:118:SKB	exact	2013-0422	exact	2013-0422 healthy 0 exact
+726	male	3284	0:118:SKB	exact	2013-0423	exact	2013-0423 healthy 0 exact; 2013-0424 healthy 0 near; 2013-0425 healthy 0 near
+727	male	3283	0:118:SKB	exact	2013-0424	exact	2013-0424 healthy 0 exact; 2013-0423 healthy 0 near
+728	male	3287	0:118:SKB	exact	2013-0425	exact	2013-0425 healthy 0 exact; 2013-0423 healthy 0 near
+729	male	4017	0:118:SKB	exact	2013-0426	exact	2013-0426 healthy 0 exact; 2013-0483 healthy 0 near
+730	female	3311	0:118:SKB 27:118:SKB	exact	2013-0427	exact	2013-0427 healthy 0 exact
+731	female	3315	0:118:SKB 28:118:SKB	exact	2013-0428	exact	2013-0428 healthy 0 exact
+732	female	4078	0:118:SKB 61:118:SKB	exact	2013-0429	exact	2013-0429 healthy 0 exact
+733	male	3308	0:118:SKB 24:118:SKB	exact	2013-0430	exact	2013-0430 healthy 0 exact
+734	female	3455	0:118:SKB 140:118:SKB 168:118:SKB	exact	2013-0433	exact	2013-0433 healthy 0 exact
+735	female	4201	0:118:SKB 123:118:SKB 184:118:SKB	exact	2013-0434	exact	2013-0434 healthy 0 exact
+736	male	3458	0:118:SKB 143:118:SKB 171:118:SKB	exact	2013-0437	exact	2013-0437 healthy 0 exact
+737	male	4201	0:118:SKB 123:118:SKB 184:118:SKB	exact	2013-0438	exact	2013-0438 healthy 0 exact
+738	female	9498	0:118:SKB	exact	2013-0439	exact	2013-0439 healthy 0 exact
+739	female	4046	0:165: 28:165:	exact	2013-0440	exact	2013-0440 healthy 0 exact
+740	female	4042	0:165: 24:165:	exact	2013-0441	exact	2013-0441 healthy 0 exact; 2013-0442 healthy 0 near
+741	female	4041	0:165: 23:165:	exact	2013-0442	exact	2013-0442 healthy 0 exact; 2013-0441 healthy 0 near
+742	female	4079	0:165: 61:165:	exact	2013-0443	exact	2013-0403 healthy 0 exact; 2013-0443 healthy 0 exact
+743	female	3399	0:137: 84:137: 112:137:	exact	2013-0444	exact	2013-0444 healthy 0 exact; 2013-0466 healthy 0 exact; 2013-0465 healthy 0 near
+744	female	4133	0:137: 80:137: 116:137:	exact	2013-0445	exact	2013-0445 healthy 0 exact
+745	female	4133	0:165: 79:165: 115:165:	exact	2013-0446	exact	2013-0446 healthy 0 exact
+746	female	4204	3:165: 125:165: 186:165:	near	2013-0447	near	2013-0411 healthy 0 near; 2013-0447 healthy 0 near
+747	female	3820	0:165: 140:165: 168:165:	exact	2013-0448	exact	2013-0448 healthy 0 exact
+748	female	3764	0:137: 84:137: 112:137:	exact	2013-0450	exact	2013-0450 healthy 0 exact
+749	female	3282	0:165: 365:165:	exact	2013-0451	exact	2013-0451 healthy 0 exact
+750	female	3283	0:165: 1:165:	exact	2013-0452	exact	2013-0452 healthy 0 exact
+751	female	3301	0:165: 14:165:	exact	2013-0453	exact	2013-0453 healthy 0 exact
+752	female	4447	0:165: 1160:165:	exact	2013-0454	exact	2013-0454 healthy 0 exact
+753	female	4202	0:165: 914:165:	near	2013-0455	near	2013-0455 healthy 0 near
+754	female	3282	0:165: 1:165: 365:165:	exact	2013-0456	exact	2013-0456 healthy 0 exact
+755	female	3287	0:165: 6:165: 370:165:	exact	2013-0457	exact	2013-0457 healthy 0 exact
+756	female	3343	0:165: 28:165: 61:165:	exact	2013-0458	exact	2013-0458 healthy 0 exact
+757	female	3458	0:137: 115:137: 143:137: 176:137:	exact	2013-0459	exact	2013-0459 healthy 0 exact
+758	male	3252		exact	2013-0460	exact	2013-0460 healthy 0 exact
+759	female	3311	0:165: 25:165:	exact	2013-0462	exact	2013-0462 healthy 0 exact; 2013-0400 healthy 0 near
+760	female	3315	0:165: 28:165:	exact	2013-0463	exact	2013-0402 healthy 0 exact; 2013-0463 healthy 0 exact
+761	female	3398	0:137: 84:137: 112:137:	exact	2013-0465	exact	2013-0465 healthy 0 exact; 2013-0444 healthy 0 near; 2013-0466 healthy 0 near
+762	female	3399	0:137: 84:137: 112:137:	exact	2013-0466	exact	2013-0444 healthy 0 exact; 2013-0466 healthy 0 exact; 2013-0465 healthy 0 near
+763	female	9846	0:165: 714:165:	near	2013-0467	near	2013-0467 healthy 0 near
+764	female	4406	0:165: 23:165:	exact	2013-0468	exact	2013-0468 healthy 0 exact
+765	female	4411	0:165: 28:165:	exact	2013-0469	exact	2013-0469 healthy 0 exact
+766	female	3082		exact	2013-0470	exact	2013-0470 healthy 0 exact
+767	female	3792	0:165: 79:165: 140:165:	exact	2013-0471	exact	2013-0471 healthy 0 exact
+768	female	3797	0:137: 80:137: 141:137:	exact	2013-0472	exact	2013-0472 healthy 0 exact
+769	female	3801	0:137: 84:137: 145:137:	exact	2013-0473	exact	2013-0473 healthy 0 exact
+770	female	4522	7:137: 83:137: 111:137:	exact	2013-0474	exact	2013-0474 healthy 0 exact
+771	female	4523	0:137: 84:137: 112:137:	exact	2013-0475	exact	2013-0475 healthy 0 exact
+772	female	5096	3:165: 83:165: 167:165:	near	2013-0476	near	2013-0476 healthy 0 near
+773	female	3574	0:165: 197:165: 308:165:	near	2013-0477	near	2013-0477 healthy 0 near
+774	female	4263	0:165: 163:165: 184:165:	near	2013-0478	near	2013-0478 healthy 0 near
+775	female	9862		exact	2013-0480	exact	2013-0480 healthy 0 exact
+776	male	9862		exact	2013-0481	exact	2013-0481 healthy 0 exact
+777	female	5113		exact	2013-0482	exact	2013-0482 healthy 0 exact
+778	male	4019	0:118:SKB	exact	2013-0483	exact	2013-0483 healthy 0 exact; 2013-0426 healthy 0 near
+779	female	3282	0:165:	exact	2013-0484	exact	2013-0484 healthy 0 exact; 2013-0392 healthy 0 near; 2013-0485 healthy 0 near
+780	female	3283	0:165:	exact	2013-0485	exact	2013-0392 healthy 0 exact; 2013-0485 healthy 0 exact; 2013-0484 healthy 0 near
+781	female	3287	0:165:	exact	2013-0486	exact	2013-0394 healthy 0 exact; 2013-0486 healthy 0 exact
+782	female	9496		exact	2016-0013	exact	2016-0013 healthy 0 exact
+783	male	5510	0:165: 747:165:MSD	near	2016-0015	near	2016-0015 healthy 0 near
+784	female	5632		exact	2016-0016	exact	2016-0016 healthy 0 exact
+785	female	5632	0:165:MSD	exact	2016-0017	exact	2016-0017 healthy 0 exact
+786	female	5660	0:165: 28:165:MSD	exact	2016-0018	exact	2016-0018 healthy 0 exact
+787	female	5814	3:165: 156:165: 184:165:MSD	near	2016-0019	near	2016-0019 healthy 0 near
+788	male	4477	2:165: 63:165:MSD	exact	2016-0020	exact	2016-0020 healthy 0 exact
+789	male	5478		exact	2016-0021	exact	2016-0021 healthy 0 exact
+790	female	4220	6:165: 154:165:MSD	near	2016-0023	near	2016-0023 healthy 0 near; 2016-0024 healthy 0 near
+791	female	4221	6:165: 155:165:MSD	near	2016-0024	near	2016-0023 healthy 0 near; 2016-0024 healthy 0 near
+792	female	3532	0:165:MSD 93:165:MSD 153:165:MSD	near	2017-0001	near	2017-0001 healthy 0 near
+793	male	9496	0:165:	exact	2019-0006	exact	2019-0006 healthy 0 exact
+794	male	9496		exact	2019-0007	exact	2019-0007 healthy 0 exact
+795	female	15340	0:165:MSD	exact	2024-0017	exact	2024-0017 healthy 0 exact
+796	female	15368	0:165:MSD 28:165:MSD	exact	2024-0018	exact	2024-0018 healthy 0 exact
+797	female	15521	28:165:MSD 153:165:MSD 181:165:MSD	exact	2024-0019	exact	2024-0019 healthy 0 exact
+798	female	15364	0:165:MSD 24:165:MSD	exact	2024-0020	exact	2024-0020 healthy 0 exact
+799	female	15368	5:165:MSD 28:165:MSD	exact	2024-0021	exact	2024-0021 healthy 0 exact
+800	male	12418	0:165:MSD	exact	2024-0022	exact	2024-0022 healthy 0 exact
+801	male	12446	0:165:MSD 28:165:MSD	exact	2024-0023	exact	2024-0023 healthy 0 exact
+802	male	12446	4:165:MSD 28:165:MSD	exact	2024-0024	exact	2024-0024 healthy 0 exact; 2024-0025 healthy 0 near
+803	male	12446	5:165:MSD 28:165:MSD	exact	2024-0025	exact	2024-0025 healthy 0 exact; 2024-0024 healthy 0 near
+804	male	12629	4:165:MSD 187:165:MSD 211:165:MSD	near	2024-0026	near	2024-0026 healthy 0 near
+805	male	12578	7:165:MSD 132:165:MSD 160:165:MSD	exact	2024-0027	exact	2024-0027 healthy 0 exact
+806	male	12602	5:165:MSD 125:165:MSD 153:165:MSD	near	2024-0028	near	2024-0028 healthy 0 near
+807	male	16436		exact	2024-0029	exact	2024-0029 healthy 0 exact
+808	male	16797		exact	2024-0030	exact	2024-0030 healthy 0 exact
+809	male	16801		exact	2024-0031	exact	2024-0031 healthy 0 exact
+810	female	3676	0:165:MSD 334:62:MSD	exact	2026-0042	exact	2026-0042 healthy 0 exact
+811	female	3868	-365:62:MSD -212:62:MSD	exact	2026-0043	exact	2026-0043 healthy 0 exact
+812	female	4276	32:62:MSD 180:62:MSD	exact	2026-0044	exact	2026-0044 healthy 0 exact; 2026-0045 healthy 0 near
+813	female	4276	31:62:MSD 180:62:MSD	exact	2026-0045	exact	2026-0045 healthy 0 exact; 2026-0044 healthy 0 near
+814	female	4476	0:62:MSD 23:62:MSD	exact	2026-0046	exact	2026-0046 healthy 0 exact
+815	female	5032	2:165:MSD 174:137:	near	2026-0047	near	2026-0047 healthy 0 near
+816	female	5540	12:165:MSD 399:137:	near	2026-0048	near	2026-0048 healthy 0 near
+817	male	3676	0:165:MSD 334:62:MSD	exact	2026-0049	exact	2026-0049 healthy 0 exact
+818	male	3868	-365:62:MSD -212:62:MSD	exact	2026-0050	exact	2026-0050 healthy 0 exact
+819	male	4276	32:62:MSD 180:62:MSD	exact	2026-0051	exact	2026-0051 healthy 0 exact
+820	male	4276	-52:62:MSD 32:62:MSD 180:62:MSD	exact	2026-0052	exact	2026-0052 healthy 0 exact
+821	male	4476	0:62:MSD 23:62:MSD	exact	2026-0053	exact	2026-0053 healthy 0 exact
+822	male	5032	5:165:MSD 177:137:	near	2026-0054	near	2026-0054 healthy 0 near
+823	male	5540	12:165:MSD 399:137:	near	2026-0055	near	2026-0055 healthy 0 near
+824	male	4748	0:165:MSD	exact	2026-0056	exact	2026-0056 healthy 0 exact
+825	male	4405	0:165:MSD 182:165:MSD	exact	2026-0057	exact	2026-0057 healthy 0 exact
+826	male	5113	31:165:MSD 156:165:MSD 184:165:MSD	near	2026-0058	near	2026-0058 healthy 0 near
+827	male	5994	41:62:MSD 121:62:MSD 151:62:MSD	exact	2026-0059	exact	2026-0059 healthy 0 exact
+828	male	5994	-31:62:MSD 121:62:MSD 151:62:MSD	exact	2026-0060	exact	2026-0060 healthy 0 exact
+829	male	7055	0:62:MSD 30:62:MSD	exact	2026-0061	exact	2026-0061 healthy 0 exact
+830	male	7421	372:62:MSD 396:62:MSD	exact	2026-0062	exact	2026-0062 healthy 0 exact
+831	male	7055	9:62:MSD 30:62:MSD	exact	2026-0063	exact	2026-0063 healthy 0 exact
+832	male	16071	31:137: 156:137: 184:137:	near	2026-0064	near	2026-0064 healthy 0 near
+833	male	8766	0:165:MSD 5021:62:MSD	exact	2026-0065	exact	2026-0065 healthy 0 exact
+834	female	6696	0:62:MSD 126:62:MSD 163:62:MSD	exact	2026-0066	exact	2026-0066 healthy 0 exact
+835	female	15706	0:137: 3287:137: 6940:137:	exact	2026-0067	exact	2026-0067 healthy 0 exact
+836	female	7305	31:165:MSD 156:165:MSD 184:165:MSD	near	2026-0068	near	2026-0068 healthy 0 near
+837	female	9131	0:165:MSD 5479:62:MSD	exact	2026-0069	exact	2026-0069 healthy 0 exact
+838	female	4018	0:203:PMC	exact	2013-0487	exact	2013-0487 healthy 0 exact
+839	female	5840	0:136:NOV 1822:136:NOV	exact	2013-0488	exact	2013-0488 healthy 0 exact
+840	female	5839	0:203:PMC 1821:136:NOV	exact	2013-0489	exact	2013-0489 healthy 0 exact
+841	female	5844	0:136:NOV 1826:136:NOV	exact	2013-0491	exact	2013-0491 healthy 0 exact
+842	female	6574	0:136:NOV 1826:136:NOV	exact	2013-0495	exact	2013-0495 healthy 0 exact
+843	female	3703	0:136:NOV 52:136:NOV	exact	2013-0497	exact	2013-0497 healthy 0 exact
+844	female	3708	0:203:PMC 57:203:PMC	exact	2013-0498	exact	2013-0498 healthy 0 exact
+845	female	3652	0:203:PMC	exact	2013-0499	exact	2013-0499 healthy 0 exact
+846	female	3651	0:136:NOV	exact	2013-0500	exact	2013-0500 healthy 0 exact
+847	female	3704	0:203:PMC 53:136:NOV	exact	2013-0501	exact	2013-0501 healthy 0 exact
+848	female	3652		exact	2013-0502	exact	2013-0502 healthy 0 exact
+849	female	4131	0:147: 51:147:	near	2013-0503	near	2013-0503 healthy 0 near
+850	female	5886	4:147: 56:147:	exact	2013-0504	exact	2013-0504 healthy 0 exact
+851	female	5894	6:147: 62:147:	exact	2013-0505	exact	2013-0505 healthy 0 exact
+852	female	4018	0:147:	exact	2013-0507	exact	2013-0507 healthy 0 exact
+853	female	8035		exact	2013-0508	exact	2013-0508 healthy 0 exact; 2019-0023 healthy 0 exact
+854	female	5487	0:147:	exact	2013-0509	exact	2013-0509 healthy 0 exact
+855	female	5839	0:147:	exact	2013-0510	exact	2013-0510 healthy 0 exact; 2013-0511 healthy 0 near
+856	female	5840	0:147:	exact	2013-0511	exact	2013-0511 healthy 0 exact; 2013-0510 healthy 0 near
+857	female	5844	0:147:	exact	2013-0512	exact	2013-0512 healthy 0 exact
+858	female	4018	0:316:PFR	exact	2023-0105	exact	2023-0105 healthy 0 exact
+859	female	5900	0:316:PFR 56:316:PFR	exact	2023-0106	exact	2023-0106 healthy 0 exact
+860	female	5844	0:316:PFR 1826:136:NOV	exact	2023-0107	exact	2023-0107 healthy 0 exact
+861	male	5879	10:316:PFR 66:316:PFR	exact	2024-0015	exact	2024-0015 healthy 0 exact
+862	male	4414	0:328:SKB	near	2025-0017	near	2025-0017 healthy 0 near
+863	female	5875	0:328:SKB 1127:203:PMC	near	2025-0018	near	2025-0018 healthy 0 near
+864	male	5847	0:328:SKB 64:316:PFR	exact	2025-0019	exact	2025-0019 healthy 0 exact
+865	female	457	0:3:MSD	exact	2013-0523	exact	2013-0523 healthy 0 exact
+866	female	1461	0:3:SKB 1004:3:SKB	exact	2013-0524	exact	2013-0524 healthy 0 exact
+867	female	2557	0:3:MSD	exact	2013-0525	exact	2013-0525 healthy 0 exact
+868	female	1887	3:7: 33:6:MSD 1466:5:MSD 1494:6:MSD 1522:7:	exact	2013-0528	exact	2013-0528 healthy 0 exact
+869	female	1826	0:7: 1405:5:MSD 1433:6:MSD 1461:7:	exact	2013-0530	exact	2013-0530 healthy 0 exact
+870	female	365	0:5:MSD	exact	2013-0531	exact	2013-0531 healthy 0 exact
+871	female	403	0:7: 38:5:MSD	exact	2013-0534	exact	2013-0534 healthy 0 exact
+872	female	1918	0:5:MSD 36:7: 64:6:MSD 92:7: 1497:5:MSD 1525:6:MSD 1553:7:	exact	2013-0535	exact	2013-0535 healthy 0 exact
+873	female	480	0:5:MSD 84:6:MSD 115:7:	near	2013-0536	near	2013-0536 healthy 0 near
+874	female	365	0:5:MSD 0:6:MSD 0:7:	exact	2013-0537	exact	2013-0537 healthy 0 exact
+875	female	1882	0:5:MSD 28:6:MSD 56:7: 1461:5:MSD 1489:6:MSD 1517:7:	exact	2013-0538	exact	2013-0538 healthy 0 exact
+876	female	711	0:5:MSD 140:6:MSD 308:5:MSD	near	2013-0539	near	2013-0539 healthy 0 near
+877	female	360	0:3:MSD	exact	2013-0540	exact	2013-0540 healthy 0 exact; 2013-0541 healthy 0 near
+878	female	361	0:3:MSD	exact	2013-0541	exact	2013-0541 healthy 0 exact; 2013-0540 healthy 0 near
+879	female	365	0:3:MSD	exact	2013-0542	exact	2013-0542 healthy 0 exact
+880	female	0		exact	2013-0543	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+881	female	758	0:3:MSD 28:3:MSD	exact	2013-0544	exact	2013-0544 healthy 0 exact
+882	female	365	0:21:MSD 0:3:MSD	exact	2013-0545	exact	2013-0545 healthy 0 exact; 2013-0813 healthy 0 exact
+883	female	396	0:21:MSD 0:3:MSD 31:21:MSD 31:3:MSD	near	2013-0546	near	2013-0546 healthy 0 near
+884	female	394	0:3:MSD 27:21:MSD	exact	2013-0547	exact	2013-0547 healthy 0 exact; 2013-0548 healthy 0 near
+885	female	393	0:3:MSD 28:21:MSD	exact	2013-0548	exact	2013-0548 healthy 0 exact; 2013-0547 healthy 0 near
+886	female	360	0:94:MSD	exact	2013-0549	exact	2013-0549 healthy 0 exact; 2013-0818 healthy 0 exact; 2013-0550 healthy 0 near; 2013-0819 healthy 0 near
+887	female	361	0:94:MSD	exact	2013-0550	exact	2013-0550 healthy 0 exact; 2013-0819 healthy 0 exact; 2013-0549 healthy 0 near; 2013-0818 healthy 0 near
+888	female	1124	0:94:MSD 28:94:MSD	exact	2013-0552	exact	2013-0552 healthy 0 exact
+889	female	419	0:94:MSD 24:3:MSD	near	2013-0556	near	2013-0556 healthy 0 near
+890	female	423	0:3:MSD 28:94:MSD	near	2013-0557	near	2013-0557 healthy 0 near
+891	female	403	0:94:MSD 28:21:MSD	exact	2013-0558	exact	2013-0558 healthy 0 exact
+892	female	388	0:94:MSD 28:21:MSD	exact	2013-0559	exact	2013-0559 healthy 0 exact; 2013-0829 healthy 0 exact
+893	female	383	0:94:MSD 23:3:MSD	exact	2013-0562	exact	2013-0562 healthy 0 exact
+894	female	383	0:94:MSD 23:21:MSD	exact	2013-0563	exact	2013-0563 healthy 0 exact; 2013-0831 healthy 0 near
+895	female	1105	1:3:MSD 366:5:MSD 611:6:MSD 672:7:	near	2013-0565	near	2013-0565 healthy 0 near
+896	female	391	0:3:MSD 28:3:MSD	near	2013-0570	near	2013-0570 healthy 0 near; 2013-0571 healthy 0 near
+897	female	392	0:3:MSD 27:3:MSD	near	2013-0571	near	2013-0570 healthy 0 near; 2013-0571 healthy 0 near; 2013-0572 healthy 0 near
+898	female	396	0:3:SKB 31:3:MSD	near	2013-0572	near	2013-0572 healthy 0 near
+899	female	845	0:3:MSD 23:3:MSD	exact	2013-0573	exact	2013-0573 healthy 0 exact
+900	female	419	0:3:MSD 24:3:MSD	near	2013-0574	near	2013-0574 healthy 0 near
+901	female	21468		exact	2015-0024	exact	2015-0024 healthy 0 exact
+902	male	12784		exact	2019-0017	exact	2019-0017 healthy 0 exact
+903	male	12784	0:3:	exact	2019-0018	exact	2019-0018 healthy 0 exact
+904	female	5844		exact	2019-0019	exact	2019-0019 healthy 0 exact
+905	female	5872	0:3: 28:3:	exact	2019-0020	exact	2019-0020 healthy 0 exact
+906	female	5867	0:3: 23:3:	exact	2019-0021	exact	2019-0021 healthy 0 exact; 2019-0022 healthy 0 near
+907	female	5868	0:3: 24:3:	exact	2019-0022	exact	2019-0022 healthy 0 exact; 2019-0021 healthy 0 near
+908	male	1461	0:94:MSD	exact	2025-0024	exact	2025-0024 healthy 0 exact
+909	female	1457	0:94:MSD	exact	2025-0025	exact	2025-0025 healthy 0 exact
+910	male	1461	0:94:MSD 1096:94:MSD	exact	2025-0026	exact	2025-0026 healthy 0 exact
+911	female	393	0:94:MSD 28:94:MSD	exact	2025-0027	exact	2025-0027 healthy 0 exact
+912	female	1489	0:94:MSD 28:94:MSD	exact	2025-0028	exact	2025-0028 healthy 0 exact
+913	male	1489	0:94:MSD 28:21:MSD	exact	2025-0029	exact	2025-0029 healthy 0 exact
+914	male	1461	0:94:MSD 1096:21:MSD	exact	2025-0030	exact	2025-0030 healthy 0 exact
+915	male	1461	0:94:MSD 1100:3:SKB	exact	2025-0031	exact	2025-0031 healthy 0 exact
+916	male	1461	0:94:MSD 1101:21:MSD	exact	2025-0032	exact	2025-0032 healthy 0 exact
+917	female	6940	0:3:SKB	exact	2026-0070	exact	2026-0070 healthy 0 exact
+918	female	6968	0:3:SKB 28:3:SKB	exact	2026-0071	exact	2026-0071 healthy 0 exact
+919	male	8401	0:94:MSD	exact	2026-0072	exact	2026-0072 healthy 0 exact; 2026-0073 healthy 0 exact
+920	female	0		exact	2013-0575	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+921	female	549	0:215:MSD	near	2013-0576	near	2013-0576 healthy 0 near; 2022-0072 healthy 0 near
+922	female	730	0:100:WAL	exact	2013-0577	exact	2013-0577 healthy 0 exact
+923	female	730	0:216:PFR	exact	2013-0578	exact	2013-0578 healthy 0 exact; 2023-UC-0043 condition 1 near
+924	female	65	0:216:PFR 27:215:MSD	exact	2013-0579	exact	2013-0579 healthy 0 exact
+925	female	66	0:216:PFR 27:216:PFR	exact	2013-0580	exact	2013-0580 healthy 0 exact
+926	female	70	0:216:PFR 28:216:PFR	exact	2013-0581	exact	2013-0581 healthy 0 exact
+927	female	123	0:216:PFR 61:216:PFR	near	2013-0582	near	2013-0582 healthy 0 near
+928	female	365	123:215:MSD 153:215:MSD	near	2013-0583	near	2013-0583 healthy 0 near
+929	female	416	0:216:PFR 51:216:PFR	exact	2013-0584	exact	2013-0584 healthy 0 exact
+930	female	417	0:216:PFR 52:215:MSD	exact	2013-0585	exact	2013-0585 healthy 0 exact
+931	female	426	0:216:PFR 61:216:PFR	exact	2013-0587	exact	2013-0587 healthy 0 exact
+932	female	725	0:215:MSD	exact	2013-0588	exact	2013-0588 healthy 0 exact
+933	female	726	0:216:PFR	exact	2013-0589	exact	2013-0589 healthy 0 exact
+934	female	93	0:216:PFR 26:215:MSD 54:215:MSD	exact	2013-0590	exact	2013-0590 healthy 0 exact
+935	female	94	0:216:PFR 27:216:PFR 55:216:PFR	exact	2013-0591	exact	2013-0591 healthy 0 exact
+936	female	98	0:215:MSD 28:215:MSD 56:215:MSD	exact	2013-0592	exact	2013-0592 healthy 0 exact
+937	female	184	0:216:PFR 61:215:MSD 123:215:MSD	near	2013-0593	near	2013-0593 healthy 0 near
+938	female	365	0:133:PFR 120:133:PFR 181:100:WAL	exact	2013-0594	exact	2013-0594 healthy 0 exact
+939	female	365	0:133:PFR 120:100:WAL 151:100:WAL	exact	2013-0595	exact	2013-0595 healthy 0 exact
+940	female	37	0:216:PFR	exact	2013-0596	exact	2013-0596 healthy 0 exact; 2013-0607 healthy 0 near
+941	female	365	0:216:PFR 31:216:PFR 184:216:PFR	near	2013-0597	near	2013-0597 healthy 0 near
+942	female	360	0:215:MSD 179:215:MSD 240:215:MSD 299:215:MSD	near	2013-0598	near	2013-0598 healthy 0 near
+943	female	361	0:216:PFR 180:216:PFR 241:216:PFR 300:216:PFR	near	2013-0599	near	2013-0599 healthy 0 near
+944	female	365	0:216:PFR 184:215:MSD 245:215:MSD 304:215:MSD	near	2013-0600	near	2013-0600 healthy 0 near; 2023-0025 healthy 0 near
+945	female	395	0:100:WAL 212:100:WAL 273:100:WAL 334:100:WAL	exact	2013-0601	exact	2013-0601 healthy 0 exact
+946	female	184	0:216:PFR 78:216:PFR 153:216:PFR	near	2013-0602	near	2013-0602 healthy 0 near
+947	female	153	0:216:PFR 88:216:PFR 113:216:PFR	exact	2013-0603	exact	2013-0603 healthy 0 exact
+948	female	377	0:216:PFR 298:216:PFR 309:216:PFR 336:216:PFR	exact	2013-0604	exact	2013-0604 healthy 0 exact
+949	female	84	0:216:PFR 23:216:PFR	near	2013-0605	near	2013-0605 healthy 0 near; 2013-0606 healthy 0 near
+950	female	85	0:216:PFR 24:216:PFR	near	2013-0606	near	2013-0605 healthy 0 near; 2013-0606 healthy 0 near
+951	female	38	0:216:PFR	exact	2013-0607	exact	2013-0607 healthy 0 exact; 2013-0596 healthy 0 near
+952	female	89	0:216:PFR 28:216:PFR	near	2013-0608	near	2013-0608 healthy 0 near
+953	female	145	0:216:PFR 23:216:PFR 84:216:PFR	near	2013-0609	near	2013-0609 healthy 0 near
+954	female	177	0:215:MSD 24:215:MSD 116:215:MSD	exact	2013-0610	exact	2013-0610 healthy 0 exact
+955	female	181	0:216:PFR 28:216:PFR 120:216:PFR	exact	2013-0611	exact	2013-0611 healthy 0 exact
+956	female	386	0:216:PFR 51:216:PFR 82:216:PFR 204:216:PFR	near	2013-0612	near	2013-0612 healthy 0 near; 2013-0613 healthy 0 near
+957	female	387	0:216:PFR 52:216:PFR 83:216:PFR 205:216:PFR	near	2013-0613	near	2013-0612 healthy 0 near; 2013-0613 healthy 0 near
+958	female	391	0:216:PFR 56:216:PFR 87:216:PFR 209:216:PFR	near	2013-0614	near	2013-0614 healthy 0 near
+959	female	365	0:216:PFR 184:216:PFR 294:216:PFR 317:216:PFR	near	2013-0615	near	2013-0615 healthy 0 near
+960	female	396	0:216:PFR 154:216:PFR 176:216:PFR 273:216:PFR	near	2013-0616	near	2013-0616 healthy 0 near
+961	female	444	3:215:MSD 59:215:MSD 90:215:MSD 260:215:MSD 383:215:	near	2013-0617	near	2013-0617 healthy 0 near
+962	female	42	0:216:PFR	exact	2013-0618	exact	2013-0618 healthy 0 exact
+963	female	1368	0:133:PFR 820:100:WAL 1185:100:WAL 1246:100:WAL 1307:100:WAL	exact	2013-0619	exact	2013-0619 healthy 0 exact
+964	female	61	0:215:MSD	exact	2013-0622	exact	2013-0622 healthy 0 exact
+965	female	335	0:216:PFR	near	2013-0624	near	2013-0624 healthy 0 near
+966	female	365	0:216:PFR	exact	2013-0625	exact	2013-0625 healthy 0 exact
+967	female	24112	0:33:MSD 365:133:PFR	exact	2015-0021	exact	2015-0021 healthy 0 exact
+968	female	23741	240:133:PFR	exact	2015-0022	exact	2015-0022 healthy 0 exact
+969	female	23757	0:33:MSD	exact	2015-0023	exact	2015-0023 healthy 0 exact
+970	male	23741		exact	2019-0008	exact	2019-0008 healthy 0 exact
+971	male	24106	0:216: 365:33:	exact	2019-0009	exact	2019-0009 healthy 0 exact
+972	female	23741	0:215:	exact	2022-0003	exact	2022-0003 healthy 0 exact
+973	male	23741	0:216:	exact	2022-0004	exact	2022-0004 healthy 0 exact
+974	male	24106	0:216:PFR 365:133:PFR	exact	2022-0010	exact	2022-0010 healthy 0 exact
+975	male	24106	0:216:PFR 365:215:MSD	exact	2022-0011	exact	2022-0011 healthy 0 exact
+976	female	24106	0:33:MSD 365:215:	exact	2022-0012	exact	2022-0012 healthy 0 exact
+977	female	549	0:215:MSD	near	2022-0072	near	2013-0576 healthy 0 near; 2022-0072 healthy 0 near
+978	female	365	0:215:MSD 184:215:MSD 245:215:MSD 304:215:MSD	near	2022-0073	near	2022-0073 healthy 0 near
+979	female	38	0:215:MSD	exact	2022-0074	exact	2022-0074 healthy 0 exact
+980	male	25841	0:215:MSD 1826:133:PFR 2099:33:MSD	exact	2023-0001	exact	2023-0001 healthy 0 exact
+981	female	25933	0:216:PFR 1826:33:MSD 2191:133:PFR	exact	2023-0002	exact	2023-0002 healthy 0 exact
+982	female	365	0:216:PFR 184:215:MSD 245:215:MSD 304:215:MSD	near	2023-0025	near	2013-0600 healthy 0 near; 2023-0025 healthy 0 near
+983	male	38	0:216:PFR	exact	2023-0026	exact	2023-0026 healthy 0 exact
+984	male	365	0:216:PFR 184:216:PFR 245:216:PFR 304:216:PFR	near	2023-0027	near	2023-0027 healthy 0 near
+985	female	24472	0:327:MSD	exact	2024-0062	exact	2024-0062 healthy 0 exact
+986	male	24837	0:327:MSD 365:33:MSD	exact	2024-0063	exact	2024-0063 healthy 0 exact
+987	female	29220	0:327:MSD 365:215:MSD	exact	2024-0064	exact	2024-0064 healthy 0 exact
+988	female	18262		exact	2024-0082	exact	2024-0082 healthy 0 exact; 2018-0006 healthy 0 exact
+989	female	18262	0:216:PFR	exact	2024-0083	exact	2024-0083 healthy 0 exact
+990	female	20089	0:327:MSD	exact	2024-0084	exact	2024-0084 healthy 0 exact
+991	female	17412	245:33:MSD	near	2024-0102	near	2024-0102 healthy 0 near
+992	male	20104	0:215:MSD	exact	2025-0001	exact	2025-0001 healthy 0 exact
+993	male	20104	0:33:MSD 365:215:MSD	exact	2025-0002	exact	2025-0002 healthy 0 exact
+994	female	18993	0:327:MSD 365:215:MSD	exact	2025-0003	exact	2025-0003 healthy 0 exact
+995	female	19464	363:133:PFR	exact	2025-0004	exact	2025-0004 healthy 0 exact
+996	male	19791	0:216:PFR 1461:133:PFR	exact	2025-0005	exact	2025-0005 healthy 0 exact
+997	male	61	0:133:PFR	exact	2025-0036	exact	2025-0036 healthy 0 exact
+998	male	184	0:216:PFR 62:133:PFR 123:133:PFR	exact	2025-0037	exact	2025-0037 healthy 0 exact
+999	female	0		exact	2013-0626	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+1000	female	70	0:10:PMC 28:10:PMC	exact	2013-0627	exact	2013-0627 healthy 0 exact
+1001	female	123	0:10:PMC 61:10:PMC	near	2013-0628	near	2013-0628 healthy 0 near
+1002	female	1369	0:10:PMC 1310:10:PMC	exact	2013-0629	exact	2013-0629 healthy 0 exact
+1003	female	1461	0:10:PMC 730:10:PMC	exact	2013-0630	exact	2013-0630 healthy 0 exact
+1004	female	93	0:10:PMC 27:10:PMC 55:10:PMC	exact	2013-0631	exact	2013-0631 healthy 0 exact; 2013-0632 healthy 0 near
+1005	female	94	0:10:PMC 24:10:PMC 52:10:PMC	exact	2013-0632	exact	2013-0632 healthy 0 exact; 2013-0631 healthy 0 near
+1006	female	98	0:10:PMC 28:10:PMC 56:10:PMC	exact	2013-0633	exact	2013-0633 healthy 0 exact
+1007	female	184	0:10:PMC 61:10:PMC 123:10:PMC	near	2013-0634	near	2013-0634 healthy 0 near
+1008	female	1445	10:10:PMC 1325:10:PMC 1384:10:PMC	near	2013-0635	near	2013-0635 healthy 0 near
+1009	female	1456	0:10:PMC 1336:10:PMC 1395:10:PMC	near	2013-0636	near	2013-0636 healthy 0 near
+1010	female	1489	0:10:PMC 28:10:PMC	exact	2013-0637	exact	2013-0637 healthy 0 exact
+1011	female	1457	0:10:PMC 149:10:PMC 1092:10:PMC	exact	2013-0638	exact	2013-0638 healthy 0 exact
+1012	female	1457	0:10:PMC 210:10:PMC 1092:10:PMC	exact	2013-0639	exact	2013-0639 healthy 0 exact
+1013	female	1461	0:10:PMC 123:10:PMC 1096:10:PMC	near	2013-0640	near	2013-0640 healthy 0 near
+1014	female	1461	0:10:PMC 1341:10:PMC 1400:10:PMC	near	2013-0641	near	2013-0641 healthy 0 near
+1015	female	549	0:10:PMC 365:10:PMC 426:10:PMC 488:10:PMC	near	2013-0642	near	2013-0642 healthy 0 near
+1016	female	1456	0:10:PMC 359:10:PMC 1244:10:PMC 1364:10:PMC	exact	2013-0643	exact	2013-0643 healthy 0 exact; 2013-0644 healthy 0 near
+1017	female	1457	0:10:PMC 360:10:PMC 1245:10:PMC 1365:10:PMC	exact	2013-0644	exact	2013-0644 healthy 0 exact; 2013-0643 healthy 0 near
+1018	female	1461	0:10:PMC 1218:10:PMC 1341:10:PMC 1400:10:PMC	near	2013-0645	near	2013-0645 healthy 0 near
+1019	female	190	6:10:PMC 67:10:PMC 159:10:PMC	exact	2013-0646	exact	2013-0646 healthy 0 exact
+1020	female	184	0:10:PMC 119:10:PMC 146:10:PMC	near	2013-0647	near	2013-0647 healthy 0 near
+1021	female	1461	0:10:PMC 1368:10:PMC 1394:10:PMC 1419:10:PMC	exact	2013-0648	exact	2013-0648 healthy 0 exact
+1022	female	84	0:10:PMC 23:10:PMC	near	2013-0649	near	2013-0649 healthy 0 near; 2013-0650 healthy 0 near
+1023	female	85	0:10:PMC 24:10:PMC	near	2013-0650	near	2013-0649 healthy 0 near; 2013-0650 healthy 0 near
+1024	female	89	0:10:PMC 28:10:PMC	near	2013-0651	near	2013-0651 healthy 0 near
+1025	female	145	0:10:PMC 23:10:PMC 84:10:PMC	near	2013-0652	near	2013-0652 healthy 0 near
+1026	female	98	0:10:PMC 24:10:PMC 58:10:PMC	exact	2013-0653	exact	2013-0653 healthy 0 exact
+1027	female	150	0:10:PMC 28:10:PMC 89:10:PMC	near	2013-0654	near	2013-0654 healthy 0 near
+1028	female	1492	5:10:PMC 184:10:PMC 761:10:PMC 1127:10:PMC	near	2013-0655	near	2013-0655 healthy 0 near
+1029	female	1465	3:10:PMC 183:10:PMC 734:10:PMC 1100:10:PMC	near	2013-0656	near	2013-0656 healthy 0 near
+1030	female	1469	4:10:PMC 187:10:PMC 738:10:PMC 1104:10:PMC	exact	2013-0657	exact	2013-0657 healthy 0 exact
+1031	female	37	0:10:PMC	exact	2013-0658	exact	2013-0658 healthy 0 exact; 2013-0669 healthy 0 near
+1032	female	184	0:10:PMC 101:10:PMC 123:10:PMC	near	2013-0659	near	2013-0659 healthy 0 near
+1033	female	1463	0:10:PMC 1319:10:PMC 1342:10:PMC 1402:10:PMC	near	2013-0660	near	2013-0660 healthy 0 near
+1034	female	1827	0:10:PMC 1704:2: 1766:2:	exact	2013-0661	exact	2013-0661 healthy 0 exact
+1035	female	1831	0:10:PMC 735:10:PMC 1709:2: 1770:2:	exact	2013-0662	exact	2013-0662 healthy 0 exact
+1036	female	61	0:130:SKB	exact	2013-0664	exact	2013-0082 healthy 0 exact; 2013-0664 healthy 0 exact
+1037	female	123	0:130:SKB 55:10:PMC	near	2013-0665	near	2013-0665 healthy 0 near
+1038	female	184	0:130:SKB 57:10:PMC 121:10:PMC	near	2013-0666	near	2013-0666 healthy 0 near
+1039	female	390	0:130:SKB 216:10:PMC 263:10:PMC 327:10:PMC	near	2013-0667	near	2013-0667 healthy 0 near
+1040	female	1461	0:130:SKB 1278:110:SKB 1341:110:SKB 1398:110:SKB	near	2013-0668	near	2013-0668 healthy 0 near
+1041	female	38	0:10:PMC	exact	2013-0669	exact	2013-0669 healthy 0 exact; 2013-0658 healthy 0 near
+1042	female	1456	0:130:SKB 1217:110:SKB 1347:110:SKB 1402:110:SKB	exact	2013-0670	exact	2013-0670 healthy 0 exact
+1043	female	1457	0:130:SKB 1289:110:SKB 1348:110:SKB 1407:110:SKB	exact	2013-0671	exact	2013-0671 healthy 0 exact
+1044	female	42	0:10:PMC	exact	2013-0672	exact	2013-0672 healthy 0 exact
+1045	female	61	0:10:PMC	exact	2013-0673	exact	2013-0673 healthy 0 exact; 2016-UC-0015 condition 2 near
+1046	female	65	0:10:PMC 27:10:PMC	exact	2013-0674	exact	2013-0674 healthy 0 exact; 2013-0675 healthy 0 near
+1047	female	66	0:10:PMC 24:10:PMC	exact	2013-0675	exact	2013-0675 healthy 0 exact; 2013-0674 healthy 0 near
+1048	female	0		exact	2013-0676	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+1049	female	2540	0:110:SKB 1460:110:SKB	near	2013-0677	near	2013-0091 healthy 0 near; 2013-0234 healthy 0 near; 2013-0677 healthy 0 near
+1050	female	2557	0:110:SKB 2465:110:SKB	exact	2013-0678	exact	2013-0092 healthy 0 exact; 2013-0235 healthy 0 exact; 2013-0678 healthy 0 exact
+1051	female	2557	0:110:SKB 2161:110:SKB	near	2013-0679	near	2013-0093 healthy 0 near; 2013-0236 healthy 0 near; 2013-0679 healthy 0 near
+1052	female	2585	0:110:SKB 28:110:SKB	exact	2013-0680	exact	2013-0094 healthy 0 exact; 2013-0237 healthy 0 exact; 2013-0680 healthy 0 exact
+1053	female	93	0:110:SKB 27:110:SKB 55:110:SKB	exact	2013-0681	exact	2013-0095 healthy 0 exact; 2013-0238 healthy 0 exact; 2013-0681 healthy 0 exact; 2013-0096 healthy 0 near; 2013-0239 healthy 0 near; 2013-0682 healthy 0 near
+1054	female	94	0:110:SKB 26:110:SKB 54:110:SKB	exact	2013-0682	exact	2013-0096 healthy 0 exact; 2013-0239 healthy 0 exact; 2013-0682 healthy 0 exact; 2013-0095 healthy 0 near; 2013-0238 healthy 0 near; 2013-0681 healthy 0 near
+1055	female	163	0:110:SKB 60:110:SKB 121:110:SKB	exact	2013-0683	exact	2013-0097 healthy 0 exact; 2013-0683 healthy 0 exact; 2013-0684 healthy 0 near
+1056	female	164	0:110:SKB 61:110:SKB 122:110:SKB	exact	2013-0684	exact	2013-0684 healthy 0 exact; 2013-0097 healthy 0 near; 2013-0683 healthy 0 near
+1057	female	2544	0:110:SKB 1053:110:SKB 1512:110:SKB	near	2013-0685	near	2013-0099 healthy 0 near; 2013-0685 healthy 0 near
+1058	female	360	0:110:SKB 173:110:SKB 240:110:SKB 299:110:SKB	near	2013-0686	near	2013-0100 healthy 0 near; 2013-0686 healthy 0 near
+1059	female	37	0:110:SKB	exact	2013-0687	exact	2013-0101 healthy 0 exact; 2013-0244 healthy 0 exact; 2013-0687 healthy 0 exact; 2013-0112 healthy 0 near; 2013-0255 healthy 0 near; 2013-0698 healthy 0 near
+1060	female	361	0:110:SKB 135:110:SKB 210:110:SKB 300:110:SKB	exact	2013-0688	exact	2013-0102 healthy 0 exact; 2013-0688 healthy 0 exact
+1061	female	1444	0:110:SKB 1202:110:SKB 1293:110:SKB 1383:110:SKB	near	2013-0689	near	2013-0103 healthy 0 near; 2013-0689 healthy 0 near
+1062	female	1461	0:110:SKB 667:110:SKB 1162:110:SKB 1338:110:SKB	near	2013-0690	near	2013-0104 healthy 0 near; 2013-0690 healthy 0 near
+1063	female	1456	0:110:SKB 990:110:SKB 1243:110:SKB 1364:110:SKB 1395:110:SKB	exact	2013-0691	exact	2013-0105 healthy 0 exact; 2013-0691 healthy 0 exact; 2013-0106 healthy 0 near; 2013-0692 healthy 0 near
+1064	female	1457	0:110:SKB 991:110:SKB 1244:110:SKB 1365:110:SKB 1396:110:SKB	exact	2013-0692	exact	2013-0106 healthy 0 exact; 2013-0692 healthy 0 exact; 2013-0105 healthy 0 near; 2013-0691 healthy 0 near
+1065	female	2540	0:110:SKB 2144:110:SKB 2358:110:SKB 2419:110:SKB 2479:110:SKB	near	2013-0693	near	2013-0107 healthy 0 near; 2013-0693 healthy 0 near
+1066	female	2557	0:110:SKB 1995:110:SKB 2283:110:SKB 2375:110:SKB 2465:110:SKB	near	2013-0694	near	2013-0108 healthy 0 near; 2013-0251 healthy 0 near; 2013-0694 healthy 0 near
+1067	female	92	0:110:SKB 56:110:SKB	exact	2013-0695	exact	2013-0695 healthy 0 exact; 2013-0109 healthy 0 near
+1068	female	184	0:110:SKB 120:110:SKB 146:110:SKB	near	2013-0696	near	2013-0110 healthy 0 near; 2013-0696 healthy 0 near
+1069	female	365	0:110:SKB 273:110:SKB 295:110:SKB 321:110:SKB	exact	2013-0697	exact	2013-0111 healthy 0 exact; 2013-0697 healthy 0 exact
+1070	female	38	0:110:SKB	exact	2013-0698	exact	2013-0112 healthy 0 exact; 2013-0255 healthy 0 exact; 2013-0698 healthy 0 exact; 2013-0101 healthy 0 near; 2013-0244 healthy 0 near; 2013-0687 healthy 0 near
+1071	female	86	0:110:SKB 23:110:SKB	exact	2013-0699	exact	2013-0113 healthy 0 exact; 2013-0699 healthy 0 exact; 2013-0114 healthy 0 near; 2013-0256 healthy 0 near; 2013-0257 healthy 0 near; 2013-0700 healthy 0 near
+1072	female	85	0:110:SKB 24:110:SKB	near	2013-0700	near	2013-0113 healthy 0 near; 2013-0114 healthy 0 near; 2013-0256 healthy 0 near; 2013-0257 healthy 0 near; 2013-0699 healthy 0 near; 2013-0700 healthy 0 near
+1073	female	147	2:110:SKB 25:110:SKB 86:110:SKB	near	2013-0701	near	2013-0115 healthy 0 near; 2013-0116 healthy 0 near; 2013-0701 healthy 0 near; 2013-0702 healthy 0 near
+1074	female	148	2:110:SKB 26:110:SKB 87:110:SKB	near	2013-0702	near	2013-0115 healthy 0 near; 2013-0116 healthy 0 near; 2013-0701 healthy 0 near; 2013-0702 healthy 0 near
+1075	female	423	1:110:SKB 181:110:SKB 301:110:SKB 362:110:SKB	near	2013-0704	near	2013-0118 healthy 0 near; 2013-0704 healthy 0 near
+1076	female	123	0:110:SKB 42:110:SKB 61:110:SKB	near	2013-0707	near	2013-0121 healthy 0 near; 2013-0264 healthy 0 near; 2013-0707 healthy 0 near
+1077	female	365	0:110:SKB 222:110:SKB 245:110:SKB 304:110:SKB	near	2013-0708	near	2013-0122 healthy 0 near; 2013-0708 healthy 0 near
+1078	female	42	0:110:SKB	exact	2013-0709	exact	2013-0123 healthy 0 exact; 2013-0266 healthy 0 exact; 2013-0709 healthy 0 exact
+1079	female	2541	0:110:SKB	near	2013-0712	near	2013-0127 healthy 0 near; 2013-0267 healthy 0 near; 2013-0712 healthy 0 near
+1080	female	2557	0:110:SKB	exact	2013-0713	exact	2013-0128 healthy 0 exact; 2013-0268 healthy 0 exact; 2013-0713 healthy 0 exact
+1081	female	65	0:110:SKB 27:110:SKB	exact	2013-0714	exact	2013-0129 healthy 0 exact; 2013-0269 healthy 0 exact; 2013-0714 healthy 0 exact; 2013-0130 healthy 0 near; 2013-0715 healthy 0 near
+1082	female	66	0:110:SKB 26:110:SKB	exact	2013-0715	exact	2013-0715 healthy 0 exact; 2013-0129 healthy 0 near; 2013-0130 healthy 0 near; 2013-0269 healthy 0 near; 2013-0714 healthy 0 near
+1083	female	70	0:110:SKB 30:110:SKB	exact	2013-0716	exact	2013-0716 healthy 0 exact; 2013-0131 healthy 0 near
+1084	female	0		exact	2013-0717	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+1085	female	2540	0:120:PMC 1546:120:PMC	near	2013-0718	near	2013-0356 healthy 0 near; 2013-0718 healthy 0 near
+1086	female	2557	0:120:PMC 2396:10:PMC	exact	2013-0719	exact	2013-0719 healthy 0 exact
+1087	female	2557	0:120:PMC 2127:10:PMC	exact	2013-0720	exact	2013-0720 healthy 0 exact
+1088	female	93	0:120:PMC 27:120:PMC 55:120:PMC	exact	2013-0721	exact	2013-0136 healthy 0 exact; 2013-0357 healthy 0 exact; 2013-0721 healthy 0 exact; 2013-0137 healthy 0 near; 2013-0370 healthy 0 near; 2013-0722 healthy 0 near
+1089	female	94	0:120:PMC 28:120:PMC 56:120:PMC	exact	2013-0722	exact	2013-0137 healthy 0 exact; 2013-0370 healthy 0 exact; 2013-0722 healthy 0 exact; 2013-0136 healthy 0 near; 2013-0357 healthy 0 near; 2013-0721 healthy 0 near
+1090	female	2541	0:120:PMC 2420:10:PMC 2480:10:PMC	near	2013-0723	near	2013-0723 healthy 0 near
+1091	female	360	0:120:PMC 179:120:PMC 240:120:PMC 299:120:PMC	near	2013-0724	near	2013-0139 healthy 0 near; 2013-0140 healthy 0 near; 2013-0372 healthy 0 near; 2013-0724 healthy 0 near; 2013-0725 healthy 0 near
+1092	female	361	0:120:PMC 180:120:PMC 241:120:PMC 300:120:PMC	near	2013-0725	near	2013-0140 healthy 0 near; 2013-0372 healthy 0 near; 2013-0725 healthy 0 near
+1093	female	365	0:120:PMC 184:120:PMC 245:120:PMC 304:120:PMC	near	2013-0726	near	2013-0141 healthy 0 near; 2013-0371 healthy 0 near; 2013-0726 healthy 0 near
+1094	female	1461	0:120:PMC 183:120:PMC 1105:120:PMC 1332:120:PMC	near	2013-0727	near	2013-0727 healthy 0 near
+1095	female	37	0:120:PMC	exact	2013-0728	exact	2013-0367 healthy 0 exact; 2013-0728 healthy 0 exact; 2013-0152 healthy 0 near; 2013-0366 healthy 0 near; 2013-0739 healthy 0 near
+1096	female	1482	0:120:PMC 811:120:PMC 965:120:PMC 1056:120:PMC 1147:120:PMC	near	2013-0729	near	2013-0143 healthy 0 near; 2013-0376 healthy 0 near; 2013-0729 healthy 0 near
+1097	female	1828	0:120:PMC 1464:120:PMC 1527:120:PMC 1707:120:PMC	near	2013-0730	near	2013-0730 healthy 0 near
+1098	female	184	0:120:PMC 61:120:PMC 149:120:PMC	near	2013-0731	near	2013-0358 healthy 0 near; 2013-0731 healthy 0 near
+1099	female	367	0:120:PMC 225:120:PMC 302:120:PMC 329:120:PMC	near	2013-0732	near	2013-0145 healthy 0 near; 2013-0380 healthy 0 near; 2013-0732 healthy 0 near
+1100	female	401	0:120:PMC 308:120:PMC 335:120:PMC 363:120:PMC	exact	2013-0733	exact	2013-0146 healthy 0 exact; 2013-0381 healthy 0 exact; 2013-0733 healthy 0 exact
+1101	female	78	0:120:PMC 23:120:PMC	exact	2013-0734	exact	2013-0147 healthy 0 exact; 2013-0378 healthy 0 exact; 2013-0734 healthy 0 exact
+1102	female	87	0:120:PMC 24:120:PMC	exact	2013-0735	exact	2013-0148 healthy 0 exact; 2013-0359 healthy 0 exact; 2013-0735 healthy 0 exact
+1103	female	145	0:120:PMC 23:120:PMC 84:120:PMC	near	2013-0736	near	2013-0360 healthy 0 near; 2013-0736 healthy 0 near; 2013-0737 healthy 0 near
+1104	female	146	0:120:PMC 24:120:PMC 85:120:PMC	near	2013-0737	near	2013-0149 healthy 0 near; 2013-0360 healthy 0 near; 2013-0379 healthy 0 near; 2013-0736 healthy 0 near; 2013-0737 healthy 0 near
+1105	female	38	0:120:PMC	exact	2013-0739	exact	2013-0152 healthy 0 exact; 2013-0366 healthy 0 exact; 2013-0739 healthy 0 exact; 2013-0367 healthy 0 near; 2013-0728 healthy 0 near
+1106	female	423	1:120:PMC 181:120:PMC 242:120:PMC 362:120:PMC	near	2013-0740	near	2013-0153 healthy 0 near; 2013-0740 healthy 0 near
+1107	female	174	0:120:PMC 90:120:PMC 113:120:PMC	exact	2013-0743	exact	2013-0156 healthy 0 exact; 2013-0382 healthy 0 exact; 2013-0743 healthy 0 exact
+1108	female	368	0:120:PMC 225:120:PMC 246:120:PMC 307:120:PMC	near	2013-0744	near	2013-0157 healthy 0 near; 2013-0744 healthy 0 near
+1109	female	42	0:120:PMC	exact	2013-0747	exact	2013-0161 healthy 0 exact; 2013-0365 healthy 0 exact; 2013-0747 healthy 0 exact
+1110	female	2544	0:120:PMC	near	2013-0748	near	2013-0162 healthy 0 near; 2013-0748 healthy 0 near
+1111	female	2557	0:120:PMC	exact	2013-0749	exact	2013-0163 healthy 0 exact; 2013-0749 healthy 0 exact
+1112	female	65	0:120:PMC 27:120:PMC	exact	2013-0750	exact	2013-0164 healthy 0 exact; 2013-0369 healthy 0 exact; 2013-0750 healthy 0 exact; 2013-0165 healthy 0 near; 2013-0368 healthy 0 near; 2013-0751 healthy 0 near
+1113	female	66	0:120:PMC 28:120:PMC	exact	2013-0751	exact	2013-0165 healthy 0 exact; 2013-0368 healthy 0 exact; 2013-0751 healthy 0 exact; 2013-0164 healthy 0 near; 2013-0369 healthy 0 near; 2013-0750 healthy 0 near
+1114	female	2191	0:120:PMC 1826:120:PMC	exact	2013-0752	exact	2013-0166 healthy 0 exact; 2013-0752 healthy 0 exact
+1115	female	10957	0:10:PMC	exact	2023-0022	exact	2023-0022 healthy 0 exact
+1116	female	10985	0:10:PMC 28:10:PMC	exact	2023-0023	exact	2023-0023 healthy 0 exact
+1117	female	11171	3:10:PMC 186:10:PMC 214:10:PMC	exact	2023-0024	exact	2023-0024 healthy 0 exact
+1118	female	61	0:324:	exact	2024-0049	exact	2024-0049 healthy 0 exact
+1119	female	106	0:324: 44:324:	near	2024-0050	near	2024-0050 healthy 0 near
+1120	male	1461	0:10:PMC 1012:10:PMC 1040:10:PMC 1068:10:PMC 1096:324:	exact	2024-0051	exact	2024-0051 healthy 0 exact
+1121	female	1826	0:10:PMC 1349:10:PMC 1377:10:PMC 1405:10:PMC 1433:324: 1461:324:	exact	2024-0052	exact	2024-0052 healthy 0 exact
+1122	female	98	0:10:PMC 56:324:	exact	2024-0053	exact	2024-0053 healthy 0 exact
+1123	male	579	33:10:PMC 61:324: 365:324:	exact	2024-0054	exact	2024-0054 healthy 0 exact
+1124	female	236	0:178: 90:2:	exact	2024-0071	exact	2024-0071 healthy 0 exact
+1125	female	37	0:324:	exact	2024-0074	exact	2024-0074 healthy 0 exact
+1126	female	1826	0:10:PMC 1377:10:PMC 1405:10:PMC 1433:324: 1461:324:	exact	2024-0086	exact	2024-0086 healthy 0 exact
+1127	female	0		exact	2013-0753	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+1128	female	98	0:116:MSD 28:116:MSD 56:116:MSD	exact	2013-0754	exact	2013-0754 healthy 0 exact
+1129	female	184	0:116:MSD 61:116:MSD 123:116:MSD	near	2013-0755	near	2013-0755 healthy 0 near
+1130	female	72	0:116:MSD 23:116:MSD	exact	2013-0756	exact	2013-0756 healthy 0 exact; 2013-0757 healthy 0 near
+1131	female	73	0:116:MSD 24:116:MSD	exact	2013-0757	exact	2013-0757 healthy 0 exact; 2013-0756 healthy 0 near
+1132	female	77	0:116:MSD 28:116:MSD	exact	2013-0758	exact	2013-0758 healthy 0 exact
+1133	female	116	0:116:MSD 23:116:MSD 59:116:MSD	exact	2013-0759	exact	2013-0759 healthy 0 exact; 2013-0760 healthy 0 near
+1134	female	117	0:116:MSD 24:116:MSD 60:116:MSD	exact	2013-0760	exact	2013-0760 healthy 0 exact; 2013-0759 healthy 0 near
+1135	female	121	0:116:MSD 28:116:MSD 64:116:MSD	exact	2013-0761	exact	2013-0761 healthy 0 exact
+1136	female	37	0:119:SKB	exact	2013-0762	exact	2013-0762 healthy 0 exact; 2013-0763 healthy 0 near
+1137	female	38	0:119:SKB	exact	2013-0763	exact	2013-0763 healthy 0 exact; 2013-0762 healthy 0 near
+1138	female	37	0:116:MSD	exact	2013-0764	exact	2013-0764 healthy 0 exact; 2013-0775 healthy 0 near
+1139	female	42	0:119:SKB	exact	2013-0765	exact	2013-0765 healthy 0 exact
+1140	female	65	0:119:SKB 25:119:SKB	exact	2013-0766	exact	2013-0766 healthy 0 exact; 2013-0767 healthy 0 near
+1141	female	66	0:119:SKB 24:119:SKB	exact	2013-0767	exact	2013-0767 healthy 0 exact; 2013-0766 healthy 0 near
+1142	female	70	0:119:SKB 28:119:SKB	exact	2013-0768	exact	2013-0768 healthy 0 exact
+1143	female	84	0:119:SKB 23:119:SKB	near	2013-0769	near	2013-0769 healthy 0 near; 2013-0770 healthy 0 near
+1144	female	85	0:119:SKB 24:119:SKB	near	2013-0770	near	2013-0769 healthy 0 near; 2013-0770 healthy 0 near
+1145	female	89	0:119:SKB 28:119:SKB	near	2013-0771	near	2013-0771 healthy 0 near
+1146	female	105		exact	2013-0772	exact	2013-0772 healthy 0 exact
+1147	female	109	0:119:SKB	exact	2013-0773	exact	2013-0773 healthy 0 exact
+1148	female	245	153:119:SKB	near	2013-0774	near	2013-0774 healthy 0 near
+1149	female	38	0:116:MSD	exact	2013-0775	exact	2013-0775 healthy 0 exact; 2013-0764 healthy 0 near
+1150	female	123	0:119:SKB 61:116:MSD	near	2013-0776	near	2013-0776 healthy 0 near
+1151	female	123	0:116:MSD 61:119:SKB	near	2013-0777	near	2013-0777 healthy 0 near
+1152	female	123	0:122: 61:122:	near	2013-0778	near	2013-0778 healthy 0 near
+1153	female	42	0:116:MSD	exact	2013-0781	exact	2013-0781 healthy 0 exact
+1154	female	65	0:116:MSD 25:116:MSD	exact	2013-0782	exact	2013-0782 healthy 0 exact; 2013-0783 healthy 0 near
+1155	female	66	0:116:MSD 24:116:MSD	exact	2013-0783	exact	2013-0783 healthy 0 exact; 2013-0782 healthy 0 near
+1156	female	70	0:116:MSD 28:116:MSD	exact	2013-0784	exact	2013-0784 healthy 0 exact
+1157	female	93	0:116:MSD 26:116:MSD 54:116:MSD	exact	2013-0785	exact	2013-0785 healthy 0 exact; 2013-0786 healthy 0 near
+1158	female	94	0:116:MSD 24:116:MSD 52:116:MSD	exact	2013-0786	exact	2013-0786 healthy 0 exact; 2013-0785 healthy 0 near
+1159	female	457	0:21:MSD	exact	2013-0789	exact	2013-0789 healthy 0 exact; 2016-UC-0021 condition 1 near
+1160	female	4747		exact	2013-0795	exact	2013-0795 healthy 0 exact
+1161	female	365	0:21:MSD	exact	2013-0798	exact	2013-0798 healthy 0 exact
+1162	female	360	0:21:MSD	exact	2013-0803	exact	2013-0803 healthy 0 exact; 2013-0817 healthy 0 exact; 2013-0804 healthy 0 near
+1163	female	361	0:21:MSD	exact	2013-0804	exact	2013-0804 healthy 0 exact; 2013-0803 healthy 0 near; 2013-0817 healthy 0 near
+1164	female	0		exact	2013-0806	exact	2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+1165	female	4776	0:21:MSD 28:21:MSD	exact	2013-0807	exact	2013-0807 healthy 0 exact
+1166	female	393	0:21:MSD 27:21:MSD	exact	2013-0808	exact	2013-0808 healthy 0 exact; 2013-0842 healthy 0 near
+1167	female	3376	0:21:MSD 28:21:MSD	near	2013-0809	near	2013-0809 healthy 0 near
+1168	female	4863	0:21:MSD 23:21:MSD	exact	2013-0810	exact	2013-0810 healthy 0 exact; 2013-0811 healthy 0 near
+1169	female	4864	0:21:MSD 24:21:MSD	exact	2013-0811	exact	2013-0811 healthy 0 exact; 2013-0810 healthy 0 near
+1170	female	4929	0:21:MSD 28:21:MSD	exact	2013-0812	exact	2013-0812 healthy 0 exact
+1171	female	365	0:21:MSD 0:3:MSD	exact	2013-0813	exact	2013-0545 healthy 0 exact; 2013-0813 healthy 0 exact
+1172	female	392	0:21:MSD 0:3:MSD 28:21:MSD 28:3:MSD	exact	2013-0814	exact	2013-0814 healthy 0 exact; 2013-0546 healthy 0 near
+1173	female	392	0:21:MSD 27:3:MSD	exact	2013-0815	exact	2013-0815 healthy 0 exact; 2013-0816 healthy 0 near
+1174	female	393	0:21:MSD 28:3:MSD	exact	2013-0816	exact	2013-0816 healthy 0 exact; 2013-0815 healthy 0 near
+1175	female	360	0:21:MSD	exact	2013-0817	exact	2013-0803 healthy 0 exact; 2013-0817 healthy 0 exact; 2013-0804 healthy 0 near
+1176	female	360	0:94:MSD	exact	2013-0818	exact	2013-0549 healthy 0 exact; 2013-0818 healthy 0 exact; 2013-0550 healthy 0 near; 2013-0819 healthy 0 near
+1177	female	361	0:94:MSD	exact	2013-0819	exact	2013-0550 healthy 0 exact; 2013-0819 healthy 0 exact; 2013-0549 healthy 0 near; 2013-0818 healthy 0 near
+1178	female	365	0:94:MSD	exact	2013-0820	exact	2013-0820 healthy 0 exact
+1179	female	1522	9:94:MSD 36:94:MSD	exact	2013-0823	exact	2013-0823 healthy 0 exact
+1180	female	393	0:94:MSD 28:3:MSD	exact	2013-0824	exact	2013-0824 healthy 0 exact; 2013-0825 healthy 0 near
+1181	female	393	0:94:MSD 27:3:MSD	exact	2013-0825	exact	2013-0825 healthy 0 exact; 2013-0824 healthy 0 near
+1182	female	1369	8:94:MSD 92:94:MSD	exact	2013-0826	exact	2013-0826 healthy 0 exact
+1183	female	407	4:94:MSD 32:21:MSD	near	2013-0827	near	2013-0827 healthy 0 near
+1184	female	388	0:94:MSD 28:21:MSD	exact	2013-0829	exact	2013-0559 healthy 0 exact; 2013-0829 healthy 0 exact
+1185	female	384	0:94:MSD 24:21:MSD	exact	2013-0831	exact	2013-0831 healthy 0 exact; 2013-0563 healthy 0 near
+1186	female	1123	0:21:MSD 27:149:MED	exact	2013-0832	exact	2013-0832 healthy 0 exact; 2013-0833 healthy 0 near
+1187	female	1124	0:21:MSD 28:149:MED	exact	2013-0833	exact	2013-0833 healthy 0 exact; 2013-0832 healthy 0 near
+1188	female	381	1:3:MSD	exact	2013-0840	exact	2013-0840 healthy 0 exact
+1189	female	391	2:21:MSD 30:21:MSD	exact	2013-0842	exact	2013-0842 healthy 0 exact; 2013-0808 healthy 0 near
+1190	female	457	0:21:MSD 92:21:MSD	exact	2013-0843	exact	2013-0843 healthy 0 exact
+1191	female	4751	0:21:MSD	exact	2013-0844	exact	2013-0844 healthy 0 exact
+1192	female	13149	0:121:MSD	exact	2015-0001	exact	2015-0001 healthy 0 exact
+1193	female	8436	0:21:MSD 35:21:MSD	exact	2015-0002	exact	2015-0002 healthy 0 exact
+1194	female	8035		exact	2019-0023	exact	2013-0508 healthy 0 exact; 2019-0023 healthy 0 exact
+1195	female	11351	0:21: 28:21:	exact	2019-0024	exact	2019-0024 healthy 0 exact
+1196	female	11347	0:21: 24:21:	exact	2019-0025	exact	2019-0025 healthy 0 exact; 2019-0026 healthy 0 near
+1197	female	11346	0:21: 23:21:	exact	2019-0026	exact	2019-0026 healthy 0 exact; 2019-0025 healthy 0 near
+1198	female	1489	0:94:MSD 28:21:MSD	exact	2025-0033	exact	2025-0033 healthy 0 exact
+1199	male	1489	0:94:MSD 28:94:MSD	exact	2025-0034	exact	2025-0034 healthy 0 exact
+1200	male	1826	0:94:MSD 1461:21:MSD	exact	2025-0035	exact	2025-0035 healthy 0 exact
+1201	male	8401	0:94:MSD	exact	2026-0073	exact	2026-0072 healthy 0 exact; 2026-0073 healthy 0 exact
+1202	male	8429	0:94:MSD 28:94:MSD	exact	2026-0074	exact	2026-0074 healthy 0 exact
+1203	female	10251	0:94:MSD 24:94:MSD	exact	2026-0075	exact	2026-0075 healthy 0 exact
+1204	male	14633	0:94:MSD 23:94:MSD	exact	2026-0076	exact	2026-0076 healthy 0 exact
+1205	female	18265	0:121:MSD	exact	2015-0013	exact	2015-0013 healthy 0 exact
+1206	female	21939	0:121:MSD	exact	2015-0014	exact	2015-0014 healthy 0 exact
+1207	female	18628		exact	2015-0016	exact	2015-0016 healthy 0 exact
+1208	female	19389	0:121:MSD 31:3:MSD	exact	2015-0018	exact	2015-0018 healthy 0 exact
+1209	female	18782	1:121:MSD 28:3:MSD	exact	2015-0019	exact	2015-0019 healthy 0 exact
+1210	female	18262	0:187:	exact	2018-0001	exact	2018-0001 healthy 0 exact
+1211	male	18318	0:187: 56:187:	exact	2018-0002	exact	2018-0002 healthy 0 exact
+1212	female	18290	0:187: 28:187:	exact	2018-0003	exact	2018-0003 healthy 0 exact
+1213	female	18993	0:187: 365:187:	exact	2018-0004	exact	2018-0004 healthy 0 exact
+1214	male	18290	1:187: 28:187:	exact	2018-0005	exact	2018-0005 healthy 0 exact; 2019-0002 healthy 0 near
+1215	female	18262		exact	2018-0006	exact	2024-0082 healthy 0 exact; 2018-0006 healthy 0 exact
+1216	female	18290	0:187: 28:121:MSD	exact	2018-0008	exact	2018-0008 healthy 0 exact
+1217	female	18349	74:121: 74:187:	exact	2018-0009	exact	2018-0009 healthy 0 exact
+1218	female	18288	0:187:SKB 56:21: 1152:21:MSD	near	2018-0011	near	2018-0011 healthy 0 near
+1219	female	18290	0:187:SKB 28:21: 1124:21:MSD	exact	2018-0012	exact	2018-0012 healthy 0 exact
+1220	female	18701	0:187:SKB 56:121:MSD	exact	2018-0013	exact	2018-0013 healthy 0 exact
+1221	female	20472	1715:187:SKB 1771:187:SKB 1827:121:MSD	exact	2018-0014	exact	2018-0014 healthy 0 exact
+1222	male	18290	5:187: 28:187:	exact	2019-0001	exact	2019-0001 healthy 0 exact; 2019-0002 healthy 0 near
+1223	male	18290	4:187: 28:187:	exact	2019-0002	exact	2019-0002 healthy 0 exact; 2018-0005 healthy 0 near; 2019-0001 healthy 0 near
+1224	female	6570	0:187:SKB	exact	2024-0072	exact	2024-0072 healthy 0 exact
+1225	male	6569	0:187:SKB	exact	2024-0073	exact	2024-0073 healthy 0 exact
+1226	female	6602	0:187:SKB 28:187:SKB	exact	2026-0077	exact	2026-0077 healthy 0 exact
+1227	male	6598	0:187:SKB 24:187:SKB	exact	2026-0078	exact	2026-0078 healthy 0 exact; 2026-0079 healthy 0 near
+1228	male	6597	0:187:SKB 23:187:SKB	exact	2026-0079	exact	2026-0079 healthy 0 exact; 2026-0078 healthy 0 near
+1229	male	12226	777:300:PFR	none			
+1230	female	10421	392:309:PFR	exact	2025-0043	exact	2025-0043 healthy 0 exact
+1231	female	22122	0:309:PFR 1129:208:PFR 1154:208:PFR	none			
+1232	female	3531	860:310:PFR	none			
+1233	male	8800	395:313:NVX 838:211:NVX 859:208:PFR	none			
+1234	male	5691	837:229:MOD	none			
+1235	male	3820	790:211:NVX	none			
+1236	female	1868	365:310:PFR 805:300:PFR 835:300:PFR	none			
+1237	female	6064	395:312:MOD 738:312:MOD 766:312:MOD	none			
+1238	male	879	394:308:PFR 751:308:PFR 788:229:MOD	none			
+1239	male	1691	717:313:NVX 891:302:PFR 927:219:PFR	none			
+1240	female	529	315:313:NVX 346:308:PFR	exact	2025-0056	exact	2025-0056 healthy 0 exact
+1241	female	1152	375:308:PFR 773:302:PFR 829:302:PFR 850:302:PFR	none			
+1242	female	13225	718:313:NVX 774:211:NVX 976:211:NVX 997:211:NVX	none			
+1243	female	16497	366:312:MOD 912:519:MOD 999:502: 1027:502:	none			
+1244	male	5622	390:312:MOD	none			
+1245	female	7135	0:309:PFR 52:309:PFR	exact	2025-0063	exact	2025-0063 healthy 0 exact
+1246	male	3735	717:310:PFR 773:211:NVX	none			
+1247	male	9930	396:312:MOD 959:212:JSN	none			
+1248	male	6016	341:313:NVX 1189:212:JSN	none			
+1249	female	579	299:308:PFR 355:308:PFR 376:308:PFR	none			
+1250	female	656	56:311:MOD 90:311:MOD	none			
+1251	male	4806	387:313:NVX	exact	2025-0071	exact	2025-0071 healthy 0 exact
+1252	male	12471	397:313:NVX 1024:211:NVX 1045:211:NVX	none			
+1253	male	17018	397:313:NVX 841:229:MOD	none			
+1254	female	3735	6:313:NVX 394:313:NVX 415:313:NVX	none			
+1255	female	6349	762:312:MOD 783:300:PFR	none			
+1256	female	827	0:311:MOD 794:229:MOD 817:302:PFR	none			
+1257	male	1163	0:311:MOD 51:308:PFR 86:308:PFR	none			
+1258	female	2349	386:311:MOD 749:229:MOD	none			
+1259	male	1515	363:310:PFR	exact	2025-0082	exact	2025-0082 healthy 0 exact
+1260	female	812	0:311:MOD 520:308:PFR 603:310:PFR 631:310:PFR	near	2025-0091	near	2025-0091 healthy 0 near
+1261	female	6740	365:313:NVX 808:300:PFR	none			
+1262	male	21024	396:312:MOD 824:229:MOD	none			
+1263	female	24313	735:312:MOD 936:229:MOD 1137:207:MOD 1165:207:MOD	none			
+1264	male	2783	749:312:MOD 1086:229:MOD 1116:221:MOD	none			
+1265	male	2028	0:311:MOD 751:309: 1076:300: 1106:228:MOD	none			
+1266	male	2390	378:310:PFR 400:313:NVX	none			
+1267	male	2390	0:310:PFR 378:310:PFR 400:313:NVX	none			
+1268	female	753	353:313:NVX 381:313:NVX	near	2025-0101	near	2025-0101 healthy 0 near
+1269	female	25749	345:313: 724:309:PFR	none			
+1270	female	32921	385:312:MOD	near	2025-0104	near	2025-0104 healthy 0 near
+1271	male	24126	169:312:MOD 358:312:MOD	near	2025-0105	near	2025-0105 healthy 0 near
+1272	male	29349	307:313:NVX 365:313:NVX	exact	2025-0107	exact	2025-0107 healthy 0 exact
+1273	male	24598	212:313:NVX 330:313:NVX 754:313:NVX	near	2025-0108	near	2025-0108 healthy 0 near
+1274	female	436	0:311:MOD 56:308:PFR 219:308:PFR	none			
+1275	male	509	0:311:MOD 52:308:PFR 83:308:PFR	none			
+1276	female	508	0:311:MOD 51:308:PFR 82:308:PFR	none			
+1277	female	25281	0:334:MOD 183:312:MOD 395:309:PFR	exact	2025-0113	exact	2025-0113 healthy 0 exact
+1278	female	33778	0:334:MOD 372:309:PFR 579:309:PFR 700:309:PFR	near	2025-0114	near	2025-0114 healthy 0 near
+1279	female	268	0:311:MOD 55:308:PFR 86:308:PFR	none			
+1280	male	1494	0:313:NVX 379:311:MOD 410:311:MOD	none			
+1281	male	607	0:311:MOD 327:308:PFR 383:308:PFR 404:308:PFR	none			
+1282	male	395	122:308:PFR 181:311:MOD 212:311:	none			
+1283	male	4785	336:309:PFR 365:313:NVX	none			
+1284	female	4935	0:313:NVX 137:312:MOD 168:313:NVX	none			
+1285	male	24923	101:313:NVX 282:313:NVX 537:313:NVX 656:313:NVX 714:313:NVX	none			
+1286	female	1300	321:313:NVX 349:311:MOD	none			
+1287	female	2178	0:310:PFR 327:310:PFR 355:308:PFR	none			
+1288	female	2160	0:312:MOD 310:311:MOD 338:311:MOD	none			
+1289	female	1054	0:311:MOD 338:311:MOD	exact	2025-0125	exact	2025-0125 healthy 0 exact
+1290	male	1280	529:311:MOD 578:311:MOD	near	2025-0129	near	2025-0129 healthy 0 near
+1291	male	24936	0:313:NVX 114:313:NVX 295:313:NVX 550:313:NVX 669:313:NVX 727:313:NVX	none			
+1292	female	1849	335:310:PFR 696:308:PFR 730:308:PFR	none			
+1293	female	4228	0:313:NVX 381:313:NVX 405:313:NVX	exact	2025-0133	exact	2025-0133 healthy 0 exact
+1294	female	3705		near	2025-0134	near	2025-0134 healthy 0 near
+1295	female	21948	0:303:SKB	exact	2023-0020	exact	2023-0020 healthy 0 exact
+1296	male	0		exact	2023-0028	exact	2023-0028 healthy 0 exact
+1297	female	53	0:306:PMC	exact	2023-0029	exact	2023-0029 healthy 0 exact
+1298	male	161		exact	2023-0031	exact	2023-0031 healthy 0 exact
+1299	female	153		exact	2023-0032	exact	2023-0032 healthy 0 exact
+1300	female	24		exact	2023-0033	exact	2023-0033 healthy 0 exact
+1301	male	244		exact	2023-0034	exact	2023-0034 healthy 0 exact
+1302	female	19024	0:303:SKB	near	2024-0012	near	2024-0012 healthy 0 near
+1303	female	27364		near	2024-0055	near	2024-0055 healthy 0 near
+1304	male	27427	0:303:SKB	exact	2024-0056	exact	2024-0056 healthy 0 exact
+1305	female	29234	0:326:MOD	exact	2024-0057	exact	2024-0057 healthy 0 exact
+1306	female	31	0:332:MSD	exact	2025-0008	exact	2025-0008 healthy 0 exact
+1307	female	18030	0:305:PFR	near	2025-0009	near	2025-0009 healthy 0 near
+1308	male	30	0:305:PFR	exact	2025-0010	exact	2025-0010 healthy 0 exact
+1309	female	7305		exact	2024-0032	exact	2024-0032 healthy 0 exact
+1310	female	7305	0:163:NOV	exact	2024-0033	exact	2024-0033 healthy 0 exact
+1311	female	7333	0:163:NOV 28:163:NOV	exact	2024-0034	exact	2024-0034 healthy 0 exact
+1312	male	6602	4:163:NOV 28:163:NOV	exact	2024-0035	exact	2024-0035 healthy 0 exact
+1313	male	5867	0:163:NOV 23:163:NOV	exact	2024-0036	exact	2024-0036 healthy 0 exact
+1314	male	6940	0:162:PFR	exact	2024-0037	exact	2024-0037 healthy 0 exact
+1315	male	7124	0:162:PFR 184:162:PFR	near	2024-0038	near	2024-0038 healthy 0 near
+1316	male	7120	0:162:PFR 180:162:PFR	near	2024-0039	near	2024-0038 healthy 0 near; 2024-0039 healthy 0 near
+1317	female	6393	5:162:PFR 184:162:PFR	near	2024-0040	near	2024-0040 healthy 0 near
+1318	female	8401	0:316:PFR	exact	2024-0041	exact	2024-0041 healthy 0 exact
+1319	female	8585	0:316:PFR 184:316:PFR	near	2024-0042	near	2024-0042 healthy 0 near
+1320	female	7854	0:316:PFR 184:162:PFR	near	2024-0043	near	2024-0043 healthy 0 near
+1321	male	8766		exact	2024-0044	exact	2024-0044 healthy 0 exact
+1322	male	5693	0:164:	exact	2024-0068	exact	2024-0068 healthy 0 exact
+1323	male	6270	0:164:	exact	2024-0069	exact	2024-0069 healthy 0 exact
+1324	male	6610	0:163:NOV 24:163:NOV	exact	2024-0075	exact	2024-0075 healthy 0 exact
+1325	male	5906	0:163:NOV 28:163:NOV	exact	2024-0076	exact	2024-0076 healthy 0 exact
+1326	female	6213	4:163:NOV 131:163:NOV 187:163:NOV	exact	2024-0077	exact	2024-0077 healthy 0 exact
+1327	female	6393	0:163:NOV 184:163:NOV	near	2024-0078	near	2024-0078 healthy 0 near
+1328	male	8214	0:163:NOV 179:163:NOV	near	2024-0079	near	2024-0079 healthy 0 near
+1329	female	7854	0:162:PFR 156:162:PFR 184:162:PFR	near	2024-0080	near	2024-0080 healthy 0 near
+1330	male	6028	0:162:PFR 184:163:NOV	near	2024-0081	near	2024-0081 healthy 0 near
+1331	female	6610	0:328:SKB	exact	2025-0011	exact	2025-0011 healthy 0 exact
+1332	male	8244	4:328:SKB 187:163:NOV	near	2025-0012	near	2025-0012 healthy 0 near
+1333	male	8610	4:328:SKB 159:163:NOV 187:163:NOV	near	2025-0013	near	2025-0013 healthy 0 near
+1334	female	8424	0:328:SKB 23:163:NOV	exact	2025-0014	exact	2025-0014 healthy 0 exact
+1335	female	7119	0:328:SKB 179:328:SKB	near	2025-0015	near	2025-0015 healthy 0 near
+1336	female	6788	0:328:SKB 184:328:SKB	near	2025-0016	near	2025-0016 healthy 0 near
+1337	female	365	0:85:	exact			2013-0191 healthy 0 exact
+1338	female	549	0:85: 184:85:	near			2013-0194 healthy 0 near
+1339	female	0		exact			2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+1340	female	0	0:45:	exact			2013-0209 healthy 0 exact
+1341	female	61	0:45: 61:45:	none			
+1342	female	184	0:45: 123:45: 184:45:	none			
+1343	female	0		exact			2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+1344	female	61	0:122:	none			
+1345	female	123	0:122: 61:122:	near			2013-0778 healthy 0 near
+1346	female	184	0:122: 61:122: 123:122:	none			
+1347	female	245		none			
+1348	female	365	0:3:	no-mvx			2013-0542 healthy 0 no-mvx
+1349	female	1461	0:3: 1096:3:	none			
+1350	female	9131		none			
+1351	female	9131	0:3:	none			
+1352	female	9131	5479:3:	none			
+1353	female	245		none			
+1354	female	365	0:21:	no-mvx			2013-0798 healthy 0 no-mvx
+1355	female	1461	0:21: 1096:21:	none			
+1356	female	7305		exact			2024-0032 healthy 0 exact
+1357	female	7305	0:21:	none			
+1358	female	7336	0:21: 31:21:	none			
+1359	female	3836		none			
+1360	female	4018	0:108:	none			
+1361	female	5844	0:108: 1826:108:	none			
+1362	female	3287		none			
+1363	female	4018	0:137:	none			
+1364	female	4383	0:137: 365:137:	none			
+1365	female	18081		none			
+1366	female	18262	0:187:SKB	no-mvx			2018-0001 healthy 0 no-mvx
+1367	female	18446	0:187:SKB 184:187:SKB	none			
+1368	female	0		exact			2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+1369	female	61	0:107:	exact			2013-0066 healthy 0 exact; 2016-UC-0002 condition 1 exact
+1370	female	123	0:107: 61:107:	near			2013-0005 healthy 0 near
+1371	female	184	0:107: 61:107: 123:107:	none			
+1372	female	457	0:107: 273:107: 335:107: 396:107:	none			
+1373	female	1461	0:107: 1004:107: 1280:107: 1341:107: 1400:107:	none			
+1374	female	4018	0:115: 2557:107: 3560:107: 3836:107: 3897:107: 3957:107:	none			
+1375	female	7670	0:113: 3652:115: 6209:107: 7213:107: 7489:107: 7550:107: 7609:107:	none			
+1376	female	11323	0:115: 3652:113: 7305:115: 9862:107: 10865:107: 11141:107: 11202:107: 11262:107:	none			
+1377	female	0		exact			2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+1378	female	61	0:10:	no-mvx			2013-0673 healthy 0 no-mvx; 2016-UC-0015 condition 2 near
+1379	female	123	0:10: 61:10:	near			2013-0628 healthy 0 near
+1380	female	184	0:10: 61:10: 123:10:	near			2013-0634 healthy 0 near
+1381	female	1461	0:10: 1280:10: 1341:10: 1400:10:	none			
+1382	female	0		exact			2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+1383	female	61	0:215:	no-mvx			2013-0622 healthy 0 no-mvx
+1384	female	123	0:215: 61:215:	none			
+1385	female	184	0:215: 61:215: 123:215:	none			
+1386	female	365	0:215: 184:215: 245:215: 304:215:	near			2022-0073 healthy 0 near
+1387	female	0		exact			2013-0001 healthy 0 exact; 2013-0090 healthy 0 exact; 2013-0132 healthy 0 exact; 2013-0167 healthy 0 exact; 2013-0185 healthy 0 exact; 2013-0198 healthy 0 exact; 2013-0233 healthy 0 exact; 2013-0273 healthy 0 exact; 2013-0315 healthy 0 exact; 2013-0383 healthy 0 exact; 2013-0543 healthy 0 exact; 2013-0575 healthy 0 exact; 2013-0626 healthy 0 exact; 2013-0676 healthy 0 exact; 2013-0717 healthy 0 exact; 2013-0753 healthy 0 exact; 2013-0806 healthy 0 exact; 2016-UC-0013 condition 1 exact; 2025-UC-0003 condition 1 exact
+1388	female	61	0:17:	none			
+1389	female	123	0:17: 61:17:	none			
+1390	female	184	0:17: 61:17: 123:17:	none			
+1391	female	365	0:17: 184:17: 245:17: 304:17:	none			
+1392	female	35	0:10:	near			2013-0658 healthy 0 near; 2013-0669 healthy 0 near
+1393	female	82	0:10: 21:10:	near			2013-0649 healthy 0 near
+1394	female	61	0:10:	no-mvx			2013-0673 healthy 0 no-mvx; 2016-UC-0015 condition 2 near
+1395	female	549	0:85: 184:85:	near			2013-0194 healthy 0 near
+1396	female	365	0:85:	exact			2013-0191 healthy 0 exact
+1397	female	304		none			

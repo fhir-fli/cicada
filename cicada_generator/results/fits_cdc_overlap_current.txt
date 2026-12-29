@@ -1,0 +1,19 @@
+FITS requests in the archive: 1126
+FITS requests carrying anything but a patient, a date and doses: 0
+distinct FITS inputs: 1000
+CDC cases: 1425 (1088 healthy, 337 condition)
+CDC condition cases with no condition record: 0
+
+FITS requests by their closest CDC case (before ordering):
+  exact	704
+  no-mvx	7
+  near	329
+  none	86
+
+Paired one to one with a CDC healthy case, in CDC workbook order: 1014 of 1126 FITS requests = 1014 of 1088 CDC healthy cases
+  how close: exact 693, no-mvx 1, near 320
+Not paired, same inputs as some CDC healthy case: 26
+  how close: exact 11, no-mvx 6, near 9
+Not paired, same doses as a CDC condition case only (FITS sent no condition): 0
+  how close: none
+Inputs no CDC case has: 86
