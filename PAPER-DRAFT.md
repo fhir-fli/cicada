@@ -57,8 +57,11 @@ a three-character category with an accepted code and plainly do not name the
 condition, were turned down by one reviewer.
 
 **Results.** The engine agreed with CDC on 1,087 of 1,088 healthy cases and
-312 of 337 condition cases. [TO DO: the split of the 26 disagreements by
-ruling.] The work reported nine problems in CDC's supporting data and test
+312 of 337 condition cases. In 24 of the 26 disagreements the CDC case does
+not fit CDC's own current data (20 are older than the data, 2 test an
+observation CDC has removed, 1 expects a reason the data cannot produce, 1
+contradicts itself); in 2 the case is clinically right and CDC's data has a
+defect, which the engine follows. The work reported nine problems in CDC's supporting data and test
 cases to CDC; CDC accepted or is examining eight, and one was our error. The chart-code review covered 3,600 SNOMED CT code–condition pairs (1,281 accepted)
 and 25,185 ICD-10-CM code–condition pairs (9,783 accepted). NIST's
 Forecasting for Immunization Test Suite (FITS) found no error in 1,150 test
@@ -306,9 +309,30 @@ VaccineForecastConnector commit ff8008ba]
 | Healthy childhood and adult (v4.47) | 1,088 | 1,087 | 1 |
 | Underlying conditions (v4.6) | 337 | 312 | 25 |
 
-[TO DO: table of the 26 by outcome — ruled for cicada against a stale CDC
-row; CDC data defect; ruled against cicada and engine changed; no
-specification rule. Source: CDSI-OE-ADJUDICATED.md, CDSI-DISPUTED-CASES.md.]
+The 26 disagreements, by outcome:
+
+| Outcome | Cases | Reported to CDC | CDC's reply |
+| --- | --- | --- | --- |
+| The case is older than the supporting data | 19 | finding 5 (one case also finding 6) | is updating these cases and will compare |
+| The same, not yet reported (2016-UC-0165) | 1 | no | |
+| CDC removed the observation the case tests | 2 | finding 1, as a data defect | removed on purpose; the cases will be updated or removed |
+| The case expects an evaluation reason the data cannot produce (2018-0022) | 1 | finding 4 | will adjust the case |
+| The case contradicts itself (2016-UC-0060) | 1 | no | |
+| CDC's data has a defect; the case is clinically right and the engine follows the data | 2 | findings 2 and 3 | a known issue; under investigation |
+
+An outside evidence review (OpenEvidence) was asked about 21 of the 26. It
+found the engine's answer the clinically right one in 17 (the 15 older cases
+that are not RSV, 2016-UC-0165 and 2018-0022) and CDC's case right in 2 (the
+two data defects). On the 2 orthopoxvirus cases it sided with the engine for
+a reason CDC's reply later showed to be wrong: the observation was removed on
+purpose, so the data is right and the cases are out of date. The 4 RSV cases
+(a 2023 season against data that holds one later season) and the
+self-contradicting case were not put to it. No case remains where the engine
+was found wrong and left unchanged without a data defect behind it; cases
+where the engine was found wrong and changed now agree and are not among the
+26. [src: RULINGS-SUMMARY.md, one row per case, written by
+cicada_generator/tool/rulings_summary.py from cicada/test/rulings.dart,
+CDSI-DISPUTED-CASES.md and CDC's reply; CDSI-OE-ADJUDICATED.md sections 1-12]
 
 **Problems reported to CDC** (sent 2026-12-20; CDC replied by 2026-12-28).
 Nine reported. CDC agreed with or will act on six: a meningococcal infant
