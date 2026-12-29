@@ -15,8 +15,6 @@ list, each a [TO DO] until done:
   al., Int J Med Inform 2021, PMID 33588216 (AIRA measurement program).]
 - [TO DO: say plainly the engine was built against CDC's cases, so 1,087/1,088 is
   conformance, not independent validation.]
-- [TO DO: say "0 errors" means no case failed to run, apart from the warnings and
-  incompletes. The count of FITS cases that repeat CDC's is done: Results, FITS.]
 - [TO DO: AI-use statement: each ruling checked by the author against the primary ACIP
   source, with the date of the recommendations used.]
 - [TO DO: frame as technical verification (an early stage in evaluation frameworks such
@@ -63,9 +61,11 @@ condition, were turned down by one reviewer.
 ruling.] The work reported nine problems in CDC's supporting data and test
 cases to CDC; CDC accepted or is examining eight, and one was our error. The chart-code review covered 3,600 SNOMED CT code–condition pairs (1,281 accepted)
 and 25,185 ICD-10-CM code–condition pairs (9,783 accepted). NIST's
-Forecasting for Immunization Test Suite (FITS) graded 1,150 test cases with 0
-errors; it did not grade dose evaluations (a known problem in its FHIR
-connector). FITS is not independent of CDC's cases: in an earlier run whose
+Forecasting for Immunization Test Suite (FITS) found no error in 1,150 test
+cases. An error, in FITS, is an earliest date, recommended date, series status
+or dose evaluation that differs from the expected one; FITS could compare no
+dose evaluation (a known problem in its FHIR connector) and 326 of 1,150
+series statuses. FITS is not independent of CDC's cases: in an earlier run whose
 requests were kept, 1,064 of its 1,126 cases were CDC's healthy cases.
 
 **Discussion.** Published forecasting engines describe their design but not
@@ -217,8 +217,27 @@ now hosted by Prometheus Computing (tools.valitheus.com/fits, version 1.4.7),
 sent each of its 1,150 test cases to the engine's FHIR endpoint
 (`$immds-forecast`) on 2026-12-20. FITS grades each forecast value (dose
 number, earliest, recommended, past-due and latest dates, series status) and
-each dose evaluation as correct, error, warning or incomplete. [src: FITS
-Aggregate Analysis, 2026-12-20; NIST-FITS-POST.txt]
+each dose evaluation as correct, error, warning or incomplete. It compares
+only the vaccines a case states an expected forecast or evaluation for, and
+only the values that case states. A value is correct when it equals the
+expected one (dates to the day). A value that differs is an error if it is an
+earliest date, recommended date, series status or dose evaluation, and a
+warning if it is a dose number, past-due date or latest date. A value is
+incomplete when FITS finds nothing in the reply to compare: no matching
+forecast or evaluation, or the value absent from it. A test case has errors
+when at least one of its values is an error; warnings and incompletes do not
+count against it. So "0 errors" says that no compared earliest date,
+recommended date, series status or evaluation differed; it says nothing about
+a value FITS left incomplete, and a warning is a real difference. [src: FITS
+Aggregate Analysis, 2026-12-20; NIST-FITS-POST.txt; FITS source,
+github.com/usnistgov/cds-base commit 3ba302ce (2026-10-26):
+DefaultValidationConfig.java, ValidationServiceImpl.java,
+SimpleAggregateReportService.java, ReportExportService.java;
+github.com/usnistgov/fits-webapp commit 4ed34a0b, version 1.4.7, which names
+cds-base 1.1.2. The hosted build was not inspected; the eleven reports kept
+from 2026-11-02 fit the source: 2 errors, one earliest and one recommended
+date; 6 warnings, 2 dose numbers and 4 past-due dates; 16 incomplete values (2
+dose numbers, 14 evaluations), none showing an actual value.]
 CDC's healthy-case workbook is itself an export from FITS (its sheet is named
 "FITS Exported TestCases"), so we counted how many FITS cases are CDC's. FITS
 sends no case name, so we compared inputs. Each request was reduced to sex,
@@ -329,7 +348,11 @@ warm-up). Laptop: AMD Ryzen 7 PRO 7840U, 16 threads, 58 GB memory, Linux,
 Dart 3.14.4. [src: cicada/tool/bench_forecast.dart, run 2026-12-28 on
 commit 50835e5f; raw output cicada_generator/results/bench_forecast.tsv]
 
-**FITS.** 1,150 test cases, 0 with errors.
+**FITS.** 1,150 test cases, 0 with errors: every earliest date (809),
+recommended date (809) and series status (326) FITS compared was the expected
+one. FITS compared no dose evaluation and left 824 series statuses
+incomplete, so its count of errors does not cover them. The 3 warnings are
+differences in a dose number or past-due date.
 
 | Value | Correct | Warning | Incomplete | Total |
 | --- | --- | --- | --- | --- |
