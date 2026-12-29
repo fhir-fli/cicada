@@ -1,9 +1,9 @@
 To: IISinfo@cdc.gov
-Subject: CDSi 4.66 supporting data: five more problems (Tdap in pregnancy, yellow fever CVX, influenza and COVID-19 allergy observations)
+Subject: CDSi 4.66 supporting data: six more problems (Tdap in pregnancy, yellow fever CVX, influenza and COVID-19 allergy observations, minimum age to start)
 
 Good day,
 
-Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found five more.
+Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found six more.
 
 Finding 10: Tdap in pregnancy falls past due a week before ACIP's window closes.
 
@@ -41,7 +41,19 @@ CDC's Interim Clinical Considerations for Use of COVID-19 Vaccines (November 202
 
 Fix: list 208 under 287, and list the CVX meant to trigger 122, 287 and 288. Please also say how 213 (unspecified formulation) and known non-US products of other types (vector, inactivated, subunit) should be handled.
 
-The full report, now with these as findings 10 to 14, is public:
+Finding 15: Minimum Age To Start is in the supporting data and in no rule of the logic specification.
+
+The supporting data sets Minimum Age To Start on 70 of 150 series (61 risk, 8 standard, 1 evaluation only). Logic specification v4.6 defines the term in its glossary and no business rule or decision table uses it. Maximum Age To Start is used once, in SELECTSCORE-2, for Standard series only.
+
+An engine built rule by rule never reads the field. Ours did not: "RSV 75 years+ 1-dose series" (minimum age to start 50 years) was open to infants and forecast RSV vaccine at the birth date plus 75 years. Over the 1,350 test cases we held at the time, 944 lost such a forecast once the field was applied, and in 940 of them the case's expected forecast is for another vaccine group, so no test case could show it.
+
+Fix: a business rule saying where the field applies: which series types, and whether a patient who already has a valid dose in the series is exempt.
+
+One more test case belongs with finding 5 of my first email: 2016-UC-0165 (pneumococcal, the same interval question as 2016-UC-0173 and 2016-UC-0178).
+
+One test case has a name and dates that describe different patients: 2016-UC-0060 (Hib) is named "36 months of age ... asplenia" but is dated as a 2.5-month-old with observation 004, sent with no observation date. It expects an earliest date of dose 2 plus 8 weeks, which no Hib series gives that child; the transplant series and the routine 4-dose series both give dose 2 plus 4 weeks as the earliest date.
+
+The full report, now with these as findings 10 to 15, is public:
 https://github.com/fhir-fli/cicada/blob/main/CDC-REPORT.md
 
 Thank you,

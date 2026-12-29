@@ -863,7 +863,7 @@ Forecast_Test_Type       Recommended based on Condition
 Changed_In_Version       4.5
 ```
 
-**cicada answers:** status `Not Complete`, forecast #`1`, earliest `2026/09/01`, recommended `2026/09/01`, past due `2026/09/01`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2025-UC-0010
 

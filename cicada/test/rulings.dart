@@ -49,10 +49,22 @@ const rulings = <String, Ruling>{
   ),
   '2016-UC-0060': Ruling(
     citation:
-        'CDSI-DISPUTED-CASES.md 2016-UC-0060: the row contradicts itself '
-        '(named "36 months of age", assessed 2013-07-08 at 2.5 months, both '
-        'doses "before 12 months"); the engine follows the data. Classified '
-        'do-not-conform 2026-08',
+        'CDSI-DISPUTED-CASES.md 2016-UC-0060: the row is named "36 months of '
+        'age ... asplenia" but its dates give a 2.5-month-old and its '
+        'observation is 004, stem cell transplant, sent with no date '
+        '(DEFPATIENT-012 requires one) and with no transplant date (171). '
+        '004 indicates "Hib risk 3-dose series" from 6 weeks of age (Table '
+        '5-4); its dose 1 counts from 171 (CALCDTINT-9), and with none Table '
+        '6-17 assumes 01/01/1900, so both doses count; dose 3 is dose 2 + 4 '
+        'weeks (minimum and earliest recommended interval), and Table 8-14 '
+        "takes the risk series over the standard one. CDC's date is dose 2 "
+        '+ 8 weeks. 8 weeks is the dose interval of "Hib risk child 2-dose '
+        'series" (asplenia, from 12 months: the patient in the name) and the '
+        'earliest recommended interval of routine dose 3; the row does not '
+        'say which it used. No Hib series gives 2013-09-02 as the earliest '
+        'date for the patient in the dates. Worked out 2026-12-28. Whether '
+        'doses should count when no transplant date is recorded is asked of '
+        'OpenEvidence (oe_policy_questions.md)',
     mismatches: [
       '[Hib] earliest: expected=2013/09/02 actual=2013/08/05',
       '[Hib] recommended: expected=2013/09/02 actual=2013/08/05',
@@ -151,8 +163,11 @@ const rulings = <String, Ruling>{
         "CDSI-OE-ADJUDICATED.md §6 (2026-08-19) ruled CDC's row clinically "
         'right, but the rule that made it pass appeared in no CDSi '
         'specification and was removed (8a8475e9, see cicada-spec-audit); the '
-        '"Meningococcal ACWY risk 2-23 month" series carries no maximum age '
-        "to start, CDC-REPORT.md §2. Fails deliberately until CDC's data does",
+        '"Meningococcal ACWY risk 2-23 month" series stays open to an adult, '
+        'CDC-REPORT.md §2. CDC replied that it is a known issue and that a '
+        'maximum age to start would not fix it, since SELECTSCORE-2 applies '
+        "that field to Standard series only. Fails deliberately until CDC's "
+        'data or specification changes',
     mismatches: [
       '[Meningococcal] earliest: expected=1979/07/13 actual=1977/07/13',
       '[Meningococcal] recommended: expected=1979/07/13 actual=1978/02/13',

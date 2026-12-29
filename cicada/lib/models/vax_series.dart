@@ -262,6 +262,13 @@ class VaxSeries {
     /// patient younger than that age, and so must not recommend anything —
     /// but only while it is still unstarted.
     ///
+    /// Basis: Table A-1 (glossary) defines Minimum Age To Start as "the
+    /// earliest age an antigen series may be started". Logic specification
+    /// v4.6 has no business rule that uses it (searched 2026-12-28; Maximum
+    /// Age To Start appears only in SELECTSCORE-2, for Standard series), so
+    /// this gate applies the definition, to every series type the data puts
+    /// the field on. CDC-REPORT.md finding 15.
+    ///
     /// The engine honoured the maximum age to start but never its counterpart,
     /// which arrived with the CDSi 4.61 supporting data. Each series group is
     /// its own [VaxGroup], so "RSV 75 years+ 1-dose series" (minimum age to

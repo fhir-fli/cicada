@@ -456,11 +456,16 @@ class VaxDose {
 
       final referenceDate = getReferenceDate(interval, targetDose, doses);
 
-      // If the reference date cannot be determined, the interval cannot be
-      // evaluated — skip it (it doesn't apply). This covers:
+      // Table 6-17: an absolute minimum or minimum interval date that is
+      // empty is assumed to be 01/01/1900, so with no reference date the
+      // dose satisfies the interval. This covers:
       // - fromPrevious=Y but no qualifying previous dose (e.g. first dose)
       // - fromTargetDose where that target dose was never satisfied
       // - fromMostRecent with no matching doses
+      // - fromRelevantObs with no dated observation (CALCDTINT-9), such as
+      //   a stem cell transplant recorded with no transplant date. Forecasting
+      //   from an undated pregnancy onset differs on purpose, by an
+      //   OpenEvidence ruling (vax_series.dart, observation 170).
       if (referenceDate == null) {
         continue;
       }

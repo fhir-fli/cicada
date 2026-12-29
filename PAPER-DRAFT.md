@@ -337,9 +337,12 @@ data defects; for 2016-UC-0153 it put the right date earlier than CDC's
 too). For the 2 orthopoxvirus cases it found that the recommendation the
 cases test still stood, which sides with the cases; CDC's reply says the
 observation was removed on purpose. The other three RSV cases and
-2016-UC-0060 were not put to it, and 2016-UC-0060 has no written rule for
-the engine's date. Its answers for these cases were not kept, only the
-verdicts. Cases where the engine was found wrong and then changed now agree
+2016-UC-0060 were not put to it. For 2016-UC-0060 the rule is written
+with the case: no Hib series gives CDC's earliest date for the patient in
+the case's dates. Whether the engine should count that patient's doses
+toward the transplant series when no transplant date is recorded, as the
+specification's default allows, is an open question with the review. The
+review's answers for sections 1-12 were not kept, only the verdicts. Cases where the engine was found wrong and then changed now agree
 with CDC and are not among the 26. [src: RULINGS-SUMMARY.md, one row per
 case, written by cicada_generator/tool/rulings_summary.py from
 cicada/test/rulings.dart, CDSI-DISPUTED-CASES.md and CDC's reply;
@@ -378,7 +381,12 @@ cicada_generator/results/paper_counts.txt]
 field of the supporting data, the minimum age to start a series
 (`minAgeToStart`). A series meant for older adults was then open to anyone,
 and "RSV 75 years+ 1-dose series" forecast RSV vaccination at the birth date
-plus 75 years. No error was raised. We ran the engine one commit before the
+plus 75 years. No error was raised. The logic specification (version 4.6)
+defines the field in its glossary and has no rule that uses it, while the
+supporting data sets it on 70 of 150 series (61 risk, 8 standard, 1
+evaluation only), so an engine built rule by rule from the specification
+never reads it. [src: logic-spec-acip-rec-4.6.txt, searched whole for "to
+start"; count from cicada/lib/generated_files; CDC-REPORT.md finding 15] We ran the engine one commit before the
 fix and at the fix (2026-08-18) over the 1,350 CDC cases held that day (1,013
 healthy, version 4.45; 337 underlying-conditions, version 4.6); nothing else
 differed between the two runs. The forecast for at least one vaccine group
