@@ -791,6 +791,16 @@ changed since the last pass, the reply cannot end until 56 fast tests pass
   `date` semantics, the `seriesDoses` choice type, and missing `id`/`meta`.
   Each was a real defect and was fixed anyway. The remaining cause is inside
   the FITS connector — **ask NIST rather than reshaping the response further.**
+  Located in FITS's source 2026-12-28 (usnistgov/cds-base, `TranslationUtils.java`;
+  PAPER-DRAFT.md Methods): the R4 connector leaves an evaluation's vaccine unset
+  (the `setAdministred` block is commented out), so no evaluation can match; and
+  it reads series status from `forecastStatus.coding[0].code` against texts like
+  "not complete" and "aged out", which hold only three ImmDS codes (complete,
+  immune, contraindicated). In FITS an "error" is a differing earliest date,
+  recommended date, series status or evaluation; a differing dose number,
+  past-due or latest date is a "warning"; anything it cannot read is
+  "incomplete" and does not count. Follow-up for the FITS group:
+  `NIST-FITS-POST-2.txt` (not posted).
   FITS maintainers 2026-12-21: AART-HepA-2 expectation is wrong and will be fixed,
   AART-CONF-5 "ditto"; "-" dose numbers are a FITS default to be removed; series
   status: maintainer "believes" ImmDS ForecastStatus, unverified on R4 (we already

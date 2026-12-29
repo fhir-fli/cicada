@@ -1,0 +1,11 @@
+Where: reply in the same FITS Google Group thread (the 2026-12-21 answer about series status and evaluations).
+
+Hello again,
+
+Thank you for the answers on 21 December. We read the public source (usnistgov/cds-base, gov/nist/fhir/client/ir/TranslationUtils.java) and think it explains the two open items. Could you confirm?
+
+1. Series status. The R4 translation of a recommendation reads forecastStatus.coding[0].code and compares it with texts such as "not complete", "aged out", "due" and "overdue". The ImmDS ForecastStatus codes are complete, notComplete, notRecommended, immune, contraindicated, agedOut and conditional. Only complete, immune and contraindicated are on the list, so a reply that says notComplete, agedOut or notRecommended leaves the series status unset and FITS grades it incomplete. We send the ImmDS code first. That would explain 824 of 1,150 series statuses coming back incomplete in our 20 December run. Could the connector accept the ImmDS codes?
+
+2. Evaluations. In translateImmunizationEvaluationToResponseVaccinationEventCurrentFhir the block that sets the administered vaccine (setAdministred) is commented out, and the validation matches a reply's vaccination event to the expected one by vaccine. So no evaluation from an R4 reply can match, which is what we see (2,565 of 2,565 incomplete). R4 ImmunizationEvaluation has no vaccineCode; we send the administered Immunization contained in each evaluation and referenced from immunizationEvent. Could the connector read the vaccine from there?
+
+Thank you,
