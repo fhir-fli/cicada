@@ -57,8 +57,13 @@ a three-character category with an accepted code and plainly do not name the
 condition, were turned down by one reviewer.
 
 **Results.** The engine agreed with CDC on 1,087 of 1,088 healthy cases and
-312 of 337 condition cases. [TO DO: the split of the 26 disagreements by
-ruling.] The work reported nine problems in CDC's supporting data and test
+312 of 337 condition cases. In 22 of the 26 disagreements the CDC case does
+not fit current guidance, CDC's own data or CDSi's own rules (8 expect a
+schedule ACIP and the data no longer have, 7 a value the data or rules do not
+give, 4 an RSV season the data no longer carries, 2 test an observation CDC
+took out of use, 1 expects a reason the data cannot produce); in 2 the case's
+name and dates describe different patients; in 2 CDC's data has a defect,
+which the engine follows to a clinically wrong answer. The work reported nine problems in CDC's supporting data and test
 cases to CDC; CDC accepted or is examining eight, and one was our error. The chart-code review covered 3,600 SNOMED CT code–condition pairs (1,281 accepted)
 and 25,185 ICD-10-CM code–condition pairs (9,783 accepted). NIST's
 Forecasting for Immunization Test Suite (FITS) found no error in 1,150 test
@@ -306,9 +311,40 @@ VaccineForecastConnector commit ff8008ba]
 | Healthy childhood and adult (v4.47) | 1,088 | 1,087 | 1 |
 | Underlying conditions (v4.6) | 337 | 312 | 25 |
 
-[TO DO: table of the 26 by outcome — ruled for cicada against a stale CDC
-row; CDC data defect; ruled against cicada and engine changed; no
-specification rule. Source: CDSI-OE-ADJUDICATED.md, CDSI-DISPUTED-CASES.md.]
+The 26 disagreements, by outcome:
+
+| Outcome | Cases | Reported to CDC | CDC's reply |
+| --- | --- | --- | --- |
+| The case expects a schedule that current ACIP recommendations and CDC's data do not have | 8 | finding 5; 2016-UC-0165 not yet | is updating these cases and will compare |
+| The case expects a value CDC's data or CDSi's own rules do not give | 7 | finding 5 | the same |
+| The case expects an RSV season the data no longer carries | 4 | finding 5; one also finding 6 | the same; agrees on finding 6 |
+| The case's name and its dates describe different patients | 2 | finding 5; 2016-UC-0060 not yet | the same |
+| CDC took the observation the case tests out of use | 2 | finding 1, as a data defect | removed on purpose; the cases will be updated or removed |
+| The case expects an evaluation reason the data cannot produce (2018-0022) | 1 | finding 4 | will make "the necessary adjustment"; logic specification 5.0 will give CDC's reason, "inadvertent administration", for a product given outside its age range |
+| CDC's data has a defect; the engine follows the data and its answer is clinically wrong | 2 | findings 2 and 3 | a known issue; under investigation |
+
+Finding 5 was sent as "cases older than the supporting data". Sorted case by
+case, that describes the first and third rows; the second and fourth are
+cases that do not fit the data or their own dates, with nothing on file to
+show the data changed under them.
+
+The project's record of the outside evidence review (OpenEvidence) holds a
+verdict for 22 of the 26. For 18 it sided with the engine: the 8 in the first
+row, the 7 in the second, 2016-UC-0057, 2018-0022 and 2023-UC-0047. Three of
+those 18 (2016-UC-0032, 2016-UC-0203, 2025-UC-0010) were in the table put to
+it but not in the question asked. For 2 it found the engine wrong (the two
+data defects; for 2016-UC-0153 it put the right date earlier than CDC's
+too). For the 2 orthopoxvirus cases it found that the recommendation the
+cases test still stood, which sides with the cases; CDC's reply says the
+observation was removed on purpose. The other three RSV cases and
+2016-UC-0060 were not put to it, and 2016-UC-0060 has no written rule for
+the engine's date. Its answers for these cases were not kept, only the
+verdicts. Cases where the engine was found wrong and then changed now agree
+with CDC and are not among the 26. [src: RULINGS-SUMMARY.md, one row per
+case, written by cicada_generator/tool/rulings_summary.py from
+cicada/test/rulings.dart, CDSI-DISPUTED-CASES.md and CDC's reply;
+CDSI-OE-ADJUDICATED.md sections 1-12; the questions as put, CDSI-OE-QUERIES.md
+at commit 4d261f20]
 
 **Problems reported to CDC** (sent 2026-12-20; CDC replied by 2026-12-28).
 Nine reported. CDC agreed with or will act on six: a meningococcal infant

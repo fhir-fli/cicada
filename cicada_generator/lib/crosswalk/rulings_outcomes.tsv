@@ -1,0 +1,27 @@
+case	outcome	cdc_finding
+2016-UC-0079	guidance	5
+2016-UC-0087	guidance	5
+2016-UC-0088	guidance	5
+2020-UC-0003	guidance	5
+2017-UC-0015	guidance	5
+2016-UC-0165	guidance	
+2016-UC-0173	guidance	5
+2016-UC-0178	guidance	5
+2016-UC-0032	not_in_data	5
+2016-UC-0110	not_in_data	5
+2016-UC-0130	not_in_data	5
+2016-UC-0203	not_in_data	5
+2022-UC-0017	not_in_data	5
+2025-UC-0010	not_in_data	5
+2025-UC-0015	not_in_data	5
+2023-UC-0047	season	5, 6
+2023-UC-0048	season	5
+2023-UC-0050	season	5
+2023-UC-0051	season	5
+2016-UC-0057	name_dates	5
+2016-UC-0060	name_dates	
+2022-UC-0030	removed	1
+2022-UC-0031	removed	1
+2018-0022	reason	4
+2016-UC-0153	data_defect	3
+2016-UC-0198	data_defect	2
