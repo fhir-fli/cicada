@@ -65,7 +65,8 @@ cases to CDC; CDC accepted or is examining eight, and one was our error. The cha
 and 25,185 ICD-10-CM code–condition pairs (9,783 accepted). NIST's
 Forecasting for Immunization Test Suite (FITS) graded 1,150 test cases with 0
 errors; it did not grade dose evaluations (a known problem in its FHIR
-connector).
+connector). FITS is not independent of CDC's cases: in an earlier run whose
+requests were kept, 1,064 of its 1,126 cases were CDC's healthy cases.
 
 **Discussion.** Published forecasting engines describe their design but not
 their agreement with CDC's test cases. Reporting each disagreement, with its
@@ -211,7 +212,7 @@ severity: a condition that ACIP limits to a severe allergic reaction is met
 by a record showing anaphylaxis or an equivalent reaction, a reaction marked
 severe, or criticality high (not enough for an aminoglycoside class record). [src: CLAUDE.md allergy ruling; PRs #39, #40]
 
-**External test.** NIST's Forecasting for Immunization Test Suite (FITS),
+**FITS, run by an outside party.** NIST's Forecasting for Immunization Test Suite (FITS),
 now hosted by Prometheus Computing (tools.valitheus.com/fits, version 1.4.7),
 sent each of its 1,150 test cases to the engine's FHIR endpoint
 (`$immds-forecast`) on 2026-12-20. FITS grades each forecast value (dose
