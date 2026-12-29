@@ -338,9 +338,11 @@ too). For the 2 orthopoxvirus cases it found that the recommendation the
 cases test still stood, which sides with the cases; CDC's reply says the
 observation was removed on purpose. The other three RSV cases and
 2016-UC-0060 were not put to it. For 2016-UC-0060 the rule is written
-with the case: CDC's date is the interval of a series the patient in the
-case's dates is too young for. Its answers for these cases were not kept, only the
-verdicts. Cases where the engine was found wrong and then changed now agree
+with the case: no Hib series gives CDC's earliest date for the patient in
+the case's dates. Whether the engine should count that patient's doses
+toward the transplant series when no transplant date is recorded, as the
+specification's default allows, is an open question with the review. The
+review's answers for sections 1-12 were not kept, only the verdicts. Cases where the engine was found wrong and then changed now agree
 with CDC and are not among the 26. [src: RULINGS-SUMMARY.md, one row per
 case, written by cicada_generator/tool/rulings_summary.py from
 cicada/test/rulings.dart, CDSI-DISPUTED-CASES.md and CDC's reply;

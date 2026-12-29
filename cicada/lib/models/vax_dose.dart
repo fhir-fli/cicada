@@ -463,7 +463,9 @@ class VaxDose {
       // - fromTargetDose where that target dose was never satisfied
       // - fromMostRecent with no matching doses
       // - fromRelevantObs with no dated observation (CALCDTINT-9), such as
-      //   a stem cell transplant recorded with no transplant date
+      //   a stem cell transplant recorded with no transplant date. Forecasting
+      //   from an undated pregnancy onset differs on purpose, by an
+      //   OpenEvidence ruling (vax_series.dart, observation 170).
       if (referenceDate == null) {
         continue;
       }

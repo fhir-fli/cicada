@@ -56,10 +56,16 @@ GROUPS = collections.OrderedDict([
         'routine schedule. For '
         '2016-UC-0060 the name says 36 months with asplenia; the dates give '
         '2.5 months and the condition sent is a stem cell transplant. '
-        'CDC\'s expected date is dose 2 plus 8 weeks, the interval of the '
-        'high-risk series that asplenia opens at 12 months. For the patient '
-        'in the dates the data gives dose 2 plus 4 weeks, by the transplant '
-        'series and by the routine series alike.')),
+        'CDC\'s expected earliest date is dose 2 plus 8 weeks. Eight weeks '
+        'is the interval of the high-risk series that asplenia opens at 12 '
+        'months, and also the recommended (not the earliest) interval of '
+        'the routine third dose; the case does not say which it used. For '
+        'the patient in the dates no Hib series gives that earliest date: '
+        'the transplant series and the routine series both give dose 2 '
+        'plus 4 weeks. The engine counts both doses toward the transplant '
+        'series although no transplant date is recorded, as the '
+        'specification\'s default allows; whether that is clinically right '
+        'is an open question with the outside review.')),
     ('removed', (
         'CDC took the observation the case tests out of use',
         'The observation is still defined in the data but no series uses '

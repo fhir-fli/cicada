@@ -505,11 +505,16 @@ and whether a patient who already has a valid dose in the series is exempt).
 Cicada treats a series the patient is too young to start, and has no dose
 in, as Not Recommended with no dates, for every series type.
 
-Two more test cases belong under finding 5 and were left out of it:
+One more test case belongs under finding 5 and was left out of it:
 `2016-UC-0165` (pneumococcal, the same interval question as `2016-UC-0173`
-and `-0178`) and `2016-UC-0060` (Hib: named "36 months of age ... asplenia",
-dated as a 2.5-month-old with observation 004, and expecting dose 2 plus 8
-weeks where every series open to that child gives dose 2 plus 4 weeks).
+and `-0178`).
+
+One test case has a name and dates that describe different patients:
+`2016-UC-0060` (Hib) is named "36 months of age ... asplenia" and is dated
+as a 2.5-month-old with observation 004, sent with no date (DEFPATIENT-012).
+It expects an earliest date of dose 2 plus 8 weeks, which no Hib series
+gives that child; the transplant series and the routine 4-dose series both
+give dose 2 plus 4 weeks as the earliest date.
 
 ---
 

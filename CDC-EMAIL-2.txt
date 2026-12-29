@@ -49,7 +49,9 @@ An engine built rule by rule never reads the field. Ours did not: "RSV 75 years+
 
 Fix: a business rule saying where the field applies: which series types, and whether a patient who already has a valid dose in the series is exempt.
 
-Two more test cases belong with finding 5 of my first email (cases that do not fit the current data): 2016-UC-0165 (pneumococcal, the same interval question as 2016-UC-0173 and 2016-UC-0178) and 2016-UC-0060 (Hib: named "36 months of age ... asplenia", but dated as a 2.5-month-old with observation 004, and expecting dose 2 plus 8 weeks where every series open to that child gives dose 2 plus 4 weeks).
+One more test case belongs with finding 5 of my first email: 2016-UC-0165 (pneumococcal, the same interval question as 2016-UC-0173 and 2016-UC-0178).
+
+One test case has a name and dates that describe different patients: 2016-UC-0060 (Hib) is named "36 months of age ... asplenia" but is dated as a 2.5-month-old with observation 004, sent with no observation date. It expects an earliest date of dose 2 plus 8 weeks, which no Hib series gives that child; the transplant series and the routine 4-dose series both give dose 2 plus 4 weeks as the earliest date.
 
 The full report, now with these as findings 10 to 15, is public:
 https://github.com/fhir-fli/cicada/blob/main/CDC-REPORT.md
