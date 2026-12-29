@@ -1,0 +1,128 @@
+// Writes every forecast the engine makes for every CDC test case, one line
+// each, so two commits can be compared. Written against the engine as it was
+// at 68c3f0f6 (2026-08-18) and its parent; it is copied into a worktree of
+// each by run_min_age_to_start_ab.sh and is not built on main, which is why
+// the file does not end in .dart.
+// usage, from the worktree's cicada/: dart run bin/dump_forecasts.dart <out.tsv>
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:cicada/cicada.dart';
+import 'package:cicada/generated_files/test_condition_forecasts.dart';
+import 'package:cicada/generated_files/test_forecasts.dart';
+import 'package:collection/collection.dart';
+import 'package:fhir_r4/fhir_r4.dart';
+
+// CDC's vaccine group names to the engine's, copied from test/forecast_test.dart
+// (healthy; a name not listed was not compared) and test/condition_test.dart
+// (a name not listed was used as it stands) at this commit.
+const Map<String, String> healthyNames = <String, String>{
+  'DTAP': 'DTaP/Tdap/Td',
+  'FLU': 'Influenza',
+  'HIB': 'Hib',
+  'HPV': 'HPV',
+  'HepA': 'HepA',
+  'HepB': 'HepB',
+  'MCV': 'Meningococcal',
+  'MENB': 'Meningococcal B',
+  'MMR': 'MMR',
+  'PCV': 'Pneumococcal',
+  'POL': 'Polio',
+  'ROTA': 'Rotavirus',
+  'RSV': 'RSV',
+  'VAR': 'Varicella',
+  'ZOSTER': 'Zoster',
+  'COVID-19': 'COVID-19',
+};
+const Map<String, String> conditionNames = <String, String>{
+  'DTaP': 'DTaP/Tdap/Td',
+  'Flu': 'Influenza',
+  'IPOL': 'Polio',
+  'Rota': 'Rotavirus',
+  'VAR': 'Varicella',
+};
+
+String d(VaxDate? date) => date == null ? '' : date.toString();
+
+void main(List<String> args) {
+  // Each line goes to disk as it is made.
+  final RandomAccessFile file = File(args[0]).openSync(mode: FileMode.write);
+  void w(String line) => file.writeStringSync('$line\n');
+  const Map<String, String> suites = <String, String>{
+    'healthy': 'test/healthyTestCases.ndjson',
+    'condition': 'test/conditionTestCases.ndjson',
+  };
+  suites.forEach((String suite, String path) {
+    int index = -1;
+    for (final String line in File(path).readAsLinesSync()) {
+      if (line.trim().isEmpty) continue;
+      index++;
+      // Same repair the suites made at this commit.
+      final Map<String, dynamic> decoded =
+          jsonDecode(line) as Map<String, dynamic>;
+      final List<dynamic>? params = decoded['parameter'] as List<dynamic>?;
+      if (params == null) {
+        w('$suite\t$index\t\tEMPTY');
+        continue;
+      }
+      for (final dynamic p in params) {
+        final dynamic resource = (p as Map<String, dynamic>)['resource'];
+        if (resource is Map<String, dynamic> &&
+            resource['resourceType'] == 'Immunization' &&
+            !resource.containsKey('status')) {
+          resource['status'] = 'completed';
+        }
+      }
+      final Parameters parameters = Parameters.fromJson(decoded);
+      final Patient? patient = parameters.parameter
+          ?.firstWhereOrNull((ParametersParameter e) => e.resource is Patient)
+          ?.resource as Patient?;
+      final String id = patient?.id?.toString() ?? '';
+      final String key = '$suite\t$index\t$id';
+      // What CDC's case expects, as the suites read it.
+      final List<Map<String, String>> expected = (suite == 'healthy'
+              ? testForecasts[id]
+              : testConditionForecasts[id]) ??
+          <Map<String, String>>[];
+      for (final Map<String, String> e in expected) {
+        final String cdcName = e['vaccineGroup']!.trim();
+        final String? name = suite == 'healthy'
+            ? healthyNames[cdcName]
+            : (conditionNames[cdcName] ?? cdcName);
+        w('$key\tEXPECT\t${name ?? 'NOT COMPARED: $cdcName'}'
+            '\t${e['seriesStatus']}\t${e['forecastNum'] ?? ''}'
+            '\t${e['earliestDate'] ?? ''}\t${e['recommendedDate'] ?? ''}'
+            '\t${e['pastDueDate'] ?? ''}');
+      }
+      try {
+        final ForecastResult result = evaluateForForecast(parameters);
+        final String dates = '${d(result.patient.birthdate)}\t'
+            '${d(result.patient.assessmentDate)}';
+        w('$key\tCASE\t$dates');
+        result.vaccineGroupForecasts
+            .forEach((String name, VaccineGroupForecast f) {
+          w('$key\tGROUP\t$name\t${f.status}\t${f.doseNumber ?? ''}'
+              '\t${d(f.earliestDate)}\t${d(f.recommendedDate)}'
+              '\t${d(f.pastDueDate)}\t${d(f.latestDate)}');
+        });
+        result.agMap.forEach((String antigen, VaxAntigen ag) {
+          ag.groups.forEach((String groupKey, VaxGroup group) {
+            for (final VaxSeries s in group.series) {
+              w('$key\tSERIES\t$antigen\t$groupKey'
+                  '\t${s.series.seriesName}'
+                  '\t${s.series.selectSeries?.minAgeToStart ?? ''}'
+                  '\t${s.shouldRecieveAnotherDose}\t${s.seriesStatus}'
+                  '\t${s.forecastReason ?? ''}'
+                  '\t${d(s.candidateEarliestDate)}'
+                  '\t${d(s.adjustedRecommendedDate)}'
+                  '\t${d(s.adjustedPastDueDate)}');
+            }
+          });
+        });
+      } catch (e) {
+        w('$key\tERROR\t${e.toString().split('\n').first}');
+      }
+    }
+  });
+  file.closeSync();
+}

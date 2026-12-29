@@ -1,0 +1,46 @@
+CDC cases: 1350 (1013 healthy, 337 condition); 439 lines with no case id left out
+Every case was forecast without an error at both commits, and every case carries one expected forecast, for one vaccine group.
+
+Cases whose forecast for at least one vaccine group changed: 951 of 1350 (679 healthy, 272 condition)
+  RSV: 945 cases (679 healthy, 266 condition); 944 had dates before the fix, earliest date 25.0 to 75.0 years after the assessment date (median 67.4); 944 of them have no dates after it
+  Pneumococcal: 502 cases (375 healthy, 127 condition); 502 had dates before the fix, earliest date 0.0 to 45.0 years after the assessment date (median 36.0); 502 of them have no dates after it
+  HPV: 11 cases (11 healthy, 0 condition)
+  HepB: 1 cases (1 healthy, 0 condition); 1 had dates before the fix, earliest date 0.1 to 0.1 years after the assessment date (median 0.1); 1 of them have no dates after it
+
+RSV forecast at the birth date plus 75 years: 1045 cases before the fix (737 healthy, 308 condition), 101 after (59 healthy, 42 condition).
+  removed by the fix: 944 (678 healthy, 266 condition); age at assessment 0.00 to 50.00 years, 706 under 18, 250 under 2
+  kept after the fix: age at assessment 50.00 to 90.13 years (the series may start at 50)
+
+Changed forecasts in the one vaccine group the case's expected answer names (the only ones a test could see): 18 cases (15 healthy, 3 condition); matched CDC before the fix 14, after 0
+  healthy 2018-0019 HepB: CDC Not complete|2|2025/12/08|2025/12/08|2026/01/04 ; before Not Complete|2|2025/12/08|2025/12/08|2026/01/04| ; after Not Complete|2||||
+  healthy 2013-0409 HPV: CDC Complete|||| ; before Complete||||| ; after Not Complete|3|2011/11/12|2011/11/12|2012/06/26|
+  healthy 2013-0413 HPV: CDC Complete|||| ; before Complete||||| ; after Not Complete|3|2011/11/12|2011/11/12|2012/06/26|
+  healthy 2013-0444 HPV: CDC Complete|||| ; before Complete||||| ; after Not Complete|3|2011/11/13|2011/11/13|2012/06/28|
+  healthy 2013-0445 HPV: CDC Complete|||| ; before Complete||||| ; after Not Complete|3|2011/11/17|2011/11/17|2012/06/28|
+  healthy 2013-0450 HPV: CDC Complete|||| ; before Complete||||| ; after Not Complete|3|2010/11/13|2010/11/13|2011/06/28|
+  healthy 2013-0459 HPV: CDC Complete|||| ; before Complete||||| ; after Not Complete|3|2012/01/11|2012/01/11|2012/07/26|
+  healthy 2013-0465 HPV: CDC Complete|||| ; before Complete||||| ; after Not Complete|3|2011/06/14|2011/06/14|2012/01/26|
+  healthy 2013-0466 HPV: CDC Complete|||| ; before Complete||||| ; after Not Complete|3|2012/06/14|2012/06/14|2013/01/28|
+  healthy 2013-0472 HPV: CDC Complete|||| ; before Complete||||| ; after Not Complete|3|2011/05/03|2011/05/03|2011/11/16|
+  healthy 2013-0473 HPV: CDC Complete|||| ; before Complete||||| ; after Not Complete|3|2011/05/07|2011/05/07|2011/11/16|
+  healthy 2013-0475 HPV: CDC Complete|||| ; before Complete||||| ; after Not Complete|3|2008/10/31|2008/10/31|2009/06/14|
+  healthy 2024-0102 Pneumococcal: CDC Not complete|2|2028/03/10|2028/03/10| ; before Not Complete|2|2028/03/10|2028/03/10|2028/03/10| ; after Not Complete|2||||
+  healthy 2023-0034 RSV: CDC Aged out|||| ; before Not Complete|1|2100/04/01|2100/04/01|2100/04/01| ; after Not Complete|1||||
+  healthy 2025-0009 RSV: CDC Complete|||| ; before Complete||||| ; after Not Complete|||||
+  condition 2023-UC-0047 RSV: CDC Not Complete|1|2023/10/01|2023/10/01| ; before Not Complete|1|2097/12/21|2097/12/21|2097/12/21| ; after Not Complete|1||||
+  condition 2023-UC-0048 RSV: CDC Not Complete|1|2023/11/03|2023/11/03| ; before Not Complete|1|2098/11/03|2098/11/03|2098/11/03| ; after Not Complete|1||||
+  condition 2023-UC-0050 RSV: CDC Not Complete|2|2023/12/12|2023/12/12| ; before Not Complete|1|2097/05/14|2097/05/14|2097/05/14| ; after Not Complete|1||||
+Cases where every changed forecast was in a group the case has no expected answer for: 933 (664 healthy, 269 condition)
+Cases whose expected forecast matched: 1324 before, 1310 after, of 1350
+
+Cases where at least one series changed: 1224 (950 healthy, 274 condition); with no vaccine-group forecast changed: 273
+Series the new check stopped, by number of cases:
+  Pneumococcal 50+ 1-dose PCV series: 1223 (950 healthy, 273 condition)
+  Pneumococcal 50+ 2-dose PCV13 series: 1223 (950 healthy, 273 condition)
+  Pneumococcal 50+ 2-dose PPSV23-PCV series: 1223 (950 healthy, 273 condition)
+  RSV 75 years+ 1-dose series: 1223 (950 healthy, 273 condition)
+  HepA risk Twinrix tertiary 3-dose series: 996 (865 healthy, 131 condition)
+  HepB Heplisav-B 2-dose series: 977 (848 healthy, 129 condition)
+  Polio adult catch-up series: 977 (848 healthy, 129 condition)
+  HPV 3-dose series: 796 (733 healthy, 63 condition)
+  HPV male 3-dose series: 126 (74 healthy, 52 condition)
