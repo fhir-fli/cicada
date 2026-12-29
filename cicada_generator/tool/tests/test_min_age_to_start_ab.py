@@ -78,6 +78,16 @@ class PlusYears(unittest.TestCase):
         self.assertEqual(compare_dumps.plus_years('2023/11/03', 75), '2098/11/03')
 
 
+class CompletedYears(unittest.TestCase):
+    def test_a_birthday_is_the_new_age(self):
+        self.assertEqual(
+            compare_dumps.completed_years('2006/02/01', '2024/02/01'), 18)
+        self.assertEqual(
+            compare_dumps.completed_years('2006/02/01', '2024/01/31'), 17)
+        self.assertEqual(
+            compare_dumps.completed_years('1965/05/29', '2015/05/28'), 49)
+
+
 class Compare(unittest.TestCase):
     def run_compare(self, before, after):
         with tempfile.TemporaryDirectory() as tmp:
@@ -102,7 +112,11 @@ class Compare(unittest.TestCase):
         self.assertIn('changed: 2 of 3 (1 healthy, 1 condition)', text)
         self.assertIn('3 cases before the fix (2 healthy, 1 condition), 1 '
                       'after (1 healthy, 0 condition)', text)
-        self.assertIn('removed by the fix: 2 (1 healthy, 1 condition)', text)
+        self.assertIn('removed by the fix: 2 (1 healthy, 1 condition); age at '
+                      'assessment in completed years 5 to 5, 2 under 18, 0 '
+                      'under 2', text)
+        self.assertIn('expected answer is for RSV: 1 (B); for another group: 1',
+                      text)
         self.assertIn('a test could see): 1 cases (0 healthy, 1 condition); '
                       'matched CDC before the fix 0, after 0', text)
         self.assertIn('no expected answer for: 1 (1 healthy, 0 condition)', text)

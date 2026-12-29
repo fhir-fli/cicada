@@ -8,8 +8,10 @@ Cases whose forecast for at least one vaccine group changed: 951 of 1350 (679 he
   HepB: 1 cases (1 healthy, 0 condition); 1 had dates before the fix, earliest date 0.1 to 0.1 years after the assessment date (median 0.1); 1 of them have no dates after it
 
 RSV forecast at the birth date plus 75 years: 1045 cases before the fix (737 healthy, 308 condition), 101 after (59 healthy, 42 condition).
-  removed by the fix: 944 (678 healthy, 266 condition); age at assessment 0.00 to 50.00 years, 706 under 18, 250 under 2
-  kept after the fix: age at assessment 50.00 to 90.13 years (the series may start at 50)
+  removed by the fix: 944 (678 healthy, 266 condition); age at assessment in completed years 0 to 49, 705 under 18, 248 under 2
+  of those, cases whose expected answer is for RSV: 4 (2023-0034, 2023-UC-0047, 2023-UC-0048, 2023-UC-0050); for another group: 940
+  kept after the fix: age at assessment in completed years 50 to 90 (the series may start at 50)
+Pneumococcal forecast at the birth date plus 50 years removed by the fix: 502 cases (375 healthy, 127 condition), age in completed years 5 to 49; 7 of them had no RSV forecast removed. Whether these forecasts were wrong is not measured here.
 
 Changed forecasts in the one vaccine group the case's expected answer names (the only ones a test could see): 18 cases (15 healthy, 3 condition); matched CDC before the fix 14, after 0
   healthy 2018-0019 HepB: CDC Not complete|2|2025/12/08|2025/12/08|2026/01/04 ; before Not Complete|2|2025/12/08|2025/12/08|2026/01/04| ; after Not Complete|2||||

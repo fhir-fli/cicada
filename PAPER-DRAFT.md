@@ -302,21 +302,25 @@ healthy, version 4.45; 337 underlying-conditions, version 4.6); nothing else
 differed between the two runs. The forecast for at least one vaccine group
 changed in 951 cases (679 healthy, 272 conditions). In 944 (678 healthy, 266
 conditions) an RSV forecast dated at the birth date plus 75 years, 25 to 75
-years after the assessment date, was removed; those patients were aged 0 to
-50 years, 706 under 18 and 250 under 2. In 502 a pneumococcal forecast dated
-up to 45 years after the assessment date was removed. Each CDC case states an
-expected forecast for one vaccine group. In 933 of the 951 cases every changed
-forecast lay in a group the case does not state, so no test could see it.
+years after the assessment date, was removed; those patients were all under
+50, 705 under 18 and 248 under 2. Each CDC case states an expected forecast
+for one vaccine group, and in 940 of the 944 that group was not RSV, so no
+test could see the error. The fix as first written also removed, in 502
+cases, a pneumococcal forecast dated at the birth date plus 50 years
+(patients aged 5 to 49); whether those forecasts were wrong was not measured,
+and one was the answer CDC expects. In 933 of the 951 changed cases every
+changed forecast lay in a group the case does not state.
 Of the 18 that could be seen, 4 disagreed with CDC before the fix and still
 did after it (three children under 2 for whom CDC expects RSV in the 2023
 season, and an 8-month-old CDC expects "aged out"). The other 14 agreed with
 CDC before the fix and disagreed after it (11 HPV, 1 hepatitis B, 1
-pneumococcal, 1 RSV); all 14 are in the current healthy cases and agree with
-CDC on the current version. Cases agreeing with CDC on the forecast went
-from 1,324 to 1,310 at the fix. [src:
+pneumococcal, 1 RSV), so cases agreeing with CDC on the forecast went from
+1,324 to 1,310 at the fix. All 14 are in the current healthy cases (version
+4.47), and the current version agrees with CDC's current rows for them. [src:
 cicada_generator/tool/run_min_age_to_start_ab.sh; output in
 cicada_generator/results/min_age_to_start_ab.txt, each changed forecast in
-min_age_to_start_ab.tsv]
+min_age_to_start_ab.tsv; the 14 today: tool_check_all.sh, 2026-12-28, commit
+eebd6252, none of them in test/rulings.dart]
 
 **Speed.** Median 5.4 ms per CDC healthy test case, JSON in to JSON out,
 in one process with no network (95th percentile 9.1 ms, slowest 18.9 ms;
@@ -415,7 +419,7 @@ against. [TO DO: say how WHO logic was checked.]
 - The underlying-conditions cases (v4.6) predate the supporting data (4.66)
   (seasons, versions); the healthy cases match the data version. A forecaster
   tuned to pass every case would be tuned to old guidance.
-- The RSV error raised no warning, and 933 of the 951 cases it touched could
+- The RSV error raised no warning, and 940 of the 944 cases it touched could
   not have failed a test: each CDC case checks one vaccine group. Testing a
   forecaster against expected answers leaves the other groups in each answer
   unchecked. The vaccination-error literature concerns

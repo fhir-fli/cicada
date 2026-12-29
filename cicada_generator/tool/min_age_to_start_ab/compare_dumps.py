@@ -56,6 +56,12 @@ def plus_years(text, years):
         return datetime.date(y + years, 3, 1).strftime("%Y/%m/%d")
 
 
+def completed_years(born, on):
+    """Age in whole years, as a calendar counts it."""
+    b, o = day(born), day(on)
+    return o.year - b.year - ((o.month, o.day) < (b.month, b.day))
+
+
 def matches(expect, got):
     """The forecast comparison the two suites made at these commits."""
     if got is None:
@@ -121,10 +127,13 @@ def main():
         pass_before += ok_b
         pass_after += ok_a
         target = plus_years(b["dob"], 75)
-        if any(target in g[2:5] for g in b["group"].values()):
+        if target in b["group"].get("RSV", ())[2:5]:
             plus75_before.append(key)
-        if any(target in g[2:5] for g in a["group"].values()):
+        if target in a["group"].get("RSV", ())[2:5]:
             plus75_after.append(key)
+        # No other group may carry that date, or the RSV label below is wrong.
+        assert not any(target in g[2:5] for n, g in b["group"].items()
+                       if n != "RSV"), key
         assert set(b["group"]) == set(a["group"]), key
         for name in sorted(b["group"]):
             gb, ga = b["group"][name], a["group"][name]
@@ -181,19 +190,36 @@ def main():
         f"cases before the fix ({by_suite(plus75_before)}), "
         f"{len(plus75_after)} after ({by_suite(plus75_after)}).")
     gone = [k for k in plus75_before if k not in plus75_after]
-    ages = [(day(before[k]["assessed"]) - day(before[k]["dob"])).days / 365.25
+    ages = [completed_years(before[k]["dob"], before[k]["assessed"])
             for k in gone]
-    kept_ages = [(day(after[k]["assessed"]) - day(after[k]["dob"])).days
-                 / 365.25 for k in plus75_after]
+    kept_ages = [completed_years(after[k]["dob"], after[k]["assessed"])
+                 for k in plus75_after]
     line = f"  removed by the fix: {len(gone)} ({by_suite(gone)})"
     if ages:
-        line += (f"; age at assessment {min(ages):.2f} to {max(ages):.2f} "
-                 f"years, {sum(1 for x in ages if x < 18)} under 18, "
+        line += (f"; age at assessment in completed years {min(ages)} to "
+                 f"{max(ages)}, {sum(1 for x in ages if x < 18)} under 18, "
                  f"{sum(1 for x in ages if x < 2)} under 2")
     say(line)
+    stated = [k for k in gone if "RSV" in before[k]["expect"]]
+    say(f"  of those, cases whose expected answer is for RSV: {len(stated)} "
+        f"({', '.join(k[2] for k in stated)}); for another group: "
+        f"{len(gone) - len(stated)}")
     if kept_ages:
-        say(f"  kept after the fix: age at assessment {min(kept_ages):.2f} to "
-            f"{max(kept_ages):.2f} years (the series may start at 50)")
+        say(f"  kept after the fix: age at assessment in completed years "
+            f"{min(kept_ages)} to {max(kept_ages)} (the series may start at "
+            f"50)")
+    plus50 = [k for k, v in changed.items() if "Pneumococcal" in v
+              and plus_years(before[k]["dob"], 50)
+              in before[k]["group"]["Pneumococcal"][2:5]]
+    if plus50:
+        p_ages = [completed_years(before[k]["dob"], before[k]["assessed"])
+                  for k in plus50]
+        only = [k for k in plus50 if k not in gone]
+        say(f"Pneumococcal forecast at the birth date plus 50 years removed "
+            f"by the fix: {len(plus50)} cases ({by_suite(plus50)}), age in "
+            f"completed years {min(p_ages)} to {max(p_ages)}; {len(only)} of "
+            f"them had no RSV forecast removed. Whether these forecasts were "
+            f"wrong is not measured here.")
     assert not [k for k in plus75_after if k not in plus75_before]
     say("")
     say(f"Changed forecasts in the one vaccine group the case's expected "
