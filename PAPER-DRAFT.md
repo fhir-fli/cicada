@@ -15,8 +15,8 @@ list, each a [TO DO] until done:
   al., Int J Med Inform 2021, PMID 33588216 (AIRA measurement program).]
 - [TO DO: say plainly the engine was built against CDC's cases, so 1,087/1,088 is
   conformance, not independent validation.]
-- [TO DO: count how many of FITS's 1,150 cases repeat CDC's 1,425; say "0 errors" means
-  no case failed to run, apart from the warnings and incompletes.]
+- [TO DO: say "0 errors" means no case failed to run, apart from the warnings and
+  incompletes. The count of FITS cases that repeat CDC's is done: Results, FITS.]
 - [TO DO: AI-use statement: each ruling checked by the author against the primary ACIP
   source, with the date of the recommendations used.]
 - [TO DO: frame as technical verification (an early stage in evaluation frameworks such
@@ -218,6 +218,20 @@ sent each of its 1,150 test cases to the engine's FHIR endpoint
 number, earliest, recommended, past-due and latest dates, series status) and
 each dose evaluation as correct, error, warning or incomplete. [src: FITS
 Aggregate Analysis, 2026-12-20; NIST-FITS-POST.txt]
+CDC's healthy-case workbook is itself an export from FITS (its sheet is named
+"FITS Exported TestCases"), so we counted how many FITS cases are CDC's. FITS
+sends no case name, so we compared inputs. Each request was reduced to sex,
+days from birth to assessment, and each dose as days before assessment with
+its CVX and MVX codes. A request and a CDC case match when these agree to
+within 3 days on each date: FITS and CDC each write a case's dates afresh from
+their own start date, and the two differ by up to 3 days and never more (the
+pairing is the same with 10 days allowed; cause not measured, probably month
+lengths). Because a 3-day allowance cannot tell CDC's one-day boundary cases
+apart, the count is the longest one-to-one pairing that keeps both FITS's
+sending order and CDC's workbook order. This was run on the last FITS run whose
+requests were kept (2026-11-02, 1,126 requests); the 2026-12-20 requests were
+not kept. [src: cicada_generator/tool/fits_cdc_overlap.py,
+run_fits_cdc_overlap.sh; archive on branch fits-2026-11-02]
 
 **HL7 version 2.** Registries and AIRA's test tool exchange immunization
 messages in HL7 version 2.5.1 under CDC's implementation guide (release 1.5):
@@ -326,6 +340,29 @@ whole-run report export. [src: FITS Aggregate Analysis 2026-12-20;
 NIST-FITS-POST.txt; FITS maintainers' reply 2026-12-21; cicada CLAUDE.md,
 Test Results] [TO DO: update when FITS fixes the two cases and the
 evaluation connector, and re-run.]
+
+Most FITS cases are CDC's own, so FITS is not a test independent of CDC's
+healthy cases. Of the 1,126 requests in the 2026-11-02 run, 1,064 paired one
+to one, in order, with all 1,064 of CDC's version 4.46 healthy cases (756 with
+identical inputs, 308 with a date 1 to 3 days off); with CDC's order reversed
+as a control, 35 paired. Four FITS reports kept from that run name a CDC case
+(2013-0199, 2013-0200, 2013-0208, 2026-0023); in all four FITS's expected
+dose number, dates and evaluations are CDC's workbook row. The other 1,060
+were not checked this way, since no other report was kept. The remaining 62
+requests are not CDC healthy cases: 26 have the inputs of some CDC healthy
+case (11 identical, 6 identical apart from the manufacturer, 9 within 3 days)
+and 36 have inputs no CDC case has. The six reports kept for such cases all
+carry AIRA AART case names, and the 62-case run of 2026-12-20 was of AART
+cases; whether all 62 are AART's was not checked. No request carried a
+condition, so FITS repeats none of CDC's 337 condition cases. Against CDC's
+current version 4.47 the same requests pair with 1,014 of 1,088 healthy cases:
+between the versions CDC added 35 cases, removed 11 and changed 39 by more
+than 3 days. The 1,150 cases of the 2026-12-20 run are consistent with CDC's
+1,088 current healthy cases plus the same 62 (arithmetic only: it assumes FITS
+had loaded version 4.47 and still held 62 others; those requests were not
+kept). [src: cicada_generator/results/fits_cdc_overlap_v4.46.txt and .tsv,
+fits_cdc_overlap_v4.47.txt and .tsv; FITS reports on branch fits-2026-11-02,
+fits-capture/2026-11-02-reports]
 
 **HL7 version 2.** All 1,425 cases gave the same forecast through version 2
 as through FHIR, and each version 2 reply matched the one written from the
