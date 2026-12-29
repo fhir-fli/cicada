@@ -8,17 +8,53 @@ cicada is an immunization forecasting engine that implements CDC's Clinical Deci
 
 | Outcome | Cases |
 | --- | --- |
-| The case is older than the supporting data | 19 |
-| Same kind, not yet reported to CDC | 1 |
-| CDC removed the observation the case tests | 2 |
+| The case expects a schedule that current ACIP recommendations and CDC's data do not have | 8 |
+| The case expects a value CDC's data or CDSi's own rules do not give | 7 |
+| The case expects an RSV season the data no longer carries | 4 |
+| The case's name and its dates describe different patients | 2 |
+| CDC took the observation the case tests out of use | 2 |
 | The case expects an evaluation reason the data cannot produce | 1 |
-| The case contradicts itself | 1 |
-| CDC's data has a defect; the case's answer is the clinically right one | 2 |
+| CDC's data has a defect; the engine follows the data and its answer is clinically wrong | 2 |
 | Total | 26 |
 
-## The case is older than the supporting data (19)
+## The case expects a schedule that current ACIP recommendations and CDC's data do not have (8)
 
-The case expects a series, interval, season or reason that CDC's current supporting data no longer holds. The engine follows the data. Reported to CDC as one finding.
+The outside review found that the patient groups in the HPV and MenB cases are covered by the routine or shared-decision recommendation and have no separate risk schedule, that ACIP lowered the cholera age limit in 2022, and that the pneumococcal interval now runs from the last pneumococcal dose. CDC's current data agrees, and the engine follows the data.
+
+CDC's reply to finding 5, verbatim: "Thank you for providing this analysis. We will compare it against our updated UC test case work that we are in the midst of releasing."
+
+Not yet reported to CDC: 2016-UC-0165.
+
+| Case | CDC's name for the case | Where the engine differs (expected = CDC) | Ruling and where it is written |
+| --- | --- | --- | --- |
+| 2016-UC-0079 | Patient is 11 years of age, female, has a history of sexual abuse/assault, and has received two doses of the HPV risk female 2 dose series | dose 2016-UC-0079_dose2: not found in any evaluated series (expected Valid, seriesType=risk) | CDSI-OE-ADJUDICATED.md §9 (2026-08-24): history of sexual abuse is a routine-age trigger, not a risk series (MMWR 65(49)); the indication ends at 11 and she is 12 at assessment (Table 5-4); CDC-REPORT.md §5 |
+| 2016-UC-0087 | Patient is an adult male, MSM, and has received the second dose of the HPV risk adult male 3 dose series. | dose 2016-UC-0087_dose2: not found in any evaluated series (expected Valid, seriesType=risk) | CDSI-OE-ADJUDICATED.md §9 (2026-08-24): no HPV risk series is indicated by observation 036 any more (MMWR 65(49), 68(32)); CDC-REPORT.md §5 |
+| 2016-UC-0088 | Patient is an adult male, MSM, and has received all three doses of the HPV risk adult male 3-dose series. | dose 2016-UC-0088_dose2: not found in any evaluated series (expected Valid, seriesType=risk); dose 2016-UC-0088_dose3: not found in any evaluated series (expected Valid, seriesType=risk) | CDSI-OE-ADJUDICATED.md §9 (2026-08-24): no HPV risk series is indicated by observation 036 any more (MMWR 65(49), 68(32)); CDC-REPORT.md §5 |
+| 2020-UC-0003 | Patient is an adult seeking protection from MenB and has received dose #2 of the Risk 2 dose MenB-FH-bp at an interval of 4 months. | dose 2020-UC-0003_dose1: not found in any evaluated series (expected Valid, seriesType=risk); dose 2020-UC-0003_dose2: not found in any evaluated series (expected Not Valid, seriesType=risk); [Meningococcal B] doseNum: expected=2 actual=3 | CDSI-OE-ADJUDICATED.md §9 (2026-08-24): MenB at 16–23 is shared clinical decision-making, a Standard series, not risk (MMWR 69(9), 73(49)); CDC-REPORT.md §5 |
+| 2017-UC-0015 | Patient is 35 years of age and is traveling to a country that has active cholera transmission. | [Cholera] earliest: expected=2000/02/17 actual=1984/02/17; [Cholera] recommended: expected=2000/02/17 actual=1984/02/17 | CDSI-OE-ADJUDICATED.md §5 (2026-08-19): ACIP extended CVD 103-HgR to ages 2–17 in February 2022 (MMWR 71(2)); the 18-year row predates it; CDC-REPORT.md §5 |
+| 2016-UC-0165 | Patient is an adult, has cochlear implants, has received PCV13 one year after the PPSV23 vaccine dose. | [Pneumococcal] earliest: expected=2021/08/01 actual=2022/08/01; [Pneumococcal] recommended: expected=2021/08/01 actual=2022/08/01 | CDSI-OE-ADJUDICATED.md §7 (2026-08-19): current ACIP anchors the next pneumococcal dose 5 years after the LAST pneumococcal dose (PCV13 2017-08-01), the PPSV23 anchoring is superseded (MMWR 72(3), 74(1)) |
+| 2016-UC-0173 | Patient is 22 years of age with General malignant neoplasm and has received a dose of PPSV23 and a dose PCV13 at a year later. | [Pneumococcal] earliest: expected=2021/08/21 actual=2022/08/21; [Pneumococcal] recommended: expected=2021/08/21 actual=2022/08/21 | CDSI-OE-ADJUDICATED.md §7 (2026-08-19): pneumococcal 5-year anchor is the last pneumococcal dose (MMWR 72(3), 74(1)); CDC-REPORT.md §5 |
+| 2016-UC-0178 | Patient is 26 years of age with nephrotic syndrome, and has received two doses of the PPSV vaccine and a dose of the PCV13 vaccine | [Pneumococcal] earliest: expected=2016/08/03 actual=2017/08/03; [Pneumococcal] recommended: expected=2016/08/03 actual=2017/08/03 | CDSI-OE-ADJUDICATED.md §7 (2026-08-19): pneumococcal 5-year anchor is the last pneumococcal dose (MMWR 72(3), 74(1)); CDC-REPORT.md §5 |
+
+## The case expects a value CDC's data or CDSi's own rules do not give (7)
+
+The case expects an interval the dose does not carry, a past-due date one day off CDSi's rule (the latest date minus one day), a date before the pregnancy it belongs to, or a dose counted in a risk series when the only condition sent is a contraindication.
+
+CDC's reply to finding 5, verbatim: "Thank you for providing this analysis. We will compare it against our updated UC test case work that we are in the midst of releasing."
+
+| Case | CDC's name for the case | Where the engine differs (expected = CDC) | Ruling and where it is written |
+| --- | --- | --- | --- |
+| 2016-UC-0032 | MMR: Patient is a healthcare worker, born before 1957, has received one dose of the MMR vaccine. | [MMR] pastDue: expected=2021/05/27 actual=2015/05/28 | CDSI-OE-ADJUDICATED.md §9 (2026-08-24): no latest recommended interval exists on that MMR dose in 4.65-508 or 4.64; CDC-REPORT.md §5 |
+| 2016-UC-0110 | Patient is an infant with anatomical or functional asplenia and has receive the third dose of the Meningococcal ACWY vaccine. | [Meningococcal] earliest: expected=2016/02/04 actual=2016/02/14 | CDSI-OE-ADJUDICATED.md §8 (2026-08-24): the asplenic infant's 4th MenACWY dose anchors to 12 months of age, not dose 3 + 6 months (MMWR 69(9)); CDC-REPORT.md §5 |
+| 2016-UC-0130 | Patient is pregnant, and at 27 weeks of gestation, and has not received the Pertussis vaccine (Tdap) | [DTaP] earliest: expected=2016/02/27 actual=2017/02/27; [DTaP] recommended: expected=2016/02/27 actual=2017/02/27; [DTaP] pastDue: expected=2017/05/01 actual=2017/04/30 | CDSI-OE-ADJUDICATED.md §1 and §2 (2026-08-19): no ACIP basis for a Tdap dated before conception, and past-due is FORECASTDT-3's minus-one-day convention; CDC-REPORT.md §5 |
+| 2016-UC-0203 | Patient has had a severe allergic reaction after previous dose of Meningococcal B vaccine. | dose 2016-UC-0203_dose1: not found in any evaluated series (expected Valid, seriesType=risk) | CDSI-OE-ADJUDICATED.md §9 (2026-08-24): 116 is a contraindication code and indicates no MenB series; Contraindicated with no forecast is right; CDC-REPORT.md §5 |
+| 2022-UC-0017 | Patient is an adult with diabetes and has received a PCV15 vaccine. | [Pneumococcal] earliest: expected=2022/03/21 actual=2023/01/24 | CDSI-OE-ADJUDICATED.md §9 (2026-08-24): the dose carries minInt 1 year in the data, not 8 weeks; CDC-REPORT.md §5 |
+| 2025-UC-0010 | Patient is 58 years of age and has had a severe allergic reaction after a previous adminstered dose of recombinant zoster. | dose 2025-UC-0010_dose1: not found in any evaluated series (expected Valid, seriesType=risk) | CDSI-OE-ADJUDICATED.md §9 (2026-08-24): 172 is a contraindication code and indicates no Zoster risk series; CDC-REPORT.md §5 |
+| 2025-UC-0015 | Patient is female, 38 years of age, and is undergoing radiation therapy and has been administered the second dose of the HPV vaccine. | [HPV] pastDue: expected=2025/06/30 actual=2025/06/29 | CDSI-OE-ADJUDICATED.md §2 (2026-08-19): ACIP defines no overdue date; past-due is CDSi FORECASTDT-3's minus-one-day convention, which CDC applies elsewhere; CDC-REPORT.md §5 |
+
+## The case expects an RSV season the data no longer carries (4)
+
+CDC's data holds one RSV season, the current one. These cases were written for the 2023-24 season.
 
 CDC's reply to finding 5, verbatim: "Thank you for providing this analysis. We will compare it against our updated UC test case work that we are in the midst of releasing."
 
@@ -26,37 +62,27 @@ CDC's reply to finding 6, verbatim: "We agree. This has been updated in our inte
 
 | Case | CDC's name for the case | Where the engine differs (expected = CDC) | Ruling and where it is written |
 | --- | --- | --- | --- |
-| 2016-UC-0032 | MMR: Patient is a healthcare worker, born before 1957, has received one dose of the MMR vaccine. | [MMR] pastDue: expected=2021/05/27 actual=2015/05/28 | CDSI-OE-ADJUDICATED.md §9 (2026-08-24): no latest recommended interval exists on that MMR dose in 4.65-508 or 4.64; CDC-REPORT.md §5 |
-| 2016-UC-0057 | Patient is 18 months of age, has Persistent complement, properdin, or factor B deficiency and has received only one dose of the Hib vaccine before 12 months of age. | [Hib] earliest: expected=2015/08/10 actual=2015/02/07; [Hib] recommended: expected=2015/08/10 actual=2015/02/07 | CDSI-OE-ADJUDICATED.md §10 (2026-08-24): the high-risk Hib 2-dose rule applies only at 12–59 months (MMWR 63(RR-01)); a 5-month-old stays on the routine series; CDC-REPORT.md §5 |
-| 2016-UC-0079 | Patient is 11 years of age, female, has a history of sexual abuse/assault, and has received two doses of the HPV risk female 2 dose series | dose 2016-UC-0079_dose2: not found in any evaluated series (expected Valid, seriesType=risk) | CDSI-OE-ADJUDICATED.md §9 (2026-08-24): history of sexual abuse is a routine-age trigger, not a risk series (MMWR 65(49)); the indication ends at 11 and she is 12 at assessment (Table 5-4); CDC-REPORT.md §5 |
-| 2016-UC-0087 | Patient is an adult male, MSM, and has received the second dose of the HPV risk adult male 3 dose series. | dose 2016-UC-0087_dose2: not found in any evaluated series (expected Valid, seriesType=risk) | CDSI-OE-ADJUDICATED.md §9 (2026-08-24): no HPV risk series is indicated by observation 036 any more (MMWR 65(49), 68(32)); CDC-REPORT.md §5 |
-| 2016-UC-0088 | Patient is an adult male, MSM, and has received all three doses of the HPV risk adult male 3-dose series. | dose 2016-UC-0088_dose2: not found in any evaluated series (expected Valid, seriesType=risk); dose 2016-UC-0088_dose3: not found in any evaluated series (expected Valid, seriesType=risk) | CDSI-OE-ADJUDICATED.md §9 (2026-08-24): no HPV risk series is indicated by observation 036 any more (MMWR 65(49), 68(32)); CDC-REPORT.md §5 |
-| 2016-UC-0110 | Patient is an infant with anatomical or functional asplenia and has receive the third dose of the Meningococcal ACWY vaccine. | [Meningococcal] earliest: expected=2016/02/04 actual=2016/02/14 | CDSI-OE-ADJUDICATED.md §8 (2026-08-24): the asplenic infant's 4th MenACWY dose anchors to 12 months of age, not dose 3 + 6 months (MMWR 69(9)); CDC-REPORT.md §5 |
-| 2016-UC-0130 | Patient is pregnant, and at 27 weeks of gestation, and has not received the Pertussis vaccine (Tdap) | [DTaP] earliest: expected=2016/02/27 actual=2017/02/27; [DTaP] recommended: expected=2016/02/27 actual=2017/02/27; [DTaP] pastDue: expected=2017/05/01 actual=2017/04/30 | CDSI-OE-ADJUDICATED.md §1 and §2 (2026-08-19): no ACIP basis for a Tdap dated before conception, and past-due is FORECASTDT-3's minus-one-day convention; CDC-REPORT.md §5 |
-| 2016-UC-0173 | Patient is 22 years of age with General malignant neoplasm and has received a dose of PPSV23 and a dose PCV13 at a year later. | [Pneumococcal] earliest: expected=2021/08/21 actual=2022/08/21; [Pneumococcal] recommended: expected=2021/08/21 actual=2022/08/21 | CDSI-OE-ADJUDICATED.md §7 (2026-08-19): pneumococcal 5-year anchor is the last pneumococcal dose (MMWR 72(3), 74(1)); CDC-REPORT.md §5 |
-| 2016-UC-0178 | Patient is 26 years of age with nephrotic syndrome, and has received two doses of the PPSV vaccine and a dose of the PCV13 vaccine | [Pneumococcal] earliest: expected=2016/08/03 actual=2017/08/03; [Pneumococcal] recommended: expected=2016/08/03 actual=2017/08/03 | CDSI-OE-ADJUDICATED.md §7 (2026-08-19): pneumococcal 5-year anchor is the last pneumococcal dose (MMWR 72(3), 74(1)); CDC-REPORT.md §5 |
-| 2016-UC-0203 | Patient has had a severe allergic reaction after previous dose of Meningococcal B vaccine. | dose 2016-UC-0203_dose1: not found in any evaluated series (expected Valid, seriesType=risk) | CDSI-OE-ADJUDICATED.md §9 (2026-08-24): 116 is a contraindication code and indicates no MenB series; Contraindicated with no forecast is right; CDC-REPORT.md §5 |
-| 2017-UC-0015 | Patient is 35 years of age and is traveling to a country that has active cholera transmission. | [Cholera] earliest: expected=2000/02/17 actual=1984/02/17; [Cholera] recommended: expected=2000/02/17 actual=1984/02/17 | CDSI-OE-ADJUDICATED.md §5 (2026-08-19): ACIP extended CVD 103-HgR to ages 2–17 in February 2022 (MMWR 71(2)); the 18-year row predates it; CDC-REPORT.md §5 |
-| 2020-UC-0003 | Patient is an adult seeking protection from MenB and has received dose #2 of the Risk 2 dose MenB-FH-bp at an interval of 4 months. | dose 2020-UC-0003_dose1: not found in any evaluated series (expected Valid, seriesType=risk); dose 2020-UC-0003_dose2: not found in any evaluated series (expected Not Valid, seriesType=risk); [Meningococcal B] doseNum: expected=2 actual=3 | CDSI-OE-ADJUDICATED.md §9 (2026-08-24): MenB at 16–23 is shared clinical decision-making, a Standard series, not risk (MMWR 69(9), 73(49)); CDC-REPORT.md §5 |
-| 2022-UC-0017 | Patient is an adult with diabetes and has received a PCV15 vaccine. | [Pneumococcal] earliest: expected=2022/03/21 actual=2023/01/24 | CDSI-OE-ADJUDICATED.md §9 (2026-08-24): the dose carries minInt 1 year in the data, not 8 weeks; CDC-REPORT.md §5 |
-| 2025-UC-0010 | Patient is 58 years of age and has had a severe allergic reaction after a previous adminstered dose of recombinant zoster. | dose 2025-UC-0010_dose1: not found in any evaluated series (expected Valid, seriesType=risk) | CDSI-OE-ADJUDICATED.md §9 (2026-08-24): 172 is a contraindication code and indicates no Zoster risk series; CDC-REPORT.md §5 |
-| 2025-UC-0015 | Patient is female, 38 years of age, and is undergoing radiation therapy and has been administered the second dose of the HPV vaccine. | [HPV] pastDue: expected=2025/06/30 actual=2025/06/29 | CDSI-OE-ADJUDICATED.md §2 (2026-08-19): ACIP defines no overdue date; past-due is CDSi FORECASTDT-3's minus-one-day convention, which CDC applies elsewhere; CDC-REPORT.md §5 |
 | 2023-UC-0047 | Patient is a baby that is 8 months of age and has chronic lung disease and hasn't received a dose of the RSV Vaccine | [RSV] status: expected=not complete actual=aged out; [RSV] doseNum: expected=1 actual=; [RSV] earliest: expected=2023/10/01 actual=; [RSV] recommended: expected=2023/10/01 actual= | CDC-REPORT.md §5 (the shipped RSV data carries only the 2025-26 season; the row is a 2023-season row) and §6 (observation 017 is named only by the 50–74 years series) |
 | 2023-UC-0048 | Patient is a newborn baby that was born five days ago with cystic fibrosis and hasn't received any doses of the RSV vaccine | [RSV] status: expected=not complete actual=aged out; [RSV] doseNum: expected=1 actual=; [RSV] earliest: expected=2023/11/03 actual=; [RSV] recommended: expected=2023/11/03 actual= | CDC-REPORT.md §5: the shipped RSV data carries only the 2025-26 season; two years on, the infant passes the 20-month maximum age before the season opens |
 | 2023-UC-0050 | Patient is a baby that is 18 months of age that is American Indian or Alaskan native and has received a dose of the RSV vaccine. | [RSV] status: expected=not complete actual=aged out; [RSV] doseNum: expected=2 actual=; [RSV] earliest: expected=2023/12/12 actual=; [RSV] recommended: expected=2023/12/12 actual= | CDC-REPORT.md §5: the shipped RSV data carries only the 2025-26 season; two years on, the child passes the 20-month maximum age before the season opens |
 | 2023-UC-0051 | Patient is an adult that is pregnant and is at, at least 32 weeks gestation, and has not been administered a dose of the RSV vaccine. | [RSV] status: expected=not complete actual=aged out; [RSV] doseNum: expected=1 actual=; [RSV] earliest: expected=2023/10/11 actual=; [RSV] recommended: expected=2023/10/11 actual=; [RSV] pastDue: expected=2023/11/14 actual= | CDC-REPORT.md §5: the shipped RSV pregnancy series opens on the current season's start (2026-09-01 in data 4.66); the row expects the 2023 season. Since 2026-12-24 the maternal window (2023-10-11 through 2023-11-14) has no day in that season, so the series is not recommended, "window closed" (OpenEvidence 2026-12-24, oe_answers/engine-pregnancy-dating-recall-2026-12-24.md 1b and "RSV also needs its seasonal limit"), and the group aggregates to aged out with no dates; before, it forecast a dose on 2026-09-01, three years after the pregnancy |
 
-## Same kind, not yet reported to CDC (1)
+## The case's name and its dates describe different patients (2)
 
-Ruled the same way as two cases in the group before it, but left out of the report sent to CDC.
+For 2016-UC-0057 the name says 18 months and the dates give 5 months; CDC's expected date is her first birthday, when the high-risk rule begins, and the engine keeps a 5-month-old on the routine schedule. For 2016-UC-0060 the name says 36 months and the dates give 2.5 months; no rule is written down for why the engine's date is the right one for the patient in the dates, and that is still to be done.
+
+CDC's reply to finding 5, verbatim: "Thank you for providing this analysis. We will compare it against our updated UC test case work that we are in the midst of releasing."
+
+Not yet reported to CDC: 2016-UC-0060.
 
 | Case | CDC's name for the case | Where the engine differs (expected = CDC) | Ruling and where it is written |
 | --- | --- | --- | --- |
-| 2016-UC-0165 | Patient is an adult, has cochlear implants, has received PCV13 one year after the PPSV23 vaccine dose. | [Pneumococcal] earliest: expected=2021/08/01 actual=2022/08/01; [Pneumococcal] recommended: expected=2021/08/01 actual=2022/08/01 | CDSI-OE-ADJUDICATED.md §7 (2026-08-19): current ACIP anchors the next pneumococcal dose 5 years after the LAST pneumococcal dose (PCV13 2017-08-01), the PPSV23 anchoring is superseded (MMWR 72(3), 74(1)) |
+| 2016-UC-0057 | Patient is 18 months of age, has Persistent complement, properdin, or factor B deficiency and has received only one dose of the Hib vaccine before 12 months of age. | [Hib] earliest: expected=2015/08/10 actual=2015/02/07; [Hib] recommended: expected=2015/08/10 actual=2015/02/07 | CDSI-OE-ADJUDICATED.md §10 (2026-08-24): the high-risk Hib 2-dose rule applies only at 12–59 months (MMWR 63(RR-01)); a 5-month-old stays on the routine series; CDC-REPORT.md §5 |
+| 2016-UC-0060 | Patient is 36 months of age, and has anatomical or functional asplenia and has received two dose of the Standard Hib vaccine before 12 months of age. | [Hib] earliest: expected=2013/09/02 actual=2013/08/05; [Hib] recommended: expected=2013/09/02 actual=2013/08/05 | CDSI-DISPUTED-CASES.md 2016-UC-0060: the row contradicts itself (named "36 months of age", assessed 2013-07-08 at 2.5 months, both doses "before 12 months"); the engine follows the data. Classified do-not-conform 2026-08 |
 
-## CDC removed the observation the case tests (2)
+## CDC took the observation the case tests out of use (2)
 
-We first reported the missing observation as a data defect. CDC replied that it was removed on purpose and the cases will change. Our report was wrong; the engine, following the data, was not.
+The observation is still defined in the data but no series uses it. We reported that to CDC as a defect, after the outside review found that the 2022 recommendation still stood. CDC replied that the removal was on purpose. So the data is as CDC means it, the cases are out of date, and our report was wrong.
 
 CDC's reply to finding 1, verbatim: "Coded Observations 235 and 240 were intentionally removed from the supporting data due to a change in the recommendation language. They no longer apply. These test cases will be updated or removed. Therefore, the supporting data is correct in this case."
 
@@ -75,17 +101,9 @@ CDC's reply to finding 4, verbatim: "Thank you for catching this, we will ensure
 | --- | --- | --- | --- |
 | 2018-0022 | Hep B: Patient is 18 years - 5 days with first dose of Hep B (Hepislav) vaccine | dose 2018-0022_dose1: evalReason expected=Inadvertent Vaccine actual=Age: Too Young,Not a preferable or allowable vaccine | CDSI-OE-ADJUDICATED.md §12 (2026-08-25): "Age: Too Young" is the right reason (Heplisav-B is the correct product, 5 days short of 18) and HepB's data carries inadvertentVaccine empty on all 62 doses; CDC-REPORT.md §4 |
 
-## The case contradicts itself (1)
+## CDC's data has a defect; the engine follows the data and its answer is clinically wrong (2)
 
-Decided inside the project. Not put to an outside review and not reported to CDC.
-
-| Case | CDC's name for the case | Where the engine differs (expected = CDC) | Ruling and where it is written |
-| --- | --- | --- | --- |
-| 2016-UC-0060 | Patient is 36 months of age, and has anatomical or functional asplenia and has received two dose of the Standard Hib vaccine before 12 months of age. | [Hib] earliest: expected=2013/09/02 actual=2013/08/05; [Hib] recommended: expected=2013/09/02 actual=2013/08/05 | CDSI-DISPUTED-CASES.md 2016-UC-0060: the row contradicts itself (named "36 months of age", assessed 2013-07-08 at 2.5 months, both doses "before 12 months"); the engine follows the data. Classified do-not-conform 2026-08 |
-
-## CDC's data has a defect; the case's answer is the clinically right one (2)
-
-The engine follows the published data and so gives an answer that is clinically wrong for this patient. It is left that way on purpose, so that it stays an implementation of what CDC publishes; both defects are reported to CDC.
+The outside review found the engine's date wrong in both. For 2016-UC-0198 CDC's expected answer is the right one. For 2016-UC-0153 it put the right date earlier than CDC's as well. The engine is left following the published data on purpose, so that it stays an implementation of what CDC publishes; both defects are reported to CDC.
 
 CDC's reply to finding 3, verbatim: "Thank you for reporting this, we will further investigate this issue. The interplay between age-based and risk-based in pneumo at the 2-year mark has a lot of edge cases. We need to make sure that we do not break anything else by lowering this value."
 

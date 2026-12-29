@@ -20,6 +20,12 @@ class Summary(unittest.TestCase):
         self.assertEqual(
             rulings['2025-UC-0015'][1],
             ['[HPV] pastDue: expected=2025/06/30 actual=2025/06/29'])
+        # A citation in mixed quote styles, whole.
+        self.assertEqual(
+            rulings['2016-UC-0110'][0],
+            "CDSI-OE-ADJUDICATED.md §8 (2026-08-24): the asplenic infant's "
+            '4th MenACWY dose anchors to 12 months of age, not dose 3 + 6 '
+            'months (MMWR 69(9)); CDC-REPORT.md §5')
         # A comment inside a list is not a mismatch line.
         self.assertEqual(len(rulings['2018-0022'][1]), 1)
 

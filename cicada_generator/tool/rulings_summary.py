@@ -27,35 +27,56 @@ OUT = ROOT / 'RULINGS-SUMMARY.md'
 
 # In the order printed. Each: heading, what it means.
 GROUPS = collections.OrderedDict([
-    ('older', (
-        'The case is older than the supporting data',
-        'The case expects a series, interval, season or reason that CDC\'s '
-        'current supporting data no longer holds. The engine follows the '
-        'data. Reported to CDC as one finding.')),
-    ('older_unreported', (
-        'Same kind, not yet reported to CDC',
-        'Ruled the same way as two cases in the group before it, but left out '
-        'of the report sent to CDC.')),
+    ('guidance', (
+        'The case expects a schedule that current ACIP recommendations and '
+        'CDC\'s data do not have',
+        'The outside review found that the patient groups in the HPV and '
+        'MenB cases are covered by the routine or shared-decision '
+        'recommendation and have no separate risk schedule, that ACIP '
+        'lowered the cholera age limit in 2022, and that the pneumococcal '
+        'interval now runs from the last pneumococcal dose. CDC\'s current '
+        'data agrees, and the engine follows the data.')),
+    ('not_in_data', (
+        'The case expects a value CDC\'s data or CDSi\'s own rules do not '
+        'give',
+        'The case expects '
+        'an interval the dose does not carry, a past-due date one day off '
+        'CDSi\'s rule (the latest date minus one day), a date before the '
+        'pregnancy it belongs to, or a dose counted in a risk series when '
+        'the only condition sent is a contraindication.')),
+    ('season', (
+        'The case expects an RSV season the data no longer carries',
+        'CDC\'s data holds one RSV season, the current one. These cases '
+        'were written for the 2023-24 season.')),
+    ('name_dates', (
+        'The case\'s name and its dates describe different patients',
+        'For 2016-UC-0057 the name says 18 months and the dates give 5 '
+        'months; CDC\'s expected date is her first birthday, when the '
+        'high-risk rule begins, and the engine keeps a 5-month-old on the '
+        'routine schedule. For '
+        '2016-UC-0060 the name says 36 months and the dates give 2.5 months; '
+        'no rule is written down for why the engine\'s date is the right '
+        'one for the patient in the dates, and that is still to be done.')),
     ('removed', (
-        'CDC removed the observation the case tests',
-        'We first reported the missing observation as a data defect. CDC '
-        'replied that it was removed on purpose and the cases will change. '
-        'Our report was wrong; the engine, following the data, was not.')),
+        'CDC took the observation the case tests out of use',
+        'The observation is still defined in the data but no series uses '
+        'it. We reported that to CDC as a defect, after the outside review '
+        'found that the 2022 recommendation still stood. CDC replied that '
+        'the removal was on purpose. So the data is as CDC means it, the '
+        'cases are out of date, and our report was wrong.')),
     ('reason', (
         'The case expects an evaluation reason the data cannot produce',
         'Status, dose number and all three dates agree with CDC. Only the '
         'reason given for a dose that does not count differs.')),
-    ('self', (
-        'The case contradicts itself',
-        'Decided inside the project. Not put to an outside review and not '
-        'reported to CDC.')),
     ('data_defect', (
-        'CDC\'s data has a defect; the case\'s answer is the clinically right '
-        'one',
-        'The engine follows the published data and so gives an answer that '
-        'is clinically wrong for this patient. It is left that way on '
-        'purpose, so that it stays an implementation of what CDC publishes; '
-        'both defects are reported to CDC.')),
+        'CDC\'s data has a defect; the engine follows the data and its '
+        'answer is clinically wrong',
+        'The outside review found the engine\'s date wrong in both. For '
+        '2016-UC-0198 CDC\'s expected answer is the right one. For '
+        '2016-UC-0153 it put the right date earlier than CDC\'s as well. '
+        'The engine is left following the published data on purpose, so '
+        'that it stays an implementation of what CDC publishes; both '
+        'defects are reported to CDC.')),
 ])
 
 
@@ -170,6 +191,11 @@ def build():
         for n in findings:
             say('')
             say(f'CDC\'s reply to finding {n}, verbatim: "{replies[n]}"')
+        unreported = [c for c, (o, nums) in outcomes.items()
+                      if o == key and not nums]
+        if unreported:
+            say('')
+            say(f'Not yet reported to CDC: {", ".join(unreported)}.')
         say('')
         say('| Case | CDC\'s name for the case | Where the engine differs '
             '(expected = CDC) | Ruling and where it is written |')
