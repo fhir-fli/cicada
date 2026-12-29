@@ -18,16 +18,20 @@ How closely a FITS request matches a CDC case:
   exact       sex, age, and every dose's day, CVX and MVX agree
   no-mvx      as exact, manufacturer ignored
   near        as no-mvx, every day count within NEAR_DAYS days. FITS and CDC
-              each rebuild a case's dates from "2 months after birth" style
-              rules on their own start date, so month lengths move a date by
-              up to 3 days.
+              each write a case's dates afresh from their own start date and
+              the results differ by 0 to 3 days, never more: with NEAR_DAYS
+              at 10 the pairing is the same (checked 2026-12-28). CDC's
+              own v4.46 and v4.47 differ from each other the same way. The
+              cause (probably month lengths, 31 - 28 = 3) is not measured.
   none        no CDC case has these doses at these ages
 A near match alone cannot tell CDC's boundary cases apart ("interval 28-4
 days" and "28-5 days" differ by one day). FITS sends CDC's healthy cases in
-the order of CDC's workbook, so the count that matters is the alignment: the
-longest run of FITS requests that can each be paired with a different CDC
-healthy case, both lists in order. Requests left over that still match a CDC
-case are FITS's own cases (sent after CDC's block) with the same inputs.
+the order of CDC's workbook (whose sheet is named "FITS Exported TestCases":
+CDC's cases are an export from FITS). So the count that matters is the
+alignment: the longest run of FITS requests that can each be paired with a
+different CDC healthy case, both lists in order. Requests left over (one sent
+before CDC's block, the rest after it) are not CDC healthy cases; some still
+have the inputs of one.
 A CDC condition case is never a repeat: FITS sends no condition records.
 
 usage: fits_cdc_overlap.py run.tar.xz test_cases.ndjson condition_test_cases.ndjson out.tsv summary.txt
@@ -135,17 +139,28 @@ def key_codes(c):
 
 
 def closeness(a, b):
-    """exact, no-mvx, near or None for two cases with the same key_codes."""
-    da = sorted(a['doses'], key=lambda x: (-x[0], x[1]))
-    db = sorted(b['doses'], key=lambda x: (-x[0], x[1]))
-    if any(x[1] != y[1] for x, y in zip(da, db)):
+    """exact, no-mvx, near or None for two cases with the same key_codes.
+
+    Doses are compared vaccine by vaccine (each CVX's doses in date order), so
+    two different vaccines given a day apart still match when a shift swaps
+    their order.
+    """
+    def by_code(c):
+        doses = collections.defaultdict(list)
+        for days, code, maker in sorted(c['doses']):
+            doses[code].append((days, maker))
+        return doses
+
+    da, db = by_code(a), by_code(b)
+    if {k: len(v) for k, v in da.items()} != {k: len(v) for k, v in db.items()}:
         return None
-    gaps = [abs(a['age'] - b['age'])] + [abs(x[0] - y[0]) for x, y in zip(da, db)]
+    pairs = [(x, y) for code in da for x, y in zip(da[code], db[code])]
+    gaps = [abs(a['age'] - b['age'])] + [abs(x[0] - y[0]) for x, y in pairs]
     if max(gaps) > NEAR_DAYS:
         return None
     if max(gaps) > 0:
         return 'near'
-    return 'exact' if all(x[2] == y[2] for x, y in zip(da, db)) else 'no-mvx'
+    return 'exact' if all(x[1] == y[1] for x, y in pairs) else 'no-mvx'
 
 
 def align(candidates, order):
