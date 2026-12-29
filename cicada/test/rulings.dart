@@ -49,10 +49,17 @@ const rulings = <String, Ruling>{
   ),
   '2016-UC-0060': Ruling(
     citation:
-        'CDSI-DISPUTED-CASES.md 2016-UC-0060: the row contradicts itself '
-        '(named "36 months of age", assessed 2013-07-08 at 2.5 months, both '
-        'doses "before 12 months"); the engine follows the data. Classified '
-        'do-not-conform 2026-08',
+        'CDSI-DISPUTED-CASES.md 2016-UC-0060: the row is named "36 months of '
+        'age ... asplenia" but its dates give a 2.5-month-old and its '
+        'observation is 004, stem cell transplant, with no transplant date. '
+        '004 indicates "Hib risk 3-dose series" from 6 weeks of age; its '
+        'dose 1 counts from the transplant date (171), and with none Table '
+        '6-17 assumes 01/01/1900, so both doses count; dose 3 is dose 2 + 4 '
+        "weeks (minimum and earliest recommended interval). CDC's date is "
+        'dose 2 + 8 weeks, the interval of "Hib risk child 2-dose series", '
+        'which asplenia indicates from 12 months: the patient in the name. '
+        'No series gives it for the patient in the dates (the standard '
+        "series' earliest is also dose 2 + 4 weeks). Worked out 2026-12-28",
     mismatches: [
       '[Hib] earliest: expected=2013/09/02 actual=2013/08/05',
       '[Hib] recommended: expected=2013/09/02 actual=2013/08/05',
@@ -151,8 +158,11 @@ const rulings = <String, Ruling>{
         "CDSI-OE-ADJUDICATED.md §6 (2026-08-19) ruled CDC's row clinically "
         'right, but the rule that made it pass appeared in no CDSi '
         'specification and was removed (8a8475e9, see cicada-spec-audit); the '
-        '"Meningococcal ACWY risk 2-23 month" series carries no maximum age '
-        "to start, CDC-REPORT.md §2. Fails deliberately until CDC's data does",
+        '"Meningococcal ACWY risk 2-23 month" series stays open to an adult, '
+        'CDC-REPORT.md §2. CDC replied that it is a known issue and that a '
+        'maximum age to start would not fix it, since SELECTSCORE-2 applies '
+        "that field to Standard series only. Fails deliberately until CDC's "
+        'data or specification changes',
     mismatches: [
       '[Meningococcal] earliest: expected=1979/07/13 actual=1977/07/13',
       '[Meningococcal] recommended: expected=1979/07/13 actual=1978/02/13',

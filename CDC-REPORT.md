@@ -1,11 +1,12 @@
-# Fourteen defects to report to CDC — CDSi 4.66-508
+# Fifteen defects to report to CDC — CDSi 4.66-508
 
 Found on 4.65-508. All nine were checked again on 2026-11-28 against 4.66-508
 (published 2026-10-09), in its Excel and its XML, and all nine are still there.
 Its release notes mention none of them.
 
 Found while running cicada against the published test cases. Findings 1-3 and
-7-14 are defects in the **supporting data**, 4 is a defective **test
+7-14 are defects in the **supporting data**, 15 is a gap in the **logic
+specification**, 4 is a defective **test
 expectation**, 6 is an indication asked for by a test and carried by no series
 that could apply to that patient, and 5 is the underlying-conditions workbook as
 a whole being older than the data it is tested against. Each was
@@ -478,6 +479,37 @@ handled.
 
 Cicada maps 208 to 287 only, 213 and 500 to 122, and other known types to an
 allergist-review note.
+
+---
+
+## 15. Minimum age to start is in the data and in no rule
+
+Added 2026-12-28.
+
+The supporting data sets **Minimum Age To Start** on 70 of 150 series (61
+risk, 8 standard, 1 evaluation only). Logic specification v4.6 defines the
+term in its glossary ("the earliest age an antigen series may be started")
+and no business rule or decision table uses it. Maximum Age To Start is used
+once, in SELECTSCORE-2, for Standard series only.
+
+An engine built rule by rule therefore never reads the field. Ours did not:
+"RSV 75 years+ 1-dose series" (Standard, minimum age to start 50 years) was
+open to infants and forecast RSV vaccine at the birth date plus 75 years. Run
+over the 1,350 test cases held on 2026-08-18, 944 lost such a forecast when
+the field was applied, and in 940 of them the case's expected forecast is for
+another vaccine group, so no test case could show it.
+
+**Fix:** a business rule saying where the field applies (which series types,
+and whether a patient who already has a valid dose in the series is exempt).
+
+Cicada treats a series the patient is too young to start, and has no dose
+in, as Not Recommended with no dates, for every series type.
+
+Two more test cases belong under finding 5 and were left out of it:
+`2016-UC-0165` (pneumococcal, the same interval question as `2016-UC-0173`
+and `-0178`) and `2016-UC-0060` (Hib: named "36 months of age ... asplenia",
+dated as a 2.5-month-old with observation 004, and expecting dose 2 plus 8
+weeks where every series open to that child gives dose 2 plus 4 weeks).
 
 ---
 

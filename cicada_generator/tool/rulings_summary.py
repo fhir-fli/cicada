@@ -54,9 +54,12 @@ GROUPS = collections.OrderedDict([
         'months; CDC\'s expected date is her first birthday, when the '
         'high-risk rule begins, and the engine keeps a 5-month-old on the '
         'routine schedule. For '
-        '2016-UC-0060 the name says 36 months and the dates give 2.5 months; '
-        'no rule is written down for why the engine\'s date is the right '
-        'one for the patient in the dates, and that is still to be done.')),
+        '2016-UC-0060 the name says 36 months with asplenia; the dates give '
+        '2.5 months and the condition sent is a stem cell transplant. '
+        'CDC\'s expected date is dose 2 plus 8 weeks, the interval of the '
+        'high-risk series that asplenia opens at 12 months. For the patient '
+        'in the dates the data gives dose 2 plus 4 weeks, by the transplant '
+        'series and by the routine series alike.')),
     ('removed', (
         'CDC took the observation the case tests out of use',
         'The observation is still defined in the data but no series uses '
