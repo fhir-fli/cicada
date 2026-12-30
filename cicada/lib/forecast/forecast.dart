@@ -178,41 +178,44 @@ Map<String, List<String>> get _multiAntigenGroups {
 ///   Rule 3: Not complete, not Evaluation Only, not Risk, and no Risk
 ///           prioritized series in an equivalent series group → best.
 ///   Default: No best patient series for the series group.
-List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
-  // Collect ONE prioritized series per series group.
-  // prioritizedSeries is populated by VaxGroup.forecast() (steps 8.1–8.7).
-  // If a group has no prioritized series, it means scoring could not
-  // identify a representative — skip it (Table 8-14 only applies to groups
-  // with a prioritized series). Exception: contraindicated antigens where
-  // If no prioritized series exists (e.g., the antigen is contraindicated
-  // and forecast() was never called), fall back to the first series to
-  // preserve the contraindicated status at the VG level.
-  final prioritizedByGroup = <String, VaxSeries>{};
-  for (final entry in antigen.groups.entries) {
-    final group = entry.value;
-    final pri = group.prioritizedSeries.isNotEmpty
-        ? group.prioritizedSeries.first
-        : (antigen.contraindication && group.series.isNotEmpty
-              ? group.series.first
-              : null);
-    if (pri != null) {
-      prioritizedByGroup[entry.key] = pri;
-    }
-  }
+/// The series groups Table 8-14 treats as "an equivalent series group" of a
+/// prioritized patient series: the groups that series' own Equivalent Series
+/// Groups value names.
+///
+/// Logic Specification v4.6, Table A-1 (page 110): an Equivalent Series Group
+/// is "a series group which provides protection equivalent to an antigen
+/// series". The supporting data stores the value per series, under a column
+/// headed "Series Groups", and CDC's change history states the direction:
+/// Polio 4.65, on the standard series' value 2, "Completion of a risk series
+/// negates the need for completion of this series." The relation is one way
+/// and per series: "Polio risk adult series" names no group, so a complete
+/// standard series does not replace it, and HPV 4.45 took the value off the
+/// risk 3-dose series because "These are not equivalent series groups."
+///
+/// Until 2026-12-30 two series groups counted as equivalent when their series
+/// carried the same value. No CDC text says that, and it made a standard and
+/// a risk series group equivalent in none of the 11 antigens that carry the
+/// field (cicada/tool/equivalent_groups_census.dart: 15 of 17 group pairs
+/// read the other way), so rule 3 of Table 8-14 never dropped a standard
+/// series for a risk one and 202 of CDC's 337 condition cases held two
+/// forecasts for one vaccine group. Under this reading 91 do
+/// (cicada/tool/multi_forecast_census.dart).
+Set<String> _equivalentSeriesGroups(VaxSeries prioritized, VaxAntigen antigen) {
+  final named = prioritized.series.equivalentSeriesGroups;
+  if (named == null || named == EquivalentSeriesGroups.none) return const {};
+  final key = named.toString();
+  return antigen.groups.containsKey(key) ? {key} : const {};
+}
 
-  // Build mapping: groupKey → equivalentSeriesGroups value.
-  // All series in a group should share the same value; use the first
-  // non-null, non-none value.
-  final groupToEquiv = <String, EquivalentSeriesGroups>{};
-  for (final entry in antigen.groups.entries) {
-    for (final s in entry.value.series) {
-      final esg = s.series.equivalentSeriesGroups;
-      if (esg != null && esg != EquivalentSeriesGroups.none) {
-        groupToEquiv[entry.key] = esg;
-        break;
-      }
-    }
-  }
+List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
+  // One prioritized patient series per series group, from sections 8.1 to
+  // 8.7 (VaxGroup.selectPrioritizedSeries, run for contraindicated antigens
+  // too). Table 8-14 applies only to a group that has one.
+  final prioritizedByGroup = <String, VaxSeries>{
+    for (final entry in antigen.groups.entries)
+      if (entry.value.prioritizedSeries.isNotEmpty)
+        entry.key: entry.value.prioritizedSeries.first,
+  };
 
   // Apply Table 8-14 to each prioritized series.
   final bestSeries = <VaxSeries>[];
@@ -221,7 +224,8 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
       '8.14 best patient series',
       '${antigen.targetDisease} group $groupKey',
       'prioritized="${pri.series.seriesName}" type=${pri.series.seriesType} '
-          'status=${pri.seriesStatus} equiv=${groupToEquiv[groupKey]}',
+          'status=${pri.seriesStatus} '
+          'equivalent=${_equivalentSeriesGroups(pri, antigen)}',
     );
   });
 
@@ -238,15 +242,7 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
 
     // Find equivalent group keys: other groups with the same
     // equivalentSeriesGroups value as this group.
-    final myEquiv = groupToEquiv[groupKey];
-    final equivalentGroupKeys = <String>{};
-    if (myEquiv != null) {
-      for (final e in groupToEquiv.entries) {
-        if (e.key != groupKey && e.value == myEquiv) {
-          equivalentGroupKeys.add(e.key);
-        }
-      }
-    }
+    final equivalentGroupKeys = _equivalentSeriesGroups(pri, antigen);
 
     // Is there a prioritized patient series that is a complete patient
     // series in an equivalent series group?

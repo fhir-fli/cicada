@@ -574,13 +574,27 @@ class VaxGroup {
     } else if (completeScorableSeries.length >= 2) {
       scoredSeries.addAll(scoreCompleteSeries(completeScorableSeries));
     } else {
+      // SELECTB-16: in-process is a satisfied target dose and a patient
+      // series status of 'Not Complete'.
+      //
+      // KNOWN DEVIATION: a 'Contraindicated' series with a satisfied target
+      // dose is classed as in-process too. SELECTB-24 keeps such a series a
+      // candidate when its whole group is contraindicated, but SELECTB-6,
+      // SELECTB-16 and section 8.6 (zero valid doses) then give it no class,
+      // so sections 8.3 to 8.7 as written select no prioritized series and
+      // the vaccine group gets no forecast, where CDC's own test cases expect
+      // 'Contraindicated' (2016-UC-0179, 2016-UC-0180, 2016-UC-0203). It is
+      // scored as the series it would be without the contraindication. Until
+      // 2026-12-30 the first series listed in the group stood in instead.
+      // CDC-REPORT.md finding 17.
       final inProcessSeries = scorableSeries
           .where(
             (element) =>
                 element.evaluatedTargetDose.values.contains(
                   TargetDoseStatus.satisfied,
                 ) &&
-                element.seriesStatus == SeriesStatus.notComplete,
+                (element.seriesStatus == SeriesStatus.notComplete ||
+                    element.seriesStatus == SeriesStatus.contraindicated),
           )
           .toList();
       if (inProcessSeries.length == 1) {
