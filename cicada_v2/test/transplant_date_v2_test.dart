@@ -233,6 +233,27 @@ void main() {
       );
     });
 
+    test('thirteenth review: a value that is only a tilde is a value; a '
+        'list with an empty member is a list; a timestamp keeps its '
+        'nesting and its ranges', () {
+      for (final (type, value) in [
+        ('TS', r'\R\'),
+        ('ID', r'\R\'),
+        ('ID', '2025-03-01~'),
+        ('TS', '2024.5'),
+        ('TS', '20240110.5'),
+        ('TS', '2024011025'),
+        ('TS', '202401101260'),
+        ('TS', '20240110+9999'),
+      ]) {
+        expect(
+          sent('OBX|2|$type|$date|2|$value||||||F|||20230110'),
+          isNull,
+          reason: '$type $value',
+        );
+      }
+    });
+
     test('blank displays repeat nothing', () {
       expect(
         sent('OBX|2|CE|$date|2|Y^ ^HL70136^N^ ^HL70136||||||F|||20240110'),

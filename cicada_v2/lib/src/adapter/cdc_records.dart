@@ -6,7 +6,8 @@
 /// is the answer. The forecaster reads chart records by their own code (a
 /// Condition coded with the contraindication), so the CDC questions that carry
 /// a patient's conditions are rewritten here, and every other OBX stays the
-/// Observation HL7's maps made (a LOINC question with a coded answer, such as
+/// Observation HL7's maps made, but for a transplant date's value the maps
+/// dropped (a LOINC question with a coded answer, such as
 /// 72166-2 tobacco smoking status, is already what the forecaster reads).
 ///
 /// The questions are CDC-defined table NIP003 (HL7 Version 2.5.1
@@ -170,7 +171,8 @@ CdcRecords cdcRecords(V2Message message, Map<String, Object?> bundle) {
     // value is read before its OBX-14, what was sent is kept, whatever
     // OBX-11 says, since the Observation passes through either way: one TS
     // that is a calendar date as that date, anything else as the string it
-    // is (a "N", or two dates, must not leave the record dated by OBX-14).
+    // is, when any repetition has text (a "N", or two dates, must not leave
+    // the record dated by OBX-14).
     final converted = _resource(entry);
     if (_isTransplantDate(converted['code']) &&
         !converted.keys.any((k) => k.startsWith('value'))) {
@@ -179,7 +181,7 @@ CdcRecords cdcRecords(V2Message message, Map<String, Object?> bundle) {
       final stamp = repeats.length == 1 && _text(s, 2) == 'TS'
           ? _stamp(sent.trim())
           : null;
-      if (sent.replaceAll('~', '').isNotEmpty) {
+      if (repeats.any((r) => (r.text ?? '').isNotEmpty)) {
         converted[stamp == null ? 'valueString' : 'valueDateTime'] =
             stamp ?? sent;
       }
@@ -342,20 +344,25 @@ String? _firstCode(Object? concept) {
 }
 
 /// A version 2 timestamp as a FHIR date, to the precision sent (year, year
-/// and month, or day), read by the interpreter's own conversion
-/// ([toFhirPrimitive], which takes the whole text or nothing); null when it
-/// is not a timestamp or its date is not a calendar date.
+/// and month, or day); null when the whole text is not a timestamp or its
+/// date or time cannot be. The form is the one primitives.dart cites (HL7
+/// v2.5.1 Chapter 2A: YYYY[MM[DD[HH[MM[SS[.S[S[S[S]]]]]]]]][+/-ZZZZ]),
+/// nested as written there: [toFhirPrimitive] converts the date and
+/// checks neither the nesting of a fraction nor any range.
 String? _stamp(String v2) {
+  final m = RegExp(
+    r'^(\d{4})(?:(\d{2})(?:(\d{2})(?:(\d{2})(?:(\d{2})'
+    r'(?:(\d{2})(?:\.\d{1,4})?)?)?)?)?)?(?:[+-](\d{2})(\d{2}))?$',
+  ).firstMatch(v2);
+  if (m == null) return null;
+  int? n(int group) => m[group] == null ? null : int.parse(m[group]!);
+  final (year, month, day) = (n(1)!, n(2), n(3));
+  if (year < 1 || (month != null && (month < 1 || month > 12))) return null;
+  if (day != null && DateTime(year, month!, day).day != day) return null;
+  if ((n(4) ?? 0) > 23 || (n(5) ?? 0) > 59 || (n(6) ?? 0) > 59) return null;
+  if ((n(7) ?? 0) > 14 || (n(8) ?? 0) > 59) return null;
   final date = toFhirPrimitive(v2, 'date').value;
-  if (date is! String) return null;
-  final parts = date.split('-').map(int.parse).toList();
-  final month = parts.length > 1 ? parts[1] : null;
-  final day = parts.length > 2 ? parts[2] : null;
-  if (parts[0] < 1 || (month != null && (month < 1 || month > 12))) {
-    return null;
-  }
-  if (day != null && DateTime(parts[0], month!, day).day != day) return null;
-  return date;
+  return date is String ? date : null;
 }
 
 /// Whether [concept] is CDSi observation 171, "Date of hematopoietic stem

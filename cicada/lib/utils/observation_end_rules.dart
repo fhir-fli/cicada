@@ -432,8 +432,8 @@ TransplantWhen transplantWhen(
 
 /// The period an age or an age range covers: from the first day of the age,
 /// or of the lower age, to the last day of the age, or of the upper age
-/// ([lastDayOfAge]). Null when it gives neither day: no age that can be read,
-/// apart from the "younger than" case in the body.
+/// ([lastDayOfAge]). Null when no lower age can be read and no day comes of
+/// the upper one.
 ///
 /// A comparator moves the bound: "older than" an age has no upper age, and
 /// "younger than" an age no lower one (R4B Quantity.comparator, a modifier,
@@ -454,10 +454,11 @@ Period? periodOfAges(VaxDate dob, {Quantity? low, Quantity? high}) {
       ? dateFromQuantity(dob, to)?.change('-1 day')
       : lastDayOfAge(dob, to);
   if (start == null && end == null) {
-    // A lower age "younger than" with no upper age that can be read: no
-    // bound at either end, so the span is open from birth. A lower age that
-    // cannot be read says nothing, as without the comparator.
-    return under && dateFromQuantity(dob, low!) != null
+    // Neither day, and a lower age that can be read (it was "younger
+    // than", or the upper age beside it could not be read): no bound at
+    // either end, so the span is open from birth. A lower age that cannot
+    // be read says nothing.
+    return low != null && dateFromQuantity(dob, low) != null
         ? Period(start: dob.toFhirDateTime())
         : null;
   }

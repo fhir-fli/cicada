@@ -728,7 +728,8 @@ test cases send CDSi observation codes directly and never reach this path**;
   makes no value from a repeated OBX-5, so the adapter keeps whatever a 171 OBX sent when the map
   made no value, whatever OBX-11 says: one TS that is a calendar date as that date (year, month or
   day), anything else as a string, which the engine reads only when it is a FHIR date (so a bare ID "Y",
-  two dates, or a timestamp with anything after it, is held, the safe side).
+  two dates, or a timestamp whose first component is not wholly a timestamp, is held, the safe
+  side). The map itself still dates a DT or DTM list with one empty member by the other.
  Version 2:
   a 171 answer with no usable OBX-14 has no date (never the message date), under either address
   CDSi codes arrive by. Not solvable here: cicada stores nothing, so a version 2 sender that

@@ -2135,6 +2135,24 @@ void main() {
         }
       });
 
+      test('thirteenth review: a lower age beside an upper age "older '
+          'than" that cannot be read gives no latest day', () {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          ...doses(['2023-07-10', '2024-07-10', '2024-08-08']),
+          resource('p', 'Procedure', sct, '234336002', {
+            'performedDateTime': '2023-01-10',
+          }),
+          withFields('d', '171', {
+            'onsetRange': {
+              'low': {'value': 44, 'unit': 'years'},
+              'high': {'value': 45, 'unit': 'h', 'comparator': '>'},
+            },
+          }),
+        ]);
+        expect(_valid(r), 0);
+        expect(_hib(r).forecastReason, ForecastReason.transplantDateNeeded);
+      });
+
       test('the date code alone is dated whatever its text; a blank text '
           'or display is no text', () {
         Map<String, dynamic> observation(Map<String, dynamic> value) =>
