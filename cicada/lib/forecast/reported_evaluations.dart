@@ -35,8 +35,9 @@ List<VaxSeries> reportedSeries(ForecastResult result) {
   ];
 }
 
-/// Every evaluated dose of every series in [reportedSeries]: what the FHIR
-/// reply sends as ImmunizationEvaluation, and what a display lists.
+/// Every evaluated dose of every series in [reportedSeries] (FORECASTVG-1):
+/// what the FHIR reply sends as ImmunizationEvaluation, and what a display
+/// lists.
 List<ReportedEvaluation> reportedEvaluations(ForecastResult result) {
   final seen = Set<VaxSeries>.identity();
   return [
@@ -48,4 +49,48 @@ List<ReportedEvaluation> reportedEvaluations(ForecastResult result) {
               if (dose.evalStatus != null)
                 (dose: dose, series: series, forecast: forecast),
   ];
+}
+
+/// The reported evaluations of one dose that a published expectation is
+/// about: those for the named antigens, within the named vaccine groups when
+/// the dose was evaluated in one of them, and of the named series type.
+///
+/// CDC's test workbooks give a dose row the antigens of its vaccine, the
+/// vaccine group of the case and, for the conditions workbook, a Series_Type.
+/// A combination vaccine's other antigens are not the row's subject, and a
+/// dose of another vaccine group entirely (the varicella dose in an MMR
+/// live-virus case) is read in its own group. The CDC suites, the disputed
+/// case report and the case audit all compare through this one function.
+///
+/// A query over [reportedEvaluations] (FORECASTVG-1); it decides nothing.
+List<ReportedEvaluation> reportedEvaluationsOfDose(
+  List<ReportedEvaluation> reported, {
+  required String doseId,
+  required Iterable<String> antigens,
+  Set<String> vaccineGroups = const {},
+  String? seriesType,
+}) {
+  final wanted = antigens.map((a) => a.toLowerCase()).toSet();
+  var entries = reported
+      .where(
+        (e) =>
+            e.dose.doseId == doseId &&
+            wanted.contains(e.series.targetDisease.toLowerCase()),
+      )
+      .toList();
+  final inGroups = entries
+      .where((e) => vaccineGroups.contains(e.forecast.vaccineGroupName))
+      .toList();
+  if (inGroups.isNotEmpty) entries = inGroups;
+  if (seriesType != null) {
+    entries = entries
+        .where(
+          (e) =>
+              e.series.series.seriesType == null ||
+              e.series.series.seriesType.toString().toLowerCase() ==
+                  seriesType.toLowerCase(),
+        )
+        .toList();
+  }
+  return entries;
 }

@@ -615,50 +615,43 @@ void main() {
         final result = evaluateForForecast(parameters);
         final response = buildImmdsResponse(result);
 
-        // Key on (dose, target disease): one dose of a multi-antigen product
-        // produces an evaluation per antigen, and they share an id.
-        final byDoseAndDisease = <String, ImmunizationEvaluation>{};
+        // Key on (dose, series): one dose has an evaluation for each series
+        // the reply reports it from.
+        final byDoseAndSeries = <String, ImmunizationEvaluation>{};
         for (final p in response.parameter ?? <ParametersParameter>[]) {
           if (p.name.valueString == 'evaluation' &&
               p.resource is ImmunizationEvaluation) {
             final e = p.resource! as ImmunizationEvaluation;
             final ref = e.immunizationEvent.reference?.valueString;
-            final disease = e.targetDisease.text?.valueString;
-            if (ref != null) byDoseAndDisease['$ref|$disease'] = e;
+            if (ref != null) {
+              byDoseAndSeries['$ref|${e.series?.valueString}'] = e;
+            }
           }
         }
 
-        for (final antigen in result.agMap.values) {
-          for (final group in antigen.groups.values) {
-            // The same physical dose exists in every series of the group, with
-            // its own evaluation state. buildImmdsResponse evaluates the
-            // prioritized series, so compare against that one.
-            final series = group.prioritizedSeries.isNotEmpty
-                ? group.prioritizedSeries.first
-                : (group.series.isNotEmpty ? group.series.first : null);
-            if (series != null) {
-              for (final dose in series.doses) {
-                if (dose.evalStatus == null) continue;
-                final expected = <EvalReason>{
-                  if (dose.evalReason != null) dose.evalReason!,
-                  ...dose.evalReasons,
-                }.length;
-                if (expected <= 1) continue;
-                final e =
-                    byDoseAndDisease['Immunization/${dose.doseId}|${antigen.targetDisease}'];
-                if (e == null) continue;
-                multiReasonDosesChecked++;
-                expect(
-                  e.doseStatusReason?.length,
-                  expected,
-                  reason:
-                      'dose ${dose.doseId} carries $expected evaluation '
-                      'reasons; the evaluation emitted '
-                      '${e.doseStatusReason?.length}',
-                );
-              }
-            }
-          }
+        // The evaluations the reply reports ([reportedEvaluations]). Until
+        // 2026-12-30 this walked the first prioritized series of each series
+        // group, the same pick the reply then made by itself.
+        for (final reported in reportedEvaluations(result)) {
+          final dose = reported.dose;
+          final expected = <EvalReason>{
+            if (dose.evalReason != null) dose.evalReason!,
+            ...dose.evalReasons,
+          }.length;
+          if (expected <= 1) continue;
+          final e =
+              byDoseAndSeries['Immunization/${dose.doseId}|'
+                  '${reported.series.series.seriesName}'];
+          expect(e, isNotNull, reason: 'dose ${dose.doseId} is in the reply');
+          multiReasonDosesChecked++;
+          expect(
+            e!.doseStatusReason?.length,
+            expected,
+            reason:
+                'dose ${dose.doseId} carries $expected evaluation '
+                'reasons; the evaluation emitted '
+                '${e.doseStatusReason?.length}',
+          );
         }
       }
 

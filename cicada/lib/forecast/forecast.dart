@@ -1063,6 +1063,10 @@ ClinicalNote? _undatedTransplantNote(
   if (timed.any((s) => s.seriesStatus == SeriesStatus.complete)) return null;
   // A patient too young for the series (under 6 weeks) has none in play and
   // still gets the note: "in every undated case".
+  // CDC's data times one series from the transplant date, "Hib risk 3-dose
+  // series" (asserted in test/undated_transplant_test.dart), so there is
+  // nothing to choose between; a second such series must be handled here
+  // before it ships, and that test fails when one appears.
   final series = timed.firstOrNull;
   final interval = series == null
       ? transplantDateInterval

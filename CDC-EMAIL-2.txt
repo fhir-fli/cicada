@@ -1,9 +1,9 @@
 To: IISinfo@cdc.gov
-Subject: CDSi 4.66 supporting data: seven more problems (Tdap in pregnancy, yellow fever CVX, influenza and COVID-19 allergy observations, minimum age to start, transplant with no date)
+Subject: CDSi 4.66 supporting data: nine more problems (Tdap in pregnancy, yellow fever CVX, influenza and COVID-19 allergy observations, minimum age to start, transplant with no date, contraindicated series selection, series types in four test cases)
 
 Good day,
 
-Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found seven more.
+Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found nine more.
 
 Finding 10: Tdap in pregnancy falls past due a week before ACIP's window closes.
 
@@ -57,11 +57,21 @@ Fix: a rule for an interval from a relevant observation whose date is missing: t
 
 A second question on the same interval: with a dated transplant, the absolute minimum of 0 days makes a Hib dose given on the day of the transplant, or any day after, valid, where the series text says 6 to 12 months after a successful transplant. Is 0 days intended?
 
+Finding 17: a contraindicated series with a valid dose has no class in section 8.3, so its vaccine group gets no forecast.
+
+SELECTB-24 keeps a contraindicated series a candidate when every series of its group is contraindicated. But SELECTB-6 (complete) needs status Complete, SELECTB-16 (in-process) needs status Not Complete, and section 8.6 needs zero valid doses. A contraindicated series with a valid dose fits none, so there is no prioritized series, no best series and no forecast. Test cases 2016-UC-0179, 2016-UC-0180 (Japanese Encephalitis) and 2016-UC-0203 (Meningococcal B) expect a status of Contraindicated. Should SELECTB-16 also accept Contraindicated?
+
+Finding 18: four test cases name a series type for a dose that Table 8-14 does not select.
+
+2016-UC-0077 and 2016-UC-0084 (HPV, observation 169): Series_Type_1 says standard (Series_Type_2 of 2016-UC-0084 says risk); the risk 2-dose series is indicated and every standard HPV series names group 2 as equivalent, so rule 3 of Table 8-14 drops the standard series. 2023-UC-0049 (RSV, observation 200): Series_Type says risk; the standard 1-dose series is Complete and is best by rule 1. In all three the status and the forecast agree with the row. 2016-UC-0133 (Polio, observation 054): all five doses are expected Valid as standard, but the standard 4-dose series evaluates dose 5 Extraneous and only the risk adult series evaluates it Valid. Should Series_Type_5 be risk?
+
+A related request: the specification never says how to read the Equivalent Series Groups value. The glossary, the workbook column heading and the change history show it names the equivalent group, one way, per series. One sentence in section 8.8 would settle it.
+
 One more test case belongs with finding 5 of my first email: 2016-UC-0165 (pneumococcal, the same interval question as 2016-UC-0173 and 2016-UC-0178).
 
 One test case has a name and dates that describe different patients: 2016-UC-0060 (Hib) is named "36 months of age ... asplenia" but is dated as a 2.5-month-old with observation 004, sent with no observation date. It expects an earliest date of dose 2 plus 8 weeks, which no Hib series gives that child; the transplant series and the routine 4-dose series both give dose 2 plus 4 weeks as the earliest date.
 
-The full report, now with these as findings 10 to 16, is public:
+The full report, now with these as findings 10 to 18, is public:
 https://github.com/fhir-fli/cicada/blob/main/CDC-REPORT.md
 
 Thank you,

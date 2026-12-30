@@ -43,9 +43,7 @@ void main(List<String> args) {
         bool owes(VaxSeries s) =>
             s.shouldRecieveAnotherDose && (!needs170 || _from170(s));
         final any =
-            r.agMap[disease]?.groups.values
-                .expand((g) => g.series)
-                .any(owes) ??
+            r.agMap[disease]?.groups.values.expand((g) => g.series).any(owes) ??
             false;
         final best = reported
             .where((s) => s.targetDisease == disease)
@@ -63,8 +61,10 @@ void main(List<String> args) {
   out.closeSync();
   print('$cases cases');
   for (final gate in anyTrue.keys) {
-    print('$gate: any-series says owes in ${anyTrue[gate]}; '
-        'differs from the reported series in ${differ[gate] ?? 0}');
+    print(
+      '$gate: any-series says owes in ${anyTrue[gate]}; '
+      'differs from the reported series in ${differ[gate] ?? 0}',
+    );
   }
   print('gates never true: checked 3 gates; differ=$differ');
 }

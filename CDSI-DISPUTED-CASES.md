@@ -156,6 +156,40 @@ Changed_In_Version       4.0
 
 **cicada answers:** status `Not Complete`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
 
+### 2016-UC-0077
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2016-UC-0077
+Test_Case_Name           Patient is a 9 years of age, female, has a history of sexual abuse/assault, and has received the first dose of the HPV vaccine.
+DOB                      2007-04-04
+Gender                   F
+Observation_Code_1       169
+Observation_Text_1       History of sexual abuse or assault
+Series_Status            Not Complete
+Date_Administered_1      2016-12-15
+Vaccine_Name_1           9vHPV
+CVX_1                    165
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Series_Type_1            standard
+Forecast_#               2
+Earliest_Date            2017-05-15
+Recommended_Date         2017-06-15
+Past_Due_Date            2018-02-11
+Vaccine_Group            HPV
+Assessment_Date          2016-12-15
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_added               2016-08-15
+Date_updated             2019-05-22
+Forecast_Test_Type       Recommended based on interval
+Reason_For_Change        added description
+Changed_In_Version       4.0
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2017/05/15`, recommended `2017/06/15`, past due `2018/02/11`.
+
 ### 2016-UC-0079
 
 CDC row, every populated column:
@@ -192,6 +226,46 @@ Changed_In_Version       4.0
 ```
 
 **cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2016-UC-0084
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2016-UC-0084
+Test_Case_Name           Patient is 9 years of age, male, has a history of sexual abuse/assault, and has received the 2nd dose of the Risk Male 2 dose HPV vaccine at 4 weeks.
+DOB                      2007-01-13
+Gender                   M
+Observation_Code_1       169
+Observation_Text_1       History of sexual abuse or assault
+Series_Status            Not Complete
+Date_Administered_1      2016-04-21
+Vaccine_Name_1           9vHPV
+CVX_1                    165
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Series_Type_1            standard
+Date_Administered_2      2016-05-19
+Vaccine_Name_2           9vHPV
+CVX_2                    165
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Series_Type_2            risk
+Forecast_#               3
+Earliest_Date            2016-09-21
+Recommended_Date         2016-10-21
+Past_Due_Date            2017-06-17
+Vaccine_Group            HPV
+Assessment_Date          2016-05-19
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_added               2016-08-17
+Date_updated             2019-05-04
+Forecast_Test_Type       Recommended based on interval
+Reason_For_Change        added description
+Changed_In_Version       4.0
+```
+
+**cicada answers:** status `Not Complete`, forecast #`3`, earliest `2016/09/21`, recommended `2016/10/21`, past due `2017/06/17`.
 
 ### 2016-UC-0087
 
@@ -355,6 +429,61 @@ Changed_In_Version       4.5
 
 **cicada answers:** status `Not Complete`, forecast #`1`, earliest `2017/02/27`, recommended `2017/02/27`, past due `2017/04/30`.
 
+### 2016-UC-0133
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2016-UC-0133
+Test_Case_Name           Patient is a laboratory worker who handles specimens that might contain Polio and has completed a Polio standard dose series and the additional risk dose.
+DOB                      1977-11-23
+Gender                   M
+Observation_Code_1       054
+Observation_Text_1       Laboratory workers who handle specimens that might contain polioviruses
+Series_Status            Complete
+Date_Administered_1      1978-01-23
+Vaccine_Name_1           IPV
+CVX_1                    10
+MVX_1                    PMC
+Evaluation_Status_1      Valid
+Series_Type_1            standard
+Date_Administered_2      1978-02-20
+Vaccine_Name_2           IPV
+CVX_2                    10
+MVX_2                    PMC
+Evaluation_Status_2      Valid
+Series_Type_2            standard
+Date_Administered_3      1978-11-23
+Vaccine_Name_3           IPV
+CVX_3                    10
+MVX_3                    PMC
+Evaluation_Status_3      Valid
+Series_Type_3            standard
+Date_Administered_4      1982-02-02
+Vaccine_Name_4           IPV
+CVX_4                    10
+MVX_4                    PMC
+Evaluation_Status_4      Valid
+Series_Type_4            standard
+Date_Administered_5      2016-04-04
+Vaccine_Name_5           IPV
+CVX_5                    10
+MVX_5                    PMC
+Evaluation_Status_5      Valid
+Series_Type_5            standard
+Forecast_#               -
+Vaccine_Group            IPOL
+Assessment_Date          2016-04-04
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_added               2016-08-19
+Date_updated             2019-01-15
+Forecast_Test_Type       Not Recommended: Series Complete
+Reason_For_Change        Updated test case description and first dose administration to match more closely to the recommendations for adults at risk for polio and added description
+Changed_In_Version       4.0
+```
+
+**cicada answers:** status `Complete`, forecast #`6`, earliest `null`, recommended `null`, past due `null`.
+
 ### 2016-UC-0153
 
 CDC row, every populated column:
@@ -387,7 +516,7 @@ Reason_For_Change        Updated to reflect the correct forecasting date, added 
 Changed_In_Version       4.0
 ```
 
-**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2015/01/08`, recommended `2015/01/08`, past due `2015/01/08`.
+**cicada answers:** status `Not Complete`, forecast #`1`, earliest `2015/01/08`, recommended `2015/01/08`, past due `2015/01/08`.
 
 ### 2016-UC-0165
 
@@ -799,6 +928,36 @@ Changed_In_Version       4.5
 ```
 
 **cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2023-UC-0049
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2023-UC-0049
+Test_Case_Name           Patient is a newborn baby that was born five days ago with cystic fibrosis and has received the first dose of the RSV vaccine
+DOB                      2023-11-03
+Gender                   M
+Observation_Code_1       200
+Observation_Text_1       Cystic fibrosis
+Series_Status            Complete
+Date_Administered_1      2023-11-08
+Vaccine_Name_1           RSV, mAb, nirsevimab-alip, 0.5 mL
+CVX_1                    306
+MVX_1                    PMC
+Evaluation_Status_1      Valid
+Series_Type_1            risk
+Forecast_#               -
+Vaccine_Group            RSV
+Assessment_Date          2023-11-08
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_added               2024-01-10
+Date_updated             2024-01-24
+Forecast_Test_Type       Not Recommended: Series Complete
+Changed_In_Version       4.5
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2023-UC-0050
 

@@ -152,34 +152,13 @@ List<String> cdcMismatches({
       // Until 2026-12-30 this looked through every series of every antigen
       // and passed on any match, while the reply reported from another
       // series: 217 doses passed here and went out with a different status.
-      final expectedAntigens = expectedDose.antigens
-          .map((s) => s.toLowerCase())
-          .toSet();
-      var entries = reported
-          .where(
-            (e) =>
-                e.dose.doseId == expectedDose.doseId &&
-                expectedAntigens.contains(e.series.targetDisease.toLowerCase()),
-          )
-          .toList();
-      // CDC's row is about one vaccine group; a combination dose's other
-      // antigens are not its subject. A dose of another group entirely (the
-      // varicella dose in an MMR live-virus case) is read in its own group.
-      final inRowGroup = entries
-          .where((e) => rowGroups.contains(e.forecast.vaccineGroupName))
-          .toList();
-      if (inRowGroup.isNotEmpty) entries = inRowGroup;
-      // The conditions workbook names the series type of each dose row.
-      if (expectedSeriesType != null) {
-        entries = entries
-            .where(
-              (e) =>
-                  e.series.series.seriesType == null ||
-                  e.series.series.seriesType.toString().toLowerCase() ==
-                      expectedSeriesType,
-            )
-            .toList();
-      }
+      final entries = reportedEvaluationsOfDose(
+        reported,
+        doseId: expectedDose.doseId,
+        antigens: expectedDose.antigens,
+        vaccineGroups: rowGroups,
+        seriesType: expectedSeriesType,
+      );
 
       foundAnyEval = entries.isNotEmpty;
       for (final entry in entries) {

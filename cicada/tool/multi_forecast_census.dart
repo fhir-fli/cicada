@@ -1,4 +1,4 @@
-// ignore_for_file: avoid_print
+// ignore_for_file: avoid_print, lines_longer_than_80_chars
 // A command-line tool: it prints its counts.
 //
 // Counts the CDC test cases in which the engine makes more than one forecast
@@ -38,8 +38,10 @@ void main(List<String> args) {
       });
       if (any) cases++;
     }
-    print('$file: ${all.length} cases, $cases with a vaccine group holding '
-        'more than one forecast ($groups vaccine groups)');
+    print(
+      '$file: ${all.length} cases, $cases with a vaccine group holding '
+      'more than one forecast ($groups vaccine groups)',
+    );
   }
   out.closeSync();
 }

@@ -6,7 +6,8 @@ from pathlib import Path
 FILES = ['lib/models/vax_patient.dart','lib/models/vax_antigen.dart',
          'lib/models/vax_group.dart','lib/models/vax_series.dart',
          'lib/models/vax_dose.dart','lib/forecast/forecast.dart',
-         'lib/utils/relevant_series.dart']
+         'lib/utils/relevant_series.dart',
+         'lib/forecast/reported_evaluations.dart']
 SPEC = re.compile(
     r'CONDSKIP-\d|FORECASTDT\w*-\d|FORECASTVG-\d|FORECASTPRIORITY-\d|'
     r'FORECASTRECVAC-\d|SELECTPATSER-\d|SELECTSCORE-\d|SELECTB-\d|CALCDT\w*-\d|'

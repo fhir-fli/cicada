@@ -464,10 +464,11 @@ List<OperationOutcomeIssue> _clinicalNoteIssues(ForecastResult result) => [
       // OpenEvidence 2026-12-22, A22-A23: "display as an MMR precaution",
       // so only while a measles series owes a dose.
       'mmr-thrombocytopenia-precaution' =>
-        result.agMap['Measles']?.groups.values
-                .expand((g) => g.series)
-                .any((s) => s.shouldRecieveAnotherDose) ??
-            false,
+        // Asked of the series the MMR forecast was made from
+        // ([reportedSeries]), not of any measles series.
+        reportedSeries(result).any(
+          (s) => s.targetDisease == 'Measles' && s.shouldRecieveAnotherDose,
+        ),
       // "Season: show it only when RSV vaccine is in season" (OpenEvidence
       // 2026-12-25). The same code carries 1c's third-trimester note, which
       // also asks for confirmation "before giving RSV vaccine"; out of season
@@ -534,23 +535,24 @@ bool _rsvInSeason(ForecastResult result) {
 
 /// Whether a [disease] series that counts from observation 170 still owes
 /// a dose.
+///
+/// Asked of the series the forecast was made from ([reportedSeries]), not of
+/// any series of the antigen. Over CDC's 1,425 test cases the two never
+/// differ (cicada/tool/note_gate_census.dart, 2026-12-30).
 bool _pregnancySeriesOwes(ForecastResult result, String disease) =>
-    result.agMap[disease]?.groups.values
-        .expand((g) => g.series)
-        .any(
-          (s) =>
-              s.shouldRecieveAnotherDose &&
-              (s.series.seriesDose
-                      ?.elementAtOrNull(s.targetDose)
-                      ?.preferableInterval
-                      ?.any(
-                        (i) =>
-                            i.fromRelevantObs?.code ==
-                            onsetOfPregnancyObservation,
-                      ) ??
-                  false),
-        ) ??
-    false;
+    reportedSeries(result).any(
+      (s) =>
+          s.targetDisease == disease &&
+          s.shouldRecieveAnotherDose &&
+          (s.series.seriesDose
+                  ?.elementAtOrNull(s.targetDose)
+                  ?.preferableInterval
+                  ?.any(
+                    (i) =>
+                        i.fromRelevantObs?.code == onsetOfPregnancyObservation,
+                  ) ??
+              false),
+    );
 
 List<OperationOutcomeIssue> _afterAssessmentIssues(ForecastResult result) {
   final assessment = result.patient.assessmentDate;
@@ -620,17 +622,21 @@ List<OperationOutcomeIssue> _sameDayIssues(ForecastResult result) {
   for (final antigen in result.agMap.values) {
     // One series per antigen is enough: every series of a group holds the same
     // administered doses, so reading them all would report each clash twice.
-    final series = antigen.groups.values
-        .expand(
-          (g) =>
-              g.prioritizedSeries.isNotEmpty ? g.prioritizedSeries : g.series,
-        )
-        .firstOrNull;
+    // Only the administered doses and their dates are read, which every
+    // series of the antigen shares; a dose counts here when any series
+    // evaluated it. No series is chosen.
+    final allSeries = antigen.groups.values.expand((g) => g.series).toList();
+    final series = allSeries.firstOrNull;
     if (series == null) continue;
+    final evaluated = {
+      for (final s in allSeries)
+        for (final dose in s.doses)
+          if (dose.evalStatus != null) dose.doseId,
+    };
 
     final byDate = <String, List<VaxDose>>{};
     for (final dose in series.doses) {
-      if (dose.evalStatus == null) continue;
+      if (!evaluated.contains(dose.doseId)) continue;
       (byDate['${dose.dateGiven}'] ??= <VaxDose>[]).add(dose);
     }
 
@@ -1477,28 +1483,37 @@ FhirExtension _versionExt() => FhirExtension(
 /// ICE returns a number of doses remaining, and "Recurring" when the series
 /// ends in a recurring dose, which no count can express. seriesDoses and
 /// doseNumber let a reader subtract, but they cannot tell them it never ends.
+///
+/// A forecast can stand on several series (one for each antigen of a
+/// combination group, or two series groups that are both best). The count is
+/// sent only when every one of them gives the same answer; until 2026-12-30
+/// the first series listed answered for all, and over CDC's test cases the
+/// series behind one forecast disagreed in 911 of the 4,794 forecasts that
+/// stand on more than one (measured that day, before the Equivalent Series
+/// Groups reading was corrected).
 FhirExtension? _dosesRemainingExt(VaccineGroupForecast vgf) {
-  if (vgf.contributingSeries.isEmpty) return null;
-  final series = vgf.contributingSeries.first;
-  final doses = series.series.seriesDose ?? const <SeriesDose>[];
-  if (doses.isEmpty) return null;
-
-  // `Binary` is ambiguous here: fhir_r4 exports a Binary resource too.
-  final recurring = doses.last.recurringDose?.toString() == 'Yes';
-  if (recurring) {
-    return FhirExtension(
-      url: '$_cicadaSd/doses-remaining-ext'.toFhirUri,
-      valueString: 'Recurring'.toFhirString,
-    );
-  }
-  final next = vgf.doseNumber;
-  if (next == null) return null;
-  final remaining = doses.length - next + 1;
-  if (remaining < 0) return null;
+  final answers = <String?>{
+    for (final series in vgf.contributingSeries)
+      _dosesRemaining(series, vgf.doseNumber),
+  };
+  final answer = answers.length == 1 ? answers.single : null;
+  if (answer == null) return null;
   return FhirExtension(
     url: '$_cicadaSd/doses-remaining-ext'.toFhirUri,
-    valueString: remaining.toString().toFhirString,
+    valueString: answer.toFhirString,
   );
+}
+
+/// One series' doses left after dose [next]: a count, 'Recurring', or null
+/// when it cannot say.
+String? _dosesRemaining(VaxSeries series, int? next) {
+  final doses = series.series.seriesDose ?? const <SeriesDose>[];
+  if (doses.isEmpty) return null;
+  // `Binary` is ambiguous here: fhir_r4 exports a Binary resource too.
+  if (doses.last.recurringDose?.toString() == 'Yes') return 'Recurring';
+  if (next == null) return null;
+  final remaining = doses.length - next + 1;
+  return remaining < 0 ? null : '$remaining';
 }
 
 /// CDC's own marking that a whole series is shared clinical decision-making.

@@ -1,13 +1,13 @@
-# Sixteen defects to report to CDC — CDSi 4.66-508
+# Eighteen defects to report to CDC — CDSi 4.66-508
 
 Found on 4.65-508. All nine were checked again on 2026-11-28 against 4.66-508
 (published 2026-10-09), in its Excel and its XML, and all nine are still there.
 Its release notes mention none of them.
 
 Found while running cicada against the published test cases. Findings 1-3 and
-7-14 are defects in the **supporting data**, 15 and 16 are gaps in the **logic
-specification**, 4 is a defective **test
-expectation**, 6 is an indication asked for by a test and carried by no series
+7-14 are defects in the **supporting data**, 15, 16 and 17 are gaps in the **logic
+specification**, 4 and 18 are defective **test
+expectations**, 6 is an indication asked for by a test and carried by no series
 that could apply to that patient, and 5 is the underlying-conditions workbook as
 a whole being older than the data it is tested against. Each was
 checked in the published **Excel** supporting data — the authoritative form, and
@@ -563,3 +563,74 @@ give dose 2 plus 4 weeks as the earliest date.
 
 Full working, including CDC's own row for each case and cicada's answer, is in
 https://github.com/fhir-fli/cicada/blob/main/CDSI-OE-ADJUDICATED.md.
+
+---
+
+## 17. A contraindicated series with a valid dose has no class, so its vaccine group gets no forecast
+
+Added 2026-12-30.
+
+When an antigen contraindication applies, "The patient series status will be
+contraindicated for each relevant patient series" (section 7.2). SELECTB-24
+keeps such a series a candidate scorable patient series when every series of
+its series group is contraindicated, so selection goes on. Section 8.3 then
+sorts the scorable series into three classes, and a contraindicated series
+that holds a valid dose fits none of them:
+
+- **complete** (SELECTB-6) needs a patient series status of 'Complete';
+- **in-process** (SELECTB-16) needs a satisfied target dose and a status of
+  'Not Complete';
+- **zero valid doses** (section 8.6) needs no valid dose.
+
+With no class there is no score, no prioritized patient series (section 8.7),
+no best patient series (Table 8-14) and no vaccine group forecast. The test
+cases expect one: `2016-UC-0179` and `2016-UC-0180` (Japanese Encephalitis)
+and `2016-UC-0203` (Meningococcal B) each have one valid dose, an antigen
+contraindication, and an expected series status of Contraindicated.
+
+**Fix:** let SELECTB-16 take a status of 'Contraindicated' as well as 'Not
+Complete', or say how a prioritized patient series is chosen for a series
+group whose series are all contraindicated.
+
+Cicada classes a contraindicated series with a satisfied target dose as
+in-process and scores it as it would be scored without the contraindication.
+
+---
+
+## 18. Four test cases name a series type for a dose that Table 8-14 does not select
+
+Added 2026-12-30.
+
+The underlying-conditions workbook gives each dose a `Series_Type_n`. In four
+cases the best patient series under Table 8-14, read with the supporting
+data's Equivalent Series Groups, is of the other type, or no one series gives
+the expected evaluations.
+
+- **`2016-UC-0077`, `2016-UC-0084` (HPV, observation 169, age 9).** The row
+  says `standard` for dose 1 (in `2016-UC-0084` dose 2 says `risk`, in the
+  same case). "HPV risk 2-dose series" (and the male one) is indicated,
+  and every standard HPV series names series group 2 as equivalent, so by
+  rule 3 of Table 8-14 the standard series is not a best patient series while
+  a risk prioritized series stands in group 2. The evaluation status (Valid)
+  and the forecast agree with the row; only the series type differs.
+- **`2023-UC-0049` (RSV, observation 200, age 5 days, one dose of CVX 306).**
+  The row says `risk`. "RSV 1-dose series" (standard) is Complete with that
+  dose, so it is a best patient series by rule 1. Status and forecast agree
+  with the row.
+- **`2016-UC-0133` (Polio, observation 054, adult, five doses of CVX 10).**
+  The row expects all five doses Valid, each `standard`. "Polio 4-dose
+  series" is complete at dose 4 and evaluates dose 5 Extraneous; "Polio risk
+  adult series" evaluates dose 5 Valid and doses 1 to 4 Not Valid (too
+  young). No one series gives five valid doses. Should `Series_Type_5` read
+  `risk`?
+
+A question with these: the logic specification never says how the Equivalent
+Series Groups value is to be read. The glossary ("a series group which
+provides protection equivalent to an antigen series"), the workbook column
+heading ("Series Groups") and the change history ("Completion of a risk
+series negates the need for completion of this series", Polio 4.65) show it
+names the equivalent group, one way, per series. A sentence in section 8.8
+would settle it; cicada read it as a shared label until 2026-12-30.
+
+Cicada reports each dose's evaluation from the series its vaccine group
+forecast was made from (FORECASTVG-1).

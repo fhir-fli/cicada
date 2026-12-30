@@ -79,6 +79,19 @@ GROUPS = collections.OrderedDict([
         'The case expects an evaluation reason the data cannot produce',
         'Status, dose number and all three dates agree with CDC. Only the '
         'reason given for a dose that does not count differs.')),
+    ('series_type', (
+        'The case names a series type the selection rules do not select',
+        'Each dose in these cases is labelled standard or risk. Found on '
+        '2026-12-30, when the test suite began to compare the evaluation '
+        'the engine reports for each dose; before that it accepted a match '
+        'from any series. In three cases the dose status and the forecast '
+        'agree with CDC and only the label differs: CDSi\'s Table 8-14, '
+        'read with the equivalent series groups in CDC\'s data, selects '
+        'the series of the other type. In 2016-UC-0133 CDC expects a fifth '
+        'polio dose to be valid in the standard series, which is complete '
+        'at four doses; only the adult risk series counts it. Asked of CDC '
+        'as finding 18; not yet answered, and not reviewed by the outside '
+        'evidence review.')),
     ('data_defect', (
         'CDC\'s data has a defect; the engine follows the data and its '
         'answer is clinically wrong',
@@ -201,7 +214,11 @@ def build():
                 findings += [n for n in nums if n not in findings]
         for n in findings:
             say('')
-            say(f'CDC\'s reply to finding {n}, verbatim: "{replies[n]}"')
+            if n in replies:
+                say(f'CDC\'s reply to finding {n}, verbatim: "{replies[n]}"')
+            else:
+                # Findings 10 and later have not been sent or answered.
+                say(f'Finding {n} has no reply from CDC yet.')
         unreported = [c for c, (o, nums) in outcomes.items()
                       if o == key and not nums]
         if unreported:
