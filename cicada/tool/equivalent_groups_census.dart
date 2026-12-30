@@ -1,4 +1,4 @@
-// ignore_for_file: avoid_print, lines_longer_than_80_chars
+// ignore_for_file: avoid_print
 // A command-line tool: it prints its table, and the rows are kept whole.
 // Lists every series group of every CDC antigen with the "Equivalent Series
 // Groups" value its series carry, and prints which groups Table 8-14 would

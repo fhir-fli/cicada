@@ -1,0 +1,123 @@
+// The FHIR reply's dose evaluations are the engine's, one for one.
+//
+// Until 2026-12-30 nothing read the reply's evaluations against the engine's
+// answer. The reply took the first series of the first series group, the CDC
+// suites looked inside the engine and passed on any series, and 217 of the
+// 2,931 doses CDC states a status for went out with another status
+// (cicada_generator/results/dose_match_census.txt).
+//
+// Two parts. The four named cases assert CDC's own expected status on the
+// serialized reply (CDC's rows, not our output). The sweep asserts, for every
+// CDC case, that the reply holds exactly [reportedEvaluations]; the CDC
+// suites (cdc_suite.dart) compare those with CDC's rows.
+
+import 'package:cicada/cicada.dart';
+import 'package:fhir_r4/fhir_r4.dart';
+import 'package:test/test.dart';
+
+import 'cdc_suite.dart';
+
+/// The reply's evaluations as plain rows:
+/// (dose id, SNOMED-or-text disease key, series name, status code).
+List<(String, String, String)> _replyRows(Parameters reply) {
+  final rows = <(String, String, String)>[];
+  for (final p in reply.parameter ?? const <ParametersParameter>[]) {
+    final r = p.resource;
+    if (r is! ImmunizationEvaluation) continue;
+    final dose = r.immunizationEvent.reference!.valueString!.replaceFirst(
+      'Immunization/',
+      '',
+    );
+    // The last coding is the most specific: 'valid'/'notvalid' first, then
+    // the engine's own code when HL7 has none (extraneous, sub-standard).
+    final status = r.doseStatus.coding!.last.code!.valueString!;
+    rows.add((dose, r.series!.valueString!, status));
+  }
+  return rows;
+}
+
+String _code(EvalStatus status) => switch (status) {
+  EvalStatus.valid => 'valid',
+  EvalStatus.notValid => 'notvalid',
+  EvalStatus.extraneous => 'extraneous',
+  EvalStatus.subStandard => 'substandard',
+};
+
+void main() {
+  final healthy = loadCdcTestCases('test/healthyTestCases.ndjson');
+  final condition = loadCdcTestCases('test/conditionTestCases.ndjson');
+
+  Parameters caseById(String id) {
+    for (final all in [healthy, condition]) {
+      for (var i = 0; i < all.length; i++) {
+        if (cdcCaseId(all[i], i) == id) return all[i];
+      }
+    }
+    throw StateError('no CDC case $id');
+  }
+
+  // Series name -> (target disease, series type), from CDC's supporting data.
+  final seriesByName = <String, (String, String)>{
+    for (final entry in antigenSupportingDataMap.entries)
+      for (final series in entry.value.series ?? const <Series>[])
+        series.seriesName!: (
+          entry.key,
+          series.seriesType.toString().toLowerCase(),
+        ),
+  };
+
+  group("the reply carries CDC's expected status for the dose", () {
+    // (case, dose, antigen, CDC's Series_Type or null, CDC's
+    // Evaluation_Status), from CDC's workbooks. Before 2026-12-30 the reply
+    // sent "not valid" for each from another series of the same antigen.
+    const rows = <(String, String, String, String?, String)>[
+      ('2022-0003', '2022-0003_dose1', 'Pneumococcal', null, 'valid'),
+      ('2016-UC-0063', '2016-UC-0063_dose1', 'Hib', 'risk', 'valid'),
+      ('2016-UC-0108', '2016-UC-0108_dose1', 'Meningococcal', 'risk', 'valid'),
+    ];
+    for (final (id, dose, antigen, type, status) in rows) {
+      test('$id $dose ($antigen, ${type ?? 'no'} series type) is $status', () {
+        final reply = forecastFromParameters(caseById(id));
+        final sent = _replyRows(reply).where((r) {
+          final (disease, seriesType) = seriesByName[r.$2]!;
+          return r.$1 == dose &&
+              disease == antigen &&
+              (type == null || seriesType == type);
+        }).toList();
+        expect(sent, isNotEmpty, reason: 'the reply evaluates $dose');
+        expect(
+          sent.where((r) => r.$3 != status),
+          isEmpty,
+          reason: 'CDC expects $status for $dose',
+        );
+      });
+    }
+  });
+
+  test('for every CDC case the reply holds exactly the reported '
+      'evaluations', () {
+    var cases = 0;
+    var evaluations = 0;
+    for (final all in [healthy, condition]) {
+      for (var i = 0; i < all.length; i++) {
+        final id = cdcCaseId(all[i], i);
+        final result = evaluateForForecast(all[i]);
+        final expected = [
+          for (final e in reportedEvaluations(result))
+            (
+              e.dose.doseId,
+              e.series.series.seriesName!,
+              _code(e.dose.evalStatus!),
+            ),
+        ];
+        final sent = _replyRows(buildImmdsResponse(result));
+        expect(sent, expected, reason: id);
+        cases++;
+        evaluations += sent.length;
+      }
+    }
+    // The sweep must have swept: 1,088 healthy and 337 condition cases.
+    expect(cases, 1425);
+    expect(evaluations, greaterThan(5000));
+  });
+}
