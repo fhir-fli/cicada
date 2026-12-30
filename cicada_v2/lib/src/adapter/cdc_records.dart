@@ -217,7 +217,14 @@ CdcRecords cdcRecords(V2Message message, Map<String, Object?> bundle) {
         if (!_rewritten.contains(question)) continue;
         final obs = _resource(entry);
         final value = obs['valueCodeableConcept'];
-        final start = effective ?? _date(_text(s, 14)) ?? msh7;
+        // A transplant date (CDSi observation 171) is itself a date: with
+        // none of its own it has none, and the message date is not it
+        // (OpenEvidence 2026-12-29: "Code recorded less than 6 months ago,
+        // or its date is unknown: give no firm due date").
+        final start =
+            effective ??
+            _date(_text(s, 14)) ??
+            (_isTransplantDate(value) ? null : msh7);
         final id = 'cdc-${obs['id']}';
         final Map<String, Object?>? made;
         if (question == effectiveDateLoinc || question == expirationDateLoinc) {
@@ -311,12 +318,27 @@ String? _firstCode(Object? concept) {
   return (coding.first as Map)['code'] as String?;
 }
 
-/// A version 2 date or timestamp (YYYYMMDD...) as a FHIR date.
+/// Whether [concept] is CDSi observation 171, "Date of hematopoietic stem
+/// cell transplant" (schedule supporting data 4.66).
+bool _isTransplantDate(Object? concept) =>
+    (((concept as Map?)?['coding'] as List?) ?? const <Object?>[]).any(
+      (c) =>
+          c is Map &&
+          c['code'] == '171' &&
+          '${c['system']}'.endsWith('/cdsi-observation-codes'),
+    );
+
+/// A version 2 date or timestamp as a FHIR date. HL7 v2.5.1 chapter 2A, DTM:
+/// "YYYY[MM[DD[HH[MM[SS[.S[S[S[S]]]]]]]]][+/-ZZZZ]", so a year alone and a
+/// year and month are dates too and are kept as FHIR's partial dates; until
+/// 2026-12-29 they were dropped and the record took the message date.
 String? _date(String? v2) {
   if (v2 == null) return null;
-  final m = RegExp(r'^(\d{4})(\d{2})(\d{2})').firstMatch(v2);
+  final m = RegExp(
+    r'^(\d{4})(?:(\d{2})(?:(\d{2})(?:\d{2,}(?:\.\d+)?)?)?)?([+-]\d{4})?$',
+  ).firstMatch(v2.trim());
   if (m == null) return null;
-  return '${m[1]}-${m[2]}-${m[3]}';
+  return [m[1], ?m[2], ?m[3]].join('-');
 }
 
 /// A Condition. With an expiration date it carries abatementDateTime, and

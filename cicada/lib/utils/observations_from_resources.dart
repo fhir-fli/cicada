@@ -191,6 +191,14 @@ Period _byEndRule(
         given;
   }
   final end = VaxDate.tryFhir(period.end);
+  // A transplant date with a start and an end happened between them: it is
+  // dated by the end, the latest day it can mean ([latestOnset]).
+  final started = VaxDate.tryFhirEnd(period.start);
+  if (code == transplantDateObservation && end != null && started != null) {
+    // [periodOfCondition] stores the day before the abatement.
+    final ended = end.change('1 day');
+    return Period(start: (ended > started ? ended : started).toFhirDateTime());
+  }
   if ((observationIgnoresEnd(code) || code == transplantDateObservation) &&
       end != null) {
     return Period(

@@ -293,48 +293,39 @@ List<ClinicalNote> endedLastingNotes(
 
 /// CALCDTINT-9: "the observation date of the most recent active patient
 /// observation" [code]: the latest start among [observations]. With no start
-/// anywhere, OpenEvidence 2026-12-27 (question 2): "An end date is never
-/// substituted for a missing event date. It may be used only as the latest
-/// possible date of a one-time event, and any resulting forecast is labelled
-/// provisional." So a transplant (171) is timed from its latest end, and
-/// nothing else is. Evaluation uses it too: without it, Hib doses given
-/// before the transplant satisfied the series after it and the revaccination
-/// disappeared, which the ruling forbids ("An end date must not make it
-/// inactive, or the revaccination recommendation could disappear"). The cost:
-/// a dose given after the real transplant but before the recorded end is not
-/// counted, so it is repeated, where the ruling says "Do not invalidate a past
-/// dose using the end date alone. Mark it 'cannot evaluate'". Neither CDSi
-/// nor the ImmDS response has a "cannot evaluate" status; a repeated Hib dose
-/// is the safe side of the two (a lost revaccination is not), and the
-/// transplant-date-needed note says those doses were not counted.
+/// anywhere there is no event date: OpenEvidence 2026-12-27 (question 2),
+/// "An end date is never substituted for a missing event date. It may be
+/// used only as the latest possible date of a one-time event, and any
+/// resulting forecast is labelled provisional." A transplant date (171)
+/// known only by an end is therefore a latest possible date, read by
+/// [undatedTransplant] with the other dates a transplant was recorded on.
+/// A transplant date with no day or no month is the last day it can mean:
+/// doses count only when shown to follow the transplant (OpenEvidence
+/// 2026-12-29).
 VaxDate? observationEventDate(
   List<VaxObservation>? observations,
   String? code,
 ) {
   if (code == null || observations == null) return null;
-  final mine = observations.where((o) => o.codeAsInt == int.tryParse(code));
-  VaxDate? latest(Iterable<VaxDate?> dates) => dates
+  final transplant = int.tryParse(code) == int.parse(transplantDateObservation);
+  return observations
+      .where((o) => o.codeAsInt == int.tryParse(code))
+      .map(
+        (o) => transplant
+            ? VaxDate.tryFhirEnd(o.period?.start)
+            : VaxDate.tryFhir(o.period?.start),
+      )
       .whereType<VaxDate>()
       .fold<VaxDate?>(null, (a, b) => a == null || b > a ? b : a);
-  final transplant = int.tryParse(code) == int.parse(transplantDateObservation);
-  // A transplant date with no day or no month is the last day it can mean:
-  // doses count only when shown to follow the transplant (OpenEvidence
-  // 2026-12-29, [undatedTransplant]).
-  final start = latest(
-    mine.map(
-      (o) => transplant
-          ? VaxDate.tryFhirEnd(o.period?.start)
-          : VaxDate.tryFhir(o.period?.start),
-    ),
-  );
-  if (start != null) return start;
-  if (!transplant) return null;
-  return latest(mine.map((o) => VaxDate.tryFhirEnd(o.period?.end)));
 }
 
 /// A hematopoietic stem cell transplant recorded (004) with no transplant
-/// date (171, neither a start nor an end): [firstRecorded] is the earliest
-/// date on a transplant record, null when none has a date.
+/// date (no 171 with a start): [firstRecorded] is the earliest latest
+/// possible date of the transplant, null when no record gives one. Those
+/// dates are the dates a recipient record (004) was recorded on and the end
+/// of a transplant date (171) that has no start (OpenEvidence 2026-12-27:
+/// "show 'transplant date needed', with end date + 6 months as a provisional
+/// latest date").
 ///
 /// 🛑 DELIBERATE DEVIATION FROM CDSi (CALCDTINT-9 with Table 6-17, which
 /// assumes 01/01/1900 for the missing date, so every dose counts).
@@ -360,35 +351,41 @@ const Set<String> transplantDatedObservations = {
 /// Condition.onset[x] takes (dateTime, Age, Period, Range, string;
 /// hl7.fhir.r4b.core#4.3.0 StructureDefinition-Condition.json): a date with
 /// no day or month is the last day of its month or year
-/// ([VaxDate.tryFhirEnd]); a period is its end, else its start; an age, or
-/// the upper age of a range, is the last day of that age ([lastDayOfAge]).
-/// Doses count only when shown to follow the transplant (OpenEvidence
-/// 2026-12-29, [undatedTransplant]), so a transplant record is dated by the
-/// latest day it can mean.
-VaxDate? latestOnset(Condition condition, VaxDate dob) {
-  final range = condition.onsetRange;
-  return VaxDate.tryFhirEnd(condition.onsetDateTime) ??
-      VaxDate.tryFhirEnd(
-        FhirDateTime.tryParse(condition.onsetString?.valueString),
-      ) ??
-      VaxDate.tryFhirEnd(condition.onsetPeriod?.end) ??
-      VaxDate.tryFhirEnd(condition.onsetPeriod?.start) ??
-      switch (condition.onsetAge ?? range?.high ?? range?.low) {
-        final Quantity age => lastDayOfAge(dob, age),
-        _ => null,
-      };
-}
+/// ([VaxDate.tryFhirEnd]); a period is its end; an age, or the upper age of
+/// a range, is the last day of that age ([lastDayOfAge]). A period with no
+/// end and a range with no upper age have no latest day (R4B Period.end: "If
+/// the end of the period is missing, it means no end was known or planned at
+/// the time the instance was created"; Range.high: "If the high element is
+/// missing, the high boundary is not known", both read 2026-12-29 in
+/// hl7.fhir.r4b.core#4.3.0), so they date nothing. Doses count only when
+/// shown to follow the transplant (OpenEvidence 2026-12-29,
+/// [undatedTransplant]), so a transplant record is dated by the latest day
+/// it can mean.
+VaxDate? latestOnset(Condition condition, VaxDate dob) =>
+    VaxDate.tryFhirEnd(condition.onsetDateTime) ??
+    VaxDate.tryFhirEnd(
+      FhirDateTime.tryParse(condition.onsetString?.valueString),
+    ) ??
+    VaxDate.tryFhirEnd(condition.onsetPeriod?.end) ??
+    switch (condition.onsetAge ?? condition.onsetRange?.high) {
+      final Quantity age => lastDayOfAge(dob, age),
+      _ => null,
+    };
 
 /// [period] of a transplant record (004 or 171) other than a Condition, as
-/// the latest day it can mean: a period with a start is dated by its end,
-/// and a date with no day or month by its last day. A period with only an
-/// end is left: for 171 that end is already the latest possible transplant
-/// date ([observationEventDate]).
-Period? latestTransplantPeriod(Period? period) {
+/// the latest day it can mean: a period with a start is dated by its end; a
+/// single date ([point]) with no day or month by its last day; a period with
+/// a start and no end has no latest day and dates nothing ([latestOnset]).
+/// A period with only an end is left: for 171 that end is the latest
+/// possible transplant date ([undatedTransplant]).
+Period? latestTransplantPeriod(Period? period, {required bool point}) {
   if (period?.start == null) return period;
   final latest =
-      VaxDate.tryFhirEnd(period!.end) ?? VaxDate.tryFhirEnd(period.start);
-  return latest == null ? period : Period(start: latest.toFhirDateTime());
+      VaxDate.tryFhirEnd(period!.end) ??
+      (point ? VaxDate.tryFhirEnd(period.start) : null);
+  return latest == null
+      ? const Period()
+      : Period(start: latest.toFhirDateTime());
 }
 
 /// [period] with a transplant date (171) before the birth date [dob] taken
@@ -425,6 +422,11 @@ UndatedTransplant? undatedTransplant(
   }
   final first = recipient
       .map((o) => VaxDate.tryFhirEnd(o.period?.start))
+      .followedBy(
+        observations
+            .where((o) => o.observationCode == transplantDateObservation)
+            .map((o) => VaxDate.tryFhirEnd(o.period?.end)),
+      )
       .whereType<VaxDate>()
       .fold<VaxDate?>(null, (a, b) => a == null || b < a ? b : a);
   return (firstRecorded: first == null || first >= dob ? first : dob);

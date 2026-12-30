@@ -203,8 +203,21 @@ void main() {
       ),
     ];
 
-    test('times a forecast from that end', () {
-      expect(observationEventDate(observations, '171'), VaxDate(2026, 1, 31));
+    // Until 2026-12-29 the end stood in as the transplant date, so a dose
+    // the day after it counted. OpenEvidence 2026-12-27: "An end date is
+    // never substituted for a missing event date. It may be used only as the
+    // latest possible date"; 2026-12-29: "Count none of the doses on record
+    // unless one can be shown to fall at least 6 months after the
+    // transplant".
+    test('is the latest the transplant can have been, not its date', () {
+      expect(observationEventDate(observations, '171'), isNull);
+      expect(
+        undatedTransplant([
+          VaxObservation(observationCode: '004'),
+          ...observations,
+        ], VaxDate(2020, 1, 1))?.firstRecorded,
+        VaxDate(2026, 1, 31),
+      );
     });
 
     test('the most recent of several transplants', () {
@@ -223,15 +236,34 @@ void main() {
       );
     });
 
-    test('Hib is timed from it, with a note asking for the date', () {
+    test('Hib is held, with a note giving the end plus 6 months as the '
+        'latest date', () {
+      // "If it has not passed: show 'transplant date needed', with end date
+      // + 6 months as a provisional latest date" (2026-12-27).
       final r = _forecast('2020-01-01', '2026-03-01', [
-        _condition('h', '004', onset: '2026-01-01'),
+        _condition('h', '004'),
         _condition('d', '171', abatement: '2026-02-01'),
       ]);
-      final hib = _group(r, 'Hib').map((f) => f.earliestDate).toList();
-      // "end date + 6 months" (Hib's minimum interval from 171).
-      expect(hib, contains(VaxDate(2026, 8, 1)));
+      final hib = _group(r, 'Hib').singleWhere((f) => f.isRiskForecast);
+      expect(hib.forecastReason, ForecastReason.transplantDateNeeded);
+      expect(hib.earliestDate, isNull);
       expect(_notes(r), contains('transplant-date-needed'));
+      expect(
+        r.patient.clinicalNotes
+            .singleWhere((n) => n.code == 'transplant-date-needed')
+            .text,
+        contains('2026/08/01'),
+      );
+    });
+
+    test('once the end plus 6 months has passed, dose 1 is due', () {
+      final r = _forecast('2020-01-01', '2026-09-01', [
+        _condition('h', '004'),
+        _condition('d', '171', abatement: '2026-02-01'),
+      ]);
+      final hib = _group(r, 'Hib').singleWhere((f) => f.isRiskForecast);
+      expect(hib.forecastReason, isNot(ForecastReason.transplantDateNeeded));
+      expect(hib.earliestDate, VaxDate(2026, 8, 1));
     });
 
     test('childhood Hib doses before it do not complete the series after '
@@ -244,10 +276,9 @@ void main() {
         _condition('h', '004', onset: '2026-01-15'),
         _condition('d', '171', abatement: '2026-02-01'),
       ]);
-      expect(
-        _group(r, 'Hib').map((f) => f.earliestDate),
-        contains(VaxDate(2026, 8, 1)),
-      );
+      final hib = _group(r, 'Hib').singleWhere((f) => f.isRiskForecast);
+      expect(hib.status, SeriesStatus.notComplete);
+      expect(hib.forecastReason, ForecastReason.transplantDateNeeded);
     });
   });
 
@@ -349,8 +380,30 @@ void main() {
     expect(pregnantOn(r.patient, VaxDate(2026, 4, 1)), isFalse);
   });
 
-  test('a Hib dose after the real transplant but before the recorded end is '
-      'not counted, and the note says so', () {
+  test('a Hib dose less than 6 months after the latest date the transplant '
+      'can have been is not counted, and the note says so', () {
+    final r = _forecast('2020-01-01', '2026-03-01', [
+      _dose('h1', '48', '2025-07-15'),
+      _dose('h2', '48', '2025-09-15'),
+      _dose('h3', '48', '2025-11-15'),
+      _condition('h', '004'),
+      _condition('d', '171', abatement: '2026-02-01'),
+    ]);
+    expect(
+      _group(r, 'Hib').singleWhere((f) => f.isRiskForecast).forecastReason,
+      ForecastReason.transplantDateNeeded,
+    );
+    expect(
+      r.patient.clinicalNotes
+          .singleWhere((n) => n.code == 'transplant-date-needed')
+          .text,
+      contains('were not counted'),
+    );
+  });
+
+  test('with the recipient record dated earlier than that end, doses 6 '
+      'months after the record count: "At least 6 months after the code was '
+      'first recorded | Yes" (OpenEvidence 2026-12-29)', () {
     final r = _forecast('2020-01-01', '2026-03-01', [
       _dose('h1', '48', '2025-07-15'),
       _dose('h2', '48', '2025-09-15'),
@@ -359,14 +412,8 @@ void main() {
       _condition('d', '171', abatement: '2026-02-01'),
     ]);
     expect(
-      _group(r, 'Hib').map((f) => f.earliestDate),
-      contains(VaxDate(2026, 8, 1)),
-    );
-    expect(
-      r.patient.clinicalNotes
-          .singleWhere((n) => n.code == 'transplant-date-needed')
-          .text,
-      contains('were not counted'),
+      _group(r, 'Hib').singleWhere((f) => f.isRiskForecast).status,
+      SeriesStatus.complete,
     );
   });
 }

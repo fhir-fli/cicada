@@ -599,6 +599,197 @@ void main() {
     });
   });
 
+  group('third review of 2026-12-29', () {
+    const adultDoses = ['2024-07-05', '2024-08-05', '2024-09-05'];
+    Map<String, dynamic> withFields(
+      String id,
+      String code,
+      Map<String, dynamic> fields,
+    ) => {
+      'name': 'condition',
+      'resource': <String, dynamic>{
+        ..._condition(id, code)['resource'] as Map<String, dynamic>,
+        ...fields,
+      },
+    };
+    const resolved = {
+      'clinicalStatus': {
+        'coding': [
+          {
+            'system':
+                'http://terminology.hl7.org/CodeSystem/condition-clinical',
+            'code': 'resolved',
+          },
+        ],
+      },
+    };
+    Map<String, dynamic> dateObservation(Map<String, dynamic> when) => {
+      'name': 'observation',
+      'resource': {
+        'resourceType': 'Observation',
+        'id': 'd',
+        'status': 'final',
+        'code': {
+          'coding': [
+            {'system': _cdsi, 'code': '171'},
+          ],
+        },
+        'subject': {'reference': 'Patient/1'},
+        ...when,
+      },
+    };
+    ForecastResult adult(List<Map<String, dynamic>> records) => _forecast(
+      '1980-01-01',
+      '2026-12-29',
+      [for (final (i, d) in adultDoses.indexed) _dose('h$i', d), ...records],
+    );
+
+    test('a transplant date known only by an end is a latest date: doses '
+        'count from 6 months after it and the forecast is held', () {
+      final r = _forecast('1980-01-01', '2026-12-29', [
+        _dose('h1', '2026-11-01'),
+        _dose('h2', '2026-11-29'),
+        _dose('h3', '2026-12-27'),
+        _condition('t', '004'),
+        withFields('d', '171', {
+          ...resolved,
+          'abatementDateTime': '2026-10-29',
+        }),
+      ]);
+      expect(_valid(r), 0);
+      expect(_hib(r).forecastReason, ForecastReason.transplantDateNeeded);
+      expect(_note(r).single.text, contains('2027/04/29'));
+      final period = _forecast('1980-01-01', '2026-12-29', [
+        _dose('h1', '2026-11-01'),
+        _condition('t', '004'),
+        dateObservation({
+          'effectivePeriod': {'end': '2026-10-29'},
+        }),
+      ]);
+      expect(_valid(period), 0);
+      expect(_hib(period).forecastReason, ForecastReason.transplantDateNeeded);
+    });
+
+    test('a transplant date begun before birth and ended after it counts no '
+        'dose before 6 months after its end', () {
+      final r = _forecast('2026-01-01', '2026-07-15', [
+        _dose('h1', '2026-03-01'),
+        _dose('h2', '2026-05-01'),
+        _dose('h3', '2026-07-01'),
+        _condition('t', '004'),
+        withFields('d', '171', {
+          ...resolved,
+          'onsetDateTime': '2025-08-15',
+          'abatementDateTime': '2026-02-01',
+        }),
+      ]);
+      expect(_valid(r), 0);
+      expect(_note(r), hasLength(1));
+    });
+
+    test('a transplant date sent as the value of an Observation is read', () {
+      for (final value in [
+        {'valueDateTime': '2024-08-20'},
+        {
+          'valuePeriod': {'start': '2024-08-01', 'end': '2024-08-20'},
+        },
+        {'valueDateTime': '2024-08-20', 'effectiveDateTime': '2026-12-01'},
+      ]) {
+        final r = adult([
+          _condition('t', '004', recorded: '2020-01-01'),
+          dateObservation(value),
+        ]);
+        expect(
+          observationEventDate(r.patient.observations.observation, '171'),
+          VaxDate(2024, 8, 20),
+          reason: '$value',
+        );
+        expect(_valid(r), 1, reason: '$value');
+      }
+    });
+
+    test('an onset with no upper bound dates nothing', () {
+      for (final onset in [
+        {
+          'onsetRange': {
+            'low': {'value': 40, 'unit': 'years'},
+          },
+        },
+        {
+          'onsetPeriod': {'start': '2020-01-01'},
+        },
+      ]) {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          _dose('h1', '2021-07-05'),
+          _dose('h2', '2021-08-05'),
+          _dose('h3', '2021-09-05'),
+          withFields('t', '004', onset),
+        ]);
+        expect(_valid(r), 0, reason: '$onset');
+        expect(
+          _hib(r).forecastReason,
+          ForecastReason.transplantDateNeeded,
+          reason: '$onset',
+        );
+        final dated = _forecast('1980-01-01', '2026-12-29', [
+          _dose('h1', '2021-07-05'),
+          _condition('t', '004'),
+          withFields('d', '171', onset),
+        ]);
+        expect(_valid(dated), 0, reason: '171 $onset');
+      }
+    });
+
+    test('a transplant date Condition with an onset and an end is its '
+        'end', () {
+      final r = adult([
+        _condition('t', '004'),
+        withFields('d', '171', {
+          ...resolved,
+          'onsetDateTime': '2024-01-01',
+          'abatementDateTime': '2024-08-20',
+        }),
+      ]);
+      expect(
+        observationEventDate(r.patient.observations.observation, '171'),
+        VaxDate(2024, 8, 20),
+      );
+      expect(_valid(r), 1);
+    });
+
+    test('an age with a part of a year, or with only a UCUM code, is '
+        'read', () {
+      VaxDate? start(Map<String, dynamic> age) => VaxDate.tryFhir(
+        periodOfCondition(
+          Condition.fromJson(
+            withFields('p', '007', {'onsetAge': age})['resource']
+                as Map<String, dynamic>,
+          ),
+          VaxDate(2001, 6, 15),
+        ).start,
+      );
+      expect(start({'value': 20.5, 'unit': 'years'}), VaxDate(2021, 12, 15));
+      expect(
+        start({
+          'value': 20,
+          'system': 'http://unitsofmeasure.org',
+          'code': 'a',
+        }),
+        VaxDate(2021, 6, 15),
+      );
+      expect(
+        start({
+          'value': 3,
+          'system': 'http://unitsofmeasure.org',
+          'code': 'mo',
+        }),
+        VaxDate(2001, 9, 15),
+      );
+      expect(start({'value': 2, 'unit': 'wk'}), VaxDate(2001, 6, 29));
+      expect(start({'value': 20, 'unit': 'furlongs'}), isNull);
+    });
+  });
+
   test('the reply marks the held forecast conditional, with the reason', () {
     final reply = forecastFromParameters(
       Parameters.fromJson(<String, dynamic>{

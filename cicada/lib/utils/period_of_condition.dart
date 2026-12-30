@@ -75,17 +75,26 @@ Period periodOfCondition(Condition condition, VaxDate birthdate) {
   );
 }
 
-/// The date [birthdate] plus an age. A whole number only: "44.0 years" is
-/// not an offset [VaxDate.change] reads (it returned the birth date, measured
-/// 2026-12-29, so a Condition with an onset age started at birth), and a
-/// part of a year or month has no one length in days.
-VaxDate? dateFromAge(VaxDate birthdate, Age age) =>
-    _dateFromValue(birthdate, age.value?.valueDouble, age.unit?.valueString);
+/// The date [birthdate] plus an age. The unit is read from the UCUM code
+/// first (R4B Age, invariant age-1: "There SHALL be a code if there is a
+/// value and it SHALL be an expression of time", hl7.fhir.r4b.core#4.3.0
+/// StructureDefinition-Age.json), then from the unit text. A part of a year
+/// is whole months and a part of a month whole days of 30, rounded down:
+/// [VaxDate.change] reads whole numbers only ("44.0 years" returned the
+/// birth date, measured 2026-12-29, so a Condition with an onset age started
+/// at birth).
+VaxDate? dateFromAge(VaxDate birthdate, Age age) => _dateFromValue(
+  birthdate,
+  age.value?.valueDouble,
+  age.code?.valueString,
+  age.unit?.valueString,
+);
 
 VaxDate? dateFromQuantity(VaxDate birthdate, Quantity quantity) =>
     _dateFromValue(
       birthdate,
       quantity.value?.valueDouble,
+      quantity.code?.valueString,
       quantity.unit?.valueString,
     );
 
@@ -93,7 +102,8 @@ VaxDate? dateFromQuantity(VaxDate birthdate, Quantity quantity) =>
 /// whole unit. Aged 44 years runs to the day before the 45th birthday.
 VaxDate? lastDayOfAge(VaxDate birthdate, Quantity age) => _dateFromValue(
   birthdate,
-  age.value?.valueDouble,
+  age.value?.valueDouble?.floorToDouble(),
+  age.code?.valueString,
   age.unit?.valueString,
   more: 1,
 )?.change('-1 day');
@@ -101,19 +111,29 @@ VaxDate? lastDayOfAge(VaxDate birthdate, Quantity age) => _dateFromValue(
 VaxDate? _dateFromValue(
   VaxDate birthdate,
   double? value,
+  String? code,
   String? unit, {
   int more = 0,
 }) {
-  if (value == null || unit == null || value != value.truncateToDouble()) {
-    return null;
-  }
-  final word = switch (unit.toLowerCase()) {
-    'year' || 'years' || 'a' || 'y' => 'years',
-    'month' || 'months' || 'm' => 'months',
-    'day' || 'days' || 'd' => 'days',
-    _ => null,
+  if (value == null || value < 0) return null;
+  final word =
+      const {'a': 'years', 'mo': 'months', 'wk': 'weeks', 'd': 'days'}[code] ??
+      switch (unit?.toLowerCase()) {
+        'year' || 'years' || 'yr' || 'yrs' || 'a' || 'y' => 'years',
+        'month' || 'months' || 'mo' || 'mos' || 'm' => 'months',
+        'week' || 'weeks' || 'wk' || 'wks' || 'w' => 'weeks',
+        'day' || 'days' || 'd' => 'days',
+        _ => null,
+      };
+  if (word == null) return null;
+  final whole = value.floor();
+  final part = value - whole;
+  final date = birthdate.change('${whole + more} $word');
+  return switch (word) {
+    _ when part == 0 => date,
+    'years' => date.change('${(part * 12).floor()} months'),
+    'months' => date.change('${(part * 30).floor()} days'),
+    'weeks' => date.change('${(part * 7).floor()} days'),
+    _ => date,
   };
-  return word == null
-      ? null
-      : birthdate.change('${value.toInt() + more} $word');
 }

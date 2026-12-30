@@ -137,6 +137,19 @@ class PatientForAssessment extends _$PatientForAssessment {
               final observation = parameter.resource! as Observation;
               chartObservations.add(observation);
               final code = _observationConcept(observation);
+              // An Observation whose value is a date states that date: R4B
+              // Observation.value[x] takes dateTime and Period
+              // (hl7.fhir.r4b.core#4.3.0 StructureDefinition-Observation.json,
+              // read 2026-12-29), and HL7's version 2 map writes an OBX-5 of
+              // type DT there. Read for the transplant date (171) only, the
+              // one observation that is itself a date.
+              final stated = _periodOf(observation.valueX);
+              if (code != null && stated != null) {
+                _statedDates[code] = (
+                  period: stated,
+                  point: _isPoint(observation.valueX),
+                );
+              }
               if (code != null) {
                 otherResourceCodes.add((
                   code: code,
@@ -749,7 +762,14 @@ class PatientForAssessment extends _$PatientForAssessment {
             : transplantDatedObservations.contains(obs.observationCode)
             ? transplantDateSinceBirth(
                 obs.observationCode,
-                latestTransplantPeriod(pair.period),
+                latestTransplantPeriod(
+                  obs.observationCode == transplantDateObservation
+                      ? _statedDates[pair.code]?.period ?? pair.period
+                      : pair.period,
+                  point: obs.observationCode == transplantDateObservation
+                      ? _statedDates[pair.code]?.point ?? pair.point
+                      : pair.point,
+                ),
                 bd,
               )
             : pair.period;
@@ -786,9 +806,10 @@ class PatientForAssessment extends _$PatientForAssessment {
         // shown to follow it; one dated before birth dates nothing
         // (OpenEvidence 2026-12-29: "The transplant happened between birth
         // and the date a 'transplant status' code was first recorded").
+        // A completed procedure with only an end was over on that day.
         final performed =
             VaxDate.tryFhirEnd(pair.period?.end) ??
-            VaxDate.tryFhirEnd(pair.period?.start);
+            (pair.point ? VaxDate.tryFhirEnd(pair.period?.start) : null);
         final transplantDate =
             pair.procedure &&
                 obs.observationCode == stemCellTransplantObservation &&
@@ -1233,6 +1254,9 @@ CodeableConcept? _observationConcept(Observation observation) {
 /// Period.end (hl7.fhir.r4.core#4.0.1 StructureDefinition-Period.json, read
 /// 2026-12-28, verbatim): "If the end of the period is missing, it means no
 /// end was known or planned", so only a Period without an end is ongoing.
+/// The date an Observation states as its value, kept with its code object.
+final _statedDates = Expando<({Period period, bool point})>();
+
 bool _isPoint(dynamic value) => value is FhirDateTime || value is FhirInstant;
 
 Period? _periodOf(dynamic value) => switch (value) {
