@@ -536,9 +536,10 @@ missing: the dose does not satisfy the interval, and the forecast says the
 date is needed.
 
 **A second question on the same interval.** With a dated transplant, the
-absolute minimum interval of 0 days makes a Hib dose given the day after the
-transplant valid (measured in cicada: transplant 2026-01-15, dose 2026-02-15,
-evaluated Valid as dose 1). ACIP's text, and the series' own description, put
+absolute minimum interval of 0 days makes a Hib dose given on the day of the
+transplant, or any day after, valid (measured in cicada: transplant
+2026-01-15, doses on 2026-01-15, 2026-01-16 and 2026-02-15 each evaluated
+Valid as dose 1). ACIP's text, and the series' own description, put
 dose 1 at 6 to 12 months after the transplant. Is 0 days intended?
 
 Cicada counts a dose after an undated transplant only when it is at least 6

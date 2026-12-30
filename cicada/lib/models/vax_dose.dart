@@ -477,7 +477,7 @@ class VaxDose {
         // transplant known only by an end date ([observationEventDate]).
         final undated =
             interval.fromRelevantObs?.code == transplantDateObservation
-            ? undatedTransplant(observations?.observation)
+            ? undatedTransplant(observations?.observation, dob)
             : null;
         if (undated != null) {
           final shownFrom = shownAfterTransplantFrom(undated, interval.minInt);

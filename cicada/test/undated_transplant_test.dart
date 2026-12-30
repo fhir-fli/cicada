@@ -312,6 +312,132 @@ void main() {
     },
   );
 
+  group('review of 2026-12-29', () {
+    Map<String, dynamic> procedure(String id, Map<String, dynamic> performed) =>
+        {
+          'name': 'procedure',
+          'resource': {
+            'resourceType': 'Procedure',
+            'id': id,
+            'status': 'completed',
+            'code': {
+              'coding': [
+                {'system': 'http://snomed.info/sct', 'code': '234336002'},
+              ],
+            },
+            'subject': {'reference': 'Patient/1'},
+            ...performed,
+          },
+        };
+
+    test('a year-only recorded date is the last day of its year', () {
+      final r = _forecast('1980-01-01', '2026-12-29', [
+        _dose('h1', '2024-07-01'),
+        _dose('h2', '2024-08-01'),
+        _dose('h3', '2024-09-01'),
+        _condition('t', 'Z94.84', system: _icd, recorded: '2024'),
+      ]);
+      expect(_valid(r), 0);
+      // 2024-12-31 plus 6 months: there is no 31 June, so 1 July.
+      expect(_hib(r).earliestDate, VaxDate(2025, 7, 1));
+      expect(_note(r), hasLength(1));
+    });
+
+    test('a month-only onset is the last day of its month', () {
+      final r = _forecast('1980-01-01', '2026-12-01', [
+        _condition('t', '004', onset: '2026-06'),
+      ]);
+      expect(_hib(r).forecastReason, ForecastReason.transplantDateNeeded);
+      expect(_note(r).single.text, contains('2026/12/30'));
+    });
+
+    test('a year-only Procedure date is the last day of its year', () {
+      final r = _forecast('1980-01-01', '2026-12-29', [
+        _dose('h1', '2024-07-01'),
+        _dose('h2', '2024-08-01'),
+        _dose('h3', '2024-09-01'),
+        procedure('p', {'performedDateTime': '2024'}),
+      ]);
+      expect(_valid(r), 0);
+      expect(_hib(r).status, SeriesStatus.notComplete);
+    });
+
+    test('a record dated before birth counts no dose given before 6 months '
+        'of age', () {
+      for (final onset in ['1900-01-01', '2025-08-15']) {
+        final r = _forecast('2026-01-01', '2026-06-01', [
+          _dose('h1', '2026-03-01'),
+          _dose('h2', '2026-04-01'),
+          _dose('h3', '2026-05-01'),
+          _condition('t', 'Z94.84', system: _icd, onset: onset),
+        ]);
+        expect(_valid(r), 0, reason: onset);
+        expect(
+          _hib(r).forecastReason,
+          ForecastReason.transplantDateNeeded,
+          reason: onset,
+        );
+        expect(_note(r), hasLength(1), reason: onset);
+      }
+    });
+
+    test('a Procedure dated before birth does not date the transplant', () {
+      final r = _forecast('2026-01-01', '2026-06-01', [
+        _dose('h1', '2026-03-01'),
+        procedure('p', {'performedDateTime': '2020-01-01'}),
+      ]);
+      expect(_valid(r), 0);
+      expect(_note(r), hasLength(1));
+    });
+
+    test('a Procedure over a period is dated by its end', () {
+      final r = _forecast('1980-01-01', '2026-12-29', [
+        _dose('h1', '2019-05-01'),
+        procedure('p', {
+          'performedPeriod': {'start': '2019-02-01', 'end': '2019-06-01'},
+        }),
+      ]);
+      expect(
+        observationEventDate(r.patient.observations.observation, '171'),
+        VaxDate(2019, 6, 1),
+      );
+      expect(_valid(r), 0);
+      final endOnly = _forecast('1980-01-01', '2026-12-29', [
+        procedure('p', {
+          'performedPeriod': {'end': '2019-06-01'},
+        }),
+      ]);
+      expect(
+        observationEventDate(endOnly.patient.observations.observation, '171'),
+        VaxDate(2019, 6, 1),
+      );
+    });
+
+    test('after a dated transplant the forecast is for the transplant '
+        "series' own dose, not one after the childhood doses", () {
+      final r = _forecast('2023-06-01', '2026-12-29', [
+        _dose('h1', '2023-08-01'),
+        _dose('h2', '2023-10-01'),
+        _dose('h3', '2023-12-01'),
+        _dose('h4', '2024-09-01'),
+        _condition('t', '004'),
+        _condition('d', '171', onset: '2025-12-01'),
+      ]);
+      expect(_valid(r), 0);
+      expect(_hib(r).doseNumber, 1);
+    });
+
+    test('a patient too young for the series still gets the note', () {
+      final r = _forecast('2026-12-01', '2026-12-29', [
+        _condition('t', 'Z94.84', system: _icd),
+      ]);
+      expect(
+        _note(r).single.text,
+        contains('No post-transplant Hib dose can be due before 6 months'),
+      );
+    });
+  });
+
   test('the reply marks the held forecast conditional, with the reason', () {
     final reply = forecastFromParameters(
       Parameters.fromJson(<String, dynamic>{

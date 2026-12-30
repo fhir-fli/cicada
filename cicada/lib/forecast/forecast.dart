@@ -571,15 +571,15 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
       // number from the union of valid doses across all best series so a
       // prior valid dose counts whichever series evaluated it.
       //
-      // Not after a stem cell transplant with no transplant date: the
-      // childhood doses are the ones that did not count (OpenEvidence
-      // 2026-12-29, [undatedTransplant]), so the series keeps its own dose
-      // number.
+      // Not for the series after a stem cell transplant, dated or not: CDC's
+      // data gives it "regardless of vaccination history", and the childhood
+      // doses are the ones that did not count in it (OpenEvidence 2026-12-29:
+      // "Earlier doses do not substitute"), so it keeps its own dose number.
       int? riskUnionDoseNum;
-      final undated =
-          riskBest.any((s) => intervalFromTransplantDate(s.series) != null) &&
-          undatedTransplant(patient.observations.observation) != null;
-      if (riskBest.isNotEmpty && standardBest.isNotEmpty && !undated) {
+      final afterTransplant = riskBest.any(
+        (s) => intervalFromTransplantDate(s.series) != null,
+      );
+      if (riskBest.isNotEmpty && standardBest.isNotEmpty && !afterTransplant) {
         final uniqueValidDoseIds = <String>{};
         for (final s in bestList) {
           for (final d in s.evaluatedDoses) {
@@ -1039,7 +1039,10 @@ ClinicalNote? _undatedTransplantNote(
   VaxPatient patient,
   Map<String, VaxAntigen> agMap,
 ) {
-  final undated = undatedTransplant(patient.observations.observation);
+  final undated = undatedTransplant(
+    patient.observations.observation,
+    patient.birthdate,
+  );
   if (undated == null) return null;
   final timed = [
     for (final antigen in agMap.values)
@@ -1047,18 +1050,20 @@ ClinicalNote? _undatedTransplantNote(
         for (final s in group.series)
           if (intervalFromTransplantDate(s.series) != null) s,
   ];
-  if (timed.isEmpty ||
-      timed.any((s) => s.seriesStatus == SeriesStatus.complete)) {
-    return null;
-  }
-  final series = timed.first;
-  final interval = intervalFromTransplantDate(series.series)!;
+  if (timed.any((s) => s.seriesStatus == SeriesStatus.complete)) return null;
+  // A patient too young for the series (under 6 weeks) has none in play and
+  // still gets the note: "in every undated case".
+  final series = timed.firstOrNull;
+  final interval = series == null
+      ? transplantDateInterval
+      : intervalFromTransplantDate(series.series);
+  if (interval == null) return null;
   final shownFrom = shownAfterTransplantFrom(undated, interval.minInt);
   // The same deviation from Table 6-17: the doses listed as not counted are
   // those given before [shownFrom].
   return undatedTransplantNote(
     transplant: undated,
-    uncounted: series.doses
+    uncounted: (series?.doses ?? const <VaxDose>[])
         .where(
           (d) =>
               !d.inadvertent && (shownFrom == null || d.dateGiven < shownFrom),
@@ -1066,7 +1071,9 @@ ClinicalNote? _undatedTransplantNote(
         .length,
     shownFrom: shownFrom,
     minimumInterval: interval.minInt,
-    onHold: series.forecastReason == ForecastReason.transplantDateNeeded,
+    onHold:
+        series == null ||
+        series.forecastReason == ForecastReason.transplantDateNeeded,
     infant:
         patient.assessmentDate <
         patient.birthdate.changeNullableOrElse(

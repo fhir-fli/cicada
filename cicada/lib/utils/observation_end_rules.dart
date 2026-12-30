@@ -316,9 +316,19 @@ VaxDate? observationEventDate(
   VaxDate? latest(Iterable<VaxDate?> dates) => dates
       .whereType<VaxDate>()
       .fold<VaxDate?>(null, (a, b) => a == null || b > a ? b : a);
-  final start = latest(mine.map((o) => VaxDate.tryFhir(o.period?.start)));
+  final transplant = int.tryParse(code) == int.parse(transplantDateObservation);
+  // A transplant date with no day or no month is the last day it can mean:
+  // doses count only when shown to follow the transplant (OpenEvidence
+  // 2026-12-29, [undatedTransplant]).
+  final start = latest(
+    mine.map(
+      (o) => transplant
+          ? VaxDate.tryFhirEnd(o.period?.start)
+          : VaxDate.tryFhir(o.period?.start),
+    ),
+  );
   if (start != null) return start;
-  if (int.tryParse(code) != int.parse(transplantDateObservation)) return null;
+  if (!transplant) return null;
   return latest(mine.map((o) => VaxDate.tryFhirEnd(o.period?.end)));
 }
 
@@ -332,13 +342,19 @@ VaxDate? observationEventDate(
 /// "Count none of the doses on record unless one can be shown to fall at
 /// least 6 months after the transplant", and "The transplant happened between
 /// birth and the date a 'transplant status' code was first recorded", so that
-/// date is the latest the transplant can have been. CDC mode only: WHO mode
+/// date is the latest the transplant can have been. A date without a day or
+/// a month is read as the last day it can mean ([VaxDate.tryFhirEnd]), and
+/// one before the birth date [dob] as the birth date: "Before age 6 months |
+/// Never | Cannot be 6 months after any transplant". CDC mode only: WHO mode
 /// numbers its observations its own way.
 typedef UndatedTransplant = ({VaxDate? firstRecorded});
 
 /// The [UndatedTransplant] among [observations], or null when no transplant
 /// is recorded or its date is.
-UndatedTransplant? undatedTransplant(List<VaxObservation>? observations) {
+UndatedTransplant? undatedTransplant(
+  List<VaxObservation>? observations,
+  VaxDate dob,
+) {
   if (currentForecastMode != ForecastMode.cdc || observations == null) {
     return null;
   }
@@ -349,13 +365,20 @@ UndatedTransplant? undatedTransplant(List<VaxObservation>? observations) {
       observationEventDate(observations, transplantDateObservation) != null) {
     return null;
   }
-  return (
-    firstRecorded: recipient
-        .map((o) => VaxDate.tryFhir(o.period?.start))
-        .whereType<VaxDate>()
-        .fold<VaxDate?>(null, (a, b) => a == null || b < a ? b : a),
-  );
+  final first = recipient
+      .map((o) => VaxDate.tryFhirEnd(o.period?.start))
+      .whereType<VaxDate>()
+      .fold<VaxDate?>(null, (a, b) => a == null || b < a ? b : a);
+  return (firstRecorded: first == null || first >= dob ? first : dob);
 }
+
+/// The interval from the transplant date (171) in the active supporting
+/// data, for a patient no series of it applies to yet (under 6 weeks old).
+Interval? get transplantDateInterval => activeAntigenMap.values
+    .expand((d) => d.series ?? const <Series>[])
+    .map(intervalFromTransplantDate)
+    .whereType<Interval>()
+    .firstOrNull;
 
 /// The first date on which a dose is shown to be at least [minimumInterval]
 /// (the series' minimum interval from the transplant date, "6 months") after

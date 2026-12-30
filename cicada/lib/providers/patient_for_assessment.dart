@@ -772,11 +772,19 @@ class PatientForAssessment extends _$PatientForAssessment {
         // as one first recorded on the earlier date ([undatedTransplant];
         // OpenEvidence 2026-12-29: its rule "holds only if ... there has
         // been no later transplant"). CALCDTINT-9 takes the most recent.
-        final performed = pair.period?.start;
+        // A procedure over a period, or dated without a day or a month, is
+        // dated by the last day it can mean, so no dose counts that is not
+        // shown to follow it; one dated before birth dates nothing
+        // (OpenEvidence 2026-12-29: "The transplant happened between birth
+        // and the date a 'transplant status' code was first recorded").
+        final performed =
+            VaxDate.tryFhirEnd(pair.period?.end) ??
+            VaxDate.tryFhirEnd(pair.period?.start);
         final transplantDate =
             pair.procedure &&
                 obs.observationCode == stemCellTransplantObservation &&
-                performed?.valueDateTime != null &&
+                performed != null &&
+                performed >= bd &&
                 currentForecastMode == ForecastMode.cdc
             ? (activeScheduleData.observations?.observation ??
                       const <VaxObservation>[])
@@ -787,7 +795,7 @@ class PatientForAssessment extends _$PatientForAssessment {
           apply(
             (
               observation: transplantDate.copyWith(
-                period: Period(start: performed),
+                period: Period(start: performed?.toFhirDateTime()),
               ),
               assertion: AllergyAssertion.met,
               reason: null,

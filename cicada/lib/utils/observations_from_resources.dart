@@ -163,10 +163,17 @@ Period _byEndRule(String? code, Condition condition, Period given) {
   // (oe_answers/undated-transplant-hib-2026-12-29.md), "The transplant
   // happened between birth and the date a 'transplant status' code was first
   // recorded" ([undatedTransplant]).
-  final period =
-      code == stemCellTransplantObservation &&
-          given.start?.valueDateTime == null &&
-          condition.recordedDate?.valueDateTime != null
+  // An onset with no day or no month is kept as written, so the latest day
+  // it can mean is still known ([periodOfCondition] makes it a whole date).
+  final onset = condition.onsetDateTime;
+  final partialOnset =
+      onset?.year != null && (onset!.month == null || onset.day == null);
+  final period = code != stemCellTransplantObservation
+      ? given
+      : partialOnset
+      ? Period(start: onset, end: given.end)
+      : given.start?.valueDateTime == null &&
+            condition.recordedDate?.valueDateTime != null
       ? Period(start: condition.recordedDate, end: given.end)
       : given;
   final end = VaxDate.tryFhir(period.end);

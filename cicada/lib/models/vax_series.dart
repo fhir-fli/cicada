@@ -373,7 +373,7 @@ class VaxSeries {
           (i) => i.fromRelevantObs?.code == transplantDateObservation,
         );
     if (fromTransplant == null) return;
-    final undated = undatedTransplant(observations.observation);
+    final undated = undatedTransplant(observations.observation, dob);
     if (undated == null) return;
     final shownFrom = shownAfterTransplantFrom(undated, fromTransplant.minInt);
     if (shownFrom == null || assessmentDate < shownFrom) {
@@ -931,7 +931,7 @@ class VaxSeries {
     // latest it can have been (OpenEvidence 2026-12-29, [undatedTransplant]).
     return observationEventDate(observations.observation, relevantObs?.code) ??
         (relevantObs?.code == transplantDateObservation
-            ? undatedTransplant(observations.observation)?.firstRecorded
+            ? undatedTransplant(observations.observation, dob)?.firstRecorded
             : null);
   }
 

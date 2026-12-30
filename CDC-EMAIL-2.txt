@@ -55,7 +55,7 @@ Finding 16: a stem cell transplant with no transplant date counts every earlier 
 
 Fix: a rule for an interval from a relevant observation whose date is missing: the dose does not satisfy the interval, and the forecast says the date is needed.
 
-A second question on the same interval: with a dated transplant, the absolute minimum of 0 days makes a Hib dose given the day after the transplant valid, where the series text says 6 to 12 months after a successful transplant. Is 0 days intended?
+A second question on the same interval: with a dated transplant, the absolute minimum of 0 days makes a Hib dose given on the day of the transplant, or any day after, valid, where the series text says 6 to 12 months after a successful transplant. Is 0 days intended?
 
 One more test case belongs with finding 5 of my first email: 2016-UC-0165 (pneumococcal, the same interval question as 2016-UC-0173 and 2016-UC-0178).
 
