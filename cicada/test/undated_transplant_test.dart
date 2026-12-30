@@ -1608,6 +1608,205 @@ void main() {
         isNull,
       );
     });
+
+    group('eighth review of 2026-12-30', () {
+      const resolved = {
+        'clinicalStatus': {
+          'coding': [
+            {
+              'system':
+                  'http://terminology.hl7.org/CodeSystem/condition-clinical',
+              'code': 'resolved',
+            },
+          ],
+        },
+      };
+      const late = ['2024-07-10', '2024-08-08', '2024-09-05'];
+      Map<String, dynamic> coding(String system, String code) => {
+        'system': system,
+        'code': code,
+      };
+      const yn = 'http://terminology.hl7.org/CodeSystem/v2-0136';
+      VaxDate? dateOf(ForecastResult r) =>
+          observationEventDate(r.patient.observations.observation, '171');
+      void held(ForecastResult r, String reason) {
+        expect(_valid(r), 0, reason: reason);
+        expect(
+          _hib(r).forecastReason,
+          ForecastReason.transplantDateNeeded,
+          reason: reason,
+        );
+      }
+
+      test('an abatement age "older than" has no latest day', () {
+        const over = {'value': 44, 'unit': 'years', 'comparator': '>'};
+        for (final abatement in <Map<String, dynamic>>[
+          {'abatementAge': over},
+          {
+            'abatementRange': {'high': over},
+          },
+        ]) {
+          held(
+            _forecast('1980-01-01', '2026-12-29', [
+              ...doses(['2025-10-01', '2025-11-01', '2025-12-01']),
+              _condition('t', '004'),
+              withFields('d', '171', {...resolved, ...abatement}),
+            ]),
+            '$abatement',
+          );
+        }
+      });
+
+      test('a start given as the year or month of birth, with no end, is '
+          'not before birth', () {
+        for (final start in ['2025', '2025-06']) {
+          held(
+            _forecast('2025-06-15', '2026-12-29', [
+              ...doses(['2026-01-05', '2026-02-05', '2026-03-05']),
+              resource('a', 'Procedure', sct, '234336002', {
+                'performedDateTime': '2025-07-01',
+              }),
+              resource('b', 'Procedure', sct, '234336002', {
+                'performedPeriod': {'start': start},
+              }),
+            ]),
+            start,
+          );
+        }
+      });
+
+      test('a transplant date observation whose value says anything but '
+          'yes or the date code dates nothing', () {
+        Map<String, dynamic> observation(
+          String codeSystem,
+          String code,
+          List<Map<String, dynamic>> value, [
+          Map<String, dynamic> more = const {},
+        ]) => resource('o', 'Observation', codeSystem, code, {
+          'valueCodeableConcept': {'coding': value},
+          'effectiveDateTime': '2024-01-10',
+          ...more,
+        });
+        const loinc = 'http://loinc.org';
+        const snomedNo = 'http://snomed.info/sct';
+        final nothing = <String, Map<String, dynamic>>{
+          'date code beside a no': observation(loinc, '30945-0', [
+            coding(_cdsi, '171'),
+            coding(yn, 'N'),
+          ]),
+          'date code beside unknown': observation(loinc, '30945-0', [
+            coding(_cdsi, '171'),
+            coding(snomedNo, '261665006'),
+          ]),
+          'date code with a reason the value is absent': observation(
+            loinc,
+            '30945-0',
+            [coding(_cdsi, '171')],
+            {
+              'dataAbsentReason': {
+                'coding': [
+                  coding(
+                    'http://terminology.hl7.org/CodeSystem/data-absent-reason',
+                    'unknown',
+                  ),
+                ],
+              },
+            },
+          ),
+          'yes beside a no of another system': observation(_cdsi, '171', [
+            coding(yn, 'Y'),
+            coding(snomedNo, '373067005'),
+          ]),
+        };
+        for (final MapEntry(key: name, value: o) in nothing.entries) {
+          final r = _forecast('1980-01-01', '2026-12-29', [
+            ...doses(late),
+            _condition('t', '004'),
+            o,
+          ]);
+          expect(dateOf(r), isNull, reason: name);
+          held(r, name);
+        }
+        // The observation's own code repeated as its value says nothing
+        // against the date.
+        final own = _forecast('1980-01-01', '2026-12-29', [
+          _condition('t', '004'),
+          observation(_cdsi, '171', [coding(_cdsi, '171')]),
+        ]);
+        expect(dateOf(own), VaxDate(2024, 1, 10));
+      });
+
+      test('a Procedure coded as the transplant date is read like any '
+          'transplant Procedure', () {
+        final text = _forecast('1980-01-01', '2026-12-29', [
+          _condition('t', '004'),
+          resource('p', 'Procedure', _cdsi, '171', {
+            'performedString': '2024-01-10',
+          }),
+        ]);
+        expect(dateOf(text), VaxDate(2024, 1, 10));
+        for (final when in <Map<String, dynamic>>[
+          {
+            'performedAge': {'value': 44, 'unit': 'years', 'comparator': '>'},
+          },
+          {
+            'performedRange': {
+              'low': {'value': 46, 'unit': 'years'},
+            },
+          },
+        ]) {
+          held(
+            _forecast('1980-01-01', '2026-12-29', [
+              ...doses(late),
+              resource('a', 'Procedure', sct, '234336002', {
+                'performedDateTime': '2024-01-10',
+              }),
+              resource('p', 'Procedure', _cdsi, '171', when),
+            ]),
+            '$when',
+          );
+        }
+      });
+
+      test('an onset that starts after the abatement, with no end, has no '
+          'latest day', () {
+        for (final onset in <Map<String, dynamic>>[
+          {
+            'onsetPeriod': {'start': '2025-03-01'},
+          },
+          {
+            'onsetRange': {
+              'low': {'value': 45, 'unit': 'years'},
+            },
+          },
+        ]) {
+          held(
+            _forecast('1980-01-01', '2026-12-29', [
+              ...doses(late),
+              _condition('t', '004'),
+              withFields('d', '171', {
+                ...resolved,
+                ...onset,
+                'abatementDateTime': '2024-01-01',
+              }),
+            ]),
+            '$onset',
+          );
+        }
+      });
+
+      test('the note names the record that has no end', () {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          _condition('t', '004'),
+          resource('o', 'Observation', _cdsi, '171', {
+            'valuePeriod': {'start': '2025-03-01'},
+          }),
+        ]);
+        final note = _note(r).single;
+        expect(note.references, contains('Observation/o'));
+        expect(note.text, contains('a date or an end date'));
+      });
+    });
   });
 
   test('the reply marks the held forecast conditional, with the reason', () {

@@ -372,17 +372,17 @@ typedef UndatedTransplant = ({VaxDate? noLaterThan, bool openEnded});
 /// than its last day: a period, an age or an age range (the last day of the
 /// age, [lastDayOfAge]), a Condition with an abatement. OpenEvidence
 /// 2026-12-27: an end date "may be used only as the latest possible date of
-/// a one-time event". A period with no end and a range with no upper age say
-/// nothing (R4B Period.end: "If the end of the period is missing, it means
-/// no end was known or planned at the time the instance was created";
-/// Range.high: "If the high element is missing, the high boundary is not
-/// known", read 2026-12-29 in hl7.fhir.r4b.core#4.3.0). A date before birth
-/// says nothing either: "The transplant happened between birth and the date
-/// a 'transplant status' code was first recorded".
+/// a one-time event". A date before birth says nothing: "The transplant
+/// happened between birth and the date a 'transplant status' code was first
+/// recorded".
 ///
 /// A record that starts and gives no end ([noEarlierThan]: a period with a
 /// start only, an age range with only a lower age) shows a transplant at or
-/// after that day with no latest day, so it may be the most recent one:
+/// after that day with no latest day (R4B Period.end: "If the end of the
+/// period is missing, it means no end was known or planned at the time the
+/// instance was created"; Range.high: "If the high element is missing, the
+/// high boundary is not known", read 2026-12-29 in hl7.fhir.r4b.core#4.3.0),
+/// so it may be the most recent one:
 /// while such a record stands the transplant has no latest day at all
 /// (OpenEvidence 2026-12-27: "If there was more than one transplant, time
 /// from the most recent").
@@ -408,6 +408,7 @@ TransplantWhen transplantWhen(
   // The first day the start can mean: a period is no later than its end,
   // whatever its start, unless it is written the wrong way round.
   final start = VaxDate.tryFhir(period?.start);
+  final startLast = VaxDate.tryFhirEnd(period?.start);
   final end = VaxDate.tryFhirEnd(period?.end);
   if (end != null && start == end) {
     return _sinceBirth((on: end, noLaterThan: null, noEarlierThan: null), dob);
@@ -417,7 +418,11 @@ TransplantWhen transplantWhen(
     noLaterThan: end == null || start == null || end > start
         ? end
         : VaxDate.tryFhirEnd(period?.start),
-    noEarlierThan: end == null ? start : null,
+    // A start with no end. A year or month that birth falls in is not
+    // before birth: the transplant was then no earlier than birth.
+    noEarlierThan: end != null || start == null || startLast! < dob
+        ? null
+        : (start < dob ? dob : start),
   ), dob);
 }
 
@@ -464,7 +469,6 @@ TransplantWhen transplantWhenOfCondition(
 }) {
   VaxDate? text(FhirString? s) =>
       VaxDate.tryFhirEnd(FhirDateTime.tryParse(s?.valueString));
-  VaxDate? age(Quantity? q) => q == null ? null : lastDayOfAge(dob, q);
   final onset =
       VaxDate.tryFhirEnd(condition.onsetDateTime) ??
       text(condition.onsetString);
@@ -485,13 +489,35 @@ TransplantWhen transplantWhenOfCondition(
             'http://terminology.hl7.org/CodeSystem/condition-clinical' &&
         c.code?.toString().toLowerCase() == 'active',
   );
+  // An abatement age "older than" has no latest day ([periodOfAges]).
+  final abatedAge = periodOfAges(
+    dob,
+    high: condition.abatementAge ?? condition.abatementRange?.high,
+  );
   final abated = active || !abatement
       ? null
       : VaxDate.tryFhirEnd(condition.abatementDateTime) ??
             text(condition.abatementString) ??
             VaxDate.tryFhirEnd(condition.abatementPeriod?.end) ??
-            age(condition.abatementAge ?? condition.abatementRange?.high);
+            VaxDate.tryFhirEnd(abatedAge?.end);
+  final opened = onset == null ? onsetSpan.noEarlierThan : null;
+  if (!active && abatement && abated == null && abatedAge?.start != null) {
+    return _sinceBirth((
+      on: null,
+      noLaterThan: null,
+      noEarlierThan: VaxDate.tryFhir(abatedAge?.start),
+    ), dob);
+  }
   if (abated != null) {
+    // An onset that starts after the abatement and gives no end contradicts
+    // it: the record then has no latest day.
+    if (opened != null && opened > abated) {
+      return _sinceBirth((
+        on: null,
+        noLaterThan: null,
+        noEarlierThan: opened,
+      ), dob);
+    }
     final began = onset ?? onsetSpan.on ?? onsetSpan.noLaterThan;
     return _sinceBirth((
       on: null,
@@ -502,7 +528,7 @@ TransplantWhen transplantWhenOfCondition(
   return _sinceBirth((
     on: onset ?? onsetSpan.on,
     noLaterThan: onsetSpan.noLaterThan,
-    noEarlierThan: onset == null ? onsetSpan.noEarlierThan : null,
+    noEarlierThan: opened,
   ), dob);
 }
 
@@ -593,9 +619,9 @@ Interval? get transplantDateInterval => activeAntigenMap.values
 /// The first date on which a dose is shown to be at least [minimumInterval]
 /// (the series' minimum interval from the transplant date, "6 months") after
 /// [transplant]: that long after the latest day the records allow it. Null
-/// when no record has a date, so no dose is shown to be. OpenEvidence 2026-12-29:
-/// "At least 6 months after the code was first recorded | Yes"; "In between
-/// | No".
+/// when no record has a date, so no dose is shown to be. OpenEvidence
+/// 2026-12-29: "At least 6 months after the code was first recorded | Yes";
+/// "In between | No".
 VaxDate? shownAfterTransplantFrom(
   UndatedTransplant transplant,
   String? minimumInterval,
@@ -662,7 +688,7 @@ ClinicalNote undatedTransplantNote({
       'Three doses are recommended starting 6 to 12 months after transplant, '
       'regardless of earlier vaccination.';
   final recorded = transplant.openEnded
-      ? 'Give that record its end date, or correct it.'
+      ? 'Give that record a date or an end date, or correct it.'
       : first == null
       ? 'No transplant record has a date.'
       : contraindicated

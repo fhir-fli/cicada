@@ -156,24 +156,27 @@ class PatientForAssessment extends _$PatientForAssessment {
                     FhirDateTime.tryParse(observation.valueString?.valueString),
                   );
               final value = observation.valueX;
-              final answers = value is CodeableConcept
+              final codings = value is CodeableConcept
                   ? (value.coding ?? const <Coding>[])
-                        .where(
-                          (c) => _yesNoSystems.contains(c.system?.toString()),
-                        )
-                        .map((c) => c.code?.toString())
-                        .toList()
-                  : const <String?>[];
-              // The value may be the observation's concept itself (a
-              // transplant date code as the answer to a question): then it
-              // is not a statement about the date.
+                  : const <Coding>[];
+              // Every coding of the value must be a yes, or the transplant
+              // date code itself (the code sent as the answer to a question,
+              // which is not a statement about the date): a no or an unknown
+              // beside either, in any system, dates nothing.
               final yes =
-                  identical(value, code) ||
                   (value is FhirBoolean && (value.valueBoolean ?? false)) ||
-                  (answers.isNotEmpty && answers.every((a) => a == 'Y'));
+                  (codings.isNotEmpty &&
+                      codings.every(
+                        (c) =>
+                            (c.code?.toString() == 'Y' &&
+                                _yesNoSystems.contains(c.system?.toString())) ||
+                            (c.code?.toString() == transplantDateObservation &&
+                                cdsiObservationSystems.contains(
+                                  c.system?.toString(),
+                                )),
+                      ));
               if (code != null &&
-                  !yes &&
-                  (observation.valueX != null ||
+                  ((!yes && observation.valueX != null) ||
                       observation.dataAbsentReason != null)) {
                 _statedDates[code] = (
                   period: stated ?? const Period(),
@@ -818,11 +821,15 @@ class PatientForAssessment extends _$PatientForAssessment {
             // read before the date the observation was made.
             : obs.observationCode == transplantDateObservation
             ? transplantDatePeriod(
-                transplantWhen(
-                  _statedDates[pair.code]?.period ?? pair.period,
-                  bd,
-                  point: _statedDates[pair.code]?.point ?? pair.point,
-                ),
+                // A Procedure sent with the transplant date code is read
+                // like any transplant Procedure (age, range and text too).
+                pair.procedure
+                    ? performed
+                    : transplantWhen(
+                        _statedDates[pair.code]?.period ?? pair.period,
+                        bd,
+                        point: _statedDates[pair.code]?.point ?? pair.point,
+                      ),
               )
             : obs.observationCode == stemCellTransplantObservation
             ? recipientPeriod(performed)

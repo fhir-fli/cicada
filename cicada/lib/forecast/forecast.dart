@@ -1089,12 +1089,15 @@ ClinicalNote? _undatedTransplantNote(
           interval.minInt,
           patient.birthdate,
         ),
-    references: [
-      for (final s
-          in patient.observationSources[stemCellTransplantObservation] ??
-              const <SupportingResource>{})
-        ?s.reference,
-    ],
+    references: {
+      for (final code in const [
+        stemCellTransplantObservation,
+        transplantDateObservation,
+      ])
+        for (final s
+            in patient.observationSources[code] ?? const <SupportingResource>{})
+          ?s.reference,
+    }.toList(),
   );
 }
 

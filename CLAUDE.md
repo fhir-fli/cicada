@@ -705,13 +705,17 @@ test cases send CDSi observation codes directly and never reach this path**;
   and the forecast is held (it travels as a 171 ending on `VaxDate.max`). On a 004 Condition such
   an onset leaves the recordedDate only when that is not before the start. A date before birth
   says nothing. A Procedure's performedAge, performedRange and a performedString that is a date
-  are read, for the transplant only. An age "older than" (comparator > or >=) has no upper age and
-  "younger than" no lower one. An age in days is one day, so it is a date. A start before birth
-  says nothing. A 171 code sent as the value of another Observation is dated by that Observation.
+  are read, for the transplant only. An age "older than" (comparator > or >=), as an onset, an
+  abatement or a Procedure's age, has no upper age and "younger than" no lower one. A resolved 171
+  Condition whose onset starts after its abatement and gives no end has no latest day. A Procedure
+  sent with code 171 itself is read like any transplant Procedure. An age in days is one day, so it is a date. A start wholly before birth
+  says nothing; a year or month that birth falls in is no earlier than birth. A 171 code sent as
+  the value of an Observation is dated by that Observation.
   A 171 Observation's value[x] (dateTime, Period, or a string that is a date) is read before its
-  effective[x]; only a yes (true, or "Y" of HL7 table 0136, as version 2 senders answer and date in
-  OBX-14) leaves effective[x]; a no, an unknown, any other value or a dataAbsentReason means the
-  record dates nothing. Version 2:
+  effective[x]; only a yes (true, or a value whose every coding is "Y" of HL7 table 0136, as version 2 senders
+  answer and date in OBX-14, or the 171 code itself) leaves effective[x]; a no, an unknown or any
+  other coding beside it, any other value, or a dataAbsentReason means the record dates nothing.
+  The value's free text is not read. Version 2:
   a 171 answer with no usable OBX-14 has no date (never the message date), under either address
   CDSi codes arrive by. Not solvable here: cicada stores nothing, so a version 2 sender that
   resends an undated 004 is dated by its latest message and never leaves hold (the safe side); and
