@@ -705,7 +705,9 @@ test cases send CDSi observation codes directly and never reach this path**;
   and the forecast is held (it travels as a 171 ending on `VaxDate.max`). On a 004 Condition such
   an onset leaves the recordedDate only when that is not before the start. A date before birth
   says nothing. A Procedure's performedAge, performedRange and a performedString that is a date
-  are read.
+  are read, for the transplant only. An age "older than" (comparator > or >=) has no upper age and
+  "younger than" no lower one. An age in days is one day, so it is a date. A start before birth
+  says nothing. A 171 code sent as the value of another Observation is dated by that Observation.
   A 171 Observation's value[x] (dateTime, Period, or a string that is a date) is read before its
   effective[x]; only a yes (true, or "Y" of HL7 table 0136, as version 2 senders answer and date in
   OBX-14) leaves effective[x]; a no, an unknown, any other value or a dataAbsentReason means the

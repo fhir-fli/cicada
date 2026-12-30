@@ -156,14 +156,21 @@ class PatientForAssessment extends _$PatientForAssessment {
                     FhirDateTime.tryParse(observation.valueString?.valueString),
                   );
               final value = observation.valueX;
+              final answers = value is CodeableConcept
+                  ? (value.coding ?? const <Coding>[])
+                        .where(
+                          (c) => _yesNoSystems.contains(c.system?.toString()),
+                        )
+                        .map((c) => c.code?.toString())
+                        .toList()
+                  : const <String?>[];
+              // The value may be the observation's concept itself (a
+              // transplant date code as the answer to a question): then it
+              // is not a statement about the date.
               final yes =
+                  identical(value, code) ||
                   (value is FhirBoolean && (value.valueBoolean ?? false)) ||
-                  (value is CodeableConcept &&
-                      (value.coding ?? const <Coding>[]).any(
-                        (c) =>
-                            c.code?.toString() == 'Y' &&
-                            _yesNoSystems.contains(c.system?.toString()),
-                      ));
+                  (answers.isNotEmpty && answers.every((a) => a == 'Y'));
               if (code != null &&
                   !yes &&
                   (observation.valueX != null ||
@@ -201,9 +208,13 @@ class PatientForAssessment extends _$PatientForAssessment {
               if (resource.status.toString() != 'completed') break;
               final code = resource.code;
               // An age needs the birth date, which may not have arrived yet.
+              // Text is kept too: it is read as a date for a transplant
+              // only, where a year is its last day; elsewhere a year read as
+              // 1 January would start a waiting period too early.
               if (code != null &&
                   (resource.performedX is Age ||
-                      resource.performedX is Range)) {
+                      resource.performedX is Range ||
+                      resource.performedX is FhirString)) {
                 _performedAges[code] = resource.performedX;
               }
               if (code != null) {
@@ -212,17 +223,8 @@ class PatientForAssessment extends _$PatientForAssessment {
                   reference: resource.id == null
                       ? null
                       : 'Procedure/${resource.id}',
-                  // A date given as text is read as a date.
-                  period:
-                      _periodOf(resource.performedX) ??
-                      _periodOf(
-                        FhirDateTime.tryParse(
-                          resource.performedString?.valueString,
-                        ),
-                      ),
-                  point:
-                      _isPoint(resource.performedX) ||
-                      resource.performedX is FhirString,
+                  period: _periodOf(resource.performedX),
+                  point: _isPoint(resource.performedX),
                   medication: false,
                   results: const <(String, String)>{},
                   procedure: true,
@@ -790,10 +792,13 @@ class PatientForAssessment extends _$PatientForAssessment {
               switch (ages) {
                 final Age a => periodOfAges(bd, low: a, high: a),
                 final Range r => periodOfAges(bd, low: r.low, high: r.high),
+                final FhirString s => _periodOf(
+                  FhirDateTime.tryParse(s.valueString),
+                ),
                 _ => null,
               },
           bd,
-          point: pair.point,
+          point: pair.point || ages is FhirString,
         );
         // A Pregnant observation from a record other than a Condition counts
         // at most 42 weeks from its date, or until a delivery or loss code
@@ -1317,8 +1322,8 @@ const _yesNoSystems = <String>{
   'http://terminology.hl7.org/CodeSystem/v2-0532',
 };
 
-/// The age or age range a Procedure was performed at, kept with its code
-/// object until the birth date is known.
+/// The age, age range or text a Procedure gives for when it was performed,
+/// kept with its code object until the birth date is known.
 final _performedAges = Expando<Object>();
 
 /// The date an Observation states as its value, kept with its code object.

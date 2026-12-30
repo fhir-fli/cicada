@@ -381,8 +381,9 @@ class VaxSeries {
       adjustedRecommendedDate = null;
       adjustedPastDueDate = null;
       latestDate = null;
-      // The interval dates count from the latest day the records allow the transplant, which is not
-      // the transplant date; the note gives the date they lead to.
+      // The interval dates count from the latest day the records allow the
+      // transplant, which is not the transplant date; the note gives the
+      // date they lead to.
       earliestRecommendedIntervalDate = null;
       latestRecommendedIntervalDate = null;
       forecastReason = ForecastReason.transplantDateNeeded;

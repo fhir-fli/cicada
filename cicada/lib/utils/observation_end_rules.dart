@@ -341,9 +341,11 @@ VaxDate? observationEventDate(
 /// them allows, a start or an end (OpenEvidence 2026-12-27: "show
 /// 'transplant date needed', with end date + 6 months as a provisional
 /// latest date"; "If there was more than one transplant, time from the most
-/// recent"). With none it is the earliest date a recipient record (004) was
-/// recorded on (2026-12-29: "the date a 'transplant status' code was first
-/// recorded").
+/// recent"). When none of them gives a day it is the earliest date a
+/// recipient record (004) was recorded on (2026-12-29: "the date a
+/// 'transplant status' code was first recorded"). [openEnded] when a record
+/// starts and gives no end, so that no day is the latest
+/// ([transplantDatePeriod]).
 ///
 /// 🛑 DELIBERATE DEVIATION FROM CDSi (CALCDTINT-9 with Table 6-17, which
 /// assumes 01/01/1900 for the missing date, so every dose counts).
@@ -357,7 +359,7 @@ VaxDate? observationEventDate(
 /// dose before 6 months of age counts: "Before age 6 months | Never | Cannot
 /// be 6 months after any transplant". CDC mode only: WHO mode
 /// numbers its observations its own way.
-typedef UndatedTransplant = ({VaxDate? noLaterThan});
+typedef UndatedTransplant = ({VaxDate? noLaterThan, bool openEnded});
 
 /// What one record says about when a stem cell transplant was: the day it
 /// was [on], or only a day it was [noLaterThan].
@@ -422,9 +424,25 @@ TransplantWhen transplantWhen(
 /// The period an age or an age range covers: from the first day of the age,
 /// or of the lower age, to the last day of the age, or of the upper age
 /// ([lastDayOfAge]). Null when neither end can be read.
+///
+/// A comparator moves the bound: "older than" an age has no upper age, and
+/// "younger than" an age no lower one (R4B Quantity.comparator, a modifier,
+/// hl7.fhir.r4b.core#4.3.0 StructureDefinition-Quantity.json, read
+/// 2026-12-30: "if the comparator is "<" , then the real value is < stated
+/// value"; "the comparator modifies the interpretation of the value
+/// significantly"). "Younger than 44" ends on the last day of age 43.
 Period? periodOfAges(VaxDate dob, {Quantity? low, Quantity? high}) {
-  final start = low == null ? null : dateFromQuantity(dob, low);
-  final end = high == null ? null : lastDayOfAge(dob, high);
+  String? comparator(Quantity? q) => q?.comparator?.valueString;
+  final over = const {'>', '>='}.contains(comparator(high));
+  final under = const {'<', '<='}.contains(comparator(low));
+  final from = over ? high : (under ? null : low);
+  final to = over ? null : (under && high == null ? low : high);
+  final start = from == null ? null : dateFromQuantity(dob, from);
+  final end = to == null
+      ? null
+      : comparator(to) == '<'
+      ? dateFromQuantity(dob, to)?.change('-1 day')
+      : lastDayOfAge(dob, to);
   return start == null && end == null
       ? null
       : Period(start: start?.toFhirDateTime(), end: end?.toFhirDateTime());
@@ -493,7 +511,9 @@ TransplantWhen _sinceBirth(TransplantWhen when, VaxDate dob) => (
   noLaterThan: when.noLaterThan != null && when.noLaterThan! >= dob
       ? when.noLaterThan
       : null,
-  noEarlierThan: when.noEarlierThan,
+  noEarlierThan: when.noEarlierThan != null && when.noEarlierThan! >= dob
+      ? when.noEarlierThan
+      : null,
 );
 
 /// The period a transplant date observation (171) carries for [when]: a
@@ -558,7 +578,8 @@ UndatedTransplant? undatedTransplant(
       );
   // [VaxDate.max] stands for a record with no latest day
   // ([transplantDatePeriod]).
-  return (noLaterThan: first != null && first >= VaxDate.max() ? null : first);
+  final openEnded = first != null && first >= VaxDate.max();
+  return (noLaterThan: openEnded ? null : first, openEnded: openEnded);
 }
 
 /// The interval from the transplant date (171) in the active supporting
@@ -571,8 +592,8 @@ Interval? get transplantDateInterval => activeAntigenMap.values
 
 /// The first date on which a dose is shown to be at least [minimumInterval]
 /// (the series' minimum interval from the transplant date, "6 months") after
-/// [transplant]: that long after the latest day the records allow it. Null when no
-/// record has a date, so no dose is shown to be. OpenEvidence 2026-12-29:
+/// [transplant]: that long after the latest day the records allow it. Null
+/// when no record has a date, so no dose is shown to be. OpenEvidence 2026-12-29:
 /// "At least 6 months after the code was first recorded | Yes"; "In between
 /// | No".
 VaxDate? shownAfterTransplantFrom(
@@ -617,7 +638,11 @@ ClinicalNote undatedTransplantNote({
 }) {
   final span = minimumInterval ?? 'the minimum interval';
   final first = transplant.noLaterThan;
-  final missing = first == null
+  final missing = transplant.openEnded
+      ? 'Transplant date missing: Hib forecast is provisional. A transplant '
+            'record gives a start and no end, so the most recent transplant '
+            'has no date.'
+      : first == null
       ? 'Transplant date missing: Hib forecast is provisional. This patient '
             'is recorded as a stem cell transplant recipient, but no '
             'transplant date is on file.'
@@ -636,7 +661,9 @@ ClinicalNote undatedTransplantNote({
   const recommended =
       'Three doses are recommended starting 6 to 12 months after transplant, '
       'regardless of earlier vaccination.';
-  final recorded = first == null
+  final recorded = transplant.openEnded
+      ? 'Give that record its end date, or correct it.'
+      : first == null
       ? 'No transplant record has a date.'
       : contraindicated
       ? 'The records place the transplant no later than $first.'

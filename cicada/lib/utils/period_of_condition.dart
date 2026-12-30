@@ -122,10 +122,8 @@ VaxDate? _dateFromValue(
   int more = 0,
 }) {
   if (value == null || value < 0) return null;
-  // A UCUM code is the computable unit, so it decides when it is one; a
-  // code that is not UCUM's ("yr", a SNOMED CT unit) leaves the unit text.
-  // A UCUM code is the computable unit and decides: one that is not years,
-  // months, weeks or days gives no date. A code with no system named is
+  // A UCUM code is the computable unit and decides: one that is not a, mo,
+  // wk or d gives no date. A code with no system named is
   // read as UCUM's when it is one of those four, and never as the unit text
   // when it is another UCUM length the text's letters could be mistaken for
   // (m is the metre); any other code ("yr", a SNOMED CT unit) leaves the
