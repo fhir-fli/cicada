@@ -1095,7 +1095,6 @@ void main() {
           },
         },
         {'valueInteger': 2024},
-        {'valueBoolean': true},
       ]) {
         final r = _forecast('1980-01-01', '2026-12-29', [
           ...doses(['2021-01-05', '2021-02-05', '2021-03-05']),
@@ -1107,6 +1106,37 @@ void main() {
         ]);
         expect(_valid(r), 0, reason: '$value');
         expect(_note(r), hasLength(1), reason: '$value');
+      }
+    });
+
+    test('a transplant date observation answered yes is dated by the date '
+        'of the observation', () {
+      // Version 2 senders answer "Y" (HL7 table 0136) and date it in OBX-14.
+      for (final value in [
+        {'valueBoolean': true},
+        {
+          'valueCodeableConcept': {
+            'coding': [
+              {
+                'system': 'http://terminology.hl7.org/CodeSystem/v2-0136',
+                'code': 'Y',
+              },
+            ],
+          },
+        },
+      ]) {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          _condition('t', '004'),
+          resource('d', 'Observation', _cdsi, '171', {
+            ...value,
+            'effectiveDateTime': '2020-01-01',
+          }),
+        ]);
+        expect(
+          observationEventDate(r.patient.observations.observation, '171'),
+          VaxDate(2020, 1, 1),
+          reason: '$value',
+        );
       }
     });
 

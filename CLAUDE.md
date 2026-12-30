@@ -681,8 +681,7 @@ test cases send CDSi observation codes directly and never reach this path**;
 - 2026-12-29 (Grey "yes"), a stem cell transplant (004) with no transplant date (no 171 with a
   start): OpenEvidence 2026-12-29 (`oe_answers/undated-transplant-hib-2026-12-29.md`), a deliberate
   departure from Table 6-17's 01/01/1900 (CDC-REPORT.md finding 16). `undatedTransplant`
-  (`utils/observation_end_rules.dart`) gives the earliest date on a 004 record (a Condition's onset,
-  else its recordedDate) as the latest the transplant can have been. A Hib dose counts toward "Hib
+  (`utils/observation_end_rules.dart`) gives the latest day the records allow the transplant (how is below). A Hib dose counts toward "Hib
   risk 3-dose series" only from that date plus the interval's minimum (6 months); otherwise it reads
   Not Valid, interval too short (no "undetermined" status exists). With that date 6 months or more
   before the assessment the forecast counts from it; otherwise, or with no dated record, the series
@@ -703,7 +702,9 @@ test cases send CDSi observation codes directly and never reach this path**;
   004 date. Until 2026-12-29 a 171 end stood in as the transplant date, so a dose the day after it
   counted. A period with no end, a range with no upper age and any date before birth say nothing.
   A 171 Observation's value[x] (dateTime, Period, or a string that is a date) is read before its
-  effective[x]; any other value, or a dataAbsentReason, means the record dates nothing. Version 2:
+  effective[x]; a yes or no value (boolean or coded, as version 2 senders answer "Y" and date it in
+  OBX-14) leaves effective[x]; any other value, or a dataAbsentReason, means the record dates
+  nothing. Version 2:
   a 171 answer with no usable OBX-14 has no date (never the message date), under either address
   CDSi codes arrive by. Not solvable here: cicada stores nothing, so a version 2 sender that
   resends an undated 004 is dated by its latest message and never leaves hold (the safe side); and

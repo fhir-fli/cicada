@@ -146,13 +146,20 @@ class PatientForAssessment extends _$PatientForAssessment {
               // itself a date.
               // A value that is not a readable date, or a reason the value
               // is absent, states that the date is not known: the record
-              // then dates nothing, whenever it was made.
+              // then dates nothing, whenever it was made. A yes or no value
+              // (boolean, or coded: version 2 senders answer an observation
+              // "Y", HL7 table 0136, and date it in OBX-14) says nothing
+              // about the date, so effective[x] stands.
               final stated =
                   _periodOf(observation.valueX) ??
                   _periodOf(
                     FhirDateTime.tryParse(observation.valueString?.valueString),
                   );
+              final yesOrNo =
+                  observation.valueX is FhirBoolean ||
+                  observation.valueX is CodeableConcept;
               if (code != null &&
+                  !yesOrNo &&
                   (observation.valueX != null ||
                       observation.dataAbsentReason != null)) {
                 _statedDates[code] = (
