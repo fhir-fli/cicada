@@ -9,17 +9,12 @@ OpenEvidence 2026-12-21 (journal question; Grey asked, answer recorded here, que
 file deleted): best fit JAMIA Open, Research and Applications; reach JAMIA; backups
 JMIR Medical Informatics, Online Journal of Public Health Informatics. Its reviewer-risk
 list, each a [TO DO] until done:
-- [TO DO: cite the nearest work: Jing et al., Vaccines 2025, PMID 40432049 (465 CQL rules
-  from CDC schedules, tested on hypothetical FHIR patients only); Cunningham et al., Am J
-  Public Health 2014, PMID 25320898 (TCH Forecaster, deployed in 3 systems); Abbott et
-  al., Int J Med Inform 2021, PMID 33588216 (AIRA measurement program).]
-- [TO DO: say plainly the engine was built against CDC's cases, so 1,087/1,088 is
-  conformance, not independent validation.]
+- Done 2026-12-30: the nearest work is cited in Background (PMID 40432049, 25320898,
+  33588216; each abstract read on PubMed that day); Methods, the abstract and the
+  Discussion say the CDC-case figures are conformance, not independent validation; the
+  Discussion places the work at ELICIT's step 4.
 - [TO DO: AI-use statement: each ruling checked by the author against the primary ACIP
   source, with the date of the recommendations used.]
-- [TO DO: frame as technical verification (an early stage in evaluation frameworks such
-  as ELICIT, Kukhareva et al., J Biomed Inform 2022, PMID 35167977); no claim about
-  clinical effect; next step a shadow comparison against a registry forecaster.]
 - [TO DO: expect 3,000-3,500 words; the full mapping and all 26 rulings as supplementary
   data; the nine CDC problems as a table reviewers can check row by row, with CDC's
   response to each.]
@@ -57,7 +52,8 @@ a three-character category with an accepted code and plainly do not name the
 condition, were turned down by one reviewer.
 
 **Results.** The engine agreed with CDC on 1,087 of 1,088 healthy cases and
-312 of 337 condition cases. In 22 of the 26 disagreements the CDC case does
+312 of 337 condition cases. The engine was built against these cases, so
+the figures show conformance, not independent validation. In 22 of the 26 disagreements the CDC case does
 not fit current guidance, CDC's own data or CDSi's own rules (8 expect a
 schedule ACIP and the data no longer have, 7 a value the data or rules do not
 give, 4 an RSV season the data no longer carries, 2 test an observation CDC
@@ -77,7 +73,11 @@ their agreement with CDC's test cases. Reporting each disagreement, with its
 ruling, is possible. In the underlying-conditions suite it shows test cases
 written against older supporting data.
 
-**Conclusion.** [TO DO after results are final.]
+**Conclusion.** An open-source engine can follow CDSi rule by rule, read
+FHIR and HL7 version 2, and account for every case where it differs from
+CDC's expected answer. This is technical verification by the developer. It
+is not an independent test, and it shows nothing about effect on care; AIRA's
+graded test and a side-by-side run against a registry forecaster come next.
 
 ## Background and significance
 
@@ -104,7 +104,11 @@ records, not against CDC's cases [PMID 40432049]; the same group reported
 deploying a module in OpenMRS and OpenEMR [PMID 40502239]. Generating test cases for
 forecasters is itself old work. [Miller 1998, PMID 9628750]
 
-AIRA's validation is run on immunization information systems (states,
+AIRA's Measurement and Improvement initiative, begun in 2015, is a
+voluntary, third-party test of registries' pre-production systems with
+AIRA's own tool (AART); clinical decision support is one of its content
+areas, and 50 of 58 targeted registry programmes took part by spring 2020.
+[cite Abbott 2021, PMID 33588216] Its validation is run on immunization information systems (states,
 territories and some cities), through the registry's HL7 interface, with 12
 measures: evaluation status, earliest date and recommended date, each for
 being returned at all and for agreement with CDC's expected value at child,
@@ -128,7 +132,10 @@ queries plus 2 known-positive probes, 114 records)]
 
 ## Objective
 
-[TO DO: one paragraph; mirrors the abstract.]
+To build an immunization evaluation and forecasting engine that follows
+CDC's CDSi specification and the WHO schedule, takes and returns FHIR R4 and
+HL7 version 2, and reads the codes real charts carry; and to report its
+agreement with every CDC test case, with the reason for each disagreement.
 
 ## Materials and methods
 
@@ -159,20 +166,38 @@ Immunization Decision Support Forecast guide (ImmDS). [src: README]
 
 **Tying code to specification.** Each function that makes a clinical decision
 names the CDSi rule it implements (for example `CONDSKIP-1`). A check on
-every change refuses a decision-making function with no rule named. Three
-behaviours with no supporting rule were found; two were removed even though a
-test case then failed, and one (a dose recorded before birth is withheld) was
-kept as a labelled deviation. [src: `tool_check_spec_citations.py`; spec
-audit, 62 of 62 functions; CDSI-OE-ADJUDICATED.md §17] [TO DO: confirm the
-three-removed / one-restored count against the audit record.] One case,
-2016-UC-0198, fails for this reason.
+every change refuses a decision-making function with no rule named. An
+audit of all 62 decision-making functions found three behaviours with no
+supporting rule. One (preferring the risk series whose indication begins
+latest in life) was removed, and the one case it had been written for,
+2016-UC-0198, now disagrees with CDC. One (dating a conditional skip by the
+dose that completed the other series) was removed, two cases then failed, the
+evidence review found the dated reading clinically right, and it was put back
+as a labelled deviation. One (a dose recorded before birth is withheld) was
+kept as a labelled deviation. Later rulings added more labelled deviations,
+each naming its ruling (pregnancy end dates, recalled and partial doses, the
+HIV hold, the undated transplant). [src: `tool_check_spec_citations.py`; spec
+audit record (memory cicada-spec-audit: commits 8a8475e9, 842f89ad, 041eaca4);
+CDSI-OE-ADJUDICATED.md §§13, 17; `skipByCompletedSeries` in
+cicada/lib/models/vax_series.dart]
 
 **Test cases.** CDC healthy childhood and adult cases, version 4.47 (1,088
 cases); CDC underlying-conditions cases, version 4.6 (337 cases). The
 conditions workbook also carries 439 empty rows, which earlier versions of our
 harness counted as passes; both suites now refuse any case without
-expectations. [src: README] [TO DO: what counts as agreement — every expected
-evaluation and forecast field, or which fields.]
+expectations. [src: README] A case agrees when every value CDC's row states
+is the engine's. For each dose with an expected evaluation: the status, in a
+series for the row's antigen (and of the row's series type, where it names
+one), and CDC's evaluation reason, where the row gives one, among the
+engine's reasons for that dose. For each expected forecast: series status,
+dose number (unless blank or "-"), and the earliest, recommended and past-due
+dates where the row gives them, to the day. The latest date is not compared.
+CDC's row states a forecast for one vaccine group; where the engine gives a
+group a standard and a risk forecast, the test harness, not the engine, picks
+the one to compare. The engine was built and corrected against these same
+cases, so agreement is conformance to CDC's expected answers, not an
+independent validation. [src: cicada/test/cdc_suite.dart `cdcMismatches`;
+cicada/test/cdc_row_collapse.dart]
 
 **Disagreements.** Each disagreeing case was printed with every populated
 column of CDC's row and the engine's answer [src: CDSI-DISPUTED-CASES.md] and
@@ -512,32 +537,75 @@ steps 3 and 4; cicada_v2/test/cdc_cases_both_ways_test.dart;
 cicada_v2/review/aira_proof_summary.txt]
 
 **WHO schedule.** 22 WHO antigens. There is no WHO test suite to report
-against. [TO DO: say how WHO logic was checked.]
+against, and the WHO forecasts have not been checked against any outside
+answer. The WHO SMART immunization guide (draft 0.2.0) carries logic but no
+expected forecasts. Our tests show only that WHO mode evaluates the WHO
+antigen set and takes its series from the WHO data; until 2026-11-01 it had
+used CDC's antigen list and returned the United States schedule. WHO output
+is a draft for review. [src: README "CDC vs WHO Mode";
+cicada/test/forecast_mode_data_test.dart]
 
 ## Discussion
 
-[TO DO. Points to make:
-- Reporting agreement case by case is possible once the cases are machine-read.
-- The underlying-conditions cases (v4.6) predate the supporting data (4.66)
-  (seasons, versions); the healthy cases match the data version. A forecaster
-  tuned to pass every case would be tuned to old guidance.
-- The RSV error raised no warning, and 940 of the 944 cases it touched could
-  not have failed a test: each CDC case checks one vaccine group. Testing a
-  forecaster against expected answers leaves the other groups in each answer
-  unchecked. The vaccination-error literature concerns
-  human administration and scheduling errors (Hibbs 2015, PMID 25980429;
-  Morse-Brady 2020, PMID 31862198; Rees 2015, PMID 26122580). [TO DO: evidence
-  for, or soften, any claim that reporting systems would miss software errors.]
-- Real charts don't carry CDSi's condition codes; the chart-code map is a
-  large part of using any CDSi engine on real records, and CDC's own codes
-  are both incomplete and, for allergy, broader than ACIP's wording.
-- Limits: our own test runs, not an independent test; the evidence review is
-  a tool, not a panel; no patient outcomes; AIRA's connector is a reader
-  AIRA publishes, not AIRA's graded test, which still needs AIRA.]
+Agreement with CDC's test cases can be reported case by case, with a reason
+for every disagreement. Earlier descriptions of forecasters report design and
+use; none we found reports this.
+
+What the figures mean is narrow. The engine was written and corrected against
+CDC's cases, so 1,087 of 1,088 and 312 of 337 show conformance to CDC's
+expected answers. FITS adds little: most of its cases are CDC's, and its FHIR
+connector could compare no dose evaluation. In the ELICIT framework's twelve
+evaluation steps this work is step 4, technical acceptability assessment,
+in the development phase ("Does the software meet technical requirements?").
+[cite Kukhareva 2022, PMID 35167977; src: full text PMC8959015, Table 3, read
+2026-12-30] It is not an assessment by users, of implementation or of
+outcomes, and we make no claim about effect on care.
+
+The underlying-conditions cases (version 4.6) were written before the
+supporting data they are run against (4.66); the healthy cases match their
+data version. Of the 26 disagreements, 12 are cases expecting a schedule or
+an RSV season the data no longer has. A forecaster tuned until every case
+passed would be tuned to guidance that has been replaced.
+
+Expected-answer testing has a blind side. The RSV error raised no warning,
+and 940 of the 944 cases it touched could not have failed: each CDC case
+states a forecast for one vaccine group, and the other groups in the same
+answer go unchecked. The three reports of vaccination errors we read count
+errors of scheduling, storage and administration; none of their abstracts
+names forecasting software as a cause, and we do not know whether such a
+system would catch one. [cite Hibbs 2015, PMID 25980429; Morse-Brady 2020,
+PMID 31862198; Rees 2015, PMID 26122580; src: abstracts read 2026-12-30, full
+texts not read]
+
+Real charts do not carry CDSi's condition codes. The chart-code map was a
+large part of the work, and the review changed 1,745 first-pass answers (223
+SNOMED CT, 1,522 ICD-10-CM). CDC's own code lists are incomplete, hold
+retired SNOMED CT concepts and, for allergy, are broader than ACIP's wording.
+Records also lack what the logic needs: a transplant with no date, HIV with
+no CD4 result, a pregnancy with no dates. The specification's default for a
+missing transplant date counts every earlier dose; the engine holds the
+forecast and asks for the date, a stated departure.
+
+Limits. The test runs are ours. The evidence review is a tool and not a
+panel; for the first twelve sections only its verdicts were kept. 6,031
+ICD-10-CM pairs were turned down by one reviewer with no evidence review.
+[TO DO: second clinician's sample review, when done.] The WHO schedule has no
+outside check. AIRA's connector is a reader AIRA publishes, not AIRA's graded
+test. No patient outcome was measured.
+
+Next: AIRA's Product Testing and Validation over HL7 version 2, and a run
+beside a registry forecaster on the same records, comparing answers before
+any clinical use.
 
 ## Conclusion
 
-[TO DO]
+An engine generated from CDC's supporting data, with each decision tied to a
+specification rule, agreed with CDC on 1,399 of 1,425 test cases, and each of
+the 26 disagreements has a written reason. Twenty-two of them trace to the
+test case. Reporting agreement this way found defects in CDC's data and cases
+and in our own engine, including one no test case could see. The figures are
+conformance; independent testing and a comparison on real records are the
+next steps.
 
 ## Data and code availability
 
