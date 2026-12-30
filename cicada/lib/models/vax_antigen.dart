@@ -72,11 +72,17 @@ class VaxAntigen {
       }
       _holdForCd4();
     } else {
-      // Propagate contraindicated status to all series
+      // Section 7.2: "The patient series status will be contraindicated for
+      // each relevant patient series." Selection (8.1 to 8.7) still runs on
+      // them (SELECTB-24), so each series group has its prioritized series.
+      // Until 2026-12-30 it did not, and the first series of each group stood
+      // in: a 2-month-old's pneumococcal dose was judged by an age-50 series
+      // (CDC case 2016-UC-0014).
       for (final key in groups.keys) {
         for (final s in groups[key]!.series) {
           s.seriesStatus = SeriesStatus.contraindicated;
         }
+        groups[key]!.selectPrioritizedSeries();
       }
     }
   }

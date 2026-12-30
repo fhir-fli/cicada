@@ -542,6 +542,15 @@ class VaxGroup {
       element.forecast(vaccineContraindications, evidenceOfImmunity);
     }
 
+    selectPrioritizedSeries();
+  }
+
+  /// Sections 8.1 to 8.7 (Logic Specification v4.6): pre-filter, then find
+  /// the series group's prioritized patient series, by Table 8-3 or by
+  /// scoring. Run for every series group, an antigen-contraindicated one
+  /// included: SELECTB-24 keeps a contraindicated series a candidate when
+  /// every series of its group is contraindicated.
+  void selectPrioritizedSeries() {
     final relevantSeries = getRelevantSeries(series);
     final scorableSeries = getScorableSeries(relevantSeries);
     final tempPrioritizedSeries = getPrioritizedSeries(scorableSeries, series);

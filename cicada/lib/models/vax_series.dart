@@ -205,12 +205,14 @@ class VaxSeries {
       // here — the dose carries every reason that applies (VaxDose.evalReasons)
       // and evalReason reports one of them.
       _traceDose(dose, 'not counted: age and interval both fail');
+      _evaluateConflictAndVaccine(seriesDose, dose);
       return false;
     }
 
     // Age-only failure
     if (!ageOk) {
       _traceDose(dose, 'not counted: age');
+      _evaluateConflictAndVaccine(seriesDose, dose);
       return false;
     }
 
@@ -219,12 +221,14 @@ class VaxSeries {
       dose.evalStatus ??= EvalStatus.notValid;
       dose.evalReason ??= EvalReason.intervalTooShort;
       _traceDose(dose, 'not counted: interval');
+      _evaluateConflictAndVaccine(seriesDose, dose);
       return false;
     }
 
     // 6.7 Evaluate Live Virus Conflict
     if (dose.isLiveVirusConflict(doses, allPatientDoses: allPatientDoses)) {
       _traceDose(dose, 'not counted: live virus conflict');
+      _evaluateVaccine(seriesDose, dose);
       return false;
     }
 
@@ -241,6 +245,42 @@ class VaxSeries {
           : 'not counted: vaccine type is neither preferable nor allowable',
     );
     return allowedType;
+  }
+
+  /// Figure 6-1 (Logic Specification v4.6, page 46): after age (6.4) and the
+  /// intervals (6.5, 6.6) the flow goes on to the vaccine conflict (6.7) and
+  /// the preferable and allowable vaccine (6.8, 6.9) whatever the earlier
+  /// steps found, and Table 6-31 takes all of them as conditions and sets the
+  /// status "with evaluation reasons". A dose that has already failed keeps
+  /// the status and reason that step gave it; these steps add theirs to
+  /// [VaxDose.evalReasons].
+  ///
+  /// Until 2026-12-30 a dose that failed age or interval left here, so its
+  /// live virus conflict was never recorded: CDC's case 2013-0823 (two MMRV
+  /// doses 27 days apart) expects "Live Virus Conflict" on the varicella
+  /// evaluation and the engine gave only "Interval: too short". The suite
+  /// passed because it accepted the reason from the measles series.
+  void _evaluateConflictAndVaccine(SeriesDose seriesDose, VaxDose dose) {
+    final status = dose.evalStatus;
+    final reason = dose.evalReason;
+    dose
+      ..isLiveVirusConflict(doses, allPatientDoses: allPatientDoses)
+      ..evalStatus = status
+      ..evalReason = reason;
+    _evaluateVaccine(seriesDose, dose);
+  }
+
+  /// Figure 6-1, steps 6.8 and 6.9, for a dose an earlier step has already
+  /// failed: see [_evaluateConflictAndVaccine].
+  void _evaluateVaccine(SeriesDose seriesDose, VaxDose dose) {
+    final status = dose.evalStatus;
+    final reason = dose.evalReason;
+    if (!dose.isPreferredType(seriesDose.preferableVaccine, dob)) {
+      dose.isAllowedType(seriesDose.allowableVaccine, dob);
+    }
+    dose
+      ..evalStatus = status
+      ..evalReason = reason;
   }
 
   /// Table 6-31: the target dose is satisfied and the evaluation status is
