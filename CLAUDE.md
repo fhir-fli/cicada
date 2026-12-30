@@ -698,7 +698,7 @@ test cases send CDSi observation codes directly and never reach this path**;
   Those travel as a 004 start or a 171 with only an end. `undatedTransplant`: with any 171 record,
   the latest day any of them allows, because a later record may be a later transplant ("If there
   was more than one transplant, time from the most recent"), and a 171 start is the transplant's
-  date only when no 171 end is later (`observationEventDate`); with no 171 record, the earliest
+  date only when no 171 end is later (`observationEventDate`); when no 171 record gives a day, the earliest
   004 date. Until 2026-12-29 a 171 end stood in as the transplant date, so a dose the day after it
   counted. A record that starts and gives no end (a period with a start only, an age range with only a lower
   age) may be the most recent transplant and has no latest day: while one stands nothing counts
@@ -708,18 +708,22 @@ test cases send CDSi observation codes directly and never reach this path**;
   are read, for the transplant only. An age "older than" (comparator > or >=), as an onset, an
   abatement or a Procedure's age, has no upper age and "younger than" no lower one. A 171
   Condition's abatement is read whatever its status (active with an abatement is an R4B con-4
-  error; the later day is kept), and one that gives no latest day (older than, a range with no
-  upper age, a period with no end, text that is not a date) leaves the record with none, as does
+  error; the later day is kept; a period written the wrong way round ends on its later day), and
+  one that gives no latest day (older than, a range with no upper age whatever its comparator, a
+  period with no end, text that is not a date) leaves the record with none, as does
   an onset that starts after the abatement and gives no end. A Procedure
   sent with code 171 itself is read like any transplant Procedure. An age in days is one day, so it is a date. A start wholly before birth
   says nothing; a year or month that birth falls in is no earlier than birth. A 171 code sent as
   the value of an Observation is dated by that Observation.
   A 171 Observation's value[x] (dateTime, Period, or a string that is a date) is read before its
-  effective[x]; only a yes (true, or a coding "Y" of HL7 table 0136, as version 2 senders answer and date in
-  OBX-14, or the 171 code itself) leaves effective[x], and only with no coding beside it that says
-  no or unknown (another code of the yes/no tables, any NullFlavor or data-absent-reason code,
-  SNOMED CT 373067005 or 261665006; a local alternate code changes nothing); any other value, or a
-  dataAbsentReason even beside a date, means the record dates nothing.
+  effective[x]; only a yes (true, or a coding "Y" of HL7 table 0136 or 0532, as version 2 senders answer and date
+  in OBX-14, or the 171 code itself) leaves effective[x], and only when every other coding, and
+  the text beside a Y, carries the same display as the coding that says yes (a version 2 alternate
+  `1^Yes^L`); no list of codes meaning no or unknown could be complete. Any other value, or a
+  dataAbsentReason even beside a date, means the record dates nothing. Version 2: HL7's map
+  (cicada_v2/third_party/hl7-v2-to-fhir, OBX[Observation]) has no OBX-5 row for types ID and TS,
+  so the adapter keeps a 171 value of those types (TS as the date, ID as a string, so a 171
+  answered with a bare ID "Y" is held, the safe side).
   The value's free text is not read. Version 2:
   a 171 answer with no usable OBX-14 has no date (never the message date), under either address
   CDSi codes arrive by. Not solvable here: cicada stores nothing, so a version 2 sender that
@@ -738,8 +742,9 @@ test cases send CDSi observation codes directly and never reach this path**;
   are read, a part of a year is whole months, an age past year 2999 gives no date, and a UCUM code
   that is not years, months, weeks or days gives none. Left as
   they were: an onset or abatement age on any other observation is the first day of that age, and
-  a version 2 OBX-14 of a year or year and month is dropped (other records then take the message
-  date).
+  a version 2 OBX-14 of a year or year and month is dropped for the records the adapter rewrites
+  (they then take the message date); an OBX whose own code is 171 passes through and its partial
+  OBX-14 is a date (its last day).
   The transplant series' forecast keeps its own dose number, dated or not (it no longer adds
   the routine series' valid doses). Note transplant-date-needed (written after the forecast, in
   `evaluateForForecast`) until 171 is dated or the series is complete. The routine Hib series is

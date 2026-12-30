@@ -162,25 +162,38 @@ class PatientForAssessment extends _$PatientForAssessment {
                   : const <Coding>[];
               // A yes, or the transplant date code itself (the code sent as
               // the answer to a question, which is not a statement about the
-              // date), with no coding beside it that says no or unknown.
+              // date), and nothing in the value that says anything else.
               // Codings of one concept are alternatives for the same
-              // meaning (R4B CodeableConcept.coding), so a local alternate
-              // beside a Y (version 2 CE: Y^Yes^HL70136^1^Yes^L) changes
-              // nothing; only a coding known to contradict it does.
+              // meaning (R4B CodeableConcept.coding), so every other coding,
+              // and the text beside a yes, must visibly repeat it: carry the
+              // display of the coding that says so (version 2 CE:
+              // Y^Yes^HL70136^1^Yes^L). No list of codes that mean no or
+              // unknown could be complete.
+              bool isDateCode(Coding c) =>
+                  c.code?.toString() == transplantDateObservation &&
+                  cdsiObservationSystems.contains(c.system?.toString());
               bool affirms(Coding c) =>
+                  isDateCode(c) ||
                   (c.code?.toString() == 'Y' &&
-                      _yesNoSystems.contains(c.system?.toString())) ||
-                  (c.code?.toString() == transplantDateObservation &&
-                      cdsiObservationSystems.contains(c.system?.toString()));
-              bool denies(Coding c) =>
-                  (_yesNoSystems.contains(c.system?.toString()) &&
-                      c.code?.toString() != 'Y') ||
-                  _unknownSystems.contains(c.system?.toString()) ||
-                  (c.system?.toString() == 'http://snomed.info/sct' &&
-                      _snomedNoOrUnknown.contains(c.code?.toString()));
+                      _yesNoSystems.contains(c.system?.toString()));
+              final said = {
+                for (final c in codings.where(affirms))
+                  ?c.display?.valueString?.trim().toLowerCase(),
+              };
+              bool repeats(String? s) =>
+                  s != null && said.contains(s.trim().toLowerCase());
+              final text = value is CodeableConcept
+                  ? value.text?.valueString
+                  : null;
               final yes =
                   (value is FhirBoolean && (value.valueBoolean ?? false)) ||
-                  (codings.any(affirms) && !codings.any(denies));
+                  (codings.any(affirms) &&
+                      codings.every(
+                        (c) => affirms(c) || repeats(c.display?.valueString),
+                      ) &&
+                      (text == null ||
+                          repeats(text) ||
+                          codings.any(isDateCode)));
               if (code != null &&
                   ((!yes && observation.valueX != null) ||
                       observation.dataAbsentReason != null)) {
@@ -1338,15 +1351,6 @@ const _yesNoSystems = <String>{
   'urn:oid:2.16.840.1.113883.12.136',
   'urn:oid:2.16.840.1.113883.12.532',
 };
-
-/// Systems whose every code says a value is not known.
-const _unknownSystems = <String>{
-  'http://terminology.hl7.org/CodeSystem/v3-NullFlavor',
-  'http://terminology.hl7.org/CodeSystem/data-absent-reason',
-};
-
-/// SNOMED CT 373067005 No and 261665006 Unknown.
-const _snomedNoOrUnknown = <String>{'373067005', '261665006'};
 
 /// The age, age range or text a Procedure gives for when it was performed,
 /// kept with its code object until the birth date is known.

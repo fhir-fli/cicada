@@ -344,7 +344,7 @@ VaxDate? observationEventDate(
 /// recent"). When none of them gives a day it is the earliest date a
 /// recipient record (004) was recorded on (2026-12-29: "the date a
 /// 'transplant status' code was first recorded"). [openEnded] when a record
-/// starts and gives no end, so that no day is the latest
+/// gives no latest day ([TransplantWhen]), so that no day is the latest
 /// ([transplantDatePeriod]).
 ///
 /// 🛑 DELIBERATE DEVIATION FROM CDSi (CALCDTINT-9 with Table 6-17, which
@@ -376,13 +376,17 @@ typedef UndatedTransplant = ({VaxDate? noLaterThan, bool openEnded});
 /// happened between birth and the date a 'transplant status' code was first
 /// recorded".
 ///
-/// A record that starts and gives no end ([noEarlierThan]: a period with a
-/// start only, an age range with only a lower age) shows a transplant at or
-/// after that day with no latest day (R4B Period.end: "If the end of the
-/// period is missing, it means no end was known or planned at the time the
-/// instance was created"; Range.high: "If the high element is missing, the
-/// high boundary is not known", read 2026-12-29 in hl7.fhir.r4b.core#4.3.0),
-/// so it may be the most recent one:
+/// A record with no latest day ([noEarlierThan]) shows a transplant at or
+/// after that day, so it may be the most recent one. Such records, each
+/// read 2026-12-30 in hl7.fhir.r4b.core#4.3.0 (StructureDefinition-Period,
+/// -Range and -Quantity.json): a period with a start only (Period.end: "If
+/// the end of the period is missing, it means no end was known or planned
+/// at the time the instance was created"); an age range with only a lower
+/// age (Range.high: "If the high element is missing, the high boundary is
+/// not known"); an age "older than" (Quantity.comparator: "if the
+/// comparator is "<" , then the real value is < stated value"); and a
+/// Condition whose abatement is given and gives no latest day, for which
+/// [noEarlierThan] is the birth date. Then:
 /// while such a record stands the transplant has no latest day at all
 /// (OpenEvidence 2026-12-27: "If there was more than one transplant, time
 /// from the most recent").
@@ -441,7 +445,10 @@ Period? periodOfAges(VaxDate dob, {Quantity? low, Quantity? high}) {
   final over = const {'>', '>='}.contains(comparator(high));
   final under = const {'<', '<='}.contains(comparator(low));
   final from = over ? high : (under ? null : low);
-  final to = over ? null : (under && high == null ? low : high);
+  final to = over ? null : high;
+  // Only a lower age, and that one "younger than": no bound at either end,
+  // so the span is open from birth.
+  if (under && high == null) return Period(start: dob.toFhirDateTime());
   final start = from == null ? null : dateFromQuantity(dob, from);
   final end = to == null
       ? null
@@ -457,7 +464,8 @@ Period? periodOfAges(VaxDate dob, {Quantity? low, Quantity? high}) {
 /// and abatement[x] take (dateTime, Age, Period, Range, string;
 /// hl7.fhir.r4b.core#4.3.0 StructureDefinition-Condition.json). An abatement
 /// counts whatever the Condition's status, and only for a transplant date
-/// (171), where it closes the span the transplant lies in. With [abatement] false it is not read: a recipient record (004)
+/// (171), where it closes the span the transplant lies in. With
+/// [abatement] false it is not read: a recipient record (004)
 /// is dated by when the transplant was recorded, and its abatement is the
 /// day the record was closed (OpenEvidence 2026-12-27: "If the 'end' is a
 /// problem-list closure years later, the delay could be years").
@@ -493,11 +501,18 @@ TransplantWhen transplantWhenOfCondition(
     low: condition.abatementAge ?? condition.abatementRange?.low,
     high: condition.abatementAge ?? condition.abatementRange?.high,
   );
+  final abatedPeriod = transplantWhen(
+    condition.abatementPeriod,
+    dob,
+    point: false,
+  );
   final abated = ended == null
       ? null
       : VaxDate.tryFhirEnd(condition.abatementDateTime) ??
             text(condition.abatementString) ??
-            VaxDate.tryFhirEnd(condition.abatementPeriod?.end) ??
+            // The later day of a period written the wrong way round.
+            abatedPeriod.on ??
+            abatedPeriod.noLaterThan ??
             VaxDate.tryFhirEnd(abatedAges?.end);
   final opened = onset == null ? onsetSpan.noEarlierThan : null;
   if (ended != null && abated == null) {

@@ -1902,27 +1902,92 @@ void main() {
         expect(dateOf(r), isNull);
       });
 
-      test('a yes with a second coding that is not a no stays a yes', () {
-        for (final second in <Map<String, dynamic>>[
+      test('a yes stays a yes only beside codings that visibly repeat '
+          'it', () {
+        ForecastResult answered(List<Map<String, dynamic>> beside) =>
+            _forecast('1980-01-01', '2026-12-29', [
+              _condition('t', '004'),
+              resource('o', 'Observation', _cdsi, '171', {
+                'valueCodeableConcept': {
+                  'coding': [
+                    {
+                      'system': 'http://terminology.hl7.org/CodeSystem/v2-0136',
+                      'code': 'Y',
+                      'display': 'Yes',
+                    },
+                    ...beside,
+                  ],
+                },
+                'effectiveDateTime': '2024-01-10',
+              }),
+            ]);
+        for (final same in <Map<String, dynamic>>[
           {'system': 'urn:oid:1.2.3.4', 'code': '1', 'display': 'Yes'},
-          {'system': 'http://snomed.info/sct', 'code': '373066001'},
+          {
+            'system': 'http://snomed.info/sct',
+            'code': '373066001',
+            'display': 'yes',
+          },
+        ]) {
+          expect(dateOf(answered([same])), VaxDate(2024, 1, 10));
+        }
+        for (final other in <Map<String, dynamic>>[
+          {
+            'system': 'urn:oid:2.16.840.1.113883.5.1008',
+            'code': 'UNK',
+            'display': 'unknown',
+          },
+          {'system': 'urn:oid:1.2.3.4', 'code': 'N', 'display': 'No'},
+          {'system': 'http://loinc.org', 'code': 'LA32-8'},
+          {'system': 'http://hl7.org/fhir/v2/0136', 'code': 'N'},
+        ]) {
+          expect(dateOf(answered([other])), isNull, reason: '$other');
+        }
+      });
+
+      test('an abatement period written the wrong way round ends on its '
+          'later day', () {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          _condition('t', '004'),
+          withFields('d', '171', {
+            ...status('resolved'),
+            'abatementPeriod': {'start': '2025-06-01', 'end': '2025-01-01'},
+          }),
+        ]);
+        expect(
+          undatedTransplant(
+            r.patient.observations.observation,
+            VaxDate(1980, 1, 1),
+          )?.noLaterThan,
+          VaxDate(2025, 6, 1),
+        );
+      });
+
+      test('a lower age "younger than" with no upper age gives no latest '
+          'day', () {
+        for (final range in <Map<String, dynamic>>[
+          {
+            'abatementRange': {
+              'low': {'value': 45, 'unit': 'years', 'comparator': '<'},
+            },
+          },
+          {
+            'onsetRange': {
+              'low': {'value': 45, 'unit': 'years', 'comparator': '<'},
+            },
+          },
         ]) {
           final r = _forecast('1980-01-01', '2026-12-29', [
-            _condition('t', '004'),
-            resource('o', 'Observation', _cdsi, '171', {
-              'valueCodeableConcept': {
-                'coding': [
-                  {
-                    'system': 'http://terminology.hl7.org/CodeSystem/v2-0136',
-                    'code': 'Y',
-                  },
-                  second,
-                ],
-              },
-              'effectiveDateTime': '2024-01-10',
-            }),
+            ...doses(['2025-10-01', '2025-11-01', '2025-12-01']),
+            _condition('t', '004', recorded: '2020-01-01'),
+            withFields('d', '171', {...status('resolved'), ...range}),
           ]);
-          expect(dateOf(r), VaxDate(2024, 1, 10), reason: '$second');
+          expect(_valid(r), 0, reason: '$range');
+          expect(
+            _hib(r).forecastReason,
+            ForecastReason.transplantDateNeeded,
+            reason: '$range',
+          );
         }
       });
 

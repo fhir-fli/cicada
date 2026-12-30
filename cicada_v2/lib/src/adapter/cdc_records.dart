@@ -177,6 +177,20 @@ CdcRecords cdcRecords(V2Message message, Map<String, Object?> bundle) {
     if (status == null && _rewritten.contains(obxCode)) {
       notes.add('OBX-${_text(s, 1)}: OBX-11 is empty (IZ-22 requires F)');
     }
+    // HL7's map has no OBX-5 row for some value types (ID, TS), so their
+    // Observation arrives with no value[x]. For a transplant date (CDSi
+    // 171), whose value is read before its OBX-14, the value is kept: a
+    // timestamp as the date it is, anything else as the string it is (a "N"
+    // must not leave the record dated by OBX-14).
+    final converted = _resource(entry);
+    final sent = _text(s, 5);
+    if (sent != null &&
+        _isTransplantDate(converted['code']) &&
+        !converted.keys.any((k) => k.startsWith('value'))) {
+      final stamp = _date(sent);
+      converted[stamp == null ? 'valueString' : 'valueDateTime'] =
+          stamp ?? sent;
+    }
     if (groups.isEmpty) groups.add(_Group());
     groups.last.obx.add((s, entry));
   }

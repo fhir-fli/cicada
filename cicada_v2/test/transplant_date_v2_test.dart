@@ -135,4 +135,39 @@ void main() {
       VaxDate(2024, 1, 10),
     );
   });
+
+  test('a value of a type the map has no row for is still read: a no is '
+      'not dated by OBX-14, and a timestamp is the date', () {
+    for (final answer in ['N', 'U']) {
+      final r = _forecast('20261201', [
+        _obx(1, recipient),
+        'OBX|2|ID|$date|2|$answer||||||F|||20240110',
+      ]);
+      expect(
+        observationEventDate(r.patient.observations.observation, '171'),
+        isNull,
+        reason: answer,
+      );
+      expect(_valid(r), 0, reason: answer);
+    }
+    final stamped = _forecast('20261201', [
+      _obx(1, recipient),
+      'OBX|2|TS|$date|2|20240110||||||F|||20260301',
+    ]);
+    expect(
+      observationEventDate(stamped.patient.observations.observation, '171'),
+      VaxDate(2024, 1, 10),
+    );
+  });
+
+  test('a yes beside an alternate that says unknown is not a yes', () {
+    final r = _forecast('20261201', [
+      _obx(1, recipient),
+      'OBX|2|CE|$date|2|Y^Yes^HL70136^UNK^unknown^NULLFL||||||F|||20240110',
+    ]);
+    expect(
+      observationEventDate(r.patient.observations.observation, '171'),
+      isNull,
+    );
+  });
 }
