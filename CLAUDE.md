@@ -678,6 +678,98 @@ test cases send CDSi observation codes directly and never reach this path**;
   series. Not built: drug-specific waits (anti-B-cell 6 months, leflunomide, alemtuzumab, cladribine,
   steroid dose) and reading CD4 results; both need drug and lab codes mapped first.
 
+- 2026-12-29 (Grey "yes"), a stem cell transplant (004) with no transplant date (no 171 with a
+  start): OpenEvidence 2026-12-29 (`oe_answers/undated-transplant-hib-2026-12-29.md`), a deliberate
+  departure from Table 6-17's 01/01/1900 (CDC-REPORT.md finding 16). `undatedTransplant`
+  (`utils/observation_end_rules.dart`) gives the latest day the records allow the transplant (how is below). A Hib dose counts toward "Hib
+  risk 3-dose series" only from that date plus the interval's minimum (6 months); otherwise it reads
+  Not Valid, interval too short (no "undetermined" status exists). With that date 6 months or more
+  before the assessment the forecast counts from it; otherwise, or with no dated record, the series
+  is Not Complete with no dates, reason transplant-date-needed, ImmDS `conditional`
+  (`VaxSeries._applyUndatedTransplant`, `ForecastReason.isOnHold`). A dose that did not count still
+  puts the next 4 weeks later (the forecast only: CDSi's dose 1 has no interval from a previous dose,
+  so a dose 11 days after an uncounted one can count). One rule dates a transplant record
+  (`TransplantWhen`, `transplantWhen`, `transplantWhenOfCondition`): only a single date is the
+  transplant's date (a dateTime, read as its last day when it has no day or month, or a period
+  that starts and ends on one day), and only that makes a 171 with a start. Anything spanning days
+  says only that the transplant was no later than its last day: a period, an onset or abatement
+  age or age range (the last day of the upper age), a Condition with an abatement, the date on a
+  004 record (its onset, else its recordedDate; never its abatement, the day the record was closed).
+  Those travel as a 004 start or a 171 with only an end. `undatedTransplant`: with any 171 record,
+  the latest day any of them allows, because a later record may be a later transplant ("If there
+  was more than one transplant, time from the most recent"), and a 171 start is the transplant's
+  date only when no 171 end is later (`observationEventDate`); when no 171 record gives a day, the earliest
+  004 date. Until 2026-12-29 a 171 end stood in as the transplant date, so a dose the day after it
+  counted. A record that starts and gives no end (a period with a start only, an age range with only a lower
+  age) may be the most recent transplant and has no latest day: while one stands nothing counts
+  and the forecast is held (it travels as a 171 ending on `VaxDate.max`). On a 004 Condition such
+  an onset leaves the recordedDate only when that is not before the start. A date before birth
+  says nothing. A Procedure's performedAge, performedRange and a performedString that is a date
+  are read, for the transplant only. An age "older than" (comparator > or >=), as an onset, an
+  abatement or a Procedure's age, has no upper age and "younger than" no lower one. A 171
+  Condition's abatement is read whatever its status (active with an abatement is an R4B con-4
+  error; the later day is kept; a period written the wrong way round, judged by the first day of its start, ends on its
+  later day), and
+  one that gives no latest day (older than, a range with a readable lower age and no readable upper age whatever the comparators, a
+  period with no end, text that is not a date) leaves the record with none, as does
+  an onset that starts after the abatement and gives no end. A Procedure
+  sent with code 171 itself is read like any transplant Procedure. An age in days is one day, so it is a date. A start wholly before birth
+  says nothing; a year or month that birth falls in is no earlier than birth. A 171 code sent as
+  the value of an Observation is dated by that Observation.
+  A 171 Observation's value[x] (dateTime, Period, or a string that is a date) is read before its
+  effective[x]; only a yes (true, or a coding "Y" of HL7 table 0136 or 0532, as version 2 senders answer and date
+  in OBX-14, or the 171 code itself) leaves effective[x], and only when every other coding, and
+  the text (unless the 171 code stands alone), carries the same non-blank display as a coding that
+  says yes (a version 2 alternate `1^Yes^L`); no list of codes meaning no or unknown could be
+  complete. Cost, the safe side: a yes whose alternate has no display, or another display
+  ("Affirmative"), is held. Any other value, or a
+  dataAbsentReason even beside a date, means the record dates nothing. Version 2: HL7's map
+  (cicada_v2/third_party/hl7-v2-to-fhir, OBX[Observation]) has no OBX-5 row for types ID and TS and
+  makes no value from a repeated OBX-5, so the adapter keeps whatever a 171 OBX sent when the map
+  made no value, whatever OBX-11 says: one TS that is a calendar date as that date (year, month or
+  day), anything else as a string, which the engine reads only when it is a FHIR date (so a bare ID "Y",
+  two dates, or a timestamp whose first component is not wholly a timestamp, is held, the safe
+  side). The map itself still dates a DT, DTM, ST, TX or FT list with one empty member by the
+  other, and converts a malformed DT or DTM ("2024.5") without the adapter's checks.
+ Version 2:
+  a 171 answer with no usable OBX-14 has no date (never the message date), under either address
+  CDSi codes arrive by. Not solvable here: cicada stores nothing, so a version 2 sender that
+  resends an undated 004 is dated by its latest message and never leaves hold (the safe side); and
+  a later transplant known only from a 004 record is not told from the earlier one (a 004 date,
+  onset or recorded, is only a day by which a transplant had happened; a problem-list entry made
+  after the procedure is the usual case, so it never displaces a dated transplant). Text that is
+  not a date ("March 2024") says nothing. The line between a date and a latest day: a year or a
+  month given as the transplant date is a date ("month and year, or best estimate"; "An
+  approximate year is enough"), so CDC's absolute minimum of 0 days applies from its last day; the
+  same year sent as a period is a latest day and the 6 months apply. Whether 6 months should apply
+  after a dated transplant too is the one open OpenEvidence question (OE-PASTE/001, 2026-12-29). Time zones are
+  compared as written. Found on the way and fixed for every Condition
+  (`period_of_condition.dart`): an onset age was read as the birth date ("44.0 years" is not an
+  offset the date arithmetic reads); the unit is read from the UCUM code when there is one, weeks
+  are read, a part of a year is whole months, an age past year 2999 gives no date, and a UCUM code
+  that is not years, months, weeks or days gives none. Left as
+  they were: an onset or abatement age on any other observation is the first day of that age, and
+  a version 2 OBX-14 of a year or year and month is dropped for the records the adapter rewrites
+  (they then take the message date); an OBX whose own code is 171 passes through and its partial
+  OBX-14 is a date (its last day).
+  The transplant series' forecast keeps its own dose number, dated or not (it no longer adds
+  the routine series' valid doses). Note transplant-date-needed (written after the forecast, in
+  `evaluateForForecast`) until 171 is dated or the series is complete. The routine Hib series is
+  still forecast beside it for a child young enough, as with a dated transplant (CDSi Chapter 9).
+  No chart code maps to 171 (0 map targets, 2026-12-29). 004 is reached by 12 ICD-10-CM codes
+  (Z94.81, Z94.84, T86.0x, T86.5, D89.81x) and two SNOMED CT procedure codes with their subtypes
+  (234336002, 23719005); no CPT or ICD-10-PCS code reaches it. A completed Procedure that asserts
+  004 and is dated on or after birth also asserts 171 (`patient_for_assessment.dart`): with a
+  start when performed on one day, with only an end when performed over a period, so two
+  transplants are read by the later one (CALCDTINT-9); a transplant known only from a Condition
+  is undated. In the both-ways test the version 2 side dates an undated record by the message
+  (2026-12-22 ruling, R3), so the note's record-date sentence is left out of that comparison. With
+  a dated transplant the data's absolute minimum of 0 days still makes a dose valid on the day of
+  the transplant or any day after, at any age from the series' minimum (6 weeks less 4 days); that is asked of CDC in finding 16, not
+  changed. Found by review, not fixed here: a Procedure
+  234336002 reaches 004 only, where Z94.84 reaches 003, 004 and 269 (the 2026-10-21 ruling nests
+  the transplant observations), so the two give different varicella answers.
+
 ### ImmDS Server
 
 `bin/server.dart` runs a Shelf HTTP server implementing the ImmDS forecast operations:

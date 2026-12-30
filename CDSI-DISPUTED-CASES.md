@@ -154,7 +154,7 @@ Reason_For_Change        v4.0 Updated to display accurate forecasting date based
 Changed_In_Version       4.0
 ```
 
-**cicada answers:** status `Not Complete`, forecast #`3`, earliest `2013/08/05`, recommended `2013/08/05`, past due `2013/08/05`.
+**cicada answers:** status `Not Complete`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2016-UC-0079
 

@@ -6,7 +6,8 @@
 /// is the answer. The forecaster reads chart records by their own code (a
 /// Condition coded with the contraindication), so the CDC questions that carry
 /// a patient's conditions are rewritten here, and every other OBX stays the
-/// Observation HL7's maps made (a LOINC question with a coded answer, such as
+/// Observation HL7's maps made, but for a transplant date's value the maps
+/// dropped (a LOINC question with a coded answer, such as
 /// 72166-2 tobacco smoking status, is already what the forecaster reads).
 ///
 /// The questions are CDC-defined table NIP003 (HL7 Version 2.5.1
@@ -50,6 +51,8 @@
 /// step 3b), so a FHIR caller sending CDC's codes gets the same.
 library;
 
+import 'package:cicada/cicada.dart' show cdsiObservationSystems;
+import 'package:cicada_v2/src/interpreter/primitives.dart';
 import 'package:cicada_v2/src/interpreter/v2_message.dart';
 
 /// The NIP003 questions this file rewrites.
@@ -162,14 +165,36 @@ CdcRecords cdcRecords(V2Message message, Map<String, Object?> bundle) {
       );
       continue;
     }
+    // HL7's map (third_party/hl7-v2-to-fhir, OBX[Observation]) makes no
+    // value[x] from some OBX-5: it has no row for value types ID and TS, and
+    // none for a repeated value. For a transplant date (CDSi 171), whose
+    // value is read before its OBX-14, what was sent is kept, whatever
+    // OBX-11 says, since the Observation passes through either way: one TS
+    // that is a calendar date as that date, anything else as the string it
+    // is, when any repetition has text (a "N", or two dates, must not leave
+    // the record dated by OBX-14).
+    final converted = _resource(entry);
+    if (_isTransplantDate(converted['code']) &&
+        !converted.keys.any((k) => k.startsWith('value'))) {
+      final repeats = s.field(5).toList();
+      final sent = repeats.map((r) => r.text ?? '').join('~');
+      final stamp = repeats.length == 1 && _text(s, 2) == 'TS'
+          ? _stamp(sent.trim())
+          : null;
+      if (repeats.any((r) => (r.text ?? '').isNotEmpty)) {
+        converted[stamp == null ? 'valueString' : 'valueDateTime'] =
+            stamp ?? sent;
+      }
+    }
     // IZ-22: "The value of OBX-11 (Observation Result Status) SHALL be
     // "F"" (CDC's guide, read 2026-12-27, verbatim). A withdrawn (W),
-    // deleted (D) or any other non-final result asserts nothing; an empty
-    // status breaks IZ-22 but withdraws nothing, so it is read, with a note.
+    // deleted (D) or any other non-final result is not rewritten below (its
+    // Observation stays as the map converted it); an empty status breaks
+    // IZ-22 but withdraws nothing, so it is read, with a note.
     final status = _text(s, 11);
     if (status != null && status != 'F') {
       notes.add(
-        'OBX-${_text(s, 1)}: OBX-11 is "$status", not F (IZ-22); not read',
+        'OBX-${_text(s, 1)}: OBX-11 is "$status", not F (IZ-22); not rewritten',
       );
       continue;
     }
@@ -217,7 +242,14 @@ CdcRecords cdcRecords(V2Message message, Map<String, Object?> bundle) {
         if (!_rewritten.contains(question)) continue;
         final obs = _resource(entry);
         final value = obs['valueCodeableConcept'];
-        final start = effective ?? _date(_text(s, 14)) ?? msh7;
+        // A transplant date (CDSi observation 171) is itself a date: with
+        // none of its own it has none, and the message date is not it
+        // (OpenEvidence 2026-12-29: "Code recorded less than 6 months ago,
+        // or its date is unknown: give no firm due date").
+        final start =
+            effective ??
+            _date(_text(s, 14)) ??
+            (_isTransplantDate(value) ? null : msh7);
         final id = 'cdc-${obs['id']}';
         final Map<String, Object?>? made;
         if (question == effectiveDateLoinc || question == expirationDateLoinc) {
@@ -311,7 +343,49 @@ String? _firstCode(Object? concept) {
   return (coding.first as Map)['code'] as String?;
 }
 
-/// A version 2 date or timestamp (YYYYMMDD...) as a FHIR date.
+/// A version 2 timestamp as a FHIR date, to the precision sent (year, year
+/// and month, or day); null when the whole text is not a timestamp or its
+/// date or time cannot be. The form is the one primitives.dart cites (HL7
+/// v2.5.1 Chapter 2A: YYYY[MM[DD[HH[MM[SS[.S[S[S[S]]]]]]]]][+/-ZZZZ]),
+/// nested as written there: [toFhirPrimitive] converts the date and
+/// checks neither the nesting of a fraction nor any range. The ranges here
+/// are those of the FHIR dateTime the value becomes (R4B dateTime's regex,
+/// read 2026-12-30 in hl7.fhir.r4b.core#4.3.0 StructureDefinition-
+/// dateTime.json: hour "([01][0-9]|2[0-3])", minute "[0-5][0-9]", zone
+/// "((0[0-9]|1[0-3]):[0-5][0-9]|14:00)"); a second of 60, which that regex
+/// takes, is not taken here.
+String? _stamp(String v2) {
+  final m = RegExp(
+    r'^(\d{4})(?:(\d{2})(?:(\d{2})(?:(\d{2})(?:(\d{2})'
+    r'(?:(\d{2})(?:\.\d{1,4})?)?)?)?)?)?(?:[+-](\d{2})(\d{2}))?$',
+  ).firstMatch(v2);
+  if (m == null) return null;
+  int? n(int group) => m[group] == null ? null : int.parse(m[group]!);
+  final (year, month, day) = (n(1)!, n(2), n(3));
+  if (year < 1 || (month != null && (month < 1 || month > 12))) return null;
+  if (day != null && DateTime(year, month!, day).day != day) return null;
+  if ((n(4) ?? 0) > 23 || (n(5) ?? 0) > 59 || (n(6) ?? 0) > 59) return null;
+  final (zoneHour, zoneMinute) = (n(7) ?? 0, n(8) ?? 0);
+  if (zoneMinute > 59 || zoneHour * 60 + zoneMinute > 14 * 60) return null;
+  final date = toFhirPrimitive(v2, 'date').value;
+  return date is String ? date : null;
+}
+
+/// Whether [concept] is CDSi observation 171, "Date of hematopoietic stem
+/// cell transplant" (schedule supporting data 4.66).
+bool _isTransplantDate(Object? concept) =>
+    (((concept as Map?)?['coding'] as List?) ?? const <Object?>[]).any(
+      (c) =>
+          c is Map &&
+          c['code'] == '171' &&
+          cdsiObservationSystems.contains(c['system']),
+    );
+
+/// A version 2 date or timestamp (YYYYMMDD...) as a FHIR date. A year alone
+/// or a year and month is not taken, so such a record is dated by its
+/// message: tried and undone 2026-12-29, because a partial date then ended a
+/// pregnancy in January, met "within 7 days" for a reaction dated only by
+/// its month, and took VXC23 off its own date.
 String? _date(String? v2) {
   if (v2 == null) return null;
   final m = RegExp(r'^(\d{4})(\d{2})(\d{2})').firstMatch(v2);

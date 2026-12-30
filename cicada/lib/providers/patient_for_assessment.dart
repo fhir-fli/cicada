@@ -44,6 +44,8 @@ class PatientForAssessment extends _$PatientForAssessment {
             bool point,
             Set<(String, String)> results,
             bool medication,
+            // A completed Procedure: its date is when it was done.
+            bool procedure,
           })
         >[];
     // Organizations sent with the request, so a manufacturer given as a
@@ -122,6 +124,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                 point: _isPoint(immunization.occurrenceX),
                 medication: true,
                 results: const <(String, String)>{},
+                procedure: false,
               ));
               // Doses are built after the loop, not here. A dose needs the
               // birth date, and the Patient parameter is not guaranteed to
@@ -134,6 +137,76 @@ class PatientForAssessment extends _$PatientForAssessment {
               final observation = parameter.resource! as Observation;
               chartObservations.add(observation);
               final code = _observationConcept(observation);
+              // An Observation whose value is a date states that date: R4B
+              // Observation.value[x] takes dateTime and Period
+              // (hl7.fhir.r4b.core#4.3.0 StructureDefinition-Observation.json,
+              // read 2026-12-29), and HL7's version 2 map writes an OBX-5 of
+              // type DT there; a string that is a date is read too. Read for
+              // the transplant date (171) only, the one observation that is
+              // itself a date.
+              // A value that is not a readable date, or a reason the value
+              // is absent (even beside a date), states that the date is not
+              // known: the record
+              // then dates nothing, whenever it was made. Only a yes (true,
+              // or "Y": version 2 senders answer an observation Y, HL7 table
+              // 0136, and date it in OBX-14) leaves effective[x] standing; a
+              // no, an unknown or any other code dates nothing.
+              final stated =
+                  _periodOf(observation.valueX) ??
+                  _periodOf(
+                    FhirDateTime.tryParse(observation.valueString?.valueString),
+                  );
+              final value = observation.valueX;
+              final codings = value is CodeableConcept
+                  ? (value.coding ?? const <Coding>[])
+                  : const <Coding>[];
+              // A yes, or the transplant date code itself (the code sent as
+              // the answer to a question, which is not a statement about the
+              // date), and nothing in the value that says anything else.
+              // Codings of one concept are alternatives for the same
+              // meaning (R4B CodeableConcept.coding), so every other coding,
+              // and the text beside a yes, must visibly repeat it: carry the
+              // display of the coding that says so (version 2 CE:
+              // Y^Yes^HL70136^1^Yes^L). No list of codes that mean no or
+              // unknown could be complete.
+              bool isDateCode(Coding c) =>
+                  c.code?.toString() == transplantDateObservation &&
+                  cdsiObservationSystems.contains(c.system?.toString());
+              bool affirms(Coding c) =>
+                  isDateCode(c) ||
+                  (c.code?.toString() == 'Y' &&
+                      _yesNoSystems.contains(c.system?.toString()));
+              // A blank display repeats nothing.
+              final said = {
+                for (final c in codings.where(affirms))
+                  ?c.display?.valueString?.trim().toLowerCase(),
+              }..remove('');
+              bool repeats(String? s) =>
+                  s != null && said.contains(s.trim().toLowerCase());
+              final text = value is CodeableConcept
+                  ? value.text?.valueString
+                  : null;
+              final yes =
+                  (value is FhirBoolean && (value.valueBoolean ?? false)) ||
+                  (codings.any(affirms) &&
+                      codings.every(
+                        (c) => affirms(c) || repeats(c.display?.valueString),
+                      ) &&
+                      // The date code alone is named by its text.
+                      (text == null ||
+                          text.trim().isEmpty ||
+                          repeats(text) ||
+                          codings.every(isDateCode)));
+              if (code != null &&
+                  ((!yes && observation.valueX != null) ||
+                      observation.dataAbsentReason != null)) {
+                _statedDates[code] = (
+                  period: observation.dataAbsentReason != null
+                      ? const Period()
+                      : stated ?? const Period(),
+                  point: observation.valueX is! Period,
+                );
+              }
               if (code != null) {
                 otherResourceCodes.add((
                   code: code,
@@ -145,6 +218,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                   // A laboratory row counts only with a positive result.
                   medication: false,
                   results: resultsOfObservation(observation),
+                  procedure: false,
                 ));
               }
               break;
@@ -160,6 +234,16 @@ class PatientForAssessment extends _$PatientForAssessment {
               // (StructureDefinition-Procedure.json).
               if (resource.status.toString() != 'completed') break;
               final code = resource.code;
+              // An age needs the birth date, which may not have arrived yet.
+              // Text is kept too: it is read as a date for a transplant
+              // only, where a year is its last day; elsewhere a year read as
+              // 1 January would start a waiting period too early.
+              if (code != null &&
+                  (resource.performedX is Age ||
+                      resource.performedX is Range ||
+                      resource.performedX is FhirString)) {
+                _performedAges[code] = resource.performedX;
+              }
               if (code != null) {
                 otherResourceCodes.add((
                   code: code,
@@ -170,6 +254,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                   point: _isPoint(resource.performedX),
                   medication: false,
                   results: const <(String, String)>{},
+                  procedure: true,
                 ));
               }
               break;
@@ -203,6 +288,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                       }.contains(resource.status.toString()),
                   medication: true,
                   results: const <(String, String)>{},
+                  procedure: false,
                 ));
               }
               break;
@@ -221,6 +307,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                   point: false,
                   medication: true,
                   results: const <(String, String)>{},
+                  procedure: false,
                 ));
               }
               break;
@@ -239,6 +326,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                   point: _isPoint(resource.effectiveX),
                   medication: true,
                   results: const <(String, String)>{},
+                  procedure: false,
                 ));
               }
               break;
@@ -481,6 +569,7 @@ class PatientForAssessment extends _$PatientForAssessment {
         bool point,
         Set<(String, String)> results,
         bool medication,
+        bool procedure,
       })
     >
     otherResourceCodes,
@@ -721,6 +810,23 @@ class PatientForAssessment extends _$PatientForAssessment {
                 nonSevereAllergyObservations.contains(obs.observationCode))) {
           continue;
         }
+        // What this record says about when a stem cell transplant was
+        // ([TransplantWhen]); a Procedure dated by an age or an age range is
+        // read as the days that age covers.
+        final ages = _performedAges[pair.code];
+        final performed = transplantWhen(
+          pair.period ??
+              switch (ages) {
+                final Age a => periodOfAges(bd, low: a, high: a),
+                final Range r => periodOfAges(bd, low: r.low, high: r.high),
+                final FhirString s => _periodOf(
+                  FhirDateTime.tryParse(s.valueString),
+                ),
+                _ => null,
+              },
+          bd,
+          point: pair.point || ages is FhirString,
+        );
         // A Pregnant observation from a record other than a Condition counts
         // at most 42 weeks from its date, or until a delivery or loss code
         // (OpenEvidence 2026-12-19, [pregnancyPeriods]).
@@ -734,6 +840,23 @@ class PatientForAssessment extends _$PatientForAssessment {
             : pair.point &&
                   waitingPeriods[obs.observationCode]?.afterEnd != null
             ? Period(start: pair.period?.start, end: pair.period?.start)
+            // What a transplant record says about when the transplant was
+            // ([TransplantWhen]); a transplant date Observation's value is
+            // read before the date the observation was made.
+            : obs.observationCode == transplantDateObservation
+            ? transplantDatePeriod(
+                // A Procedure sent with the transplant date code is read
+                // like any transplant Procedure (age, range and text too).
+                pair.procedure
+                    ? performed
+                    : transplantWhen(
+                        _statedDates[pair.code]?.period ?? pair.period,
+                        bd,
+                        point: _statedDates[pair.code]?.point ?? pair.point,
+                      ),
+              )
+            : obs.observationCode == stemCellTransplantObservation
+            ? recipientPeriod(performed)
             : pair.period;
         apply(
           (
@@ -752,6 +875,47 @@ class PatientForAssessment extends _$PatientForAssessment {
           pair.reference,
           pair.code,
         );
+        // A completed stem cell transplant Procedure with a date is the
+        // transplant on that date: CDSi 171, "Date of hematopoietic stem
+        // cell transplant" (schedule supporting data 4.66, read 2026-12-29).
+        // R4B Procedure.performed[x] (hl7.fhir.r4b.core#4.3.0
+        // StructureDefinition-Procedure.json, read 2026-12-29, verbatim):
+        // "Estimated or actual date, date-time, period, or age when the
+        // procedure was performed." CDSi lists no code for 171, so without
+        // this no chart record dates a transplant, and two transplants read
+        // as one first recorded on the earlier date ([undatedTransplant];
+        // OpenEvidence 2026-12-29: its rule "holds only if ... there has
+        // been no later transplant"). CALCDTINT-9 takes the most recent;
+        // a later one known only as a latest day outranks an earlier dated
+        // one ([observationEventDate]).
+        // A procedure over more than one day says only that the transplant
+        // was no later than its end ([TransplantWhen]).
+        final transplantDate =
+            pair.procedure &&
+                obs.observationCode == stemCellTransplantObservation &&
+                (performed.on ??
+                        performed.noLaterThan ??
+                        performed.noEarlierThan) !=
+                    null &&
+                currentForecastMode == ForecastMode.cdc
+            ? (activeScheduleData.observations?.observation ??
+                      const <VaxObservation>[])
+                  .where((o) => o.observationCode == transplantDateObservation)
+                  .firstOrNull
+            : null;
+        if (transplantDate != null) {
+          apply(
+            (
+              observation: transplantDate.copyWith(
+                period: transplantDatePeriod(performed),
+              ),
+              assertion: AllergyAssertion.met,
+              reason: null,
+            ),
+            pair.reference,
+            pair.code,
+          );
+        }
       }
     }
 
@@ -1180,6 +1344,23 @@ Period? _periodOf(dynamic value) => switch (value) {
   final Period p => p,
   _ => null,
 };
+
+/// The systems HL7 table 0136 (Yes/no indicator) arrives under: its own
+/// CodeSystem, and v2-0532 (Expanded yes/no indicator), which HL7's version
+/// 2 map gives for it (cicada_v2 v2_table_systems.dart, '0136').
+const _yesNoSystems = <String>{
+  'http://terminology.hl7.org/CodeSystem/v2-0136',
+  'http://terminology.hl7.org/CodeSystem/v2-0532',
+  'urn:oid:2.16.840.1.113883.12.136',
+  'urn:oid:2.16.840.1.113883.12.532',
+};
+
+/// The age, age range or text a Procedure gives for when it was performed,
+/// kept with its code object until the birth date is known.
+final _performedAges = Expando<Object>();
+
+/// The date an Observation states as its value, kept with its code object.
+final _statedDates = Expando<({Period period, bool point})>();
 
 /// The maternal RSV vaccine window, appended to the confirm-gestational-age
 /// note (OpenEvidence 2026-12-25, v2-reply-2026-12-25.md, 7).

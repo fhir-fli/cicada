@@ -475,9 +475,9 @@ _forecastDetail(Iterable<VaxSeries> series) {
   final guidance = <String>{};
   final contraCvx = <String>{};
   for (final s in series) {
-    // A dose on hold for CD4 speaks for the group over any other reason
-    // (OpenEvidence 2026-12-28, [ForecastReason.cd4ResultNeeded]).
-    if (s.forecastReason == ForecastReason.cd4ResultNeeded) {
+    // A dose on hold speaks for the group over any other reason
+    // (OpenEvidence 2026-12-28, [ForecastReason.isOnHold]).
+    if (s.forecastReason?.isOnHold ?? false) {
       reason = s.forecastReason;
     }
     reason ??= s.forecastReason;
@@ -570,8 +570,16 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
       // doses, which were given before its minimum age. Count its dose
       // number from the union of valid doses across all best series so a
       // prior valid dose counts whichever series evaluated it.
+      //
+      // Not for the series after a stem cell transplant, dated or not: CDC's
+      // data gives it "regardless of vaccination history", and the childhood
+      // doses are the ones that did not count in it (OpenEvidence 2026-12-29:
+      // "Earlier doses do not substitute"), so it keeps its own dose number.
       int? riskUnionDoseNum;
-      if (riskBest.isNotEmpty && standardBest.isNotEmpty) {
+      final afterTransplant = riskBest.any(
+        (s) => intervalFromTransplantDate(s.series) != null,
+      );
+      if (riskBest.isNotEmpty && standardBest.isNotEmpty && !afterTransplant) {
         final uniqueValidDoseIds = <String>{};
         for (final s in bestList) {
           for (final d in s.evaluatedDoses) {
@@ -1021,6 +1029,78 @@ Parameters forecastFromMap(
   return const Parameters();
 }
 
+/// The note for a stem cell transplant recorded with no transplant date
+/// (🛑 DELIBERATE DEVIATION FROM CDSi, CALCDTINT-9 with Table 6-17;
+/// OpenEvidence 2026-12-29, [undatedTransplant]), written once the series
+/// timed from the transplant date is evaluated: it is shown "until a date is
+/// entered or three doses are proven valid", and says how many doses were not
+/// counted for want of the date.
+ClinicalNote? _undatedTransplantNote(
+  VaxPatient patient,
+  Map<String, VaxAntigen> agMap,
+) {
+  final undated = undatedTransplant(
+    patient.observations.observation,
+    patient.birthdate,
+  );
+  if (undated == null) return null;
+  final timed = [
+    for (final antigen in agMap.values)
+      for (final group in antigen.groups.values)
+        for (final s in group.series)
+          if (intervalFromTransplantDate(s.series) != null) s,
+  ];
+  if (timed.any((s) => s.seriesStatus == SeriesStatus.complete)) return null;
+  // A patient too young for the series (under 6 weeks) has none in play and
+  // still gets the note: "in every undated case".
+  final series = timed.firstOrNull;
+  final interval = series == null
+      ? transplantDateInterval
+      : intervalFromTransplantDate(series.series);
+  if (interval == null) return null;
+  final shownFrom = shownAfterTransplantFrom(undated, interval.minInt);
+  final onHold = shownFrom == null || shownFrom > patient.assessmentDate;
+  // The same deviation from Table 6-17: the doses listed as not counted are
+  // those given before [shownFrom].
+  return undatedTransplantNote(
+    transplant: undated,
+    uncounted: (series?.doses ?? const <VaxDose>[])
+        .where(
+          (d) =>
+              !d.inadvertent && (shownFrom == null || d.dateGiven < shownFrom),
+        )
+        .length,
+    shownFrom: shownFrom,
+    minimumInterval: interval.minInt,
+    onHold: onHold,
+    contraindicated: series?.seriesStatus == SeriesStatus.contraindicated,
+    doseOneDue:
+        series?.seriesStatus != SeriesStatus.contraindicated &&
+        !(series?.evaluatedDoses ?? const <VaxDose>[]).any(
+          (d) => d.evalStatus == EvalStatus.valid,
+        ) &&
+        (onHold ||
+            series == null ||
+            (series.candidateEarliestDate != null &&
+                series.candidateEarliestDate! <= patient.assessmentDate)),
+    infant:
+        patient.assessmentDate <
+        patient.birthdate.changeNullableOrElse(
+          interval.minInt,
+          patient.birthdate,
+        ),
+    references: {
+      for (final code in const [
+        stemCellTransplantObservation,
+        transplantDateObservation,
+      ])
+        for (final s
+            in patient.observationSources[code] ?? const <SupportingResource>{})
+          ?s.reference,
+    }.toList(),
+  );
+}
+
 ForecastResult evaluateForForecast(
   Parameters parameters, {
   ForecastMode mode = ForecastMode.cdc,
@@ -1068,8 +1148,13 @@ ForecastResult evaluateForForecast(
   /// Aggregate vaccine group forecasts (Chapter 9)
   final vaccineGroupForecasts = _aggregateVaccineGroupForecasts(agMap, patient);
 
+  final transplantNote = _undatedTransplantNote(patient, agMap);
   return (
-    patient: patient,
+    patient: transplantNote == null
+        ? patient
+        : patient.copyWith(
+            clinicalNotes: [...patient.clinicalNotes, transplantNote],
+          ),
     agMap: agMap,
     vaccineGroupForecasts: vaccineGroupForecasts,
   );

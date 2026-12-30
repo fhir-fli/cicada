@@ -53,6 +53,20 @@ V2Service caseService() => V2Service(
   converter: V2ToFhir(localCodingSystems: const {cdsiLocalName: cdsiSystem}),
 );
 
+/// The sentences of the transplant-date-needed note that state the date on
+/// the transplant record. Version 2 cannot send a record with no date: its
+/// start is OBX-14, "else message date" (OpenEvidence 2026-12-22, R3,
+/// cdc_records.dart), so the version 2 side has a first recorded date (the
+/// message's) where the FHIR case has none (2016-UC-0060). Both give the
+/// series no dates; only these sentences differ, and they are left out of
+/// the comparison.
+final RegExp _transplantRecordDate = RegExp(
+  r'no transplant date is on file\.|the records give no single transplant '
+  r'date\.|No transplant record gives a transplant date\.|The records place the '
+  r'transplant no later than \S+; without a transplant date, dose 1 falls '
+  r'due no later than \S+\.',
+);
+
 String _unstamped(String message) {
   final lines = message.split('\r');
   final msh = lines.first.split('|');
@@ -60,7 +74,10 @@ String _unstamped(String message) {
     msh[6] = '';
     msh[9] = '';
   }
-  return [msh.join('|'), ...lines.skip(1)].join('\r');
+  return [
+    msh.join('|'),
+    ...lines.skip(1),
+  ].join('\r').replaceAll(_transplantRecordDate, '<transplant record date>');
 }
 
 /// Forecasts [caseJson] over FHIR and through [service] over version 2.

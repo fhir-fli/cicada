@@ -339,6 +339,7 @@ class VaxSeries {
         evaluateConditionalSkip(assessmentDate: candidateEarliestDate);
       }
       _applyPregnancyTiming();
+      _applyUndatedTransplant();
       ForecastTrace.current?.log(
         '7 forecast dates',
         '$targetDisease / ${series.seriesName}',
@@ -347,6 +348,55 @@ class VaxSeries {
             'pastDue=$adjustedPastDueDate',
       );
     }
+  }
+
+  /// A target dose whose interval counts from the date of a stem cell
+  /// transplant, CDSi observation 171 (CALCDTINT-9; dose 1 of "Hib risk
+  /// 3-dose series"), when the transplant is recorded with no date.
+  ///
+  /// 🛑 DELIBERATE DEVIATION FROM CDSi (CALCDTINT-9, Table 6-17),
+  /// OpenEvidence 2026-12-29 (oe_answers/undated-transplant-hib-2026-12-29.md,
+  /// [undatedTransplant]):
+  /// - "Code first recorded 6 or more months ago: dose 1 is due now": the
+  ///   dates count from the latest day the records allow the transplant
+  ///   ([_getObservationDateForForecast]);
+  /// - "Code recorded less than 6 months ago, or its date is unknown: give no
+  ///   firm due date": no dates, [ForecastReason.transplantDateNeeded];
+  /// - "Any recent uncounted dose: still keep at least 4 weeks before the
+  ///   next one."
+  void _applyUndatedTransplant() {
+    if (!shouldRecieveAnotherDose) return;
+    final fromTransplant = series.seriesDose
+        ?.elementAtOrNull(targetDose)
+        ?.preferableInterval
+        ?.firstWhereOrNull(
+          (i) => i.fromRelevantObs?.code == transplantDateObservation,
+        );
+    if (fromTransplant == null) return;
+    final undated = undatedTransplant(observations.observation, dob);
+    if (undated == null) return;
+    final shownFrom = shownAfterTransplantFrom(undated, fromTransplant.minInt);
+    if (shownFrom == null || assessmentDate < shownFrom) {
+      candidateEarliestDate = null;
+      adjustedRecommendedDate = null;
+      adjustedPastDueDate = null;
+      latestDate = null;
+      // The interval dates count from the latest day the records allow the
+      // transplant, which is not the transplant date; the note gives the
+      // date they lead to.
+      earliestRecommendedIntervalDate = null;
+      latestRecommendedIntervalDate = null;
+      forecastReason = ForecastReason.transplantDateNeeded;
+      return;
+    }
+    final last = _getLastValidOrNotValidDose()?.dateGiven;
+    if (last == null) return;
+    final after = last.change(afterUncountedTransplantDose);
+    VaxDate? atLeast(VaxDate? date) =>
+        date == null || date < after ? after : date;
+    candidateEarliestDate = atLeast(candidateEarliestDate);
+    adjustedRecommendedDate = atLeast(adjustedRecommendedDate);
+    adjustedPastDueDate = atLeast(adjustedPastDueDate);
   }
 
   /// A target dose whose interval counts from the onset of pregnancy, CDSi
@@ -876,9 +926,13 @@ class VaxSeries {
   /// Per CALCDTINT-9: Get the observation date from the most recent active
   /// patient observation matching the given observation code.
   VaxDate? _getObservationDateForForecast(ObservationCode? relevantObs) {
-    // The most recent observation's date; a transplant known only by its end
-    // is timed from that end, labelled provisional ([observationEventDate]).
-    return observationEventDate(observations.observation, relevantObs?.code);
+    // The most recent observation's date; a transplant with no date is timed
+    // from the latest day the records allow it (OpenEvidence 2026-12-29,
+    // [undatedTransplant]).
+    return observationEventDate(observations.observation, relevantObs?.code) ??
+        (relevantObs?.code == transplantDateObservation
+            ? undatedTransplant(observations.observation, dob)?.noLaterThan
+            : null);
   }
 
   /// Compute candidateEarliestDate for the current targetDose.

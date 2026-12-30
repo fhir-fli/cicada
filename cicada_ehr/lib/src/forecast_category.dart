@@ -16,8 +16,9 @@ enum ForecastCategory {
   upcoming,
 
   /// Needed, but on hold until something is confirmed: no dates
-  /// ([ForecastReason.cd4ResultNeeded], OpenEvidence 2026-12-28: "Needed, on
-  /// hold: confirm CD4").
+  /// ([ForecastReason.isOnHold]; OpenEvidence 2026-12-28: "Needed, on hold:
+  /// confirm CD4"; 2026-12-29, a transplant with no date: "give no firm due
+  /// date").
   onHold,
 
   /// Series is complete.
@@ -71,7 +72,7 @@ ForecastCategory categorize(
     case SeriesStatus.notRecommended:
       return ForecastCategory.notRecommended;
     case SeriesStatus.notComplete:
-      if (forecast.forecastReason == ForecastReason.cd4ResultNeeded) {
+      if (forecast.forecastReason?.isOnHold ?? false) {
         return ForecastCategory.onHold;
       }
       // Check past due first

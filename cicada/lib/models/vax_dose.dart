@@ -462,11 +462,32 @@ class VaxDose {
       // - fromPrevious=Y but no qualifying previous dose (e.g. first dose)
       // - fromTargetDose where that target dose was never satisfied
       // - fromMostRecent with no matching doses
-      // - fromRelevantObs with no dated observation (CALCDTINT-9), such as
-      //   a stem cell transplant recorded with no transplant date. Forecasting
-      //   from an undated pregnancy onset differs on purpose, by an
-      //   OpenEvidence ruling (vax_series.dart, observation 170).
+      // - fromRelevantObs with no dated observation (CALCDTINT-9).
+      //   Forecasting from an undated pregnancy onset differs on purpose, by
+      //   an OpenEvidence ruling (vax_series.dart, observation 170).
       if (referenceDate == null) {
+        // 🛑 DELIBERATE DEVIATION FROM CDSi (Table 6-17), OpenEvidence
+        // 2026-12-29 ([undatedTransplant]): a stem cell transplant recorded
+        // with no transplant date validates no dose ("The 1900 default makes
+        // every dose pass the '6 months after' test, so missing data becomes
+        // evidence of protection"). A dose counts only when it is the
+        // interval's minimum after the latest day the records allow the
+        // transplant. Neither CDSi nor ImmDS has the ruling's "undetermined"
+        // status, so the dose reads Not Valid, interval too short.
+        final undated =
+            interval.fromRelevantObs?.code == transplantDateObservation
+            ? undatedTransplant(observations?.observation, dob)
+            : null;
+        if (undated != null) {
+          final shownFrom = shownAfterTransplantFrom(undated, interval.minInt);
+          if (shownFrom == null || dateGiven < shownFrom) {
+            updatePreferredInterval(
+              valid: false,
+              reason: IntervalReason.tooShort,
+            );
+            return false;
+          }
+        }
         continue;
       }
 
@@ -593,7 +614,7 @@ class VaxDose {
 
   VaxDate? getObservationDate(ObservationCode? relevantObs) {
     // CALCDTINT-9: the most recent observation's date; an end date alone
-    // dates only a transplant ([observationEventDate]).
+    // dates nothing ([observationEventDate]).
     return observationEventDate(observations?.observation, relevantObs?.code);
   }
 
