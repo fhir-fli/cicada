@@ -121,11 +121,13 @@ void main() {
               p.resource!.id!.valueString!,
         ];
         expect(ids.toSet(), hasLength(ids.length), reason: id);
+        // R4B's id type (hl7.fhir.r4b.core 4.3.0, StructureDefinition-id).
         expect(
-          ids.every(RegExp(r'^eval-.+-g[0-9A-Za-z]+$').hasMatch),
+          ids.every(RegExp(r'^eval-[A-Za-z0-9\-.]{1,56}-g[0-9a-z]+$').hasMatch),
           isTrue,
           reason: '$id $ids',
         );
+        expect(ids.every((i) => i.length <= 64), isTrue, reason: '$id $ids');
         cases++;
         evaluations += sent.length;
       }
@@ -133,5 +135,29 @@ void main() {
     // The sweep must have swept: 1,088 healthy and 337 condition cases.
     expect(cases, 1425);
     expect(evaluations, greaterThan(5000));
+  });
+
+  test('an evaluation id is a valid FHIR id whatever the Immunization id', () {
+    final fhirId = RegExp(r'^[A-Za-z0-9\-.]{1,64}$');
+    // A UUID fits and stays readable.
+    const uuid = '3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c';
+    expect(evaluationId(uuid, 'Hib', '1'), 'eval-$uuid-hib-g1');
+    // The longest id R4B allows, with the longest disease name, does not.
+    final long = 'a' * 64;
+    for (final dose in [uuid, long, '2013-0002_dose1', 'a b/c']) {
+      for (final disease in antigenSupportingDataMap.keys) {
+        final id = evaluationId(dose, disease, '12');
+        expect(fhirId.hasMatch(id), isTrue, reason: id);
+      }
+    }
+    // Different doses keep different ids when the dose id is digested.
+    expect(
+      evaluationId('${long}1'.substring(1), 'Hib', '1'),
+      isNot(evaluationId('${long}2'.substring(1), 'Hib', '1')),
+    );
+    expect(
+      evaluationId('case_dose1', 'Hib', '1'),
+      isNot(evaluationId('case-dose1', 'Hib', '1')),
+    );
   });
 }

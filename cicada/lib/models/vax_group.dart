@@ -610,6 +610,30 @@ class VaxGroup {
       }
     }
 
+    if (scoredSeries.isEmpty) {
+      // KNOWN DEVIATION, the same gap as the one above (CDC-REPORT.md
+      // finding 17) for the other statuses: a series with a satisfied target
+      // dose that is Aged Out or Not Recommended is neither complete
+      // (SELECTB-6) nor in-process (SELECTB-16) nor without valid doses
+      // (section 8.6), so when no series of the group has a class, sections
+      // 8.3 to 8.7 select no prioritized series. A child with two Hib doses,
+      // seen again at 7, then had no Hib forecast and no evaluation of
+      // either dose. Only then are the series with a satisfied dose scored
+      // by the in-process rules, so the group has a series to answer "Aged
+      // Out" and to carry the doses' evaluations.
+      final started = scorableSeries
+          .where(
+            (element) => element.evaluatedTargetDose.values.contains(
+              TargetDoseStatus.satisfied,
+            ),
+          )
+          .toList();
+      if (started.length == 1) {
+        scoredSeries.add(started.first);
+      } else if (started.length >= 2) {
+        scoredSeries.addAll(scoreInProcessSeries(started));
+      }
+    }
     if (scoredSeries.isNotEmpty) {
       prioritizedScoredSeries(scoredSeries);
     }

@@ -3,9 +3,9 @@
 // FORECASTVG-1 makes a vaccine group forecast from best patient series, so
 // with none there is no forecast. The engine still makes one when every
 // series group's prioritized series is Aged Out, Not Recommended or
-// Contraindicated (a labelled deviation in forecast.dart). These are the two
-// patients an outside review of 2026-12-30 found it getting wrong; no CDC
-// case reaches the first.
+// Contraindicated (a labelled deviation in forecast.dart). These are the
+// patients two outside reviews of 2026-12-30 found it getting wrong; no CDC
+// case reaches them as assessed here.
 
 import 'dart:convert';
 
@@ -16,11 +16,31 @@ import 'package:test/test.dart';
 import 'cdc_suite.dart';
 
 Parameters _case(String id) {
-  final all = loadCdcTestCases('test/conditionTestCases.ndjson');
-  for (var i = 0; i < all.length; i++) {
-    if (cdcCaseId(all[i], i) == id) return all[i];
+  for (final file in ['healthy', 'condition']) {
+    final all = loadCdcTestCases('test/${file}TestCases.ndjson');
+    for (var i = 0; i < all.length; i++) {
+      if (cdcCaseId(all[i], i) == id) return all[i];
+    }
   }
   throw StateError('no CDC case $id');
+}
+
+/// CDC case [id] as sent, assessed on [date].
+Parameters _assessedOn(String id, String date) {
+  final json =
+      jsonDecode(jsonEncode(_case(id).toJson())) as Map<String, dynamic>;
+  var moved = 0;
+  for (final p in (json['parameter'] as List).cast<Map<String, dynamic>>()) {
+    if (p['name'] != 'assessmentDate') continue;
+    for (final k in ['valueDate', 'valueDateTime']) {
+      if (p.containsKey(k)) {
+        p[k] = date;
+        moved++;
+      }
+    }
+  }
+  if (moved != 1) throw StateError('$id: $moved assessment dates');
+  return Parameters.fromJson(json);
 }
 
 List<ImmunizationEvaluation> _evaluations(Parameters reply) => [
@@ -56,6 +76,8 @@ void main() {
     final forecasts = result.vaccineGroupForecasts['Japanese Encephalitis'];
     expect(forecasts, hasLength(1));
     expect(forecasts!.single.status, SeriesStatus.contraindicated);
+    // It stands on "Japanese Encephalitis risk 2-dose series" alone.
+    expect(forecasts.single.isRiskForecast, isTrue);
     final evaluations = _evaluations(buildImmdsResponse(result));
     expect(evaluations, isNotEmpty);
     for (final e in evaluations) {
@@ -71,8 +93,8 @@ void main() {
     // over 75 and "RSV 75 years+ 1-dose series", which names the pregnant
     // series' group as equivalent, is Not Complete. Table 8-14 rule 3 read
     // by its letter drops the routine series for the risk one; the engine
-    // does not report a Not Recommended series as best, so nothing was
-    // forecast (cicada_generator/results/dismissed_risk_census.tsv).
+    // does not report a Not Recommended series as best, so the forecast
+    // read Not Recommended (cicada_generator/results/dismissed_risk_census.tsv).
     final json = jsonDecode(
       jsonEncode(_case('2016-UC-0029').toJson()),
     ) as Map<String, dynamic>;
@@ -95,6 +117,25 @@ void main() {
       forecasts.single.contributingSeries.single.series.seriesName,
       'RSV 75 years+ 1-dose series',
     );
+  });
+
+  test('a child who started a series and aged out of it is told so, and '
+      'the doses keep their evaluations', () {
+    // CDC healthy case 2013-0337 (born 2025-10-09, two Hib doses) assessed
+    // at age 7. Every Hib series is Aged Out; three hold valid doses.
+    // SELECTB-6, SELECTB-16 and section 8.6 give such a series no class, so
+    // sections 8.3 to 8.7 select no prioritized series.
+    final result = evaluateForForecast(_assessedOn('2013-0337', '2032-11-09'));
+    final forecasts = result.vaccineGroupForecasts['Hib'];
+    expect(forecasts, hasLength(1));
+    expect(forecasts!.single.status, SeriesStatus.agedOut);
+    final evaluations = _evaluations(buildImmdsResponse(result));
+    final hib = [
+      for (final e in evaluations)
+        if (e.series!.valueString!.startsWith('Hib'))
+          e.doseStatus.coding!.first.code!.valueString,
+    ];
+    expect(hib, ['valid', 'valid']);
   });
 
   test('an aged-out child is not judged by a series they are too young to '

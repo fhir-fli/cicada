@@ -595,6 +595,13 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
                 administrativeGuidance: detail.guidance,
                 contraindicatedCvxCodes: detail.contraCvx,
                 contributingSeries: allPrioritized,
+                // A forecast that stands only on risk series is a risk
+                // forecast (Chapter 9 intro: risk with risk, standard with
+                // standard); one that mixes them describes the whole
+                // vaccine group and is left unmarked.
+                isRiskForecast: allPrioritized.every(
+                  (s) => s.series.seriesType == SeriesType.risk,
+                ),
               ),
             );
           }

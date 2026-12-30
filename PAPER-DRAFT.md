@@ -236,8 +236,13 @@ answer. Under the label reading no standard and risk series group was
 equivalent in any of the 11 antigens that carry the field (15 of 17 group
 pairs read the other way), so rule 3 of Table 8-14 never dropped a standard
 series for a risk one, and 202 of the 337 condition cases held two forecasts
-for one vaccine group. Corrected, 91 do: 237 standard forecasts went, none
-due before the risk forecast that stays, and one comparison with CDC changed
+for one vaccine group. Corrected, 91 do: 237 standard forecasts went. In none
+was the standard dose due at the assessment date while the remaining risk
+dose was not; in 25 the standard dates were earlier than the risk forecast's
+(23 already past at assessment, 2 in the future: 2018-UC-0002 meningococcal
+and 2016-UC-0043 hepatitis B, each by about a year), in 9 the risk forecast
+has no date (8 complete, 1 on hold), and 1 is contraindicated either way. One
+comparison with CDC changed
 (2016-UC-0153, a dose number, inside its recorded disagreement). The logic specification does not say how the value is to be read.
 Second, a dose that failed the age or interval check left evaluation before
 the vaccine conflict step, against the specification's process model (Figure

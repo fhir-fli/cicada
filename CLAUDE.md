@@ -824,7 +824,8 @@ series of any antigen.
 - `lib/forecast/reported_evaluations.dart`: `reportedSeries` / `reportedEvaluations`
   are the series behind each vaccine group forecast (FORECASTVG-1). The reply
   (one ImmunizationEvaluation per dose, disease and reported series; the id is
-  `eval-<dose>-<disease>-g<series group>`), `cicada_ehr`, `cicada_flutter` and, through the
+  `eval-<dose>-<disease>-g<series group>`, with a digest for the dose when that
+  is not a valid R4B id, `evaluationId`), `cicada_ehr`, `cicada_flutter` and, through the
   reply, `cicada_v2` read only that. `reportedEvaluationsOfDose` is the one dose
   comparison for the CDC suites, `report_disputed_cases.dart` and `audit_case.dart`.
 - `test/no_series_pick_outside_engine_test.dart` fails when code outside
@@ -837,7 +838,9 @@ series of any antigen.
   their series carried the same value, which made no standard and risk group
   equivalent in any antigen. Condition cases with two forecasts for one vaccine
   group: 202 before, 91 after. 237 standard forecasts in condition cases went
-  (none due before the risk forecast that stays); one CDC forecast comparison
+  (in none was the standard dose due at assessment while the risk dose was not; 25
+  had earlier dates than the risk forecast, 2 of them still in the future:
+  2018-UC-0002 MenACWY and 2016-UC-0043 HepB); one CDC forecast comparison
   changed, 2016-UC-0153's dose number (2 to 1, in its ruling).
   `tool/equivalent_groups_census.dart`, `tool/multi_forecast_census.dart`.
 - Every evaluation step runs (Figure 6-1): a dose that fails age or interval
@@ -849,7 +852,16 @@ series of any antigen.
   `tool/dismissed_risk_census.dart`: a woman over 75 with an undated pregnancy
   record lost the RSV 75+ dose); with no best series a forecast is still made
   when every group's prioritized series is Aged Out, Not Recommended or
-  Contraindicated. `test/no_best_series_forecast_test.dart`.
+  Contraindicated; and in `vax_group.dart`, when no series of a group has a class
+  (SELECTB-6, SELECTB-16, section 8.6), the series with a satisfied dose are scored
+  as in-process, so a child who started Hib and aged out still reads Aged Out with
+  the doses evaluated. `test/no_best_series_forecast_test.dart`.
+- NOT changed, the table's letter: a risk series that is Not Complete takes the
+  routine series' place even when its forecast has no date (a woman over 75 with
+  an undated pregnancy record in RSV season gets "indicated in pregnancy, timing
+  unknown" and no 75+ dose); and a patient whose only valid polio dose was
+  fractional IPV reads Aged Out at 18 though "Polio adult catch-up series" is Not
+  Complete (section 8.1 keeps only standard series with a valid dose; same on main).
 - A contraindicated antigen runs selection (8.1 to 8.7, SELECTB-24). KNOWN
   DEVIATION: a contraindicated series with a satisfied dose is classed
   in-process (CDC-REPORT.md finding 17); the minimum age to start gate reaches

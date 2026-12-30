@@ -12,11 +12,13 @@
 // Control: a second argument `control` swaps inside and outside the row's
 // group; classes B and C, empty in the real run, must then appear.
 //
-// A second question, per dose: the suite accepts a match in any series of an
-// antigen, but the reply reports one evaluation per dose and target disease,
-// from the first series group whose first prioritized series evaluated the
-// dose (`_buildEvaluations` in lib/forecast/immds_response.dart, which has no
-// series type to filter on). `reported` says whether those reported
+// A second question, per dose. Until 2026-12-30 the suite accepted a match
+// in any series of an antigen, while the reply reported one evaluation per
+// dose and target disease, from the first series group whose first
+// prioritized series evaluated the dose. The `reported` rows keep that old
+// pick, computed here, so the run still shows what it cost; the
+// `now-reported` and `now-differs` rows are what the engine reports today
+// (lib/forecast/reported_evaluations.dart). `reported` says whether those
 // evaluations, one per antigen of the row's group, all have the expected
 // status (all), some do (some), none does (none), or none exists (absent).
 import 'dart:io';

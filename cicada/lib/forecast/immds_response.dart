@@ -711,10 +711,11 @@ List<ImmunizationEvaluation> _buildEvaluations(ForecastResult result) {
             // The ImmDS example carries an id and a profile claim; we carried
             // neither. A consumer that indexes resources by id had nothing to
             // index.
-            id:
-                'eval-${dose.doseId}-${_idToken(antigen.targetDisease)}'
-                        '-g${_idToken(series.seriesGroupKey)}'
-                    .toFhirId,
+            id: evaluationId(
+              dose.doseId,
+              antigen.targetDisease,
+              series.seriesGroupKey,
+            ).toFhirId,
             meta: FhirMeta(
               profile: <FhirCanonical>[
                 'http://hl7.org/fhir/us/immds/StructureDefinition/immds-immunizationevaluation'
@@ -794,6 +795,38 @@ List<ImmunizationEvaluation> _buildEvaluations(ForecastResult result) {
   }
 
   return evaluations;
+}
+
+/// The id of the evaluation of dose [doseId] for [disease] by the series of
+/// series group [seriesGroup]: `eval-<dose>-<disease>-g<group>`.
+///
+/// R4B's `id` type is `[A-Za-z0-9\-\.]{1,64}` (hl7.fhir.r4b.core 4.3.0,
+/// StructureDefinition-id.json). An Immunization id may itself run to 64
+/// characters, and a sender's may carry characters the type does not allow
+/// (CDC's test cases use '_'), so when the readable form is not a valid id
+/// the dose id is replaced by a short digest of it. Two doses get the same
+/// digest about once in 4 x 10^15 pairs.
+String evaluationId(String doseId, String disease, String seriesGroup) {
+  final tail = '${_idToken(disease)}-g${_idToken(seriesGroup)}';
+  final readable = 'eval-$doseId-$tail';
+  if (_fhirId.hasMatch(readable)) return readable;
+  final short = 'eval-${_digest(doseId)}-$tail';
+  return _fhirId.hasMatch(short) ? short : 'eval-${_digest('$doseId|$tail')}';
+}
+
+final _fhirId = RegExp(r'^[A-Za-z0-9\-.]{1,64}$');
+
+/// A 52-bit digest of [text] in base 36. Two polynomial hashes whose
+/// intermediate products stay under 2^53, so the compiled web page (JavaScript
+/// numbers) gives the same id as the server.
+String _digest(String text) {
+  var a = 7;
+  var b = 11;
+  for (final unit in text.codeUnits) {
+    a = (a * 31337 + unit) % 67108859;
+    b = (b * 65599 + unit) % 67108837;
+  }
+  return '${a.toRadixString(36)}${b.toRadixString(36)}';
 }
 
 /// A target disease name as a FHIR id token: lower case, non-alphanumerics

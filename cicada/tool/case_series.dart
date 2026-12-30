@@ -4,8 +4,14 @@
 // evaluated: its series group, type, status, whether it was prioritized, best
 // (Table 8-14) and behind a forecast, and each dose's evaluation.
 //
-//   dart run tool/case_series.dart <case id> <antigen> [<antigen> ...]
+//   dart run tool/case_series.dart <case id>[@<assessment date>] <antigen> ...
+//
+// With @2032-11-09 the case is run as sent but assessed on that date, to see
+// a patient CDC's cases do not hold (older, aged out, before a minimum age).
+import 'dart:convert';
+
 import 'package:cicada/cicada.dart';
+import 'package:fhir_r4/fhir_r4.dart';
 
 import '../test/cdc_suite.dart';
 
@@ -17,8 +23,22 @@ void main(List<String> args) {
     final all = loadCdcTestCases(file);
     for (var i = 0; i < all.length; i++) {
       final id = cdcCaseId(all[i], i);
-      if (id != args[0]) continue;
-      final r = evaluateForForecast(all[i]);
+      final wanted = args[0].split('@');
+      if (id != wanted[0]) continue;
+      var input = all[i];
+      if (wanted.length > 1) {
+        final json =
+            jsonDecode(jsonEncode(input.toJson())) as Map<String, dynamic>;
+        for (final p
+            in (json['parameter'] as List).cast<Map<String, dynamic>>()) {
+          if (p['name'] != 'assessmentDate') continue;
+          for (final k in ['valueDate', 'valueDateTime']) {
+            if (p.containsKey(k)) p[k] = wanted[1];
+          }
+        }
+        input = Parameters.fromJson(json);
+      }
+      final r = evaluateForForecast(input);
       final reported = Set<VaxSeries>.identity()..addAll(reportedSeries(r));
       print(
         '== $id dob=${r.patient.birthdate} assess=${r.patient.assessmentDate} '
