@@ -1,8 +1,29 @@
 condition D-all-row-group-antigens-match	doses 501	cases 255
+condition all-doses evaluated (dose x antigen)	doses 599	cases null
+condition best-absent	doses 1	cases 1
+condition best-all	doses 440	cases 243
+condition best-none	doses 3	cases 2
+condition best-of-row-type-absent	doses 7	cases 6
+condition best-of-row-type-all	doses 493	cases 250
+condition best-of-row-type-none	doses 1	cases 1
+condition best-some	doses 57	cases 27
 condition fails-today	doses 11	cases 8
+condition now-reported-absent	doses 17	cases 13
+condition now-reported-all	doses 494	cases 251
+condition now-reported-none	doses 1	cases 1
 condition reported-all	doses 325	cases 180
 condition reported-none	doses 176	cases 94
+condition row-forecast-series-all	doses 467	cases 249
+condition row-forecast-series-none	doses 33	cases 14
+condition row-forecast-series-some	doses 1	cases 1
 healthy A-row-group-never-evaluated-dose	doses 27	cases 23
 healthy D-all-row-group-antigens-match	doses 2430	cases 1027
+healthy all-doses evaluated (dose x antigen)	doses 5575	cases null
+healthy best-absent	doses 21	cases 8
+healthy best-all	doses 2409	cases 1019
+healthy best-of-row-type-absent	doses 21	cases 8
+healthy best-of-row-type-all	doses 2409	cases 1019
+healthy now-reported-all	doses 2457	cases 1028
 healthy reported-all	doses 2389	cases 1000
 healthy reported-none	doses 41	cases 27
+healthy row-forecast-series-all	doses 2430	cases 1027

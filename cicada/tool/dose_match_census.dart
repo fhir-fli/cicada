@@ -238,6 +238,24 @@ void main(List<String> args) {
         }
         counts['$suite $cls'] = (counts['$suite $cls'] ?? 0) + 1;
         (cases['$suite $cls'] ??= {}).add(id);
+        // What the engine reports now, through the function the suites
+        // compare with (lib/forecast/reported_evaluations.dart). The
+        // `reported` columns above keep the pick the reply made until
+        // 2026-12-30, so one run gives the before and the after.
+        final now = reportedEvaluationsOfDose(
+          reportedEvaluations(result),
+          doseId: expected.doseId,
+          antigens: expected.antigens,
+          vaccineGroups: rowVgs.toSet(),
+          seriesType: type,
+        );
+        final nowGrade = grade(
+          now.where((e) => e.dose.evalStatus == expected.evalStatus).length,
+          now.length,
+        );
+        counts['$suite now-reported-$nowGrade'] =
+            (counts['$suite now-reported-$nowGrade'] ?? 0) + 1;
+        (cases['$suite now-reported-$nowGrade'] ??= {}).add(id);
         if (loose && !cls.startsWith('A')) {
           counts['$suite reported-$rep'] =
               (counts['$suite reported-$rep'] ?? 0) + 1;

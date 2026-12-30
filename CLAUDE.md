@@ -754,8 +754,10 @@ test cases send CDSi observation codes directly and never reach this path**;
   OBX-14 is a date (its last day).
   The transplant series' forecast keeps its own dose number, dated or not (it no longer adds
   the routine series' valid doses). Note transplant-date-needed (written after the forecast, in
-  `evaluateForForecast`) until 171 is dated or the series is complete. The routine Hib series is
-  still forecast beside it for a child young enough, as with a dated transplant (CDSi Chapter 9).
+  `evaluateForForecast`) until 171 is dated or the series is complete. Since 2026-12-30 the routine Hib
+  series is NOT forecast beside it: every standard Hib series names series group 2 as
+  equivalent, so Table 8-14 rule 3 drops it while a risk prioritized series stands (and
+  OpenEvidence 2026-12-29: "Do not default to the routine schedule").
   No chart code maps to 171 (0 map targets, 2026-12-29). 004 is reached by 12 ICD-10-CM codes
   (Z94.81, Z94.84, T86.0x, T86.5, D89.81x) and two SNOMED CT procedure codes with their subtypes
   (234336002, 23719005); no CPT or ICD-10-PCS code reaches it. A completed Procedure that asserts
@@ -793,8 +795,9 @@ Uses `very_good_analysis`. The CDSi supporting data currently implemented is **4
 ## Vaccine group forecasts come in a list
 
 `ForecastResult.vaccineGroupForecasts` is
-`Map<String, List<VaccineGroupForecast>>`. A vaccine group holding both a
-standard and a risk series group gets **one forecast for each**: FORECASTVG-1
+`Map<String, List<VaccineGroupForecast>>`. A vaccine group whose standard and
+risk series groups are both best patient series under Table 8-14 (they are not
+equivalent, or the standard one is complete) gets **one forecast for each**: FORECASTVG-1
 scopes a forecast to a series group, and the Chapter 9 intro says such a patient
 "may end up with more than 1 vaccine group forecast". `$immds-forecast` emits a
 recommendation per forecast. Each carries `isRiskForecast`, `seriesGroupName`
@@ -807,6 +810,43 @@ rule is an artefact of CDC's file format and **must not move into `lib/`**. It
 is duplicated into `cicada_generator/lib/cdc_row_collapse.dart` because another
 package can import only `lib/`; `cdc_row_collapse_sync_test.dart` fails if the
 copies drift.
+
+## One answer to "which series speaks for the patient"
+
+🔴 **2026-12-30.** From 2026-02-10 the FHIR reply, the chart page and the Flutter
+app each took a dose's evaluation from the first prioritized series of the first
+series group, while the engine's best patient series (Table 8-14) stayed private
+to `forecast.dart`. Against CDC's rows the reply sent another status for 217 of
+2,931 doses; the CDC suites could not see it because they passed a dose on any
+series of any antigen.
+
+- `ForecastResult.bestPatientSeries` holds Table 8-14's answer, computed once.
+- `lib/forecast/reported_evaluations.dart`: `reportedSeries` / `reportedEvaluations`
+  are the series behind each vaccine group forecast (FORECASTVG-1). The reply
+  (one ImmunizationEvaluation per dose, disease and reported series; a second
+  series adds `-2` to the id), `cicada_ehr`, `cicada_flutter` and, through the
+  reply, `cicada_v2` read only that. `reportedEvaluationsOfDose` is the one dose
+  comparison for the CDC suites, `report_disputed_cases.dart` and `audit_case.dart`.
+- `test/no_series_pick_outside_engine_test.dart` fails when code outside
+  `lib/models/` and `forecast.dart` reads `prioritizedSeries`, `bestSeries`,
+  `bestPatientSeries` or `.groups`; `test/reply_reports_best_series_test.dart`
+  reads the serialized reply for all 1,425 cases.
+- **Equivalent Series Groups names the equivalent group, one way, per series**
+  (glossary Table A-1 page 110; Excel column "Series Groups"; Polio 4.65 change
+  history). Until 2026-12-30 `forecast.dart` treated groups as equivalent when
+  their series carried the same value, which made no standard and risk group
+  equivalent in any antigen. Condition cases with two forecasts for one vaccine
+  group: 202 before, 91 after; no CDC forecast comparison changed.
+  `tool/equivalent_groups_census.dart`, `tool/multi_forecast_census.dart`.
+- Every evaluation step runs (Figure 6-1): a dose that fails age or interval
+  still records its live virus conflict and vaccine reasons.
+- A contraindicated antigen runs selection (8.1 to 8.7, SELECTB-24). KNOWN
+  DEVIATION: a contraindicated series with a satisfied dose is classed
+  in-process (CDC-REPORT.md finding 17); the minimum age to start gate reaches
+  contraindicated series too.
+- Four rows became visible disagreements (2016-UC-0077, -0084, -0133,
+  2023-UC-0049; CDC-REPORT.md finding 18, not yet answered, not reviewed by
+  OpenEvidence). `tool/case_series.dart <case> <antigen>` prints every series.
 
 ## Check every package, not the one you have open
 
@@ -828,10 +868,10 @@ and after any engine change — from `cicada/`, with absolute paths:
 ```bash
 dart test                            # every case passes — run THIS
 dart run test/healthy_test.dart      # 1,088 cases (1 ruled)
-dart run test/condition_test.dart    #  337 cases (25 ruled)
+dart run test/condition_test.dart    #  337 cases (29 ruled)
 ```
 
-🔑 **The 26 rows the project has ruled against are in `test/rulings.dart`**,
+🔑 **The 30 rows the project has ruled against are in `test/rulings.dart`**,
 each with where the ruling is written (CDSI-OE-ADJUDICATED.md by section,
 CDC-REPORT.md by finding, CDSI-DISPUTED-CASES.md). A ruled case asserts the
 ruling: the engine must differ from CDC's row in exactly the recorded way. If
@@ -851,7 +891,7 @@ expectation, asserted nothing and were counted as passes. Fixed in the generator
 
 - **Healthy (v4.47 cases, 4.66-508 data — versions match, so this is the gate; 1,088 cases).**
   Its 1 failure is `2018-0022`, a dose-**evaluation reason label**, not a forecast.
-🔴 **One of the 26 ruled rows is a deliberate non-conformance** — `2016-UC-0198`. Rules that had made them pass existed in **no CDSi
+🔴 **One of the 30 ruled rows is a deliberate non-conformance** — `2016-UC-0198`. Rules that had made them pass existed in **no CDSi
 specification** and were removed. **Do not "fix" them.** Before any engine
 change run `python3 tool_check_spec_citations.py` from `cicada/`: every
 decision-bearing function must name the rule it implements, and it exits
