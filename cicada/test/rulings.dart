@@ -83,7 +83,7 @@ const rulings = <String, Ruling>{
   '2016-UC-0077': Ruling(
     citation:
         'CDSI-DISPUTED-CASES.md 2016-UC-0077; CDC-REPORT.md §18 (2026-12-30, '
-        "asked of CDC, not yet answered): the row's Series_Type is standard; "
+        "written for CDC, not yet sent): the row's Series_Type is standard; "
         '"HPV risk 2-dose series" is indicated by 169 and every standard HPV '
         'series names series group 2 as equivalent, so Table 8-14 rule 3 '
         'selects the risk series alone. Status (Valid) and forecast agree '
@@ -104,7 +104,7 @@ const rulings = <String, Ruling>{
   '2016-UC-0084': Ruling(
     citation:
         'CDSI-DISPUTED-CASES.md 2016-UC-0084; CDC-REPORT.md §18 (2026-12-30, '
-        'asked of CDC, not yet answered): as 2016-UC-0077, "HPV risk male '
+        'written for CDC, not yet sent): as 2016-UC-0077, "HPV risk male '
         '2-dose series". Status (Valid) and forecast agree with the row',
     mismatches: [
       'dose 2016-UC-0084_dose1: not found in any evaluated series (expected Valid, seriesType=standard)',
@@ -152,7 +152,7 @@ const rulings = <String, Ruling>{
   '2016-UC-0133': Ruling(
     citation:
         'CDSI-DISPUTED-CASES.md 2016-UC-0133; CDC-REPORT.md §18 (2026-12-30, '
-        'asked of CDC, not yet answered): the row expects five valid doses, '
+        'written for CDC, not yet sent): the row expects five valid doses, '
         'each standard. "Polio 4-dose series" is complete at dose 4 and '
         'evaluates dose 5 Extraneous (Table 6-31); only "Polio risk adult '
         'series" evaluates it Valid. Until 2026-12-30 the suite passed this '
@@ -355,7 +355,7 @@ const rulings = <String, Ruling>{
   '2023-UC-0049': Ruling(
     citation:
         'CDSI-DISPUTED-CASES.md 2023-UC-0049; CDC-REPORT.md §18 (2026-12-30, '
-        "asked of CDC, not yet answered): the row's Series_Type is risk; "
+        "written for CDC, not yet sent): the row's Series_Type is risk; "
         '"RSV 1-dose series" (standard) is Complete with the dose and is the '
         'best patient series by Table 8-14 rule 1. Status (Valid) and '
         'forecast agree with the row',

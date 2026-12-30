@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A pregnant adult with no doses: the DTaP/Tdap/Td vaccine group holds a
-/// standard and a risk series group, so the engine returns two forecasts for
+/// standard and a risk series group, and the engine returned two forecasts for
 /// it (CDSi Logic Specification v4.6, Table 9-2 FORECASTVG-1). Found on
 /// Epic's sandbox 2026-11-20: the dashboard showed two "DTaP/Tdap/Td" cards
 /// that only the antigen line told apart.

@@ -20,8 +20,8 @@ class VaccineGroupCard extends StatelessWidget {
 
   /// The lines under the vaccine group name.
   ///
-  /// A vaccine group holding a standard and a risk series group gets one
-  /// forecast for each (CDSi Logic Specification v4.6, Table 9-2
+  /// A vaccine group whose standard and risk series are both best patient
+  /// series (Table 8-14) gets one forecast for each (CDSi Logic Specification v4.6, Table 9-2
   /// FORECASTVG-1; Chapter 9 intro: patients "may end up with more than 1
   /// vaccine group forecast for a given vaccine group"), so two cards can carry
   /// the same group name. A risk card says so, and names the chart entries

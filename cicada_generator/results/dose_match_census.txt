@@ -8,6 +8,10 @@ condition best-of-row-type-all	doses 493	cases 250
 condition best-of-row-type-none	doses 1	cases 1
 condition best-some	doses 57	cases 27
 condition fails-today	doses 11	cases 8
+condition now-differs: CDC's status from one series, another from a second	doses 1	cases 1
+condition now-differs: CDC's status, another series type	doses 10	cases 9
+condition now-differs: not reported at all	doses 3	cases 2
+condition now-differs: status differs	doses 4	cases 3
 condition now-reported-absent	doses 17	cases 13
 condition now-reported-all	doses 494	cases 251
 condition now-reported-none	doses 1	cases 1

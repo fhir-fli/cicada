@@ -256,6 +256,28 @@ void main(List<String> args) {
         counts['$suite now-reported-$nowGrade'] =
             (counts['$suite now-reported-$nowGrade'] ?? 0) + 1;
         (cases['$suite now-reported-$nowGrade'] ??= {}).add(id);
+        // Where what is reported is not CDC's row: is CDC's status reported
+        // from a series of another type (the difference is the row's
+        // series type only), or from none (the status itself differs)?
+        if (nowGrade != 'all') {
+          final anyType = reportedEvaluationsOfDose(
+            reportedEvaluations(result),
+            doseId: expected.doseId,
+            antigens: expected.antigens,
+            vaccineGroups: rowVgs.toSet(),
+          );
+          final k = anyType.isEmpty
+              ? 'not reported at all'
+              : anyType.every((e) => e.dose.evalStatus == expected.evalStatus)
+              ? "CDC's status, another series type"
+              : anyType.any((e) => e.dose.evalStatus == expected.evalStatus)
+              ? "CDC's status from one series, another from a second"
+              : 'status differs';
+          counts['$suite now-differs: $k'] =
+              (counts['$suite now-differs: $k'] ?? 0) + 1;
+          (cases['$suite now-differs: $k'] ??= {}).add(id);
+          stderr.writeln('$suite\t$id\t${expected.doseId}\t$k');
+        }
         if (loose && !cls.startsWith('A')) {
           counts['$suite reported-$rep'] =
               (counts['$suite reported-$rep'] ?? 0) + 1;

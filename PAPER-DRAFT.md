@@ -236,14 +236,20 @@ answer. Under the label reading no standard and risk series group was
 equivalent in any of the 11 antigens that carry the field (15 of 17 group
 pairs read the other way), so rule 3 of Table 8-14 never dropped a standard
 series for a risk one, and 202 of the 337 condition cases held two forecasts
-for one vaccine group. Corrected, 91 do, and no forecast comparison with CDC
-changed. The logic specification does not say how the value is to be read.
+for one vaccine group. Corrected, 91 do: 237 standard forecasts went, none
+due before the risk forecast that stays, and one comparison with CDC changed
+(2016-UC-0153, a dose number, inside its recorded disagreement). The logic specification does not say how the value is to be read.
 Second, a dose that failed the age or interval check left evaluation before
 the vaccine conflict step, against the specification's process model (Figure
 6-1), so its live virus conflict was never recorded; one healthy case had
 passed on another antigen's reason. With both corrected, the reported status
 differs from CDC's for 18 of the 2,969 doses, in 14 cases, each a recorded
-disagreement. The
+disagreement. In 10 the status is CDC's and only the series type is not the
+one CDC's row names; in 1 (2016-UC-0133) the adult risk series reports CDC's
+status and the standard series another; in 4 the status differs (2016-UC-0060,
+two doses, by the undated-transplant ruling; 2016-UC-0153 and 2020-UC-0003,
+one each); and 3 are the orthopoxvirus doses of 2022-UC-0030 and -0031, which
+no series evaluates since CDC removed the observation. The
 harness also counts a dose whose own status and reasons contradict each
 other as a disagreement. For each expected forecast: series status,
 dose number (unless blank or "-"), and the earliest, recommended and past-due
@@ -257,8 +263,8 @@ cicada/test/cdc_row_collapse.dart; antigen counts from
 cicada/lib/generated_files/test_doses.dart and test_condition_doses.dart,
 2026-12-30; cicada/tool/dose_match_census.dart, output in
 cicada_generator/results/dose_match_census.txt and .tsv, 2026-12-30 (its
-"reported" rows are the old pick, its "now-reported" rows the new: 2,457
-healthy all; condition 494 all, 17 absent, 1 none); with
+"reported" rows are the old pick, its "now-reported" and "now-differs" rows
+the new: 2,457 healthy all; condition 494 all, 17 absent, 1 none); with
 inside and outside the group swapped as a control the tool reports 97 doses
 passing outside only or split; four of the 217 were confirmed
 in the old reply itself (2022-0003, 2016-UC-0042, 2016-UC-0063, 2016-UC-0108);

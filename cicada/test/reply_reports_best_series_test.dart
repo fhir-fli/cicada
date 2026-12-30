@@ -6,7 +6,7 @@
 // 2,931 doses CDC states a status for went out with another status
 // (cicada_generator/results/dose_match_census.txt).
 //
-// Two parts. The four named cases assert CDC's own expected status on the
+// Two parts. The three named cases assert CDC's own expected status on the
 // serialized reply (CDC's rows, not our output). The sweep asserts, for every
 // CDC case, that the reply holds exactly [reportedEvaluations]; the CDC
 // suites (cdc_suite.dart) compare those with CDC's rows.
@@ -110,8 +110,22 @@ void main() {
               _code(e.dose.evalStatus!),
             ),
         ];
-        final sent = _replyRows(buildImmdsResponse(result));
+        final reply = buildImmdsResponse(result);
+        final sent = _replyRows(reply);
         expect(sent, expected, reason: id);
+        // Each evaluation has its own id, and the id names dose, disease
+        // and series group.
+        final ids = [
+          for (final p in reply.parameter ?? const <ParametersParameter>[])
+            if (p.resource is ImmunizationEvaluation)
+              p.resource!.id!.valueString!,
+        ];
+        expect(ids.toSet(), hasLength(ids.length), reason: id);
+        expect(
+          ids.every(RegExp(r'^eval-.+-g[0-9A-Za-z]+$').hasMatch),
+          isTrue,
+          reason: '$id $ids',
+        );
         cases++;
         evaluations += sent.length;
       }

@@ -89,8 +89,8 @@ GROUPS = collections.OrderedDict([
         'read with the equivalent series groups in CDC\'s data, selects '
         'the series of the other type. In 2016-UC-0133 CDC expects a fifth '
         'polio dose to be valid in the standard series, which is complete '
-        'at four doses; only the adult risk series counts it. Asked of CDC '
-        'as finding 18; not yet answered, and not reviewed by the outside '
+        'at four doses; only the adult risk series counts it. Written for CDC '
+        'as finding 18; not yet sent, and not reviewed by the outside '
         'evidence review.')),
     ('data_defect', (
         'CDC\'s data has a defect; the engine follows the data and its '

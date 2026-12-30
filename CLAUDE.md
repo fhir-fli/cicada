@@ -823,8 +823,8 @@ series of any antigen.
 - `ForecastResult.bestPatientSeries` holds Table 8-14's answer, computed once.
 - `lib/forecast/reported_evaluations.dart`: `reportedSeries` / `reportedEvaluations`
   are the series behind each vaccine group forecast (FORECASTVG-1). The reply
-  (one ImmunizationEvaluation per dose, disease and reported series; a second
-  series adds `-2` to the id), `cicada_ehr`, `cicada_flutter` and, through the
+  (one ImmunizationEvaluation per dose, disease and reported series; the id is
+  `eval-<dose>-<disease>-g<series group>`), `cicada_ehr`, `cicada_flutter` and, through the
   reply, `cicada_v2` read only that. `reportedEvaluationsOfDose` is the one dose
   comparison for the CDC suites, `report_disputed_cases.dart` and `audit_case.dart`.
 - `test/no_series_pick_outside_engine_test.dart` fails when code outside
@@ -836,16 +836,26 @@ series of any antigen.
   history). Until 2026-12-30 `forecast.dart` treated groups as equivalent when
   their series carried the same value, which made no standard and risk group
   equivalent in any antigen. Condition cases with two forecasts for one vaccine
-  group: 202 before, 91 after; no CDC forecast comparison changed.
+  group: 202 before, 91 after. 237 standard forecasts in condition cases went
+  (none due before the risk forecast that stays); one CDC forecast comparison
+  changed, 2016-UC-0153's dose number (2 to 1, in its ruling).
   `tool/equivalent_groups_census.dart`, `tool/multi_forecast_census.dart`.
 - Every evaluation step runs (Figure 6-1): a dose that fails age or interval
   still records its live virus conflict and vaccine reasons.
+- KNOWN DEVIATIONS around Table 8-14, all in `forecast.dart`: an Aged Out or
+  Not Recommended prioritized series is not best (another Not Complete risk
+  series of the group stands in, `_riskFallback`); a risk series set aside that
+  way does not take a routine series' place under rule 3 (`_setAside`; found by
+  `tool/dismissed_risk_census.dart`: a woman over 75 with an undated pregnancy
+  record lost the RSV 75+ dose); with no best series a forecast is still made
+  when every group's prioritized series is Aged Out, Not Recommended or
+  Contraindicated. `test/no_best_series_forecast_test.dart`.
 - A contraindicated antigen runs selection (8.1 to 8.7, SELECTB-24). KNOWN
   DEVIATION: a contraindicated series with a satisfied dose is classed
   in-process (CDC-REPORT.md finding 17); the minimum age to start gate reaches
   contraindicated series too.
 - Four rows became visible disagreements (2016-UC-0077, -0084, -0133,
-  2023-UC-0049; CDC-REPORT.md finding 18, not yet answered, not reviewed by
+  2023-UC-0049; CDC-REPORT.md finding 18, not yet sent, not reviewed by
   OpenEvidence). `tool/case_series.dart <case> <antigen>` prints every series.
 
 ## Check every package, not the one you have open

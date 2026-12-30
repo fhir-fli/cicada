@@ -19,6 +19,11 @@ typedef ReportedEvaluation = ({
 /// "may end up with more than 1 vaccine group forecast"), each one's series
 /// is reported, naming itself.
 ///
+/// One case is not a best patient series: when Table 8-14 selects none and
+/// every series group's prioritized series is Aged Out, Not Recommended or
+/// Contraindicated, the engine still makes a forecast saying so (a labelled
+/// deviation in forecast.dart), and it stands on those prioritized series.
+///
 /// Until 2026-12-30 the reply, the chart page and the app each took the first
 /// prioritized series of the first series group instead. Against CDC's
 /// expected evaluations that reported another status for 217 of 2,931 doses

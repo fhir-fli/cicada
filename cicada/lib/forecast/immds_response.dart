@@ -690,7 +690,6 @@ List<ImmunizationEvaluation> _buildEvaluations(ForecastResult result) {
   // The series behind each vaccine group forecast (FORECASTVG-1, Table 8-14),
   // from [reportedEvaluations]: one evaluation per dose and series, each
   // naming its series. Never a series picked here.
-  final seen = <String, int>{};
   for (final reportedEvaluation in reportedEvaluations(result)) {
     final dose = reportedEvaluation.dose;
     final series = reportedEvaluation.series;
@@ -701,21 +700,20 @@ List<ImmunizationEvaluation> _buildEvaluations(ForecastResult result) {
         // gives ImmunizationEvaluation a single targetDisease, so an MMR dose
         // takes three; and a patient with a standard and a risk forecast for
         // one disease has two series that may judge the dose differently
-        // (Chapter 9), each reported under its own series name. The first
-        // keeps the id eval-<dose>-<disease>; a further series adds a number.
-        final key = '${dose.doseId}_${antigen.targetDisease}';
-        final nth = seen[key] = (seen[key] ?? 0) + 1;
+        // (Chapter 9), each reported under its own series name. The id names
+        // the series group, so it means the same series in every reply: a
+        // patient who gains a second forecast keeps the first one's ids.
+        // Section 8.7 leaves one prioritized series to a series group, so
+        // dose, disease and group are unique within a reply.
 
         evaluations.add(
           ImmunizationEvaluation(
             // The ImmDS example carries an id and a profile claim; we carried
             // neither. A consumer that indexes resources by id had nothing to
-            // index. The id is derived from the dose so it is stable per dose.
-            // Unique per (dose, disease): one dose evaluated against several
-            // antigens produces several evaluations, and they shared this id.
+            // index.
             id:
                 'eval-${dose.doseId}-${_idToken(antigen.targetDisease)}'
-                        '${nth == 1 ? '' : '-$nth'}'
+                        '-g${_idToken(series.seriesGroupKey)}'
                     .toFhirId,
             meta: FhirMeta(
               profile: <FhirCanonical>[

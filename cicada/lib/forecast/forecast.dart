@@ -207,6 +207,46 @@ Set<String> _equivalentSeriesGroups(VaxSeries prioritized, VaxAntigen antigen) {
   return antigen.groups.containsKey(key) ? {key} : const {};
 }
 
+/// KNOWN DEVIATION from Table 8-14 (section 8.8), which has no such step:
+/// when a risk series group's prioritized series is Aged Out or Not
+/// Recommended, another risk series of the group that is Not Complete stands
+/// for the group (scoring picked an age-restricted product series the
+/// patient is outside of). The latest candidate earliest date wins. Null when
+/// there is none, or [pri] is not a risk series.
+VaxSeries? _riskFallback(VaxSeries pri, VaxGroup? group) {
+  if (group == null || pri.series.seriesType != SeriesType.risk) return null;
+  VaxSeries? fallback;
+  for (final c in group.series) {
+    if (c == pri ||
+        c.series.seriesType != SeriesType.risk ||
+        c.seriesStatus != SeriesStatus.notComplete) {
+      continue;
+    }
+    if (fallback == null ||
+        (c.candidateEarliestDate != null &&
+            (fallback.candidateEarliestDate == null ||
+                c.candidateEarliestDate! > fallback.candidateEarliestDate!))) {
+      fallback = c;
+    }
+  }
+  return fallback;
+}
+
+/// KNOWN DEVIATION from Table 8-14 (section 8.8): whether the engine keeps
+/// the series group of [pri] from having a best patient series, where the
+/// table's rule 2 would make a risk [pri] best whatever its status. Aged Out
+/// and Not Recommended series are dismissed (with [_riskFallback] none stands
+/// in), and so is a contraindicated series the patient is too young to start
+/// (Table A-1, Minimum Age To Start).
+bool _setAside(VaxSeries pri, VaxGroup? group) =>
+    ((pri.seriesStatus == SeriesStatus.agedOut ||
+            pri.seriesStatus == SeriesStatus.notRecommended) &&
+        _riskFallback(pri, group) == null) ||
+    (pri.seriesStatus == SeriesStatus.contraindicated &&
+        pri.beforeMinimumAgeToStart);
+
+/// Section 8.8, Table 8-14: which prioritized patient series are best patient
+/// series. The equivalence it asks about is [_equivalentSeriesGroups].
 List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
   // One prioritized patient series per series group, from sections 8.1 to
   // 8.7 (VaxGroup.selectPrioritizedSeries, run for contraindicated antigens
@@ -240,8 +280,7 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
       continue;
     }
 
-    // Find equivalent group keys: other groups with the same
-    // equivalentSeriesGroups value as this group.
+    // The series groups this prioritized series names as equivalent.
     final equivalentGroupKeys = _equivalentSeriesGroups(pri, antigen);
 
     // Is there a prioritized patient series that is a complete patient
@@ -268,6 +307,7 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
       continue;
     }
 
+    // KNOWN DEVIATION (Table 8-14 has no such step; see [_setAside]).
     // Series that are Aged Out or Not Recommended are not active — they
     // represent dismissed series (patient outside age range or conditions
     // not met) and should not propagate to the vaccine group level.
@@ -284,34 +324,8 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
     }
     if (pri.seriesStatus == SeriesStatus.agedOut ||
         pri.seriesStatus == SeriesStatus.notRecommended) {
-      if (pri.series.seriesType == SeriesType.risk) {
-        final group = antigen.groups[groupKey];
-        if (group != null) {
-          final candidates = group.series
-              .where(
-                (s) =>
-                    s != pri &&
-                    s.series.seriesType == SeriesType.risk &&
-                    s.seriesStatus == SeriesStatus.notComplete,
-              )
-              .toList();
-          if (candidates.isNotEmpty) {
-            // Prefer the candidate with the latest candidateEarliestDate
-            // (most age-appropriate for the patient).
-            var fallback = candidates.first;
-            for (final c in candidates.skip(1)) {
-              if (c.candidateEarliestDate != null &&
-                  (fallback.candidateEarliestDate == null ||
-                      c.candidateEarliestDate! >
-                          fallback.candidateEarliestDate!)) {
-                fallback = c;
-              }
-            }
-            bestSeries.add(fallback);
-            continue;
-          }
-        }
-      }
+      final fallback = _riskFallback(pri, antigen.groups[groupKey]);
+      if (fallback != null) bestSeries.add(fallback);
       continue;
     }
 
@@ -326,7 +340,17 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
     var riskInEquivalent = false;
     for (final eqKey in equivalentGroupKeys) {
       final eqPri = prioritizedByGroup[eqKey];
-      if (eqPri != null && eqPri.series.seriesType == SeriesType.risk) {
+      // KNOWN DEVIATION, the other half of the one above: a risk series
+      // this function has itself set aside (Aged Out or Not Recommended
+      // with no other risk series to stand for the group, or one the
+      // patient is too young to start) does not take a routine series'
+      // place. By the table's letter it would, and the patient would be
+      // told "Not Recommended" for a routine dose that is due: a woman
+      // over 75 whose record still says pregnant lost "RSV 75 years+
+      // 1-dose series" to "RSV risk pregnant 1-dose series".
+      if (eqPri != null &&
+          eqPri.series.seriesType == SeriesType.risk &&
+          !_setAside(eqPri, antigen.groups[eqKey])) {
         riskInEquivalent = true;
         break;
       }
@@ -527,22 +551,40 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
       final antigen = antigens.first;
       final bestList = bestPatientSeries[antigen.targetDisease]!;
       if (bestList.isEmpty) {
-        // No best series — but if all prioritized series are aged out or
-        // not recommended, emit a VG forecast with that terminal status
-        // so consumers know the patient has aged out of this vaccine group.
-        final allPrioritized = <VaxSeries>[];
-        for (final group in antigen.groups.values) {
-          if (group.prioritizedSeries.isNotEmpty) {
-            allPrioritized.add(group.prioritizedSeries.first);
-          } else if (group.series.isNotEmpty) {
-            allPrioritized.add(group.series.first);
-          }
-        }
+        // KNOWN DEVIATION: Table 8-14 selected no best patient series, so by
+        // FORECASTVG-1 the vaccine group has no forecast. One is made all
+        // the same when every series group's prioritized series (sections
+        // 8.1 to 8.7) is Aged Out, Not Recommended or Contraindicated, so
+        // the reader is told that, and the doses still have an evaluation.
+        // It stands on each group's prioritized series, the series CDSi
+        // itself chose to represent the group; never on a series picked
+        // here (until 2026-12-30 a group with none lent its first series).
+        // A series the patient is too young to start (Table A-1, Minimum Age
+        // To Start; CDC-REPORT.md finding 15) does not speak for them while
+        // another does: a 19-month-old's RSV dose is not reported from "RSV
+        // 75 years+ 1-dose series".
+        final everyPrioritized = <VaxSeries>[
+          for (final group in antigen.groups.values)
+            if (group.prioritizedSeries.isNotEmpty)
+              group.prioritizedSeries.first,
+        ];
+        final startable = everyPrioritized
+            .where(
+              (s) =>
+                  !(s.forecastReason ==
+                          ForecastReason
+                              .patientHasNotReachedTheMinimumAgeToStart ||
+                      (s.seriesStatus == SeriesStatus.contraindicated &&
+                          s.beforeMinimumAgeToStart)),
+            )
+            .toList();
+        final allPrioritized = startable.isEmpty ? everyPrioritized : startable;
         if (allPrioritized.isNotEmpty) {
-          final statuses = allPrioritized.map((s) => s.seriesStatus).toList();
+          final statuses = everyPrioritized.map((s) => s.seriesStatus).toList();
           final aggregated = _aggregateStatus(statuses);
           if (aggregated == SeriesStatus.agedOut ||
-              aggregated == SeriesStatus.notRecommended) {
+              aggregated == SeriesStatus.notRecommended ||
+              aggregated == SeriesStatus.contraindicated) {
             final detail = _forecastDetail(allPrioritized);
             (result[groupName] ??= <VaccineGroupForecast>[]).add(
               VaccineGroupForecast(
