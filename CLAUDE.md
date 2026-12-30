@@ -710,7 +710,7 @@ test cases send CDSi observation codes directly and never reach this path**;
   Condition's abatement is read whatever its status (active with an abatement is an R4B con-4
   error; the later day is kept; a period written the wrong way round, judged by the first day of its start, ends on its
   later day), and
-  one that gives no latest day (older than, a range with no upper age whatever its comparator, a
+  one that gives no latest day (older than, a range with a readable lower age and no readable upper age whatever the comparators, a
   period with no end, text that is not a date) leaves the record with none, as does
   an onset that starts after the abatement and gives no end. A Procedure
   sent with code 171 itself is read like any transplant Procedure. An age in days is one day, so it is a date. A start wholly before birth
@@ -729,7 +729,8 @@ test cases send CDSi observation codes directly and never reach this path**;
   made no value, whatever OBX-11 says: one TS that is a calendar date as that date (year, month or
   day), anything else as a string, which the engine reads only when it is a FHIR date (so a bare ID "Y",
   two dates, or a timestamp whose first component is not wholly a timestamp, is held, the safe
-  side). The map itself still dates a DT or DTM list with one empty member by the other.
+  side). The map itself still dates a DT, DTM, ST, TX or FT list with one empty member by the
+  other, and converts a malformed DT or DTM ("2024.5") without the adapter's checks.
  Version 2:
   a 171 answer with no usable OBX-14 has no date (never the message date), under either address
   CDSi codes arrive by. Not solvable here: cicada stores nothing, so a version 2 sender that

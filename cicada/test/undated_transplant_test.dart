@@ -2153,6 +2153,37 @@ void main() {
         expect(_hib(r).forecastReason, ForecastReason.transplantDateNeeded);
       });
 
+      test('fourteenth review: the readable lower age is kept as the '
+          'start when the upper age cannot be read', () {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          ...doses(['2024-07-10', '2024-08-08', '2024-09-05']),
+          _condition('t', '004'),
+          withFields('d', '171', {
+            ...resolved,
+            'onsetRange': {
+              'low': {'value': 44, 'unit': 'years'},
+              'high': {'value': 45, 'unit': 'h', 'comparator': '>'},
+            },
+            'abatementDateTime': '2023-06-01',
+          }),
+        ]);
+        expect(_valid(r), 0);
+        expect(_hib(r).forecastReason, ForecastReason.transplantDateNeeded);
+      });
+
+      test('fourteenth review: an age that is not a number gives no date '
+          'and does not stop the forecast', () {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          resource('p', 'Procedure', sct, '234336002', {
+            'performedRange': {
+              'low': {'value': double.nan, 'unit': 'years'},
+              'high': {'value': 45, 'unit': 'h', 'comparator': '>'},
+            },
+          }),
+        ]);
+        expect(dateOf(r), isNull);
+      });
+
       test('the date code alone is dated whatever its text; a blank text '
           'or display is no text', () {
         Map<String, dynamic> observation(Map<String, dynamic> value) =>

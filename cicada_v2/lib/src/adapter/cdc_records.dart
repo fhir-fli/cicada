@@ -348,7 +348,9 @@ String? _firstCode(Object? concept) {
 /// date or time cannot be. The form is the one primitives.dart cites (HL7
 /// v2.5.1 Chapter 2A: YYYY[MM[DD[HH[MM[SS[.S[S[S[S]]]]]]]]][+/-ZZZZ]),
 /// nested as written there: [toFhirPrimitive] converts the date and
-/// checks neither the nesting of a fraction nor any range.
+/// checks neither the nesting of a fraction nor any range. The ranges here
+/// are a clock's (hour to 23, minute and second to 59, the zone likewise),
+/// a local bound and not a sentence of HL7's.
 String? _stamp(String v2) {
   final m = RegExp(
     r'^(\d{4})(?:(\d{2})(?:(\d{2})(?:(\d{2})(?:(\d{2})'
@@ -360,7 +362,7 @@ String? _stamp(String v2) {
   if (year < 1 || (month != null && (month < 1 || month > 12))) return null;
   if (day != null && DateTime(year, month!, day).day != day) return null;
   if ((n(4) ?? 0) > 23 || (n(5) ?? 0) > 59 || (n(6) ?? 0) > 59) return null;
-  if ((n(7) ?? 0) > 14 || (n(8) ?? 0) > 59) return null;
+  if ((n(7) ?? 0) > 23 || (n(8) ?? 0) > 59) return null;
   final date = toFhirPrimitive(v2, 'date').value;
   return date is String ? date : null;
 }

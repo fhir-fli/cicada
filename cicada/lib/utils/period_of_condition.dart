@@ -121,7 +121,7 @@ VaxDate? _dateFromValue(
   required bool ucum,
   int more = 0,
 }) {
-  if (value == null || value < 0) return null;
+  if (value == null || !value.isFinite || value < 0) return null;
   // A UCUM code is the computable unit and decides: one that is not a, mo,
   // wk or d gives no date. A code with no system named is
   // read as UCUM's when it is one of those four, and never as the unit text

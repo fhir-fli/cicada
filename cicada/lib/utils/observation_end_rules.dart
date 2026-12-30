@@ -454,13 +454,14 @@ Period? periodOfAges(VaxDate dob, {Quantity? low, Quantity? high}) {
       ? dateFromQuantity(dob, to)?.change('-1 day')
       : lastDayOfAge(dob, to);
   if (start == null && end == null) {
-    // Neither day, and a lower age that can be read (it was "younger
-    // than", or the upper age beside it could not be read): no bound at
-    // either end, so the span is open from birth. A lower age that cannot
-    // be read says nothing.
-    return low != null && dateFromQuantity(dob, low) != null
-        ? Period(start: dob.toFhirDateTime())
-        : null;
+    // Neither day, and a lower age that can be read: the upper age beside
+    // it could not be, so the span starts at the lower age and has no end;
+    // or the lower age was "younger than", which bounds nothing, so the
+    // span is open from birth. A lower age that cannot be read says nothing.
+    final lowest = low == null ? null : dateFromQuantity(dob, low);
+    return lowest == null
+        ? null
+        : Period(start: (under ? dob : lowest).toFhirDateTime());
   }
   return Period(start: start?.toFhirDateTime(), end: end?.toFhirDateTime());
 }
