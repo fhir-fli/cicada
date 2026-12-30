@@ -743,6 +743,15 @@ class PatientForAssessment extends _$PatientForAssessment {
             : pair.point &&
                   waitingPeriods[obs.observationCode]?.afterEnd != null
             ? Period(start: pair.period?.start, end: pair.period?.start)
+            // A transplant record is dated by the latest day it can mean,
+            // and a transplant date before birth dates nothing
+            // ([latestTransplantPeriod], [transplantDateSinceBirth]).
+            : transplantDatedObservations.contains(obs.observationCode)
+            ? transplantDateSinceBirth(
+                obs.observationCode,
+                latestTransplantPeriod(pair.period),
+                bd,
+              )
             : pair.period;
         apply(
           (

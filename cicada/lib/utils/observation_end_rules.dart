@@ -349,6 +349,64 @@ VaxDate? observationEventDate(
 /// numbers its observations its own way.
 typedef UndatedTransplant = ({VaxDate? firstRecorded});
 
+/// The two observations whose date says when a stem cell transplant was: the
+/// recipient (004) and the transplant date itself (171).
+const Set<String> transplantDatedObservations = {
+  stemCellTransplantObservation,
+  transplantDateObservation,
+};
+
+/// The latest day a Condition's onset can mean, in every form R4B
+/// Condition.onset[x] takes (dateTime, Age, Period, Range, string;
+/// hl7.fhir.r4b.core#4.3.0 StructureDefinition-Condition.json): a date with
+/// no day or month is the last day of its month or year
+/// ([VaxDate.tryFhirEnd]); a period is its end, else its start; an age, or
+/// the upper age of a range, is the last day of that age ([lastDayOfAge]).
+/// Doses count only when shown to follow the transplant (OpenEvidence
+/// 2026-12-29, [undatedTransplant]), so a transplant record is dated by the
+/// latest day it can mean.
+VaxDate? latestOnset(Condition condition, VaxDate dob) {
+  final range = condition.onsetRange;
+  return VaxDate.tryFhirEnd(condition.onsetDateTime) ??
+      VaxDate.tryFhirEnd(
+        FhirDateTime.tryParse(condition.onsetString?.valueString),
+      ) ??
+      VaxDate.tryFhirEnd(condition.onsetPeriod?.end) ??
+      VaxDate.tryFhirEnd(condition.onsetPeriod?.start) ??
+      switch (condition.onsetAge ?? range?.high ?? range?.low) {
+        final Quantity age => lastDayOfAge(dob, age),
+        _ => null,
+      };
+}
+
+/// [period] of a transplant record (004 or 171) other than a Condition, as
+/// the latest day it can mean: a period with a start is dated by its end,
+/// and a date with no day or month by its last day. A period with only an
+/// end is left: for 171 that end is already the latest possible transplant
+/// date ([observationEventDate]).
+Period? latestTransplantPeriod(Period? period) {
+  if (period?.start == null) return period;
+  final latest =
+      VaxDate.tryFhirEnd(period!.end) ?? VaxDate.tryFhirEnd(period.start);
+  return latest == null ? period : Period(start: latest.toFhirDateTime());
+}
+
+/// [period] with a transplant date (171) before the birth date [dob] taken
+/// out: the record then dates nothing and the transplant is undated.
+/// OpenEvidence 2026-12-29: "The transplant happened between birth and the
+/// date a 'transplant status' code was first recorded"; "Before age 6 months
+/// | Never".
+Period? transplantDateSinceBirth(String? code, Period? period, VaxDate dob) {
+  if (code != transplantDateObservation || period == null) return period;
+  bool early(FhirDateTime? d) => (VaxDate.tryFhirEnd(d) ?? dob) < dob;
+  if (!early(period.start) && !early(period.end)) return period;
+  final start = early(period.start) ? null : period.start;
+  final end = early(period.end) ? null : period.end;
+  return start == null && end == null
+      ? const Period()
+      : Period(start: start, end: end);
+}
+
 /// The [UndatedTransplant] among [observations], or null when no transplant
 /// is recorded or its date is.
 UndatedTransplant? undatedTransplant(

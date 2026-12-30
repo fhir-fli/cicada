@@ -438,6 +438,167 @@ void main() {
     });
   });
 
+  group('second review of 2026-12-29: every form a record can date itself '
+      'in', () {
+    const adultDoses = ['2024-07-05', '2024-08-05', '2024-09-05'];
+    Map<String, dynamic> withOnset(
+      String id,
+      String code,
+      Map<String, dynamic> onset,
+    ) {
+      final c = _condition(id, code);
+      return {
+        'name': 'condition',
+        'resource': <String, dynamic>{
+          ...c['resource'] as Map<String, dynamic>,
+          ...onset,
+        },
+      };
+    }
+
+    Map<String, dynamic> observation(String id, Map<String, dynamic> when) => {
+      'name': 'observation',
+      'resource': {
+        'resourceType': 'Observation',
+        'id': id,
+        'status': 'final',
+        'code': {
+          'coding': [
+            {'system': _cdsi, 'code': '171'},
+          ],
+        },
+        'subject': {'reference': 'Patient/1'},
+        ...when,
+      },
+    };
+
+    ForecastResult adult(List<Map<String, dynamic>> records) => _forecast(
+      '1980-01-01',
+      '2026-12-29',
+      [for (final (i, d) in adultDoses.indexed) _dose('h$i', d), ...records],
+    );
+
+    test('an onset given as an age is the last day of that age', () {
+      final r = adult([
+        withOnset('t', '004', {
+          'onsetAge': {
+            'value': 44,
+            'unit': 'years',
+            'system': 'http://unitsofmeasure.org',
+            'code': 'a',
+          },
+        }),
+      ]);
+      // Aged 44 until 2024-12-31; 6 months on, with no 31 June, is 1 July.
+      expect(_valid(r), 0);
+      expect(_hib(r).earliestDate, VaxDate(2025, 7, 1));
+      expect(_note(r), hasLength(1));
+    });
+
+    test('an onset given as an age range is the last day of its upper '
+        'age', () {
+      final r = adult([
+        withOnset('t', '004', {
+          'onsetRange': {
+            'low': {'value': 43, 'unit': 'years'},
+            'high': {'value': 44, 'unit': 'years'},
+          },
+        }),
+      ]);
+      expect(_valid(r), 0);
+      expect(_hib(r).earliestDate, VaxDate(2025, 7, 1));
+    });
+
+    test('an onset given as text for a year is the last day of the year', () {
+      final r = adult([
+        withOnset('t', '004', {'onsetString': '2024'}),
+      ]);
+      expect(_valid(r), 0);
+      expect(_hib(r).earliestDate, VaxDate(2025, 7, 1));
+    });
+
+    test('an onset given as a period is its end', () {
+      final r = adult([
+        withOnset('t', '004', {
+          'onsetPeriod': {'start': '2023-01-01', 'end': '2024-12-31'},
+        }),
+      ]);
+      expect(_valid(r), 0);
+      expect(_hib(r).earliestDate, VaxDate(2025, 7, 1));
+    });
+
+    test('a transplant date sent as a Condition for a year is the last day '
+        'of the year', () {
+      final r = adult([
+        _condition('t', '004'),
+        _condition('d', '171', onset: '2024'),
+      ]);
+      expect(
+        observationEventDate(r.patient.observations.observation, '171'),
+        VaxDate(2024, 12, 31),
+      );
+      expect(_valid(r), 0);
+    });
+
+    test('a transplant date sent over a period is its end', () {
+      final r = adult([
+        _condition('t', '004'),
+        observation('d', {
+          'effectivePeriod': {'start': '2024-01-01', 'end': '2024-08-20'},
+        }),
+      ]);
+      expect(
+        observationEventDate(r.patient.observations.observation, '171'),
+        VaxDate(2024, 8, 20),
+      );
+      // Only the dose after the end counts.
+      expect(_valid(r), 1);
+    });
+
+    test('a transplant date before birth is no transplant date', () {
+      for (final sent in [
+        _condition('d', '171', onset: '2025-08-15'),
+        observation('d', {'effectiveDateTime': '2025-08-15'}),
+      ]) {
+        final r = _forecast('2026-01-01', '2026-06-01', [
+          _dose('h1', '2026-03-01'),
+          _dose('h2', '2026-04-01'),
+          _dose('h3', '2026-05-01'),
+          _condition('t', '004'),
+          sent,
+        ]);
+        expect(_valid(r), 0);
+        expect(_hib(r).forecastReason, ForecastReason.transplantDateNeeded);
+        expect(_note(r), hasLength(1));
+      }
+    });
+
+    test('an onset given as an age is that age, not the birth date', () {
+      final c = Condition.fromJson(
+        withOnset('t', '007', {
+              'onsetAge': {'value': 44, 'unit': 'years'},
+            })['resource']
+            as Map<String, dynamic>,
+      );
+      expect(
+        VaxDate.tryFhir(periodOfCondition(c, VaxDate(1980, 1, 1)).start),
+        VaxDate(2024, 1, 1),
+      );
+    });
+
+    test('CDSi as published: with a dated transplant a dose on the day of '
+        'the transplant counts (absolute minimum interval 0 days)', () {
+      for (final given in ['2026-01-15', '2026-01-16', '2026-02-15']) {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          _dose('h1', given),
+          _condition('t', '004'),
+          _condition('d', '171', onset: '2026-01-15'),
+        ]);
+        expect(_valid(r), 1, reason: given);
+      }
+    });
+  });
+
   test('the reply marks the held forecast conditional, with the reason', () {
     final reply = forecastFromParameters(
       Parameters.fromJson(<String, dynamic>{

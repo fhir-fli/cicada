@@ -75,40 +75,45 @@ Period periodOfCondition(Condition condition, VaxDate birthdate) {
   );
 }
 
-VaxDate? dateFromAge(VaxDate birthdate, Age age) {
-  /// Ensure it has a numerical value
-  final value = age.value?.valueDouble;
-  if (value != null) {
-    /// Ensure the units are not null
-    if (age.unit != null) {
-      final unit = age.unit!.toLowerCase();
-      if (unit == 'year' || unit == 'years' || unit == 'a' || unit == 'y') {
-        return birthdate.change('$value years');
-      } else if (unit == 'month' || unit == 'months' || unit == 'm') {
-        return birthdate.change('$value months');
-      } else if (unit == 'day' || unit == 'days' || unit == 'd') {
-        return birthdate.change('$value days');
-      }
-    }
-  }
-  return null;
-}
+/// The date [birthdate] plus an age. A whole number only: "44.0 years" is
+/// not an offset [VaxDate.change] reads (it returned the birth date, measured
+/// 2026-12-29, so a Condition with an onset age started at birth), and a
+/// part of a year or month has no one length in days.
+VaxDate? dateFromAge(VaxDate birthdate, Age age) =>
+    _dateFromValue(birthdate, age.value?.valueDouble, age.unit?.valueString);
 
-VaxDate? dateFromQuantity(VaxDate birthdate, Quantity quantity) {
-  /// Ensure it has a numerical value
-  final value = quantity.value?.valueDouble;
-  if (value != null) {
-    /// Ensure the units are not null
-    if (quantity.unit != null) {
-      final unit = quantity.unit!.toLowerCase();
-      if (unit == 'year' || unit == 'years' || unit == 'a' || unit == 'y') {
-        return birthdate.change('$value years');
-      } else if (unit == 'month' || unit == 'months' || unit == 'm') {
-        return birthdate.change('$value months');
-      } else if (unit == 'day' || unit == 'days' || unit == 'd') {
-        return birthdate.change('$value days');
-      }
-    }
+VaxDate? dateFromQuantity(VaxDate birthdate, Quantity quantity) =>
+    _dateFromValue(
+      birthdate,
+      quantity.value?.valueDouble,
+      quantity.unit?.valueString,
+    );
+
+/// The last day the patient is still the age given: the day before the next
+/// whole unit. Aged 44 years runs to the day before the 45th birthday.
+VaxDate? lastDayOfAge(VaxDate birthdate, Quantity age) => _dateFromValue(
+  birthdate,
+  age.value?.valueDouble,
+  age.unit?.valueString,
+  more: 1,
+)?.change('-1 day');
+
+VaxDate? _dateFromValue(
+  VaxDate birthdate,
+  double? value,
+  String? unit, {
+  int more = 0,
+}) {
+  if (value == null || unit == null || value != value.truncateToDouble()) {
+    return null;
   }
-  return null;
+  final word = switch (unit.toLowerCase()) {
+    'year' || 'years' || 'a' || 'y' => 'years',
+    'month' || 'months' || 'm' => 'months',
+    'day' || 'days' || 'd' => 'days',
+    _ => null,
+  };
+  return word == null
+      ? null
+      : birthdate.change('${value.toInt() + more} $word');
 }

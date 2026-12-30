@@ -130,7 +130,12 @@ List<ObservationVerdict> conditionObservationVerdicts(
             observation: obs.copyWith(
               period: countsOnItsDateOnly(condition.code)
                   ? _onItsDate(illness)
-                  : _byEndRule(obs.observationCode, condition, period),
+                  : _byEndRule(
+                      obs.observationCode,
+                      condition,
+                      period,
+                      birthdate,
+                    ),
             ),
             assertion: d.assertion,
             reason: d.reason,
@@ -157,25 +162,34 @@ List<ObservationVerdict> conditionObservationVerdicts(
 /// date + 6 months"), not the day before. Antiretroviral therapy (120) stated
 /// over with no end date ended by its start: "a recorded end date means the
 /// 'on ART for at least 6 months' condition is not currently met".
-Period _byEndRule(String? code, Condition condition, Period given) {
-  // A stem cell transplant record with no onset is dated by the day it was
+Period _byEndRule(
+  String? code,
+  Condition condition,
+  Period given,
+  VaxDate birthdate,
+) {
+  // A transplant record (004, 171) is dated by the latest day its onset can
+  // mean ([latestOnset]); a recipient record with no onset by the day it was
   // recorded: OpenEvidence 2026-12-29
   // (oe_answers/undated-transplant-hib-2026-12-29.md), "The transplant
   // happened between birth and the date a 'transplant status' code was first
-  // recorded" ([undatedTransplant]).
-  // An onset with no day or no month is kept as written, so the latest day
-  // it can mean is still known ([periodOfCondition] makes it a whole date).
-  final onset = condition.onsetDateTime;
-  final partialOnset =
-      onset?.year != null && (onset!.month == null || onset.day == null);
-  final period = code != stemCellTransplantObservation
-      ? given
-      : partialOnset
-      ? Period(start: onset, end: given.end)
-      : given.start?.valueDateTime == null &&
-            condition.recordedDate?.valueDateTime != null
-      ? Period(start: condition.recordedDate, end: given.end)
-      : given;
+  // recorded" ([undatedTransplant]). A transplant date before birth dates
+  // nothing ([transplantDateSinceBirth]).
+  var period = given;
+  if (transplantDatedObservations.contains(code)) {
+    final onset =
+        latestOnset(condition, birthdate) ??
+        (code == stemCellTransplantObservation
+            ? VaxDate.tryFhirEnd(condition.recordedDate)
+            : null);
+    period =
+        transplantDateSinceBirth(
+          code,
+          Period(start: onset?.toFhirDateTime(), end: given.end),
+          birthdate,
+        ) ??
+        given;
+  }
   final end = VaxDate.tryFhir(period.end);
   if ((observationIgnoresEnd(code) || code == transplantDateObservation) &&
       end != null) {

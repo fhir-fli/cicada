@@ -689,9 +689,14 @@ test cases send CDSi observation codes directly and never reach this path**;
   is Not Complete with no dates, reason transplant-date-needed, ImmDS `conditional`
   (`VaxSeries._applyUndatedTransplant`, `ForecastReason.isOnHold`). A dose that did not count still
   puts the next 4 weeks later (the forecast only: CDSi's dose 1 has no interval from a previous dose,
-  so a dose 11 days after an uncounted one can count). A record date with no day or month is the
-  last day it can mean, and one before birth is the birth date, so no dose before 6 months of age
-  counts. The transplant series' forecast keeps its own dose number, dated or not (it no longer adds
+  so a dose 11 days after an uncounted one can count). Every transplant record (004 or 171) is
+  dated by the latest day it can mean (`latestOnset`, `latestTransplantPeriod`): a year or month by
+  its last day, a period by its end, an onset age by the last day of that age. For an undated
+  transplant a first recorded date before birth is the birth date, so no dose before 6 months of
+  age counts; a transplant date (171) before birth dates nothing and the transplant is undated.
+  Found on the way: an onset age was read as the birth date ("44.0 years" is not an offset the date
+  arithmetic reads); fixed for every Condition (`period_of_condition.dart`).
+  The transplant series' forecast keeps its own dose number, dated or not (it no longer adds
   the routine series' valid doses). Note transplant-date-needed (written after the forecast, in
   `evaluateForForecast`) until 171 is dated or the series is complete. The routine Hib series is
   still forecast beside it for a child young enough, as with a dated transplant (CDSi Chapter 9).
@@ -703,8 +708,9 @@ test cases send CDSi observation codes directly and never reach this path**;
   two transplants are read by the later one (CALCDTINT-9); a transplant known only from a Condition
   is undated. In the both-ways test the version 2 side dates an undated record by the message
   (2026-12-22 ruling, R3), so the note's record-date sentence is left out of that comparison. With
-  a dated transplant the data's absolute minimum of 0 days still makes a dose valid the day after
-  it; that is asked of CDC in finding 16, not changed. Found by review, not fixed here: a Procedure
+  a dated transplant the data's absolute minimum of 0 days still makes a dose valid on the day of
+  the transplant or any day after, at any age from 6 weeks; that is asked of CDC in finding 16, not
+  changed. Found by review, not fixed here: a Procedure
   234336002 reaches 004 only, where Z94.84 reaches 003, 004 and 269 (the 2026-10-21 ruling nests
   the transplant observations), so the two give different varicella answers.
 
