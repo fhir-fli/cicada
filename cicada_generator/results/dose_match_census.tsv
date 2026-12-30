@@ -1,0 +1,39 @@
+suite	case	dose	expected	rowGroup	class	inGroupMatched	inGroupNot	outGroupMatched
+healthy	2013-0545	2013-0545_dose2	Valid	MMR	A-row-group-never-evaluated-dose			Varicella
+healthy	2013-0546	2013-0546_dose2	Valid	MMR	A-row-group-never-evaluated-dose			Varicella
+healthy	2013-0546	2013-0546_dose4	Valid	MMR	A-row-group-never-evaluated-dose			Varicella
+healthy	2013-0547	2013-0547_dose1	Valid	MMR	A-row-group-never-evaluated-dose			Varicella
+healthy	2013-0548	2013-0548_dose1	Valid	MMR	A-row-group-never-evaluated-dose			Varicella
+healthy	2013-0558	2013-0558_dose1	Valid	MMR	A-row-group-never-evaluated-dose			Varicella
+healthy	2013-0559	2013-0559_dose1	Not Valid	MMR	A-row-group-never-evaluated-dose			Varicella
+healthy	2013-0563	2013-0563_dose1	Not Valid	MMR	A-row-group-never-evaluated-dose			Varicella
+healthy	2025-0029	2025-0029_dose1	Valid	MMR	A-row-group-never-evaluated-dose			Varicella
+healthy	2025-0030	2025-0030_dose1	Valid	MMR	A-row-group-never-evaluated-dose			Varicella
+healthy	2025-0032	2025-0032_dose1	Not Valid	MMR	A-row-group-never-evaluated-dose			Varicella
+healthy	2013-0813	2013-0813_dose1	Valid	Varicella	A-row-group-never-evaluated-dose			Mumps,Measles,Rubella
+healthy	2013-0814	2013-0814_dose1	Valid	Varicella	A-row-group-never-evaluated-dose			Mumps,Measles,Rubella
+healthy	2013-0814	2013-0814_dose3	Valid	Varicella	A-row-group-never-evaluated-dose			Mumps,Measles,Rubella
+healthy	2013-0815	2013-0815_dose1	Valid	Varicella	A-row-group-never-evaluated-dose			Mumps,Measles,Rubella
+healthy	2013-0816	2013-0816_dose1	Valid	Varicella	A-row-group-never-evaluated-dose			Mumps,Measles,Rubella
+healthy	2013-0824	2013-0824_dose1	Valid	Varicella	A-row-group-never-evaluated-dose			Mumps,Measles,Rubella
+healthy	2013-0825	2013-0825_dose1	Valid	Varicella	A-row-group-never-evaluated-dose			Mumps,Measles,Rubella
+healthy	2013-0832	2013-0832_dose1	Valid	Varicella	A-row-group-never-evaluated-dose			Influenza
+healthy	2013-0833	2013-0833_dose1	Valid	Varicella	A-row-group-never-evaluated-dose			Influenza
+healthy	2013-0840	2013-0840_dose1	Valid	Varicella	A-row-group-never-evaluated-dose			Mumps,Measles,Rubella
+healthy	2015-0018	2015-0018_dose1	Valid	Zoster	A-row-group-never-evaluated-dose			Mumps,Measles,Rubella
+healthy	2015-0019	2015-0019_dose1	Valid	Zoster	A-row-group-never-evaluated-dose			Mumps,Measles,Rubella
+healthy	2018-0011	2018-0011_dose1	Valid	Zoster	A-row-group-never-evaluated-dose			Varicella
+healthy	2018-0011	2018-0011_dose2	Valid	Zoster	A-row-group-never-evaluated-dose			Varicella
+healthy	2018-0012	2018-0012_dose1	Valid	Zoster	A-row-group-never-evaluated-dose			Varicella
+healthy	2018-0012	2018-0012_dose2	Valid	Zoster	A-row-group-never-evaluated-dose			Varicella
+condition	2016-UC-0079	2016-UC-0079_dose2	Valid	HPV	fails-today			
+condition	2016-UC-0087	2016-UC-0087_dose2	Valid	HPV	fails-today			
+condition	2016-UC-0088	2016-UC-0088_dose2	Valid	HPV	fails-today			
+condition	2016-UC-0088	2016-UC-0088_dose3	Valid	HPV	fails-today			
+condition	2016-UC-0203	2016-UC-0203_dose1	Valid	Meningococcal B	fails-today			
+condition	2020-UC-0003	2020-UC-0003_dose1	Valid	Meningococcal B	fails-today			
+condition	2020-UC-0003	2020-UC-0003_dose2	Not Valid	Meningococcal B	fails-today			
+condition	2022-UC-0030	2022-UC-0030_dose1	Valid	Orthopoxvirus	fails-today			
+condition	2022-UC-0031	2022-UC-0031_dose1	Valid	Orthopoxvirus	fails-today			
+condition	2022-UC-0031	2022-UC-0031_dose2	Valid	Orthopoxvirus	fails-today			
+condition	2025-UC-0010	2025-UC-0010_dose1	Valid	Zoster	fails-today			

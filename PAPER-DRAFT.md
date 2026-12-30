@@ -198,7 +198,14 @@ antigen the dose's vaccine carries (of the row's series type, where the row
 names one and the engine's series has one) gives the expected status. A
 combination dose valid for one antigen and not valid for another therefore
 agrees with a row that says valid; 1,075 of the 2,457 expected healthy doses
-and 64 of the 512 expected condition doses carry more than one antigen. The
+and 64 of the 512 expected condition doses carry more than one antigen. We
+counted whether that looseness ever decides a case, and it does not: of the
+2,969 expected doses, 2,931 have the expected status in every antigen of the
+row's vaccine group that evaluated them, 27 (23 healthy cases) are another
+vaccine the row names, such as the varicella dose in an MMR live-virus case,
+evaluated only in its own group, and 11 (8 condition cases, all among the 26)
+disagree. None passed on an antigen outside the row's group while an antigen
+inside it disagreed. The
 harness also counts a dose whose own status and reasons contradict each
 other as a disagreement. For each expected forecast: series status,
 dose number (unless blank or "-"), and the earliest, recommended and past-due
@@ -210,7 +217,10 @@ cases, so agreement is conformance to CDC's expected answers, not an
 independent validation. [src: cicada/test/cdc_suite.dart `cdcMismatches`;
 cicada/test/cdc_row_collapse.dart; antigen counts from
 cicada/lib/generated_files/test_doses.dart and test_condition_doses.dart,
-2026-12-30]
+2026-12-30; cicada/tool/dose_match_census.dart, output in
+cicada_generator/results/dose_match_census.txt and .tsv, 2026-12-30; with
+inside and outside the group swapped as a control the tool reports 97 doses
+passing outside only or split]
 
 **Disagreements.** Each disagreeing case was printed with every populated
 column of CDC's row and the engine's answer [src: CDSI-DISPUTED-CASES.md] and
