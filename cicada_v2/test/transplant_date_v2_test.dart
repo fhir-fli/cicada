@@ -254,6 +254,24 @@ void main() {
       }
     });
 
+    test('fifteenth review: a kept timestamp takes the zones a FHIR '
+        'dateTime takes', () {
+      for (final zone in ['+1400', '-1359', '+0000']) {
+        expect(
+          sent('OBX|2|TS|$date|2|20240110123045$zone||||||F'),
+          VaxDate(2024, 1, 10),
+          reason: zone,
+        );
+      }
+      for (final zone in ['+1401', '+1500', '-2359']) {
+        expect(
+          sent('OBX|2|TS|$date|2|20240110123045$zone||||||F|||20230110'),
+          isNull,
+          reason: zone,
+        );
+      }
+    });
+
     test('blank displays repeat nothing', () {
       expect(
         sent('OBX|2|CE|$date|2|Y^ ^HL70136^N^ ^HL70136||||||F|||20240110'),

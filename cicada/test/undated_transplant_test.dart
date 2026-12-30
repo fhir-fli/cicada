@@ -2184,6 +2184,31 @@ void main() {
         expect(dateOf(r), isNull);
       });
 
+      test('fifteenth review: a recipient record recorded before the '
+          'lower age of such a range has no date; a pregnancy with an onset '
+          'age that is not a number does not stop the forecast', () {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          ...doses(['2024-07-10', '2024-08-08', '2024-09-05']),
+          withFields('t', '004', {
+            'recordedDate': '2023-06-01',
+            'onsetRange': {
+              'low': {'value': 44, 'unit': 'years'},
+              'high': {'value': 45, 'unit': 'h', 'comparator': '>'},
+            },
+          }),
+        ]);
+        expect(_valid(r), 0);
+        expect(_hib(r).forecastReason, ForecastReason.transplantDateNeeded);
+        expect(
+          () => _forecast('1980-01-01', '2026-12-29', [
+            withFields('g', '007', {
+              'onsetAge': {'value': double.nan, 'unit': 'years'},
+            }),
+          ]),
+          returnsNormally,
+        );
+      });
+
       test('the date code alone is dated whatever its text; a blank text '
           'or display is no text', () {
         Map<String, dynamic> observation(Map<String, dynamic> value) =>

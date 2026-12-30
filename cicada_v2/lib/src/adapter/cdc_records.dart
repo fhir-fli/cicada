@@ -349,8 +349,11 @@ String? _firstCode(Object? concept) {
 /// v2.5.1 Chapter 2A: YYYY[MM[DD[HH[MM[SS[.S[S[S[S]]]]]]]]][+/-ZZZZ]),
 /// nested as written there: [toFhirPrimitive] converts the date and
 /// checks neither the nesting of a fraction nor any range. The ranges here
-/// are a clock's (hour to 23, minute and second to 59, the zone likewise),
-/// a local bound and not a sentence of HL7's.
+/// are those of the FHIR dateTime the value becomes (R4B dateTime's regex,
+/// read 2026-12-30 in hl7.fhir.r4b.core#4.3.0 StructureDefinition-
+/// dateTime.json: hour "([01][0-9]|2[0-3])", minute "[0-5][0-9]", zone
+/// "((0[0-9]|1[0-3]):[0-5][0-9]|14:00)"); a second of 60, which that regex
+/// takes, is not taken here.
 String? _stamp(String v2) {
   final m = RegExp(
     r'^(\d{4})(?:(\d{2})(?:(\d{2})(?:(\d{2})(?:(\d{2})'
@@ -362,7 +365,8 @@ String? _stamp(String v2) {
   if (year < 1 || (month != null && (month < 1 || month > 12))) return null;
   if (day != null && DateTime(year, month!, day).day != day) return null;
   if ((n(4) ?? 0) > 23 || (n(5) ?? 0) > 59 || (n(6) ?? 0) > 59) return null;
-  if ((n(7) ?? 0) > 23 || (n(8) ?? 0) > 59) return null;
+  final (zoneHour, zoneMinute) = (n(7) ?? 0, n(8) ?? 0);
+  if (zoneMinute > 59 || zoneHour * 60 + zoneMinute > 14 * 60) return null;
   final date = toFhirPrimitive(v2, 'date').value;
   return date is String ? date : null;
 }
