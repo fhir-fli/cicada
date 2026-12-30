@@ -106,17 +106,4 @@ void main() {
     );
     expect(_valid(r), 1);
   });
-
-  test('an OBX-14 of a year or a month is kept, and read as its last '
-      'day', () {
-    // Recorded "2024": the latest the transplant can have been is
-    // 2024-12-31, so the 2024 doses do not count and dose 1 is due.
-    final year = _forecast('20261201', [_obx(1, recipient, '2024')]);
-    expect(_valid(year), 0);
-    expect(_hib(year).earliestDate, VaxDate(2025, 7, 1));
-    final month = _forecast('20261201', [_obx(1, recipient, '202401')]);
-    // 2024-01-31 plus 6 months is 2024-07-31: the doses of 2024-08-05 and
-    // 2024-09-05 count, the one of 2024-07-05 does not.
-    expect(_valid(month), 2);
-  });
 }

@@ -328,17 +328,16 @@ bool _isTransplantDate(Object? concept) =>
           '${c['system']}'.endsWith('/cdsi-observation-codes'),
     );
 
-/// A version 2 date or timestamp as a FHIR date. HL7 v2.5.1 chapter 2A, DTM:
-/// "YYYY[MM[DD[HH[MM[SS[.S[S[S[S]]]]]]]]][+/-ZZZZ]", so a year alone and a
-/// year and month are dates too and are kept as FHIR's partial dates; until
-/// 2026-12-29 they were dropped and the record took the message date.
+/// A version 2 date or timestamp (YYYYMMDD...) as a FHIR date. A year alone
+/// or a year and month is not taken, so such a record is dated by its
+/// message: tried and undone 2026-12-29, because a partial date then ended a
+/// pregnancy in January, met "within 7 days" for a reaction dated only by
+/// its month, and took VXC23 off its own date.
 String? _date(String? v2) {
   if (v2 == null) return null;
-  final m = RegExp(
-    r'^(\d{4})(?:(\d{2})(?:(\d{2})(?:\d{2,}(?:\.\d+)?)?)?)?([+-]\d{4})?$',
-  ).firstMatch(v2.trim());
+  final m = RegExp(r'^(\d{4})(\d{2})(\d{2})').firstMatch(v2);
   if (m == null) return null;
-  return [m[1], ?m[2], ?m[3]].join('-');
+  return '${m[1]}-${m[2]}-${m[3]}';
 }
 
 /// A Condition. With an expiration date it carries abatementDateTime, and

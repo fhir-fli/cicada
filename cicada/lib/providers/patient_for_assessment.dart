@@ -141,13 +141,18 @@ class PatientForAssessment extends _$PatientForAssessment {
               // Observation.value[x] takes dateTime and Period
               // (hl7.fhir.r4b.core#4.3.0 StructureDefinition-Observation.json,
               // read 2026-12-29), and HL7's version 2 map writes an OBX-5 of
-              // type DT there. Read for the transplant date (171) only, the
-              // one observation that is itself a date.
-              final stated = _periodOf(observation.valueX);
+              // type DT there; a string that is a date is read too. Read for
+              // the transplant date (171) only, the one observation that is
+              // itself a date.
+              final stated =
+                  _periodOf(observation.valueX) ??
+                  _periodOf(
+                    FhirDateTime.tryParse(observation.valueString?.valueString),
+                  );
               if (code != null && stated != null) {
                 _statedDates[code] = (
                   period: stated,
-                  point: _isPoint(observation.valueX),
+                  point: observation.valueX is! Period,
                 );
               }
               if (code != null) {
@@ -756,21 +761,20 @@ class PatientForAssessment extends _$PatientForAssessment {
             : pair.point &&
                   waitingPeriods[obs.observationCode]?.afterEnd != null
             ? Period(start: pair.period?.start, end: pair.period?.start)
-            // A transplant record is dated by the latest day it can mean,
-            // and a transplant date before birth dates nothing
-            // ([latestTransplantPeriod], [transplantDateSinceBirth]).
-            : transplantDatedObservations.contains(obs.observationCode)
-            ? transplantDateSinceBirth(
-                obs.observationCode,
-                latestTransplantPeriod(
-                  obs.observationCode == transplantDateObservation
-                      ? _statedDates[pair.code]?.period ?? pair.period
-                      : pair.period,
-                  point: obs.observationCode == transplantDateObservation
-                      ? _statedDates[pair.code]?.point ?? pair.point
-                      : pair.point,
+            // What a transplant record says about when the transplant was
+            // ([TransplantWhen]); a transplant date Observation's value is
+            // read before the date the observation was made.
+            : obs.observationCode == transplantDateObservation
+            ? transplantDatePeriod(
+                transplantWhen(
+                  _statedDates[pair.code]?.period ?? pair.period,
+                  bd,
+                  point: _statedDates[pair.code]?.point ?? pair.point,
                 ),
-                bd,
+              )
+            : obs.observationCode == stemCellTransplantObservation
+            ? recipientPeriod(
+                transplantWhen(pair.period, bd, point: pair.point),
               )
             : pair.period;
         apply(
@@ -801,20 +805,13 @@ class PatientForAssessment extends _$PatientForAssessment {
         // as one first recorded on the earlier date ([undatedTransplant];
         // OpenEvidence 2026-12-29: its rule "holds only if ... there has
         // been no later transplant"). CALCDTINT-9 takes the most recent.
-        // A procedure over a period, or dated without a day or a month, is
-        // dated by the last day it can mean, so no dose counts that is not
-        // shown to follow it; one dated before birth dates nothing
-        // (OpenEvidence 2026-12-29: "The transplant happened between birth
-        // and the date a 'transplant status' code was first recorded").
-        // A completed procedure with only an end was over on that day.
-        final performed =
-            VaxDate.tryFhirEnd(pair.period?.end) ??
-            (pair.point ? VaxDate.tryFhirEnd(pair.period?.start) : null);
+        // A procedure over more than one day says only that the transplant
+        // was no later than its end ([TransplantWhen]).
+        final performed = transplantWhen(pair.period, bd, point: pair.point);
         final transplantDate =
             pair.procedure &&
                 obs.observationCode == stemCellTransplantObservation &&
-                performed != null &&
-                performed >= bd &&
+                (performed.on ?? performed.noLaterThan) != null &&
                 currentForecastMode == ForecastMode.cdc
             ? (activeScheduleData.observations?.observation ??
                       const <VaxObservation>[])
@@ -825,7 +822,7 @@ class PatientForAssessment extends _$PatientForAssessment {
           apply(
             (
               observation: transplantDate.copyWith(
-                period: Period(start: performed?.toFhirDateTime()),
+                period: transplantDatePeriod(performed),
               ),
               assertion: AllergyAssertion.met,
               reason: null,

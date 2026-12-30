@@ -61,7 +61,7 @@ V2Service caseService() => V2Service(
 /// series no dates; only this sentence differs, and it is left out of the
 /// comparison.
 final RegExp _transplantRecordDate = RegExp(
-  r'No transplant record has a date\.|The transplant was first recorded on '
+  r'No transplant record has a date\.|The records place the transplant no later than '
   r'\S+; without a transplant date, dose 1 falls due no later than \S+\.',
 );
 

@@ -116,16 +116,22 @@ VaxDate? _dateFromValue(
   int more = 0,
 }) {
   if (value == null || value < 0) return null;
-  final word =
-      const {'a': 'years', 'mo': 'months', 'wk': 'weeks', 'd': 'days'}[code] ??
-      switch (unit?.toLowerCase()) {
-        'year' || 'years' || 'yr' || 'yrs' || 'a' || 'y' => 'years',
-        'month' || 'months' || 'mo' || 'mos' || 'm' => 'months',
-        'week' || 'weeks' || 'wk' || 'wks' || 'w' => 'weeks',
-        'day' || 'days' || 'd' => 'days',
-        _ => null,
-      };
+  // A code is the computable unit, so when there is one it decides; the
+  // unit text is read only without it.
+  final word = code != null
+      ? const {'a': 'years', 'mo': 'months', 'wk': 'weeks', 'd': 'days'}[code]
+      : switch (unit?.trim().toLowerCase()) {
+          'year' || 'years' || 'yr' || 'yrs' || 'a' || 'y' => 'years',
+          'month' || 'months' || 'mo' || 'mos' || 'm' => 'months',
+          'week' || 'weeks' || 'wk' || 'wks' || 'w' => 'weeks',
+          'day' || 'days' || 'd' => 'days',
+          _ => null,
+        };
   if (word == null) return null;
+  // Past the last date the engine holds ([VaxDate.max]) there is no date.
+  final years =
+      value / const {'years': 1, 'months': 12, 'weeks': 52, 'days': 365}[word]!;
+  if (birthdate.year + years >= VaxDate.max().year) return null;
   final whole = value.floor();
   final part = value - whole;
   final date = birthdate.change('${whole + more} $word');

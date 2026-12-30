@@ -689,24 +689,27 @@ test cases send CDSi observation codes directly and never reach this path**;
   is Not Complete with no dates, reason transplant-date-needed, ImmDS `conditional`
   (`VaxSeries._applyUndatedTransplant`, `ForecastReason.isOnHold`). A dose that did not count still
   puts the next 4 weeks later (the forecast only: CDSi's dose 1 has no interval from a previous dose,
-  so a dose 11 days after an uncounted one can count). A transplant has a date only from a 171
-  with a start. Everything else is a latest possible date, and the earliest of them is used: the
-  date on a 004 record, and the end of a 171 that has no start (until this date that end stood in
-  as the transplant date and a dose the day after it counted). Each record is dated by the latest
-  day it can mean (`latestOnset`, `latestTransplantPeriod`): a year or month by its last day, a
-  period by its end, an onset age or the upper age of a range by the last day of that age, a 171
-  Condition with onset and abatement by the abatement. A period with no end and a range with no
-  upper age date nothing. A 171 Observation's value[x] (dateTime or Period) is read before its
-  effective[x]. A latest date before birth is the birth date, so no dose before 6 months of age
-  counts; a 171 start before birth is dropped and the transplant is undated. Version 2: a 171
-  answer with no OBX-14 has no date (never the message date), and an OBX-14 of a year or a year and
-  month is kept as a partial date for every record (it was dropped for the message date). Not
-  solvable here: cicada stores nothing, so a version 2 sender that resends an undated 004 is dated
-  by its latest message and never leaves hold (the safe side). Found on the way and fixed for
-  every Condition (`period_of_condition.dart`): an onset age was read as the birth date ("44.0
-  years" is not an offset the date arithmetic reads); the age unit is now read from the UCUM code
-  first, weeks are read, and a part of a year is whole months. Left as it was: an onset age on a
-  pregnancy is its first day (the birthday), not its last.
+  so a dose 11 days after an uncounted one can count). One rule dates a transplant record
+  (`TransplantWhen`, `transplantWhen`, `transplantWhenOfCondition`): only a single date is the
+  transplant's date (a dateTime, read as its last day when it has no day or month, or a period
+  that starts and ends on one day), and only that makes a 171 with a start. Anything spanning days
+  says only that the transplant was no later than its last day: a period, an onset or abatement
+  age or age range (the last day of the upper age), a Condition with an abatement, the date on a
+  004 record. Those travel as a 004 start or a 171 with only an end; `undatedTransplant` takes the
+  earliest of them, and until 2026-12-29 a 171 end stood in as the transplant date, so a dose the
+  day after it counted. A period with no end, a range with no upper age and any date before birth
+  say nothing. A 171 Observation's value[x] (dateTime, Period, or a string that is a date) is read
+  before its effective[x]. Version 2: a 171 answer with no OBX-14 has no date (never the message
+  date). Not solvable here: cicada stores nothing, so a version 2 sender that resends an undated
+  004 is dated by its latest message and never leaves hold (the safe side); and with two transplant
+  records the engine cannot tell one transplant from two, so the earliest latest-date is used
+  unless a later record gives a single date (the ruling's rule "holds only if ... there has been
+  no later transplant"). Found on the way and fixed for every Condition
+  (`period_of_condition.dart`): an onset age was read as the birth date ("44.0 years" is not an
+  offset the date arithmetic reads); the unit is read from the UCUM code when there is one, weeks
+  are read, a part of a year is whole months, and an age past year 2999 gives no date. Left as
+  they were: an onset or abatement age on any other observation is the first day of that age, and
+  a version 2 OBX-14 of a year or year and month is dropped for the message date.
   The transplant series' forecast keeps its own dose number, dated or not (it no longer adds
   the routine series' valid doses). Note transplant-date-needed (written after the forecast, in
   `evaluateForForecast`) until 171 is dated or the series is complete. The routine Hib series is

@@ -473,8 +473,7 @@ class VaxDose {
         // evidence of protection"). A dose counts only when it is the
         // interval's minimum after the date the transplant was first
         // recorded. Neither CDSi nor ImmDS has the ruling's "undetermined"
-        // status, so the dose reads Not Valid, interval too short, as for a
-        // transplant known only by an end date ([observationEventDate]).
+        // status, so the dose reads Not Valid, interval too short.
         final undated =
             interval.fromRelevantObs?.code == transplantDateObservation
             ? undatedTransplant(observations?.observation, dob)
@@ -615,7 +614,7 @@ class VaxDose {
 
   VaxDate? getObservationDate(ObservationCode? relevantObs) {
     // CALCDTINT-9: the most recent observation's date; an end date alone
-    // dates only a transplant ([observationEventDate]).
+    // dates nothing ([observationEventDate]).
     return observationEventDate(observations?.observation, relevantObs?.code);
   }
 

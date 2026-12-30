@@ -925,10 +925,9 @@ class VaxSeries {
   /// Per CALCDTINT-9: Get the observation date from the most recent active
   /// patient observation matching the given observation code.
   VaxDate? _getObservationDateForForecast(ObservationCode? relevantObs) {
-    // The most recent observation's date; a transplant known only by its end
-    // is timed from that end, labelled provisional ([observationEventDate]),
-    // and one with no date at all from the date it was first recorded, the
-    // latest it can have been (OpenEvidence 2026-12-29, [undatedTransplant]).
+    // The most recent observation's date; a transplant with no date is timed
+    // from the latest day the records allow it (OpenEvidence 2026-12-29,
+    // [undatedTransplant]).
     return observationEventDate(observations.observation, relevantObs?.code) ??
         (relevantObs?.code == transplantDateObservation
             ? undatedTransplant(observations.observation, dob)?.firstRecorded

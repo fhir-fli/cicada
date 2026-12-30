@@ -168,39 +168,29 @@ Period _byEndRule(
   Period given,
   VaxDate birthdate,
 ) {
-  // A transplant record (004, 171) is dated by the latest day its onset can
-  // mean ([latestOnset]); a recipient record with no onset by the day it was
-  // recorded: OpenEvidence 2026-12-29
-  // (oe_answers/undated-transplant-hib-2026-12-29.md), "The transplant
+  // What a transplant record (004, 171) says about when the transplant was
+  // ([TransplantWhen]): OpenEvidence 2026-12-29
+  // (oe_answers/undated-transplant-hib-2026-12-29.md). A recipient record
+  // with no onset is dated by the day it was recorded: "The transplant
   // happened between birth and the date a 'transplant status' code was first
-  // recorded" ([undatedTransplant]). A transplant date before birth dates
-  // nothing ([transplantDateSinceBirth]).
+  // recorded" ([undatedTransplant]).
+  final when = transplantWhenOfCondition(condition, birthdate);
+  if (code == transplantDateObservation) return transplantDatePeriod(when);
   var period = given;
-  if (transplantDatedObservations.contains(code)) {
-    final onset =
-        latestOnset(condition, birthdate) ??
-        (code == stemCellTransplantObservation
-            ? VaxDate.tryFhirEnd(condition.recordedDate)
-            : null);
-    period =
-        transplantDateSinceBirth(
-          code,
-          Period(start: onset?.toFhirDateTime(), end: given.end),
-          birthdate,
-        ) ??
-        given;
+  if (code == stemCellTransplantObservation) {
+    final recorded = VaxDate.tryFhirEnd(condition.recordedDate);
+    final stated = recipientPeriod(when).start;
+    period = Period(
+      start:
+          stated ??
+          (recorded != null && recorded >= birthdate
+              ? recorded.toFhirDateTime()
+              : null),
+      end: given.end,
+    );
   }
   final end = VaxDate.tryFhir(period.end);
-  // A transplant date with a start and an end happened between them: it is
-  // dated by the end, the latest day it can mean ([latestOnset]).
-  final started = VaxDate.tryFhirEnd(period.start);
-  if (code == transplantDateObservation && end != null && started != null) {
-    // [periodOfCondition] stores the day before the abatement.
-    final ended = end.change('1 day');
-    return Period(start: (ended > started ? ended : started).toFhirDateTime());
-  }
-  if ((observationIgnoresEnd(code) || code == transplantDateObservation) &&
-      end != null) {
+  if (observationIgnoresEnd(code) && end != null) {
     return Period(
       start: period.start,
       end: end.change('1 day').toFhirDateTime(),
