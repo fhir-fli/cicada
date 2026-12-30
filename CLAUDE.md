@@ -708,7 +708,8 @@ test cases send CDSi observation codes directly and never reach this path**;
   are read, for the transplant only. An age "older than" (comparator > or >=), as an onset, an
   abatement or a Procedure's age, has no upper age and "younger than" no lower one. A 171
   Condition's abatement is read whatever its status (active with an abatement is an R4B con-4
-  error; the later day is kept; a period written the wrong way round ends on its later day), and
+  error; the later day is kept; a period written the wrong way round, judged by the first day of its start, ends on its
+  later day), and
   one that gives no latest day (older than, a range with no upper age whatever its comparator, a
   period with no end, text that is not a date) leaves the record with none, as does
   an onset that starts after the abatement and gives no end. A Procedure
@@ -726,8 +727,8 @@ test cases send CDSi observation codes directly and never reach this path**;
   (cicada_v2/third_party/hl7-v2-to-fhir, OBX[Observation]) has no OBX-5 row for types ID and TS and
   makes no value from a repeated OBX-5, so the adapter keeps whatever a 171 OBX sent when the map
   made no value, whatever OBX-11 says: one TS that is a calendar date as that date (year, month or
-  day), anything else as a string, which dates nothing (so a bare ID "Y", or two dates, is held,
-  the safe side).
+  day), anything else as a string, which the engine reads only when it is a FHIR date (so a bare ID "Y",
+  two dates, or a timestamp with anything after it, is held, the safe side).
  Version 2:
   a 171 answer with no usable OBX-14 has no date (never the message date), under either address
   CDSi codes arrive by. Not solvable here: cicada stores nothing, so a version 2 sender that

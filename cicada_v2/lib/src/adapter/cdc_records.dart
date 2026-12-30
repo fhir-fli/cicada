@@ -51,6 +51,7 @@
 library;
 
 import 'package:cicada/cicada.dart' show cdsiObservationSystems;
+import 'package:cicada_v2/src/interpreter/primitives.dart';
 import 'package:cicada_v2/src/interpreter/v2_message.dart';
 
 /// The NIP003 questions this file rewrites.
@@ -174,23 +175,24 @@ CdcRecords cdcRecords(V2Message message, Map<String, Object?> bundle) {
     if (_isTransplantDate(converted['code']) &&
         !converted.keys.any((k) => k.startsWith('value'))) {
       final repeats = s.field(5).toList();
-      final sent = repeats.map((r) => r.text).whereType<String>().join('~');
+      final sent = repeats.map((r) => r.text ?? '').join('~');
       final stamp = repeats.length == 1 && _text(s, 2) == 'TS'
-          ? _stamp(sent)
+          ? _stamp(sent.trim())
           : null;
-      if (sent.isNotEmpty) {
+      if (sent.replaceAll('~', '').isNotEmpty) {
         converted[stamp == null ? 'valueString' : 'valueDateTime'] =
             stamp ?? sent;
       }
     }
     // IZ-22: "The value of OBX-11 (Observation Result Status) SHALL be
     // "F"" (CDC's guide, read 2026-12-27, verbatim). A withdrawn (W),
-    // deleted (D) or any other non-final result asserts nothing; an empty
-    // status breaks IZ-22 but withdraws nothing, so it is read, with a note.
+    // deleted (D) or any other non-final result is not rewritten below (its
+    // Observation stays as the map converted it); an empty status breaks
+    // IZ-22 but withdraws nothing, so it is read, with a note.
     final status = _text(s, 11);
     if (status != null && status != 'F') {
       notes.add(
-        'OBX-${_text(s, 1)}: OBX-11 is "$status", not F (IZ-22); not read',
+        'OBX-${_text(s, 1)}: OBX-11 is "$status", not F (IZ-22); not rewritten',
       );
       continue;
     }
@@ -340,16 +342,20 @@ String? _firstCode(Object? concept) {
 }
 
 /// A version 2 timestamp as a FHIR date, to the precision sent (year, year
-/// and month, or day); null when it is not a calendar date.
+/// and month, or day), read by the interpreter's own conversion
+/// ([toFhirPrimitive], which takes the whole text or nothing); null when it
+/// is not a timestamp or its date is not a calendar date.
 String? _stamp(String v2) {
-  final m = RegExp(r'^(\d{4})(\d{2})?(\d{2})?').firstMatch(v2);
-  if (m == null) return null;
-  final year = int.parse(m[1]!);
-  final month = m[2] == null ? null : int.parse(m[2]!);
-  final day = m[3] == null ? null : int.parse(m[3]!);
-  if (year < 1 || (month != null && (month < 1 || month > 12))) return null;
-  if (day != null && DateTime(year, month!, day).day != day) return null;
-  return [m[1], ?m[2], ?m[3]].join('-');
+  final date = toFhirPrimitive(v2, 'date').value;
+  if (date is! String) return null;
+  final parts = date.split('-').map(int.parse).toList();
+  final month = parts.length > 1 ? parts[1] : null;
+  final day = parts.length > 2 ? parts[2] : null;
+  if (parts[0] < 1 || (month != null && (month < 1 || month > 12))) {
+    return null;
+  }
+  if (day != null && DateTime(parts[0], month!, day).day != day) return null;
+  return date;
 }
 
 /// Whether [concept] is CDSi observation 171, "Date of hematopoietic stem

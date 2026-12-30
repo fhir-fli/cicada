@@ -194,6 +194,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                       ) &&
                       // The date code alone is named by its text.
                       (text == null ||
+                          text.trim().isEmpty ||
                           repeats(text) ||
                           codings.every(isDateCode)));
               if (code != null &&

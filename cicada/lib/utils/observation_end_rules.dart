@@ -432,7 +432,8 @@ TransplantWhen transplantWhen(
 
 /// The period an age or an age range covers: from the first day of the age,
 /// or of the lower age, to the last day of the age, or of the upper age
-/// ([lastDayOfAge]). Null when no age given can be read.
+/// ([lastDayOfAge]). Null when it gives neither day: no age that can be read,
+/// apart from the "younger than" case in the body.
 ///
 /// A comparator moves the bound: "older than" an age has no upper age, and
 /// "younger than" an age no lower one (R4B Quantity.comparator, a modifier,
@@ -446,23 +447,21 @@ Period? periodOfAges(VaxDate dob, {Quantity? low, Quantity? high}) {
   final under = const {'<', '<='}.contains(comparator(low));
   final from = over ? high : (under ? null : low);
   final to = over ? null : high;
-  // Only a lower age, and that one "younger than": no bound at either end,
-  // so the span is open from birth. One that cannot be read says nothing,
-  // as without the comparator.
-  if (under && high == null) {
-    return dateFromQuantity(dob, low!) == null
-        ? null
-        : Period(start: dob.toFhirDateTime());
-  }
   final start = from == null ? null : dateFromQuantity(dob, from);
   final end = to == null
       ? null
       : comparator(to) == '<'
       ? dateFromQuantity(dob, to)?.change('-1 day')
       : lastDayOfAge(dob, to);
-  return start == null && end == null
-      ? null
-      : Period(start: start?.toFhirDateTime(), end: end?.toFhirDateTime());
+  if (start == null && end == null) {
+    // A lower age "younger than" with no upper age that can be read: no
+    // bound at either end, so the span is open from birth. A lower age that
+    // cannot be read says nothing, as without the comparator.
+    return under && dateFromQuantity(dob, low!) != null
+        ? Period(start: dob.toFhirDateTime())
+        : null;
+  }
+  return Period(start: start?.toFhirDateTime(), end: end?.toFhirDateTime());
 }
 
 /// [TransplantWhen] from a Condition, in every form R4B Condition.onset[x]
@@ -509,11 +508,13 @@ TransplantWhen transplantWhenOfCondition(
   // The later day of a period, also when it is written the wrong way
   // round. Not passed through [transplantWhen]: an abatement before birth
   // is still an abatement, and says nothing in [_sinceBirth] below.
-  final periodStart = VaxDate.tryFhirEnd(condition.abatementPeriod?.start);
+  // The start's first day decides which way round the period is written
+  // (a year is not after a month within it).
+  final periodStart = VaxDate.tryFhir(condition.abatementPeriod?.start);
   final periodEnd = VaxDate.tryFhirEnd(condition.abatementPeriod?.end);
   final abatedPeriod =
       periodEnd != null && periodStart != null && periodStart > periodEnd
-      ? periodStart
+      ? VaxDate.tryFhirEnd(condition.abatementPeriod?.start)
       : periodEnd;
   final abated = ended == null
       ? null

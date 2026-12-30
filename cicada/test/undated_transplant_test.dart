@@ -2082,6 +2082,99 @@ void main() {
         }
       });
 
+      test('an abatement period with a year for its start is not the wrong '
+          'way round', () {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          _condition('t', '004'),
+          withFields('d', '171', {
+            ...resolved,
+            'abatementPeriod': {'start': '2025', 'end': '2025-07'},
+          }),
+        ]);
+        expect(
+          undatedTransplant(
+            r.patient.observations.observation,
+            VaxDate(1980, 1, 1),
+          )?.noLaterThan,
+          VaxDate(2025, 7, 31),
+        );
+        // With an onset that starts after it and gives no end: held.
+        final open = _forecast('1980-01-01', '2026-12-29', [
+          ...doses(['2026-08-01', '2026-10-01', '2026-12-01']),
+          _condition('t', '004'),
+          withFields('d', '171', {
+            ...resolved,
+            'onsetPeriod': {'start': '2025-09-01'},
+            'abatementPeriod': {'start': '2025', 'end': '2025-07'},
+          }),
+        ]);
+        expect(_valid(open), 0);
+        expect(_hib(open).forecastReason, ForecastReason.transplantDateNeeded);
+      });
+
+      test('a lower age "younger than" beside an upper age that cannot be '
+          'read gives no latest day, as without the comparator', () {
+        for (final comparator in <String?>[null, '<']) {
+          final r = _forecast('1980-01-01', '2026-12-29', [
+            ...doses(['2024-07-10', '2024-08-08', '2024-09-05']),
+            resource('p', 'Procedure', sct, '234336002', {
+              'performedDateTime': '2024-01-10',
+            }),
+            withFields('d', '171', {
+              'onsetRange': {
+                'low': {
+                  'value': 44,
+                  'unit': 'years',
+                  'comparator': ?comparator,
+                },
+                'high': {'value': 45, 'unit': 'h'},
+              },
+            }),
+          ]);
+          expect(_valid(r), 0, reason: '$comparator');
+        }
+      });
+
+      test('the date code alone is dated whatever its text; a blank text '
+          'or display is no text', () {
+        Map<String, dynamic> observation(Map<String, dynamic> value) =>
+            resource('o', 'Observation', 'http://loinc.org', '30945-0', {
+              'valueCodeableConcept': value,
+              'effectiveDateTime': '2024-01-10',
+            });
+        for (final value in <Map<String, dynamic>>[
+          {
+            'coding': [
+              {'system': _cdsi, 'code': '171'},
+            ],
+            'text': 'Date of hematopoietic stem cell transplant',
+          },
+          {
+            'coding': [
+              {'system': yn, 'code': 'Y', 'display': 'Yes'},
+              {'system': _cdsi, 'code': '171'},
+            ],
+            'text': ' ',
+          },
+        ]) {
+          final r = _forecast('1980-01-01', '2026-12-29', [
+            _condition('t', '004'),
+            observation(value),
+          ]);
+          expect(dateOf(r), VaxDate(2024, 1, 10), reason: '$value');
+        }
+        final blank = _forecast('1980-01-01', '2026-12-29', [
+          _condition('t', '004'),
+          observation({
+            'coding': [
+              {'system': yn, 'code': 'Y', 'display': ' '},
+              {'system': yn, 'code': 'N', 'display': ' '},
+            ],
+          }),
+        ]);
+        expect(dateOf(blank), isNull);
+      });
+
       test('a record that dates nothing is not called dateless in the '
           'note', () {
         final r = _forecast('1980-01-01', '2026-12-29', [

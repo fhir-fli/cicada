@@ -206,6 +206,33 @@ void main() {
       expect(sent('OBX|2|TS|$date|2|202401||||||F'), VaxDate(2024, 1, 31));
     });
 
+    test('a timestamp is read whole or not at all', () {
+      for (final stamp in [
+        '2024-13-01',
+        '2024/01/10',
+        '2024ABCD',
+        '20241',
+        '2024011',
+        '20250301~',
+      ]) {
+        expect(
+          sent('OBX|2|TS|$date|2|$stamp||||||F|||20230110'),
+          isNull,
+          reason: stamp,
+        );
+      }
+      expect(
+        sent('OBX|2|TS|$date|2|20240110123000-0500||||||F'),
+        VaxDate(2024, 1, 10),
+      );
+      expect(sent('OBX|2|TS|$date|2|2024||||||F'), VaxDate(2024, 12, 31));
+      // Not final, and still read by its value.
+      expect(
+        sent('OBX|2|TS|$date|2|20250301||||||C|||20240110'),
+        VaxDate(2025, 3, 1),
+      );
+    });
+
     test('blank displays repeat nothing', () {
       expect(
         sent('OBX|2|CE|$date|2|Y^ ^HL70136^N^ ^HL70136||||||F|||20240110'),
