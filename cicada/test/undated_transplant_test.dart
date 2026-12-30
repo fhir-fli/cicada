@@ -1569,7 +1569,10 @@ void main() {
       final text = _note(r).single.text;
       expect(text, contains('gives no latest day'));
       expect(text, isNot(contains('no transplant date is on file')));
-      expect(text, isNot(contains('No transplant record has a date')));
+      expect(
+        text,
+        isNot(contains('No transplant record gives a transplant date')),
+      );
     });
 
     test('a procedure date given as text is read for the transplant only', () {
@@ -2004,6 +2007,92 @@ void main() {
         expect(text, contains('gives no latest day'));
         expect(text, isNot(contains('gives a start and no end')));
         expect(text, isNot(contains('that record')));
+      });
+    });
+
+    group('eleventh review of 2026-12-30', () {
+      VaxDate? dateOf(ForecastResult r) =>
+          observationEventDate(r.patient.observations.observation, '171');
+      const yn = 'http://terminology.hl7.org/CodeSystem/v2-0136';
+      const resolved = {
+        'clinicalStatus': {
+          'coding': [
+            {
+              'system':
+                  'http://terminology.hl7.org/CodeSystem/condition-clinical',
+              'code': 'resolved',
+            },
+          ],
+        },
+      };
+
+      test('the text beside a date code and a yes must repeat one of '
+          'them', () {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          _condition('t', '004'),
+          resource('o', 'Observation', 'http://loinc.org', '30945-0', {
+            'valueCodeableConcept': {
+              'coding': [
+                {'system': _cdsi, 'code': '171'},
+                {'system': yn, 'code': 'Y', 'display': 'Yes'},
+              ],
+              'text': 'No',
+            },
+            'effectiveDateTime': '2024-01-10',
+          }),
+        ]);
+        expect(dateOf(r), isNull);
+      });
+
+      test('an abatement period wholly before birth says nothing', () {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          resource('p', 'Procedure', sct, '234336002', {
+            'performedDateTime': '2023-01-10',
+          }),
+          withFields('d', '171', {
+            ...resolved,
+            'onsetDateTime': '2024-01-10',
+            'abatementPeriod': {'start': '1970-01-01', 'end': '1975-01-01'},
+          }),
+        ]);
+        expect(
+          undatedTransplant(
+            r.patient.observations.observation,
+            VaxDate(1980, 1, 1),
+          )?.noLaterThan,
+          VaxDate(2024, 1, 10),
+        );
+      });
+
+      test('a lower age that cannot be read says nothing, "younger than" '
+          'or not', () {
+        for (final comparator in <String?>[null, '<']) {
+          final r = _forecast('1980-01-01', '2026-12-29', [
+            resource('p', 'Procedure', sct, '234336002', {
+              'performedDateTime': '2024-01-10',
+            }),
+            withFields('d', '171', {
+              'onsetRange': {
+                'low': {'value': 45, 'unit': 'h', 'comparator': ?comparator},
+              },
+            }),
+          ]);
+          expect(dateOf(r), VaxDate(2024, 1, 10), reason: '$comparator');
+          expect(_note(r), isEmpty, reason: '$comparator');
+        }
+      });
+
+      test('a record that dates nothing is not called dateless in the '
+          'note', () {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          _condition('t', '004'),
+          resource('o', 'Observation', _cdsi, '171', {
+            'valueString': 'not known',
+            'effectiveDateTime': '2024-01-10',
+          }),
+        ]);
+        final text = _note(r).single.text;
+        expect(text, contains('No transplant record gives a transplant date'));
       });
     });
   });

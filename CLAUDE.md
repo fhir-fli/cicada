@@ -718,13 +718,17 @@ test cases send CDSi observation codes directly and never reach this path**;
   A 171 Observation's value[x] (dateTime, Period, or a string that is a date) is read before its
   effective[x]; only a yes (true, or a coding "Y" of HL7 table 0136 or 0532, as version 2 senders answer and date
   in OBX-14, or the 171 code itself) leaves effective[x], and only when every other coding, and
-  the text beside a Y, carries the same display as the coding that says yes (a version 2 alternate
-  `1^Yes^L`); no list of codes meaning no or unknown could be complete. Any other value, or a
+  the text (unless the 171 code stands alone), carries the same non-blank display as a coding that
+  says yes (a version 2 alternate `1^Yes^L`); no list of codes meaning no or unknown could be
+  complete. Cost, the safe side: a yes whose alternate has no display, or another display
+  ("Affirmative"), is held. Any other value, or a
   dataAbsentReason even beside a date, means the record dates nothing. Version 2: HL7's map
-  (cicada_v2/third_party/hl7-v2-to-fhir, OBX[Observation]) has no OBX-5 row for types ID and TS,
-  so the adapter keeps a 171 value of those types (TS as the date, ID as a string, so a 171
-  answered with a bare ID "Y" is held, the safe side).
-  The value's free text is not read. Version 2:
+  (cicada_v2/third_party/hl7-v2-to-fhir, OBX[Observation]) has no OBX-5 row for types ID and TS and
+  makes no value from a repeated OBX-5, so the adapter keeps whatever a 171 OBX sent when the map
+  made no value, whatever OBX-11 says: one TS that is a calendar date as that date (year, month or
+  day), anything else as a string, which dates nothing (so a bare ID "Y", or two dates, is held,
+  the safe side).
+ Version 2:
   a 171 answer with no usable OBX-14 has no date (never the message date), under either address
   CDSi codes arrive by. Not solvable here: cicada stores nothing, so a version 2 sender that
   resends an undated 004 is dated by its latest message and never leaves hold (the safe side); and

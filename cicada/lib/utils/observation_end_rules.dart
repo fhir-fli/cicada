@@ -432,7 +432,7 @@ TransplantWhen transplantWhen(
 
 /// The period an age or an age range covers: from the first day of the age,
 /// or of the lower age, to the last day of the age, or of the upper age
-/// ([lastDayOfAge]). Null when neither end can be read.
+/// ([lastDayOfAge]). Null when no age given can be read.
 ///
 /// A comparator moves the bound: "older than" an age has no upper age, and
 /// "younger than" an age no lower one (R4B Quantity.comparator, a modifier,
@@ -447,8 +447,13 @@ Period? periodOfAges(VaxDate dob, {Quantity? low, Quantity? high}) {
   final from = over ? high : (under ? null : low);
   final to = over ? null : high;
   // Only a lower age, and that one "younger than": no bound at either end,
-  // so the span is open from birth.
-  if (under && high == null) return Period(start: dob.toFhirDateTime());
+  // so the span is open from birth. One that cannot be read says nothing,
+  // as without the comparator.
+  if (under && high == null) {
+    return dateFromQuantity(dob, low!) == null
+        ? null
+        : Period(start: dob.toFhirDateTime());
+  }
   final start = from == null ? null : dateFromQuantity(dob, from);
   final end = to == null
       ? null
@@ -501,18 +506,20 @@ TransplantWhen transplantWhenOfCondition(
     low: condition.abatementAge ?? condition.abatementRange?.low,
     high: condition.abatementAge ?? condition.abatementRange?.high,
   );
-  final abatedPeriod = transplantWhen(
-    condition.abatementPeriod,
-    dob,
-    point: false,
-  );
+  // The later day of a period, also when it is written the wrong way
+  // round. Not passed through [transplantWhen]: an abatement before birth
+  // is still an abatement, and says nothing in [_sinceBirth] below.
+  final periodStart = VaxDate.tryFhirEnd(condition.abatementPeriod?.start);
+  final periodEnd = VaxDate.tryFhirEnd(condition.abatementPeriod?.end);
+  final abatedPeriod =
+      periodEnd != null && periodStart != null && periodStart > periodEnd
+      ? periodStart
+      : periodEnd;
   final abated = ended == null
       ? null
       : VaxDate.tryFhirEnd(condition.abatementDateTime) ??
             text(condition.abatementString) ??
-            // The later day of a period written the wrong way round.
-            abatedPeriod.on ??
-            abatedPeriod.noLaterThan ??
+            abatedPeriod ??
             VaxDate.tryFhirEnd(abatedAges?.end);
   final opened = onset == null ? onsetSpan.noEarlierThan : null;
   if (ended != null && abated == null) {
@@ -700,7 +707,7 @@ ClinicalNote undatedTransplantNote({
   final recorded = transplant.openEnded
       ? 'Give each transplant record its date, or correct it.'
       : first == null
-      ? 'No transplant record has a date.'
+      ? 'No transplant record gives a transplant date.'
       : contraindicated
       ? 'The records place the transplant no later than $first.'
       : onHold

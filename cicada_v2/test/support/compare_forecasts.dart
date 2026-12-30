@@ -62,7 +62,7 @@ V2Service caseService() => V2Service(
 /// the comparison.
 final RegExp _transplantRecordDate = RegExp(
   r'no transplant date is on file\.|the records give no single transplant '
-  r'date\.|No transplant record has a date\.|The records place the '
+  r'date\.|No transplant record gives a transplant date\.|The records place the '
   r'transplant no later than \S+; without a transplant date, dose 1 falls '
   r'due no later than \S+\.',
 );

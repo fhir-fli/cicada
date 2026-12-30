@@ -163,6 +163,26 @@ CdcRecords cdcRecords(V2Message message, Map<String, Object?> bundle) {
       );
       continue;
     }
+    // HL7's map (third_party/hl7-v2-to-fhir, OBX[Observation]) makes no
+    // value[x] from some OBX-5: it has no row for value types ID and TS, and
+    // none for a repeated value. For a transplant date (CDSi 171), whose
+    // value is read before its OBX-14, what was sent is kept, whatever
+    // OBX-11 says, since the Observation passes through either way: one TS
+    // that is a calendar date as that date, anything else as the string it
+    // is (a "N", or two dates, must not leave the record dated by OBX-14).
+    final converted = _resource(entry);
+    if (_isTransplantDate(converted['code']) &&
+        !converted.keys.any((k) => k.startsWith('value'))) {
+      final repeats = s.field(5).toList();
+      final sent = repeats.map((r) => r.text).whereType<String>().join('~');
+      final stamp = repeats.length == 1 && _text(s, 2) == 'TS'
+          ? _stamp(sent)
+          : null;
+      if (sent.isNotEmpty) {
+        converted[stamp == null ? 'valueString' : 'valueDateTime'] =
+            stamp ?? sent;
+      }
+    }
     // IZ-22: "The value of OBX-11 (Observation Result Status) SHALL be
     // "F"" (CDC's guide, read 2026-12-27, verbatim). A withdrawn (W),
     // deleted (D) or any other non-final result asserts nothing; an empty
@@ -176,20 +196,6 @@ CdcRecords cdcRecords(V2Message message, Map<String, Object?> bundle) {
     }
     if (status == null && _rewritten.contains(obxCode)) {
       notes.add('OBX-${_text(s, 1)}: OBX-11 is empty (IZ-22 requires F)');
-    }
-    // HL7's map has no OBX-5 row for some value types (ID, TS), so their
-    // Observation arrives with no value[x]. For a transplant date (CDSi
-    // 171), whose value is read before its OBX-14, the value is kept: a
-    // timestamp as the date it is, anything else as the string it is (a "N"
-    // must not leave the record dated by OBX-14).
-    final converted = _resource(entry);
-    final sent = _text(s, 5);
-    if (sent != null &&
-        _isTransplantDate(converted['code']) &&
-        !converted.keys.any((k) => k.startsWith('value'))) {
-      final stamp = _date(sent);
-      converted[stamp == null ? 'valueString' : 'valueDateTime'] =
-          stamp ?? sent;
     }
     if (groups.isEmpty) groups.add(_Group());
     groups.last.obx.add((s, entry));
@@ -331,6 +337,19 @@ String? _firstCode(Object? concept) {
   final coding = (concept as Map?)?['coding'] as List?;
   if (coding == null || coding.isEmpty) return null;
   return (coding.first as Map)['code'] as String?;
+}
+
+/// A version 2 timestamp as a FHIR date, to the precision sent (year, year
+/// and month, or day); null when it is not a calendar date.
+String? _stamp(String v2) {
+  final m = RegExp(r'^(\d{4})(\d{2})?(\d{2})?').firstMatch(v2);
+  if (m == null) return null;
+  final year = int.parse(m[1]!);
+  final month = m[2] == null ? null : int.parse(m[2]!);
+  final day = m[3] == null ? null : int.parse(m[3]!);
+  if (year < 1 || (month != null && (month < 1 || month > 12))) return null;
+  if (day != null && DateTime(year, month!, day).day != day) return null;
+  return [m[1], ?m[2], ?m[3]].join('-');
 }
 
 /// Whether [concept] is CDSi observation 171, "Date of hematopoietic stem

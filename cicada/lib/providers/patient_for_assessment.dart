@@ -176,10 +176,11 @@ class PatientForAssessment extends _$PatientForAssessment {
                   isDateCode(c) ||
                   (c.code?.toString() == 'Y' &&
                       _yesNoSystems.contains(c.system?.toString()));
+              // A blank display repeats nothing.
               final said = {
                 for (final c in codings.where(affirms))
                   ?c.display?.valueString?.trim().toLowerCase(),
-              };
+              }..remove('');
               bool repeats(String? s) =>
                   s != null && said.contains(s.trim().toLowerCase());
               final text = value is CodeableConcept
@@ -191,9 +192,10 @@ class PatientForAssessment extends _$PatientForAssessment {
                       codings.every(
                         (c) => affirms(c) || repeats(c.display?.valueString),
                       ) &&
+                      // The date code alone is named by its text.
                       (text == null ||
                           repeats(text) ||
-                          codings.any(isDateCode)));
+                          codings.every(isDateCode)));
               if (code != null &&
                   ((!yes && observation.valueX != null) ||
                       observation.dataAbsentReason != null)) {

@@ -170,4 +170,47 @@ void main() {
       isNull,
     );
   });
+
+  group('eleventh review of 2026-12-30', () {
+    VaxDate? sent(String obx) => observationEventDate(
+      _forecast('20261201', [
+        _obx(1, recipient),
+        obx,
+      ]).patient.observations.observation,
+      '171',
+    );
+
+    test('a repeated value names no one date', () {
+      expect(sent('OBX|2|DT|$date|2|20240110~20250301||||||F'), isNull);
+      expect(sent('OBX|2|TS|$date|2|20240110~20250301||||||F'), isNull);
+    });
+
+    test('a no on a result that is not final is not dated by OBX-14', () {
+      for (final status in ['P', 'C']) {
+        expect(
+          sent('OBX|2|ID|$date|2|N||||||$status|||20240110'),
+          isNull,
+          reason: status,
+        );
+      }
+    });
+
+    test('a timestamp that is no calendar date is not a date, and does '
+        'not stop the forecast', () {
+      for (final stamp in ['20241301', '20240231', '00000000']) {
+        expect(sent('OBX|2|TS|$date|2|$stamp||||||F'), isNull, reason: stamp);
+      }
+    });
+
+    test('a timestamp of a year and month is that month, as a DT is', () {
+      expect(sent('OBX|2|TS|$date|2|202401||||||F'), VaxDate(2024, 1, 31));
+    });
+
+    test('blank displays repeat nothing', () {
+      expect(
+        sent('OBX|2|CE|$date|2|Y^ ^HL70136^N^ ^HL70136||||||F|||20240110'),
+        isNull,
+      );
+    });
+  });
 }
