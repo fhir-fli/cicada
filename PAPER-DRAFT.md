@@ -199,13 +199,21 @@ names one and the engine's series has one) gives the expected status. A
 combination dose valid for one antigen and not valid for another therefore
 agrees with a row that says valid; 1,075 of the 2,457 expected healthy doses
 and 64 of the 512 expected condition doses carry more than one antigen. We
-counted whether that looseness ever decides a case, and it does not: of the
-2,969 expected doses, 2,931 have the expected status in every antigen of the
+counted what that looseness lets through (2,969 expected doses). Across
+antigens, nothing: 2,931 have the expected status in every antigen of the
 row's vaccine group that evaluated them, 27 (23 healthy cases) are another
 vaccine the row names, such as the varicella dose in an MMR live-virus case,
 evaluated only in its own group, and 11 (8 condition cases, all among the 26)
-disagree. None passed on an antigen outside the row's group while an antigen
-inside it disagreed. The
+disagree. Across series, a great deal: the FHIR reply reports one evaluation
+per dose and disease, taken from the first series group, and for 217 of the
+2,931 doses (41 in 27 healthy cases, 176 in 94 condition cases) that reported
+status is not CDC's, while another series of the same antigen holds the
+expected status (in 120 the reply says extraneous, in 97 not valid). An adult's pneumococcal dose, valid in the
+adult series, is reported "not valid, too old" from the childhood series.
+The suite's agreement on evaluations therefore describes the engine's
+working state, not the evaluations in its reply. [TO DO: fix the reply to
+report from the best series, make the suite compare what the reply reports,
+and re-run every figure.] The
 harness also counts a dose whose own status and reasons contradict each
 other as a disagreement. For each expected forecast: series status,
 dose number (unless blank or "-"), and the earliest, recommended and past-due
@@ -220,7 +228,9 @@ cicada/lib/generated_files/test_doses.dart and test_condition_doses.dart,
 2026-12-30; cicada/tool/dose_match_census.dart, output in
 cicada_generator/results/dose_match_census.txt and .tsv, 2026-12-30; with
 inside and outside the group swapped as a control the tool reports 97 doses
-passing outside only or split]
+passing outside only or split; the reply's rule is `_buildEvaluations` in
+cicada/lib/forecast/immds_response.dart, and four of the 217 were confirmed
+in the reply itself (2022-0003, 2016-UC-0042, 2016-UC-0063, 2016-UC-0108)]
 
 **Disagreements.** Each disagreeing case was printed with every populated
 column of CDC's row and the engine's answer [src: CDSI-DISPUTED-CASES.md] and
@@ -614,7 +624,9 @@ doses the records place 6 months or more after the transplant, holds the
 forecast when the records cannot place the transplant 6 months back, and asks
 for the date, a stated departure.
 
-Limits. The test runs are ours. The evidence review is a tool and not a
+Limits. The test runs are ours. Agreement on dose evaluations was measured
+inside the engine; in 217 doses the reply reports another status (Methods),
+and neither FITS nor AIRA's connector compares evaluations with CDC's. The evidence review is a tool and not a
 panel; for the first twelve sections only its verdicts were kept. 6,031
 ICD-10-CM pairs were turned down by one reviewer with no evidence review.
 [TO DO: second clinician's sample review, when done.] The WHO schedule has no

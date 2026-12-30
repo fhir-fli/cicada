@@ -10,7 +10,15 @@
 //   dart run tool/dose_match_census.dart <rows.tsv> > <counts.txt>
 // Results: cicada_generator/results/dose_match_census.txt and .tsv.
 // Control: a second argument `control` swaps inside and outside the row's
-// group, so class A and class D must trade counts.
+// group; classes B and C, empty in the real run, must then appear.
+//
+// A second question, per dose: the suite accepts a match in any series of an
+// antigen, but the reply reports one evaluation per dose and target disease,
+// from the first series group whose first prioritized series evaluated the
+// dose (`_buildEvaluations` in lib/forecast/immds_response.dart, which has no
+// series type to filter on). `reported` says whether those reported
+// evaluations, one per antigen of the row's group, all have the expected
+// status (all), some do (some), none does (none), or none exists (absent).
 import 'dart:io';
 
 import 'package:cicada/cicada.dart';
@@ -28,7 +36,8 @@ void main(List<String> args) {
   final out = File(args[0])
     ..writeAsStringSync(
       'suite\tcase\tdose\texpected\t'
-      'rowGroup\tclass\tinGroupMatched\tinGroupNot\toutGroupMatched\n',
+      'rowGroup\tclass\tinGroupMatched\tinGroupNot\toutGroupMatched\t'
+      'reported\treportedDetail\n',
     );
   final control = args.length > 1 && args[1] == 'control';
   final counts = <String, int>{};
@@ -58,6 +67,8 @@ void main(List<String> args) {
         final inNo = <String>[];
         final outYes = <String>[];
         final outNo = <String>[];
+        final reported = <String>[];
+        var reportedYes = 0;
         result.agMap.forEach((name, antigen) {
           if (!expected.antigens
               .map((s) => s.toLowerCase())
@@ -81,6 +92,24 @@ void main(List<String> args) {
               if (d.evalStatus == expected.evalStatus) match = true;
             }
           });
+          if (rowVgs.contains(antigen.vaccineGroupName)) {
+            for (final entry in antigen.groups.entries) {
+              final group = entry.value;
+              final series = group.prioritizedSeries.isNotEmpty
+                  ? group.prioritizedSeries.first
+                  : group.series.firstOrNull;
+              final d = series?.doses.firstWhereOrNull(
+                (d) => d.doseId == expected.doseId,
+              );
+              if (d == null || d.evalStatus == null) continue;
+              if (d.evalStatus == expected.evalStatus) reportedYes++;
+              reported.add(
+                '$name/${entry.key}/${series!.series.seriesName}='
+                '${d.evalStatus}',
+              );
+              break;
+            }
+          }
           if (!any) return;
           final inGroup = rowVgs.contains(antigen.vaccineGroupName) != control;
           (inGroup ? (match ? inYes : inNo) : (match ? outYes : outNo)).add(
@@ -99,13 +128,26 @@ void main(List<String> args) {
             : inNo.isNotEmpty
             ? 'C-row-group-antigens-split'
             : 'D-all-row-group-antigens-match';
+        final rep = reported.isEmpty
+            ? 'absent'
+            : reportedYes == reported.length
+            ? 'all'
+            : reportedYes == 0
+            ? 'none'
+            : 'some';
         counts['$suite $cls'] = (counts['$suite $cls'] ?? 0) + 1;
         (cases['$suite $cls'] ??= {}).add(id);
-        if (!cls.startsWith('D')) {
+        if (loose && !cls.startsWith('A')) {
+          counts['$suite reported-$rep'] =
+              (counts['$suite reported-$rep'] ?? 0) + 1;
+          (cases['$suite reported-$rep'] ??= {}).add(id);
+        }
+        if (!cls.startsWith('D') || rep != 'all') {
           out.writeAsStringSync(
             '$suite\t$id\t${expected.doseId}\t${expected.evalStatus}\t'
             '${rowVgs.join(",")}\t$cls\t${inYes.join(",")}\t'
-            '${inNo.join(",")}\t${outYes.join(",")}\n',
+            '${inNo.join(",")}\t${outYes.join(",")}\t$rep\t'
+            '${reported.join(" | ")}\n',
             mode: FileMode.append,
             flush: true,
           );

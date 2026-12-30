@@ -1,4 +1,8 @@
 condition D-all-row-group-antigens-match	doses 501	cases 255
 condition fails-today	doses 11	cases 8
+condition reported-all	doses 325	cases 180
+condition reported-none	doses 176	cases 94
 healthy A-row-group-never-evaluated-dose	doses 27	cases 23
 healthy D-all-row-group-antigens-match	doses 2430	cases 1027
+healthy reported-all	doses 2389	cases 1000
+healthy reported-none	doses 41	cases 27
