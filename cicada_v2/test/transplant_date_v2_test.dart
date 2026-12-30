@@ -23,9 +23,13 @@ String _dose(String date) => [
 String _obx(int n, String value, [String date = '']) =>
     'OBX|$n|CE|$_contra|$n|$value||||||F|||$date';
 
-ForecastResult _forecast(String sent, List<String> obx) {
+ForecastResult _forecast(
+  String sent,
+  List<String> obx, {
+  String system = _cdsi,
+}) {
   final service = V2Service(
-    converter: V2ToFhir(localCodingSystems: const {'99CDSI': _cdsi}),
+    converter: V2ToFhir(localCodingSystems: {'99CDSI': system}),
   );
   final msh = [
     r'MSH|^~\&|EHR|CLINIC|CICADA|CICADA',
@@ -78,6 +82,19 @@ void main() {
       final r = _forecast(sent, [_obx(1, recipient), _obx(2, date)]);
       expect(
         observationEventDate(r.patient.observations.observation, '171'),
+        isNull,
+        reason: sent,
+      );
+      // The other address the engine reads CDSi codes under.
+      expect(
+        observationEventDate(
+          _forecast(
+            sent,
+            [_obx(1, recipient), _obx(2, date)],
+            system: 'https://www.cdc.gov/vaccines/programs/iis/cdsi.html',
+          ).patient.observations.observation,
+          '171',
+        ),
         isNull,
         reason: sent,
       );

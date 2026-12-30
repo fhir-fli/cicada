@@ -309,8 +309,8 @@ VaxDate? observationEventDate(
 ) {
   if (code == null || observations == null) return null;
   final transplant = int.tryParse(code) == int.parse(transplantDateObservation);
-  return observations
-      .where((o) => o.codeAsInt == int.tryParse(code))
+  final mine = observations.where((o) => o.codeAsInt == int.tryParse(code));
+  final latest = mine
       .map(
         (o) => transplant
             ? VaxDate.tryFhirEnd(o.period?.start)
@@ -318,15 +318,32 @@ VaxDate? observationEventDate(
       )
       .whereType<VaxDate>()
       .fold<VaxDate?>(null, (a, b) => a == null || b > a ? b : a);
+  // A transplant record that says only "no later than" a day after the
+  // latest dated one may be a later transplant, so the dated one is not the
+  // most recent known (OpenEvidence 2026-12-27: "If there was more than one
+  // transplant, time from the most recent"); [undatedTransplant] takes over.
+  if (transplant &&
+      latest != null &&
+      mine.any(
+        (o) =>
+            o.period?.start == null &&
+            (VaxDate.tryFhirEnd(o.period?.end) ?? latest) > latest,
+      )) {
+    return null;
+  }
+  return latest;
 }
 
 /// A hematopoietic stem cell transplant recorded (004) with no transplant
-/// date (no 171 with a start): [firstRecorded] is the earliest latest
-/// possible date of the transplant, null when no record gives one. Those
-/// dates are the dates a recipient record (004) was recorded on and the end
-/// of a transplant date (171) that has no start (OpenEvidence 2026-12-27:
-/// "show 'transplant date needed', with end date + 6 months as a provisional
-/// latest date").
+/// date ([observationEventDate] gives none): [firstRecorded] is the latest
+/// day the records allow the most recent transplant, null when no record
+/// gives one. With transplant date records (171) it is the latest day any of
+/// them allows, a start or an end (OpenEvidence 2026-12-27: "show
+/// 'transplant date needed', with end date + 6 months as a provisional
+/// latest date"; "If there was more than one transplant, time from the most
+/// recent"). With none it is the earliest date a recipient record (004) was
+/// recorded on (2026-12-29: "the date a 'transplant status' code was first
+/// recorded").
 ///
 /// 🛑 DELIBERATE DEVIATION FROM CDSi (CALCDTINT-9 with Table 6-17, which
 /// assumes 01/01/1900 for the missing date, so every dose counts).
@@ -341,13 +358,6 @@ VaxDate? observationEventDate(
 /// be 6 months after any transplant". CDC mode only: WHO mode
 /// numbers its observations its own way.
 typedef UndatedTransplant = ({VaxDate? firstRecorded});
-
-/// The two observations whose date says when a stem cell transplant was: the
-/// recipient (004) and the transplant date itself (171).
-const Set<String> transplantDatedObservations = {
-  stemCellTransplantObservation,
-  transplantDateObservation,
-};
 
 /// What one record says about when a stem cell transplant was: the day it
 /// was [on], or only a day it was [noLaterThan].
@@ -375,22 +385,41 @@ TransplantWhen transplantWhen(
   VaxDate dob, {
   required bool point,
 }) {
-  final start = VaxDate.tryFhirEnd(period?.start);
+  if (point) {
+    return _sinceBirth((
+      on: VaxDate.tryFhirEnd(period?.start),
+      noLaterThan: null,
+    ), dob);
+  }
+  // The first day the start can mean: a period is no later than its end,
+  // whatever its start, unless it is written the wrong way round.
+  final start = VaxDate.tryFhir(period?.start);
   final end = VaxDate.tryFhirEnd(period?.end);
-  if (point || (end != null && VaxDate.tryFhir(period?.start) == end)) {
-    return _sinceBirth((on: start, noLaterThan: null), dob);
+  if (end != null && start == end) {
+    return _sinceBirth((on: end, noLaterThan: null), dob);
   }
   return _sinceBirth((
     on: null,
-    noLaterThan: end == null || start == null || end > start ? end : start,
+    noLaterThan: end == null || start == null || end > start
+        ? end
+        : VaxDate.tryFhirEnd(period?.start),
   ), dob);
 }
 
 /// [TransplantWhen] from a Condition, in every form R4B Condition.onset[x]
 /// and abatement[x] take (dateTime, Age, Period, Range, string;
 /// hl7.fhir.r4b.core#4.3.0 StructureDefinition-Condition.json). An abatement
-/// counts unless the Condition is active, as in [periodOfCondition].
-TransplantWhen transplantWhenOfCondition(Condition condition, VaxDate dob) {
+/// counts unless the Condition is active, as in [periodOfCondition], and
+/// only for a transplant date (171), where it closes the span the transplant
+/// lies in. With [abatement] false it is not read: a recipient record (004)
+/// is dated by when the transplant was recorded, and its abatement is the
+/// day the record was closed (OpenEvidence 2026-12-27: "If the 'end' is a
+/// problem-list closure years later, the delay could be years").
+TransplantWhen transplantWhenOfCondition(
+  Condition condition,
+  VaxDate dob, {
+  required bool abatement,
+}) {
   VaxDate? text(FhirString? s) =>
       VaxDate.tryFhirEnd(FhirDateTime.tryParse(s?.valueString));
   VaxDate? age(Quantity? q) => q == null ? null : lastDayOfAge(dob, q);
@@ -407,7 +436,7 @@ TransplantWhen transplantWhenOfCondition(Condition condition, VaxDate dob) {
             'http://terminology.hl7.org/CodeSystem/condition-clinical' &&
         c.code?.toString().toLowerCase() == 'active',
   );
-  final abated = active
+  final abated = active || !abatement
       ? null
       : VaxDate.tryFhirEnd(condition.abatementDateTime) ??
             text(condition.abatementString) ??
@@ -465,16 +494,28 @@ UndatedTransplant? undatedTransplant(
       observationEventDate(observations, transplantDateObservation) != null) {
     return null;
   }
-  final first = recipient
-      .map((o) => VaxDate.tryFhirEnd(o.period?.start))
-      .followedBy(
-        observations
-            .where((o) => o.observationCode == transplantDateObservation)
-            .map((o) => VaxDate.tryFhirEnd(o.period?.end)),
-      )
+  VaxDate? pick(Iterable<VaxDate?> dates, {required bool latest}) => dates
       .whereType<VaxDate>()
       .where((d) => d >= dob)
-      .fold<VaxDate?>(null, (a, b) => a == null || b < a ? b : a);
+      .fold<VaxDate?>(
+        null,
+        (a, b) => a == null || (latest ? b > a : b < a) ? b : a,
+      );
+  final first =
+      pick(
+        observations
+            .where((o) => o.observationCode == transplantDateObservation)
+            .map(
+              (o) =>
+                  VaxDate.tryFhirEnd(o.period?.start) ??
+                  VaxDate.tryFhirEnd(o.period?.end),
+            ),
+        latest: true,
+      ) ??
+      pick(
+        recipient.map((o) => VaxDate.tryFhirEnd(o.period?.start)),
+        latest: false,
+      );
   return (firstRecorded: first);
 }
 
@@ -515,24 +556,30 @@ const String afterUncountedTransplantDose = '4 weeks';
 /// (2026-12-29: "Yes, in every undated case, until a date is entered or three
 /// doses are proven valid"; "Show it once per patient"). [uncounted] is the
 /// number of doses not counted for want of the date; [shownFrom] is
-/// [shownAfterTransplantFrom]; [onHold] when no date is forecast; [infant]
-/// when the patient is younger than the minimum interval, where the ruling
-/// replaces the "dose 1 is due now" sentence.
+/// [shownAfterTransplantFrom]; [onHold] while that day has not come;
+/// [infant] when the patient is younger than the minimum interval, where the
+/// ruling replaces the "dose 1 is due now" sentence. That sentence is given
+/// only when it is true ([doseOneDue]): no dose has counted, the vaccine is
+/// not contraindicated, and nothing puts dose 1 later than today.
 ClinicalNote undatedTransplantNote({
   required UndatedTransplant transplant,
   required int uncounted,
   required VaxDate? shownFrom,
   required String? minimumInterval,
   required bool onHold,
+  required bool doseOneDue,
   required bool infant,
   required List<String> references,
 }) {
   final span = minimumInterval ?? 'the minimum interval';
   final first = transplant.firstRecorded;
-  const missing =
-      'Transplant date missing: Hib forecast is provisional. This patient is '
-      'recorded as a stem cell transplant recipient, but no transplant date '
-      'is on file.';
+  final missing = first == null
+      ? 'Transplant date missing: Hib forecast is provisional. This patient '
+            'is recorded as a stem cell transplant recipient, but no '
+            'transplant date is on file.'
+      : 'Transplant date missing: Hib forecast is provisional. This patient '
+            'is recorded as a stem cell transplant recipient, but the '
+            'records give no single transplant date.';
   final notCounted = switch (uncounted) {
     0 => null,
     1 =>
@@ -558,7 +605,9 @@ ClinicalNote undatedTransplantNote({
   final due = infant
       ? 'No post-transplant Hib dose can be due before 6 months of age. '
             'Confirm timing with the transplant team.'
-      : 'If it was at least $span ago, dose 1 is due now.';
+      : doseOneDue
+      ? 'If it was at least $span ago, dose 1 is due now.'
+      : null;
   const wrongCode =
       'If the patient has not had a stem cell transplant, correct the '
       'problem list and the routine schedule will apply.';
@@ -570,7 +619,7 @@ ClinicalNote undatedTransplantNote({
       recommended,
       recorded,
       action,
-      due,
+      ?due,
       wrongCode,
     ].join(' '),
     references: references,

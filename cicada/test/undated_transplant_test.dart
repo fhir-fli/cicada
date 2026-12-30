@@ -998,6 +998,183 @@ void main() {
     });
   });
 
+  group('fifth review of 2026-12-29', () {
+    Map<String, dynamic> withFields(
+      String id,
+      String code,
+      Map<String, dynamic> fields,
+    ) => {
+      'name': 'condition',
+      'resource': <String, dynamic>{
+        ..._condition(id, code)['resource'] as Map<String, dynamic>,
+        ...fields,
+      },
+    };
+    const resolved = {
+      'clinicalStatus': {
+        'coding': [
+          {
+            'system':
+                'http://terminology.hl7.org/CodeSystem/condition-clinical',
+            'code': 'resolved',
+          },
+        ],
+      },
+    };
+    Map<String, dynamic> resource(
+      String id,
+      String type,
+      String system,
+      String code,
+      Map<String, dynamic> when,
+    ) => {
+      'name': type.toLowerCase(),
+      'resource': {
+        'resourceType': type,
+        'id': id,
+        'status': type == 'Procedure' ? 'completed' : 'final',
+        'code': {
+          'coding': [
+            {'system': system, 'code': code},
+          ],
+        },
+        'subject': {'reference': 'Patient/1'},
+        ...when,
+      },
+    };
+    const sct = 'http://snomed.info/sct';
+    const later = {
+      'performedPeriod': {'start': '2024-03-01', 'end': '2024-03-05'},
+    };
+    List<Map<String, dynamic>> doses(List<String> dates) => [
+      for (final (i, d) in dates.indexed) _dose('h$i', d),
+    ];
+
+    test('a later transplant recorded over a period outranks an earlier '
+        'dated one: "If there was more than one transplant, time from the '
+        'most recent" (OpenEvidence 2026-12-27)', () {
+      final earlier = <String, List<Map<String, dynamic>>>{
+        'procedure': [
+          resource('a', 'Procedure', sct, '234336002', {
+            'performedDateTime': '2015-03-01',
+          }),
+        ],
+        'date observation': [
+          _condition('t', '004'),
+          resource('a', 'Observation', _cdsi, '171', {
+            'effectiveDateTime': '2015-03-01',
+          }),
+        ],
+        'recipient record': [_condition('t', '004', recorded: '2015-03-01')],
+      };
+      for (final MapEntry(key: shape, value: records) in earlier.entries) {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          ...doses(['2016-01-05', '2016-02-05', '2016-03-05']),
+          ...records,
+          resource('b', 'Procedure', sct, '234336002', later),
+        ]);
+        expect(_valid(r), 0, reason: shape);
+        expect(_hib(r).earliestDate, VaxDate(2024, 9, 5), reason: shape);
+        expect(_note(r), hasLength(1), reason: shape);
+      }
+    });
+
+    test('a transplant date observation whose value is not a readable date '
+        'dates nothing', () {
+      for (final value in [
+        {'valueString': 'January 2024'},
+        {
+          'dataAbsentReason': {
+            'coding': [
+              {
+                'system':
+                    'http://terminology.hl7.org/CodeSystem/data-absent-reason',
+                'code': 'unknown',
+              },
+            ],
+          },
+        },
+        {'valueInteger': 2024},
+        {'valueBoolean': true},
+      ]) {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          ...doses(['2021-01-05', '2021-02-05', '2021-03-05']),
+          _condition('t', '004'),
+          resource('d', 'Observation', _cdsi, '171', {
+            ...value,
+            'effectiveDateTime': '2020-01-01',
+          }),
+        ]);
+        expect(_valid(r), 0, reason: '$value');
+        expect(_note(r), hasLength(1), reason: '$value');
+      }
+    });
+
+    test('a recipient record is dated by its onset or recorded date, never '
+        'by the day the record was closed', () {
+      for (final fields in [
+        {'onsetDateTime': '2020-01-01'},
+        {'recordedDate': '2020-01-01'},
+      ]) {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          ...doses(['2021-01-05', '2021-02-05', '2021-03-05']),
+          withFields('t', '004', {
+            ...resolved,
+            ...fields,
+            'abatementDateTime': '2026-11-01',
+          }),
+        ]);
+        expect(_valid(r), 3, reason: '$fields');
+      }
+    });
+
+    test('a period is no later than its end, whatever its start', () {
+      final r = _forecast('1980-01-01', '2026-12-29', [
+        ...doses(['2024-12-30', '2025-01-27', '2025-02-24']),
+        _condition('t', '004'),
+        resource('d', 'Observation', _cdsi, '171', {
+          'effectivePeriod': {'start': '2024', 'end': '2024-06-30'},
+        }),
+      ]);
+      expect(_valid(r), 3);
+      final oneDay = _forecast('1980-01-01', '2026-12-29', [
+        _condition('t', '004'),
+        resource('d', 'Observation', _cdsi, '171', {
+          'effectivePeriod': {'start': '2024-01', 'end': '2024-01-01'},
+        }),
+      ]);
+      expect(
+        observationEventDate(oneDay.patient.observations.observation, '171'),
+        VaxDate(2024, 1, 1),
+      );
+    });
+
+    test('the note says dose 1 is due now only while the forecast is held', () {
+      // Recorded 2024-01-10: the doses from 2024-07-10 count.
+      final counted = _forecast('1980-01-01', '2026-12-29', [
+        ...doses(['2024-07-10']),
+        _condition('t', '004', recorded: '2024-01-10'),
+      ]);
+      expect(_valid(counted), 1);
+      expect(_note(counted).single.text, isNot(contains('dose 1 is due now')));
+      final held = _forecast('1980-01-01', '2026-12-29', [
+        _condition('t', '004', recorded: '2026-11-01'),
+      ]);
+      expect(_note(held).single.text, contains('dose 1 is due now'));
+    });
+
+    test('with Hib contraindicated the note still says the latest date has '
+        'not passed', () {
+      final r = _forecast('1980-01-01', '2026-12-29', [
+        _condition('t', '004', recorded: '2026-11-01'),
+        _condition('c', '098'),
+      ]);
+      final text = _note(r).single.text;
+      expect(text, contains('dose 1 falls due no later than 2027/05/01'));
+      expect(text, isNot(contains('the forecast counts from that date')));
+    });
+  });
+
   test('the reply marks the held forecast conditional, with the reason', () {
     final reply = forecastFromParameters(
       Parameters.fromJson(<String, dynamic>{

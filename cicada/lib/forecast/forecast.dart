@@ -1059,6 +1059,7 @@ ClinicalNote? _undatedTransplantNote(
       : intervalFromTransplantDate(series.series);
   if (interval == null) return null;
   final shownFrom = shownAfterTransplantFrom(undated, interval.minInt);
+  final onHold = shownFrom == null || shownFrom > patient.assessmentDate;
   // The same deviation from Table 6-17: the doses listed as not counted are
   // those given before [shownFrom].
   return undatedTransplantNote(
@@ -1071,9 +1072,16 @@ ClinicalNote? _undatedTransplantNote(
         .length,
     shownFrom: shownFrom,
     minimumInterval: interval.minInt,
-    onHold:
-        series == null ||
-        series.forecastReason == ForecastReason.transplantDateNeeded,
+    onHold: onHold,
+    doseOneDue:
+        series?.seriesStatus != SeriesStatus.contraindicated &&
+        !(series?.evaluatedDoses ?? const <VaxDose>[]).any(
+          (d) => d.evalStatus == EvalStatus.valid,
+        ) &&
+        (onHold ||
+            series == null ||
+            (series.candidateEarliestDate != null &&
+                series.candidateEarliestDate! <= patient.assessmentDate)),
     infant:
         patient.assessmentDate <
         patient.birthdate.changeNullableOrElse(

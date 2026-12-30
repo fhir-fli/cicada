@@ -144,14 +144,19 @@ class PatientForAssessment extends _$PatientForAssessment {
               // type DT there; a string that is a date is read too. Read for
               // the transplant date (171) only, the one observation that is
               // itself a date.
+              // A value that is not a readable date, or a reason the value
+              // is absent, states that the date is not known: the record
+              // then dates nothing, whenever it was made.
               final stated =
                   _periodOf(observation.valueX) ??
                   _periodOf(
                     FhirDateTime.tryParse(observation.valueString?.valueString),
                   );
-              if (code != null && stated != null) {
+              if (code != null &&
+                  (observation.valueX != null ||
+                      observation.dataAbsentReason != null)) {
                 _statedDates[code] = (
-                  period: stated,
+                  period: stated ?? const Period(),
                   point: observation.valueX is! Period,
                 );
               }
@@ -804,7 +809,9 @@ class PatientForAssessment extends _$PatientForAssessment {
         // this no chart record dates a transplant, and two transplants read
         // as one first recorded on the earlier date ([undatedTransplant];
         // OpenEvidence 2026-12-29: its rule "holds only if ... there has
-        // been no later transplant"). CALCDTINT-9 takes the most recent.
+        // been no later transplant"). CALCDTINT-9 takes the most recent;
+        // a later one known only as a latest day outranks an earlier dated
+        // one ([observationEventDate]).
         // A procedure over more than one day says only that the transplant
         // was no later than its end ([TransplantWhen]).
         final performed = transplantWhen(pair.period, bd, point: pair.point);
@@ -1251,9 +1258,6 @@ CodeableConcept? _observationConcept(Observation observation) {
 /// Period.end (hl7.fhir.r4.core#4.0.1 StructureDefinition-Period.json, read
 /// 2026-12-28, verbatim): "If the end of the period is missing, it means no
 /// end was known or planned", so only a Period without an end is ongoing.
-/// The date an Observation states as its value, kept with its code object.
-final _statedDates = Expando<({Period period, bool point})>();
-
 bool _isPoint(dynamic value) => value is FhirDateTime || value is FhirInstant;
 
 Period? _periodOf(dynamic value) => switch (value) {
@@ -1262,6 +1266,9 @@ Period? _periodOf(dynamic value) => switch (value) {
   final Period p => p,
   _ => null,
 };
+
+/// The date an Observation states as its value, kept with its code object.
+final _statedDates = Expando<({Period period, bool point})>();
 
 /// The maternal RSV vaccine window, appended to the confirm-gestational-age
 /// note (OpenEvidence 2026-12-25, v2-reply-2026-12-25.md, 7).

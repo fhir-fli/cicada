@@ -401,9 +401,9 @@ void main() {
     );
   });
 
-  test('with the recipient record dated earlier than that end, doses 6 '
-      'months after the record count: "At least 6 months after the code was '
-      'first recorded | Yes" (OpenEvidence 2026-12-29)', () {
+  test("a transplant date record's latest date outranks an earlier recipient "
+      'record: it may be a later transplant ("If there was more than one '
+      'transplant, time from the most recent")', () {
     final r = _forecast('2020-01-01', '2026-03-01', [
       _dose('h1', '48', '2025-07-15'),
       _dose('h2', '48', '2025-09-15'),
@@ -412,8 +412,8 @@ void main() {
       _condition('d', '171', abatement: '2026-02-01'),
     ]);
     expect(
-      _group(r, 'Hib').singleWhere((f) => f.isRiskForecast).status,
-      SeriesStatus.complete,
+      _group(r, 'Hib').singleWhere((f) => f.isRiskForecast).forecastReason,
+      ForecastReason.transplantDateNeeded,
     );
   });
 }

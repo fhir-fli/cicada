@@ -50,6 +50,7 @@
 /// step 3b), so a FHIR caller sending CDC's codes gets the same.
 library;
 
+import 'package:cicada/cicada.dart' show cdsiObservationSystems;
 import 'package:cicada_v2/src/interpreter/v2_message.dart';
 
 /// The NIP003 questions this file rewrites.
@@ -325,7 +326,7 @@ bool _isTransplantDate(Object? concept) =>
       (c) =>
           c is Map &&
           c['code'] == '171' &&
-          '${c['system']}'.endsWith('/cdsi-observation-codes'),
+          cdsiObservationSystems.contains(c['system']),
     );
 
 /// A version 2 date or timestamp (YYYYMMDD...) as a FHIR date. A year alone

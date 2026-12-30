@@ -4,7 +4,7 @@ import 'package:fhir_r4/fhir_r4.dart';
 /// The system URIs a CDSi observation code may arrive under: the IG's own
 /// CodeSystem canonical, and the CDC page URL the condition test cases used
 /// before the IG existed. Both name the same codes.
-const _cdsiSystemUris = <String>{
+const cdsiObservationSystems = <String>{
   'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes',
   'https://www.cdc.gov/vaccines/programs/iis/cdsi.html',
 };
@@ -81,7 +81,9 @@ typedef ObservationVerdict = ({
 /// CDC lists no code for).
 bool isDirectCdsiCode(CodeableConcept? concept) =>
     (concept?.coding ?? const <Coding>[]).any(
-      (c) => _cdsiSystemUris.contains(c.system?.toString()) && c.code != null,
+      (c) =>
+          cdsiObservationSystems.contains(c.system?.toString()) &&
+          c.code != null,
     );
 
 /// The observations one Condition asserts, each with its verdict and
@@ -156,10 +158,10 @@ List<ObservationVerdict> conditionObservationVerdicts(
 }
 
 /// [period] as the end rules read it (OpenEvidence 2026-12-27,
-/// oe_answers/condition-end-date-2026-12-27.md). A lasting history, a
-/// transplant or a transplant date keeps the abatement as written: the end is
-/// the record's own date, the latest possible transplant date for 171 ("end
-/// date + 6 months"), not the day before. Antiretroviral therapy (120) stated
+/// oe_answers/condition-end-date-2026-12-27.md). A lasting history or a
+/// transplant keeps the abatement as written: the end is the record's own
+/// date, not the day before. A transplant date (171) is read whole by
+/// [transplantWhenOfCondition]. Antiretroviral therapy (120) stated
 /// over with no end date ended by its start: "a recorded end date means the
 /// 'on ART for at least 6 months' condition is not currently met".
 Period _byEndRule(
@@ -174,7 +176,11 @@ Period _byEndRule(
   // with no onset is dated by the day it was recorded: "The transplant
   // happened between birth and the date a 'transplant status' code was first
   // recorded" ([undatedTransplant]).
-  final when = transplantWhenOfCondition(condition, birthdate);
+  final when = transplantWhenOfCondition(
+    condition,
+    birthdate,
+    abatement: code == transplantDateObservation,
+  );
   if (code == transplantDateObservation) return transplantDatePeriod(when);
   var period = given;
   if (code == stemCellTransplantObservation) {
@@ -568,7 +574,7 @@ List<VaxObservation> _matchCodingsToObservations(
   // Pass 1: a direct CDSi observation code bypasses the map.
   final direct = <String>{
     for (final coding in codings)
-      if (_cdsiSystemUris.contains(coding.system?.toString()) &&
+      if (cdsiObservationSystems.contains(coding.system?.toString()) &&
           coding.code != null)
         coding.code.toString(),
   };
