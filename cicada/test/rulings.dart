@@ -62,9 +62,12 @@ const rulings = <String, Ruling>{
         'series" (asplenia, from 12 months: the patient in the name) and the '
         'earliest recommended interval of routine dose 3; the row does not '
         'say which it used. No Hib series gives 2013-09-02 as the earliest '
-        'date for the patient in the dates. Worked out 2026-12-28. Whether '
-        'doses should count when no transplant date is recorded is asked of '
-        'OpenEvidence (oe_policy_questions.md)',
+        'date for the patient in the dates. Worked out 2026-12-28. '
+        'OpenEvidence 2026-12-29 '
+        '(oe_answers/undated-transplant-hib-2026-12-29.md): with no '
+        'transplant date, count no dose unless it is shown to fall at least '
+        '6 months after the transplant; the engine still follows Table 6-17 '
+        'here until that ruling is built',
     mismatches: [
       '[Hib] earliest: expected=2013/09/02 actual=2013/08/05',
       '[Hib] recommended: expected=2013/09/02 actual=2013/08/05',
