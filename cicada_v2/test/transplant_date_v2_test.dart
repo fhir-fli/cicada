@@ -123,4 +123,16 @@ void main() {
     );
     expect(_valid(r), 1);
   });
+
+  test('a transplant date question answered yes with a local alternate code '
+      'is dated by OBX-14', () {
+    final r = _forecast('20261201', [
+      _obx(1, recipient),
+      'OBX|2|CE|$date|2|Y^Yes^HL70136^1^Yes^L||||||F|||20240110',
+    ]);
+    expect(
+      observationEventDate(r.patient.observations.observation, '171'),
+      VaxDate(2024, 1, 10),
+    );
+  });
 }

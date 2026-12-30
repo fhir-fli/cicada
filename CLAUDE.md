@@ -706,15 +706,20 @@ test cases send CDSi observation codes directly and never reach this path**;
   an onset leaves the recordedDate only when that is not before the start. A date before birth
   says nothing. A Procedure's performedAge, performedRange and a performedString that is a date
   are read, for the transplant only. An age "older than" (comparator > or >=), as an onset, an
-  abatement or a Procedure's age, has no upper age and "younger than" no lower one. A resolved 171
-  Condition whose onset starts after its abatement and gives no end has no latest day. A Procedure
+  abatement or a Procedure's age, has no upper age and "younger than" no lower one. A 171
+  Condition's abatement is read whatever its status (active with an abatement is an R4B con-4
+  error; the later day is kept), and one that gives no latest day (older than, a range with no
+  upper age, a period with no end, text that is not a date) leaves the record with none, as does
+  an onset that starts after the abatement and gives no end. A Procedure
   sent with code 171 itself is read like any transplant Procedure. An age in days is one day, so it is a date. A start wholly before birth
   says nothing; a year or month that birth falls in is no earlier than birth. A 171 code sent as
   the value of an Observation is dated by that Observation.
   A 171 Observation's value[x] (dateTime, Period, or a string that is a date) is read before its
-  effective[x]; only a yes (true, or a value whose every coding is "Y" of HL7 table 0136, as version 2 senders
-  answer and date in OBX-14, or the 171 code itself) leaves effective[x]; a no, an unknown or any
-  other coding beside it, any other value, or a dataAbsentReason means the record dates nothing.
+  effective[x]; only a yes (true, or a coding "Y" of HL7 table 0136, as version 2 senders answer and date in
+  OBX-14, or the 171 code itself) leaves effective[x], and only with no coding beside it that says
+  no or unknown (another code of the yes/no tables, any NullFlavor or data-absent-reason code,
+  SNOMED CT 373067005 or 261665006; a local alternate code changes nothing); any other value, or a
+  dataAbsentReason even beside a date, means the record dates nothing.
   The value's free text is not read. Version 2:
   a 171 answer with no usable OBX-14 has no date (never the message date), under either address
   CDSi codes arrive by. Not solvable here: cicada stores nothing, so a version 2 sender that

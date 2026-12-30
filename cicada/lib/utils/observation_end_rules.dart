@@ -456,9 +456,8 @@ Period? periodOfAges(VaxDate dob, {Quantity? low, Quantity? high}) {
 /// [TransplantWhen] from a Condition, in every form R4B Condition.onset[x]
 /// and abatement[x] take (dateTime, Age, Period, Range, string;
 /// hl7.fhir.r4b.core#4.3.0 StructureDefinition-Condition.json). An abatement
-/// counts unless the Condition is active, as in [periodOfCondition], and
-/// only for a transplant date (171), where it closes the span the transplant
-/// lies in. With [abatement] false it is not read: a recipient record (004)
+/// counts whatever the Condition's status, and only for a transplant date
+/// (171), where it closes the span the transplant lies in. With [abatement] false it is not read: a recipient record (004)
 /// is dated by when the transplant was recorded, and its abatement is the
 /// day the record was closed (OpenEvidence 2026-12-27: "If the 'end' is a
 /// problem-list closure years later, the delay could be years").
@@ -483,30 +482,26 @@ TransplantWhen transplantWhenOfCondition(
     dob,
     point: false,
   );
-  final active = (condition.clinicalStatus?.coding ?? const <Coding>[]).any(
-    (c) =>
-        c.system?.toString() ==
-            'http://terminology.hl7.org/CodeSystem/condition-clinical' &&
-        c.code?.toString().toLowerCase() == 'active',
-  );
-  // An abatement age "older than" has no latest day ([periodOfAges]).
-  final abatedAge = periodOfAges(
+  // An abatement is read whatever the status says: R4B con-4 makes an
+  // abatement on an active Condition an error, and of two readings of a
+  // contradictory record the later day is kept. One that gives no latest
+  // day (an age "older than", a range with no upper age, a period with no
+  // end, text that is not a date) leaves the record with none.
+  final ended = abatement ? condition.abatementX : null;
+  final abatedAges = periodOfAges(
     dob,
+    low: condition.abatementAge ?? condition.abatementRange?.low,
     high: condition.abatementAge ?? condition.abatementRange?.high,
   );
-  final abated = active || !abatement
+  final abated = ended == null
       ? null
       : VaxDate.tryFhirEnd(condition.abatementDateTime) ??
             text(condition.abatementString) ??
             VaxDate.tryFhirEnd(condition.abatementPeriod?.end) ??
-            VaxDate.tryFhirEnd(abatedAge?.end);
+            VaxDate.tryFhirEnd(abatedAges?.end);
   final opened = onset == null ? onsetSpan.noEarlierThan : null;
-  if (!active && abatement && abated == null && abatedAge?.start != null) {
-    return _sinceBirth((
-      on: null,
-      noLaterThan: null,
-      noEarlierThan: VaxDate.tryFhir(abatedAge?.start),
-    ), dob);
+  if (ended != null && abated == null) {
+    return (on: null, noLaterThan: null, noEarlierThan: dob);
   }
   if (abated != null) {
     // An onset that starts after the abatement and gives no end contradicts
@@ -666,8 +661,8 @@ ClinicalNote undatedTransplantNote({
   final first = transplant.noLaterThan;
   final missing = transplant.openEnded
       ? 'Transplant date missing: Hib forecast is provisional. A transplant '
-            'record gives a start and no end, so the most recent transplant '
-            'has no date.'
+            'record gives no latest day for the transplant, so the most '
+            'recent transplant has no date.'
       : first == null
       ? 'Transplant date missing: Hib forecast is provisional. This patient '
             'is recorded as a stem cell transplant recipient, but no '
@@ -688,7 +683,7 @@ ClinicalNote undatedTransplantNote({
       'Three doses are recommended starting 6 to 12 months after transplant, '
       'regardless of earlier vaccination.';
   final recorded = transplant.openEnded
-      ? 'Give that record a date or an end date, or correct it.'
+      ? 'Give each transplant record its date, or correct it.'
       : first == null
       ? 'No transplant record has a date.'
       : contraindicated

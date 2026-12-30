@@ -145,7 +145,8 @@ class PatientForAssessment extends _$PatientForAssessment {
               // the transplant date (171) only, the one observation that is
               // itself a date.
               // A value that is not a readable date, or a reason the value
-              // is absent, states that the date is not known: the record
+              // is absent (even beside a date), states that the date is not
+              // known: the record
               // then dates nothing, whenever it was made. Only a yes (true,
               // or "Y": version 2 senders answer an observation Y, HL7 table
               // 0136, and date it in OBX-14) leaves effective[x] standing; a
@@ -159,27 +160,34 @@ class PatientForAssessment extends _$PatientForAssessment {
               final codings = value is CodeableConcept
                   ? (value.coding ?? const <Coding>[])
                   : const <Coding>[];
-              // Every coding of the value must be a yes, or the transplant
-              // date code itself (the code sent as the answer to a question,
-              // which is not a statement about the date): a no or an unknown
-              // beside either, in any system, dates nothing.
+              // A yes, or the transplant date code itself (the code sent as
+              // the answer to a question, which is not a statement about the
+              // date), with no coding beside it that says no or unknown.
+              // Codings of one concept are alternatives for the same
+              // meaning (R4B CodeableConcept.coding), so a local alternate
+              // beside a Y (version 2 CE: Y^Yes^HL70136^1^Yes^L) changes
+              // nothing; only a coding known to contradict it does.
+              bool affirms(Coding c) =>
+                  (c.code?.toString() == 'Y' &&
+                      _yesNoSystems.contains(c.system?.toString())) ||
+                  (c.code?.toString() == transplantDateObservation &&
+                      cdsiObservationSystems.contains(c.system?.toString()));
+              bool denies(Coding c) =>
+                  (_yesNoSystems.contains(c.system?.toString()) &&
+                      c.code?.toString() != 'Y') ||
+                  _unknownSystems.contains(c.system?.toString()) ||
+                  (c.system?.toString() == 'http://snomed.info/sct' &&
+                      _snomedNoOrUnknown.contains(c.code?.toString()));
               final yes =
                   (value is FhirBoolean && (value.valueBoolean ?? false)) ||
-                  (codings.isNotEmpty &&
-                      codings.every(
-                        (c) =>
-                            (c.code?.toString() == 'Y' &&
-                                _yesNoSystems.contains(c.system?.toString())) ||
-                            (c.code?.toString() == transplantDateObservation &&
-                                cdsiObservationSystems.contains(
-                                  c.system?.toString(),
-                                )),
-                      ));
+                  (codings.any(affirms) && !codings.any(denies));
               if (code != null &&
                   ((!yes && observation.valueX != null) ||
                       observation.dataAbsentReason != null)) {
                 _statedDates[code] = (
-                  period: stated ?? const Period(),
+                  period: observation.dataAbsentReason != null
+                      ? const Period()
+                      : stated ?? const Period(),
                   point: observation.valueX is! Period,
                 );
               }
@@ -1327,7 +1335,18 @@ Period? _periodOf(dynamic value) => switch (value) {
 const _yesNoSystems = <String>{
   'http://terminology.hl7.org/CodeSystem/v2-0136',
   'http://terminology.hl7.org/CodeSystem/v2-0532',
+  'urn:oid:2.16.840.1.113883.12.136',
+  'urn:oid:2.16.840.1.113883.12.532',
 };
+
+/// Systems whose every code says a value is not known.
+const _unknownSystems = <String>{
+  'http://terminology.hl7.org/CodeSystem/v3-NullFlavor',
+  'http://terminology.hl7.org/CodeSystem/data-absent-reason',
+};
+
+/// SNOMED CT 373067005 No and 261665006 Unknown.
+const _snomedNoOrUnknown = <String>{'373067005', '261665006'};
 
 /// The age, age range or text a Procedure gives for when it was performed,
 /// kept with its code object until the birth date is known.

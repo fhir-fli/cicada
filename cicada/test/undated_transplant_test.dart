@@ -1567,7 +1567,7 @@ void main() {
         }),
       ]);
       final text = _note(r).single.text;
-      expect(text, contains('gives a start and no end'));
+      expect(text, contains('gives no latest day'));
       expect(text, isNot(contains('no transplant date is on file')));
       expect(text, isNot(contains('No transplant record has a date')));
     });
@@ -1804,7 +1804,141 @@ void main() {
         ]);
         final note = _note(r).single;
         expect(note.references, contains('Observation/o'));
-        expect(note.text, contains('a date or an end date'));
+        expect(note.text, contains('Give each transplant record its date'));
+      });
+    });
+
+    group('ninth review of 2026-12-30', () {
+      Map<String, dynamic> status(String code) => {
+        'clinicalStatus': {
+          'coding': [
+            {
+              'system':
+                  'http://terminology.hl7.org/CodeSystem/condition-clinical',
+              'code': code,
+            },
+          ],
+        },
+      };
+      VaxDate? dateOf(ForecastResult r) =>
+          observationEventDate(r.patient.observations.observation, '171');
+
+      test('an abatement that gives no latest day leaves none, beside a '
+          'dated recipient record too', () {
+        for (final abatement in <Map<String, dynamic>>[
+          {
+            'abatementRange': {
+              'low': {'value': 45, 'unit': 'years'},
+            },
+          },
+          {
+            'abatementPeriod': {'start': '2025-01-01'},
+          },
+          {'abatementString': 'unknown'},
+          {
+            'abatementAge': {'value': 45, 'unit': 'h'},
+          },
+        ]) {
+          for (final onset in <Map<String, dynamic>>[
+            {},
+            {'onsetDateTime': '2020-01-10'},
+          ]) {
+            final r = _forecast('1980-01-01', '2026-12-29', [
+              ...doses(['2020-08-01', '2023-07-10', '2024-07-10']),
+              _condition('t', '004', recorded: '2020-01-01'),
+              withFields('d', '171', {
+                ...status('resolved'),
+                ...onset,
+                ...abatement,
+              }),
+            ]);
+            expect(_valid(r), 0, reason: '$abatement $onset');
+            expect(
+              _hib(r).forecastReason,
+              ForecastReason.transplantDateNeeded,
+              reason: '$abatement $onset',
+            );
+          }
+        }
+      });
+
+      test('an abatement is read whatever the status says (R4B con-4 makes '
+          'active with an abatement an error; the later day is kept)', () {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          ...doses(['2024-07-10', '2024-08-08', '2024-09-05']),
+          _condition('t', '004'),
+          withFields('d', '171', {
+            ...status('active'),
+            'onsetDateTime': '2024-01-10',
+            'abatementDateTime': '2025-01-01',
+          }),
+        ]);
+        expect(dateOf(r), isNull);
+        expect(_valid(r), 0);
+        expect(
+          undatedTransplant(
+            r.patient.observations.observation,
+            VaxDate(1980, 1, 1),
+          )?.noLaterThan,
+          VaxDate(2025, 1, 1),
+        );
+      });
+
+      test('a date value with a reason the value is absent dates nothing', () {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          _condition('t', '004'),
+          resource('o', 'Observation', _cdsi, '171', {
+            'valueDateTime': '2024-01-10',
+            'dataAbsentReason': {
+              'coding': [
+                {
+                  'system': 'http://terminology.hl7.org/CodeSystem/data-absent-reason',
+                  'code': 'unknown',
+                },
+              ],
+            },
+          }),
+        ]);
+        expect(dateOf(r), isNull);
+      });
+
+      test('a yes with a second coding that is not a no stays a yes', () {
+        for (final second in <Map<String, dynamic>>[
+          {'system': 'urn:oid:1.2.3.4', 'code': '1', 'display': 'Yes'},
+          {'system': 'http://snomed.info/sct', 'code': '373066001'},
+        ]) {
+          final r = _forecast('1980-01-01', '2026-12-29', [
+            _condition('t', '004'),
+            resource('o', 'Observation', _cdsi, '171', {
+              'valueCodeableConcept': {
+                'coding': [
+                  {
+                    'system': 'http://terminology.hl7.org/CodeSystem/v2-0136',
+                    'code': 'Y',
+                  },
+                  second,
+                ],
+              },
+              'effectiveDateTime': '2024-01-10',
+            }),
+          ]);
+          expect(dateOf(r), VaxDate(2024, 1, 10), reason: '$second');
+        }
+      });
+
+      test('the note for a record with no latest day says only what is '
+          'true of every such record', () {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          _condition('t', '004'),
+          withFields('d', '171', {
+            ...status('resolved'),
+            'abatementAge': {'value': 45, 'unit': 'years', 'comparator': '>'},
+          }),
+        ]);
+        final text = _note(r).single.text;
+        expect(text, contains('gives no latest day'));
+        expect(text, isNot(contains('gives a start and no end')));
+        expect(text, isNot(contains('that record')));
       });
     });
   });
