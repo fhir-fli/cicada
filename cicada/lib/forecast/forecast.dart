@@ -6,6 +6,13 @@ typedef ForecastResult = ({
   VaxPatient patient,
   Map<String, VaxAntigen> agMap,
   Map<String, List<VaccineGroupForecast>> vaccineGroupForecasts,
+
+  /// The best patient series of each antigen, by target disease (Logic
+  /// Specification v4.6 section 8.8, Table 8-14), decided once. Everything
+  /// that speaks for the patient after selection (the forecast, a dose's
+  /// reported evaluation, a display) reads this and never picks a series of
+  /// its own.
+  Map<String, List<VaxSeries>> bestPatientSeries,
 });
 
 class VaccineGroupForecast {
@@ -496,6 +503,7 @@ _forecastDetail(Iterable<VaxSeries> series) {
 Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
   Map<String, VaxAntigen> agMap,
   VaxPatient patient,
+  Map<String, List<VaxSeries>> bestPatientSeries,
 ) {
   // Group antigens by vaccineGroupName
   final byGroup = <String, List<VaxAntigen>>{};
@@ -514,7 +522,7 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
       // Single-antigen group: collect all best patient series (Table 8-14).
       // Multiple best series can exist from non-equivalent groups.
       final antigen = antigens.first;
-      final bestList = _determineBestPatientSeries(antigen);
+      final bestList = bestPatientSeries[antigen.targetDisease]!;
       if (bestList.isEmpty) {
         // No best series — but if all prioritized series are aged out or
         // not recommended, emit a VG forecast with that terminal status
@@ -717,9 +725,8 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
     // Cache best series per antigen for reuse in priority check.
     final bestByAntigen = <String, List<VaxSeries>>{};
     for (final antigen in antigens) {
-      bestByAntigen[antigen.targetDisease] = _determineBestPatientSeries(
-        antigen,
-      );
+      bestByAntigen[antigen.targetDisease] =
+          bestPatientSeries[antigen.targetDisease]!;
     }
 
     // CDSi Chapter 9 intro, and section 4.4 for this exact vaccine group:
@@ -1146,7 +1153,16 @@ ForecastResult evaluateForForecast(
     ..forEach((k, v) => v.forecast());
 
   /// Aggregate vaccine group forecasts (Chapter 9)
-  final vaccineGroupForecasts = _aggregateVaccineGroupForecasts(agMap, patient);
+  // Section 8.8 (Table 8-14), once per antigen; see [ForecastResult].
+  final bestPatientSeries = {
+    for (final antigen in agMap.values)
+      antigen.targetDisease: _determineBestPatientSeries(antigen),
+  };
+  final vaccineGroupForecasts = _aggregateVaccineGroupForecasts(
+    agMap,
+    patient,
+    bestPatientSeries,
+  );
 
   final transplantNote = _undatedTransplantNote(patient, agMap);
   return (
@@ -1157,6 +1173,7 @@ ForecastResult evaluateForForecast(
           ),
     agMap: agMap,
     vaccineGroupForecasts: vaccineGroupForecasts,
+    bestPatientSeries: bestPatientSeries,
   );
 }
 

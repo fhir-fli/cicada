@@ -28,6 +28,7 @@ import 'package:cicada/generated_files/test_doses.dart';
 import 'package:cicada/generated_files/test_forecasts.dart';
 import 'package:collection/collection.dart';
 
+import '../test/cdc_row_collapse.dart';
 import '../test/cdc_suite.dart';
 import '../test/condition_test.dart' show conditionExcelToEngine;
 import '../test/healthy_test.dart' show healthyExcelToEngine;
@@ -37,7 +38,8 @@ void main(List<String> args) {
     ..writeAsStringSync(
       'suite\tcase\tdose\texpected\t'
       'rowGroup\tclass\tinGroupMatched\tinGroupNot\toutGroupMatched\t'
-      'reported\treportedDetail\n',
+      'reported\treportedDetail\tbest\tbestOfRowType\tbestDetail\t'
+      'rowForecastSeries\trowForecastDetail\n',
     );
   final control = args.length > 1 && args[1] == 'control';
   final counts = <String, int>{};
@@ -59,6 +61,39 @@ void main(List<String> args) {
           names[f['vaccineGroup']!.trim()] ?? f['vaccineGroup']!.trim(),
       };
       final result = evaluateForForecast(all[i]);
+      // Every dose any series evaluated: does a series behind one of the
+      // vaccine group's forecasts evaluate it too?
+      final behind = {
+        for (final list in result.vaccineGroupForecasts.values)
+          for (final f in list) ...f.contributingSeries,
+      };
+      for (final antigen in result.agMap.values) {
+        final evaluated = <String>{};
+        final covered = <String>{};
+        for (final group in antigen.groups.values) {
+          for (final series in group.series) {
+            for (final d in series.doses) {
+              if (d.evalStatus == null) continue;
+              evaluated.add(d.doseId);
+              if (behind.contains(series)) covered.add(d.doseId);
+            }
+          }
+        }
+        counts['$suite all-doses evaluated (dose x antigen)'] =
+            (counts['$suite all-doses evaluated (dose x antigen)'] ?? 0) +
+            evaluated.length;
+        final un = evaluated.difference(covered);
+        if (un.isNotEmpty) {
+          counts['$suite all-doses with no forecast series'] =
+              (counts['$suite all-doses with no forecast series'] ?? 0) +
+              un.length;
+          (cases['$suite all-doses with no forecast series'] ??= {}).add(id);
+          (cases['$suite uncovered ${antigen.targetDisease}'] ??= {}).add(id);
+          counts['$suite uncovered ${antigen.targetDisease}'] =
+              (counts['$suite uncovered ${antigen.targetDisease}'] ?? 0) +
+              un.length;
+        }
+      }
       for (final doseMap in expectedDoses) {
         final expected = VaxDose.fromJson(doseMap);
         if (expected.evalStatus == null) continue;
@@ -69,6 +104,28 @@ void main(List<String> args) {
         final outNo = <String>[];
         final reported = <String>[];
         var reportedYes = 0;
+        final row = <String>[];
+        var rowYes = 0;
+        for (final vg in rowVgs) {
+          final f = collapseForComparison(result.vaccineGroupForecasts[vg]);
+          for (final series in f?.contributingSeries ?? const <VaxSeries>[]) {
+            if (!expected.antigens
+                .map((s) => s.toLowerCase())
+                .contains(series.targetDisease.toLowerCase())) {
+              continue;
+            }
+            final d = series.doses.firstWhereOrNull(
+              (d) => d.doseId == expected.doseId,
+            );
+            if (d == null || d.evalStatus == null) continue;
+            if (d.evalStatus == expected.evalStatus) rowYes++;
+            row.add('${series.series.seriesName}=${d.evalStatus}');
+          }
+        }
+        final best = <String>[];
+        var bestYes = 0;
+        var bestTyped = 0;
+        var bestTypedYes = 0;
         result.agMap.forEach((name, antigen) {
           if (!expected.antigens
               .map((s) => s.toLowerCase())
@@ -110,6 +167,30 @@ void main(List<String> args) {
               break;
             }
           }
+          if (rowVgs.contains(antigen.vaccineGroupName)) {
+            for (final series
+                in result.bestPatientSeries[antigen.targetDisease] ??
+                    const <VaxSeries>[]) {
+              final d = series.doses.firstWhereOrNull(
+                (d) => d.doseId == expected.doseId,
+              );
+              if (d == null || d.evalStatus == null) continue;
+              final yes = d.evalStatus == expected.evalStatus;
+              if (yes) bestYes++;
+              final typed =
+                  type == null ||
+                  series.series.seriesType == null ||
+                  series.series.seriesType.toString().toLowerCase() == type;
+              if (typed) {
+                bestTyped++;
+                if (yes) bestTypedYes++;
+              }
+              best.add(
+                '$name/${series.series.seriesType}/'
+                '${series.series.seriesName}=${d.evalStatus}',
+              );
+            }
+          }
           if (!any) return;
           final inGroup = rowVgs.contains(antigen.vaccineGroupName) != control;
           (inGroup ? (match ? inYes : inNo) : (match ? outYes : outNo)).add(
@@ -135,6 +216,26 @@ void main(List<String> args) {
             : reportedYes == 0
             ? 'none'
             : 'some';
+        String grade(int yes, int n) => n == 0
+            ? 'absent'
+            : yes == n
+            ? 'all'
+            : yes == 0
+            ? 'none'
+            : 'some';
+        final bst = grade(bestYes, best.length);
+        final bstTyped = grade(bestTypedYes, bestTyped);
+        final rw = grade(rowYes, row.length);
+        if (loose && !cls.startsWith('A')) {
+          for (final k in [
+            'best-$bst',
+            'best-of-row-type-$bstTyped',
+            'row-forecast-series-$rw',
+          ]) {
+            counts['$suite $k'] = (counts['$suite $k'] ?? 0) + 1;
+            (cases['$suite $k'] ??= {}).add(id);
+          }
+        }
         counts['$suite $cls'] = (counts['$suite $cls'] ?? 0) + 1;
         (cases['$suite $cls'] ??= {}).add(id);
         if (loose && !cls.startsWith('A')) {
@@ -142,12 +243,16 @@ void main(List<String> args) {
               (counts['$suite reported-$rep'] ?? 0) + 1;
           (cases['$suite reported-$rep'] ??= {}).add(id);
         }
-        if (!cls.startsWith('D') || rep != 'all') {
+        if (!cls.startsWith('D') ||
+            rep != 'all' ||
+            bst != 'all' ||
+            rw != 'all') {
           out.writeAsStringSync(
             '$suite\t$id\t${expected.doseId}\t${expected.evalStatus}\t'
             '${rowVgs.join(",")}\t$cls\t${inYes.join(",")}\t'
             '${inNo.join(",")}\t${outYes.join(",")}\t$rep\t'
-            '${reported.join(" | ")}\n',
+            '${reported.join(" | ")}\t$bst\t$bstTyped\t${best.join(" | ")}\t'
+            '$rw\t${row.join(" | ")}\n',
             mode: FileMode.append,
             flush: true,
           );
@@ -171,6 +276,6 @@ void main(List<String> args) {
     conditionExcelToEngine,
   );
   for (final k in counts.keys.toList()..sort()) {
-    stdout.writeln('$k\tdoses ${counts[k]}\tcases ${cases[k]!.length}');
+    stdout.writeln('$k\tdoses ${counts[k]}\tcases ${cases[k]?.length}');
   }
 }

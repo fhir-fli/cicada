@@ -244,31 +244,38 @@ class ForecastView {
   ].join('; ');
 
   static List<DoseEvaluationGroup> _doseEvaluations(ForecastResult result) {
+    // The series behind each forecast, as the FHIR reply reports them
+    // ([reportedSeries]; FORECASTVG-1). Never a series picked here.
     final groups = <DoseEvaluationGroup>[];
-    for (final antigen in result.agMap.values) {
-      for (final group in antigen.groups.values) {
-        final series = group.prioritizedSeries.isNotEmpty
-            ? group.prioritizedSeries.first
-            : (group.series.isNotEmpty ? group.series.first : null);
-        if (series == null) continue;
-        final rows = [
-          for (final dose in series.doses)
-            if (dose.evalStatus != null)
-              DoseEvaluationRow(
-                date: formatDate(dose.dateGiven),
-                cvx: dose.cvx,
-                status: dose.evalStatus.toString(),
-                reason: dose.evalReason?.toString(),
-              ),
-        ];
-        if (rows.isEmpty) continue;
-        groups.add(
-          DoseEvaluationGroup(
-            title: '${group.vaccineGroupName} — ${antigen.targetDisease}',
-            rows: rows,
-          ),
-        );
-      }
+    final reported = reportedSeries(result);
+    for (final series in reported) {
+      final rows = [
+        for (final dose in series.doses)
+          if (dose.evalStatus != null)
+            DoseEvaluationRow(
+              date: formatDate(dose.dateGiven),
+              cvx: dose.cvx,
+              status: dose.evalStatus.toString(),
+              reason: dose.evalReason?.toString(),
+            ),
+      ];
+      if (rows.isEmpty) continue;
+      final antigen = result.agMap[series.targetDisease]!;
+      // Two series for one disease (a standard and a risk forecast) are told
+      // apart by name.
+      final several =
+          reported
+              .where((s) => s.targetDisease == series.targetDisease)
+              .length >
+          1;
+      groups.add(
+        DoseEvaluationGroup(
+          title:
+              '${antigen.vaccineGroupName} — ${antigen.targetDisease}'
+              '${several ? ' (${series.series.seriesName})' : ''}',
+          rows: rows,
+        ),
+      );
     }
     return groups;
   }

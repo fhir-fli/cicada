@@ -130,6 +130,11 @@ List<String> cdcMismatches({
 }) {
   final result = evaluateForForecast(parameters);
   final mismatches = <String>[];
+  final reported = reportedEvaluations(result);
+  final rowGroups = {
+    for (final f in expectedForecasts ?? const <Map<String, String>>[])
+      excelToEngine[f['vaccineGroup']!.trim()] ?? f['vaccineGroup']!.trim(),
+  };
 
   // --- Dose evaluation ---
   if (expectedDoseMaps != null) {
@@ -142,56 +147,60 @@ List<String> cdcMismatches({
       final hasExpectedReason = expectedDose.evalReason != null;
       final actualReasons = <EvalReason?>{};
 
-      result.agMap.forEach((antigenName, antigen) {
-        if (!expectedDose.antigens
-            .map((s) => s.toLowerCase())
-            .contains(antigenName.toLowerCase())) {
-          return;
+      // What the engine REPORTS for this dose ([reportedEvaluations], the
+      // list the FHIR reply serializes), not whatever some series holds.
+      // Until 2026-12-30 this looked through every series of every antigen
+      // and passed on any match, while the reply reported from another
+      // series: 217 doses passed here and went out with a different status.
+      final expectedAntigens = expectedDose.antigens
+          .map((s) => s.toLowerCase())
+          .toSet();
+      var entries = reported
+          .where(
+            (e) =>
+                e.dose.doseId == expectedDose.doseId &&
+                expectedAntigens.contains(e.series.targetDisease.toLowerCase()),
+          )
+          .toList();
+      // CDC's row is about one vaccine group; a combination dose's other
+      // antigens are not its subject. A dose of another group entirely (the
+      // varicella dose in an MMR live-virus case) is read in its own group.
+      final inRowGroup = entries
+          .where((e) => rowGroups.contains(e.forecast.vaccineGroupName))
+          .toList();
+      if (inRowGroup.isNotEmpty) entries = inRowGroup;
+      // The conditions workbook names the series type of each dose row.
+      if (expectedSeriesType != null) {
+        entries = entries
+            .where(
+              (e) =>
+                  e.series.series.seriesType == null ||
+                  e.series.series.seriesType.toString().toLowerCase() ==
+                      expectedSeriesType,
+            )
+            .toList();
+      }
+
+      foundAnyEval = entries.isNotEmpty;
+      for (final entry in entries) {
+        final actualDose = entry.dose;
+        for (final v in checkDoseConsistency(actualDose)) {
+          mismatches.add('consistency: ${actualDose.doseId} $v');
         }
-
-        antigen.groups.forEach((groupKey, group) {
-          for (final series in group.series) {
-            // If expected dose has a seriesType, only match
-            // against series of that type.
-            if (expectedSeriesType != null &&
-                series.series.seriesType != null) {
-              final actualType = series.series.seriesType
-                  .toString()
-                  .toLowerCase();
-              if (actualType != expectedSeriesType) continue;
-            }
-
-            final actualDose = series.doses.firstWhereOrNull(
-              (d) => d.doseId == expectedDose.doseId,
-            );
-            if (actualDose == null || actualDose.evalStatus == null) {
-              continue;
-            }
-
-            foundAnyEval = true;
-
-            // Consistency check
-            final violations = checkDoseConsistency(actualDose);
-            for (final v in violations) {
-              mismatches.add('consistency: ${actualDose.doseId} $v');
-            }
-
-            if (actualDose.evalStatus == expectedDose.evalStatus) {
-              foundStatusMatch = true;
-              actualReasons.addAll(actualDose.evalReasons);
-              // Against evalReasons, not evalReason: Table 6-31 sets the
-              // status "with evaluation reasons", plural, and CDC's
-              // column holds one of them. A dose failing both the age
-              // and the interval has both, and which one their row
-              // records is not something the specification decides.
-              if (hasExpectedReason &&
-                  actualDose.evalReasons.contains(expectedDose.evalReason)) {
-                foundReasonMatch = true;
-              }
-            }
-          }
-        });
-      });
+        actualReasons.addAll(actualDose.evalReasons);
+      }
+      // Every reported evaluation must carry CDC's status, and CDC's reason
+      // among its reasons (Table 6-31 sets the status "with evaluation
+      // reasons", plural, and CDC's column holds one of them).
+      foundStatusMatch =
+          foundAnyEval &&
+          entries.every((e) => e.dose.evalStatus == expectedDose.evalStatus);
+      foundReasonMatch =
+          foundStatusMatch &&
+          hasExpectedReason &&
+          entries.every(
+            (e) => e.dose.evalReasons.contains(expectedDose.evalReason),
+          );
 
       final seriesTypeNote = expectedSeriesType == null
           ? ''

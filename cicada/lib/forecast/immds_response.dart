@@ -674,47 +674,31 @@ List<OperationOutcomeIssue> _sameDayIssues(ForecastResult result) {
 /// Builds [ImmunizationEvaluation] resources from all evaluated doses across
 /// all antigens and series.
 ///
-/// De-duplicates by (dateGiven, vaccineGroupCvx) to produce one evaluation per
-/// administered dose per vaccine group (multi-antigen groups like MMR would
-/// otherwise produce duplicate evaluations for Measles, Mumps, Rubella).
+/// One evaluation per administered dose, target disease and reported series
+/// ([reportedEvaluations]).
 List<ImmunizationEvaluation> _buildEvaluations(ForecastResult result) {
   final evaluations = <ImmunizationEvaluation>[];
   final patientRef =
       'Patient/${result.patient.patient.id ?? 'unknown'}'.toFhirString;
-  final seen = <String>{};
 
-  for (final antigen in result.agMap.values) {
-    for (final group in antigen.groups.values) {
-      // Use the best/prioritized series for evaluations
-      final series = group.prioritizedSeries.isNotEmpty
-          ? group.prioritizedSeries.first
-          : (group.series.isNotEmpty ? group.series.first : null);
-      if (series == null) continue;
-
-      for (final dose in series.doses) {
-        // Only include doses that were actually evaluated
-        if (dose.evalStatus == null) continue;
-
-        // One evaluation per (dose, target disease).
-        //
-        // This used to de-duplicate on (dose date, vaccine GROUP), on the
-        // reasoning that a multi-antigen group like MMR would otherwise
-        // produce "duplicate" evaluations for Measles, Mumps and Rubella.
-        // They are not duplicates. R4 gives ImmunizationEvaluation a single
-        // targetDisease, so an evaluation can speak for exactly one disease,
-        // and covering three diseases takes three of them. Measured on one
-        // MMR dose: the response carried the recommendation for all three
-        // diseases and a single evaluation, for Mumps. A reader asking
-        // whether that shot was valid got no answer about measles or rubella.
-        // Keyed on the dose, not its date: two doses of the same vaccine on
-        // the same day are two administered doses and each deserves its own
-        // evaluation. Measured before this change: a request carrying two
-        // same-day HepA doses got one evaluation back. (The forecast was
-        // right either way — the engine counted one valid dose and asked for
-        // dose 2 — so this was a reporting loss, not a counting error.)
+  // The series behind each vaccine group forecast (FORECASTVG-1, Table 8-14),
+  // from [reportedEvaluations]: one evaluation per dose and series, each
+  // naming its series. Never a series picked here.
+  final seen = <String, int>{};
+  for (final reportedEvaluation in reportedEvaluations(result)) {
+    final dose = reportedEvaluation.dose;
+    final series = reportedEvaluation.series;
+    final antigen = result.agMap[series.targetDisease]!;
+    {
+      {
+        // One evaluation per (dose, target disease, reported series). R4
+        // gives ImmunizationEvaluation a single targetDisease, so an MMR dose
+        // takes three; and a patient with a standard and a risk forecast for
+        // one disease has two series that may judge the dose differently
+        // (Chapter 9), each reported under its own series name. The first
+        // keeps the id eval-<dose>-<disease>; a further series adds a number.
         final key = '${dose.doseId}_${antigen.targetDisease}';
-        if (seen.contains(key)) continue;
-        seen.add(key);
+        final nth = seen[key] = (seen[key] ?? 0) + 1;
 
         evaluations.add(
           ImmunizationEvaluation(
@@ -723,8 +707,10 @@ List<ImmunizationEvaluation> _buildEvaluations(ForecastResult result) {
             // index. The id is derived from the dose so it is stable per dose.
             // Unique per (dose, disease): one dose evaluated against several
             // antigens produces several evaluations, and they shared this id.
-            id: 'eval-${dose.doseId}-${_idToken(antigen.targetDisease)}'
-                .toFhirId,
+            id:
+                'eval-${dose.doseId}-${_idToken(antigen.targetDisease)}'
+                        '${nth == 1 ? '' : '-$nth'}'
+                    .toFhirId,
             meta: FhirMeta(
               profile: <FhirCanonical>[
                 'http://hl7.org/fhir/us/immds/StructureDefinition/immds-immunizationevaluation'
