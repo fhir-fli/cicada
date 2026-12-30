@@ -337,10 +337,8 @@ it but not in the question asked. For 2 it found the engine wrong (the two
 data defects; for 2016-UC-0153 it put the right date earlier than CDC's
 too). For the 2 orthopoxvirus cases it found that the recommendation the
 cases test still stood, which sides with the cases; CDC's reply says the
-observation was removed on purpose. The other three RSV cases and
-2016-UC-0060 were not put to it. For 2016-UC-0060 the rule is written
-with the case: no Hib series gives CDC's earliest date for the patient in
-the case's dates. That case sends a stem cell transplant with no transplant
+observation was removed on purpose. The other three RSV cases were not
+put to it. 2016-UC-0060 sends a stem cell transplant with no transplant
 date. The specification's default for a missing date (01/01/1900) counts
 every earlier dose toward the post-transplant series; the review ruled on
 2026-12-29 that an undated transplant validates no dose, and the engine now

@@ -88,6 +88,7 @@ VaxDate? dateFromAge(VaxDate birthdate, Age age) => _dateFromValue(
   age.value?.valueDouble,
   age.code?.valueString,
   age.unit?.valueString,
+  ucum: age.system?.toString() == _ucum,
 );
 
 VaxDate? dateFromQuantity(VaxDate birthdate, Quantity quantity) =>
@@ -96,6 +97,7 @@ VaxDate? dateFromQuantity(VaxDate birthdate, Quantity quantity) =>
       quantity.value?.valueDouble,
       quantity.code?.valueString,
       quantity.unit?.valueString,
+      ucum: quantity.system?.toString() == _ucum,
     );
 
 /// The last day the patient is still the age given: the day before the next
@@ -105,24 +107,37 @@ VaxDate? lastDayOfAge(VaxDate birthdate, Quantity age) => _dateFromValue(
   age.value?.valueDouble?.floorToDouble(),
   age.code?.valueString,
   age.unit?.valueString,
+  ucum: age.system?.toString() == _ucum,
   more: 1,
 )?.change('-1 day');
+
+const _ucum = 'http://unitsofmeasure.org';
 
 VaxDate? _dateFromValue(
   VaxDate birthdate,
   double? value,
   String? code,
   String? unit, {
+  required bool ucum,
   int more = 0,
 }) {
   if (value == null || value < 0) return null;
   // A UCUM code is the computable unit, so it decides when it is one; a
   // code that is not UCUM's ("yr", a SNOMED CT unit) leaves the unit text.
-  // UCUM is case-sensitive; these are its codes for other lengths that the
-  // unit text's letters could be mistaken for (m is the metre).
-  if (const {'min', 'h', 's', 'ms', 'm'}.contains(code)) return null;
+  // A UCUM code is the computable unit and decides: one that is not years,
+  // months, weeks or days gives no date. A code with no system named is
+  // read as UCUM's when it is one of those four, and never as the unit text
+  // when it is another UCUM length the text's letters could be mistaken for
+  // (m is the metre); any other code ("yr", a SNOMED CT unit) leaves the
+  // unit text.
+  const codes = {'a': 'years', 'mo': 'months', 'wk': 'weeks', 'd': 'days'};
+  if (code != null && codes[code] == null) {
+    if (ucum || const {'min', 'h', 's', 'ms', 'us', 'ns', 'm'}.contains(code)) {
+      return null;
+    }
+  }
   final word =
-      const {'a': 'years', 'mo': 'months', 'wk': 'weeks', 'd': 'days'}[code] ??
+      codes[code] ??
       switch (unit?.trim().toLowerCase()) {
         'year' || 'years' || 'yr' || 'yrs' || 'a' || 'y' => 'years',
         'month' || 'months' || 'mo' || 'mos' || 'm' => 'months',

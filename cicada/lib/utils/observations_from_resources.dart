@@ -186,10 +186,16 @@ Period _byEndRule(
   if (code == stemCellTransplantObservation) {
     final recorded = VaxDate.tryFhirEnd(condition.recordedDate);
     final stated = recipientPeriod(when).start;
+    // An onset that starts and gives no end began no earlier than that
+    // start: a recorded date before it cannot be the day by which this
+    // transplant had happened.
+    final began = when.noEarlierThan;
     period = Period(
       start:
           stated ??
-          (recorded != null && recorded >= birthdate
+          (recorded != null &&
+                  recorded >= birthdate &&
+                  (began == null || recorded >= began)
               ? recorded.toFhirDateTime()
               : null),
       end: given.end,

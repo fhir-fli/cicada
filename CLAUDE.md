@@ -700,19 +700,32 @@ test cases send CDSi observation codes directly and never reach this path**;
   was more than one transplant, time from the most recent"), and a 171 start is the transplant's
   date only when no 171 end is later (`observationEventDate`); with no 171 record, the earliest
   004 date. Until 2026-12-29 a 171 end stood in as the transplant date, so a dose the day after it
-  counted. A period with no end, a range with no upper age and any date before birth say nothing.
+  counted. A record that starts and gives no end (a period with a start only, an age range with only a lower
+  age) may be the most recent transplant and has no latest day: while one stands nothing counts
+  and the forecast is held (it travels as a 171 ending on `VaxDate.max`). On a 004 Condition such
+  an onset leaves the recordedDate only when that is not before the start. A date before birth
+  says nothing. A Procedure's performedAge, performedRange and a performedString that is a date
+  are read.
   A 171 Observation's value[x] (dateTime, Period, or a string that is a date) is read before its
-  effective[x]; a yes or no value (boolean or coded, as version 2 senders answer "Y" and date it in
-  OBX-14) leaves effective[x]; any other value, or a dataAbsentReason, means the record dates
-  nothing. Version 2:
+  effective[x]; only a yes (true, or "Y" of HL7 table 0136, as version 2 senders answer and date in
+  OBX-14) leaves effective[x]; a no, an unknown, any other value or a dataAbsentReason means the
+  record dates nothing. Version 2:
   a 171 answer with no usable OBX-14 has no date (never the message date), under either address
   CDSi codes arrive by. Not solvable here: cicada stores nothing, so a version 2 sender that
   resends an undated 004 is dated by its latest message and never leaves hold (the safe side); and
-  a later transplant known only from a 004 record is not told from the earlier one. Time zones are
+  a later transplant known only from a 004 record is not told from the earlier one (a 004 date,
+  onset or recorded, is only a day by which a transplant had happened; a problem-list entry made
+  after the procedure is the usual case, so it never displaces a dated transplant). Text that is
+  not a date ("March 2024") says nothing. The line between a date and a latest day: a year or a
+  month given as the transplant date is a date ("month and year, or best estimate"; "An
+  approximate year is enough"), so CDC's absolute minimum of 0 days applies from its last day; the
+  same year sent as a period is a latest day and the 6 months apply. Whether 6 months should apply
+  after a dated transplant too is the one open OpenEvidence question (OE-PASTE/001, 2026-12-29). Time zones are
   compared as written. Found on the way and fixed for every Condition
   (`period_of_condition.dart`): an onset age was read as the birth date ("44.0 years" is not an
   offset the date arithmetic reads); the unit is read from the UCUM code when there is one, weeks
-  are read, a part of a year is whole months, and an age past year 2999 gives no date. Left as
+  are read, a part of a year is whole months, an age past year 2999 gives no date, and a UCUM code
+  that is not years, months, weeks or days gives none. Left as
   they were: an onset or abatement age on any other observation is the first day of that age, and
   a version 2 OBX-14 of a year or year and month is dropped (other records then take the message
   date).

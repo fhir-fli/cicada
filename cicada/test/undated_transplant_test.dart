@@ -402,7 +402,7 @@ void main() {
         undatedTransplant(
           r.patient.observations.observation,
           VaxDate(1980, 1, 1),
-        )?.firstRecorded,
+        )?.noLaterThan,
         VaxDate(2019, 6, 1),
       );
       expect(_valid(r), 0);
@@ -415,7 +415,7 @@ void main() {
         undatedTransplant(
           endOnly.patient.observations.observation,
           VaxDate(1980, 1, 1),
-        )?.firstRecorded,
+        )?.noLaterThan,
         VaxDate(2019, 6, 1),
       );
     });
@@ -564,7 +564,7 @@ void main() {
         undatedTransplant(
           r.patient.observations.observation,
           VaxDate(1980, 1, 1),
-        )?.firstRecorded,
+        )?.noLaterThan,
         VaxDate(2024, 8, 20),
       );
       expect(_valid(r), 0);
@@ -766,7 +766,7 @@ void main() {
         undatedTransplant(
           r.patient.observations.observation,
           VaxDate(1980, 1, 1),
-        )?.firstRecorded,
+        )?.noLaterThan,
         VaxDate(2024, 8, 20),
       );
       expect(_valid(r), 0);
@@ -1193,15 +1193,221 @@ void main() {
       expect(_note(held).single.text, contains('dose 1 is due now'));
     });
 
-    test('with Hib contraindicated the note still says the latest date has '
-        'not passed', () {
-      final r = _forecast('1980-01-01', '2026-12-29', [
-        _condition('t', '004', recorded: '2026-11-01'),
-        _condition('c', '098'),
+    test('with Hib contraindicated the note gives the latest date and no '
+        'due date', () {
+      for (final recorded in ['2026-11-01', '2020-01-01']) {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          _condition('t', '004', recorded: recorded),
+          _condition('c', '098'),
+        ]);
+        expect(_hib(r).status, SeriesStatus.contraindicated);
+        final text = _note(r).single.text;
+        expect(
+          text,
+          contains('no later than ${recorded.replaceAll('-', '/')}'),
+        );
+        expect(text, isNot(contains('due')), reason: recorded);
+        expect(text, isNot(contains('the forecast counts')), reason: recorded);
+      }
+    });
+  });
+
+  group('sixth review of 2026-12-29', () {
+    Map<String, dynamic> withFields(
+      String id,
+      String code,
+      Map<String, dynamic> fields,
+    ) => {
+      'name': 'condition',
+      'resource': <String, dynamic>{
+        ..._condition(id, code)['resource'] as Map<String, dynamic>,
+        ...fields,
+      },
+    };
+    Map<String, dynamic> resource(
+      String id,
+      String type,
+      String system,
+      String code,
+      Map<String, dynamic> when,
+    ) => {
+      'name': type.toLowerCase(),
+      'resource': {
+        'resourceType': type,
+        'id': id,
+        'status': type == 'Procedure' ? 'completed' : 'final',
+        'code': {
+          'coding': [
+            {'system': system, 'code': code},
+          ],
+        },
+        'subject': {'reference': 'Patient/1'},
+        ...when,
+      },
+    };
+    const sct = 'http://snomed.info/sct';
+    Map<String, dynamic> coded(String system, String code) => {
+      'valueCodeableConcept': {
+        'coding': [
+          {'system': system, 'code': code},
+        ],
+      },
+    };
+
+    test('a transplant date observation answered no or unknown dates '
+        'nothing', () {
+      for (final value in [
+        {'valueBoolean': false},
+        coded('http://terminology.hl7.org/CodeSystem/v2-0136', 'N'),
+        coded('http://terminology.hl7.org/CodeSystem/v3-NullFlavor', 'UNK'),
+        coded(sct, '261665006'),
+        {
+          'valueCodeableConcept': {'text': 'date not known'},
+        },
+      ]) {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          _dose('h1', '2021-01-05'),
+          _dose('h2', '2021-02-05'),
+          _dose('h3', '2021-03-05'),
+          _condition('t', '004'),
+          resource('d', 'Observation', _cdsi, '171', {
+            ...value,
+            'effectiveDateTime': '2020-01-01',
+          }),
+        ]);
+        expect(_valid(r), 0, reason: '$value');
+        expect(_note(r), hasLength(1), reason: '$value');
+      }
+    });
+
+    test('a transplant record that starts and gives no end may be a later '
+        'transplant: nothing counts and the forecast is held', () {
+      final dated = resource('a', 'Observation', _cdsi, '171', {
+        'effectiveDateTime': '2015-03-01',
+      });
+      final procedure = resource('a', 'Procedure', sct, '234336002', {
+        'performedDateTime': '2015-03-01',
+      });
+      final shapes = <String, List<Map<String, dynamic>>>{
+        'date observation, value period with only a start': [
+          _condition('t', '004'),
+          dated,
+          resource('b', 'Observation', _cdsi, '171', {
+            'valuePeriod': {'start': '2024-03-01'},
+          }),
+        ],
+        'procedure period with only a start': [
+          procedure,
+          resource('b', 'Procedure', sct, '234336002', {
+            'performedPeriod': {'start': '2024-03-01'},
+          }),
+        ],
+        'procedure age range with only a lower age': [
+          procedure,
+          resource('b', 'Procedure', sct, '234336002', {
+            'performedRange': {
+              'low': {'value': 44, 'unit': 'years'},
+            },
+          }),
+        ],
+        'date condition, onset range with only a lower age': [
+          _condition('t', '004'),
+          dated,
+          withFields('b', '171', {
+            'onsetRange': {
+              'low': {'value': 44, 'unit': 'years'},
+            },
+          }),
+        ],
+        'recipient condition whose onset period starts after it was '
+            'recorded': [
+          withFields('t', '004', {
+            'onsetPeriod': {'start': '2024-03-01'},
+            'recordedDate': '2015-03-01',
+          }),
+        ],
+      };
+      for (final MapEntry(key: shape, value: records) in shapes.entries) {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          _dose('h1', '2016-01-05'),
+          _dose('h2', '2016-02-05'),
+          _dose('h3', '2016-03-05'),
+          ...records,
+        ]);
+        expect(_valid(r), 0, reason: shape);
+        expect(
+          _hib(r).forecastReason,
+          ForecastReason.transplantDateNeeded,
+          reason: shape,
+        );
+      }
+    });
+
+    test('a procedure dated by an age or by text is read', () {
+      // Aged 44 through 2024-12-31: a later transplant than the 2015 record,
+      // no later than that day.
+      final age = _forecast('1980-01-01', '2026-12-29', [
+        _dose('h1', '2016-01-05'),
+        _condition('t', '004', recorded: '2015-03-01'),
+        resource('b', 'Procedure', sct, '234336002', {
+          'performedAge': {'value': 44, 'unit': 'years'},
+        }),
       ]);
-      final text = _note(r).single.text;
-      expect(text, contains('dose 1 falls due no later than 2027/05/01'));
-      expect(text, isNot(contains('the forecast counts from that date')));
+      expect(_valid(age), 0);
+      expect(_hib(age).earliestDate, VaxDate(2025, 7, 1));
+      final text = _forecast('1980-01-01', '2026-12-29', [
+        resource('b', 'Procedure', sct, '234336002', {
+          'performedString': '2024-03-01',
+        }),
+      ]);
+      expect(
+        observationEventDate(text.patient.observations.observation, '171'),
+        VaxDate(2024, 3, 1),
+      );
+    });
+
+    test('a latest day equal to the dated transplant leaves it dated; one '
+        'day later does not', () {
+      ForecastResult with_(String end) =>
+          _forecast('1980-01-01', '2026-12-29', [
+            _condition('t', '004'),
+            resource('a', 'Observation', _cdsi, '171', {
+              'effectiveDateTime': '2024-01-10',
+            }),
+            resource('b', 'Observation', _cdsi, '171', {
+              'effectivePeriod': {'end': end},
+            }),
+          ]);
+      expect(
+        observationEventDate(
+          with_('2024-01-10').patient.observations.observation,
+          '171',
+        ),
+        VaxDate(2024, 1, 10),
+      );
+      expect(
+        observationEventDate(
+          with_('2024-01-11').patient.observations.observation,
+          '171',
+        ),
+        isNull,
+      );
+    });
+
+    test('an age in a UCUM unit that is not years, months, weeks or days '
+        'gives no date', () {
+      final c = Condition.fromJson(
+        withFields('p', '007', {
+              'onsetAge': {
+                'value': 20,
+                'unit': 'years',
+                'system': 'http://unitsofmeasure.org',
+                'code': 'us',
+              },
+            })['resource']
+            as Map<String, dynamic>,
+      );
+      expect(periodOfCondition(c, VaxDate(2001, 6, 15)).start, isNull);
     });
   });
 

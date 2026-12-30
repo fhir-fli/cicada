@@ -215,7 +215,7 @@ void main() {
         undatedTransplant([
           VaxObservation(observationCode: '004'),
           ...observations,
-        ], VaxDate(2020, 1, 1))?.firstRecorded,
+        ], VaxDate(2020, 1, 1))?.noLaterThan,
         VaxDate(2026, 1, 31),
       );
     });

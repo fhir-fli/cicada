@@ -1073,6 +1073,7 @@ ClinicalNote? _undatedTransplantNote(
     shownFrom: shownFrom,
     minimumInterval: interval.minInt,
     onHold: onHold,
+    contraindicated: series?.seriesStatus == SeriesStatus.contraindicated,
     doseOneDue:
         series?.seriesStatus != SeriesStatus.contraindicated &&
         !(series?.evaluatedDoses ?? const <VaxDose>[]).any(

@@ -543,7 +543,7 @@ Valid as dose 1). ACIP's text, and the series' own description, put
 dose 1 at 6 to 12 months after the transplant. Is 0 days intended?
 
 Cicada counts a dose after an undated transplant only when it is at least 6
-months after the earliest date on a transplant record, forecasts from that
+months after the latest day the records allow the transplant, forecasts from that
 date when it is 6 months or more in the past, and otherwise gives the series
 no dates with a note asking for the transplant date. With a dated transplant
 it follows the data as published.

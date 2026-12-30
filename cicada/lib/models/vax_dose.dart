@@ -471,8 +471,8 @@ class VaxDose {
         // with no transplant date validates no dose ("The 1900 default makes
         // every dose pass the '6 months after' test, so missing data becomes
         // evidence of protection"). A dose counts only when it is the
-        // interval's minimum after the date the transplant was first
-        // recorded. Neither CDSi nor ImmDS has the ruling's "undetermined"
+        // interval's minimum after the latest day the records allow the
+        // transplant. Neither CDSi nor ImmDS has the ruling's "undetermined"
         // status, so the dose reads Not Valid, interval too short.
         final undated =
             interval.fromRelevantObs?.code == transplantDateObservation

@@ -358,7 +358,7 @@ class VaxSeries {
   /// OpenEvidence 2026-12-29 (oe_answers/undated-transplant-hib-2026-12-29.md,
   /// [undatedTransplant]):
   /// - "Code first recorded 6 or more months ago: dose 1 is due now": the
-  ///   dates count from the first recorded date
+  ///   dates count from the latest day the records allow the transplant
   ///   ([_getObservationDateForForecast]);
   /// - "Code recorded less than 6 months ago, or its date is unknown: give no
   ///   firm due date": no dates, [ForecastReason.transplantDateNeeded];
@@ -381,7 +381,7 @@ class VaxSeries {
       adjustedRecommendedDate = null;
       adjustedPastDueDate = null;
       latestDate = null;
-      // The interval dates count from the first recorded date, which is not
+      // The interval dates count from the latest day the records allow the transplant, which is not
       // the transplant date; the note gives the date they lead to.
       earliestRecommendedIntervalDate = null;
       latestRecommendedIntervalDate = null;
@@ -930,7 +930,7 @@ class VaxSeries {
     // [undatedTransplant]).
     return observationEventDate(observations.observation, relevantObs?.code) ??
         (relevantObs?.code == transplantDateObservation
-            ? undatedTransplant(observations.observation, dob)?.firstRecorded
+            ? undatedTransplant(observations.observation, dob)?.noLaterThan
             : null);
   }
 

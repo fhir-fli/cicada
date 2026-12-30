@@ -146,20 +146,26 @@ class PatientForAssessment extends _$PatientForAssessment {
               // itself a date.
               // A value that is not a readable date, or a reason the value
               // is absent, states that the date is not known: the record
-              // then dates nothing, whenever it was made. A yes or no value
-              // (boolean, or coded: version 2 senders answer an observation
-              // "Y", HL7 table 0136, and date it in OBX-14) says nothing
-              // about the date, so effective[x] stands.
+              // then dates nothing, whenever it was made. Only a yes (true,
+              // or "Y": version 2 senders answer an observation Y, HL7 table
+              // 0136, and date it in OBX-14) leaves effective[x] standing; a
+              // no, an unknown or any other code dates nothing.
               final stated =
                   _periodOf(observation.valueX) ??
                   _periodOf(
                     FhirDateTime.tryParse(observation.valueString?.valueString),
                   );
-              final yesOrNo =
-                  observation.valueX is FhirBoolean ||
-                  observation.valueX is CodeableConcept;
+              final value = observation.valueX;
+              final yes =
+                  (value is FhirBoolean && (value.valueBoolean ?? false)) ||
+                  (value is CodeableConcept &&
+                      (value.coding ?? const <Coding>[]).any(
+                        (c) =>
+                            c.code?.toString() == 'Y' &&
+                            _yesNoSystems.contains(c.system?.toString()),
+                      ));
               if (code != null &&
-                  !yesOrNo &&
+                  !yes &&
                   (observation.valueX != null ||
                       observation.dataAbsentReason != null)) {
                 _statedDates[code] = (
@@ -194,14 +200,29 @@ class PatientForAssessment extends _$PatientForAssessment {
               // (StructureDefinition-Procedure.json).
               if (resource.status.toString() != 'completed') break;
               final code = resource.code;
+              // An age needs the birth date, which may not have arrived yet.
+              if (code != null &&
+                  (resource.performedX is Age ||
+                      resource.performedX is Range)) {
+                _performedAges[code] = resource.performedX;
+              }
               if (code != null) {
                 otherResourceCodes.add((
                   code: code,
                   reference: resource.id == null
                       ? null
                       : 'Procedure/${resource.id}',
-                  period: _periodOf(resource.performedX),
-                  point: _isPoint(resource.performedX),
+                  // A date given as text is read as a date.
+                  period:
+                      _periodOf(resource.performedX) ??
+                      _periodOf(
+                        FhirDateTime.tryParse(
+                          resource.performedString?.valueString,
+                        ),
+                      ),
+                  point:
+                      _isPoint(resource.performedX) ||
+                      resource.performedX is FhirString,
                   medication: false,
                   results: const <(String, String)>{},
                   procedure: true,
@@ -760,6 +781,20 @@ class PatientForAssessment extends _$PatientForAssessment {
                 nonSevereAllergyObservations.contains(obs.observationCode))) {
           continue;
         }
+        // What this record says about when a stem cell transplant was
+        // ([TransplantWhen]); a Procedure dated by an age or an age range is
+        // read as the days that age covers.
+        final ages = _performedAges[pair.code];
+        final performed = transplantWhen(
+          pair.period ??
+              switch (ages) {
+                final Age a => periodOfAges(bd, low: a, high: a),
+                final Range r => periodOfAges(bd, low: r.low, high: r.high),
+                _ => null,
+              },
+          bd,
+          point: pair.point,
+        );
         // A Pregnant observation from a record other than a Condition counts
         // at most 42 weeks from its date, or until a delivery or loss code
         // (OpenEvidence 2026-12-19, [pregnancyPeriods]).
@@ -785,9 +820,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                 ),
               )
             : obs.observationCode == stemCellTransplantObservation
-            ? recipientPeriod(
-                transplantWhen(pair.period, bd, point: pair.point),
-              )
+            ? recipientPeriod(performed)
             : pair.period;
         apply(
           (
@@ -821,11 +854,13 @@ class PatientForAssessment extends _$PatientForAssessment {
         // one ([observationEventDate]).
         // A procedure over more than one day says only that the transplant
         // was no later than its end ([TransplantWhen]).
-        final performed = transplantWhen(pair.period, bd, point: pair.point);
         final transplantDate =
             pair.procedure &&
                 obs.observationCode == stemCellTransplantObservation &&
-                (performed.on ?? performed.noLaterThan) != null &&
+                (performed.on ??
+                        performed.noLaterThan ??
+                        performed.noEarlierThan) !=
+                    null &&
                 currentForecastMode == ForecastMode.cdc
             ? (activeScheduleData.observations?.observation ??
                       const <VaxObservation>[])
@@ -1273,6 +1308,18 @@ Period? _periodOf(dynamic value) => switch (value) {
   final Period p => p,
   _ => null,
 };
+
+/// The systems HL7 table 0136 (Yes/no indicator) arrives under: its own
+/// CodeSystem, and v2-0532 (Expanded yes/no indicator), which HL7's version
+/// 2 map gives for it (cicada_v2 v2_table_systems.dart, '0136').
+const _yesNoSystems = <String>{
+  'http://terminology.hl7.org/CodeSystem/v2-0136',
+  'http://terminology.hl7.org/CodeSystem/v2-0532',
+};
+
+/// The age or age range a Procedure was performed at, kept with its code
+/// object until the birth date is known.
+final _performedAges = Expando<Object>();
 
 /// The date an Observation states as its value, kept with its code object.
 final _statedDates = Expando<({Period period, bool point})>();
