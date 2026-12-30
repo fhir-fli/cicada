@@ -1092,7 +1092,7 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
         forecastStatus: _mapForecastStatus(
           vgf.status,
           isOverdue: isOverdue,
-          conditional: vgf.forecastReason == ForecastReason.cd4ResultNeeded,
+          reason: vgf.forecastReason,
         ),
         // Why the engine forecast this. The reason was computed on the series
         // and thrown away, so a reader saw "Not Complete, due <date>" with no
@@ -1430,7 +1430,7 @@ FhirExtension _seriesDetailExt(VaxSeries series) {
       url: 'status'.toFhirUri,
       valueCodeableConcept: _mapForecastStatus(
         series.seriesStatus,
-        conditional: series.forecastReason == ForecastReason.cd4ResultNeeded,
+        reason: series.forecastReason,
       ),
     ),
     if (series.targetDose > 0)
@@ -1642,6 +1642,11 @@ CodeableConcept _mapForecastReason(ForecastReason reason) {
       null,
     ),
     ForecastReason.cd4ResultNeeded => ('cd4-result-needed', null, null),
+    ForecastReason.transplantDateNeeded => (
+      'transplant-date-needed',
+      null,
+      null,
+    ),
   };
 
   return CodeableConcept(
@@ -1674,14 +1679,14 @@ CodeableConcept _mapForecastReason(ForecastReason reason) {
 ///
 /// For [SeriesStatus.notComplete], pass [isOverdue] = true when the assessment
 /// date is past the past due date to distinguish `due` from `overdue`, and
-/// [conditional] = true for a dose needed but on hold
-/// ([ForecastReason.cd4ResultNeeded]): ImmDS `conditional`, and LOINC Not
+/// the forecast [reason]: a dose needed but on hold
+/// ([ForecastReason.isOnHold]) is ImmDS `conditional`, and LOINC Not
 /// Recommended for HL7 version 2; HL7's recommendation status has no such
 /// code.
 CodeableConcept _mapForecastStatus(
   SeriesStatus status, {
   bool isOverdue = false,
-  bool conditional = false,
+  ForecastReason? reason,
 }) {
   const cdsiSystem = 'http://hl7.org/fhir/us/immds/CodeSystem/ForecastStatus';
   const hl7System =
@@ -1689,7 +1694,7 @@ CodeableConcept _mapForecastStatus(
   const loincSystem = 'http://loinc.org';
 
   final codings = <Coding>[];
-  if (conditional && status == SeriesStatus.notComplete) {
+  if ((reason?.isOnHold ?? false) && status == SeriesStatus.notComplete) {
     return CodeableConcept(
       coding: [
         Coding(
@@ -1708,7 +1713,7 @@ CodeableConcept _mapForecastStatus(
           display: 'Not Recommended'.toFhirString,
         ),
       ],
-      text: 'Needed, on hold until CD4 is confirmed'.toFhirString,
+      text: reason.toString().toFhirString,
     );
   }
 

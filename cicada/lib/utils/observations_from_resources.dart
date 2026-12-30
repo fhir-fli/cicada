@@ -157,7 +157,18 @@ List<ObservationVerdict> conditionObservationVerdicts(
 /// date + 6 months"), not the day before. Antiretroviral therapy (120) stated
 /// over with no end date ended by its start: "a recorded end date means the
 /// 'on ART for at least 6 months' condition is not currently met".
-Period _byEndRule(String? code, Condition condition, Period period) {
+Period _byEndRule(String? code, Condition condition, Period given) {
+  // A stem cell transplant record with no onset is dated by the day it was
+  // recorded: OpenEvidence 2026-12-29
+  // (oe_answers/undated-transplant-hib-2026-12-29.md), "The transplant
+  // happened between birth and the date a 'transplant status' code was first
+  // recorded" ([undatedTransplant]).
+  final period =
+      code == stemCellTransplantObservation &&
+          given.start?.valueDateTime == null &&
+          condition.recordedDate?.valueDateTime != null
+      ? Period(start: condition.recordedDate, end: given.end)
+      : given;
   final end = VaxDate.tryFhir(period.end);
   if ((observationIgnoresEnd(code) || code == transplantDateObservation) &&
       end != null) {

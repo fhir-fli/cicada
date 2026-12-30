@@ -62,10 +62,12 @@ GROUPS = collections.OrderedDict([
         'the routine third dose; the case does not say which it used. For '
         'the patient in the dates no Hib series gives that earliest date: '
         'the transplant series and the routine series both give dose 2 '
-        'plus 4 weeks. The engine counts both doses toward the transplant '
-        'series although no transplant date is recorded, as the '
-        'specification\'s default allows; whether that is clinically right '
-        'is an open question with the outside review.')),
+        'plus 4 weeks. The engine gives the transplant series no date at '
+        'all. No transplant date is recorded; the specification\'s default '
+        'for a missing date would count both doses, and the outside review '
+        'ruled on 2026-12-29 that a transplant with no date validates no '
+        'dose and gets no firm due date. Here the engine follows the review '
+        'over the specification, on purpose.')),
     ('removed', (
         'CDC took the observation the case tests out of use',
         'The observation is still defined in the data but no series uses '

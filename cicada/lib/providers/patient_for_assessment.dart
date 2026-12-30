@@ -44,6 +44,8 @@ class PatientForAssessment extends _$PatientForAssessment {
             bool point,
             Set<(String, String)> results,
             bool medication,
+            // A completed Procedure: its date is when it was done.
+            bool procedure,
           })
         >[];
     // Organizations sent with the request, so a manufacturer given as a
@@ -122,6 +124,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                 point: _isPoint(immunization.occurrenceX),
                 medication: true,
                 results: const <(String, String)>{},
+                procedure: false,
               ));
               // Doses are built after the loop, not here. A dose needs the
               // birth date, and the Patient parameter is not guaranteed to
@@ -145,6 +148,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                   // A laboratory row counts only with a positive result.
                   medication: false,
                   results: resultsOfObservation(observation),
+                  procedure: false,
                 ));
               }
               break;
@@ -170,6 +174,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                   point: _isPoint(resource.performedX),
                   medication: false,
                   results: const <(String, String)>{},
+                  procedure: true,
                 ));
               }
               break;
@@ -203,6 +208,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                       }.contains(resource.status.toString()),
                   medication: true,
                   results: const <(String, String)>{},
+                  procedure: false,
                 ));
               }
               break;
@@ -221,6 +227,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                   point: false,
                   medication: true,
                   results: const <(String, String)>{},
+                  procedure: false,
                 ));
               }
               break;
@@ -239,6 +246,7 @@ class PatientForAssessment extends _$PatientForAssessment {
                   point: _isPoint(resource.effectiveX),
                   medication: true,
                   results: const <(String, String)>{},
+                  procedure: false,
                 ));
               }
               break;
@@ -481,6 +489,7 @@ class PatientForAssessment extends _$PatientForAssessment {
         bool point,
         Set<(String, String)> results,
         bool medication,
+        bool procedure,
       })
     >
     otherResourceCodes,
@@ -752,6 +761,41 @@ class PatientForAssessment extends _$PatientForAssessment {
           pair.reference,
           pair.code,
         );
+        // A completed stem cell transplant Procedure with a date is the
+        // transplant on that date: CDSi 171, "Date of hematopoietic stem
+        // cell transplant" (schedule supporting data 4.66, read 2026-12-29).
+        // R4B Procedure.performed[x] (hl7.fhir.r4b.core#4.3.0
+        // StructureDefinition-Procedure.json, read 2026-12-29, verbatim):
+        // "Estimated or actual date, date-time, period, or age when the
+        // procedure was performed." CDSi lists no code for 171, so without
+        // this no chart record dates a transplant, and two transplants read
+        // as one first recorded on the earlier date ([undatedTransplant];
+        // OpenEvidence 2026-12-29: its rule "holds only if ... there has
+        // been no later transplant"). CALCDTINT-9 takes the most recent.
+        final performed = pair.period?.start;
+        final transplantDate =
+            pair.procedure &&
+                obs.observationCode == stemCellTransplantObservation &&
+                performed?.valueDateTime != null &&
+                currentForecastMode == ForecastMode.cdc
+            ? (activeScheduleData.observations?.observation ??
+                      const <VaxObservation>[])
+                  .where((o) => o.observationCode == transplantDateObservation)
+                  .firstOrNull
+            : null;
+        if (transplantDate != null) {
+          apply(
+            (
+              observation: transplantDate.copyWith(
+                period: Period(start: performed),
+              ),
+              assertion: AllergyAssertion.met,
+              reason: null,
+            ),
+            pair.reference,
+            pair.code,
+          );
+        }
       }
     }
 

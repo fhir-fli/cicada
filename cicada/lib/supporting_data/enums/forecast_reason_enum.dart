@@ -87,7 +87,23 @@ enum ForecastReason {
   /// 🛑 DELIBERATE DEVIATION FROM CDSi, OpenEvidence 2026-12-28
   /// (therapy-wait-hiv-mmr-2026-12-28.md): "No CD4 result ... Needed, on
   /// hold: confirm CD4".
-  cd4ResultNeeded;
+  cd4ResultNeeded,
+
+  /// A hematopoietic stem cell transplant is recorded (CDSi 004) with no
+  /// transplant date (171), and nothing in the chart shows the transplant
+  /// was at least the series' minimum interval ago: the post-transplant Hib
+  /// series is needed, with no dates, ImmDS forecast status `conditional`.
+  ///
+  /// 🛑 DELIBERATE DEVIATION FROM CDSi (CALCDTINT-9, Table 6-17),
+  /// OpenEvidence 2026-12-29 (undated-transplant-hib-2026-12-29.md): "Code
+  /// recorded less than 6 months ago, or its date is unknown: give no firm
+  /// due date. Show 'Transplant date needed; dose 1 is due now if the
+  /// transplant was at least 6 months ago.'"
+  transplantDateNeeded;
+
+  /// Needed, but on hold until something is confirmed: no dates, and ImmDS
+  /// forecast status `conditional`.
+  bool get isOnHold => this == cd4ResultNeeded || this == transplantDateNeeded;
 
   static ForecastReason? fromString(String? string) {
     switch (string) {
@@ -119,6 +135,8 @@ enum ForecastReason {
         return ForecastReason.pregnancyWindowClosed;
       case 'Needed, on hold until CD4 is confirmed':
         return ForecastReason.cd4ResultNeeded;
+      case 'Needed, on hold until the transplant date is entered':
+        return ForecastReason.transplantDateNeeded;
       default:
         return null;
     }
@@ -157,6 +175,8 @@ enum ForecastReason {
         return 'Window closed; plan infant RSV antibody';
       case cd4ResultNeeded:
         return 'Needed, on hold until CD4 is confirmed';
+      case transplantDateNeeded:
+        return 'Needed, on hold until the transplant date is entered';
     }
   }
 

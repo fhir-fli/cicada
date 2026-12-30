@@ -177,8 +177,9 @@ evaluation and forecast field, or which fields.]
 **Disagreements.** Each disagreeing case was printed with every populated
 column of CDC's row and the engine's answer [src: CDSI-DISPUTED-CASES.md] and
 put to an evidence review (OpenEvidence) against current ACIP
-recommendations. 19 of the 26 rulings cite that review; 2016-UC-0060 rests
-on our own classification, four RSV cases (2023-UC-0047, -0048, -0050,
+recommendations. 20 of the 26 rulings cite that review (2016-UC-0060 for
+its undated transplant only; reading its name against its dates is our own
+classification), four RSV cases (2023-UC-0047, -0048, -0050,
 -0051) on the season mismatch in CDC-REPORT.md finding 5, and two
 orthopoxvirus cases (2022-UC-0030, -0031) on CDC's reply that the case is out
 of date. Where the review
@@ -318,7 +319,7 @@ The 26 disagreements, by outcome:
 | The case expects a schedule that current ACIP recommendations and CDC's data do not have | 8 | finding 5; 2016-UC-0165 not yet | is updating these cases and will compare |
 | The case expects a value CDC's data or CDSi's own rules do not give | 7 | finding 5 | the same |
 | The case expects an RSV season the data no longer carries | 4 | finding 5; one also finding 6 | the same; agrees on finding 6 |
-| The case's name and its dates describe different patients | 2 | finding 5; 2016-UC-0060 not yet | the same |
+| The case's name and its dates describe different patients | 2 | finding 5; 2016-UC-0060 not yet (finding 16) | the same |
 | CDC took the observation the case tests out of use | 2 | finding 1, as a data defect | removed on purpose; the cases will be updated or removed |
 | The case expects an evaluation reason the data cannot produce (2018-0022) | 1 | finding 4 | will make "the necessary adjustment"; logic specification 5.0 will give CDC's reason, "inadvertent administration", for a product given outside its age range |
 | CDC's data has a defect; the engine follows the data and its answer is clinically wrong | 2 | findings 2 and 3 | a known issue; under investigation |
@@ -339,9 +340,12 @@ cases test still stood, which sides with the cases; CDC's reply says the
 observation was removed on purpose. The other three RSV cases and
 2016-UC-0060 were not put to it. For 2016-UC-0060 the rule is written
 with the case: no Hib series gives CDC's earliest date for the patient in
-the case's dates. Whether the engine should count that patient's doses
-toward the transplant series when no transplant date is recorded, as the
-specification's default allows, is an open question with the review. The
+the case's dates. That case sends a stem cell transplant with no transplant
+date. The specification's default for a missing date (01/01/1900) counts
+every earlier dose toward the post-transplant series; the review ruled on
+2026-12-29 that an undated transplant validates no dose, and the engine now
+follows the review there, a stated departure from the specification
+[src: CDC-REPORT.md finding 16, not yet sent]. The
 review's answers for sections 1-12 were not kept, only the verdicts. Cases where the engine was found wrong and then changed now agree
 with CDC and are not among the 26. [src: RULINGS-SUMMARY.md, one row per
 case, written by cicada_generator/tool/rulings_summary.py from

@@ -475,9 +475,9 @@ _forecastDetail(Iterable<VaxSeries> series) {
   final guidance = <String>{};
   final contraCvx = <String>{};
   for (final s in series) {
-    // A dose on hold for CD4 speaks for the group over any other reason
-    // (OpenEvidence 2026-12-28, [ForecastReason.cd4ResultNeeded]).
-    if (s.forecastReason == ForecastReason.cd4ResultNeeded) {
+    // A dose on hold speaks for the group over any other reason
+    // (OpenEvidence 2026-12-28, [ForecastReason.isOnHold]).
+    if (s.forecastReason?.isOnHold ?? false) {
       reason = s.forecastReason;
     }
     reason ??= s.forecastReason;
@@ -570,8 +570,16 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
       // doses, which were given before its minimum age. Count its dose
       // number from the union of valid doses across all best series so a
       // prior valid dose counts whichever series evaluated it.
+      //
+      // Not after a stem cell transplant with no transplant date: the
+      // childhood doses are the ones that did not count (OpenEvidence
+      // 2026-12-29, [undatedTransplant]), so the series keeps its own dose
+      // number.
       int? riskUnionDoseNum;
-      if (riskBest.isNotEmpty && standardBest.isNotEmpty) {
+      final undated =
+          riskBest.any((s) => intervalFromTransplantDate(s.series) != null) &&
+          undatedTransplant(patient.observations.observation) != null;
+      if (riskBest.isNotEmpty && standardBest.isNotEmpty && !undated) {
         final uniqueValidDoseIds = <String>{};
         for (final s in bestList) {
           for (final d in s.evaluatedDoses) {
@@ -1021,6 +1029,59 @@ Parameters forecastFromMap(
   return const Parameters();
 }
 
+/// The note for a stem cell transplant recorded with no transplant date
+/// (🛑 DELIBERATE DEVIATION FROM CDSi, CALCDTINT-9 with Table 6-17;
+/// OpenEvidence 2026-12-29, [undatedTransplant]), written once the series
+/// timed from the transplant date is evaluated: it is shown "until a date is
+/// entered or three doses are proven valid", and says how many doses were not
+/// counted for want of the date.
+ClinicalNote? _undatedTransplantNote(
+  VaxPatient patient,
+  Map<String, VaxAntigen> agMap,
+) {
+  final undated = undatedTransplant(patient.observations.observation);
+  if (undated == null) return null;
+  final timed = [
+    for (final antigen in agMap.values)
+      for (final group in antigen.groups.values)
+        for (final s in group.series)
+          if (intervalFromTransplantDate(s.series) != null) s,
+  ];
+  if (timed.isEmpty ||
+      timed.any((s) => s.seriesStatus == SeriesStatus.complete)) {
+    return null;
+  }
+  final series = timed.first;
+  final interval = intervalFromTransplantDate(series.series)!;
+  final shownFrom = shownAfterTransplantFrom(undated, interval.minInt);
+  // The same deviation from Table 6-17: the doses listed as not counted are
+  // those given before [shownFrom].
+  return undatedTransplantNote(
+    transplant: undated,
+    uncounted: series.doses
+        .where(
+          (d) =>
+              !d.inadvertent && (shownFrom == null || d.dateGiven < shownFrom),
+        )
+        .length,
+    shownFrom: shownFrom,
+    minimumInterval: interval.minInt,
+    onHold: series.forecastReason == ForecastReason.transplantDateNeeded,
+    infant:
+        patient.assessmentDate <
+        patient.birthdate.changeNullableOrElse(
+          interval.minInt,
+          patient.birthdate,
+        ),
+    references: [
+      for (final s
+          in patient.observationSources[stemCellTransplantObservation] ??
+              const <SupportingResource>{})
+        ?s.reference,
+    ],
+  );
+}
+
 ForecastResult evaluateForForecast(
   Parameters parameters, {
   ForecastMode mode = ForecastMode.cdc,
@@ -1068,8 +1129,13 @@ ForecastResult evaluateForForecast(
   /// Aggregate vaccine group forecasts (Chapter 9)
   final vaccineGroupForecasts = _aggregateVaccineGroupForecasts(agMap, patient);
 
+  final transplantNote = _undatedTransplantNote(patient, agMap);
   return (
-    patient: patient,
+    patient: transplantNote == null
+        ? patient
+        : patient.copyWith(
+            clinicalNotes: [...patient.clinicalNotes, transplantNote],
+          ),
     agMap: agMap,
     vaccineGroupForecasts: vaccineGroupForecasts,
   );

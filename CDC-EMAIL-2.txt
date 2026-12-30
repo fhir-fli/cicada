@@ -1,9 +1,9 @@
 To: IISinfo@cdc.gov
-Subject: CDSi 4.66 supporting data: six more problems (Tdap in pregnancy, yellow fever CVX, influenza and COVID-19 allergy observations, minimum age to start)
+Subject: CDSi 4.66 supporting data: seven more problems (Tdap in pregnancy, yellow fever CVX, influenza and COVID-19 allergy observations, minimum age to start, transplant with no date)
 
 Good day,
 
-Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found six more.
+Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found seven more.
 
 Finding 10: Tdap in pregnancy falls past due a week before ACIP's window closes.
 
@@ -49,11 +49,19 @@ An engine built rule by rule never reads the field. Ours did not: "RSV 75 years+
 
 Fix: a business rule saying where the field applies: which series types, and whether a patient who already has a valid dose in the series is exempt.
 
+Finding 16: a stem cell transplant with no transplant date counts every earlier Hib dose.
+
+"Hib risk 3-dose series" is indicated by observation 004 and measures dose 1 from observation 171 (Date of hematopoietic stem cell transplant): absolute minimum 0 days, minimum 6 months. A record can carry 004 without 171, when a problem-list code says the patient is a transplant recipient and gives no date. CALCDTINT-9 then has no reference date and Table 6-17 assumes 01/01/1900, so every Hib dose on record passes the interval. Childhood doses given years before the transplant complete the post-transplant series, and the revaccination is never forecast. Test case 2016-UC-0060 is such a record.
+
+Fix: a rule for an interval from a relevant observation whose date is missing: the dose does not satisfy the interval, and the forecast says the date is needed.
+
+A second question on the same interval: with a dated transplant, the absolute minimum of 0 days makes a Hib dose given the day after the transplant valid, where the series text says 6 to 12 months after a successful transplant. Is 0 days intended?
+
 One more test case belongs with finding 5 of my first email: 2016-UC-0165 (pneumococcal, the same interval question as 2016-UC-0173 and 2016-UC-0178).
 
 One test case has a name and dates that describe different patients: 2016-UC-0060 (Hib) is named "36 months of age ... asplenia" but is dated as a 2.5-month-old with observation 004, sent with no observation date. It expects an earliest date of dose 2 plus 8 weeks, which no Hib series gives that child; the transplant series and the routine 4-dose series both give dose 2 plus 4 weeks as the earliest date.
 
-The full report, now with these as findings 10 to 15, is public:
+The full report, now with these as findings 10 to 16, is public:
 https://github.com/fhir-fli/cicada/blob/main/CDC-REPORT.md
 
 Thank you,

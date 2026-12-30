@@ -42,6 +42,9 @@ const Set<String> transplantObservations = {'004', '157', '268', '269'};
 /// CDSi 171, Date of hematopoietic stem cell transplant.
 const String transplantDateObservation = '171';
 
+/// CDSi 004, Recipient of a hematopoietic stem cell transplant.
+const String stemCellTransplantObservation = '004';
+
 /// CDSi 120, Begin Date of antiviral therapy [ART].
 const String artBeginObservation = '120';
 
@@ -317,6 +320,133 @@ VaxDate? observationEventDate(
   if (start != null) return start;
   if (int.tryParse(code) != int.parse(transplantDateObservation)) return null;
   return latest(mine.map((o) => VaxDate.tryFhirEnd(o.period?.end)));
+}
+
+/// A hematopoietic stem cell transplant recorded (004) with no transplant
+/// date (171, neither a start nor an end): [firstRecorded] is the earliest
+/// date on a transplant record, null when none has a date.
+///
+/// 🛑 DELIBERATE DEVIATION FROM CDSi (CALCDTINT-9 with Table 6-17, which
+/// assumes 01/01/1900 for the missing date, so every dose counts).
+/// OpenEvidence 2026-12-29 (oe_answers/undated-transplant-hib-2026-12-29.md):
+/// "Count none of the doses on record unless one can be shown to fall at
+/// least 6 months after the transplant", and "The transplant happened between
+/// birth and the date a 'transplant status' code was first recorded", so that
+/// date is the latest the transplant can have been. CDC mode only: WHO mode
+/// numbers its observations its own way.
+typedef UndatedTransplant = ({VaxDate? firstRecorded});
+
+/// The [UndatedTransplant] among [observations], or null when no transplant
+/// is recorded or its date is.
+UndatedTransplant? undatedTransplant(List<VaxObservation>? observations) {
+  if (currentForecastMode != ForecastMode.cdc || observations == null) {
+    return null;
+  }
+  final recipient = observations.where(
+    (o) => o.observationCode == stemCellTransplantObservation,
+  );
+  if (recipient.isEmpty ||
+      observationEventDate(observations, transplantDateObservation) != null) {
+    return null;
+  }
+  return (
+    firstRecorded: recipient
+        .map((o) => VaxDate.tryFhir(o.period?.start))
+        .whereType<VaxDate>()
+        .fold<VaxDate?>(null, (a, b) => a == null || b < a ? b : a),
+  );
+}
+
+/// The first date on which a dose is shown to be at least [minimumInterval]
+/// (the series' minimum interval from the transplant date, "6 months") after
+/// [transplant]: that long after the code was first recorded. Null when no
+/// record has a date, so no dose is shown to be. OpenEvidence 2026-12-29:
+/// "At least 6 months after the code was first recorded | Yes"; "In between
+/// | No".
+VaxDate? shownAfterTransplantFrom(
+  UndatedTransplant transplant,
+  String? minimumInterval,
+) => transplant.firstRecorded?.changeNullableOrElse(
+  minimumInterval,
+  transplant.firstRecorded!,
+);
+
+/// The interval of [series] measured from the transplant date (171): dose 1
+/// of "Hib risk 3-dose series", the only one in CDSi 4.66.
+Interval? intervalFromTransplantDate(Series series) => series.seriesDose
+    ?.expand((d) => d.preferableInterval ?? const <Interval>[])
+    .where((i) => i.fromRelevantObs?.code == transplantDateObservation)
+    .firstOrNull;
+
+/// OpenEvidence 2026-12-29: "Any recent uncounted dose: still keep at least
+/// 4 weeks before the next one."
+const String afterUncountedTransplantDose = '4 weeks';
+
+/// The note for an [UndatedTransplant], OpenEvidence's suggested text
+/// (2026-12-29: "Yes, in every undated case, until a date is entered or three
+/// doses are proven valid"; "Show it once per patient"). [uncounted] is the
+/// number of doses not counted for want of the date; [shownFrom] is
+/// [shownAfterTransplantFrom]; [onHold] when no date is forecast; [infant]
+/// when the patient is younger than the minimum interval, where the ruling
+/// replaces the "dose 1 is due now" sentence.
+ClinicalNote undatedTransplantNote({
+  required UndatedTransplant transplant,
+  required int uncounted,
+  required VaxDate? shownFrom,
+  required String? minimumInterval,
+  required bool onHold,
+  required bool infant,
+  required List<String> references,
+}) {
+  final span = minimumInterval ?? 'the minimum interval';
+  final first = transplant.firstRecorded;
+  const missing =
+      'Transplant date missing: Hib forecast is provisional. This patient is '
+      'recorded as a stem cell transplant recipient, but no transplant date '
+      'is on file.';
+  final notCounted = switch (uncounted) {
+    0 => null,
+    1 =>
+      '1 Hib dose on record was not counted because it cannot be confirmed '
+          'as given at least $span after transplant.',
+    _ =>
+      '$uncounted Hib doses on record were not counted because they cannot '
+          'be confirmed as given at least $span after transplant.',
+  };
+  const recommended =
+      'Three doses are recommended starting 6 to 12 months after transplant, '
+      'regardless of earlier vaccination.';
+  final recorded = first == null
+      ? 'No transplant record has a date.'
+      : onHold
+      ? 'The transplant was first recorded on $first; without a transplant '
+            'date, dose 1 falls due no later than $shownFrom.'
+      : 'The transplant was first recorded on $first; the forecast counts '
+            'from that date as the latest the transplant can have been.';
+  const action =
+      'Action: Enter the transplant date (month and year, or best estimate; '
+      'use the most recent transplant).';
+  final due = infant
+      ? 'No post-transplant Hib dose can be due before 6 months of age. '
+            'Confirm timing with the transplant team.'
+      : 'If it was at least $span ago, dose 1 is due now.';
+  const wrongCode =
+      'If the patient has not had a stem cell transplant, correct the '
+      'problem list and the routine schedule will apply.';
+  return (
+    code: 'transplant-date-needed',
+    text: [
+      missing,
+      ?notCounted,
+      recommended,
+      recorded,
+      action,
+      due,
+      wrongCode,
+    ].join(' '),
+    references: references,
+    observations: const [stemCellTransplantObservation],
+  );
 }
 
 /// Whether antiretroviral therapy is recorded (120) but none of it is known

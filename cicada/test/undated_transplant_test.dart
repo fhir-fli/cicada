@@ -1,0 +1,343 @@
+import 'package:cicada/cicada.dart';
+import 'package:fhir_r4/fhir_r4.dart';
+import 'package:test/test.dart';
+
+/// OpenEvidence 2026-12-29 (cicada_generator/lib/crosswalk/oe_answers/
+/// undated-transplant-hib-2026-12-29.md). A stem cell transplant recorded
+/// with no transplant date: "Count none of the doses on record unless one can
+/// be shown to fall at least 6 months after the transplant"; "The transplant
+/// happened between birth and the date a 'transplant status' code was first
+/// recorded"; a dose "At least 6 months after the code was first recorded"
+/// counts; "Code first recorded 6 or more months ago: dose 1 is due now";
+/// "Code recorded less than 6 months ago, or its date is unknown: give no
+/// firm due date"; "Any recent uncounted dose: still keep at least 4 weeks
+/// before the next one"; a note "in every undated case, until a date is
+/// entered or three doses are proven valid".
+
+const _cdsi =
+    'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes';
+const _icd = 'http://hl7.org/fhir/sid/icd-10-cm';
+
+Map<String, dynamic> _condition(
+  String id,
+  String code, {
+  String system = _cdsi,
+  String? onset,
+  String? recorded,
+}) => {
+  'name': 'condition',
+  'resource': {
+    'resourceType': 'Condition',
+    'id': id,
+    'clinicalStatus': {
+      'coding': [
+        {
+          'system': 'http://terminology.hl7.org/CodeSystem/condition-clinical',
+          'code': 'active',
+        },
+      ],
+    },
+    'code': {
+      'coding': [
+        {'system': system, 'code': code},
+      ],
+    },
+    'subject': {'reference': 'Patient/1'},
+    'onsetDateTime': ?onset,
+    'recordedDate': ?recorded,
+  },
+};
+
+Map<String, dynamic> _dose(String id, String date) => {
+  'name': 'immunization',
+  'resource': {
+    'resourceType': 'Immunization',
+    'id': id,
+    'status': 'completed',
+    'patient': {'reference': 'Patient/1'},
+    'vaccineCode': {
+      'coding': [
+        {'system': 'http://hl7.org/fhir/sid/cvx', 'code': '48'},
+      ],
+    },
+    'occurrenceDateTime': date,
+  },
+};
+
+ForecastResult _forecast(
+  String birthDate,
+  String assessmentDate,
+  List<Map<String, dynamic>> records,
+) => evaluateForForecast(
+  Parameters.fromJson(<String, dynamic>{
+    'resourceType': 'Parameters',
+    'parameter': [
+      {'name': 'assessmentDate', 'valueDate': assessmentDate},
+      {
+        'name': 'patient',
+        'resource': {
+          'resourceType': 'Patient',
+          'id': '1',
+          'birthDate': birthDate,
+          'gender': 'female',
+        },
+      },
+      ...records,
+    ],
+  }),
+);
+
+/// The forecast of the transplant series. CDSi Chapter 9 gives a patient
+/// with a risk and a standard best series one forecast for each.
+VaccineGroupForecast _hib(ForecastResult r) =>
+    r.vaccineGroupForecasts['Hib']!.singleWhere((f) => f.isRiskForecast);
+
+/// The transplant series as the engine evaluated it.
+VaxSeries _series(ForecastResult r) => [
+  for (final group in r.agMap['Hib']!.groups.values)
+    for (final s in group.series)
+      if (s.series.seriesName == 'Hib risk 3-dose series') s,
+].single;
+
+int _valid(ForecastResult r) =>
+    _series(r).evaluatedDoses
+        .where((d) => d.evalStatus == EvalStatus.valid)
+        .length;
+
+List<ClinicalNote> _note(ForecastResult r) => r.patient.clinicalNotes
+    .where((n) => n.code == 'transplant-date-needed')
+    .toList();
+
+void main() {
+  group("OpenEvidence's infant: 11 weeks old, doses at 7 and 11 weeks", () {
+    for (final recorded in [null, '2026-03-19']) {
+      test('neither dose counts and no date is forecast '
+          '(code recorded: $recorded)', () {
+        final r = _forecast('2026-01-01', '2026-03-19', [
+          _dose('h1', '2026-02-19'),
+          _dose('h2', '2026-03-19'),
+          _condition('t', '004', recorded: recorded),
+        ]);
+        expect(_valid(r), 0);
+        final f = _hib(r);
+        expect(f.status, SeriesStatus.notComplete);
+        expect(f.forecastReason, ForecastReason.transplantDateNeeded);
+        expect(f.earliestDate, isNull);
+        expect(f.recommendedDate, isNull);
+        expect(f.pastDueDate, isNull);
+        // Dose 1 of the transplant series: the two doses the routine series
+        // counts are not counted here.
+        expect(f.doseNumber, 1);
+        final text = _note(r).single.text;
+        expect(text, contains('2 Hib doses on record were not counted'));
+        expect(
+          text,
+          contains(
+            'No post-transplant Hib dose can be due before 6 months of age',
+          ),
+        );
+        expect(text, isNot(contains('dose 1 is due now')));
+        if (recorded != null) expect(text, contains('2026/09/19'));
+        // The routine series is forecast beside it, as with a dated
+        // transplant (CDSi Chapter 9): its third dose, recommended at 6
+        // months of age.
+        expect(
+          r.vaccineGroupForecasts['Hib']!
+              .singleWhere((f) => !f.isRiskForecast)
+              .recommendedDate,
+          VaxDate(2026, 7, 1),
+        );
+      });
+    }
+  });
+
+  test('an adult with childhood doses: none count, dose 1 is due, timed from '
+      'the date the code was first recorded', () {
+    final r = _forecast('1980-01-01', '2026-12-29', [
+      _dose('h1', '1980-03-01'),
+      _dose('h2', '1980-05-01'),
+      _dose('h3', '1981-03-01'),
+      _condition('t', 'Z94.84', system: _icd, recorded: '2020-05-01'),
+    ]);
+    expect(_valid(r), 0);
+    final f = _hib(r);
+    expect(f.status, SeriesStatus.notComplete);
+    expect(f.forecastReason, isNot(ForecastReason.transplantDateNeeded));
+    expect(f.earliestDate, VaxDate(2020, 11, 1));
+    final text = _note(r).single.text;
+    expect(text, contains('3 Hib doses on record were not counted'));
+    expect(text, contains('dose 1 is due now'));
+  });
+
+  test('the onset is used before the recorded date, and the earliest record '
+      'is the first', () {
+    final r = _forecast('1980-01-01', '2026-12-29', [
+      _condition(
+        'a',
+        'Z94.84',
+        system: _icd,
+        onset: '2019-02-01',
+        recorded: '2024-06-01',
+      ),
+      _condition('b', 'Z94.84', system: _icd, recorded: '2022-01-01'),
+    ]);
+    expect(_hib(r).earliestDate, VaxDate(2019, 8, 1));
+  });
+
+  test('a dose 6 months or more after the code was first recorded counts', () {
+    final r = _forecast('1980-01-01', '2026-12-29', [
+      _dose('h1', '2026-05-31'),
+      _dose('h2', '2026-06-01'),
+      _condition('t', '004', onset: '2025-12-01'),
+    ]);
+    // 2026-05-31 is a day short; 2026-06-01 is 6 months after.
+    expect(_valid(r), 1);
+    expect(_series(r).doses.first.evalStatus, EvalStatus.notValid);
+    // Dose 2 is 4 weeks after the counted dose.
+    expect(_hib(r).earliestDate, VaxDate(2026, 6, 29));
+    expect(
+      _note(r).single.text,
+      contains('1 Hib dose on record was not counted'),
+    );
+  });
+
+  test('code first recorded under 6 months ago: no date, and the note gives '
+      'the latest date dose 1 could fall due', () {
+    final r = _forecast('1980-01-01', '2026-12-29', [
+      _condition('t', '004', onset: '2026-10-29'),
+    ]);
+    final f = _hib(r);
+    expect(f.status, SeriesStatus.notComplete);
+    expect(f.forecastReason, ForecastReason.transplantDateNeeded);
+    expect(f.earliestDate, isNull);
+    final text = _note(r).single.text;
+    expect(text, contains('2027/04/29'));
+    expect(text, isNot(contains('were not counted')));
+  });
+
+  test('exactly 6 months after the code was first recorded, dose 1 is due', () {
+    final r = _forecast('1980-01-01', '2026-12-29', [
+      _condition('t', '004', onset: '2026-06-29'),
+    ]);
+    expect(_hib(r).forecastReason, isNot(ForecastReason.transplantDateNeeded));
+    expect(_hib(r).earliestDate, VaxDate(2026, 12, 29));
+  });
+
+  test('a recent dose that did not count still puts the next one 4 weeks '
+      'later', () {
+    final r = _forecast('1980-01-01', '2026-12-29', [
+      _dose('h1', '2026-12-10'),
+      _condition('t', '004', onset: '2026-06-20'),
+    ]);
+    expect(_valid(r), 0);
+    expect(_hib(r).earliestDate, VaxDate(2027, 1, 7));
+    expect(_hib(r).recommendedDate, VaxDate(2027, 1, 7));
+  });
+
+  test('three doses shown to be after the transplant: complete, no note', () {
+    final r = _forecast('1980-01-01', '2026-12-29', [
+      _dose('h1', '2026-01-10'),
+      _dose('h2', '2026-02-10'),
+      _dose('h3', '2026-03-10'),
+      _condition('t', '004', onset: '2025-06-01'),
+    ]);
+    expect(_valid(r), 3);
+    expect(_hib(r).status, SeriesStatus.complete);
+    expect(_note(r), isEmpty);
+  });
+
+  test('a dated transplant is read as before: no note, CDSi intervals', () {
+    final r = _forecast('1980-01-01', '2026-12-29', [
+      _dose('h0', '1980-03-01'),
+      _dose('h1', '2026-08-01'),
+      _condition('t', '004'),
+      _condition('d', '171', onset: '2026-01-15'),
+    ]);
+    expect(_valid(r), 1);
+    expect(_hib(r).earliestDate, VaxDate(2026, 8, 29));
+    expect(_note(r), isEmpty);
+  });
+
+  group(
+    'a completed transplant Procedure with a date dates the transplant',
+    () {
+      Map<String, dynamic> procedure(
+        String id, {
+        String? performed,
+        String status = 'completed',
+      }) => {
+        'name': 'procedure',
+        'resource': {
+          'resourceType': 'Procedure',
+          'id': id,
+          'status': status,
+          'code': {
+            'coding': [
+              {'system': 'http://snomed.info/sct', 'code': '234336002'},
+            ],
+          },
+          'subject': {'reference': 'Patient/1'},
+          'performedDateTime': ?performed,
+        },
+      };
+
+      test('the later of two transplants is the one doses count from', () {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          _dose('h1', '2020-06-01'),
+          _dose('h2', '2020-07-01'),
+          _dose('h3', '2020-08-01'),
+          procedure('p1', performed: '2019-02-01'),
+          procedure('p2', performed: '2024-03-01'),
+        ]);
+        expect(
+          observationEventDate(r.patient.observations.observation, '171'),
+          VaxDate(2024, 3, 1),
+        );
+        expect(_valid(r), 0);
+        expect(_hib(r).status, SeriesStatus.notComplete);
+        expect(_hib(r).earliestDate, VaxDate(2024, 9, 1));
+        // Dated: CDSi's own rules, no note.
+        expect(_note(r), isEmpty);
+      });
+
+      test('with no date it is a transplant with no date', () {
+        final r = _forecast('1980-01-01', '2026-12-29', [
+          _dose('h1', '2020-06-01'),
+          procedure('p1'),
+        ]);
+        expect(_valid(r), 0);
+        expect(_hib(r).forecastReason, ForecastReason.transplantDateNeeded);
+        expect(_note(r), hasLength(1));
+      });
+    },
+  );
+
+  test('the reply marks the held forecast conditional, with the reason', () {
+    final reply = forecastFromParameters(
+      Parameters.fromJson(<String, dynamic>{
+        'resourceType': 'Parameters',
+        'parameter': [
+          {'name': 'assessmentDate', 'valueDate': '2026-12-29'},
+          {
+            'name': 'patient',
+            'resource': {
+              'resourceType': 'Patient',
+              'id': '1',
+              'birthDate': '1980-01-01',
+              'gender': 'female',
+            },
+          },
+          _condition('t', '004'),
+        ],
+      }),
+    );
+    final json = reply.toJson().toString();
+    expect(json, contains('transplant-date-needed'));
+    expect(json, contains('conditional'));
+    expect(
+      json,
+      contains('Needed, on hold until the transplant date is entered'),
+    );
+    expect(json, isNot(contains('CD4')));
+  });
+}

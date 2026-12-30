@@ -678,6 +678,29 @@ test cases send CDSi observation codes directly and never reach this path**;
   series. Not built: drug-specific waits (anti-B-cell 6 months, leflunomide, alemtuzumab, cladribine,
   steroid dose) and reading CD4 results; both need drug and lab codes mapped first.
 
+- 2026-12-29 (Grey "yes"), a stem cell transplant (004) with no transplant date (171, neither start
+  nor end): OpenEvidence 2026-12-29 (`oe_answers/undated-transplant-hib-2026-12-29.md`), a deliberate
+  departure from Table 6-17's 01/01/1900 (CDC-REPORT.md finding 16). `undatedTransplant`
+  (`utils/observation_end_rules.dart`) gives the earliest date on a 004 record (a Condition's onset,
+  else its recordedDate) as the latest the transplant can have been. A Hib dose counts toward "Hib
+  risk 3-dose series" only from that date plus the interval's minimum (6 months); otherwise it reads
+  Not Valid, interval too short (no "undetermined" status exists). With that date 6 months or more
+  before the assessment the forecast counts from it; otherwise, or with no dated record, the series
+  is Not Complete with no dates, reason transplant-date-needed, ImmDS `conditional`
+  (`VaxSeries._applyUndatedTransplant`, `ForecastReason.isOnHold`). A dose that did not count still
+  puts the next 4 weeks later. Note transplant-date-needed (written after the forecast, in
+  `evaluateForForecast`) until 171 is dated or the series is complete. The routine Hib series is
+  still forecast beside it for a child young enough, as with a dated transplant (CDSi Chapter 9).
+  No chart code maps to 171 (0 map targets, 2026-12-29). 004 is reached by 12 ICD-10-CM codes
+  (Z94.81, Z94.84, T86.0x, T86.5, D89.81x) and two SNOMED CT procedure codes with their subtypes
+  (234336002, 23719005); no CPT or ICD-10-PCS code reaches it. A completed Procedure that asserts
+  004 and has a performed date also asserts 171 on that date (`patient_for_assessment.dart`), so
+  two transplants are read by the later one (CALCDTINT-9); a transplant known only from a Condition
+  is undated. In the both-ways test the version 2 side dates an undated record by the message
+  (2026-12-22 ruling, R3), so the note's record-date sentence is left out of that comparison. With
+  a dated transplant the data's absolute minimum of 0 days still makes a dose valid the day after
+  it; that is asked of CDC in finding 16, not changed.
+
 ### ImmDS Server
 
 `bin/server.dart` runs a Shelf HTTP server implementing the ImmDS forecast operations:

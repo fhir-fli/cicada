@@ -1,11 +1,11 @@
-# Fifteen defects to report to CDC — CDSi 4.66-508
+# Sixteen defects to report to CDC — CDSi 4.66-508
 
 Found on 4.65-508. All nine were checked again on 2026-11-28 against 4.66-508
 (published 2026-10-09), in its Excel and its XML, and all nine are still there.
 Its release notes mention none of them.
 
 Found while running cicada against the published test cases. Findings 1-3 and
-7-14 are defects in the **supporting data**, 15 is a gap in the **logic
+7-14 are defects in the **supporting data**, 15 and 16 are gaps in the **logic
 specification**, 4 is a defective **test
 expectation**, 6 is an indication asked for by a test and carried by no series
 that could apply to that patient, and 5 is the underlying-conditions workbook as
@@ -504,6 +504,48 @@ and whether a patient who already has a valid dose in the series is exempt).
 
 Cicada treats a series the patient is too young to start, and has no dose
 in, as Not Recommended with no dates, for every series type.
+
+---
+
+## 16. A stem cell transplant with no transplant date counts every earlier Hib dose
+
+Added 2026-12-29.
+
+"Hib risk 3-dose series" is indicated by observation 004 (Recipient of a
+hematopoietic stem cell transplant). Its dose 1 has one interval, measured
+from observation 171 (Date of hematopoietic stem cell transplant): absolute
+minimum 0 days, minimum 6 months. The series text says "6 to 12 months after a
+successful transplant, regardless of vaccination history".
+
+A record can carry 004 without 171: a problem-list code says the patient is a
+transplant recipient and gives no transplant date. CALCDTINT-9 then has no
+reference date, and Table 6-17 assumes 01/01/1900 for the absolute minimum
+and minimum interval dates. Every Hib dose on record passes the interval,
+whenever it was given. Three childhood doses given years before the
+transplant complete the post-transplant series, and the revaccination the
+series exists for is never forecast. Test case `2016-UC-0060` is such a
+record: a 2.5-month-old with 004, no 171, and two doses that both count.
+
+An independent evidence review (OpenEvidence, 2026-12-29) answered that an
+undated transplant should validate no dose: "The 1900 default makes every
+dose pass the '6 months after' test, so missing data becomes evidence of
+protection."
+
+**Fix:** a rule for an interval from a relevant observation whose date is
+missing: the dose does not satisfy the interval, and the forecast says the
+date is needed.
+
+**A second question on the same interval.** With a dated transplant, the
+absolute minimum interval of 0 days makes a Hib dose given the day after the
+transplant valid (measured in cicada: transplant 2026-01-15, dose 2026-02-15,
+evaluated Valid as dose 1). ACIP's text, and the series' own description, put
+dose 1 at 6 to 12 months after the transplant. Is 0 days intended?
+
+Cicada counts a dose after an undated transplant only when it is at least 6
+months after the earliest date on a transplant record, forecasts from that
+date when it is 6 months or more in the past, and otherwise gives the series
+no dates with a note asking for the transplant date. With a dated transplant
+it follows the data as published.
 
 One more test case belongs under finding 5 and was left out of it:
 `2016-UC-0165` (pneumococcal, the same interval question as `2016-UC-0173`
