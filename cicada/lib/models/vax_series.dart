@@ -294,6 +294,23 @@ class VaxSeries {
     updateTargetDose(seriesDose);
   }
 
+  /// Whether the patient is younger than this series' minimum age to start
+  /// and has not started it. Table A-1 defines Minimum Age To Start as "the
+  /// earliest age an antigen series may be started"; the basis and history
+  /// are on the gate in [forecast] (CDC-REPORT.md finding 15).
+  ///
+  /// Also read by the best patient series step for a contraindicated antigen,
+  /// whose series never reach [forecast]: until 2026-12-30 a contraindicated
+  /// 2-month-old's pneumococcal dose was reported "not valid, too young" from
+  /// "Pneumococcal 50+ 1-dose PCV series" (CDC case 2016-UC-0014), which the
+  /// same child without the contraindication is never judged by.
+  bool get beforeMinimumAgeToStart {
+    final minAgeToStart = series.selectSeries?.minAgeToStart;
+    return minAgeToStart != null &&
+        evaluatedDoses.isEmpty &&
+        assessmentDate < dob.change(minAgeToStart);
+  }
+
   void forecast(
     List<VaccineContraindication> vaccineContraindications,
     bool evidenceOfImmunity,
@@ -336,10 +353,7 @@ class VaxSeries {
     /// the group answered Not Complete where CDSi says Aged Out
     /// (`2023-0034`). Not Recommended is dismissed by 8.14 the same way Aged
     /// Out is, which leaves the aged-out infant series to speak for the group.
-    final minAgeToStart = series.selectSeries?.minAgeToStart;
-    if (minAgeToStart != null &&
-        evaluatedDoses.isEmpty &&
-        assessmentDate < dob.change(minAgeToStart)) {
+    if (beforeMinimumAgeToStart) {
       shouldRecieveAnotherDose = false;
       seriesStatus = SeriesStatus.notRecommended;
       forecastReason = ForecastReason.patientHasNotReachedTheMinimumAgeToStart;

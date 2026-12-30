@@ -275,6 +275,13 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
     // other non-aged-out risk series exist in the same group, use one of
     // those as a fallback (the patient still qualifies for the risk series
     // but the scoring picked an age-restricted product series).
+    // A contraindicated series never reached the minimum age to start gate
+    // in VaxSeries.forecast (Table A-1, CDC-REPORT.md finding 15), so it is
+    // asked here: a series the patient cannot start does not speak for them.
+    if (pri.seriesStatus == SeriesStatus.contraindicated &&
+        pri.beforeMinimumAgeToStart) {
+      continue;
+    }
     if (pri.seriesStatus == SeriesStatus.agedOut ||
         pri.seriesStatus == SeriesStatus.notRecommended) {
       if (pri.series.seriesType == SeriesType.risk) {
