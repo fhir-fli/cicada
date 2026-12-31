@@ -220,6 +220,7 @@ class ForecastView {
     // varicella card, an age-60 note on a child's HepB), not for this one.
     final notes = <String>[
       if (f.forecastReason != null) '${f.forecastReason}.',
+      ?f.pregnancyCaution,
     ];
     return ForecastCard(
       title: f.vaccineGroupName,

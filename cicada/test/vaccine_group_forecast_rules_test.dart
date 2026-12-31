@@ -214,6 +214,21 @@ void main() {
         reason: why,
       );
     }
+    // A pregnancy dated only by a third-trimester code still asks for the
+    // gestational age when the 50-74 series is the one forecast.
+    final reply = jsonEncode(
+      buildImmdsResponse(
+        _patient(
+          born: '1976-05-01',
+          assessed: '2026-10-15',
+          observations: ['254'],
+          conditions: {'Z34.93': '2026-10-01'},
+        ),
+      ).toJson(),
+    );
+    expect(reply, contains('rsv-vaccine-in-pregnancy'));
+    expect(reply, contains('32 weeks 0 days through 36 weeks 6 days'));
+    expect(reply, contains('confirm-gestational-age'));
     final notPregnant = _patient(
       born: '1976-05-01',
       assessed: '2026-10-15',
@@ -284,6 +299,7 @@ ForecastResult _patient({
   List<(String, String)> doses = const [],
   ForecastMode mode = ForecastMode.cdc,
   Map<String, String> dates = const {},
+  Map<String, String> conditions = const {},
 }) => evaluateForForecast(
   Parameters.fromJson({
     'resourceType': 'Parameters',
@@ -312,6 +328,21 @@ ForecastResult _patient({
                 {'system': 'http://hl7.org/fhir/sid/cvx', 'code': cvx},
               ],
             },
+          },
+        },
+      for (final MapEntry(key: code, value: recorded) in conditions.entries)
+        {
+          'name': 'condition',
+          'resource': {
+            'resourceType': 'Condition',
+            'id': 'c1',
+            'code': {
+              'coding': [
+                {'system': 'http://hl7.org/fhir/sid/icd-10-cm', 'code': code},
+              ],
+            },
+            'recordedDate': recorded,
+            'subject': {'reference': 'Patient/p'},
           },
         },
       for (final code in observations)

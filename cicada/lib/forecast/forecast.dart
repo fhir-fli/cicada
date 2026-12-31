@@ -35,6 +35,7 @@ class VaccineGroupForecast {
     this.supportingReferences = const <SupportingResource>[],
     this.forecastReason,
     this.forecastReasons = const [],
+    this.pregnancyCaution,
     this.administrativeGuidance,
     this.contraindicatedCvxCodes = const <String>[],
     this.contributingSeries = const <VaxSeries>[],
@@ -81,6 +82,12 @@ class VaccineGroupForecast {
   /// that holds a dose first; [forecastReason] is the first of them. Until
   /// 2026-12-30 only that one was kept.
   final List<ForecastReason> forecastReasons;
+
+  /// Set when the patient is recorded as pregnant and this dose comes from a
+  /// series that is not timed to the pregnancy: what to check before giving
+  /// it. Shown with the forecast, and sent as the note
+  /// rsv-vaccine-in-pregnancy.
+  final String? pregnancyCaution;
 
   /// The series' own administrative guidance from the CDSi supporting data.
   /// Emitted in `recommendation.description`.
@@ -313,24 +320,41 @@ _limitedByPregnancy(VaxSeries best, VaxAntigen antigen) {
   );
 }
 
-/// The clinician's note that goes with [_limitedByPregnancy]: the version 2
-/// reply names a vaccine group, not a product, so the sentence has to.
+/// What the clinician must read with a forecast [_limitedByPregnancy]
+/// ([VaccineGroupForecast.pregnancyCaution]). Not a CDSi rule: the series
+/// forecast has no interval from the onset of pregnancy (CALCDTINT-9), so
+/// nothing in it holds the dose to a week. The weeks and the reason are the
+/// Abrysvo label's (DailyMed, published 2026-07-20, read 2026-12-31): "To
+/// avoid the potential risk of preterm birth with use of ABRYSVO before 32
+/// weeks of gestation, administer ABRYSVO as indicated in pregnant individuals
+/// at 32 through 36 weeks gestational age"; the days and months are CDC's
+/// maternal recommendation, as in the note confirm-gestational-age.
+String? _pregnancyCaution(VaxSeries best, VaxAntigen antigen) {
+  if (antigen.targetDisease != 'RSV' ||
+      _limitedByPregnancy(best, antigen) == null) {
+    return null;
+  }
+  return 'Recorded as pregnant, but this RSV dose is forecast from '
+      '"${best.series.seriesName}" and is not timed to the pregnancy. If '
+      'pregnant, give only Abrysvo (CVX 305), and only at 32 weeks 0 days '
+      'through 36 weeks 6 days, September through January; before 32 weeks '
+      'it may raise the risk of preterm birth. Confirm the pregnancy and its '
+      'dates first. If the pregnancy has ended, correct the record.';
+}
+
+/// [VaccineGroupForecast.pregnancyCaution] as a note for the reply: version 2
+/// names a vaccine group, not a product, so the sentence has to.
 ClinicalNote? _rsvInPregnancyNote(
-  VaxAntigen? rsv,
-  Map<String, List<VaxSeries>> bestPatientSeries,
+  Map<String, List<VaccineGroupForecast>> forecasts,
 ) {
-  if (rsv == null) return null;
-  final limited = (bestPatientSeries[rsv.targetDisease] ?? const [])
-      .where((s) => _limitedByPregnancy(s, rsv) != null)
+  final caution = (forecasts['RSV'] ?? const <VaccineGroupForecast>[])
+      .map((f) => f.pregnancyCaution)
+      .nonNulls
       .firstOrNull;
-  if (limited == null) return null;
+  if (caution == null) return null;
   return (
     code: 'rsv-vaccine-in-pregnancy',
-    text:
-        'Recorded as pregnant. Abrysvo (CVX 305) is the only RSV vaccine '
-        'licensed in pregnancy. The RSV dose forecast here is from '
-        '"${limited.series.seriesName}" and is not timed to the pregnancy: '
-        'confirm the pregnancy and its dates before giving it.',
+    text: caution,
     references: const <String>[],
     observations: const <String>[],
   );
@@ -818,6 +842,7 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
                 if (pregnancy?.undated ?? false)
                   ForecastReason.pregnancyTimingUnknown,
               ],
+              pregnancyCaution: _pregnancyCaution(best, antigen),
               administrativeGuidance: pregnancy == null
                   ? detail.guidance
                   : [?detail.guidance, ?pregnancy.guidance].join('\n'),
@@ -1254,7 +1279,7 @@ ForecastResult evaluateForForecast(
 
   final notes = <ClinicalNote>[
     ?_undatedTransplantNote(patient, agMap),
-    ?_rsvInPregnancyNote(agMap['RSV'], bestPatientSeries),
+    ?_rsvInPregnancyNote(vaccineGroupForecasts),
   ];
   return (
     patient: notes.isEmpty

@@ -600,7 +600,7 @@ test cases send CDSi observation codes directly and never reach this path**;
   (subpotent reason partial/partialdose) count only for rotavirus and LAIV; two same-day partials
   combine under five tests. Notes for the clinician travel as `outcome` warnings
   (clinical-check: recalled-dose-not-counted, recalled-live-dose, confirm-gestational-age,
-  pregnancy-timing-unknown, tdap-in-pregnancy, partial-doses-combined, partial-doses-to-review).
+  rsv-vaccine-in-pregnancy (2026-12-31), pregnancy-timing-unknown, tdap-in-pregnancy, partial-doses-combined, partial-doses-to-review).
   Moved 2023-UC-0051 (already ruled) to window closed.
   OpenEvidence 2026-12-25 (`oe_answers/engine-pregnancy-split-rsv-note-2026-12-25.md`): sources more
   than 6 weeks apart are one pregnancy in conflict when the older is a gestational-age or Z3A
@@ -907,7 +907,8 @@ series of any antigen.
   recorded as pregnant now (dated or not) the engine's RSV 50-74 forecast names only the
   vaccine both series prefer (CVX 305 Abrysvo; the FHIR reply still lists the group code
   304 first, and version 2 sends only the group code), with the pregnant series' guidance
-  and the note rsv-vaccine-in-pregnancy, plus the reason pregnancy-timing-unknown when
+  and `pregnancyCaution` on the forecast (Abrysvo only, 32w0d to 36w6d: the label), shown
+  on both cards and sent as the note rsv-vaccine-in-pregnancy, plus the reason pregnancy-timing-unknown when
   undated (`_limitedByPregnancy`; ours, not CDSi's). Whether that dose should be given at
   all early or late in a dated pregnancy is asked of OpenEvidence (OE-PASTE/003). CDC-REPORT.md finding 19.
   (3) a contraindicated series the patient is too young to start is not best.

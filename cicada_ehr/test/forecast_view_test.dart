@@ -151,6 +151,44 @@ Parameters _pertussisAllergy() => Parameters.fromJson(<String, dynamic>{
   ],
 });
 
+Map<String, dynamic> _observation(String code) => {
+  'name': 'observation',
+  'resource': <String, dynamic>{
+    'resourceType': 'Observation',
+    'id': 'o$code',
+    'status': 'final',
+    'subject': {'reference': 'Patient/p'},
+    'code': {
+      'coding': [
+        {
+          'system': 'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes',
+          'code': code,
+        },
+      ],
+    },
+  },
+};
+
+/// A woman of 50 recorded as pregnant (007) with chronic cardiovascular
+/// disease (254): her RSV dose comes from the age 50-74 series.
+Parameters _pregnantAt50() => Parameters.fromJson(<String, dynamic>{
+  'resourceType': 'Parameters',
+  'parameter': <Map<String, dynamic>>[
+    {'name': 'assessmentDate', 'valueDate': '2026-10-15'},
+    {
+      'name': 'patient',
+      'resource': <String, dynamic>{
+        'resourceType': 'Patient',
+        'id': 'p',
+        'birthDate': '1976-05-01',
+        'gender': 'female',
+      },
+    },
+    _observation('007'),
+    _observation('254'),
+  ],
+});
+
 void main() {
   final parameters = _chart();
   final patient =
@@ -274,4 +312,22 @@ void main() {
       expect(rows['Recommended'], 'May 10, 2024');
     },
   );
+
+  test('an RSV card for a woman recorded as pregnant says when it may be '
+      'given', () {
+    final chart = _pregnantAt50();
+    final woman =
+        chart.parameter!
+                .firstWhere((p) => p.name.valueString == 'patient')
+                .resource!
+            as Patient;
+    final card = ForecastView.of(
+      evaluateForForecast(chart),
+      woman,
+    ).sections.expand((s) => s.cards).singleWhere((c) => c.title == 'RSV');
+    expect(
+      card.notes.last,
+      contains('32 weeks 0 days through 36 weeks 6 days'),
+    );
+  });
 }

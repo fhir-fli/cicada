@@ -113,6 +113,44 @@ Parameters _pertussisAllergy() => Parameters.fromJson(<String, dynamic>{
   ],
 });
 
+Map<String, dynamic> _observation(String code) => {
+  'name': 'observation',
+  'resource': <String, dynamic>{
+    'resourceType': 'Observation',
+    'id': 'o$code',
+    'status': 'final',
+    'subject': {'reference': 'Patient/p'},
+    'code': {
+      'coding': [
+        {
+          'system': 'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes',
+          'code': code,
+        },
+      ],
+    },
+  },
+};
+
+/// A woman of 50 recorded as pregnant (007) with chronic cardiovascular
+/// disease (254): her RSV dose comes from the age 50-74 series.
+Parameters _pregnantAt50() => Parameters.fromJson(<String, dynamic>{
+  'resourceType': 'Parameters',
+  'parameter': <Map<String, dynamic>>[
+    {'name': 'assessmentDate', 'valueDate': '2026-10-15'},
+    {
+      'name': 'patient',
+      'resource': <String, dynamic>{
+        'resourceType': 'Patient',
+        'id': 'p',
+        'birthDate': '1976-05-01',
+        'gender': 'female',
+      },
+    },
+    _observation('007'),
+    _observation('254'),
+  ],
+});
+
 Future<void> _pump(WidgetTester tester, List<VaccineGroupForecast> fs) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -188,6 +226,21 @@ void main() {
     expect(find.text('Note'), findsOneWidget);
     expect(find.text('On hold'), findsNothing);
     expect(find.textContaining('(CVX 305)'), findsOneWidget);
+  });
+
+  testWidgets('an RSV card for a woman recorded as pregnant says when it may '
+      'be given', (tester) async {
+    await _pump(
+      tester,
+      ForecastService.runForecastOnChart(_pregnantAt50())
+          .vaccineGroupForecasts['RSV']!,
+    );
+    await tester.tap(find.text('RSV'));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('32 weeks 0 days through 36 weeks 6 days'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a contraindicated card names the antigens still due and their '

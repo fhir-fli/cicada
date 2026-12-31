@@ -474,7 +474,14 @@ List<OperationOutcomeIssue> _clinicalNoteIssues(ForecastResult result) => [
       // also asks for confirmation "before giving RSV vaccine"; out of season
       // no RSV vaccine is given, so it is hidden too (our reading).
       'confirm-gestational-age' =>
-        _pregnancySeriesOwes(result, 'RSV') && _rsvInSeason(result),
+        // Also when another series' RSV dose is forecast for a patient
+        // recorded as pregnant: until 2026-12-31 (pull request 119) the note
+        // went missing there.
+        (_pregnancySeriesOwes(result, 'RSV') ||
+                (result.vaccineGroupForecasts['RSV'] ??
+                        const <VaccineGroupForecast>[])
+                    .any((f) => f.pregnancyCaution != null)) &&
+            _rsvInSeason(result),
       _ => true,
     })
       OperationOutcomeIssue(

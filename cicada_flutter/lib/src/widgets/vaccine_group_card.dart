@@ -115,6 +115,16 @@ class VaccineGroupCard extends StatelessWidget {
                       ForecastView.vaccines(forecast),
                     ),
                 ],
+                if (forecast.pregnancyCaution case final caution?)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      caution,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.error,
+                      ),
+                    ),
+                  ),
                 if (forecast.status == SeriesStatus.complete)
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
