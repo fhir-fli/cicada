@@ -122,6 +122,10 @@ void main() {
     );
     expect(travel.contributingSeries, hasLength(3));
     expect(travel.earliestDate, VaxDate(2024, 7, 10));
+    expect(travel.seriesGroupName!.split(' / ').toSet(), {
+      'Increased Risk Infant',
+      'Increased Risk',
+    });
     expect(mmr.where((f) => f.isRiskForecast), hasLength(2));
     for (final f in mmr) {
       if (f.earliestDate == null || f.latestDate == null) continue;
@@ -130,8 +134,8 @@ void main() {
   });
 
   test('FORECASTDN-1: a risk forecast is numbered by its own series', () {
-    // Four childhood polio doses, adult traveller (054): none counts in
-    // "Polio risk adult series" (CDC-REPORT.md finding 21).
+    // Four childhood polio doses, poliovirus laboratory worker (054): none
+    // counts in "Polio risk adult series" (CDC-REPORT.md finding 21).
     final polio = _patient(
       born: '1977-11-23',
       assessed: '2016-04-04',
@@ -144,6 +148,46 @@ void main() {
       ],
     ).vaccineGroupForecasts['Polio']!;
     expect(polio.singleWhere((f) => f.isRiskForecast).doseNumber, 1);
+  });
+
+  test('a woman of 65 with heart disease and an undated pregnancy record '
+      'keeps the RSV 50-74 dose', () {
+    // Both risk series are in series group 2; the undated one was the
+    // prioritized series and the dose due disappeared.
+    final result = _patient(
+      born: '1961-05-01',
+      assessed: '2026-10-15',
+      observations: ['007', '254'],
+    );
+    final due = result.vaccineGroupForecasts['RSV']!.singleWhere(
+      (f) => f.seriesName == 'RSV risk 50-74 years 1-dose series',
+    );
+    expect(due.status, SeriesStatus.notComplete);
+    expect(due.earliestDate, VaxDate(2011, 5, 1));
+    expect(
+      jsonEncode(buildImmdsResponse(result).toJson()),
+      contains('pregnancy-timing-unknown'),
+      reason: 'the note still asks for the due date',
+    );
+  });
+
+  test('the reply numbers the dose still due in a contraindicated group', () {
+    final reply = buildImmdsResponse(
+      _patient(
+        born: '2024-01-10',
+        assessed: '2024-05-20',
+        observations: ['086'],
+        doses: [('20', '2024-03-10')],
+      ),
+    );
+    final numbers = [
+      for (final p in reply.parameter!)
+        if (p.resource case final ImmunizationRecommendation r)
+          for (final x in r.recommendation)
+            if (jsonEncode(x.toJson()).contains('Diphtheria'))
+              x.doseNumberString?.valueString,
+    ];
+    expect(numbers, ['2']);
   });
 
   test('a woman over 75 with an undated pregnancy record keeps the RSV dose '

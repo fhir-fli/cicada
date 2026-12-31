@@ -177,13 +177,24 @@ class ForecastView {
     return plural(years, 'year');
   }
 
+  /// The antigens still due in a vaccine group whose own status says no dose:
+  /// a child allergic to pertussis vaccine reads Contraindicated for
+  /// DTaP/Tdap/Td (Table 9-4) and is due diphtheria and tetanus. Null when the
+  /// status already says a dose is due, or none is.
+  static String? stillNeeded(VaccineGroupForecast f) =>
+      f.status == SeriesStatus.notComplete || f.antigensNeedingDose.isEmpty
+      ? null
+      : f.antigensNeedingDose.join(', ');
+
   static ForecastCard _card(VaccineGroupForecast f, ForecastCategory c) {
     final subtitles = <String>[
       if (f.antigenNames.length > 1) f.antigenNames.join(', '),
       if (f.isRiskForecast) _riskLine(f),
     ];
     final rows = <ForecastRow>[
-      if (f.status == SeriesStatus.notComplete) ...[
+      if (stillNeeded(f) case final needed?)
+        (label: 'Still needed', value: needed),
+      if (f.status == SeriesStatus.notComplete || stillNeeded(f) != null) ...[
         if (f.doseNumber != null)
           (label: 'Next dose', value: 'Dose ${f.doseNumber}'),
         if (_isSet(f.earliestDate))

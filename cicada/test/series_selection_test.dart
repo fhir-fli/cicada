@@ -27,6 +27,41 @@ List<Map<String, dynamic>> _parameters(Map<String, dynamic> json) =>
     (json['parameter'] as List).cast<Map<String, dynamic>>();
 
 void main() {
+  test('SELECTB-7 and SELECTSCORE-2: a contraindicated default is still the '
+      'default, so the other series are not scorable without a valid dose', () {
+    // No group in CDC's data has exactly this shape for one patient.
+    VaxSeries series(String name, {required bool isDefault}) => VaxSeries(
+      targetDisease: 'Test',
+      assessmentDate: VaxDate(2021, 1, 1),
+      dob: VaxDate(2020, 1, 1),
+      series: Series.fromJson({
+        'seriesName': name,
+        'seriesType': 'Standard',
+        'selectSeries': {'defaultSeries': isDefault ? 'Yes' : 'No'},
+        'seriesDose': [
+          {'doseNumber': 'Dose 1'},
+        ],
+      }),
+    );
+    final standing = series('default', isDefault: true)
+      ..seriesStatus = SeriesStatus.contraindicated;
+    final other = series('other', isDefault: false);
+    final group = VaxGroup(
+      targetDisease: 'Test',
+      vaccineGroup: 'Test',
+      vaccineGroupName: 'Test',
+      series: [standing, other],
+      assessmentDate: VaxDate(2021, 1, 1),
+      dob: VaxDate(2020, 1, 1),
+    );
+    final scorable = group.getScorableSeries(
+      group.getRelevantSeries(group.series),
+    );
+    expect(scorable, isEmpty);
+    // Table 8-3, fifth rule.
+    expect(group.getPrioritizedSeries(scorable, group.series), same(standing));
+  });
+
   test('SELECTBEST-2: a series with no preference loses a tie to one that '
       'has any', () {
     final group = evaluateForForecast(_case('2013-0337'))

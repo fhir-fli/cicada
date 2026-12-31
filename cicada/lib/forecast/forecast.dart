@@ -217,7 +217,12 @@ Set<String> _equivalentSeriesGroups(VaxSeries prioritized, VaxAntigen antigen) {
 /// when a risk series group's prioritized series is Aged Out or Not
 /// Recommended, another risk series of the group that is Not Complete stands
 /// for the group (scoring picked an age-restricted product series the
-/// patient is outside of). The latest candidate earliest date wins. Null when
+/// patient is outside of). The same when its pregnancy cannot be dated
+/// ([_undatedPregnancy]): a woman of 65 with heart disease and an undated
+/// pregnancy record is due "RSV risk 50-74 years 1-dose series", in the same
+/// series group as "RSV risk pregnant 1-dose series". One series still speaks
+/// for the group (DEFFORECAST-016); the note pregnancy-timing-unknown still
+/// asks for the date. The latest candidate earliest date wins. Null when
 /// there is none, or [pri] is not a risk series.
 VaxSeries? _riskFallback(VaxSeries pri, VaxGroup? group) {
   if (group == null || pri.series.seriesType != SeriesType.risk) return null;
@@ -225,7 +230,8 @@ VaxSeries? _riskFallback(VaxSeries pri, VaxGroup? group) {
   for (final c in group.series) {
     if (c == pri ||
         c.series.seriesType != SeriesType.risk ||
-        c.seriesStatus != SeriesStatus.notComplete) {
+        c.seriesStatus != SeriesStatus.notComplete ||
+        _undatedPregnancy(c)) {
       continue;
     }
     if (fallback == null ||
@@ -238,25 +244,33 @@ VaxSeries? _riskFallback(VaxSeries pri, VaxGroup? group) {
   return fallback;
 }
 
+/// Whether [s] waits for the date of a pregnancy that cannot be dated: Not
+/// Complete with no dates, itself a departure from CALCDTINT-9
+/// (VaxSeries._applyPregnancyTiming).
+bool _undatedPregnancy(VaxSeries s) =>
+    s.forecastReason == ForecastReason.pregnancyTimingUnknown;
+
+/// Whether the group's other risk series are asked ([_riskFallback]) instead
+/// of [pri].
+bool _dismissed(VaxSeries pri) =>
+    pri.seriesStatus == SeriesStatus.agedOut ||
+    pri.seriesStatus == SeriesStatus.notRecommended ||
+    _undatedPregnancy(pri);
+
 /// KNOWN DEVIATION from Table 8-14 (section 8.8), rule 3 only: a risk
-/// prioritized series that is Aged Out or Not Recommended (and has no
-/// [_riskFallback]), one whose pregnancy cannot be dated (Not Complete with
-/// no dates, [ForecastReason.pregnancyTimingUnknown], itself a departure:
-/// VaxSeries._applyPregnancyTiming), or a contraindicated one the patient is
-/// too young to start (Table A-1, Minimum Age To Start), does not take the
-/// place of a routine series in an equivalent series group. By the table's
-/// letter it would: a woman over 75 whose record still says pregnant would
-/// lose the RSV 75 years+ series to the RSV risk pregnant series, which is
-/// Not Recommended out of season and undated in it. A series held for a
-/// transplant date does take its place: OpenEvidence 2026-12-29, "Do not
-/// default to the routine schedule." The departure only adds a forecast; the
-/// risk series is itself still a best patient series by rule 2.
-/// CDC-REPORT.md finding 19.
+/// prioritized series that is Aged Out, Not Recommended or waiting for a
+/// pregnancy date ([_undatedPregnancy]), with no [_riskFallback], or a
+/// contraindicated one the patient is too young to start (Table A-1, Minimum
+/// Age To Start), does not take the place of a routine series in an equivalent
+/// series group. By the table's letter it would: a woman over 75 whose record
+/// still says pregnant would lose the RSV 75 years+ series to the RSV risk
+/// pregnant series, which is undated until the seasonal end date and Not
+/// Recommended after it. A series held for a transplant date does take its
+/// place: OpenEvidence 2026-12-29, "Do not default to the routine schedule."
+/// The departure only adds a forecast; the risk series is itself still a best
+/// patient series by rule 2. CDC-REPORT.md finding 19.
 bool _setAside(VaxSeries pri, VaxGroup? group) =>
-    ((pri.seriesStatus == SeriesStatus.agedOut ||
-            pri.seriesStatus == SeriesStatus.notRecommended) &&
-        _riskFallback(pri, group) == null) ||
-    pri.forecastReason == ForecastReason.pregnancyTimingUnknown ||
+    (_dismissed(pri) && _riskFallback(pri, group) == null) ||
     (pri.seriesStatus == SeriesStatus.contraindicated &&
         pri.beforeMinimumAgeToStart);
 
@@ -343,8 +357,9 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
     // only from the adult series, as too young.
     //
     // KNOWN DEVIATION, the one left: when a risk group's prioritized series
-    // is Aged Out or Not Recommended and another risk series of the group
-    // is Not Complete, that one stands in ([_riskFallback]). CDC's rows
+    // is Aged Out, Not Recommended or waiting for a pregnancy date and
+    // another risk series of the group is Not Complete, that one stands in
+    // ([_riskFallback]). CDC's rows
     // 2016-UC-0128 and 2016-UC-0129 (outbreak risk at 60, Meningococcal) expect
     // the priority B risk 1-dose series where section 8.1 keeps only the
     // priority A infant series. Established 2026-12-30: the infant series
@@ -352,9 +367,7 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
     // because the no-valid-doses scoring leaves that series out (the
     // deviation from Table 8-5 in VaxGroup.classifyScorableSeries). The two
     // go together or stay together: CDC-REPORT.md finding 20.
-    if ((pri.seriesStatus == SeriesStatus.agedOut ||
-            pri.seriesStatus == SeriesStatus.notRecommended) &&
-        pri.series.seriesType == SeriesType.risk) {
+    if (_dismissed(pri) && pri.series.seriesType == SeriesType.risk) {
       final fallback = _riskFallback(pri, antigen.groups[groupKey]);
       if (fallback != null) {
         bestSeries.add(fallback);
@@ -973,9 +986,11 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
           seriesName: passSeriesNames.length == 1
               ? passSeriesNames.first
               : null,
-          seriesGroupName: passSeriesGroupNames.length == 1
-              ? passSeriesGroupNames.first
-              : null,
+          // One series group; CDC names MMR's group 2 "Increased Risk
+          // Infant" for measles and mumps, "Increased Risk" for rubella.
+          seriesGroupName: passSeriesGroupNames.isEmpty
+              ? null
+              : passSeriesGroupNames.join(' / '),
           supportingReferences: _supportingReferences(
             patient,
             passBest.values.expand((l) => l),

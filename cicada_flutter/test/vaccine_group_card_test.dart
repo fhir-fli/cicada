@@ -62,6 +62,57 @@ Parameters _pregnantAdult() => Parameters.fromJson(<String, dynamic>{
   ],
 });
 
+/// A 4-month-old with a severe reaction to pertussis vaccine (CDSi observation
+/// 086) and one DTaP: DTaP/Tdap/Td is Contraindicated, diphtheria and tetanus
+/// are due.
+Parameters _pertussisAllergy() => Parameters.fromJson(<String, dynamic>{
+  'resourceType': 'Parameters',
+  'parameter': <Map<String, dynamic>>[
+    {'name': 'assessmentDate', 'valueDate': '2024-05-20'},
+    {
+      'name': 'patient',
+      'resource': <String, dynamic>{
+        'resourceType': 'Patient',
+        'id': 'p',
+        'birthDate': '2024-01-10',
+        'gender': 'female',
+      },
+    },
+    {
+      'name': 'immunization',
+      'resource': <String, dynamic>{
+        'resourceType': 'Immunization',
+        'id': 'd1',
+        'status': 'completed',
+        'patient': {'reference': 'Patient/p'},
+        'occurrenceDateTime': '2024-03-10',
+        'vaccineCode': {
+          'coding': [
+            {'system': 'http://hl7.org/fhir/sid/cvx', 'code': '20'},
+          ],
+        },
+      },
+    },
+    {
+      'name': 'observation',
+      'resource': <String, dynamic>{
+        'resourceType': 'Observation',
+        'id': 'o1',
+        'status': 'final',
+        'subject': {'reference': 'Patient/p'},
+        'code': {
+          'coding': [
+            {
+              'system': 'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes',
+              'code': '086',
+            },
+          ],
+        },
+      },
+    },
+  ],
+});
+
 Future<void> _pump(WidgetTester tester, List<VaccineGroupForecast> fs) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -118,6 +169,21 @@ void main() {
     await _pump(tester, dtap.where((f) => !f.isRiskForecast).toList());
     expect(find.textContaining('Pregnancy'), findsNothing);
     expect(find.textContaining('Risk'), findsNothing);
+  });
+
+  testWidgets('a contraindicated card names the antigens still due and their '
+      'dates', (tester) async {
+    final forecast = ForecastService.runForecastOnChart(_pertussisAllergy())
+        .vaccineGroupForecasts['DTaP/Tdap/Td']!
+        .single;
+    expect(forecast.status, SeriesStatus.contraindicated);
+    await _pump(tester, [forecast]);
+    await tester.tap(find.text('DTaP/Tdap/Td'));
+    await tester.pumpAndSettle();
+    expect(find.text('Still needed'), findsOneWidget);
+    expect(find.text(forecast.antigensNeedingDose.join(', ')), findsOneWidget);
+    expect(find.text('Recommended'), findsOneWidget);
+    expect(find.text('Dose #2'), findsOneWidget);
   });
 }
 

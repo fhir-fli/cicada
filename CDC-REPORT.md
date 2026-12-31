@@ -719,10 +719,12 @@ of an equivalent series group. A woman over 75 whose record carries an
 undated pregnancy has "RSV risk pregnant 1-dose series" (Not Recommended) as
 the prioritized series of group 2, and "RSV 75 years+ 1-dose series", which
 names group 2 as equivalent, is then not a best patient series: she reads
-Not Recommended for a dose that is due. In RSV season the same risk series
-is Not Complete, with no pregnancy date to count from, and removes the dose
-that is due in the same way. Cicada keeps the standard series in both cases, a
-stated departure. Should rule 3 ask for a risk series that is
+Not Recommended for a dose that is due. That is after the
+seasonal end date; until then the same risk series is Not Complete, with no
+pregnancy date to count from, and in Cicada, which gives it no dates, it would
+remove the dose that is due in the same way. Cicada keeps the standard series
+in both cases, and for a woman of 50 to 74 with a risk condition the "RSV risk
+50-74 years 1-dose series" of the same group stands in: stated departures. Should rule 3 ask for a risk series that is
 Not Complete or Complete?
 
 ---
@@ -804,8 +806,9 @@ standard series are in separate vaccine group forecasts (DEFFORECAST-012 and
 | `2016-UC-0167` | 6 years, observation 160, five pneumococcal doses | Pneumococcal risk 6-18 yrs immunocompromised | 6 | 2: one counts |
 
 Status and dates agree in all six. Every row's number is the count of doses
-valid in any series of the patient, plus 1. Read that way for every patient, one
-synthetic patient was due "dose 7" of a 3-dose series. Cicada numbered this way
+valid in any series of the patient, plus 1. Read that way for every patient, a
+copy of `2016-UC-0168` assessed at 15 later ages was due "dose 7" of a 3-dose
+series. Cicada numbered this way
 until 2026-12-31, by a step that no rule states, and now follows FORECASTDN-1.
 
 **Asked of CDC:** is the next dose to be numbered across all the patient's

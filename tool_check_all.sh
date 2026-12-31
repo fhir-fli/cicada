@@ -48,11 +48,12 @@ check_pkg() {
     fi
   done
 
-  # The analyzer's own verdict, as CI reads it: `flutter analyze` fails on an
-  # info. Until 2026-12-31 only errors were counted here, so a long line passed
+  # The same analyzer verdict as CI, an info included: `flutter analyze` fails
+  # on one by itself, `dart analyze` needs --fatal-infos. Until 2026-12-31 only errors were counted here, so a long line passed
   # here and failed CI on every push of pull request 119.
   alog=$(mktemp)
-  if ( cd "$dir" && $bin analyze > "$alog" 2>&1 ); then
+  strict=''; [ "$bin" = dart ] && strict='--fatal-infos'
+  if ( cd "$dir" && $bin analyze $strict > "$alog" 2>&1 ); then
     printf '    analyze: clean\n'
   else
     printf '    analyze: FAILED\n'; grep -E "error|warning|info" "$alog" | head -n 20; fail=1

@@ -43,7 +43,7 @@ specification (version 4.6). Every decision-making function names the
 specification rule it implements, checked automatically on every change. We
 ran CDC's healthy childhood and adult test cases (version 4.47, 1,088 cases)
 and underlying-conditions test cases (version 4.6, 337 cases). Each
-disagreement was written up with CDC's row and the engine's answer; 21 of the
+disagreement was written up with CDC's row and the engine's answer; 23 of the
 35 were put to an evidence review against current ACIP recommendations. To
 read real charts, we mapped SNOMED CT and ICD-10-CM codes to CDSi's patient
 conditions. Every SNOMED CT pair and 19,154 of the 25,185 ICD-10-CM pairs

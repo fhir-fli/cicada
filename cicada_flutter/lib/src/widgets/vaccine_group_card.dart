@@ -72,7 +72,10 @@ class VaccineGroupCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (forecast.status == SeriesStatus.notComplete) ...[
+                if (ForecastView.stillNeeded(forecast) case final needed?)
+                  _infoRow(context, 'Still needed', needed),
+                if (forecast.status == SeriesStatus.notComplete ||
+                    ForecastView.stillNeeded(forecast) != null) ...[
                   if (forecast.forecastReason?.isOnHold ?? false)
                     _infoRow(
                       context,

@@ -100,6 +100,57 @@ Parameters _chart() {
   );
 }
 
+/// A 4-month-old with a severe reaction to pertussis vaccine (CDSi observation
+/// 086) and one DTaP: DTaP/Tdap/Td is Contraindicated, diphtheria and tetanus
+/// are due.
+Parameters _pertussisAllergy() => Parameters.fromJson(<String, dynamic>{
+  'resourceType': 'Parameters',
+  'parameter': <Map<String, dynamic>>[
+    {'name': 'assessmentDate', 'valueDate': '2024-05-20'},
+    {
+      'name': 'patient',
+      'resource': <String, dynamic>{
+        'resourceType': 'Patient',
+        'id': 'p',
+        'birthDate': '2024-01-10',
+        'gender': 'female',
+      },
+    },
+    {
+      'name': 'immunization',
+      'resource': <String, dynamic>{
+        'resourceType': 'Immunization',
+        'id': 'd1',
+        'status': 'completed',
+        'patient': {'reference': 'Patient/p'},
+        'occurrenceDateTime': '2024-03-10',
+        'vaccineCode': {
+          'coding': [
+            {'system': 'http://hl7.org/fhir/sid/cvx', 'code': '20'},
+          ],
+        },
+      },
+    },
+    {
+      'name': 'observation',
+      'resource': <String, dynamic>{
+        'resourceType': 'Observation',
+        'id': 'o1',
+        'status': 'final',
+        'subject': {'reference': 'Patient/p'},
+        'code': {
+          'coding': [
+            {
+              'system': 'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes',
+              'code': '086',
+            },
+          ],
+        },
+      },
+    },
+  ],
+});
+
 void main() {
   final parameters = _chart();
   final patient =
@@ -200,4 +251,27 @@ void main() {
       expect(ForecastView.formatAge(born, DateTime(2028, 1, 15)), '3 years');
     });
   });
+
+  test(
+    'a contraindicated card names the antigens still due and their dates',
+    () {
+      final chart = _pertussisAllergy();
+      final child =
+          chart.parameter!
+                  .firstWhere((p) => p.name.valueString == 'patient')
+                  .resource!
+              as Patient;
+      final card = ForecastView.of(evaluateForForecast(chart), child).sections
+          .expand((s) => s.cards)
+          .singleWhere((c) => c.title == 'DTaP/Tdap/Td');
+      expect(card.category, ForecastCategory.contraindicated);
+      final rows = {for (final r in card.rows) r.label: r.value};
+      expect(rows['Still needed']!.split(', ').toSet(), {
+        'Diphtheria',
+        'Tetanus',
+      });
+      expect(rows['Next dose'], 'Dose 2');
+      expect(rows['Recommended'], 'May 10, 2024');
+    },
+  );
 }

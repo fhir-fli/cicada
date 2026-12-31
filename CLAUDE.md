@@ -900,7 +900,9 @@ series of any antigen.
   is itself best, rule 2) does not remove the routine series of an equivalent
   group (a woman over 75 with an undated pregnancy record would lose the RSV
   75+ dose; found by `tool/dismissed_risk_census.dart`). Adds a forecast, never
-  removes one. CDC-REPORT.md finding 19.
+  removes one. An undated pregnancy series also yields to another Not Complete risk
+  series of its own group (`_riskFallback`): a woman of 65 with heart disease keeps
+  the RSV 50-74 dose (outside review, 2026-12-31; same on main). CDC-REPORT.md finding 19.
   (3) a contraindicated series the patient is too young to start is not best.
   (4) with no best series a forecast is still made when every group's
   prioritized series is Aged Out, Not Recommended or Contraindicated.
@@ -978,8 +980,14 @@ series of any antigen.
   suites fail on any change (written by `tool/write_forecast_sets.dart`; it is our own
   output, so read each changed line against Table 8-14 before recording it). An outside
   review found it 2026-12-31: a false "Complete" forecast in every group had failed only
-  3 of 1,425 cases. FORECASTVG-4 has no test: no patient found has two latest dates in
-  one forecast (8,438 synthetic patients, both modes).
+  3 of 1,425 cases. FORECASTVG-4 has no test: no patient found has two different latest
+  dates in one forecast (8,438 synthetic patients, both modes).
+
+- The chart page and the app show "Still needed: Diphtheria, Tetanus" with the dates
+  on a Contraindicated DTaP/Tdap/Td card (until 2026-12-31 both, and the reply's dose
+  number, were shown only on a Not Complete forecast). SELECTB-7 in `getScorableSeries`
+  changes no result found in 42,193 synthetic patients (`series_selection_test.dart`
+  builds the group by hand).
 
 ## Check every package, not the one you have open
 

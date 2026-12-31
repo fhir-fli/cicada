@@ -1145,9 +1145,9 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
         // dates, so FITS stops reading the recommendation entirely. Reverting
         // it
         // alone restored the scores.
-        doseNumberString: vgf.status == SeriesStatus.notComplete
-            ? vgf.doseNumber?.toString().toFhirString
-            : null,
+        // The engine gives a number only when a dose is due. That includes a
+        // Contraindicated DTaP/Tdap/Td whose diphtheria and tetanus are due.
+        doseNumberString: vgf.doseNumber?.toString().toFhirString,
         // description is 0..1 and unbound. The CDSi supporting data carries
         // administrative guidance per series, which the engine accumulated and
         // never sent. It is written for the person giving the vaccine, so it

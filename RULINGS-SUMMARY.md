@@ -117,7 +117,7 @@ Finding 18 has no reply from CDC yet.
 
 ## The case counts doses that the forecast series does not (6)
 
-Status and dates agree with CDC; only the number of the next dose differs. CDSi numbers it by the doses that count in the series being forecast (FORECASTDN-1). In all six cases CDC's row also numbers in doses that count only in another series of the same patient, for example four childhood polio doses before an adult traveller's booster series. Until 2026-12-31 the engine matched by a step that no rule states; it was removed. Written for CDC as finding 21; not yet sent, and not reviewed by the outside evidence review.
+Status and dates agree with CDC; only the number of the next dose differs. CDSi numbers it by the doses that count in the series being forecast (FORECASTDN-1). In all six cases CDC's row also numbers in doses that count only in another series of the same patient, for example four childhood polio doses before the adult booster series of a poliovirus laboratory worker. Until 2026-12-31 the engine matched by a step that no rule states; it was removed. Written for CDC as finding 21; not yet sent, and not reviewed by the outside evidence review.
 
 Finding 21 has no reply from CDC yet.
 

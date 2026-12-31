@@ -258,7 +258,7 @@ Results against CDSi supporting data 4.66-508 (2026-11-21):
 Every one of the 35 disagreements is written up case by case in
 `CDSI-DISPUTED-CASES.md`, with the clinical adjudication in `CDSI-OE-ADJUDICATED.md`.
 23 have been put to an evidence review against current ACIP: most rule for
-cicada against a stale CDC test row, three are defects in CDC's supporting data,
+cicada against a stale CDC test row, two are defects in CDC's supporting data,
 and where the review ruled against cicada the engine was fixed. One more fails deliberately: a rule that had made it pass appeared in no CDSi
 specification and was removed rather than kept for the sake of the score.
 
