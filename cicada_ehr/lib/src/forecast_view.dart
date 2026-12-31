@@ -206,10 +206,7 @@ class ForecastView {
         if (_isSet(f.latestDate))
           (label: 'Latest', value: formatDate(f.latestDate!)),
         if (f.forecastVaccineDescriptions.isNotEmpty)
-          (
-            label: 'Vaccines',
-            value: _vaccines(f.forecastVaccineDescriptions, f.forecastCvxCodes),
-          ),
+          (label: 'Vaccines', value: vaccines(f)),
       ],
       if (f.contraindicatedCvxCodes.isNotEmpty)
         (
@@ -246,12 +243,13 @@ class ForecastView {
     return because.isEmpty ? label : '$label: $because';
   }
 
-  static String _vaccines(List<String> descriptions, List<String> cvx) => [
-    for (var i = 0; i < descriptions.length; i++)
-      if (i < cvx.length)
-        '${descriptions[i]} (CVX ${cvx[i]})'
+  /// The products the forecast names, each with its CVX code.
+  static String vaccines(VaccineGroupForecast f) => [
+    for (final (i, name) in f.forecastVaccineDescriptions.indexed)
+      if (i < f.forecastCvxCodes.length)
+        '$name (CVX ${f.forecastCvxCodes[i]})'
       else
-        descriptions[i],
+        name,
   ].join('; ');
 
   static List<DoseEvaluationGroup> _doseEvaluations(ForecastResult result) {

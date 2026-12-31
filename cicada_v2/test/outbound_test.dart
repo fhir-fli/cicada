@@ -1464,4 +1464,68 @@ void main() {
     expect(statuses, hasLength(types));
     expect(statuses.where((l) => l.contains('LA4695-8')), isNotEmpty);
   });
+
+  test('the RSV set names Abrysvo for a woman recorded as pregnant whose dose '
+      'comes from the age 50-74 series', () {
+    Map<String, dynamic> condition(String code) => {
+      'name': 'condition',
+      'resource': {
+        'resourceType': 'Condition',
+        'id': 'c$code',
+        'code': {
+          'coding': [
+            {
+              'system': 'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes',
+              'code': code,
+            },
+          ],
+        },
+        'subject': {'reference': 'Patient/1'},
+      },
+    };
+    final text = buildRspZ42(
+      qbp44,
+      pid: 'PID|1||123456^^^MYEHR^MR||Adult^Ann^Q^^^^L||19760501|F',
+      history: const [],
+      response: forecastFromParameters(
+        Parameters.fromJson({
+          'resourceType': 'Parameters',
+          'parameter': [
+            {'name': 'assessmentDate', 'valueDate': '2026-10-15'},
+            {
+              'name': 'patient',
+              'resource': {
+                'resourceType': 'Patient',
+                'id': '1',
+                'birthDate': '1976-05-01',
+                'gender': 'female',
+              },
+            },
+            condition('007'),
+            condition('254'),
+          ],
+        }),
+      ),
+      assessmentDate: DateTime(2026, 10, 15),
+      sender: _sender,
+      now: _now,
+      controlId: 'c11',
+    );
+    final obx = _segs(text).where((l) => l.startsWith('OBX|')).toList();
+    final rsv = _f(
+      obx.firstWhere(
+        (l) => _f(l, 3).startsWith('30956-7') && _f(l, 5).startsWith('304^'),
+      ),
+      4,
+    );
+    expect(
+      obx.where(
+        (l) =>
+            _f(l, 4) == rsv &&
+            _f(l, 5).startsWith('rsv-vaccine-in-pregnancy^') &&
+            l.contains('Abrysvo'),
+      ),
+      hasLength(1),
+    );
+  });
 }

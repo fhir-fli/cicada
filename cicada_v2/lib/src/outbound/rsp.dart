@@ -322,6 +322,7 @@ const _noteGroups = <String, Set<String>>{
   'tdap-in-pregnancy': {'DTaP/Tdap/Td'},
   'confirm-gestational-age': {'RSV'},
   'pregnancy-timing-unknown': {'DTaP/Tdap/Td', 'RSV'},
+  'rsv-vaccine-in-pregnancy': {'RSV'},
   'pregnancy-outcome-missing': {'DTaP/Tdap/Td', 'RSV'},
   'pregnancy-dates-disagree': {'DTaP/Tdap/Td', 'RSV'},
   // OpenEvidence 2026-12-25 (allergy-immune-complex-arthus-2026-12-25.md):

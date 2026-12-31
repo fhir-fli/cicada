@@ -1,4 +1,5 @@
 import 'package:cicada/cicada.dart';
+import 'package:collection/collection.dart';
 import 'package:fhir_r4/fhir_r4.dart';
 import 'package:riverpod/riverpod.dart';
 
@@ -257,36 +258,81 @@ bool _dismissed(VaxSeries pri) =>
     pri.seriesStatus == SeriesStatus.notRecommended ||
     _undatedPregnancy(pri);
 
-/// What [best] must still say when it stands in ([_riskFallback]) for a
-/// series that waits for a pregnancy date: the patient may be pregnant, so the
-/// vaccines are those both series prefer (Table 6-25's preferable vaccines of
-/// each series' next dose) and the waiting series' guidance goes along. For
-/// RSV that leaves Abrysvo; CDC's guidance on the pregnant series says Arexvy
-/// and Mresvia "are not licensed for pregnant women". Null when [best] stands
-/// for itself or the two share no vaccine (an infant's antibody).
-({List<String> cvx, List<String> desc, String? guidance})? _possiblePregnancy(
-  VaxSeries best,
-  VaxAntigen antigen,
-) {
-  final waiting =
-      antigen.groups[best.seriesGroupKey]?.prioritizedSeries.firstOrNull;
-  if (waiting == null || waiting == best || !_undatedPregnancy(waiting)) {
-    return null;
-  }
-  List<Vaccine> preferable(VaxSeries s) =>
-      s.series.seriesDose?.elementAtOrNull(s.targetDose)?.preferableVaccine ??
-      const [];
-  final own = {for (final v in preferable(best)) v.cvx};
-  final shared = [
-    for (final v in preferable(waiting))
-      if (v.cvx != null && own.contains(v.cvx)) v,
-  ];
+/// What a forecast from [best] must still say to a patient who is pregnant, or
+/// may be: its series group holds a series timed from the onset of pregnancy
+/// (CDSi observation 170) that applies to her now and is not the one
+/// forecast. The vaccines are then those both series prefer (Table 6-25) and
+/// that series' guidance goes along. For "RSV risk 50-74 years 1-dose series"
+/// that leaves Abrysvo; CDC's guidance on "RSV risk pregnant 1-dose series"
+/// says Arexvy and Mresvia "are not licensed for pregnant women". `undated`
+/// when the pregnancy has no date. Not in CDSi, which recommends the vaccines
+/// of the one series (FORECASTRECVAC-1). Null when no such series applies or
+/// the two share no vaccine (an infant's antibody).
+({List<String> cvx, List<String> desc, String? guidance, bool undated})?
+_limitedByPregnancy(VaxSeries best, VaxAntigen antigen) {
+  if (best.seriesStatus != SeriesStatus.notComplete) return null;
+  final pregnant = antigen.groups[best.seriesGroupKey]?.series.firstWhereOrNull(
+    (s) =>
+        s != best &&
+        (s.series.seriesDose ?? const <SeriesDose>[]).any(
+          (d) => (d.preferableInterval ?? const <Interval>[]).any(
+            (i) => i.fromRelevantObs?.code == onsetOfPregnancyObservation,
+          ),
+        ),
+  );
+  if (pregnant == null) return null;
+  final own = {
+    for (final v
+        in best.series.seriesDose
+                ?.elementAtOrNull(best.targetDose)
+                ?.preferableVaccine ??
+            const <Vaccine>[])
+      v.cvx,
+  };
+  final shared = {
+    for (final d in pregnant.series.seriesDose ?? const <SeriesDose>[])
+      for (final v in d.preferableVaccine ?? const <Vaccine>[])
+        if (v.cvx != null && own.contains(v.cvx)) v.cvx!: v.vaccineType,
+  };
   if (shared.isEmpty) return null;
-  final guidance = waiting.administrativeGuidance.trim();
+  // The series' own field: VaxSeries.administrativeGuidance is filled only for
+  // a series that is Not Complete.
+  final guidance = (pregnant.series.seriesAdminGuidance ?? const <String>[])
+      .join('\n')
+      .trim();
   return (
-    cvx: [for (final v in shared) v.cvx!],
-    desc: [for (final v in shared) v.vaccineType ?? v.cvx!],
+    cvx: shared.keys.toList(),
+    desc: [for (final e in shared.entries) e.value ?? e.key],
     guidance: guidance.isEmpty ? null : guidance,
+    undated:
+        observationEventDate(
+          pregnant.observations.observation,
+          onsetOfPregnancyObservation,
+        ) ==
+        null,
+  );
+}
+
+/// The clinician's note that goes with [_limitedByPregnancy]: the version 2
+/// reply names a vaccine group, not a product, so the sentence has to.
+ClinicalNote? _rsvInPregnancyNote(
+  VaxAntigen? rsv,
+  Map<String, List<VaxSeries>> bestPatientSeries,
+) {
+  if (rsv == null) return null;
+  final limited = (bestPatientSeries[rsv.targetDisease] ?? const [])
+      .where((s) => _limitedByPregnancy(s, rsv) != null)
+      .firstOrNull;
+  if (limited == null) return null;
+  return (
+    code: 'rsv-vaccine-in-pregnancy',
+    text:
+        'Recorded as pregnant. Abrysvo (CVX 305) is the only RSV vaccine '
+        'licensed in pregnancy. The RSV dose forecast here is from '
+        '"${limited.series.seriesName}" and is not timed to the pregnancy: '
+        'confirm the pregnancy and its dates before giving it.',
+    references: const <String>[],
+    observations: const <String>[],
   );
 }
 
@@ -735,7 +781,7 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
           final due = best.seriesStatus == SeriesStatus.notComplete;
           final ownVaccines = _extractForecastVaccineInfo(best);
           final detail = _forecastDetail(<VaxSeries>[best]);
-          final pregnancy = _possiblePregnancy(best, antigen);
+          final pregnancy = _limitedByPregnancy(best, antigen);
           final vaxInfo = (
             cvx: pregnancy?.cvx ?? ownVaccines.cvx,
             desc: pregnancy?.desc ?? ownVaccines.desc,
@@ -764,12 +810,13 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
                   : const <String>[],
               forecastReason:
                   detail.reason ??
-                  (pregnancy == null
-                      ? null
-                      : ForecastReason.pregnancyTimingUnknown),
+                  ((pregnancy?.undated ?? false)
+                      ? ForecastReason.pregnancyTimingUnknown
+                      : null),
               forecastReasons: [
                 ...detail.reasons,
-                if (pregnancy != null) ForecastReason.pregnancyTimingUnknown,
+                if (pregnancy?.undated ?? false)
+                  ForecastReason.pregnancyTimingUnknown,
               ],
               administrativeGuidance: pregnancy == null
                   ? detail.guidance
@@ -1205,13 +1252,14 @@ ForecastResult evaluateForForecast(
     bestPatientSeries,
   );
 
-  final transplantNote = _undatedTransplantNote(patient, agMap);
+  final notes = <ClinicalNote>[
+    ?_undatedTransplantNote(patient, agMap),
+    ?_rsvInPregnancyNote(agMap['RSV'], bestPatientSeries),
+  ];
   return (
-    patient: transplantNote == null
+    patient: notes.isEmpty
         ? patient
-        : patient.copyWith(
-            clinicalNotes: [...patient.clinicalNotes, transplantNote],
-          ),
+        : patient.copyWith(clinicalNotes: [...patient.clinicalNotes, ...notes]),
     agMap: agMap,
     vaccineGroupForecasts: vaccineGroupForecasts,
     bestPatientSeries: bestPatientSeries,

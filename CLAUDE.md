@@ -903,9 +903,13 @@ series of any antigen.
   removes one. An undated pregnancy series also yields to another Not Complete risk
   series of its own group (`_riskFallback`): a woman of 65 with heart disease keeps
   the RSV 50-74 dose (outside review, 2026-12-31; main loses it). There the one
-  forecast replaces the pregnant series' and the 75+ one, and since she may be pregnant
-  it names only the vaccine both series prefer (Abrysvo), the reason
-  pregnancy-timing-unknown and the pregnant series' guidance (`_possiblePregnancy`). CDC-REPORT.md finding 19.
+  forecast replaces the pregnant series' and the 75+ one, and whenever she is
+  recorded as pregnant now (dated or not) the engine's RSV 50-74 forecast names only the
+  vaccine both series prefer (CVX 305 Abrysvo; the FHIR reply still lists the group code
+  304 first, and version 2 sends only the group code), with the pregnant series' guidance
+  and the note rsv-vaccine-in-pregnancy, plus the reason pregnancy-timing-unknown when
+  undated (`_limitedByPregnancy`; ours, not CDSi's). Whether that dose should be given at
+  all early or late in a dated pregnancy is asked of OpenEvidence (OE-PASTE/003). CDC-REPORT.md finding 19.
   (3) a contraindicated series the patient is too young to start is not best.
   (4) with no best series a forecast is still made when every group's
   prioritized series is Aged Out, Not Recommended or Contraindicated.

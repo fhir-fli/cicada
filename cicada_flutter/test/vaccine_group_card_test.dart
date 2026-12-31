@@ -185,6 +185,9 @@ void main() {
       find.text(ForecastReason.pregnancyTimingUnknown.toString()),
       findsOneWidget,
     );
+    expect(find.text('Note'), findsOneWidget);
+    expect(find.text('On hold'), findsNothing);
+    expect(find.textContaining('(CVX 305)'), findsOneWidget);
   });
 
   testWidgets('a contraindicated card names the antigens still due and their '

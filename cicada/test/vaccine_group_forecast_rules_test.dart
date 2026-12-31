@@ -178,6 +178,53 @@ void main() {
     );
   });
 
+  test('the RSV 50-74 dose names only Abrysvo whenever she is recorded as '
+      'pregnant, dated or not, in season or out', () {
+    for (final (assessed, onset) in [
+      ('2026-10-15', null),
+      ('2027-02-01', null),
+      ('2026-10-15', '2026-08-01'),
+      ('2026-10-15', '2026-01-15'),
+    ]) {
+      final result = _patient(
+        born: '1976-05-01',
+        assessed: assessed,
+        observations: ['007', '254', if (onset != null) '170'],
+        dates: {'170': ?onset},
+      );
+      final why = '$assessed, onset $onset';
+      final due = result.vaccineGroupForecasts['RSV']!.singleWhere(
+        (f) => f.seriesName == 'RSV risk 50-74 years 1-dose series',
+        orElse: () => throw StateError(why),
+      );
+      expect(due.forecastCvxCodes, ['305'], reason: why);
+      expect(
+        due.forecastReasons.contains(ForecastReason.pregnancyTimingUnknown),
+        onset == null,
+        reason: why,
+      );
+      expect(
+        due.administrativeGuidance,
+        contains('not licensed for pregnant women'),
+        reason: why,
+      );
+      expect(
+        result.patient.clinicalNotes.map((n) => n.code),
+        contains('rsv-vaccine-in-pregnancy'),
+        reason: why,
+      );
+    }
+    final notPregnant = _patient(
+      born: '1976-05-01',
+      assessed: '2026-10-15',
+      observations: ['254'],
+    );
+    expect(
+      notPregnant.patient.clinicalNotes.map((n) => n.code),
+      isNot(contains('rsv-vaccine-in-pregnancy')),
+    );
+  });
+
   test('the reply numbers the dose still due in a contraindicated group', () {
     final reply = buildImmdsResponse(
       _patient(
@@ -236,6 +283,7 @@ ForecastResult _patient({
   List<String> observations = const [],
   List<(String, String)> doses = const [],
   ForecastMode mode = ForecastMode.cdc,
+  Map<String, String> dates = const {},
 }) => evaluateForForecast(
   Parameters.fromJson({
     'resourceType': 'Parameters',
@@ -279,6 +327,7 @@ ForecastResult _patient({
               ],
             },
             'subject': {'reference': 'Patient/p'},
+            'effectiveDateTime': ?dates[code],
           },
         },
     ],

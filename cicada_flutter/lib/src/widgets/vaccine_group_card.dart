@@ -108,6 +108,12 @@ class VaccineGroupCard extends StatelessWidget {
                     ),
                   if (_isValidDate(forecast.latestDate))
                     _dateRow(context, 'Latest', forecast.latestDate!),
+                  if (forecast.forecastVaccineDescriptions.isNotEmpty)
+                    _infoRow(
+                      context,
+                      'Vaccines',
+                      ForecastView.vaccines(forecast),
+                    ),
                 ],
                 if (forecast.status == SeriesStatus.complete)
                   Padding(
@@ -201,7 +207,7 @@ class VaccineGroupCard extends StatelessWidget {
               ),
             ),
           ),
-          Text(value, style: theme.textTheme.bodySmall),
+          Expanded(child: Text(value, style: theme.textTheme.bodySmall)),
         ],
       ),
     );
