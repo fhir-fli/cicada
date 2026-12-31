@@ -852,15 +852,21 @@ series of any antigen.
   `tool/dismissed_risk_census.dart`: a woman over 75 with an undated pregnancy
   record lost the RSV 75+ dose); with no best series a forecast is still made
   when every group's prioritized series is Aged Out, Not Recommended or
-  Contraindicated; and in `vax_group.dart`, when no series of a group has a class
-  (SELECTB-6, SELECTB-16, section 8.6), the series with a satisfied dose are scored
-  as in-process, so a child who started Hib and aged out still reads Aged Out with
-  the doses evaluated. `test/no_best_series_forecast_test.dart`.
+  Contraindicated. `test/no_best_series_forecast_test.dart`.
+- Table 8-3's fifth rule takes the default series of the group, scorable or not
+  (SELECTB-7 defines default on a relevant series; until 2026-12-30 it looked among
+  scorable series only), so a child who started Hib and aged out reads Aged Out
+  from "Hib start at 2 months 4-dose series" with both doses evaluated. The
+  finding 17 deviation (a Contraindicated series with a satisfied dose is
+  in-process) applies in Table 8-3 as well as 8-5. Whether the default must be
+  scorable is asked of CDC in finding 17 (not sent). SELECTBEST-2's tie-break now
+  reads Series Preference (it read Series Priority); no CDC case and none of
+  42,193 synthetic runs changes.
 - NOT changed, the table's letter: a risk series that is Not Complete takes the
   routine series' place even when its forecast has no date (a woman over 75 with
   an undated pregnancy record in RSV season gets "indicated in pregnancy, timing
   unknown" and no 75+ dose); and a patient whose only valid polio dose was
-  fractional IPV reads Aged Out at 18 though "Polio adult catch-up series" is Not
+  fractional IPV reads Aged Out at 18, the dose not valid from the default series, though "Polio adult catch-up series" is Not
   Complete (section 8.1 keeps only standard series with a valid dose; same on main).
 - A contraindicated antigen runs selection (8.1 to 8.7, SELECTB-24). KNOWN
   DEVIATION: a contraindicated series with a satisfied dose is classed

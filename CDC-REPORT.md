@@ -595,6 +595,23 @@ group whose series are all contraindicated.
 Cicada classes a contraindicated series with a satisfied target dose as
 in-process and scores it as it would be scored without the contraindication.
 
+**The same gap for an Aged Out series, and a question on Table 8-3.** A child
+with two Hib doses seen again at 7 years has several Hib series that hold
+valid doses and are Aged Out; none is complete or in-process. Table 8-3's
+fifth rule (more than one scorable series, one default, none complete, none
+in-process) then makes the default patient series the prioritized one. The
+table counts default patient series "in the series group", and SELECTB-7
+defines a default patient series on a *relevant* patient series, so the
+default need not be scorable. Read that way, a patient whose only valid polio
+dose was fractional IPV, seen at 19, is answered from "Polio 4-dose series",
+which reads that dose not valid, where "Polio fIPV series" reads it valid; and
+an infant with one rotavirus dose given at 15 weeks, seen at 12 months, is
+answered from "Rotavirus 3-dose series" (dose too old) where "Rotavirus late
+start at 15 weeks 2-dose series" reads it valid. No test case separates the
+two readings. **Question:** in Table 8-3's fifth rule, must the default
+patient series be a scorable patient series? Cicada reads the rule by its
+letter (any relevant default series).
+
 ---
 
 ## 18. Four test cases name a series type for a dose that Table 8-14 does not select

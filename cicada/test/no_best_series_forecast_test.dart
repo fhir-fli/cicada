@@ -122,9 +122,10 @@ void main() {
   test('a child who started a series and aged out of it is told so, and '
       'the doses keep their evaluations', () {
     // CDC healthy case 2013-0337 (born 2025-10-09, two Hib doses) assessed
-    // at age 7. Every Hib series is Aged Out; three hold valid doses.
-    // SELECTB-6, SELECTB-16 and section 8.6 give such a series no class, so
-    // sections 8.3 to 8.7 select no prioritized series.
+    // at age 7. Every Hib series is Aged Out; three hold valid doses, none
+    // is complete or in-process, and Table 8-3's fifth rule gives the group
+    // to its default series, which SELECTB-7 defines on a relevant series.
+    // The rule had looked among scorable series only and found none.
     final result = evaluateForForecast(_assessedOn('2013-0337', '2032-11-09'));
     final forecasts = result.vaccineGroupForecasts['Hib'];
     expect(forecasts, hasLength(1));
@@ -136,6 +137,10 @@ void main() {
           e.doseStatus.coding!.first.code!.valueString,
     ];
     expect(hib, ['valid', 'valid']);
+    expect(
+      forecasts.single.contributingSeries.single.series.seriesName,
+      'Hib start at 2 months 4-dose series',
+    );
   });
 
   test('an aged-out child is not judged by a series they are too young to '

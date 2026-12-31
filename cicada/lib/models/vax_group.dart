@@ -168,17 +168,33 @@ class VaxGroup {
       if (completeSeries.length == 1) {
         return completeSeries.first;
       } else if (completeSeries.isEmpty) {
+        // SELECTB-16, with the KNOWN DEVIATION of [classifyScorableSeries]
+        // (CDC-REPORT.md finding 17): a Contraindicated series with a
+        // satisfied target dose counts as in-process here too, or this
+        // table's fifth rule would hand the group to its default series
+        // before that deviation is reached.
         final inProcessSeries = scorableSeries.where(
           (element) =>
               element.evaluatedTargetDose.values.contains(
                 TargetDoseStatus.satisfied,
               ) &&
-              element.seriesStatus == SeriesStatus.notComplete,
+              (element.seriesStatus == SeriesStatus.notComplete ||
+                  element.seriesStatus == SeriesStatus.contraindicated),
         );
         if (inProcessSeries.length == 1) {
           return inProcessSeries.first;
         } else if (inProcessSeries.isEmpty) {
-          final defaultSeries = scorableSeries
+          // Table 8-3, fifth rule: more than one scorable series, one
+          // default, none complete, none in-process: "The default patient
+          // series is the prioritized patient series for the series group."
+          // The table counts the default patient series "in the series
+          // group", and SELECTB-7 defines one on a relevant patient series,
+          // not a scorable one, as the first rule above reads it. Until
+          // 2026-12-30 this rule looked among scorable series only, so a
+          // child who had started Hib and aged out, whose default series
+          // was not scorable, got no prioritized series here (and the
+          // vaccine group forecast had lent the group its first series).
+          final defaultSeries = series
               .where(
                 (element) =>
                     element.series.selectSeries?.defaultSeries == Binary.yes,
@@ -610,30 +626,6 @@ class VaxGroup {
       }
     }
 
-    if (scoredSeries.isEmpty) {
-      // KNOWN DEVIATION, the same gap as the one above (CDC-REPORT.md
-      // finding 17) for the other statuses: a series with a satisfied target
-      // dose that is Aged Out or Not Recommended is neither complete
-      // (SELECTB-6) nor in-process (SELECTB-16) nor without valid doses
-      // (section 8.6), so when no series of the group has a class, sections
-      // 8.3 to 8.7 select no prioritized series. A child with two Hib doses,
-      // seen again at 7, then had no Hib forecast and no evaluation of
-      // either dose. Only then are the series with a satisfied dose scored
-      // by the in-process rules, so the group has a series to answer "Aged
-      // Out" and to carry the doses' evaluations.
-      final started = scorableSeries
-          .where(
-            (element) => element.evaluatedTargetDose.values.contains(
-              TargetDoseStatus.satisfied,
-            ),
-          )
-          .toList();
-      if (started.length == 1) {
-        scoredSeries.add(started.first);
-      } else if (started.length >= 2) {
-        scoredSeries.addAll(scoreInProcessSeries(started));
-      }
-    }
     if (scoredSeries.isNotEmpty) {
       prioritizedScoredSeries(scoredSeries);
     }
@@ -649,17 +641,17 @@ class VaxGroup {
     }
     scoredSeries.retainWhere((element) => element.score == highestScore);
     if (scoredSeries.length != 1) {
-      var preference = 10;
-      for (final series in scoredSeries) {
-        if ((series.series.selectSeries?.seriesPriority?.index ?? 10) <
-            preference) {
-          preference = series.series.selectSeries!.seriesPriority!.index;
-        }
-      }
-      scoredSeries.retainWhere(
-        (element) =>
-            element.series.selectSeries!.seriesPriority!.index == preference,
-      );
+      // SELECTBEST-2: among series tied for the highest score, "the
+      // scorable patient series with the best ranked series preference".
+      // Until 2026-12-30 this compared Series Priority, which section 8.1
+      // has already used, and Series Preference was read nowhere, so a tie
+      // went to whichever series CDC's file lists first (the same series in
+      // all but the cases with no preference in the data). Series with the
+      // same preference, or none, stay in the data's order.
+      int rank(VaxSeries series) =>
+          series.series.selectSeries?.seriesPreference?.index ?? 99;
+      final best = scoredSeries.map(rank).reduce((a, b) => a < b ? a : b);
+      scoredSeries.retainWhere((element) => rank(element) == best);
       prioritizedSeries.addAll(scoredSeries);
     } else {
       prioritizedSeries.add(scoredSeries.first);
