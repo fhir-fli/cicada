@@ -337,9 +337,10 @@ String? _pregnancyCaution(VaxSeries best, VaxAntigen antigen) {
   return 'Recorded as pregnant, but this RSV dose is forecast from '
       '"${best.series.seriesName}" and is not timed to the pregnancy. If '
       'pregnant, give only Abrysvo (CVX 305), and only at 32 weeks 0 days '
-      'through 36 weeks 6 days, September through January; before 32 weeks '
-      'it may raise the risk of preterm birth. Confirm the pregnancy and its '
-      'dates first. If the pregnancy has ended, correct the record.';
+      'through 36 weeks 6 days (September through January in most of the '
+      'continental United States); before 32 weeks it may raise the risk of '
+      'preterm birth. Confirm the pregnancy and its dates first. If the '
+      'pregnancy has ended, correct the record.';
 }
 
 /// [VaccineGroupForecast.pregnancyCaution] as a note for the reply: version 2

@@ -227,7 +227,13 @@ void main() {
       ).toJson(),
     );
     expect(reply, contains('rsv-vaccine-in-pregnancy'));
-    expect(reply, contains('32 weeks 0 days through 36 weeks 6 days'));
+    expect(
+      reply,
+      contains(
+        '32 weeks 0 days through 36 weeks 6 days (September through January '
+        'in most of the continental United States)',
+      ),
+    );
     expect(reply, contains('confirm-gestational-age'));
     final notPregnant = _patient(
       born: '1976-05-01',

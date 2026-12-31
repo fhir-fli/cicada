@@ -727,6 +727,27 @@ in both cases, and for a woman of 50 to 74 with a risk condition the "RSV risk
 50-74 years 1-dose series" of the same group stands in: stated departures. Should rule 3 ask for a risk series that is
 Not Complete or Complete?
 
+A third question, on rules 2 and 3 when the risk series is Not Complete or the
+standard one Complete. Cicada follows the table in these three, reproduced
+2026-12-31, and each patient loses a dose that the other series still
+forecasts:
+
+- Rule 3. Born 2005-04-23, exposed to a meningococcal outbreak (observation
+  070), CVX 32 given 2016-05-23 and assessed that day. "Meningococcal ACWY
+  risk 1-dose series" next asks for a dose on 2021-05-23. "Meningococcal ACWY
+  2-dose series", whose dose 1 is due now at age 11, is not a best patient
+  series.
+- Rule 3. Born 1949-05-01, a pregnancy at 20 weeks recorded 2026-10-01
+  (ICD-10-CM Z3A.20, so probably a wrong record), assessed 2026-10-15. "RSV
+  risk pregnant 1-dose series" asks for a dose on 2026-12-24. "RSV 75 years+
+  1-dose series", due since 2024-05-01, is not a best patient series.
+- Rule 2. Born 2012-10-03, travelling (observation 143), three valid CVX 10
+  doses, the last at age 4, assessed 2017-10-03. "Polio 4-dose series" is
+  Complete, so "Polio risk childhood series", which asks for a fourth dose, is
+  not a best patient series.
+
+Is that the intent in each?
+
 ---
 
 ## 20. "Meningococcal ACWY risk 2-23 month" has no upper age, and four test cases expect another series
