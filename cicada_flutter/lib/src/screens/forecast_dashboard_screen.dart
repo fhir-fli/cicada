@@ -368,12 +368,17 @@ class ForecastDashboardScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final widgets = <Widget>[];
 
-    for (final antigen in result.agMap.values) {
-      for (final group in antigen.groups.values) {
-        final series = group.prioritizedSeries.isNotEmpty
-            ? group.prioritizedSeries.first
-            : (group.series.isNotEmpty ? group.series.first : null);
-        if (series == null) continue;
+    // The series behind each forecast, as the FHIR reply reports them
+    // ([reportedSeries]; FORECASTVG-1). Never a series picked here.
+    final reported = reportedSeries(result);
+    for (final series in reported) {
+      {
+        final antigen = result.agMap[series.targetDisease]!;
+        final several =
+            reported
+                .where((s) => s.targetDisease == series.targetDisease)
+                .length >
+            1;
 
         final evaluatedDoses = series.doses
             .where((d) => d.evalStatus != null)
@@ -388,8 +393,9 @@ class ForecastDashboardScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '${group.vaccineGroupName}'
-                    ' — ${antigen.targetDisease}',
+                    '${antigen.vaccineGroupName}'
+                    ' — ${antigen.targetDisease}'
+                    '${several ? ' (${series.series.seriesName})' : ''}',
                     style: theme.textTheme.titleSmall,
                   ),
                   const SizedBox(height: 8),

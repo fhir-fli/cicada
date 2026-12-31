@@ -1,9 +1,9 @@
 To: IISinfo@cdc.gov
-Subject: CDSi 4.66 supporting data: seven more problems (Tdap in pregnancy, yellow fever CVX, influenza and COVID-19 allergy observations, minimum age to start, transplant with no date)
+Subject: CDSi 4.66 supporting data: twelve more problems (Tdap in pregnancy, yellow fever CVX, influenza and COVID-19 allergy observations, minimum age to start, transplant with no date, contraindicated series selection, series types in three test cases, one forecast for each best patient series, the Meningococcal ACWY risk 2-23 month series)
 
 Good day,
 
-Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found seven more.
+Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found twelve more.
 
 Finding 10: Tdap in pregnancy falls past due a week before ACIP's window closes.
 
@@ -57,11 +57,41 @@ Fix: a rule for an interval from a relevant observation whose date is missing: t
 
 A second question on the same interval: with a dated transplant, the absolute minimum of 0 days makes a Hib dose given on the day of the transplant, or any day after, valid, where the series text says 6 to 12 months after a successful transplant. Is 0 days intended?
 
+Finding 17: a contraindicated series with a valid dose has no class in section 8.3, so a series group with no default series gets no forecast.
+
+SELECTB-24 keeps a contraindicated series a candidate when every series of its group is contraindicated. But SELECTB-6 (complete) needs status Complete, SELECTB-16 (in-process) needs status Not Complete, and section 8.6 needs zero valid doses. A contraindicated series with a valid dose fits none, so in a series group with no default series (Table 8-3's fifth rule) there is no prioritized series, no best series and no forecast. Test cases 2016-UC-0179, 2016-UC-0180 (Japanese Encephalitis) and 2016-UC-0203 (Meningococcal B) expect a status of Contraindicated. Should SELECTB-16 also accept Contraindicated?
+
+A related question on Table 8-3. In its fifth rule (more than one scorable series, one default, none complete, none in-process) must the default patient series be a scorable patient series? The table counts default series "in the series group" and SELECTB-7 defines one on a relevant patient series, so I read it as any relevant default. That decides which series answers for a patient whose started series are all Aged Out: a patient whose only valid polio dose was fractional IPV, seen at 19, is answered from "Polio 4-dose series", which reads the dose not valid, where "Polio fIPV series" reads it valid. Against that reading, Table 8-1 describes section 8.2 as choosing among scorable patient series, and the glossary defines a prioritized patient series as "a scorable patient series within a series group". No test case separates the two readings.
+
+Finding 18: three test cases name a series type for a dose that Table 8-14 does not select.
+
+2016-UC-0077 and 2016-UC-0084 (HPV, observation 169): Series_Type_1 says standard (Series_Type_2 of 2016-UC-0084 says risk); the risk 2-dose series is indicated and every standard HPV series names group 2 as equivalent, so rule 3 of Table 8-14 drops the standard series. In both the status and the forecast agree with the row. 2016-UC-0133 (Polio, observation 054): all five doses are expected Valid as standard, but the standard 4-dose series, the best standard series, evaluates dose 5 Extraneous; the risk adult series and the standard adult catch-up series (not complete, not selected) evaluate it Valid, and no one series gives five valid doses. Should Series_Type_5 be risk?
+
+A related request: the specification never says how to read the Equivalent Series Groups value. The glossary, the workbook column heading and the change history show it names the equivalent group, one way, per series. One sentence in section 8.8 would settle it.
+
+Finding 19: the Chapter 9 introduction says to blend best patient series of the same series type, and the domain rules give each its own forecast.
+
+Every child has two best standard pneumococcal series under Table 8-14: the childhood 4-dose series and the 50+ 1-dose PCV series (groups 1 and 3 are not equivalent), as your "Vaccine Recommendation Category Determination" document says. DEFFORECAST-012 and DEFFORECAST-016 give a single-antigen vaccine group forecast exactly one series group and exactly one patient series forecast, and SINGLEANTVG-1 gives it that series' status; SINGLEANTVG-2 and the Chapter 9 introduction speak of several. Section 9.2 has no status rule for a blend, and blending by Table 9-4 makes an infant's pneumococcal forecast Not Recommended where the healthy test cases expect Not Complete. One vaccine group forecast for each best patient series agrees with the test cases. Is that the intent?
+
+With it, a question on Table 8-14 rule 3: a risk prioritized series that is itself Not Recommended or Aged Out still removes the standard series of an equivalent group. A woman over 75 whose record carries an undated pregnancy reads Not Recommended for RSV, because "RSV risk pregnant 1-dose series" displaces "RSV 75 years+ 1-dose series". Should rule 3 ask for a risk series that is Not Complete or Complete?
+
+And three patients who lose a dose by rules 2 and 3 as written. An 11-year-old given CVX 32 in a meningococcal outbreak (observation 070) is next asked for a dose five years later by "Meningococcal ACWY risk 1-dose series", and the routine dose due at 11 is not forecast. A woman of 77 whose record carries a dated pregnancy is asked for the maternal RSV dose, and the overdue "RSV 75 years+ 1-dose series" is not forecast. A travelling 5-year-old with three polio doses is Complete by "Polio 4-dose series", and the fourth dose of "Polio risk childhood series" is not forecast. Is that the intent in each?
+
+Finding 20: "Meningococcal ACWY risk 2-23 month" has no upper age, and four test cases expect another series.
+
+The series has no indication end age, no maximum age to start, no maximum age on a dose and no series preference; its doses 1 to 3 are skipped from 7 months and dose 4 has no minimum age. So it is a relevant, Not Complete series for a never-vaccinated person of any age. Under SELECTSCORE-2 its priority A then keeps the priority B "risk 1-dose series" from being scorable for observations 070 and 164, and under Tables 8-5 and 8-11 it ties with "risk 2-dose series", with no series preference for SELECTBEST-2 to break the tie. Test cases 2016-UC-0114, 2016-UC-0123, 2016-UC-0128 and 2016-UC-0129 expect the 2-dose or the 1-dose series. Should the series carry a maximum age to start of 2 years, and the three priority A series a series preference?
+
+Three smaller questions: SELECTB-14 speaks of a series' "start date", which the specification does not define; in SELECTB-12, is "the latest minimum interval from the remaining target dose(s)" one interval or the sum over the remaining doses? And in Tables 8-9 and 8-11, does "n/a" under "true for two or more scorable patient series" mean that every series meeting the condition gets its points?
+
+Finding 21: six test cases number the next dose by doses that do not count in the forecast series.
+
+2016-UC-0058 (Hib), 2016-UC-0093 and 2016-UC-0094 (MMR), 2016-UC-0132 (polio), 2016-UC-0166 and 2016-UC-0167 (pneumococcal). FORECASTDN-1 counts the satisfied target doses of the forecast series; each row's number is the count of doses valid in any series of the patient, plus 1. In 2016-UC-0132 none of four childhood doses counts in "Polio risk adult series", so the rule gives dose 1 where the row says 5. Status and dates agree in all six. Is the next dose to be numbered across all the patient's series, and by which rule, or should the six rows be corrected?
+
 One more test case belongs with finding 5 of my first email: 2016-UC-0165 (pneumococcal, the same interval question as 2016-UC-0173 and 2016-UC-0178).
 
 One test case has a name and dates that describe different patients: 2016-UC-0060 (Hib) is named "36 months of age ... asplenia" but is dated as a 2.5-month-old with observation 004, sent with no observation date. It expects an earliest date of dose 2 plus 8 weeks, which no Hib series gives that child; the transplant series and the routine 4-dose series both give dose 2 plus 4 weeks as the earliest date.
 
-The full report, now with these as findings 10 to 16, is public:
+The full report, now with these as findings 10 to 21, is public:
 https://github.com/fhir-fli/cicada/blob/main/CDC-REPORT.md
 
 Thank you,

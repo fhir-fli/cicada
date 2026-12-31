@@ -13,7 +13,7 @@ Cicada implements the CDC's [Clinical Decision Support for Immunization (CDSi)](
 - Multi-antigen vaccine group aggregation (DTaP/Tdap/Td, MMR, DTP, MR)
 - FHIR R4 `Parameters` in, FHIR R4 `Parameters` out
 - Built-in HTTP server with `$immds-forecast` (CDC) and `$immds-forecast-who` (WHO) endpoints (JSON and XML)
-- 1087/1088 on the CDC healthy suite and 312/337 on the conditions suite; NIST FITS forecasts pass, FITS evaluations do not match (see Test Results)
+- 1087/1088 on the CDC healthy suite and 303/337 on the conditions suite; NIST FITS forecasts pass, FITS evaluations do not match (see Test Results)
 
 Cicada is for developers and informaticists who need an immunization
 forecast from FHIR data: an EHR integration, a registry, or an offline app
@@ -239,7 +239,7 @@ dart run test/condition_test.dart
 
 Results against CDSi supporting data 4.66-508 (2026-11-21):
 - **Healthy**: 1087/1088 — one disagreement, `2018-0022`
-- **Condition**: 312/337 (92.6%) — 25 disagreements
+- **Condition**: 303/337 (89.9%) — 34 disagreements (3 found 2026-12-30, when the suite began comparing the dose evaluations the engine reports; 6 on 2026-12-31, when a dose-number step that no rule states was removed)
 - **FITS (external)**: **forecasts only.** 22 cases run 2026-08-29: **70
   forecast values correct, 0 errors.** **Evaluations have never matched** —
   every vaccination event comes back `Assessment: NO_MATCH` with 0 correct,
@@ -255,10 +255,10 @@ Results against CDSi supporting data 4.66-508 (2026-11-21):
   the FITS connector: NIST confirmed on 2026-08-31 that the bug is in their FHIR R4
   connector. **Do not reshape the response;** re-run once their fix is deployed.
 
-Every one of the 26 disagreements is written up case by case in
+Every one of the 35 disagreements is written up case by case in
 `CDSI-DISPUTED-CASES.md`, with the clinical adjudication in `CDSI-OE-ADJUDICATED.md`.
 23 have been put to an evidence review against current ACIP: most rule for
-cicada against a stale CDC test row, three are defects in CDC's supporting data,
+cicada against a stale CDC test row, two are defects in CDC's supporting data,
 and where the review ruled against cicada the engine was fixed. One more fails deliberately: a rule that had made it pass appeared in no CDSi
 specification and was removed rather than kept for the sake of the score.
 

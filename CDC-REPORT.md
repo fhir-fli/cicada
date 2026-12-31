@@ -1,13 +1,13 @@
-# Sixteen defects to report to CDC — CDSi 4.66-508
+# Twenty-one defects to report to CDC — CDSi 4.66-508
 
 Found on 4.65-508. All nine were checked again on 2026-11-28 against 4.66-508
 (published 2026-10-09), in its Excel and its XML, and all nine are still there.
 Its release notes mention none of them.
 
 Found while running cicada against the published test cases. Findings 1-3 and
-7-14 are defects in the **supporting data**, 15 and 16 are gaps in the **logic
-specification**, 4 is a defective **test
-expectation**, 6 is an indication asked for by a test and carried by no series
+7-14 and 20 are defects in the **supporting data**, 15, 16, 17 and 19 are gaps in the **logic
+specification**, 4, 18 and 21 are defective **test
+expectations**, 6 is an indication asked for by a test and carried by no series
 that could apply to that patient, and 5 is the underlying-conditions workbook as
 a whole being older than the data it is tested against. Each was
 checked in the published **Excel** supporting data — the authoritative form, and
@@ -563,3 +563,274 @@ give dose 2 plus 4 weeks as the earliest date.
 
 Full working, including CDC's own row for each case and cicada's answer, is in
 https://github.com/fhir-fli/cicada/blob/main/CDSI-OE-ADJUDICATED.md.
+
+---
+
+## 17. A contraindicated series with a valid dose has no class, so a series group with no default series gets no forecast
+
+Added 2026-12-30.
+
+When an antigen contraindication applies, "The patient series status will be
+contraindicated for each relevant patient series" (section 7.2). SELECTB-24
+keeps such a series a candidate scorable patient series when every series of
+its series group is contraindicated, so selection goes on. Section 8.3 then
+sorts the scorable series into three classes, and a contraindicated series
+that holds a valid dose fits none of them:
+
+- **complete** (SELECTB-6) needs a patient series status of 'Complete';
+- **in-process** (SELECTB-16) needs a satisfied target dose and a status of
+  'Not Complete';
+- **zero valid doses** (section 8.6) needs no valid dose.
+
+Where the series group has a default patient series and more than one
+scorable series, Table 8-3's fifth rule has already made the default the
+prioritized patient series (none complete, none in-process); with one scorable
+series, the second rule has taken that one. Where it has none, there is no score, no prioritized patient
+series (section 8.7), no best patient series (Table 8-14) and no vaccine group
+forecast. Japanese Encephalitis group 1 and Meningococcal B group 1 have no
+default series, and the test cases expect a forecast: `2016-UC-0179` and `2016-UC-0180` (Japanese Encephalitis)
+and `2016-UC-0203` (Meningococcal B) each have one valid dose, an antigen
+contraindication, and an expected series status of Contraindicated.
+
+**Fix:** let SELECTB-16 take a status of 'Contraindicated' as well as 'Not
+Complete', or say how a prioritized patient series is chosen for a series
+group whose series are all contraindicated.
+
+Where the group has no default series, Cicada classes a contraindicated
+series with a satisfied target dose as in-process and scores it by section
+8.5. Such a series has no forecast date, so the two conditions of Table 8-9
+that need one (completable, SELECTB-3; can finish earliest, SELECTB-11) are
+not true for it; the product path, most valid doses (SELECTB-19) and closest to
+completion (SELECTB-5) are scored.
+
+**The same gap for an Aged Out series, and a question on Table 8-3.** A child
+with two Hib doses seen again at 7 years has several Hib series that hold
+valid doses and are Aged Out; none is complete or in-process. Table 8-3's
+fifth rule (more than one scorable series, one default, none complete, none
+in-process) then makes the default patient series the prioritized one. The
+table counts default patient series "in the series group", and SELECTB-7
+defines a default patient series on a *relevant* patient series, so the
+default need not be scorable. Read that way, a patient whose only valid polio
+dose was fractional IPV, seen at 19, is answered from "Polio 4-dose series",
+which reads that dose not valid, where "Polio fIPV series" reads it valid; and
+an infant with one rotavirus dose given at 15 weeks, seen at 12 months, is
+answered from "Rotavirus 3-dose series" (dose too old) where "Rotavirus late
+start at 15 weeks 2-dose series" reads it valid. The same holds for a
+contraindicated group that has a default: a 19-year-old with one hepatitis A
+dose and a contraindication is answered from "HepA 2-dose series", which reads
+the dose not valid, where "HepA adult 2-dose series" reads it valid. Against
+the letter, Table 8-1 describes section 8.2 as determining "if one scorable
+patient series is superior to the other scorable patient series", and the
+glossary calls a scorable patient series "a relevant patient series that has
+been selected for further consideration as a potential prioritized patient
+series" and a prioritized patient series "a scorable patient series within a
+series group". No test case separates the two readings. A group may
+also be only partly contraindicated: a 65-year-old with a severe allergy to
+diphtheria toxoid (observation 117) and no pneumococcal dose is answered
+Contraindicated from the default "Pneumococcal 50+ 1-dose PCV series", though
+"50+ 2-dose PCV13" and the PPSV23 series are not contraindicated and SELECTB-24
+keeps the default itself out of scoring. **Question:** in Table 8-3's
+fifth rule, must the default patient series be a scorable patient series?
+Cicada reads the rule by its letter (any relevant default series), for Aged
+Out, Contraindicated and partly contraindicated groups alike.
+
+---
+
+## 18. Three test cases name a series type for a dose that Table 8-14 does not select
+
+Added 2026-12-30.
+
+The underlying-conditions workbook gives each dose a `Series_Type_n`. In three
+cases the best patient series under Table 8-14, read with the supporting
+data's Equivalent Series Groups, is of the other type, or no one series gives
+the expected evaluations.
+
+- **`2016-UC-0077`, `2016-UC-0084` (HPV, observation 169, age 9).** The row
+  says `standard` for dose 1 (in `2016-UC-0084` dose 2 says `risk`, in the
+  same case). "HPV risk 2-dose series" (and the male one) is indicated,
+  and every standard HPV series names series group 2 as equivalent, so by
+  rule 3 of Table 8-14 the standard series is not a best patient series while
+  a risk prioritized series stands in group 2. The evaluation status (Valid)
+  and the forecast agree with the row; only the series type differs.
+- **`2016-UC-0133` (Polio, observation 054, adult, five doses of CVX 10).**
+  The row expects all five doses Valid, each `standard`. "Polio 4-dose
+  series" is complete at dose 4 and evaluates dose 5 Extraneous; "Polio risk
+  adult series" evaluates dose 5 Valid and doses 1 to 4 Not Valid (too
+  young). No one series gives five valid doses. Should `Series_Type_5` read
+  `risk`?
+
+A question with these: the logic specification never says how the Equivalent
+Series Groups value is to be read. The glossary ("a series group which
+provides protection equivalent to an antigen series"), the workbook column
+heading ("Series Groups") and the change history ("Completion of a risk
+series negates the need for completion of this series", Polio 4.65) show it
+names the equivalent group, one way, per series. A sentence in section 8.8
+would settle it; cicada read it as a shared label until 2026-12-30.
+
+Cicada reports each dose's evaluation from each best patient series, one
+vaccine group forecast for each (FORECASTVG-1, finding 19).
+
+`2023-UC-0049` (RSV, observation 200) stood here on 2026-12-30 and was
+withdrawn the same day: its row says `risk`, and "RSV risk under 20 months
+series", though Aged Out in the 4.66 season data, is a best patient series by
+rule 2 of Table 8-14 and carries the dose as Valid. The row is right.
+
+---
+
+## 19. Chapter 9 says to blend best patient series of one type; the domain rules give each its own forecast
+
+Added 2026-12-30. Logic specification v4.6, read 2026-12-30 (PDF pages 92 to
+96 and 105 to 106).
+
+A single-antigen vaccine group can have several best patient series of the
+same series type: for every child, "Pneumococcal 4-dose series" and
+"Pneumococcal 50+ 1-dose PCV series" (series groups 1 and 3, not equivalent)
+are both best under Table 8-14, as "Vaccine Recommendation Category
+Determination.docx" in the 4.66-508 supporting data says ("This includes
+identifying the routine age-based adult series for a pediatric patient").
+
+- The Chapter 9 introduction says "it is important to only blend best patient
+  series of the same series type (e.g., risk with risk and standard with
+  standard)".
+- DEFFORECAST-012: "A vaccine group forecast must be made for exactly one
+  series group." DEFFORECAST-016: "A vaccine group forecast made for a single
+  antigen vaccine group must contain exactly one patient series forecast."
+  SINGLEANTVG-1 gives the forecast "the patient series status of the patient
+  series forecast contained", singular.
+- SINGLEANTVG-2 speaks of "all the patient series forecasts contained in the
+  vaccine group forecast", plural.
+
+Section 9.2 gives no rule for the status of a blended single-antigen
+forecast. Blending the two pneumococcal series by Table 9-4, the multiple
+antigen table, makes an infant's forecast Not Recommended (the 50+ series is
+before its minimum age to start), where the healthy test cases expect Not
+Complete. Giving each best patient series its own vaccine group forecast
+agrees with every one of the 1,425 test rows that does not already differ for
+another recorded reason. Cicada did the first until 2026-12-30 and now does
+the second.
+
+**Asked of CDC:** in a single-antigen vaccine group, is there one vaccine group
+forecast for each best patient series, and should the Chapter 9 introduction
+and SINGLEANTVG-2 say so?
+
+A second question, on Table 8-14 rule 3: a risk prioritized patient series
+that is itself Not Recommended or Aged Out still removes the standard series
+of an equivalent series group. A woman over 75 whose record carries an
+undated pregnancy has "RSV risk pregnant 1-dose series" (Not Recommended) as
+the prioritized series of group 2, and "RSV 75 years+ 1-dose series", which
+names group 2 as equivalent, is then not a best patient series: she reads
+Not Recommended for a dose that is due. That is after the
+seasonal end date; until then the same risk series is Not Complete, with no
+pregnancy date to count from, and in Cicada, which gives it no dates, it would
+remove the dose that is due in the same way. Cicada keeps the standard series
+in both cases, and for a woman of 50 to 74 with a risk condition the "RSV risk
+50-74 years 1-dose series" of the same group stands in: stated departures. Should rule 3 ask for a risk series that is
+Not Complete or Complete?
+
+A third question, on rules 2 and 3 when the risk series is Not Complete or the
+standard one Complete. Cicada follows the table in these three, reproduced
+2026-12-31, and each patient loses a dose that the other series still
+forecasts:
+
+- Rule 3. Born 2005-04-23, exposed to a meningococcal outbreak (observation
+  070), CVX 32 given 2016-05-23 and assessed that day. "Meningococcal ACWY
+  risk 1-dose series" next asks for a dose on 2021-05-23. "Meningococcal ACWY
+  2-dose series", whose dose 1 is due now at age 11, is not a best patient
+  series.
+- Rule 3. Born 1949-05-01, a pregnancy at 20 weeks recorded 2026-10-01
+  (ICD-10-CM Z3A.20, so probably a wrong record), assessed 2026-10-15. "RSV
+  risk pregnant 1-dose series" asks for a dose on 2026-12-24. "RSV 75 years+
+  1-dose series", due since 2024-05-01, is not a best patient series.
+- Rule 2. Born 2012-10-03, travelling (observation 143), three valid CVX 10
+  doses, the last at age 4, assessed 2017-10-03. "Polio 4-dose series" is
+  Complete, so "Polio risk childhood series", which asks for a fourth dose, is
+  not a best patient series.
+
+Is that the intent in each?
+
+---
+
+## 20. "Meningococcal ACWY risk 2-23 month" has no upper age, and four test cases expect another series
+
+Added 2026-12-30. Antigen supporting data 4.66-508, Meningococcal (Excel and
+XML read 2026-12-30); logic specification v4.6 sections 8.1, 8.3, 8.6 and 8.7.
+
+Series group 2 (Increased Risk) holds four series: "risk 2-23 month"
+(priority A), "risk Hib-MenCY-TT 4-dose series" (A, maximum age to start 16
+months), "risk 2-dose series" (A) and "risk 1-dose series" (B, minimum age to
+start 2 years).
+
+"risk 2-23 month" has no indication end age (every indication begins at 2
+months and has no end), no maximum age to start, no maximum age on any dose
+and no series preference. Its doses 1 to 3 are skipped from 7 months of age,
+and dose 4 has no minimum age. So for a never-vaccinated person of any age
+with one of its indications it is a relevant patient series with no valid
+doses and a status of Not Complete.
+
+By the rules as written:
+
+- SELECTSCORE-2 keeps only the highest series priority among the relevant
+  risk series, so while "risk 2-23 month" (A) is relevant, "risk 1-dose
+  series" (B) is never scorable, for observations 070 and 164 at any age.
+- Table 8-5 scores every scorable series when none has a valid dose
+  (SELECTB-21 counts satisfied target doses, and a skipped dose is not one).
+  "risk 2-23 month" and "risk 2-dose series" then tie under Table 8-11, and
+  SELECTBEST-2 breaks a tie by series preference, which neither has.
+
+The test cases expect otherwise:
+
+| Case | Patient | Row expects | The rules give |
+| --- | --- | --- | --- |
+| `2016-UC-0114` | 7 months, observation 070 | earliest and recommended at 2 months | "risk 2-23 month" dose 4: earliest at birth, recommended at 7 months |
+| `2016-UC-0123` | 24 years, observation 160 | earliest at 2 years ("risk 2-dose series") | a tie between "risk 2-23 month" and "risk 2-dose series" |
+| `2016-UC-0128` | 60 years, observation 070 | earliest at 2 years ("risk 1-dose series") | "risk 2-23 month" |
+| `2016-UC-0129` | 60 years, observation 070, one dose | dose valid in a risk series, "risk 1-dose series" forecast | "risk 2-23 month" |
+
+Cicada reproduces the four rows by two steps that are in no rule, both
+labelled in its code: the no-valid-doses scoring takes only series still on
+their first target dose, and when a risk group's prioritized series is Aged
+Out another Not Complete risk series of the group stands in. Applying the
+rules as written instead moves 4,262 of 42,193 synthetic patients onto
+"risk 2-23 month" (cicada_generator/results/meningococcal_risk_letter.tsv),
+with 12 weeks between the two doses where "risk 2-dose series" has 8.
+
+**Asked of CDC:** should "risk 2-23 month" carry a maximum age to start of 2
+years (or its indications an end age), and should the three priority A
+series carry a series preference?
+
+Three smaller questions on the same sections. SELECTB-14 ("start earliest")
+speaks of a patient series' "start date", which the specification does not
+define. SELECTB-12 adds "the latest minimum interval from the remaining
+target dose(s)" to the earliest date: is that one interval, or the sum over
+the remaining doses? Cicada reads one interval. And Tables 8-9 and 8-11 write
+"n/a" for some conditions under "true for two or more scorable patient
+series" and "0" for others: Cicada gives an n/a condition's points to every
+series that meets it. Is that the meaning?
+
+## 21. Six test cases number the next dose by doses that do not count in the forecast series
+
+Added 2026-12-31.
+
+FORECASTDN-1 numbers a forecast dose by the satisfied target doses "part of the
+relevant patient series", plus 1, and FORECASTDN-2 takes the minimum or maximum
+over the patient series forecasts in the vaccine group forecast. A risk and a
+standard series are in separate vaccine group forecasts (DEFFORECAST-012 and
+-016, and the Chapter 9 introduction).
+
+| Case | Patient | Forecast series | Row expects | The rules give |
+| --- | --- | --- | --- | --- |
+| `2016-UC-0058` | 20 months, observation 151, two Hib doses | Hib risk child 2-dose | 3 | 2: one dose counts in the series |
+| `2016-UC-0093` | 6 months, travelling, one MMR dose | MMR 2-dose | 2 | 1: the dose counts only in the 1-dose travel series, which is Complete |
+| `2016-UC-0094` | 20 years, perinatal HIV, two MMR doses before antiretroviral therapy | MMR risk 2-dose ART | 3 | 1: neither counts |
+| `2016-UC-0132` | 38 years, observation 054, four childhood polio doses | Polio risk adult | 5 | 1: none counts |
+| `2016-UC-0166` | 2 years, observation 160, four PCV13 doses | Pneumococcal risk 2-5 years 4-dose | 5 | 2: one counts |
+| `2016-UC-0167` | 6 years, observation 160, five pneumococcal doses | Pneumococcal risk 6-18 yrs immunocompromised | 6 | 2: one counts |
+
+Status and dates agree in all six. Every row's number is the count of doses
+valid in any series of the patient, plus 1. Read that way for every patient, a
+copy of `2016-UC-0168` assessed at 15 later ages was due "dose 7" of a 3-dose
+series. Cicada numbered this way
+until 2026-12-31, by a step that no rule states, and now follows FORECASTDN-1.
+
+**Asked of CDC:** is the next dose to be numbered across all the patient's
+series, and by which rule, or should the six rows be corrected?

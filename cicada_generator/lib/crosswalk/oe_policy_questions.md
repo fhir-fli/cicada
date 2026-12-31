@@ -10,3 +10,28 @@ Example: transplant on 15 January, Hib doses on 16 January, 13 February and 13 M
 4. Does the answer differ for autologous and allogeneic transplants, or by age?
 
 Give the reason and a source for each answer.
+
+## Meningococcal ACWY for a person aged 2 years or older at increased risk: which schedule?
+
+CDC's immunization decision-support data (CDSi 4.66) holds four MenACWY series for people at increased risk. One, named "risk 2-23 month", is written for a child who starts before age 2: doses at 2, 4 and 6 months, or, starting from 7 months, two doses 12 weeks apart, then a booster after 3 years and every 5 years after. Its data has no upper age, so it also applies to a 30-year-old. A second, "risk 2-dose series", starts at age 2 years: two doses 8 weeks apart, then boosters every 5 years. A third, "risk 1-dose series", is one dose from age 2 years for outbreak exposure and travel, and from 19 years for microbiologists, military recruits and college students in residence halls, with a booster after 3 years and then every 5 years.
+
+CDC's own test cases expect the 2-dose series for a 24-year-old with asplenia and the 1-dose series for a 60-year-old at risk in an outbreak. CDSi's selection rules, applied to the data as published, give the infant-start series to both.
+
+1. A person aged 2 years or older, never vaccinated, with anatomic or functional asplenia, persistent complement deficiency, complement inhibitor use or HIV: is the primary series two doses at least 8 weeks apart, and are boosters every 5 years (3 years after the primary series only if it was completed before age 7 years)? Is a 12-week interval between the two doses ever the recommendation at this age?
+2. A person aged 2 years or older, never vaccinated, whose only indication is a community outbreak from a vaccine serogroup: one dose, or two?
+3. A child aged 7 to 23 months at increased risk, never vaccinated: two doses 12 weeks apart with the second at or after 12 months? Does this differ by product (MenACWY-CRM, MenACWY-TT)?
+4. If a forecasting system must choose between applying the infant-start schedule to adults and applying the 2-dose or 1-dose schedule by age, which choice is consistent with current ACIP recommendations?
+
+Give the reason and a source for each answer.
+
+## RSV vaccine for a pregnant woman aged 50 to 74 with a risk condition: is the age-based dose given outside the maternal window?
+
+CDC recommends one RSV vaccine dose for adults aged 50 to 74 at increased risk (any season), and one dose of Abrysvo for a pregnant woman at 32 through 36 weeks of gestation from September through January. CDC's immunization decision-support data (CDSi 4.66) holds these as two separate schedules and picks one of them by a general scoring rule, with no clinical reason for the choice.
+
+Example: a woman aged 50 with chronic heart failure, never vaccinated against RSV, 11 weeks pregnant in October.
+
+1. Should a forecasting system show the age-and-risk dose as due now, or hold RSV vaccine until 32 weeks of gestation so that the infant benefits? Does the answer change after 36 weeks 6 days, or outside September through January?
+2. The Abrysvo label limits use in pregnancy to 32 through 36 weeks because of a possible risk of preterm birth. Does a maternal risk condition ever justify an RSV vaccine before 32 weeks, and if so which product?
+3. A chart lists pregnancy with no date for a woman aged 50 to 74 with a risk condition. The entry may be old. Is it reasonable to forecast the age-and-risk dose as due, naming Abrysvo only, with a note to confirm the pregnancy first?
+
+Give the reason and a source for each answer.

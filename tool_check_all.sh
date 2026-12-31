@@ -27,7 +27,9 @@ printf '=== generator tool tests\n'
 if ( cd "$ROOT" && python3 -m unittest discover -s cicada_generator/tool/tests ); then :; else fail=1; fi
 printf '\n'
 
-for f in $pkgs; do
+# One package: its report goes to stdout, its verdict is the exit code.
+check_pkg() {
+  local f="$1" fail=0
   dir="$(dirname "$f")"
   pkg="$(basename "$dir")"
   if grep -q "^  flutter:" "$dir/pubspec.yaml"; then bin=flutter; else bin=dart; fi
@@ -46,9 +48,17 @@ for f in $pkgs; do
     fi
   done
 
-  errs=$( cd "$dir" && $bin analyze 2>&1 | grep -cE "^ *error •| error - " )
-  printf '    analyze errors: %s\n' "$errs"
-  [ "$errs" -eq 0 ] || fail=1
+  # The same analyzer verdict as CI, an info included: `flutter analyze` fails
+  # on one by itself, `dart analyze` needs --fatal-infos. Until 2026-12-31 only errors were counted here, so a long line passed
+  # here and failed CI on every push of pull request 119.
+  alog=$(mktemp)
+  strict=''; [ "$bin" = dart ] && strict='--fatal-infos'
+  if ( cd "$dir" && $bin analyze $strict > "$alog" 2>&1 ); then
+    printf '    analyze: clean\n'
+  else
+    printf '    analyze: FAILED\n'; grep -E "error|warning|info" "$alog" | head -n 20; fail=1
+  fi
+  rm -f "$alog"
 
   if [ -d "$dir/test" ]; then
     log=$(mktemp)
@@ -63,8 +73,30 @@ for f in $pkgs; do
     grep -aq "Some tests failed" "$log" && fail=1
     rm -f "$log"
   fi
+  return $fail
+}
+
+# The packages are checked side by side, three at a time (each `dart test`
+# already uses half the cores), and reported in order. Each test run reads the
+# repo and writes only its own temporary files. Before 2026-12-31 they ran one
+# after another.
+reports=$(mktemp -d)
+running=0
+for f in $pkgs; do
+  r="$reports/$(basename "$(dirname "$f")")"
+  ( check_pkg "$f" > "$r.out" 2>&1; echo $? > "$r.rc" ) &
+  running=$((running + 1))
+  if [ "$running" -ge 3 ]; then wait -n; running=$((running - 1)); fi
 done
+wait
+for f in $pkgs; do
+  r="$reports/$(basename "$(dirname "$f")")"
+  cat "$r.out"
+  # No verdict file means the check itself died: that is a failure.
+  [ "$(cat "$r.rc" 2>/dev/null || echo missing)" = 0 ] || { printf '    FAILED: %s\n' "$(basename "$r")"; fail=1; }
+done
+rm -rf "$reports"
 
 printf '\n'
-[ "$fail" -eq 0 ] && echo "all packages analyze clean" || echo "SOME PACKAGE HAS ANALYZER ERRORS"
+[ "$fail" -eq 0 ] && echo "all packages analyze clean" || echo "SOME PACKAGE FAILED ITS CHECK"
 exit $fail

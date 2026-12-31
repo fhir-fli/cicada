@@ -130,6 +130,11 @@ List<String> cdcMismatches({
 }) {
   final result = evaluateForForecast(parameters);
   final mismatches = <String>[];
+  final reported = reportedEvaluations(result);
+  final rowGroups = {
+    for (final f in expectedForecasts ?? const <Map<String, String>>[])
+      excelToEngine[f['vaccineGroup']!.trim()] ?? f['vaccineGroup']!.trim(),
+  };
 
   // --- Dose evaluation ---
   if (expectedDoseMaps != null) {
@@ -142,56 +147,48 @@ List<String> cdcMismatches({
       final hasExpectedReason = expectedDose.evalReason != null;
       final actualReasons = <EvalReason?>{};
 
-      result.agMap.forEach((antigenName, antigen) {
-        if (!expectedDose.antigens
-            .map((s) => s.toLowerCase())
-            .contains(antigenName.toLowerCase())) {
-          return;
+      // What the engine REPORTS for this dose ([reportedEvaluations], the
+      // list the FHIR reply serializes), not whatever some series holds.
+      // Until 2026-12-30 this looked through every series of every antigen
+      // and passed on any match, while the reply reported from another
+      // series: 217 doses passed here and went out with a different status.
+      final entries = reportedEvaluationsOfDose(
+        reported,
+        doseId: expectedDose.doseId,
+        antigens: expectedDose.antigens,
+        vaccineGroups: rowGroups,
+        seriesType: expectedSeriesType,
+      );
+
+      foundAnyEval = entries.isNotEmpty;
+      for (final entry in entries) {
+        final actualDose = entry.dose;
+        for (final v in checkDoseConsistency(actualDose)) {
+          mismatches.add('consistency: ${actualDose.doseId} $v');
         }
-
-        antigen.groups.forEach((groupKey, group) {
-          for (final series in group.series) {
-            // If expected dose has a seriesType, only match
-            // against series of that type.
-            if (expectedSeriesType != null &&
-                series.series.seriesType != null) {
-              final actualType = series.series.seriesType
-                  .toString()
-                  .toLowerCase();
-              if (actualType != expectedSeriesType) continue;
-            }
-
-            final actualDose = series.doses.firstWhereOrNull(
-              (d) => d.doseId == expectedDose.doseId,
-            );
-            if (actualDose == null || actualDose.evalStatus == null) {
-              continue;
-            }
-
-            foundAnyEval = true;
-
-            // Consistency check
-            final violations = checkDoseConsistency(actualDose);
-            for (final v in violations) {
-              mismatches.add('consistency: ${actualDose.doseId} $v');
-            }
-
-            if (actualDose.evalStatus == expectedDose.evalStatus) {
-              foundStatusMatch = true;
-              actualReasons.addAll(actualDose.evalReasons);
-              // Against evalReasons, not evalReason: Table 6-31 sets the
-              // status "with evaluation reasons", plural, and CDC's
-              // column holds one of them. A dose failing both the age
-              // and the interval has both, and which one their row
-              // records is not something the specification decides.
-              if (hasExpectedReason &&
-                  actualDose.evalReasons.contains(expectedDose.evalReason)) {
-                foundReasonMatch = true;
-              }
-            }
-          }
-        });
-      });
+        actualReasons.addAll(actualDose.evalReasons);
+      }
+      // A dose has an evaluation for each best patient series (section 4.4:
+      // "a status ... per dose per relevant patient series. An administered
+      // dose that is 'valid' for one relevant patient series may be 'not
+      // valid' for a different relevant patient series"). CDC's row holds
+      // one, and does not name the series, so it is met when one reported
+      // series of the row's series type carries CDC's status, with CDC's
+      // reason among its reasons (Table 6-31 sets the status "with
+      // evaluation reasons", plural, and CDC's column holds one of them).
+      // Until 2026-12-30 every reported evaluation had to match, which holds
+      // only if a single series speaks for the antigen.
+      foundStatusMatch =
+          foundAnyEval &&
+          entries.any((e) => e.dose.evalStatus == expectedDose.evalStatus);
+      foundReasonMatch =
+          foundStatusMatch &&
+          hasExpectedReason &&
+          entries.any(
+            (e) =>
+                e.dose.evalStatus == expectedDose.evalStatus &&
+                e.dose.evalReasons.contains(expectedDose.evalReason),
+          );
 
       final seriesTypeNote = expectedSeriesType == null
           ? ''
@@ -230,68 +227,126 @@ List<String> cdcMismatches({
       final excelVg = expected['vaccineGroup']!.trim();
       final engineVg = excelToEngine[excelVg] ?? excelVg;
 
-      final vgForecast = collapseForComparison(
-        result.vaccineGroupForecasts[engineVg],
-      );
-      if (vgForecast == null) {
+      // CDC's workbook holds one row for a vaccine group; the engine makes
+      // one forecast for each best patient series (DEFFORECAST-012, -016).
+      // The row is met when one of those forecasts matches it in every
+      // field compared. When none does, the differences reported are those
+      // of the forecast `collapseForComparison` picks, so a ruled case's
+      // recorded differences stay stable.
+      final candidates =
+          result.vaccineGroupForecasts[engineVg] ??
+          const <VaccineGroupForecast>[];
+      if (candidates.isEmpty) {
         mismatches.add('[$excelVg] no forecast produced');
         continue;
       }
-
-      // Series status
-      final expectedStatus = expected['seriesStatus']!.toLowerCase();
-      final actualStatus = vgForecast.status.toString().toLowerCase();
-      if (expectedStatus != actualStatus) {
-        mismatches.add(
-          '[$excelVg] status: '
-          'expected=$expectedStatus actual=$actualStatus',
-        );
-      }
-
-      // Dose number
-      final expectedDoseNum = expected['forecastNum'] ?? '';
-      if (expectedDoseNum.isNotEmpty && expectedDoseNum != '-') {
-        final actualDoseNum = vgForecast.doseNumber?.toString() ?? '';
-        if (expectedDoseNum != actualDoseNum) {
-          mismatches.add(
-            '[$excelVg] doseNum: '
-            'expected=$expectedDoseNum actual=$actualDoseNum',
+      List<String> against(VaccineGroupForecast vgForecast) {
+        final found = <String>[];
+        // Series status
+        final expectedStatus = expected['seriesStatus']!.toLowerCase();
+        final actualStatus = vgForecast.status.toString().toLowerCase();
+        if (expectedStatus != actualStatus) {
+          found.add(
+            '[$excelVg] status: '
+            'expected=$expectedStatus actual=$actualStatus',
           );
         }
+
+        // Dose number
+        final expectedDoseNum = expected['forecastNum'] ?? '';
+        if (expectedDoseNum.isNotEmpty && expectedDoseNum != '-') {
+          final actualDoseNum = vgForecast.doseNumber?.toString() ?? '';
+          if (expectedDoseNum != actualDoseNum) {
+            found.add(
+              '[$excelVg] doseNum: '
+              'expected=$expectedDoseNum actual=$actualDoseNum',
+            );
+          }
+        }
+
+        // Dates
+        final expectedEarliest = expected['earliestDate'] ?? '';
+        final expectedRecommended = expected['recommendedDate'] ?? '';
+        final expectedPastDue = expected['pastDueDate'] ?? '';
+
+        final actualEarliest = vgForecast.earliestDate?.toString() ?? '';
+        final actualRecommended = vgForecast.recommendedDate?.toString() ?? '';
+        final actualPastDue = vgForecast.pastDueDate?.toString() ?? '';
+
+        if (expectedEarliest.isNotEmpty && expectedEarliest != actualEarliest) {
+          found.add(
+            '[$excelVg] earliest: '
+            'expected=$expectedEarliest actual=$actualEarliest',
+          );
+        }
+        if (expectedRecommended.isNotEmpty &&
+            expectedRecommended != actualRecommended) {
+          found.add(
+            '[$excelVg] recommended: '
+            'expected=$expectedRecommended actual=$actualRecommended',
+          );
+        }
+        if (expectedPastDue.isNotEmpty && expectedPastDue != actualPastDue) {
+          found.add(
+            '[$excelVg] pastDue: '
+            'expected=$expectedPastDue actual=$actualPastDue',
+          );
+        }
+        return found;
       }
 
-      // Dates
-      final expectedEarliest = expected['earliestDate'] ?? '';
-      final expectedRecommended = expected['recommendedDate'] ?? '';
-      final expectedPastDue = expected['pastDueDate'] ?? '';
-
-      final actualEarliest = vgForecast.earliestDate?.toString() ?? '';
-      final actualRecommended = vgForecast.recommendedDate?.toString() ?? '';
-      final actualPastDue = vgForecast.pastDueDate?.toString() ?? '';
-
-      if (expectedEarliest.isNotEmpty && expectedEarliest != actualEarliest) {
-        mismatches.add(
-          '[$excelVg] earliest: '
-          'expected=$expectedEarliest actual=$actualEarliest',
-        );
-      }
-      if (expectedRecommended.isNotEmpty &&
-          expectedRecommended != actualRecommended) {
-        mismatches.add(
-          '[$excelVg] recommended: '
-          'expected=$expectedRecommended actual=$actualRecommended',
-        );
-      }
-      if (expectedPastDue.isNotEmpty && expectedPastDue != actualPastDue) {
-        mismatches.add(
-          '[$excelVg] pastDue: '
-          'expected=$expectedPastDue actual=$actualPastDue',
-        );
+      if (!candidates.any((f) => against(f).isEmpty)) {
+        mismatches.addAll(against(collapseForComparison(candidates)!));
       }
     }
   }
 
   return mismatches;
+}
+
+/// Written by tool/write_forecast_sets.dart.
+const forecastSetsPath = 'test/forecast_sets.tsv';
+
+/// Every forecast the engine makes for the vaccine group of each CDC row in
+/// [casesPath], one line each, in the engine's order: case, group, risk or
+/// standard, status, dose number, earliest, recommended, past due and latest
+/// date, and the series behind it.
+Iterable<String> forecastSets(
+  String casesPath,
+  Map<String, List<Map<String, String>>> expectedForecasts,
+  Map<String, String> excelToEngine,
+) sync* {
+  final all = loadCdcTestCases(casesPath);
+  for (var i = 0; i < all.length; i++) {
+    final id = cdcCaseId(all[i], i);
+    final groups = {
+      for (final row in expectedForecasts[id] ?? const <Map<String, String>>[])
+        excelToEngine[row['vaccineGroup']!.trim()] ??
+            row['vaccineGroup']!.trim(),
+    };
+    if (groups.isEmpty) continue;
+    final result = evaluateForForecast(all[i]);
+    for (final group in groups) {
+      final forecasts =
+          result.vaccineGroupForecasts[group] ?? const <VaccineGroupForecast>[];
+      // Ruled rows 2022-UC-0030 and -0031: no Orthopoxvirus series applies.
+      if (forecasts.isEmpty) yield '$id\t$group\tno forecast';
+      for (final f in forecasts) {
+        yield [
+          id,
+          group,
+          if (f.isRiskForecast) 'risk' else 'standard',
+          f.status,
+          f.doseNumber ?? '-',
+          f.earliestDate ?? '-',
+          f.recommendedDate ?? '-',
+          f.pastDueDate ?? '-',
+          f.latestDate ?? '-',
+          f.contributingSeries.map((s) => s.series.seriesName).join(' + '),
+        ].join('\t');
+      }
+    }
+  }
 }
 
 /// One CDSi workbook suite: [caseCount] cases from [casesPath], each compared
@@ -338,6 +393,48 @@ void runCdcSuite({
         reason:
             '${unusable.length} of ${allParameters.length} cases assert '
             'nothing:\n${unusable.take(20).join("\n")}',
+      );
+    });
+
+    // A row passes when one of the patient's forecasts matches it, so a row
+    // alone cannot see an extra forecast, or a wrong one beside the right one
+    // (outside review, 2026-12-31: a false "Complete" forecast added to every
+    // group failed 3 of 1,425 cases). The recorded sets can. They are the
+    // engine's own output, so they catch a change, not an old mistake: read
+    // each changed line against Table 8-14 before recording it.
+    test('each row has exactly the recorded forecasts', () {
+      final ids = {
+        for (var i = 0; i < allParameters.length; i++)
+          cdcCaseId(allParameters[i], i),
+      };
+      final recorded = [
+        for (final line in File(forecastSetsPath).readAsLinesSync())
+          if (ids.contains(line.split('\t').first)) line,
+      ];
+      final now = forecastSets(
+        casesPath,
+        expectedForecasts,
+        excelToEngine,
+      ).toList();
+      final before = recorded.toSet();
+      final after = now.toSet();
+      expect(
+        [
+          for (final l in recorded)
+            if (!after.contains(l)) 'gone: $l',
+          for (final l in now)
+            if (!before.contains(l)) 'new:  $l',
+        ],
+        isEmpty,
+        reason: 'dart run tool/write_forecast_sets.dart records a new set',
+      );
+      expect(now, hasLength(recorded.length));
+      expect(
+        now.map((l) => l.split('\t').first).toSet(),
+        ids
+            .where((id) => (expectedForecasts[id] ?? const []).isNotEmpty)
+            .toSet(),
+        reason: 'a row with a forecast has at least one recorded',
       );
     });
 

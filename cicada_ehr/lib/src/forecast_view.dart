@@ -177,13 +177,24 @@ class ForecastView {
     return plural(years, 'year');
   }
 
+  /// The antigens still due in a vaccine group whose own status says no dose:
+  /// a child allergic to pertussis vaccine reads Contraindicated for
+  /// DTaP/Tdap/Td (Table 9-4) and is due diphtheria and tetanus. Null when the
+  /// status already says a dose is due, or none is.
+  static String? stillNeeded(VaccineGroupForecast f) =>
+      f.status == SeriesStatus.notComplete || f.antigensNeedingDose.isEmpty
+      ? null
+      : f.antigensNeedingDose.join(', ');
+
   static ForecastCard _card(VaccineGroupForecast f, ForecastCategory c) {
     final subtitles = <String>[
       if (f.antigenNames.length > 1) f.antigenNames.join(', '),
       if (f.isRiskForecast) _riskLine(f),
     ];
     final rows = <ForecastRow>[
-      if (f.status == SeriesStatus.notComplete) ...[
+      if (stillNeeded(f) case final needed?)
+        (label: 'Still needed', value: needed),
+      if (f.status == SeriesStatus.notComplete || stillNeeded(f) != null) ...[
         if (f.doseNumber != null)
           (label: 'Next dose', value: 'Dose ${f.doseNumber}'),
         if (_isSet(f.earliestDate))
@@ -195,10 +206,7 @@ class ForecastView {
         if (_isSet(f.latestDate))
           (label: 'Latest', value: formatDate(f.latestDate!)),
         if (f.forecastVaccineDescriptions.isNotEmpty)
-          (
-            label: 'Vaccines',
-            value: _vaccines(f.forecastVaccineDescriptions, f.forecastCvxCodes),
-          ),
+          (label: 'Vaccines', value: vaccines(f)),
       ],
       if (f.contraindicatedCvxCodes.isNotEmpty)
         (
@@ -212,6 +220,7 @@ class ForecastView {
     // varicella card, an age-60 note on a child's HepB), not for this one.
     final notes = <String>[
       if (f.forecastReason != null) '${f.forecastReason}.',
+      ?f.pregnancyCaution,
     ];
     return ForecastCard(
       title: f.vaccineGroupName,
@@ -235,40 +244,48 @@ class ForecastView {
     return because.isEmpty ? label : '$label: $because';
   }
 
-  static String _vaccines(List<String> descriptions, List<String> cvx) => [
-    for (var i = 0; i < descriptions.length; i++)
-      if (i < cvx.length)
-        '${descriptions[i]} (CVX ${cvx[i]})'
+  /// The products the forecast names, each with its CVX code.
+  static String vaccines(VaccineGroupForecast f) => [
+    for (final (i, name) in f.forecastVaccineDescriptions.indexed)
+      if (i < f.forecastCvxCodes.length)
+        '$name (CVX ${f.forecastCvxCodes[i]})'
       else
-        descriptions[i],
+        name,
   ].join('; ');
 
   static List<DoseEvaluationGroup> _doseEvaluations(ForecastResult result) {
+    // The series behind each forecast, as the FHIR reply reports them
+    // ([reportedSeries]; FORECASTVG-1). Never a series picked here.
     final groups = <DoseEvaluationGroup>[];
-    for (final antigen in result.agMap.values) {
-      for (final group in antigen.groups.values) {
-        final series = group.prioritizedSeries.isNotEmpty
-            ? group.prioritizedSeries.first
-            : (group.series.isNotEmpty ? group.series.first : null);
-        if (series == null) continue;
-        final rows = [
-          for (final dose in series.doses)
-            if (dose.evalStatus != null)
-              DoseEvaluationRow(
-                date: formatDate(dose.dateGiven),
-                cvx: dose.cvx,
-                status: dose.evalStatus.toString(),
-                reason: dose.evalReason?.toString(),
-              ),
-        ];
-        if (rows.isEmpty) continue;
-        groups.add(
-          DoseEvaluationGroup(
-            title: '${group.vaccineGroupName} — ${antigen.targetDisease}',
-            rows: rows,
-          ),
-        );
-      }
+    final reported = reportedSeries(result);
+    for (final series in reported) {
+      final rows = [
+        for (final dose in series.doses)
+          if (dose.evalStatus != null)
+            DoseEvaluationRow(
+              date: formatDate(dose.dateGiven),
+              cvx: dose.cvx,
+              status: dose.evalStatus.toString(),
+              reason: dose.evalReason?.toString(),
+            ),
+      ];
+      if (rows.isEmpty) continue;
+      final antigen = result.agMap[series.targetDisease]!;
+      // Two series for one disease (a standard and a risk forecast) are told
+      // apart by name.
+      final several =
+          reported
+              .where((s) => s.targetDisease == series.targetDisease)
+              .length >
+          1;
+      groups.add(
+        DoseEvaluationGroup(
+          title:
+              '${antigen.vaccineGroupName} — ${antigen.targetDisease}'
+              '${several ? ' (${series.series.seriesName})' : ''}',
+          rows: rows,
+        ),
+      );
     }
     return groups;
   }

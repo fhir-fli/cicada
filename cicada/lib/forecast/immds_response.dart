@@ -464,16 +464,24 @@ List<OperationOutcomeIssue> _clinicalNoteIssues(ForecastResult result) => [
       // OpenEvidence 2026-12-22, A22-A23: "display as an MMR precaution",
       // so only while a measles series owes a dose.
       'mmr-thrombocytopenia-precaution' =>
-        result.agMap['Measles']?.groups.values
-                .expand((g) => g.series)
-                .any((s) => s.shouldRecieveAnotherDose) ??
-            false,
+        // Asked of the series the MMR forecast was made from
+        // ([reportedSeries]), not of any measles series.
+        reportedSeries(result).any(
+          (s) => s.targetDisease == 'Measles' && s.shouldRecieveAnotherDose,
+        ),
       // "Season: show it only when RSV vaccine is in season" (OpenEvidence
       // 2026-12-25). The same code carries 1c's third-trimester note, which
       // also asks for confirmation "before giving RSV vaccine"; out of season
       // no RSV vaccine is given, so it is hidden too (our reading).
       'confirm-gestational-age' =>
-        _pregnancySeriesOwes(result, 'RSV') && _rsvInSeason(result),
+        // Also when another series' RSV dose is forecast for a patient
+        // recorded as pregnant: until 2026-12-31 (pull request 119) the note
+        // went missing there.
+        (_pregnancySeriesOwes(result, 'RSV') ||
+                (result.vaccineGroupForecasts['RSV'] ??
+                        const <VaccineGroupForecast>[])
+                    .any((f) => f.pregnancyCaution != null)) &&
+            _rsvInSeason(result),
       _ => true,
     })
       OperationOutcomeIssue(
@@ -534,23 +542,24 @@ bool _rsvInSeason(ForecastResult result) {
 
 /// Whether a [disease] series that counts from observation 170 still owes
 /// a dose.
+///
+/// Asked of the series the forecast was made from ([reportedSeries]), not of
+/// any series of the antigen. Over CDC's 1,425 test cases the two never
+/// differ (cicada/tool/note_gate_census.dart, 2026-12-30).
 bool _pregnancySeriesOwes(ForecastResult result, String disease) =>
-    result.agMap[disease]?.groups.values
-        .expand((g) => g.series)
-        .any(
-          (s) =>
-              s.shouldRecieveAnotherDose &&
-              (s.series.seriesDose
-                      ?.elementAtOrNull(s.targetDose)
-                      ?.preferableInterval
-                      ?.any(
-                        (i) =>
-                            i.fromRelevantObs?.code ==
-                            onsetOfPregnancyObservation,
-                      ) ??
-                  false),
-        ) ??
-    false;
+    reportedSeries(result).any(
+      (s) =>
+          s.targetDisease == disease &&
+          s.shouldRecieveAnotherDose &&
+          (s.series.seriesDose
+                  ?.elementAtOrNull(s.targetDose)
+                  ?.preferableInterval
+                  ?.any(
+                    (i) =>
+                        i.fromRelevantObs?.code == onsetOfPregnancyObservation,
+                  ) ??
+              false),
+    );
 
 List<OperationOutcomeIssue> _afterAssessmentIssues(ForecastResult result) {
   final assessment = result.patient.assessmentDate;
@@ -620,17 +629,21 @@ List<OperationOutcomeIssue> _sameDayIssues(ForecastResult result) {
   for (final antigen in result.agMap.values) {
     // One series per antigen is enough: every series of a group holds the same
     // administered doses, so reading them all would report each clash twice.
-    final series = antigen.groups.values
-        .expand(
-          (g) =>
-              g.prioritizedSeries.isNotEmpty ? g.prioritizedSeries : g.series,
-        )
-        .firstOrNull;
+    // Only the administered doses and their dates are read, which every
+    // series of the antigen shares; a dose counts here when any series
+    // evaluated it. No series is chosen.
+    final allSeries = antigen.groups.values.expand((g) => g.series).toList();
+    final series = allSeries.firstOrNull;
     if (series == null) continue;
+    final evaluated = {
+      for (final s in allSeries)
+        for (final dose in s.doses)
+          if (dose.evalStatus != null) dose.doseId,
+    };
 
     final byDate = <String, List<VaxDose>>{};
     for (final dose in series.doses) {
-      if (dose.evalStatus == null) continue;
+      if (!evaluated.contains(dose.doseId)) continue;
       (byDate['${dose.dateGiven}'] ??= <VaxDose>[]).add(dose);
     }
 
@@ -674,57 +687,42 @@ List<OperationOutcomeIssue> _sameDayIssues(ForecastResult result) {
 /// Builds [ImmunizationEvaluation] resources from all evaluated doses across
 /// all antigens and series.
 ///
-/// De-duplicates by (dateGiven, vaccineGroupCvx) to produce one evaluation per
-/// administered dose per vaccine group (multi-antigen groups like MMR would
-/// otherwise produce duplicate evaluations for Measles, Mumps, Rubella).
+/// One evaluation per administered dose, target disease and reported series
+/// ([reportedEvaluations]).
 List<ImmunizationEvaluation> _buildEvaluations(ForecastResult result) {
   final evaluations = <ImmunizationEvaluation>[];
   final patientRef =
       'Patient/${result.patient.patient.id ?? 'unknown'}'.toFhirString;
-  final seen = <String>{};
 
-  for (final antigen in result.agMap.values) {
-    for (final group in antigen.groups.values) {
-      // Use the best/prioritized series for evaluations
-      final series = group.prioritizedSeries.isNotEmpty
-          ? group.prioritizedSeries.first
-          : (group.series.isNotEmpty ? group.series.first : null);
-      if (series == null) continue;
-
-      for (final dose in series.doses) {
-        // Only include doses that were actually evaluated
-        if (dose.evalStatus == null) continue;
-
-        // One evaluation per (dose, target disease).
-        //
-        // This used to de-duplicate on (dose date, vaccine GROUP), on the
-        // reasoning that a multi-antigen group like MMR would otherwise
-        // produce "duplicate" evaluations for Measles, Mumps and Rubella.
-        // They are not duplicates. R4 gives ImmunizationEvaluation a single
-        // targetDisease, so an evaluation can speak for exactly one disease,
-        // and covering three diseases takes three of them. Measured on one
-        // MMR dose: the response carried the recommendation for all three
-        // diseases and a single evaluation, for Mumps. A reader asking
-        // whether that shot was valid got no answer about measles or rubella.
-        // Keyed on the dose, not its date: two doses of the same vaccine on
-        // the same day are two administered doses and each deserves its own
-        // evaluation. Measured before this change: a request carrying two
-        // same-day HepA doses got one evaluation back. (The forecast was
-        // right either way — the engine counted one valid dose and asked for
-        // dose 2 — so this was a reporting loss, not a counting error.)
-        final key = '${dose.doseId}_${antigen.targetDisease}';
-        if (seen.contains(key)) continue;
-        seen.add(key);
+  // The series behind each vaccine group forecast (FORECASTVG-1, Table 8-14),
+  // from [reportedEvaluations]: one evaluation per dose and series, each
+  // naming its series. Never a series picked here.
+  for (final reportedEvaluation in reportedEvaluations(result)) {
+    final dose = reportedEvaluation.dose;
+    final series = reportedEvaluation.series;
+    final antigen = result.agMap[series.targetDisease]!;
+    {
+      {
+        // One evaluation per (dose, target disease, reported series). R4
+        // gives ImmunizationEvaluation a single targetDisease, so an MMR dose
+        // takes three; and a patient with a standard and a risk forecast for
+        // one disease has two series that may judge the dose differently
+        // (Chapter 9), each reported under its own series name. The id names
+        // the series group, so it means the same series in every reply: a
+        // patient who gains a second forecast keeps the first one's ids.
+        // Section 8.7 leaves one prioritized series to a series group, so
+        // dose, disease and group are unique within a reply.
 
         evaluations.add(
           ImmunizationEvaluation(
             // The ImmDS example carries an id and a profile claim; we carried
             // neither. A consumer that indexes resources by id had nothing to
-            // index. The id is derived from the dose so it is stable per dose.
-            // Unique per (dose, disease): one dose evaluated against several
-            // antigens produces several evaluations, and they shared this id.
-            id: 'eval-${dose.doseId}-${_idToken(antigen.targetDisease)}'
-                .toFhirId,
+            // index.
+            id: evaluationId(
+              dose.doseId,
+              antigen.targetDisease,
+              series.seriesGroupKey,
+            ).toFhirId,
             meta: FhirMeta(
               profile: <FhirCanonical>[
                 'http://hl7.org/fhir/us/immds/StructureDefinition/immds-immunizationevaluation'
@@ -804,6 +802,38 @@ List<ImmunizationEvaluation> _buildEvaluations(ForecastResult result) {
   }
 
   return evaluations;
+}
+
+/// The id of the evaluation of dose [doseId] for [disease] by the series of
+/// series group [seriesGroup]: `eval-<dose>-<disease>-g<group>`.
+///
+/// R4B's `id` type is `[A-Za-z0-9\-\.]{1,64}` (hl7.fhir.r4b.core 4.3.0,
+/// StructureDefinition-id.json). An Immunization id may itself run to 64
+/// characters, and a sender's may carry characters the type does not allow
+/// (CDC's test cases use '_'), so when the readable form is not a valid id
+/// the dose id is replaced by a short digest of it. Two doses get the same
+/// digest about once in 4 x 10^15 pairs.
+String evaluationId(String doseId, String disease, String seriesGroup) {
+  final tail = '${_idToken(disease)}-g${_idToken(seriesGroup)}';
+  final readable = 'eval-$doseId-$tail';
+  if (_fhirId.hasMatch(readable)) return readable;
+  final short = 'eval-${_digest(doseId)}-$tail';
+  return _fhirId.hasMatch(short) ? short : 'eval-${_digest('$doseId|$tail')}';
+}
+
+final _fhirId = RegExp(r'^[A-Za-z0-9\-.]{1,64}$');
+
+/// A 52-bit digest of [text] in base 36. Two polynomial hashes whose
+/// intermediate products stay under 2^53, so the compiled web page (JavaScript
+/// numbers) gives the same id as the server.
+String _digest(String text) {
+  var a = 7;
+  var b = 11;
+  for (final unit in text.codeUnits) {
+    a = (a * 31337 + unit) % 67108859;
+    b = (b * 65599 + unit) % 67108837;
+  }
+  return '${a.toRadixString(36)}${b.toRadixString(36)}';
 }
 
 /// A target disease name as a FHIR id token: lower case, non-alphanumerics
@@ -1103,8 +1133,9 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
         // shared clinical decision-making.
         forecastReason: () {
           final reasons = <CodeableConcept>[
-            if (vgf.forecastReason != null)
-              _mapForecastReason(vgf.forecastReason!),
+            // FORECASTVG-7: every contained series forecast's reason.
+            for (final reason in vgf.forecastReasons)
+              _mapForecastReason(reason),
             if (_isSharedDecisionSeries(vgf, ageInYears))
               _mapForecastReason(ForecastReason.sharedClinicalDecisionMaking),
           ];
@@ -1121,9 +1152,9 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
         // dates, so FITS stops reading the recommendation entirely. Reverting
         // it
         // alone restored the scores.
-        doseNumberString: vgf.status == SeriesStatus.notComplete
-            ? vgf.doseNumber?.toString().toFhirString
-            : null,
+        // The engine gives a number only when a dose is due. That includes a
+        // Contraindicated DTaP/Tdap/Td whose diphtheria and tetanus are due.
+        doseNumberString: vgf.doseNumber?.toString().toFhirString,
         // description is 0..1 and unbound. The CDSi supporting data carries
         // administrative guidance per series, which the engine accumulated and
         // never sent. It is written for the person giving the vaccine, so it
@@ -1491,28 +1522,37 @@ FhirExtension _versionExt() => FhirExtension(
 /// ICE returns a number of doses remaining, and "Recurring" when the series
 /// ends in a recurring dose, which no count can express. seriesDoses and
 /// doseNumber let a reader subtract, but they cannot tell them it never ends.
+///
+/// A forecast can stand on several series (one for each antigen of a
+/// combination group, or two series groups that are both best). The count is
+/// sent only when every one of them gives the same answer; until 2026-12-30
+/// the first series listed answered for all, and over CDC's test cases the
+/// series behind one forecast disagreed in 911 of the 4,794 forecasts that
+/// stand on more than one (measured that day, before the Equivalent Series
+/// Groups reading was corrected).
 FhirExtension? _dosesRemainingExt(VaccineGroupForecast vgf) {
-  if (vgf.contributingSeries.isEmpty) return null;
-  final series = vgf.contributingSeries.first;
-  final doses = series.series.seriesDose ?? const <SeriesDose>[];
-  if (doses.isEmpty) return null;
-
-  // `Binary` is ambiguous here: fhir_r4 exports a Binary resource too.
-  final recurring = doses.last.recurringDose?.toString() == 'Yes';
-  if (recurring) {
-    return FhirExtension(
-      url: '$_cicadaSd/doses-remaining-ext'.toFhirUri,
-      valueString: 'Recurring'.toFhirString,
-    );
-  }
-  final next = vgf.doseNumber;
-  if (next == null) return null;
-  final remaining = doses.length - next + 1;
-  if (remaining < 0) return null;
+  final answers = <String?>{
+    for (final series in vgf.contributingSeries)
+      _dosesRemaining(series, vgf.doseNumber),
+  };
+  final answer = answers.length == 1 ? answers.single : null;
+  if (answer == null) return null;
   return FhirExtension(
     url: '$_cicadaSd/doses-remaining-ext'.toFhirUri,
-    valueString: remaining.toString().toFhirString,
+    valueString: answer.toFhirString,
   );
+}
+
+/// One series' doses left after dose [next]: a count, 'Recurring', or null
+/// when it cannot say.
+String? _dosesRemaining(VaxSeries series, int? next) {
+  final doses = series.series.seriesDose ?? const <SeriesDose>[];
+  if (doses.isEmpty) return null;
+  // `Binary` is ambiguous here: fhir_r4 exports a Binary resource too.
+  if (doses.last.recurringDose?.toString() == 'Yes') return 'Recurring';
+  if (next == null) return null;
+  final remaining = doses.length - next + 1;
+  return remaining < 0 ? null : '$remaining';
 }
 
 /// CDC's own marking that a whole series is shared clinical decision-making.

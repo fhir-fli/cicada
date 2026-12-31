@@ -83,7 +83,7 @@ final whoScheduleSupportingData = ScheduleSupportingData.fromJson({
       {
         'previous': {
           'vaccineType': 'Rotavirus, monovalent (RV1)',
-          'cvx': '116',
+          'cvx': '119',
         },
         'current': {'vaccineType': 'OPV, bivalent', 'cvx': '178'},
         'conflictBeginInterval': '1 day',
@@ -92,7 +92,7 @@ final whoScheduleSupportingData = ScheduleSupportingData.fromJson({
       },
       {
         'previous': {'vaccineType': 'OPV, bivalent', 'cvx': '178'},
-        'current': {'vaccineType': 'Rotavirus, monovalent (RV1)', 'cvx': '116'},
+        'current': {'vaccineType': 'Rotavirus, monovalent (RV1)', 'cvx': '119'},
         'conflictBeginInterval': '1 day',
         'minConflictEndInterval': '24 days',
         'conflictEndInterval': '28 days',
@@ -448,14 +448,14 @@ final whoScheduleSupportingData = ScheduleSupportingData.fromJson({
       },
       {
         'cvx': '116',
-        'shortDescription': 'Rotavirus, monovalent (RV1)',
+        'shortDescription': 'Rotavirus, pentavalent (RV5)',
         'association': [
           {'antigen': 'Rotavirus'},
         ],
       },
       {
         'cvx': '119',
-        'shortDescription': 'Rotavirus, pentavalent (RV5)',
+        'shortDescription': 'Rotavirus, monovalent (RV1)',
         'association': [
           {'antigen': 'Rotavirus'},
         ],

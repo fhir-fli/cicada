@@ -30,7 +30,7 @@ final AntigenSupportingData whoRotavirus = AntigenSupportingData.fromJson({
           'preferableVaccine': [
             {
               'vaccineType': 'Rotavirus, monovalent (RV1)',
-              'cvx': '116',
+              'cvx': '119',
               'beginAge': '6 weeks',
               'endAge': '8 months',
               'forecastVaccineType': 'Y',
@@ -39,7 +39,7 @@ final AntigenSupportingData whoRotavirus = AntigenSupportingData.fromJson({
           'allowableVaccine': [
             {
               'vaccineType': 'Rotavirus, monovalent (RV1)',
-              'cvx': '116',
+              'cvx': '119',
               'beginAge': '6 weeks',
               'endAge': '8 months',
             },
@@ -73,7 +73,7 @@ final AntigenSupportingData whoRotavirus = AntigenSupportingData.fromJson({
           'preferableVaccine': [
             {
               'vaccineType': 'Rotavirus, monovalent (RV1)',
-              'cvx': '116',
+              'cvx': '119',
               'beginAge': '6 weeks',
               'endAge': '8 months',
               'forecastVaccineType': 'Y',
@@ -82,7 +82,7 @@ final AntigenSupportingData whoRotavirus = AntigenSupportingData.fromJson({
           'allowableVaccine': [
             {
               'vaccineType': 'Rotavirus, monovalent (RV1)',
-              'cvx': '116',
+              'cvx': '119',
               'beginAge': '6 weeks',
               'endAge': '8 months',
             },
@@ -102,12 +102,11 @@ final AntigenSupportingData whoRotavirus = AntigenSupportingData.fromJson({
       'targetDisease': 'Rotavirus',
       'vaccineGroup': 'Rotavirus',
       'seriesType': 'Standard',
-      'equivalentSeriesGroups': '1',
       'selectSeries': {
         'defaultSeries': 'No',
         'productPath': 'Yes',
         'seriesGroupName': 'Standard',
-        'seriesGroup': '2',
+        'seriesGroup': '1',
         'seriesPriority': 'A',
         'seriesPreference': '2',
       },
@@ -124,7 +123,7 @@ final AntigenSupportingData whoRotavirus = AntigenSupportingData.fromJson({
           'preferableVaccine': [
             {
               'vaccineType': 'Rotavirus, pentavalent (RV5)',
-              'cvx': '119',
+              'cvx': '116',
               'beginAge': '6 weeks',
               'endAge': '8 months',
               'forecastVaccineType': 'Y',
@@ -133,7 +132,7 @@ final AntigenSupportingData whoRotavirus = AntigenSupportingData.fromJson({
           'allowableVaccine': [
             {
               'vaccineType': 'Rotavirus, pentavalent (RV5)',
-              'cvx': '119',
+              'cvx': '116',
               'beginAge': '6 weeks',
               'endAge': '8 months',
             },
@@ -167,7 +166,7 @@ final AntigenSupportingData whoRotavirus = AntigenSupportingData.fromJson({
           'preferableVaccine': [
             {
               'vaccineType': 'Rotavirus, pentavalent (RV5)',
-              'cvx': '119',
+              'cvx': '116',
               'beginAge': '6 weeks',
               'endAge': '8 months',
               'forecastVaccineType': 'Y',
@@ -176,7 +175,7 @@ final AntigenSupportingData whoRotavirus = AntigenSupportingData.fromJson({
           'allowableVaccine': [
             {
               'vaccineType': 'Rotavirus, pentavalent (RV5)',
-              'cvx': '119',
+              'cvx': '116',
               'beginAge': '6 weeks',
               'endAge': '8 months',
             },
@@ -210,7 +209,7 @@ final AntigenSupportingData whoRotavirus = AntigenSupportingData.fromJson({
           'preferableVaccine': [
             {
               'vaccineType': 'Rotavirus, pentavalent (RV5)',
-              'cvx': '119',
+              'cvx': '116',
               'beginAge': '6 weeks',
               'endAge': '8 months',
               'forecastVaccineType': 'Y',
@@ -219,7 +218,7 @@ final AntigenSupportingData whoRotavirus = AntigenSupportingData.fromJson({
           'allowableVaccine': [
             {
               'vaccineType': 'Rotavirus, pentavalent (RV5)',
-              'cvx': '119',
+              'cvx': '116',
               'beginAge': '6 weeks',
               'endAge': '8 months',
             },

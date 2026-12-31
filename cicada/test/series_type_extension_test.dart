@@ -9,7 +9,9 @@ const String seriesTypeExtUrl =
     'http://fhirfli.dev/fhir/ig/cicada/StructureDefinition/series-type-ext';
 
 /// CDSi FORECASTVG-1 scopes a vaccine group forecast to a series group, so a
-/// vaccine group holding both a standard and a risk series group returns two
+/// vaccine group whose standard and risk series are both best patient series
+/// (Table 8-14: the groups are not equivalent, or the standard one is
+/// complete) returns two
 /// recommendations with the same target disease. Core FHIR has no element that
 /// says which pathway a recommendation describes, and neither does the US ImmDS
 /// IG, so without the cicada series-type extension a client receiving an MMR

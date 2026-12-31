@@ -205,12 +205,14 @@ class VaxSeries {
       // here — the dose carries every reason that applies (VaxDose.evalReasons)
       // and evalReason reports one of them.
       _traceDose(dose, 'not counted: age and interval both fail');
+      _evaluateConflictAndVaccine(seriesDose, dose);
       return false;
     }
 
     // Age-only failure
     if (!ageOk) {
       _traceDose(dose, 'not counted: age');
+      _evaluateConflictAndVaccine(seriesDose, dose);
       return false;
     }
 
@@ -219,12 +221,14 @@ class VaxSeries {
       dose.evalStatus ??= EvalStatus.notValid;
       dose.evalReason ??= EvalReason.intervalTooShort;
       _traceDose(dose, 'not counted: interval');
+      _evaluateConflictAndVaccine(seriesDose, dose);
       return false;
     }
 
     // 6.7 Evaluate Live Virus Conflict
     if (dose.isLiveVirusConflict(doses, allPatientDoses: allPatientDoses)) {
       _traceDose(dose, 'not counted: live virus conflict');
+      _evaluateVaccine(seriesDose, dose);
       return false;
     }
 
@@ -243,6 +247,42 @@ class VaxSeries {
     return allowedType;
   }
 
+  /// Figure 6-1 (Logic Specification v4.6, page 46): after age (6.4) and the
+  /// intervals (6.5, 6.6) the flow goes on to the vaccine conflict (6.7) and
+  /// the preferable and allowable vaccine (6.8, 6.9) whatever the earlier
+  /// steps found, and Table 6-31 takes all of them as conditions and sets the
+  /// status "with evaluation reasons". A dose that has already failed keeps
+  /// the status and reason that step gave it; these steps add theirs to
+  /// [VaxDose.evalReasons].
+  ///
+  /// Until 2026-12-30 a dose that failed age or interval left here, so its
+  /// live virus conflict was never recorded: CDC's case 2013-0823 (two MMRV
+  /// doses 27 days apart) expects "Live Virus Conflict" on the varicella
+  /// evaluation and the engine gave only "Interval: too short". The suite
+  /// passed because it accepted the reason from the measles series.
+  void _evaluateConflictAndVaccine(SeriesDose seriesDose, VaxDose dose) {
+    final status = dose.evalStatus;
+    final reason = dose.evalReason;
+    dose
+      ..isLiveVirusConflict(doses, allPatientDoses: allPatientDoses)
+      ..evalStatus = status
+      ..evalReason = reason;
+    _evaluateVaccine(seriesDose, dose);
+  }
+
+  /// Figure 6-1, steps 6.8 and 6.9, for a dose an earlier step has already
+  /// failed: see [_evaluateConflictAndVaccine].
+  void _evaluateVaccine(SeriesDose seriesDose, VaxDose dose) {
+    final status = dose.evalStatus;
+    final reason = dose.evalReason;
+    if (!dose.isPreferredType(seriesDose.preferableVaccine, dob)) {
+      dose.isAllowedType(seriesDose.allowableVaccine, dob);
+    }
+    dose
+      ..evalStatus = status
+      ..evalReason = reason;
+  }
+
   /// Table 6-31: the target dose is satisfied and the evaluation status is
   /// 'Valid'. Step 4a then pushes on to the next target dose.
   void markDoseValid(SeriesDose seriesDose, VaxDose dose) {
@@ -252,6 +292,23 @@ class VaxSeries {
     evaluatedDoses.add(dose);
     evaluatedTargetDose[targetDose] = TargetDoseStatus.satisfied;
     updateTargetDose(seriesDose);
+  }
+
+  /// Whether the patient is younger than this series' minimum age to start
+  /// and has not started it. Table A-1 defines Minimum Age To Start as "the
+  /// earliest age an antigen series may be started"; the basis and history
+  /// are on the gate in [forecast] (CDC-REPORT.md finding 15).
+  ///
+  /// Also read by the best patient series step for a contraindicated antigen,
+  /// whose series never reach [forecast]: until 2026-12-30 a contraindicated
+  /// 2-month-old's pneumococcal dose was reported "not valid, too young" from
+  /// "Pneumococcal 50+ 1-dose PCV series" (CDC case 2016-UC-0014), which the
+  /// same child without the contraindication is never judged by.
+  bool get beforeMinimumAgeToStart {
+    final minAgeToStart = series.selectSeries?.minAgeToStart;
+    return minAgeToStart != null &&
+        evaluatedDoses.isEmpty &&
+        assessmentDate < dob.change(minAgeToStart);
   }
 
   void forecast(
@@ -296,10 +353,7 @@ class VaxSeries {
     /// the group answered Not Complete where CDSi says Aged Out
     /// (`2023-0034`). Not Recommended is dismissed by 8.14 the same way Aged
     /// Out is, which leaves the aged-out infant series to speak for the group.
-    final minAgeToStart = series.selectSeries?.minAgeToStart;
-    if (minAgeToStart != null &&
-        evaluatedDoses.isEmpty &&
-        assessmentDate < dob.change(minAgeToStart)) {
+    if (beforeMinimumAgeToStart) {
       shouldRecieveAnotherDose = false;
       seriesStatus = SeriesStatus.notRecommended;
       forecastReason = ForecastReason.patientHasNotReachedTheMinimumAgeToStart;
@@ -876,6 +930,10 @@ class VaxSeries {
     if (filtered.isEmpty && intervals.length == 1) return intervals;
     return filtered;
   }
+
+  /// The preferable intervals of [dose] in force on [date].
+  List<Interval> activeIntervals(SeriesDose dose, VaxDate date) =>
+      _filterIntervals(dose.preferableInterval, date);
 
   /// Get the last dose with evalStatus Valid or Not Valid (not inadvertent).
   /// This is the correct reference dose per CALCDTINT-1.

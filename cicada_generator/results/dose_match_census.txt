@@ -1,8 +1,34 @@
 condition D-all-row-group-antigens-match	doses 501	cases 255
+condition all-doses evaluated (dose x antigen)	doses 599	cases null
+condition best-all	doses 439	cases 242
+condition best-none	doses 3	cases 2
+condition best-of-row-type-absent	doses 5	cases 4
+condition best-of-row-type-all	doses 495	cases 252
+condition best-of-row-type-none	doses 1	cases 1
+condition best-some	doses 59	cases 29
 condition fails-today	doses 11	cases 8
+condition now-differs: CDC's status from one series, another from a second	doses 1	cases 1
+condition now-differs: CDC's status, another series type	doses 9	cases 8
+condition now-differs: not reported at all	doses 3	cases 2
+condition now-differs: status differs	doses 4	cases 3
+condition now-reported-absent	doses 16	cases 12
+condition now-reported-all	doses 495	cases 252
+condition now-reported-none	doses 1	cases 1
 condition reported-all	doses 325	cases 180
 condition reported-none	doses 176	cases 94
+condition row-forecast-series-all	doses 468	cases 250
+condition row-forecast-series-none	doses 33	cases 14
 healthy A-row-group-never-evaluated-dose	doses 27	cases 23
 healthy D-all-row-group-antigens-match	doses 2430	cases 1027
+healthy all-doses evaluated (dose x antigen)	doses 5575	cases null
+healthy best-all	doses 2264	cases 959
+healthy best-of-row-type-all	doses 2264	cases 959
+healthy best-of-row-type-some	doses 166	cases 82
+healthy best-some	doses 166	cases 82
+healthy now-differs: CDC's status from one series, another from a second	doses 166	cases 82
+healthy now-reported-all	doses 2291	cases 960
+healthy now-reported-some	doses 166	cases 82
 healthy reported-all	doses 2389	cases 1000
 healthy reported-none	doses 41	cases 27
+healthy row-forecast-series-all	doses 2389	cases 1000
+healthy row-forecast-series-none	doses 41	cases 27

@@ -151,49 +151,35 @@ bool disagrees(
   Map<String, List<Map<String, Object>>> expectedDoses,
 ) {
   final result = evaluateForForecast(params);
+  final reported = reportedEvaluations(result);
+  final rowGroups = {
+    for (final f in expectedForecasts[id] ?? const <Map<String, String>>[])
+      groupMap[f['vaccineGroup']!.trim()] ?? f['vaccineGroup']!.trim(),
+  };
 
   for (final doseMap in expectedDoses[id] ?? const <Map<String, Object>>[]) {
     final expected = VaxDose.fromJson(doseMap);
     final expectedSeriesType = doseMap['seriesType'] as String?;
     final hasExpectedReason = expected.evalReason != null;
-    var foundAnyEval = false;
-    var foundStatusMatch = false;
-    var foundReasonMatch = false;
-    var sawInconsistency = false;
-
-    result.agMap.forEach((antigenName, antigen) {
-      if (!expected.antigens
-          .map((s) => s.toLowerCase())
-          .contains(antigenName.toLowerCase())) {
-        return;
-      }
-      antigen.groups.forEach((_, group) {
-        for (final series in group.series) {
-          if (expectedSeriesType != null && series.series.seriesType != null) {
-            final actualType = series.series.seriesType
-                .toString()
-                .toLowerCase();
-            if (actualType != expectedSeriesType) continue;
-          }
-          final actual = series.doses.firstWhereOrNull(
-            (d) => d.doseId == expected.doseId,
-          );
-          if (actual == null || actual.evalStatus == null) continue;
-          foundAnyEval = true;
-          if (inconsistent(actual)) sawInconsistency = true;
-          if (actual.evalStatus == expected.evalStatus) {
-            foundStatusMatch = true;
-            // evalReasons, plural, exactly as the suites compare — Table 6-31
-            // sets the status with evaluation reasons and CDC's column holds
-            // one of them.
-            if (hasExpectedReason &&
-                actual.evalReasons.contains(expected.evalReason)) {
-              foundReasonMatch = true;
-            }
-          }
-        }
-      });
-    });
+    // What the engine reports for the dose, through the same function the
+    // suites use (reportedEvaluationsOfDose): every reported evaluation must
+    // carry CDC's status, and CDC's reason among its reasons.
+    final entries = reportedEvaluationsOfDose(
+      reported,
+      doseId: expected.doseId,
+      antigens: expected.antigens,
+      vaccineGroups: rowGroups,
+      seriesType: expectedSeriesType,
+    );
+    final foundAnyEval = entries.isNotEmpty;
+    final sawInconsistency = entries.any((e) => inconsistent(e.dose));
+    final foundStatusMatch =
+        foundAnyEval &&
+        entries.every((e) => e.dose.evalStatus == expected.evalStatus);
+    final foundReasonMatch =
+        foundStatusMatch &&
+        hasExpectedReason &&
+        entries.every((e) => e.dose.evalReasons.contains(expected.evalReason));
 
     if (sawInconsistency) return true;
     if (!foundAnyEval && expected.evalStatus != null) return true;

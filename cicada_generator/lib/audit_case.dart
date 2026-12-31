@@ -305,32 +305,24 @@ void auditOne(String id) {
   for (final doseMap in expectedDoses) {
     final expected = VaxDose.fromJson(doseMap);
     final expectedSeriesType = doseMap['seriesType'] as String?;
-    final actuals = <String>[];
-    result.agMap.forEach((antigenName, antigen) {
-      if (!expected.antigens
-          .map((s) => s.toLowerCase())
-          .contains(antigenName.toLowerCase())) {
-        return;
-      }
-      antigen.groups.forEach((_, group) {
-        for (final series in group.series) {
-          if (expectedSeriesType != null && series.series.seriesType != null) {
-            final actualType = series.series.seriesType
-                .toString()
-                .toLowerCase();
-            if (actualType != expectedSeriesType) continue;
-          }
-          final actual = series.doses.firstWhereOrNull(
-            (d) => d.doseId == expected.doseId,
-          );
-          if (actual == null || actual.evalStatus == null) continue;
-          actuals.add(
-            '${series.series.seriesName}: '
-            '${actual.evalStatus}/${actual.evalReason}',
-          );
-        }
-      });
-    });
+    // What the engine reports for the dose, through the function the suites
+    // compare with (reportedEvaluationsOfDose).
+    final actuals = [
+      for (final e in reportedEvaluationsOfDose(
+        reportedEvaluations(result),
+        doseId: expected.doseId,
+        antigens: expected.antigens,
+        vaccineGroups: {
+          for (final f in suite.forecasts[id] ?? const <Map<String, String>>[])
+            groupMap[f['vaccineGroup']!.trim()] ?? f['vaccineGroup']!.trim(),
+        },
+        seriesType: expectedSeriesType,
+      ))
+        [
+          '${e.series.series.seriesName}:',
+          '${e.dose.evalStatus}/${e.dose.evalReasons.join(",")}',
+        ].join(' '),
+    ];
     say(
       '  dose ${expected.doseId} given=${expected.dateGiven} '
       'seriesType=${expectedSeriesType ?? "-"}',
@@ -340,8 +332,8 @@ void auditOne(String id) {
       '${expected.evalReason == null ? "" : "/${expected.evalReason}"}',
     );
     say(
-      '      engine gave ${actuals.isEmpty ? "NOTHING — dose was not "
-                "evaluated in any matching series" : actuals.join("; ")}',
+      '      engine gave ${actuals.isEmpty ? "NOTHING — no reported "
+                "series of that type evaluated the dose" : actuals.join("; ")}',
     );
   }
   say('');

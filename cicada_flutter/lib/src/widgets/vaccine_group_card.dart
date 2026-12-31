@@ -20,12 +20,12 @@ class VaccineGroupCard extends StatelessWidget {
 
   /// The lines under the vaccine group name.
   ///
-  /// A vaccine group holding a standard and a risk series group gets one
-  /// forecast for each (CDSi Logic Specification v4.6, Table 9-2
-  /// FORECASTVG-1; Chapter 9 intro: patients "may end up with more than 1
-  /// vaccine group forecast for a given vaccine group"), so two cards can carry
-  /// the same group name. A risk card says so, and names the chart entries
-  /// that put the patient on that series (the forecast's
+  /// A vaccine group whose standard and risk series are both best patient
+  /// series (Table 8-14) gets one forecast for each (CDSi Logic Specification
+  /// v4.6, Table 9-2 FORECASTVG-1; Chapter 9 intro: patients "may end up with
+  /// more than 1 vaccine group forecast for a given vaccine group"), so two
+  /// cards can carry the same group name. A risk card says so, and names the
+  /// chart entries that put the patient on that series (the forecast's
   /// supportingReferences), so the two can be told apart.
   Widget? _subtitle(ThemeData theme) {
     final lines = <String>[
@@ -72,11 +72,16 @@ class VaccineGroupCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (forecast.status == SeriesStatus.notComplete) ...[
-                  if (forecast.forecastReason?.isOnHold ?? false)
+                if (ForecastView.stillNeeded(forecast) case final needed?)
+                  _infoRow(context, 'Still needed', needed),
+                if (forecast.status == SeriesStatus.notComplete ||
+                    ForecastView.stillNeeded(forecast) != null) ...[
+                  if ((forecast.forecastReason?.isOnHold ?? false) ||
+                      forecast.forecastReason ==
+                          ForecastReason.pregnancyTimingUnknown)
                     _infoRow(
                       context,
-                      'On hold',
+                      forecast.forecastReason!.isOnHold ? 'On hold' : 'Note',
                       forecast.forecastReason.toString(),
                     ),
                   if (forecast.doseNumber != null)
@@ -103,7 +108,23 @@ class VaccineGroupCard extends StatelessWidget {
                     ),
                   if (_isValidDate(forecast.latestDate))
                     _dateRow(context, 'Latest', forecast.latestDate!),
+                  if (forecast.forecastVaccineDescriptions.isNotEmpty)
+                    _infoRow(
+                      context,
+                      'Vaccines',
+                      ForecastView.vaccines(forecast),
+                    ),
                 ],
+                if (forecast.pregnancyCaution case final caution?)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      caution,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.error,
+                      ),
+                    ),
+                  ),
                 if (forecast.status == SeriesStatus.complete)
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
@@ -196,7 +217,7 @@ class VaccineGroupCard extends StatelessWidget {
               ),
             ),
           ),
-          Text(value, style: theme.textTheme.bodySmall),
+          Expanded(child: Text(value, style: theme.textTheme.bodySmall)),
         ],
       ),
     );

@@ -109,6 +109,21 @@ List<ClinicalNote> _note(ForecastResult r) => r.patient.clinicalNotes
     .toList();
 
 void main() {
+  test("CDC's data times exactly one series from the transplant date", () {
+    // The note (forecast.dart, _undatedTransplantNote) reads the one series
+    // timed from observation 171. A second one in a new CDSi release needs a
+    // decision there, not a silent first-in-the-list.
+    expect(
+      [
+        for (final entry in antigenSupportingDataMap.entries)
+          for (final s in entry.value.series ?? const <Series>[])
+            if (intervalFromTransplantDate(s) != null)
+              '${entry.key}: ${s.seriesName}',
+      ],
+      ['Hib: Hib risk 3-dose series'],
+    );
+  });
+
   group("OpenEvidence's infant: 11 weeks old, doses at 7 and 11 weeks", () {
     for (final recorded in [null, '2026-03-19']) {
       test('neither dose counts and no date is forecast '
@@ -138,14 +153,17 @@ void main() {
         );
         expect(text, isNot(contains('dose 1 is due now')));
         if (recorded != null) expect(text, contains('2026/09/19'));
-        // The routine series is forecast beside it, as with a dated
-        // transplant (CDSi Chapter 9): its third dose, recommended at 6
-        // months of age.
+        // The routine series is not forecast beside it. Every standard Hib
+        // series names series group 2 (increased risk) as its equivalent
+        // series group, so Table 8-14 rule 3 drops a standard series while a
+        // risk prioritized series stands there; and OpenEvidence 2026-12-29:
+        // "Do not default to the routine schedule. It credits earlier doses".
+        // Until 2026-12-30 this asserted a routine third dose at 6 months,
+        // from the engine's misreading of Equivalent Series Groups
+        // (forecast.dart, _equivalentSeriesGroups).
         expect(
-          r.vaccineGroupForecasts['Hib']!
-              .singleWhere((f) => !f.isRiskForecast)
-              .recommendedDate,
-          VaxDate(2026, 7, 1),
+          r.vaccineGroupForecasts['Hib']!.where((f) => !f.isRiskForecast),
+          isEmpty,
         );
       });
     }

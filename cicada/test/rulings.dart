@@ -14,7 +14,13 @@
 // OpenEvidence archive, by section), CDC-REPORT.md (the findings sent to
 // CDC, by number) and CDSI-DISPUTED-CASES.md (the rows themselves). The
 // mismatch lines were taken from the suite run of 2026-09-23 (1,379 passed,
-// these 26), not typed.
+// these 26), not typed. Three were added on 2026-12-30, when the suite began
+// comparing the evaluations the engine reports (29 in all; lines from that
+// day's run). A fourth, 2023-UC-0049, was added and deleted the same day:
+// CDC's row was right (the Aged Out risk series is a best patient series by
+// Table 8-14 rule 2 and carries the dose as Valid). Six were added on
+// 2026-12-31 (35 in all), when a dose-number step that no rule states was
+// removed: 2016-UC-0058, -0093, -0094, -0132, -0166 and -0167.
 
 /// One ruled case: where the ruling is written, and the exact lines the
 /// suite must produce for it.
@@ -47,6 +53,13 @@ const rulings = <String, Ruling>{
       '[Hib] recommended: expected=2015/08/10 actual=2015/02/07',
     ],
   ),
+  '2016-UC-0058': Ruling(
+    citation:
+        'CDSI-DISPUTED-CASES.md 2016-UC-0058; CDC-REPORT.md §21 (2026-12-31, '
+        'written for CDC, not yet sent): one of the two Hib doses counts in the risk child 2-dose series, so FORECASTDN-1 makes the next dose number 2; the row adds the dose that counts only in the routine series. '
+        'Status and dates agree with the row',
+    mismatches: ['[Hib] doseNum: expected=3 actual=2'],
+  ),
   '2016-UC-0060': Ruling(
     citation:
         'CDSI-DISPUTED-CASES.md 2016-UC-0060: the row is named "36 months of '
@@ -68,9 +81,26 @@ const rulings = <String, Ruling>{
         'carries no dates, with reason transplant-date-needed; '
         'CDC-REPORT.md finding 16',
     mismatches: [
+      // Since 2026-12-30 the suite compares the evaluations the engine
+      // reports. The row names them standard; under the ruling the forecast,
+      // and so the reported series, is the transplant (risk) series.
+      'dose 2016-UC-0060_dose1: not found in any evaluated series (expected Valid, seriesType=standard)',
+      'dose 2016-UC-0060_dose2: not found in any evaluated series (expected Valid, seriesType=standard)',
       '[Hib] doseNum: expected=3 actual=1',
       '[Hib] earliest: expected=2013/09/02 actual=',
       '[Hib] recommended: expected=2013/09/02 actual=',
+    ],
+  ),
+  '2016-UC-0077': Ruling(
+    citation:
+        'CDSI-DISPUTED-CASES.md 2016-UC-0077; CDC-REPORT.md §18 (2026-12-30, '
+        "written for CDC, not yet sent): the row's Series_Type is standard; "
+        '"HPV risk 2-dose series" is indicated by 169 and every standard HPV '
+        'series names series group 2 as equivalent, so Table 8-14 rule 3 '
+        'selects the risk series alone. Status (Valid) and forecast agree '
+        'with the row',
+    mismatches: [
+      'dose 2016-UC-0077_dose1: not found in any evaluated series (expected Valid, seriesType=standard)',
     ],
   ),
   '2016-UC-0079': Ruling(
@@ -80,6 +110,15 @@ const rulings = <String, Ruling>{
         'ends at 11 and she is 12 at assessment (Table 5-4); CDC-REPORT.md §5',
     mismatches: [
       'dose 2016-UC-0079_dose2: not found in any evaluated series (expected Valid, seriesType=risk)',
+    ],
+  ),
+  '2016-UC-0084': Ruling(
+    citation:
+        'CDSI-DISPUTED-CASES.md 2016-UC-0084; CDC-REPORT.md §18 (2026-12-30, '
+        'written for CDC, not yet sent): as 2016-UC-0077, "HPV risk male '
+        '2-dose series". Status (Valid) and forecast agree with the row',
+    mismatches: [
+      'dose 2016-UC-0084_dose1: not found in any evaluated series (expected Valid, seriesType=standard)',
     ],
   ),
   '2016-UC-0087': Ruling(
@@ -101,6 +140,24 @@ const rulings = <String, Ruling>{
       'dose 2016-UC-0088_dose3: not found in any evaluated series (expected Valid, seriesType=risk)',
     ],
   ),
+  '2016-UC-0093': Ruling(
+    citation:
+        'CDSI-DISPUTED-CASES.md 2016-UC-0093; CDC-REPORT.md §21 (2026-12-31, '
+        'written for CDC, not yet sent): the MMR dose at 6 months is valid '
+        'only in the travel risk series, which is Complete; the standard '
+        '2-dose series has no satisfied target dose, so FORECASTDN-1 makes '
+        'the next dose number 1. Dates and status agree with the row',
+    mismatches: ['[MMR] doseNum: expected=2 actual=1'],
+  ),
+  '2016-UC-0094': Ruling(
+    citation:
+        'CDSI-DISPUTED-CASES.md 2016-UC-0094; CDC-REPORT.md §21 (2026-12-31, '
+        'written for CDC, not yet sent): both MMR doses came before '
+        'antiretroviral therapy, so neither satisfies a target dose of the '
+        '2-dose ART series and FORECASTDN-1 makes the next dose number 1. '
+        'Dates and status agree with the row',
+    mismatches: ['[MMR] doseNum: expected=3 actual=1'],
+  ),
   '2016-UC-0110': Ruling(
     citation:
         "CDSI-OE-ADJUDICATED.md §8 (2026-08-24): the asplenic infant's 4th "
@@ -121,6 +178,25 @@ const rulings = <String, Ruling>{
       '[DTaP] pastDue: expected=2017/05/01 actual=2017/04/30',
     ],
   ),
+  '2016-UC-0132': Ruling(
+    citation:
+        'CDSI-DISPUTED-CASES.md 2016-UC-0132; CDC-REPORT.md §21 (2026-12-31, '
+        'written for CDC, not yet sent): none of the four childhood polio doses counts in the risk adult series, so FORECASTDN-1 makes the next dose number 1; the row numbers it after them. '
+        'Status and dates agree with the row',
+    mismatches: ['[IPOL] doseNum: expected=5 actual=1'],
+  ),
+  '2016-UC-0133': Ruling(
+    citation:
+        'CDSI-DISPUTED-CASES.md 2016-UC-0133; CDC-REPORT.md §18 (2026-12-30, '
+        'written for CDC, not yet sent): the row expects five valid doses, '
+        'each standard. "Polio 4-dose series" is complete at dose 4 and '
+        'evaluates dose 5 Extraneous (Table 6-31); only "Polio risk adult '
+        'series" evaluates it Valid. Until 2026-12-30 the suite passed this '
+        'on a standard series that is not a best patient series',
+    mismatches: [
+      'dose 2016-UC-0133_dose5: evalStatus expected=Valid reason=null seriesType=standard',
+    ],
+  ),
   '2016-UC-0153': Ruling(
     citation:
         'CDSI-OE-ADJUDICATED.md §11 (re-ruled 2026-08-25): the 2-year floor '
@@ -128,6 +204,12 @@ const rulings = <String, Ruling>{
         'engine stays conformant to the data it ships, a documented '
         'non-conformance; CDC-REPORT.md §3',
     mismatches: [
+      // Since 2026-12-30: Table 8-14 rule 3 (the standard series names group
+      // 2 as equivalent) leaves the risk series alone, so the reported
+      // evaluation and the dose number are the risk series', which under the
+      // 2-year floor has not counted the dose.
+      'dose 2016-UC-0153_dose1: not found in any evaluated series (expected Valid, seriesType=standard)',
+      '[Pneumococcal] doseNum: expected=2 actual=1',
       '[Pneumococcal] earliest: expected=2013/07/03 actual=2015/01/08',
       '[Pneumococcal] recommended: expected=2013/07/03 actual=2015/01/08',
     ],
@@ -142,6 +224,20 @@ const rulings = <String, Ruling>{
       '[Pneumococcal] earliest: expected=2021/08/01 actual=2022/08/01',
       '[Pneumococcal] recommended: expected=2021/08/01 actual=2022/08/01',
     ],
+  ),
+  '2016-UC-0166': Ruling(
+    citation:
+        'CDSI-DISPUTED-CASES.md 2016-UC-0166; CDC-REPORT.md §21 (2026-12-31, '
+        'written for CDC, not yet sent): one of the four PCV13 doses counts in the risk 2-5 years series, so FORECASTDN-1 makes the next dose number 2; the row numbers it after all four. '
+        'Status and dates agree with the row',
+    mismatches: ['[Pneumococcal] doseNum: expected=5 actual=2'],
+  ),
+  '2016-UC-0167': Ruling(
+    citation:
+        'CDSI-DISPUTED-CASES.md 2016-UC-0167; CDC-REPORT.md §21 (2026-12-31, '
+        'written for CDC, not yet sent): one of the five pneumococcal doses counts in the risk 6-18 years series, so FORECASTDN-1 makes the next dose number 2; the row numbers it after all five. '
+        'Status and dates agree with the row',
+    mismatches: ['[Pneumococcal] doseNum: expected=6 actual=2'],
   ),
   '2016-UC-0173': Ruling(
     citation:
@@ -295,11 +391,12 @@ const rulings = <String, Ruling>{
         'through 2023-11-14) has no day in that season, so the series is '
         'not recommended, "window closed" (OpenEvidence 2026-12-24, '
         'oe_answers/engine-pregnancy-dating-recall-2026-12-24.md 1b and '
-        '"RSV also needs its seasonal limit"), and the group aggregates to '
-        'aged out with no dates; before, it forecast a dose on 2026-09-01, '
-        'three years after the pregnancy',
+        '"RSV also needs its seasonal limit"). The row is compared with the '
+        "pregnant series' own forecast (one forecast for each best patient "
+        'series since 2026-12-30), which is Not Recommended and so carries '
+        'no dates and no dose number (sections 7.4 and 7.5)',
     mismatches: [
-      '[RSV] status: expected=not complete actual=aged out',
+      '[RSV] status: expected=not complete actual=not recommended',
       '[RSV] doseNum: expected=1 actual=',
       '[RSV] earliest: expected=2023/10/11 actual=',
       '[RSV] recommended: expected=2023/10/11 actual=',

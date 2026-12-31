@@ -1,0 +1,11 @@
+RSV vaccine for a pregnant woman aged 50 to 74 with a risk condition: is the age-based dose given outside the maternal window?
+
+CDC recommends one RSV vaccine dose for adults aged 50 to 74 at increased risk (any season), and one dose of Abrysvo for a pregnant woman at 32 through 36 weeks of gestation from September through January. CDC's immunization decision-support data (CDSi 4.66) holds these as two separate schedules and picks one of them by a general scoring rule, with no clinical reason for the choice.
+
+Example: a woman aged 50 with chronic heart failure, never vaccinated against RSV, 11 weeks pregnant in October.
+
+1. Should a forecasting system show the age-and-risk dose as due now, or hold RSV vaccine until 32 weeks of gestation so that the infant benefits? Does the answer change after 36 weeks 6 days, or outside September through January?
+2. The Abrysvo label limits use in pregnancy to 32 through 36 weeks because of a possible risk of preterm birth. Does a maternal risk condition ever justify an RSV vaccine before 32 weeks, and if so which product?
+3. A chart lists pregnancy with no date for a woman aged 50 to 74 with a risk condition. The entry may be old. Is it reasonable to forecast the age-and-risk dose as due, naming Abrysvo only, with a note to confirm the pregnancy first?
+
+Give the reason and a source for each answer.
