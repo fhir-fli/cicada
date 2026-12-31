@@ -951,12 +951,9 @@ series of any antigen.
   the wrong way round (116 is pentavalent RotaTeq), so two RotaTeq doses read as a
   complete RV1 series. `test/who_series_group_test.dart`. An infant with one PCV
   dose is forecast on 3+0 (it finishes earlier), one with none on 2+1.
-- 🔴 WHO data known wrong, not fixed (each needs WHO's own text, its own PR): OPV
-  and measles-rubella vaccines conflict for 28 days in our sheet, where WHO's Table 3
-  (updated December 2026, read 2026-12-31) says OPV can be given at any time before
-  or after them; the OPV and RV1 conflict has no source; CVX 163 is Bexsero, not
-  MenAfriVac; 215 is PCV15, not PCV20 (216); 152 is unspecified PCV, not PCV15;
-  rotavirus stops at 8 months where WHO recommends it to 24 months.
+- 🔴 WHO data is wrong for patients in 19 ways, not fixed: `WHO-DATA-AUDIT.md`
+  (2026-12-31, against WHO Tables 2 and 3 of December 2026). Do not rely on
+  `ForecastMode.who` until it is.
 - Table 8-3's fifth rule takes the default series of the group, scorable or not
   (SELECTB-7 defines default on a relevant series; until 2026-12-30 it looked among
   scorable series only), so a child who started Hib and aged out reads Aged Out
