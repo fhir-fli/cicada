@@ -1,11 +1,11 @@
-# Nineteen defects to report to CDC — CDSi 4.66-508
+# Twenty defects to report to CDC — CDSi 4.66-508
 
 Found on 4.65-508. All nine were checked again on 2026-11-28 against 4.66-508
 (published 2026-10-09), in its Excel and its XML, and all nine are still there.
 Its release notes mention none of them.
 
 Found while running cicada against the published test cases. Findings 1-3 and
-7-14 are defects in the **supporting data**, 15, 16, 17 and 19 are gaps in the **logic
+7-14 and 20 are defects in the **supporting data**, 15, 16, 17 and 19 are gaps in the **logic
 specification**, 4 and 18 are defective **test
 expectations**, 6 is an indication asked for by a test and carried by no series
 that could apply to that patient, and 5 is the underlying-conditions workbook as
@@ -717,3 +717,59 @@ names group 2 as equivalent, is then not a best patient series: she reads
 Not Recommended for a dose that is due. Cicada keeps the standard series in
 that case, a stated departure. Should rule 3 ask for a risk series that is
 Not Complete or Complete?
+
+---
+
+## 20. "Meningococcal ACWY risk 2-23 month" has no upper age, and four test cases expect another series
+
+Added 2026-12-30. Antigen supporting data 4.66-508, Meningococcal (Excel and
+XML read 2026-12-30); logic specification v4.6 sections 8.1, 8.3, 8.6 and 8.7.
+
+Series group 2 (Increased Risk) holds four series: "risk 2-23 month"
+(priority A), "risk Hib-MenCY-TT 4-dose series" (A, maximum age to start 16
+months), "risk 2-dose series" (A) and "risk 1-dose series" (B, minimum age to
+start 2 years).
+
+"risk 2-23 month" has no indication end age (every indication begins at 2
+months and has no end), no maximum age to start, no maximum age on any dose
+and no series preference. Its doses 1 to 3 are skipped from 7 months of age,
+and dose 4 has no minimum age. So for a never-vaccinated person of any age
+with one of its indications it is a relevant patient series with no valid
+doses and a status of Not Complete.
+
+By the rules as written:
+
+- SELECTSCORE-2 keeps only the highest series priority among the relevant
+  risk series, so while "risk 2-23 month" (A) is relevant, "risk 1-dose
+  series" (B) is never scorable, for observations 070 and 164 at any age.
+- Table 8-5 scores every scorable series when none has a valid dose
+  (SELECTB-21 counts satisfied target doses, and a skipped dose is not one).
+  "risk 2-23 month" and "risk 2-dose series" then tie under Table 8-11, and
+  SELECTBEST-2 breaks a tie by series preference, which neither has.
+
+The test cases expect otherwise:
+
+| Case | Patient | Row expects | The rules give |
+| --- | --- | --- | --- |
+| `2016-UC-0114` | 7 months, observation 070 | earliest and recommended at 2 months | "risk 2-23 month" dose 4: earliest at birth, recommended at 7 months |
+| `2016-UC-0123` | 24 years, observation 160 | earliest at 2 years ("risk 2-dose series") | a tie between "risk 2-23 month" and "risk 2-dose series" |
+| `2016-UC-0128` | 60 years, observation 070 | earliest at 2 years ("risk 1-dose series") | "risk 2-23 month" |
+| `2016-UC-0129` | 60 years, observation 070, one dose | dose valid in a risk series, "risk 1-dose series" forecast | "risk 2-23 month" |
+
+Cicada reproduces the four rows by two steps that are in no rule, both
+labelled in its code: the no-valid-doses scoring takes only series still on
+their first target dose, and when a risk group's prioritized series is Aged
+Out another Not Complete risk series of the group stands in. Applying the
+rules as written instead moves 4,262 of 42,193 synthetic patients onto
+"risk 2-23 month" (cicada_generator/results/meningococcal_risk_letter.tsv),
+with 12 weeks between the two doses where "risk 2-dose series" has 8.
+
+**Asked of CDC:** should "risk 2-23 month" carry a maximum age to start of 2
+years (or its indications an end age), and should the three priority A
+series carry a series preference?
+
+Two smaller questions on the same sections. SELECTB-14 ("start earliest")
+speaks of a patient series' "start date", which the specification does not
+define. SELECTB-12 adds "the latest minimum interval from the remaining
+target dose(s)" to the earliest date: is that one interval, or the sum over
+the remaining doses?

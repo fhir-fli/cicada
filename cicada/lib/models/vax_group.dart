@@ -628,6 +628,23 @@ class VaxGroup {
       } else if (inProcessSeries.length >= 2) {
         scoredSeries.addAll(scoreInProcessSeries(inProcessSeries));
       } else {
+        // KNOWN DEVIATION from Table 8-5, third rule ("Is the number of
+        // valid doses = 0 for all scorable patient series in the series
+        // group?"; SELECTB-21 counts satisfied target doses): only series
+        // still on their first target dose are scored, so a series whose
+        // first doses were skipped is left out. By the letter
+        // "Meningococcal ACWY risk 2-23 month" (priority A, no indication
+        // end age, no maximum age to start, no series preference, doses 1
+        // to 3 skipped from 7 months) is scored for every risk patient of
+        // any age, ties "Meningococcal ACWY risk 2-dose series" with no
+        // preference to break the tie (SELECTBEST-2), and by section 8.1
+        // keeps the priority B 1-dose series out. Measured 2026-12-30: the
+        // letter moves 4,262 of 42,193 synthetic runs onto the infant
+        // series (12 weeks between doses where the 2-dose series has 8) and
+        // makes CDC rows 2016-UC-0114, -0123, -0128 and -0129 differ.
+        // Asked of CDC (CDC-REPORT.md finding 20) and of OpenEvidence; not
+        // changed until answered. cicada_generator/results/
+        // meningococcal_risk_letter.patch and .tsv.
         scoredSeries.addAll(
           scoreZeroValidDosesSeries(
             scorableSeries.where((element) => element.targetDose == 0).toList(),

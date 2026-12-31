@@ -333,10 +333,13 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
     // KNOWN DEVIATION, the one left: when a risk group's prioritized series
     // is Aged Out or Not Recommended and another risk series of the group
     // is Not Complete, that one stands in ([_riskFallback]). CDC's rows
-    // 2016-UC-0128 and 2016-UC-0129 (asplenia at 60, Meningococcal) expect
+    // 2016-UC-0128 and 2016-UC-0129 (outbreak risk at 60, Meningococcal) expect
     // the priority B risk 1-dose series where section 8.1 keeps only the
-    // priority A infant series; why is not yet established (the infant
-    // series' own status for an adult is suspect), so the stand-in stays.
+    // priority A infant series. Established 2026-12-30: the infant series
+    // has no upper age in CDC's data, and the stand-in is reached only
+    // because the no-valid-doses scoring leaves that series out (the
+    // deviation from Table 8-5 in VaxGroup.classifyScorableSeries). The two
+    // go together or stay together: CDC-REPORT.md finding 20.
     if ((pri.seriesStatus == SeriesStatus.agedOut ||
             pri.seriesStatus == SeriesStatus.notRecommended) &&
         pri.series.seriesType == SeriesType.risk) {

@@ -879,14 +879,21 @@ series of any antigen.
 - Every evaluation step runs (Figure 6-1): a dose that fails age or interval
   still records its live virus conflict and vaccine reasons.
 - KNOWN DEVIATIONS around Table 8-14, all in `forecast.dart`:
-  (1) `_riskFallback`: when a RISK group's prioritized series is Aged Out or Not
-  Recommended and another risk series of the group is Not Complete, that one
-  stands in. Evidence it masks something upstream: CDC rows 2016-UC-0128 and
-  -0129 (asplenia at 60, Meningococcal) expect the priority B "risk 1-dose
-  series" where section 8.1 keeps the priority A infant series, and "risk 2-23
-  month" reads Not Complete, target dose 3, earliest = birth date for that
-  adult. NOT YET INVESTIGATED (chapter 7 status of a series whose doses are all
-  skipped; Table 8-5's "valid doses = 0" is coded as targetDose == 0).
+  (1) Two steps that go together, both labelled in code, both waiting on CDC
+  (CDC-REPORT.md finding 20) and OpenEvidence (OE-PASTE/002): the
+  no-valid-doses scoring takes only series on their first target dose
+  (`VaxGroup.classifyScorableSeries`, against Table 8-5), and `_riskFallback`:
+  when a RISK group's prioritized series is Aged Out or Not Recommended,
+  another Not Complete risk series of the group stands in. Cause, established
+  2026-12-30: "Meningococcal ACWY risk 2-23 month" (priority A) has no upper
+  age of any kind in CDC's data and no series preference, so by the letter it
+  is scored for every risk patient, ties "risk 2-dose series" and keeps the
+  priority B "risk 1-dose series" out. The letter moves 4,262 of 42,193
+  synthetic runs onto the infant series and makes CDC rows 2016-UC-0114,
+  -0123, -0128, -0129 differ (`cicada_generator/results/
+  meningococcal_risk_letter.patch` and `.tsv`). The same shape as the removed
+  2016-UC-0198 workaround, except that here the letter contradicts four CDC
+  rows and ACIP's 8-week interval; do not remove either step alone.
   (2) `_setAside`, rule 3 only: an Aged Out or Not Recommended risk series (it
   is itself best, rule 2) does not remove the routine series of an equivalent
   group (a woman over 75 with an undated pregnancy record would lose the RSV

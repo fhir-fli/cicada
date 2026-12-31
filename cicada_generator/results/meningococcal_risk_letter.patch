@@ -1,0 +1,151 @@
+diff --git a/cicada/lib/forecast/forecast.dart b/cicada/lib/forecast/forecast.dart
+index 50a28539..18a79236 100644
+--- a/cicada/lib/forecast/forecast.dart
++++ b/cicada/lib/forecast/forecast.dart
+@@ -207,44 +207,18 @@ Set<String> _equivalentSeriesGroups(VaxSeries prioritized, VaxAntigen antigen) {
+   return antigen.groups.containsKey(key) ? {key} : const {};
+ }
+ 
+-/// KNOWN DEVIATION from Table 8-14 (section 8.8), which has no such step:
+-/// when a risk series group's prioritized series is Aged Out or Not
+-/// Recommended, another risk series of the group that is Not Complete stands
+-/// for the group (scoring picked an age-restricted product series the
+-/// patient is outside of). The latest candidate earliest date wins. Null when
+-/// there is none, or [pri] is not a risk series.
+-VaxSeries? _riskFallback(VaxSeries pri, VaxGroup? group) {
+-  if (group == null || pri.series.seriesType != SeriesType.risk) return null;
+-  VaxSeries? fallback;
+-  for (final c in group.series) {
+-    if (c == pri ||
+-        c.series.seriesType != SeriesType.risk ||
+-        c.seriesStatus != SeriesStatus.notComplete) {
+-      continue;
+-    }
+-    if (fallback == null ||
+-        (c.candidateEarliestDate != null &&
+-            (fallback.candidateEarliestDate == null ||
+-                c.candidateEarliestDate! > fallback.candidateEarliestDate!))) {
+-      fallback = c;
+-    }
+-  }
+-  return fallback;
+-}
+-
+ /// KNOWN DEVIATION from Table 8-14 (section 8.8), rule 3 only: a risk
+-/// prioritized series that is Aged Out or Not Recommended (and has no
+-/// [_riskFallback]), or a contraindicated one the patient is too young to
++/// prioritized series that is Aged Out or Not Recommended, or a
++/// contraindicated one the patient is too young to
+ /// start (Table A-1, Minimum Age To Start), does not take the place of a
+ /// routine series in an equivalent series group. By the table's letter it
+ /// would: a woman over 75 whose record still says pregnant would lose the
+ /// RSV 75 years+ series to the RSV risk pregnant series, which is Not
+ /// Recommended. The departure only adds a forecast; the risk series is
+ /// itself still a best patient series by rule 2. CDC-REPORT.md finding 19.
+-bool _setAside(VaxSeries pri, VaxGroup? group) =>
+-    ((pri.seriesStatus == SeriesStatus.agedOut ||
+-            pri.seriesStatus == SeriesStatus.notRecommended) &&
+-        _riskFallback(pri, group) == null) ||
++bool _setAside(VaxSeries pri) =>
++    pri.seriesStatus == SeriesStatus.agedOut ||
++    pri.seriesStatus == SeriesStatus.notRecommended ||
+     (pri.seriesStatus == SeriesStatus.contraindicated &&
+         pri.beforeMinimumAgeToStart);
+ 
+@@ -257,6 +231,10 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
+   final prioritizedByGroup = <String, VaxSeries>{
+     for (final entry in antigen.groups.entries)
+       if (entry.value.prioritizedSeries.isNotEmpty)
++        // SELECTBEST-2 leaves a tie where the tied series carry no series
++        // preference (three Meningococcal ACWY risk series share priority A
++        // and have none); the first in CDC's file order is taken, which no
++        // rule says. CDC-REPORT.md finding 20.
+         entry.key: entry.value.prioritizedSeries.first,
+   };
+ 
+@@ -272,10 +250,7 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
+     );
+   });
+ 
+-  for (final entry in prioritizedByGroup.entries) {
+-    final groupKey = entry.key;
+-    final pri = entry.value;
+-
++  for (final pri in prioritizedByGroup.values) {
+     // Rule 1: Is the prioritized patient series a complete patient series?
+     if (pri.seriesStatus == SeriesStatus.complete ||
+         pri.seriesStatus == SeriesStatus.immune) {
+@@ -330,22 +305,11 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
+     // no specification), so an adult's valid childhood dose was reported
+     // only from the adult series, as too young.
+     //
+-    // KNOWN DEVIATION, the one left: when a risk group's prioritized series
+-    // is Aged Out or Not Recommended and another risk series of the group
+-    // is Not Complete, that one stands in ([_riskFallback]). CDC's rows
+-    // 2016-UC-0128 and 2016-UC-0129 (asplenia at 60, Meningococcal) expect
+-    // the priority B risk 1-dose series where section 8.1 keeps only the
+-    // priority A infant series; why is not yet established (the infant
+-    // series' own status for an adult is suspect), so the stand-in stays.
+-    if ((pri.seriesStatus == SeriesStatus.agedOut ||
+-            pri.seriesStatus == SeriesStatus.notRecommended) &&
+-        pri.series.seriesType == SeriesType.risk) {
+-      final fallback = _riskFallback(pri, antigen.groups[groupKey]);
+-      if (fallback != null) {
+-        bestSeries.add(fallback);
+-        continue;
+-      }
+-    }
++    // Until 2026-12-30 another Not Complete risk series of the group stood
++    // in for an Aged Out or Not Recommended risk prioritized series. No rule
++    // says that; it was reached only because the no-valid-doses scoring
++    // left out series whose first doses are skipped (Table 8-5), and it is
++    // gone. CDC-REPORT.md finding 20.
+ 
+     // Rule 2: Is the series type 'Risk'?
+     if (pri.series.seriesType == SeriesType.risk) {
+@@ -362,7 +326,7 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
+       // take a routine series' place.
+       if (eqPri != null &&
+           eqPri.series.seriesType == SeriesType.risk &&
+-          !_setAside(eqPri, antigen.groups[eqKey])) {
++          !_setAside(eqPri)) {
+         riskInEquivalent = true;
+         break;
+       }
+diff --git a/cicada/lib/models/vax_group.dart b/cicada/lib/models/vax_group.dart
+index ffa76273..0e646304 100644
+--- a/cicada/lib/models/vax_group.dart
++++ b/cicada/lib/models/vax_group.dart
+@@ -409,7 +409,8 @@ class VaxGroup {
+ 
+       // SELECTB-19 and SELECTB-5 count doses and need no forecast date.
+       // Until 2026-12-30 they sat inside the date test above, so a series
+-      // with no forecast date (Contraindicated; no other reaches scoring in CDC's data)
++      // with no forecast date (Contraindicated; no other reaches scoring
++      // in CDC's data)
+       // was scored on the product path alone, and a patient with three
+       // valid Japanese Encephalitis doses in one series was answered from
+       // another that read the second dose not valid.
+@@ -628,9 +629,21 @@ class VaxGroup {
+       } else if (inProcessSeries.length >= 2) {
+         scoredSeries.addAll(scoreInProcessSeries(inProcessSeries));
+       } else {
++        // Table 8-5, third rule: "Is the number of valid doses = 0 for all
++        // scorable patient series in the series group?" SELECTB-21 counts
++        // valid doses as satisfied target doses, so a series whose first
++        // doses were skipped (a 60-year-old on a series that skips its
++        // infant doses) has none and is scored. Until 2026-12-30 this took
++        // only series still on their first target dose.
+         scoredSeries.addAll(
+           scoreZeroValidDosesSeries(
+-            scorableSeries.where((element) => element.targetDose == 0).toList(),
++            scorableSeries
++                .where(
++                  (element) => !element.evaluatedTargetDose.values.contains(
++                    TargetDoseStatus.satisfied,
++                  ),
++                )
++                .toList(),
+           ),
+         );
+       }
