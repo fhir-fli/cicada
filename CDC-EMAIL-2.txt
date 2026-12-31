@@ -81,9 +81,9 @@ The series has no indication end age, no maximum age to start, no maximum age on
 
 Three smaller questions: SELECTB-14 speaks of a series' "start date", which the specification does not define; in SELECTB-12, is "the latest minimum interval from the remaining target dose(s)" one interval or the sum over the remaining doses? And in Tables 8-9 and 8-11, does "n/a" under "true for two or more scorable patient series" mean that every series meeting the condition gets its points?
 
-Finding 21: two MMR test cases number the next dose by doses that do not count in the forecast series.
+Finding 21: six test cases number the next dose by doses that do not count in the forecast series.
 
-2016-UC-0093 (travel dose at 6 months) expects dose 2, and 2016-UC-0094 (two doses before antiretroviral therapy) expects dose 3. FORECASTDN-1 counts the satisfied target doses of the forecast series, which has none in either case, so the rules give dose 1. Status and dates agree. Should the next dose be numbered across series, and by which rule, or should the two rows read 1?
+2016-UC-0058 (Hib), 2016-UC-0093 and 2016-UC-0094 (MMR), 2016-UC-0132 (polio), 2016-UC-0166 and 2016-UC-0167 (pneumococcal). FORECASTDN-1 counts the satisfied target doses of the forecast series; each row's number is the count of doses valid in any series of the patient, plus 1. In 2016-UC-0132 none of four childhood doses counts in "Polio risk adult series", so the rule gives dose 1 where the row says 5. Status and dates agree in all six. Is the next dose to be numbered across all the patient's series, and by which rule, or should the six rows be corrected?
 
 One more test case belongs with finding 5 of my first email: 2016-UC-0165 (pneumococcal, the same interval question as 2016-UC-0173 and 2016-UC-0178).
 

@@ -847,7 +847,8 @@ series of any antigen.
   history). Until 2026-12-30 `forecast.dart` treated groups as equivalent when
   their series carried the same value, which made no standard and risk group
   equivalent in any antigen. Condition cases with two forecasts for one vaccine
-  group: 202 before, 91 after. 237 standard forecasts in condition cases went
+  group: 202 before, 91 after (that day, while Aged Out and Not Recommended
+  series were still dropped; 324 since). 237 standard forecasts in condition cases went
   (in none was the standard dose due at assessment while the risk dose was not; 25
   had earlier dates than the risk forecast, 2 of them still in the future:
   2018-UC-0002 MenACWY and 2016-UC-0043 HepB); one CDC forecast comparison
@@ -894,7 +895,8 @@ series of any antigen.
   meningococcal_risk_letter.patch` and `.tsv`). The same shape as the removed
   2016-UC-0198 workaround, except that here the letter contradicts four CDC
   rows and ACIP's 8-week interval; do not remove either step alone.
-  (2) `_setAside`, rule 3 only: an Aged Out or Not Recommended risk series (it
+  (2) `_setAside`, rule 3 only: a risk series that is Aged Out, Not Recommended or
+  indicated by a pregnancy that cannot be dated (Not Complete, no dates) (it
   is itself best, rule 2) does not remove the routine series of an equivalent
   group (a woman over 75 with an undated pregnancy record would lose the RSV
   75+ dose; found by `tool/dismissed_risk_census.dart`). Adds a forecast, never
@@ -903,19 +905,22 @@ series of any antigen.
   (4) with no best series a forecast is still made when every group's
   prioritized series is Aged Out, Not Recommended or Contraindicated.
   `test/no_best_series_forecast_test.dart`.
-- Fixed 2026-12-31 from chapters 7 and 9 (all were the same on main): a forecast
-  whose status is not Not Complete has no dates, dose number, vaccines or
-  antigens needing a dose (sections 7.4 and 7.5); a Contraindicated series carries
-  Table 7-10's reason; a vaccine group forecast carries the reasons of all its
-  series (`forecastReasons`, FORECASTVG-7; `forecastReason` is the first); a
-  multiple antigen forecast reads dates only from series that need a dose and
-  recommends the vaccines of all of them (FORECASTVG-9). Over 42,193 synthetic
-  patients no Not Complete forecast and no dose evaluation changed. FORECASTDN-2
-  took its minimum or maximum, but over an invented number: with a risk and a
-  standard series for one antigen, the doses valid in either plus 1, and the risk
-  series' vaccines in the standard forecast. Removed the same day; each forecast
-  reads its own series. 27 of 42,193 synthetic patients moved (MMR dose number)
-  and CDC rows 2016-UC-0093 and -0094 became rulings (CDC-REPORT.md finding 21).
+- Fixed 2026-12-31 from chapters 7 and 9 (the first four were the same on main): a
+  single-antigen forecast that is not Not Complete has no dates, dose number,
+  vaccines or antigens needing a dose (sections 7.4 and 7.5); a Contraindicated
+  series carries Table 7-10's reason; a vaccine group forecast carries the reasons
+  of all its series (`forecastReasons`, FORECASTVG-7; `forecastReason` is the
+  first); a multiple antigen forecast recommends the vaccines of every series that
+  needs a dose (FORECASTVG-9). A multiple antigen forecast reads dates, dose number
+  and vaccines from the series that need a dose WHATEVER its own status: a child
+  allergic to pertussis vaccine is Contraindicated for DTaP/Tdap/Td with the
+  diphtheria and tetanus dates on it (for some hours that day they were dropped).
+  One multiple antigen forecast per series group (DEFFORECAST-012), not per series
+  type: MMR risk groups 2 (infant travel, outbreak) and 3 were blended.
+- Dose numbers come from the forecast's own series (FORECASTDN-1, -2). Until
+  2026-12-31 a patient with a risk and a standard series got the count of doses
+  valid in either plus 1, in no rule; without it six CDC rows differ, in the dose
+  number alone (CDC-REPORT.md finding 21). Do not put it back.
   `test/vaccine_group_forecast_rules_test.dart`.
 - Scoring, 2026-12-31 (`VaxGroup`, `test/series_scoring_test.dart`, one test per
   condition): the forecast finish date is the earliest date plus the latest minimum
@@ -956,10 +961,7 @@ series of any antigen.
   Priority, and a tie went to file order); CDC's preference 10 (HepB Twinrix
   4-dose) was parsed as none, and an unknown number now stops the build.
   `test/series_selection_test.dart`.
-- NOT changed, the table's letter: a risk series that is Not Complete takes the
-  routine series' place even when its forecast has no date (a woman over 75 with
-  an undated pregnancy record in RSV season gets "indicated in pregnancy, timing
-  unknown" and no 75+ dose); and a patient whose only valid polio dose was
+- NOT changed, the table's letter: a patient whose only valid polio dose was
   fractional IPV reads Aged Out at 18, the dose not valid from the default series, though "Polio adult catch-up series" is Not
   Complete (section 8.1 keeps only standard series with a valid dose; same on main).
 - A contraindicated antigen runs selection (8.1 to 8.7, SELECTB-24). KNOWN
@@ -970,6 +972,14 @@ series of any antigen.
   2023-UC-0049 was a fourth for some hours and CDC's row was right:
   CDC-REPORT.md finding 18, not yet sent, not reviewed by
   OpenEvidence). `tool/case_series.dart <case> <antigen>` prints every series.
+
+- The CDC suites pass a row that ONE of the patient's forecasts matches, so
+  `test/forecast_sets.tsv` records every forecast for each row's vaccine group and the
+  suites fail on any change (written by `tool/write_forecast_sets.dart`; it is our own
+  output, so read each changed line against Table 8-14 before recording it). An outside
+  review found it 2026-12-31: a false "Complete" forecast in every group had failed only
+  3 of 1,425 cases. FORECASTVG-4 has no test: no patient found has two latest dates in
+  one forecast (8,438 synthetic patients, both modes).
 
 ## Check every package, not the one you have open
 
@@ -991,10 +1001,10 @@ and after any engine change — from `cicada/`, with absolute paths:
 ```bash
 dart test                            # every case passes — run THIS
 dart run test/healthy_test.dart      # 1,088 cases (1 ruled)
-dart run test/condition_test.dart    #  337 cases (30 ruled)
+dart run test/condition_test.dart    #  337 cases (34 ruled)
 ```
 
-🔑 **The 31 rows the project has ruled against are in `test/rulings.dart`**,
+🔑 **The 35 rows the project has ruled against are in `test/rulings.dart`**,
 each with where the ruling is written (CDSI-OE-ADJUDICATED.md by section,
 CDC-REPORT.md by finding, CDSI-DISPUTED-CASES.md). A ruled case asserts the
 ruling: the engine must differ from CDC's row in exactly the recorded way. If
@@ -1014,7 +1024,7 @@ expectation, asserted nothing and were counted as passes. Fixed in the generator
 
 - **Healthy (v4.47 cases, 4.66-508 data — versions match, so this is the gate; 1,088 cases).**
   Its 1 failure is `2018-0022`, a dose-**evaluation reason label**, not a forecast.
-🔴 **One of the 31 ruled rows is a deliberate non-conformance** — `2016-UC-0198`. Rules that had made them pass existed in **no CDSi
+🔴 **One of the 35 ruled rows is a deliberate non-conformance** — `2016-UC-0198`. Rules that had made them pass existed in **no CDSi
 specification** and were removed. **Do not "fix" them.** Before any engine
 change run `python3 tool_check_spec_citations.py` from `cicada/`: every
 decision-bearing function must name the rule it implements, and it exits

@@ -205,9 +205,7 @@ Map<String, List<String>> get _multiAntigenGroups {
 /// a risk series group equivalent in none of the 11 antigens that carry the
 /// field (cicada/tool/equivalent_groups_census.dart: 15 of 17 group pairs
 /// read the other way), so rule 3 of Table 8-14 never dropped a standard
-/// series for a risk one and 202 of CDC's 337 condition cases held two
-/// forecasts for one vaccine group. Under this reading 91 do
-/// (cicada/tool/multi_forecast_census.dart).
+/// series for a risk one.
 Set<String> _equivalentSeriesGroups(VaxSeries prioritized, VaxAntigen antigen) {
   final named = prioritized.series.equivalentSeriesGroups;
   if (named == null || named == EquivalentSeriesGroups.none) return const {};
@@ -242,17 +240,23 @@ VaxSeries? _riskFallback(VaxSeries pri, VaxGroup? group) {
 
 /// KNOWN DEVIATION from Table 8-14 (section 8.8), rule 3 only: a risk
 /// prioritized series that is Aged Out or Not Recommended (and has no
-/// [_riskFallback]), or a contraindicated one the patient is too young to
-/// start (Table A-1, Minimum Age To Start), does not take the place of a
-/// routine series in an equivalent series group. By the table's letter it
-/// would: a woman over 75 whose record still says pregnant would lose the
-/// RSV 75 years+ series to the RSV risk pregnant series, which is Not
-/// Recommended. The departure only adds a forecast; the risk series is
-/// itself still a best patient series by rule 2. CDC-REPORT.md finding 19.
+/// [_riskFallback]), one whose pregnancy cannot be dated (Not Complete with
+/// no dates, [ForecastReason.pregnancyTimingUnknown], itself a departure:
+/// VaxSeries._applyPregnancyTiming), or a contraindicated one the patient is
+/// too young to start (Table A-1, Minimum Age To Start), does not take the
+/// place of a routine series in an equivalent series group. By the table's
+/// letter it would: a woman over 75 whose record still says pregnant would
+/// lose the RSV 75 years+ series to the RSV risk pregnant series, which is
+/// Not Recommended out of season and undated in it. A series held for a
+/// transplant date does take its place: OpenEvidence 2026-12-29, "Do not
+/// default to the routine schedule." The departure only adds a forecast; the
+/// risk series is itself still a best patient series by rule 2.
+/// CDC-REPORT.md finding 19.
 bool _setAside(VaxSeries pri, VaxGroup? group) =>
     ((pri.seriesStatus == SeriesStatus.agedOut ||
             pri.seriesStatus == SeriesStatus.notRecommended) &&
         _riskFallback(pri, group) == null) ||
+    pri.forecastReason == ForecastReason.pregnancyTimingUnknown ||
     (pri.seriesStatus == SeriesStatus.contraindicated &&
         pri.beforeMinimumAgeToStart);
 
@@ -667,32 +671,11 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
           .where((s) => s.series.seriesType != SeriesType.risk)
           .toList();
 
-      // When both kinds are present the risk series may not see childhood
-      // doses, which were given before its minimum age. Count its dose
-      // number from the union of valid doses across all best series so a
-      // prior valid dose counts whichever series evaluated it.
-      //
-      // Not for the series after a stem cell transplant, dated or not: CDC's
-      // data gives it "regardless of vaccination history", and the childhood
-      // doses are the ones that did not count in it (OpenEvidence 2026-12-29:
-      // "Earlier doses do not substitute"), so it keeps its own dose number.
-      int? riskUnionDoseNum;
-      final afterTransplant = riskBest.any(
-        (s) => intervalFromTransplantDate(s.series) != null,
-      );
-      if (riskBest.isNotEmpty && standardBest.isNotEmpty && !afterTransplant) {
-        final uniqueValidDoseIds = <String>{};
-        for (final s in bestList) {
-          for (final d in s.evaluatedDoses) {
-            uniqueValidDoseIds.add(d.doseId);
-          }
-        }
-        riskUnionDoseNum = uniqueValidDoseIds.length + 1;
-      }
-
+      // The dose number is each series' own (FORECASTDN-1). Until 2026-12-31 a
+      // risk series beside a standard one was numbered by the doses valid in
+      // either, plus 1; no rule says so (CDC-REPORT.md finding 21).
       for (final best in [...riskBest, ...standardBest]) {
         final partIsRisk = best.series.seriesType == SeriesType.risk;
-        final partDoseNum = partIsRisk ? riskUnionDoseNum : null;
 
         {
           // SINGLEANTVG-1: the forecast has its one series' status and dates.
@@ -717,7 +700,7 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
               antigenNames: [antigen.targetDisease],
               forecastCvxCodes: due ? vaxInfo.cvx : const [],
               forecastVaccineDescriptions: due ? vaxInfo.desc : const [],
-              doseNumber: due ? partDoseNum ?? vaxInfo.doseNum : null,
+              doseNumber: due ? vaxInfo.doseNum : null,
               isRiskForecast: partIsRisk,
               seriesGroupName: best.series.selectSeries?.seriesGroupName,
               seriesName: best.series.seriesName,
@@ -760,24 +743,33 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
     // maxAge — still forecasting from her 7th birthday in 1995. Blending took
     // the earliest of the two, so the vaccine group answered 1995.
     //
-    // So run the aggregation once per series type present and emit a forecast
-    // for each. The engine does not choose between them; the last sentence of
-    // the passage says the patient has both.
-    bool typePresent({required bool risk}) => antigens.any(
-      (a) => bestByAntigen[a.targetDisease]!.any(
-        (s) => (s.series.seriesType == SeriesType.risk) == risk,
-      ),
-    );
-    final passes = <bool>[
-      if (typePresent(risk: true)) true,
-      if (typePresent(risk: false)) false,
-    ];
+    // So run the aggregation once per series group and emit a forecast for
+    // each. DEFFORECAST-012: "A vaccine group forecast must be made for exactly
+    // one series group." CDC numbers the groups alike in every antigen of MMR
+    // and of DTaP/Tdap/Td (1 standard; MMR 2 infant travel or outbreak, 3
+    // increased risk; pertussis 2 in pregnancy). Until 2026-12-31 this ran once
+    // per series type, so MMR risk groups 2 and 3 were blended: an infant due a
+    // travel dose now, with an antiretroviral series due at 1 year, had an
+    // earliest date after the latest date. The engine does not choose between
+    // the forecasts; the last sentence of the passage says the patient has all.
+    final passes = <({bool risk, String group})>{
+      for (final risk in [true, false])
+        for (final a in antigens)
+          for (final s in bestByAntigen[a.targetDisease]!)
+            if ((s.series.seriesType == SeriesType.risk) == risk)
+              (risk: risk, group: s.seriesGroupKey),
+    };
 
-    for (final forRisk in passes) {
+    for (final pass in passes) {
+      final forRisk = pass.risk;
       final passBest = <String, List<VaxSeries>>{
         for (final VaxAntigen a in antigens)
           a.targetDisease: bestByAntigen[a.targetDisease]!
-              .where((s) => (s.series.seriesType == SeriesType.risk) == forRisk)
+              .where(
+                (s) =>
+                    (s.series.seriesType == SeriesType.risk) == forRisk &&
+                    s.seriesGroupKey == pass.group,
+              )
               .toList(),
       };
 
@@ -960,22 +952,22 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
       }
 
       final multiDetail = _forecastDetail(passBest.values.expand((l) => l));
-      final vgDue = vgStatus == SeriesStatus.notComplete;
       (result[groupName] ??= <VaccineGroupForecast>[]).add(
         VaccineGroupForecast(
           vaccineGroupName: groupName,
           status: vgStatus,
-          // Sections 7.4 and 7.5: dates, a dose number and vaccines belong
-          // to a next target dose; a vaccine group that Table 9-4 answers
-          // other than Not Complete has none.
-          earliestDate: vgDue ? vgEarliest : null,
-          recommendedDate: vgDue ? vgRecommended : null,
-          pastDueDate: vgDue ? vgPastDue : null,
-          latestDate: vgDue ? vgLatest : null,
+          // Chapter 9 reads these from every contained series forecast that
+          // has them and asks nothing of the vaccine group's status: with
+          // pertussis contraindicated the group is Contraindicated (Table
+          // 9-4) and the diphtheria and tetanus doses keep their dates.
+          earliestDate: vgEarliest,
+          recommendedDate: vgRecommended,
+          pastDueDate: vgPastDue,
+          latestDate: vgLatest,
           antigenNames: antigenNames,
-          forecastCvxCodes: vgDue ? multiVaxInfo.cvx : const [],
-          forecastVaccineDescriptions: vgDue ? multiVaxInfo.desc : const [],
-          doseNumber: vgDue ? multiVaxInfo.doseNum : null,
+          forecastCvxCodes: multiVaxInfo.cvx,
+          forecastVaccineDescriptions: multiVaxInfo.desc,
+          doseNumber: multiVaxInfo.doseNum,
           isRiskForecast: forRisk,
           antigensNeedingDose: antigensNeedingDose,
           seriesName: passSeriesNames.length == 1

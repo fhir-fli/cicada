@@ -624,10 +624,15 @@ patient series is superior to the other scorable patient series", and the
 glossary calls a scorable patient series "a relevant patient series that has
 been selected for further consideration as a potential prioritized patient
 series" and a prioritized patient series "a scorable patient series within a
-series group". No test case separates the two readings. **Question:** in Table 8-3's
+series group". No test case separates the two readings. A group may
+also be only partly contraindicated: a 65-year-old with a severe allergy to
+diphtheria toxoid (observation 117) and no pneumococcal dose is answered
+Contraindicated from the default "Pneumococcal 50+ 1-dose PCV series", though
+"50+ 2-dose PCV13" and the PPSV23 series are not contraindicated and SELECTB-24
+keeps the default itself out of scoring. **Question:** in Table 8-3's
 fifth rule, must the default patient series be a scorable patient series?
 Cicada reads the rule by its letter (any relevant default series), for Aged
-Out and Contraindicated groups alike.
+Out, Contraindicated and partly contraindicated groups alike.
 
 ---
 
@@ -714,8 +719,10 @@ of an equivalent series group. A woman over 75 whose record carries an
 undated pregnancy has "RSV risk pregnant 1-dose series" (Not Recommended) as
 the prioritized series of group 2, and "RSV 75 years+ 1-dose series", which
 names group 2 as equivalent, is then not a best patient series: she reads
-Not Recommended for a dose that is due. Cicada keeps the standard series in
-that case, a stated departure. Should rule 3 ask for a risk series that is
+Not Recommended for a dose that is due. In RSV season the same risk series
+is Not Complete, with no pregnancy date to count from, and removes the dose
+that is due in the same way. Cicada keeps the standard series in both cases, a
+stated departure. Should rule 3 ask for a risk series that is
 Not Complete or Complete?
 
 ---
@@ -777,22 +784,29 @@ the remaining doses? Cicada reads one interval. And Tables 8-9 and 8-11 write
 series" and "0" for others: Cicada gives an n/a condition's points to every
 series that meets it. Is that the meaning?
 
-## 21. Two MMR test cases number the next dose by doses that do not count in the forecast series
+## 21. Six test cases number the next dose by doses that do not count in the forecast series
 
 Added 2026-12-31.
 
-FORECASTDN-1 numbers a forecast dose by the satisfied target doses of its own
-patient series, plus 1, and FORECASTDN-2 takes the minimum or maximum over the
-patient series forecasts in the vaccine group forecast. The Chapter 9
-introduction keeps a risk and a standard series in separate forecasts.
+FORECASTDN-1 numbers a forecast dose by the satisfied target doses "part of the
+relevant patient series", plus 1, and FORECASTDN-2 takes the minimum or maximum
+over the patient series forecasts in the vaccine group forecast. A risk and a
+standard series are in separate vaccine group forecasts (DEFFORECAST-012 and
+-016, and the Chapter 9 introduction).
 
-| Case | Patient | Row expects | The rules give |
-| --- | --- | --- | --- |
-| `2016-UC-0093` | 6 months, travelling, MMR at 6 months | next dose is number 2 | 1: the dose is valid only in the 1-dose travel series, which is Complete; the 2-dose series has none |
-| `2016-UC-0094` | 20 years, perinatal HIV, two MMR doses before antiretroviral therapy | next dose is number 3 | 1: neither dose satisfies a target dose of the 2-dose ART series |
+| Case | Patient | Forecast series | Row expects | The rules give |
+| --- | --- | --- | --- | --- |
+| `2016-UC-0058` | 20 months, observation 151, two Hib doses | Hib risk child 2-dose | 3 | 2: one dose counts in the series |
+| `2016-UC-0093` | 6 months, travelling, one MMR dose | MMR 2-dose | 2 | 1: the dose counts only in the 1-dose travel series, which is Complete |
+| `2016-UC-0094` | 20 years, perinatal HIV, two MMR doses before antiretroviral therapy | MMR risk 2-dose ART | 3 | 1: neither counts |
+| `2016-UC-0132` | 38 years, observation 054, four childhood polio doses | Polio risk adult | 5 | 1: none counts |
+| `2016-UC-0166` | 2 years, observation 160, four PCV13 doses | Pneumococcal risk 2-5 years 4-dose | 5 | 2: one counts |
+| `2016-UC-0167` | 6 years, observation 160, five pneumococcal doses | Pneumococcal risk 6-18 yrs immunocompromised | 6 | 2: one counts |
 
-Status and dates agree in both. The risk series says that the earlier doses
-are repeated, so "dose 1 of 2" is what the patient needs next.
+Status and dates agree in all six. Every row's number is the count of doses
+valid in any series of the patient, plus 1. Read that way for every patient, one
+synthetic patient was due "dose 7" of a 3-dose series. Cicada numbered this way
+until 2026-12-31, by a step that no rule states, and now follows FORECASTDN-1.
 
-**Asked of CDC:** should the next dose be numbered across series, and by which
-rule, or should the two rows read 1?
+**Asked of CDC:** is the next dose to be numbered across all the patient's
+series, and by which rule, or should the six rows be corrected?

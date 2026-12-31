@@ -85,4 +85,152 @@ void main() {
     expect(mmr.forecastCvxCodes, isEmpty);
     expect(mmr.antigensNeedingDose, isEmpty);
   });
+
+  test('an antigen contraindicated in the group does not take the dates off '
+      'the antigens still due', () {
+    // CDSi observation 086, severe reaction to pertussis vaccine, one DTaP.
+    // The group is Contraindicated (Table 9-4); diphtheria and tetanus are
+    // due. No chapter 9 date rule asks for the group's status.
+    final dtap = _patient(
+      born: '2024-01-10',
+      assessed: '2024-05-20',
+      observations: ['086'],
+      doses: [('20', '2024-03-10')],
+    ).vaccineGroupForecasts['DTaP/Tdap/Td']!.single;
+    expect(dtap.status, SeriesStatus.contraindicated);
+    expect(dtap.antigensNeedingDose.toSet(), {'Diphtheria', 'Tetanus'});
+    expect(dtap.earliestDate, VaxDate(2024, 4, 7));
+    expect(dtap.recommendedDate, VaxDate(2024, 5, 10));
+    expect(dtap.pastDueDate, VaxDate(2024, 7, 7));
+    expect(dtap.doseNumber, 2);
+  });
+
+  test('DEFFORECAST-012: each series group of a multiple antigen group has '
+      'its own forecast', () {
+    // An infant who travels (048, series group 2) and was vaccinated before
+    // antiretroviral therapy (026, series group 3). Blended, the forecast had
+    // an earliest date a day after its latest date.
+    final mmr = _patient(
+      born: '2024-01-10',
+      assessed: '2024-09-20',
+      observations: ['048', '026'],
+    ).vaccineGroupForecasts['MMR']!;
+    final travel = mmr.singleWhere(
+      (f) => f.contributingSeries.any(
+        (s) => s.series.seriesName == 'Measles risk 1-dose series',
+      ),
+    );
+    expect(travel.contributingSeries, hasLength(3));
+    expect(travel.earliestDate, VaxDate(2024, 7, 10));
+    expect(mmr.where((f) => f.isRiskForecast), hasLength(2));
+    for (final f in mmr) {
+      if (f.earliestDate == null || f.latestDate == null) continue;
+      expect(f.earliestDate! <= f.latestDate!, isTrue);
+    }
+  });
+
+  test('FORECASTDN-1: a risk forecast is numbered by its own series', () {
+    // Four childhood polio doses, adult traveller (054): none counts in
+    // "Polio risk adult series" (CDC-REPORT.md finding 21).
+    final polio = _patient(
+      born: '1977-11-23',
+      assessed: '2016-04-04',
+      observations: ['054'],
+      doses: [
+        ('10', '1978-01-23'),
+        ('10', '1978-02-20'),
+        ('10', '1978-11-23'),
+        ('10', '1982-02-02'),
+      ],
+    ).vaccineGroupForecasts['Polio']!;
+    expect(polio.singleWhere((f) => f.isRiskForecast).doseNumber, 1);
+  });
+
+  test('a woman over 75 with an undated pregnancy record keeps the RSV dose '
+      'that is due, in season too', () {
+    final rsv = _patient(
+      born: '1949-04-15',
+      assessed: '2026-10-15',
+      observations: ['007'],
+    ).vaccineGroupForecasts['RSV']!;
+    final routine = rsv.singleWhere(
+      (f) => f.seriesName == 'RSV 75 years+ 1-dose series',
+    );
+    expect(routine.status, SeriesStatus.notComplete);
+    expect(routine.earliestDate, VaxDate(2024, 4, 15));
+    expect(rsv, hasLength(greaterThan(1)));
+  });
+
+  test('FORECASTVG-9: the vaccines of every antigen that needs a dose', () {
+    // WHO mode: CDC marks no DTaP/Tdap/Td or MMR vaccine for forecasting. At
+    // 12 months the diphtheria and pertussis series are on different doses.
+    final dtp = _patient(
+      born: '2025-10-14',
+      assessed: '2026-10-14',
+      doses: [
+        ('120', '2025-12-14'),
+        ('120', '2026-02-14'),
+        ('120', '2026-04-14'),
+        ('120', '2026-10-09'),
+      ],
+      mode: ForecastMode.who,
+    ).vaccineGroupForecasts['DTP']!.single;
+    expect(dtp.forecastCvxCodes.toSet(), {'01', '198'});
+  });
 }
+
+ForecastResult _patient({
+  required String born,
+  required String assessed,
+  List<String> observations = const [],
+  List<(String, String)> doses = const [],
+  ForecastMode mode = ForecastMode.cdc,
+}) => evaluateForForecast(
+  Parameters.fromJson({
+    'resourceType': 'Parameters',
+    'parameter': [
+      {'name': 'assessmentDate', 'valueDate': assessed},
+      {
+        'name': 'patient',
+        'resource': {
+          'resourceType': 'Patient',
+          'id': 'p',
+          'gender': 'female',
+          'birthDate': born,
+        },
+      },
+      for (final (i, (cvx, date)) in doses.indexed)
+        {
+          'name': 'immunization',
+          'resource': {
+            'resourceType': 'Immunization',
+            'id': 'd$i',
+            'status': 'completed',
+            'patient': {'reference': 'Patient/p'},
+            'occurrenceDateTime': date,
+            'vaccineCode': {
+              'coding': [
+                {'system': 'http://hl7.org/fhir/sid/cvx', 'code': cvx},
+              ],
+            },
+          },
+        },
+      for (final code in observations)
+        {
+          'name': 'observation',
+          'resource': {
+            'resourceType': 'Observation',
+            'id': 'o$code',
+            'status': 'final',
+            'code': {
+              'coding': [
+                {'system': _cdsi, 'code': code},
+              ],
+            },
+            'subject': {'reference': 'Patient/p'},
+          },
+        },
+    ],
+  }),
+  mode: mode,
+);

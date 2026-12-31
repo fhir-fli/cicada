@@ -3171,6 +3171,45 @@ Changed_In_Version       4.0
 
 **cicada answers:** status `Not Complete`, forecast #`2`, earliest `2015/02/07`, recommended `2015/02/07`, past due `2015/02/07`.
 
+### 2016-UC-0058
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2016-UC-0058
+Test_Case_Name           Patient is a child that has Persistent complement, properdin, or factor B deficiency and has received  one dose of the Hib standard vaccine before 12 months of age, and one dose of the Hib risk child 2 dose series vaccine.
+DOB                      2014-08-10
+Gender                   F
+Observation_Code_1       151
+Observation_Text_1       Persistent complement, properdin, or factor B deficiency
+Series_Status            Not Complete
+Date_Administered_1      2015-01-10
+Vaccine_Name_1           PRP-OMP
+CVX_1                    49
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Series_Type_1            standard
+Date_Administered_2      2016-04-13
+Vaccine_Name_2           PRP-OMP
+CVX_2                    49
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Series_Type_2            risk
+Forecast_#               3
+Earliest_Date            2016-06-08
+Recommended_Date         2016-06-08
+Vaccine_Group            Hib
+Assessment_Date          2016-04-13
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_added               2016-08-25
+Date_updated             2019-05-04
+Forecast_Test_Type       Recommended based on interval
+Reason_For_Change        Updated to display accurate forecasting date based on ACIP recommendations, added description
+Changed_In_Version       4.0
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2016/06/08`, recommended `2016/06/08`, past due `2016/06/08`.
+
 ### 2016-UC-0060
 
 CDC row, every populated column:
@@ -3560,6 +3599,58 @@ Changed_In_Version       4.5
 
 **cicada answers:** status `Not Complete`, forecast #`1`, earliest `2017/02/27`, recommended `2017/02/27`, past due `2017/04/30`.
 
+### 2016-UC-0132
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2016-UC-0132
+Test_Case_Name           Laboratory worker who handles specimens that might contain Polio and has completed a Polio standard series, but has not received any additional doses.
+DOB                      1977-11-23
+Gender                   M
+Observation_Code_1       054
+Observation_Text_1       Laboratory workers who handle specimens that might contain polioviruses
+Series_Status            Not Complete
+Date_Administered_1      1978-01-23
+Vaccine_Name_1           IPV
+CVX_1                    10
+MVX_1                    PMC
+Evaluation_Status_1      Valid
+Series_Type_1            standard
+Date_Administered_2      1978-02-20
+Vaccine_Name_2           IPV
+CVX_2                    10
+MVX_2                    PMC
+Evaluation_Status_2      Valid
+Series_Type_2            standard
+Date_Administered_3      1978-11-23
+Vaccine_Name_3           IPV
+CVX_3                    10
+MVX_3                    PMC
+Evaluation_Status_3      Valid
+Series_Type_3            standard
+Date_Administered_4      1982-02-02
+Vaccine_Name_4           IPV
+CVX_4                    10
+MVX_4                    PMC
+Evaluation_Status_4      Valid
+Series_Type_4            standard
+Forecast_#               5
+Earliest_Date            1995-11-23
+Recommended_Date         1995-11-23
+Past_Due_Date            1995-11-23
+Vaccine_Group            IPOL
+Assessment_Date          2016-04-04
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_added               2016-08-19
+Date_updated             2019-01-15
+Forecast_Test_Type       Recommended based on interval
+Reason_For_Change        Added description and Updated past due date
+Changed_In_Version       4.0
+```
+
+**cicada answers:** status `Not Complete`, forecast #`1`, earliest `1995/11/23`, recommended `1995/11/23`, past due `1995/11/23`.
+
 ### 2016-UC-0133
 
 CDC row, every populated column:
@@ -3689,6 +3780,116 @@ Changed_In_Version       4.5
 ```
 
 **cicada answers:** status `Not Complete`, forecast #`3`, earliest `2022/08/01`, recommended `2022/08/01`, past due `2022/08/01`.
+
+### 2016-UC-0166
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2016-UC-0166
+Test_Case_Name           Patient is a two year old child with sickle cell disease, who has completed the PCV13 vaccine standard series but has not received a dose of the PPSV23 vaccine.
+DOB                      2010-03-21
+Gender                   F
+Observation_Code_1       160
+Observation_Text_1       Anatomical or functional asplenia
+Series_Status            Not Complete
+Date_Administered_1      2010-05-21
+Vaccine_Name_1           PCV13
+CVX_1                    133
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Series_Type_1            standard
+Date_Administered_2      2010-07-21
+Vaccine_Name_2           PCV13
+CVX_2                    133
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Series_Type_2            standard
+Date_Administered_3      2010-09-21
+Vaccine_Name_3           PCV13
+CVX_3                    133
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Series_Type_3            standard
+Date_Administered_4      2012-05-21
+Vaccine_Name_4           PCV13
+CVX_4                    133
+MVX_4                    PFR
+Evaluation_Status_4      Valid
+Series_Type_4            standard
+Forecast_#               5
+Earliest_Date            2012-07-16
+Recommended_Date         2012-07-16
+Administrative_Guidance  When elective splenectomy is being planned, PCV13 and/or PPSV23 vaccination should be completed at least 2 weeks before surgery or initiation of therapy.
+Vaccine_Group            Pneumococcal
+Assessment_Date          2012-05-21
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_added               2016-09-02
+Date_updated             2019-05-08
+Forecast_Test_Type       Recommended based on interval
+Reason_For_Change        Updated age of patient in 4 dose. Added description
+Changed_In_Version       4.0
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2012/07/16`, recommended `2012/07/16`, past due `2012/07/16`.
+
+### 2016-UC-0167
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2016-UC-0167
+Test_Case_Name           Patient is 6 years of age, has sickle cell disease, has completed the PCV13 standard vaccine series, and has received a dose of PPSV23 vaccine.
+DOB                      2010-03-21
+Gender                   F
+Observation_Code_1       160
+Observation_Text_1       Anatomical or functional asplenia
+Series_Status            Not Complete
+Date_Administered_1      2010-05-21
+Vaccine_Name_1           PCV13
+CVX_1                    133
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Series_Type_1            standard
+Date_Administered_2      2010-07-21
+Vaccine_Name_2           PCV13
+CVX_2                    133
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Series_Type_2            standard
+Date_Administered_3      2010-09-21
+Vaccine_Name_3           PCV13
+CVX_3                    133
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Series_Type_3            standard
+Date_Administered_4      2012-05-21
+Vaccine_Name_4           PCV13
+CVX_4                    133
+MVX_4                    PFR
+Evaluation_Status_4      Valid
+Series_Type_4            standard
+Date_Administered_5      2016-05-28
+Vaccine_Name_5           PPSV23
+CVX_5                    33
+MVX_5                    MSD
+Evaluation_Status_5      Valid
+Series_Type_5            Risk
+Forecast_#               6
+Earliest_Date            2021-05-28
+Recommended_Date         2021-05-28
+Administrative_Guidance  When elective splenectomy is being planned, PCV13 and/or PPSV23 vaccination should be completed at least 2 weeks before surgery or initiation of therapy.
+Vaccine_Group            Pneumococcal
+Assessment_Date          2016-05-28
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_added               2016-09-02
+Date_updated             2019-01-17
+Forecast_Test_Type       Recommended based on interval
+Reason_For_Change        Added description
+Changed_In_Version       4.0
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2021/05/28`, recommended `2021/05/28`, past due `2021/05/28`.
 
 ### 2016-UC-0173
 

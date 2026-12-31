@@ -119,13 +119,13 @@ class VaxGroup {
         ///   in the series group.
         /// o There is no default patient series for the series group.
         /// o It is a candidate scorable patient series.
-        final defaultSeries = standardSeries
-            .where(
-              (element) =>
-                  element.series.selectSeries?.defaultSeries == Binary.yes,
-            )
-            .toList();
-        if (defaultSeries.isEmpty) {
+        /// SELECTB-7 defines a default patient series on a *relevant* patient
+        /// series, so a contraindicated default is one ([series], as in
+        /// [getPrioritizedSeries]).
+        final hasDefault = series.any(
+          (element) => element.series.selectSeries?.defaultSeries == Binary.yes,
+        );
+        if (!hasDefault) {
           scorableSeries.addAll(standardSeries);
         }
       }
@@ -191,6 +191,12 @@ class VaxGroup {
           // The rule is read the same way whatever the series' status: a
           // Contraindicated series is not in-process (SELECTB-16), so a
           // contraindicated group that has a default is answered from it.
+          // In a group where only some series are contraindicated, SELECTB-24
+          // keeps the contraindicated ones out of scoring, and the default
+          // still answers when it is one of them: a 65-year-old allergic to
+          // diphtheria toxoid with no pneumococcal dose reads Contraindicated
+          // from "Pneumococcal 50+ 1-dose PCV series" though the 50+ PCV13
+          // and PPSV23 series are not contraindicated.
           // Against this reading: Table 8-1 describes section 8.2 as
           // choosing among scorable patient series. Asked of CDC in
           // CDC-REPORT.md finding 17 (not sent).

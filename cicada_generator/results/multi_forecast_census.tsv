@@ -2227,6 +2227,7 @@
 2016-UC-0028	RSV	standard:Aged Out:RSV 1-dose series	standard:Not Recommended:RSV 75 years+ 1-dose series
 2016-UC-0029	DTaP/Tdap/Td	risk:Not Complete:Pertussis risk 1-dose series	standard:Not Complete:Pertussis standard series+Tetanus standard series+Diphtheria standard series
 2016-UC-0029	Pneumococcal	standard:Aged Out:Pneumococcal 4-dose series	standard:Not Recommended:Pneumococcal 50+ 1-dose PCV series
+2016-UC-0029	RSV	risk:Not Complete:RSV risk pregnant 1-dose series	standard:Aged Out:RSV 1-dose series	standard:Not Recommended:RSV 75 years+ 1-dose series
 2016-UC-0031	Pneumococcal	standard:Aged Out:Pneumococcal 4-dose series	standard:Not Complete:Pneumococcal 50+ 1-dose PCV series
 2016-UC-0031	RSV	standard:Aged Out:RSV 1-dose series	standard:Not Complete:RSV 75 years+ 1-dose series
 2016-UC-0032	MMR	risk:Not Complete:Mumps risk 2-dose series+Measles risk 2-dose series+Rubella risk 2-dose series	standard:Complete:Mumps 2-dose series+Measles 2-dose series+Rubella 2-dose series
@@ -2500,6 +2501,7 @@
 2016-UC-0201	RSV	standard:Aged Out:RSV 1-dose series	standard:Not Recommended:RSV 75 years+ 1-dose series
 2016-UC-0202	DTaP/Tdap/Td	risk:Not Complete:Pertussis risk 1-dose series	standard:Not Complete:Pertussis standard series+Tetanus standard series+Diphtheria standard series
 2016-UC-0202	Pneumococcal	standard:Aged Out:Pneumococcal 4-dose series	standard:Not Recommended:Pneumococcal 50+ 1-dose PCV series
+2016-UC-0202	RSV	risk:Not Complete:RSV risk pregnant 1-dose series	standard:Aged Out:RSV 1-dose series	standard:Not Recommended:RSV 75 years+ 1-dose series
 2016-UC-0203	Pneumococcal	standard:Aged Out:Pneumococcal 4-dose series	standard:Not Recommended:Pneumococcal 50+ 1-dose PCV series
 2016-UC-0203	RSV	standard:Aged Out:RSV 1-dose series	standard:Not Recommended:RSV 75 years+ 1-dose series
 2017-UC-0001	Pneumococcal	standard:Aged Out:Pneumococcal 4-dose series	standard:Not Recommended:Pneumococcal 50+ 1-dose PCV series

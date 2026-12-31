@@ -48,9 +48,16 @@ check_pkg() {
     fi
   done
 
-  errs=$( cd "$dir" && $bin analyze 2>&1 | grep -cE "^ *error •| error - " )
-  printf '    analyze errors: %s\n' "$errs"
-  [ "$errs" -eq 0 ] || fail=1
+  # The analyzer's own verdict, as CI reads it: `flutter analyze` fails on an
+  # info. Until 2026-12-31 only errors were counted here, so a long line passed
+  # here and failed CI on every push of pull request 119.
+  alog=$(mktemp)
+  if ( cd "$dir" && $bin analyze > "$alog" 2>&1 ); then
+    printf '    analyze: clean\n'
+  else
+    printf '    analyze: FAILED\n'; grep -E "error|warning|info" "$alog" | head -n 20; fail=1
+  fi
+  rm -f "$alog"
 
   if [ -d "$dir/test" ]; then
     log=$(mktemp)
@@ -90,5 +97,5 @@ done
 rm -rf "$reports"
 
 printf '\n'
-[ "$fail" -eq 0 ] && echo "all packages analyze clean" || echo "SOME PACKAGE HAS ANALYZER ERRORS"
+[ "$fail" -eq 0 ] && echo "all packages analyze clean" || echo "SOME PACKAGE FAILED ITS CHECK"
 exit $fail

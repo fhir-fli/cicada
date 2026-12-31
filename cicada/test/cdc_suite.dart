@@ -304,6 +304,51 @@ List<String> cdcMismatches({
   return mismatches;
 }
 
+/// Written by tool/write_forecast_sets.dart.
+const forecastSetsPath = 'test/forecast_sets.tsv';
+
+/// Every forecast the engine makes for the vaccine group of each CDC row in
+/// [casesPath], one line each, in the engine's order: case, group, risk or
+/// standard, status, dose number, earliest, recommended, past due and latest
+/// date, and the series behind it.
+Iterable<String> forecastSets(
+  String casesPath,
+  Map<String, List<Map<String, String>>> expectedForecasts,
+  Map<String, String> excelToEngine,
+) sync* {
+  final all = loadCdcTestCases(casesPath);
+  for (var i = 0; i < all.length; i++) {
+    final id = cdcCaseId(all[i], i);
+    final groups = {
+      for (final row in expectedForecasts[id] ?? const <Map<String, String>>[])
+        excelToEngine[row['vaccineGroup']!.trim()] ??
+            row['vaccineGroup']!.trim(),
+    };
+    if (groups.isEmpty) continue;
+    final result = evaluateForForecast(all[i]);
+    for (final group in groups) {
+      final forecasts =
+          result.vaccineGroupForecasts[group] ?? const <VaccineGroupForecast>[];
+      // Ruled rows 2022-UC-0030 and -0031: no Orthopoxvirus series applies.
+      if (forecasts.isEmpty) yield '$id\t$group\tno forecast';
+      for (final f in forecasts) {
+        yield [
+          id,
+          group,
+          if (f.isRiskForecast) 'risk' else 'standard',
+          f.status,
+          f.doseNumber ?? '-',
+          f.earliestDate ?? '-',
+          f.recommendedDate ?? '-',
+          f.pastDueDate ?? '-',
+          f.latestDate ?? '-',
+          f.contributingSeries.map((s) => s.series.seriesName).join(' + '),
+        ].join('\t');
+      }
+    }
+  }
+}
+
 /// One CDSi workbook suite: [caseCount] cases from [casesPath], each compared
 /// against its row in [expectedDoses] and [expectedForecasts], or against
 /// the project's ruling where one exists (see rulings.dart).
@@ -348,6 +393,48 @@ void runCdcSuite({
         reason:
             '${unusable.length} of ${allParameters.length} cases assert '
             'nothing:\n${unusable.take(20).join("\n")}',
+      );
+    });
+
+    // A row passes when one of the patient's forecasts matches it, so a row
+    // alone cannot see an extra forecast, or a wrong one beside the right one
+    // (outside review, 2026-12-31: a false "Complete" forecast added to every
+    // group failed 3 of 1,425 cases). The recorded sets can. They are the
+    // engine's own output, so they catch a change, not an old mistake: read
+    // each changed line against Table 8-14 before recording it.
+    test('each row has exactly the recorded forecasts', () {
+      final ids = {
+        for (var i = 0; i < allParameters.length; i++)
+          cdcCaseId(allParameters[i], i),
+      };
+      final recorded = [
+        for (final line in File(forecastSetsPath).readAsLinesSync())
+          if (ids.contains(line.split('\t').first)) line,
+      ];
+      final now = forecastSets(
+        casesPath,
+        expectedForecasts,
+        excelToEngine,
+      ).toList();
+      final before = recorded.toSet();
+      final after = now.toSet();
+      expect(
+        [
+          for (final l in recorded)
+            if (!after.contains(l)) 'gone: $l',
+          for (final l in now)
+            if (!before.contains(l)) 'new:  $l',
+        ],
+        isEmpty,
+        reason: 'dart run tool/write_forecast_sets.dart records a new set',
+      );
+      expect(now, hasLength(recorded.length));
+      expect(
+        now.map((l) => l.split('\t').first).toSet(),
+        ids
+            .where((id) => (expectedForecasts[id] ?? const []).isNotEmpty)
+            .toSet(),
+        reason: 'a row with a forecast has at least one recorded',
       );
     });
 
