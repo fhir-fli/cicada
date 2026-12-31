@@ -232,12 +232,15 @@ VaxSeries? _riskFallback(VaxSeries pri, VaxGroup? group) {
   return fallback;
 }
 
-/// KNOWN DEVIATION from Table 8-14 (section 8.8): whether the engine keeps
-/// the series group of [pri] from having a best patient series, where the
-/// table's rule 2 would make a risk [pri] best whatever its status. Aged Out
-/// and Not Recommended series are dismissed (with [_riskFallback] none stands
-/// in), and so is a contraindicated series the patient is too young to start
-/// (Table A-1, Minimum Age To Start).
+/// KNOWN DEVIATION from Table 8-14 (section 8.8), rule 3 only: a risk
+/// prioritized series that is Aged Out or Not Recommended (and has no
+/// [_riskFallback]), or a contraindicated one the patient is too young to
+/// start (Table A-1, Minimum Age To Start), does not take the place of a
+/// routine series in an equivalent series group. By the table's letter it
+/// would: a woman over 75 whose record still says pregnant would lose the
+/// RSV 75 years+ series to the RSV risk pregnant series, which is Not
+/// Recommended. The departure only adds a forecast; the risk series is
+/// itself still a best patient series by rule 2. CDC-REPORT.md finding 19.
 bool _setAside(VaxSeries pri, VaxGroup? group) =>
     ((pri.seriesStatus == SeriesStatus.agedOut ||
             pri.seriesStatus == SeriesStatus.notRecommended) &&
@@ -307,26 +310,41 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
       continue;
     }
 
-    // KNOWN DEVIATION (Table 8-14 has no such step; see [_setAside]).
-    // Series that are Aged Out or Not Recommended are not active — they
-    // represent dismissed series (patient outside age range or conditions
-    // not met) and should not propagate to the vaccine group level.
-    // However, when the prioritized series in a risk group is aged out but
-    // other non-aged-out risk series exist in the same group, use one of
-    // those as a fallback (the patient still qualifies for the risk series
-    // but the scoring picked an age-restricted product series).
-    // A contraindicated series never reached the minimum age to start gate
-    // in VaxSeries.forecast (Table A-1, CDC-REPORT.md finding 15), so it is
+    // KNOWN DEVIATION (Table 8-14 has no such step): a contraindicated
+    // series never reached the minimum age to start gate in
+    // VaxSeries.forecast (Table A-1, CDC-REPORT.md finding 15), so it is
     // asked here: a series the patient cannot start does not speak for them.
     if (pri.seriesStatus == SeriesStatus.contraindicated &&
         pri.beforeMinimumAgeToStart) {
       continue;
     }
-    if (pri.seriesStatus == SeriesStatus.agedOut ||
-        pri.seriesStatus == SeriesStatus.notRecommended) {
+    // A series that is Aged Out or Not Recommended is judged by the table
+    // like any other. Quoted verbatim, read 2026-12-30 in CDC's supporting
+    // data 4.66-508, "Vaccine Recommendation Category Determination.docx":
+    // its section "Patient Not Recommended Further Vaccination" lists Aged
+    // Out, Complete, Contraindicated, Immune and Not Recommended as "Patient
+    // Series Statuses for the Best Patient Series", and its section "No
+    // Rows Determined" says the best patient series include "the routine
+    // age-based adult series for a pediatric patient". Until 2026-12-30
+    // every such series was dropped here (a step from 2026-02-09 that is in
+    // no specification), so an adult's valid childhood dose was reported
+    // only from the adult series, as too young.
+    //
+    // KNOWN DEVIATION, the one left: when a risk group's prioritized series
+    // is Aged Out or Not Recommended and another risk series of the group
+    // is Not Complete, that one stands in ([_riskFallback]). CDC's rows
+    // 2016-UC-0128 and 2016-UC-0129 (asplenia at 60, Meningococcal) expect
+    // the priority B risk 1-dose series where section 8.1 keeps only the
+    // priority A infant series; why is not yet established (the infant
+    // series' own status for an adult is suspect), so the stand-in stays.
+    if ((pri.seriesStatus == SeriesStatus.agedOut ||
+            pri.seriesStatus == SeriesStatus.notRecommended) &&
+        pri.series.seriesType == SeriesType.risk) {
       final fallback = _riskFallback(pri, antigen.groups[groupKey]);
-      if (fallback != null) bestSeries.add(fallback);
-      continue;
+      if (fallback != null) {
+        bestSeries.add(fallback);
+        continue;
+      }
     }
 
     // Rule 2: Is the series type 'Risk'?
@@ -340,14 +358,8 @@ List<VaxSeries> _determineBestPatientSeries(VaxAntigen antigen) {
     var riskInEquivalent = false;
     for (final eqKey in equivalentGroupKeys) {
       final eqPri = prioritizedByGroup[eqKey];
-      // KNOWN DEVIATION, the other half of the one above: a risk series
-      // this function has itself set aside (Aged Out or Not Recommended
-      // with no other risk series to stand for the group, or one the
-      // patient is too young to start) does not take a routine series'
-      // place. By the table's letter it would, and the patient would be
-      // told "Not Recommended" for a routine dose that is due: a woman
-      // over 75 whose record still says pregnant lost "RSV 75 years+
-      // 1-dose series" to "RSV risk pregnant 1-dose series".
+      // KNOWN DEVIATION ([_setAside]): a dismissed risk series does not
+      // take a routine series' place.
       if (eqPri != null &&
           eqPri.series.seriesType == SeriesType.risk &&
           !_setAside(eqPri, antigen.groups[eqKey])) {
@@ -609,16 +621,22 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
         continue;
       }
 
-      // CDSi Chapter 9 intro: "For antigens which contain non-equivalent
-      // series groups (e.g., multiple best patient series), it is important
-      // to only blend best patient series of the same series type (e.g.,
-      // risk with risk and standard with standard). Patients in this
-      // situation may end up with more than 1 vaccine group forecast."
+      // One vaccine group forecast for each best patient series.
+      // DEFFORECAST-012: "A vaccine group forecast must be made for exactly
+      // one series group." DEFFORECAST-016: "A vaccine group forecast made
+      // for a single antigen vaccine group must contain exactly one patient
+      // series forecast." DEFFORECAST-017: "A series group may contain only
+      // one best patient series." SINGLEANTVG-1 gives the forecast that
+      // series' status. So a patient with several best series (Chapter 9
+      // intro: "may end up with more than 1 vaccine group forecast") has one
+      // forecast for each, and the engine does not choose between them.
       //
-      // So partition the best patient series by series type and emit one
-      // vaccine group forecast per partition. The engine does not choose
-      // between them — the spec says the patient has both, and FORECASTVG-1
-      // scopes a forecast to a series group, not to a vaccine group.
+      // Until 2026-12-30 best series of one series type were blended into
+      // one forecast by Table 9-4, which is the multiple antigen table: an
+      // infant's routine pneumococcal dose would read Not Recommended from
+      // the 50+ series, so Aged Out and Not Recommended series were dropped
+      // before Table 8-14 to avoid it. The Chapter 9 intro's "blend" against
+      // DEFFORECAST-016 is asked of CDC (CDC-REPORT.md finding 19).
       final riskBest = bestList
           .where((s) => s.series.seriesType == SeriesType.risk)
           .toList();
@@ -649,24 +667,12 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
         riskUnionDoseNum = uniqueValidDoseIds.length + 1;
       }
 
-      final partitions = <List<VaxSeries>>[];
-      if (riskBest.isNotEmpty) partitions.add(riskBest);
-      if (standardBest.isNotEmpty) {
-        // Exclude aged-out series from the standard forecast unless every
-        // standard series is aged out.
-        final nonAgedOut = standardBest
-            .where((s) => s.seriesStatus != SeriesStatus.agedOut)
-            .toList();
-        partitions.add(nonAgedOut.isNotEmpty ? nonAgedOut : standardBest);
-      }
-
-      for (final part in partitions) {
-        final partIsRisk = part.first.series.seriesType == SeriesType.risk;
+      for (final best in [...riskBest, ...standardBest]) {
+        final partIsRisk = best.series.seriesType == SeriesType.risk;
         final partDoseNum = partIsRisk ? riskUnionDoseNum : null;
 
-        if (part.length == 1) {
-          // SINGLEANTVG-1: single best → use its status and dates directly.
-          final best = part.first;
+        {
+          // SINGLEANTVG-1: the forecast has its one series' status and dates.
           final vaxInfo = _extractForecastVaccineInfo(best);
           final detail = _forecastDetail(<VaxSeries>[best]);
           (result[groupName] ??= <VaccineGroupForecast>[]).add(
@@ -694,94 +700,6 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
               administrativeGuidance: detail.guidance,
               contraindicatedCvxCodes: detail.contraCvx,
               contributingSeries: <VaxSeries>[best],
-            ),
-          );
-        } else {
-          // Several best series of the SAME type from non-equivalent series
-          // groups. Aggregate status per Table 9-4, dates per SINGLEANTVG-2.
-          final statuses = part.map((s) => s.seriesStatus).toList();
-          final status = _aggregateStatus(statuses);
-
-          VaxDate? earliest;
-          VaxDate? recommended;
-          VaxDate? pastDue;
-          VaxDate? latest;
-          for (final s in part) {
-            if (s.candidateEarliestDate != null &&
-                (earliest == null || s.candidateEarliestDate! < earliest)) {
-              earliest = s.candidateEarliestDate;
-            }
-            if (s.adjustedRecommendedDate != null &&
-                (recommended == null ||
-                    s.adjustedRecommendedDate! < recommended)) {
-              recommended = s.adjustedRecommendedDate;
-            }
-            if (s.adjustedPastDueDate != null &&
-                (pastDue == null || s.adjustedPastDueDate! < pastDue)) {
-              pastDue = s.adjustedPastDueDate;
-            }
-            if (s.latestDate != null &&
-                (latest == null || s.latestDate! < latest)) {
-              latest = s.latestDate;
-            }
-          }
-
-          final partSeriesNames = <String>{};
-          final partSeriesGroupNames = <String>{};
-          for (final s in part) {
-            final n = s.series.seriesName;
-            if (n != null) partSeriesNames.add(n);
-            final g = s.series.selectSeries?.seriesGroupName;
-            if (g != null) partSeriesGroupNames.add(g);
-          }
-
-          // Table 9-4 and SINGLEANTVG-2 take the status and dates from the
-          // series that still need a dose, so the dose number, the vaccine
-          // and the reason are read from those first. Until 2026-12-30 they
-          // came from the first series listed: an adult with a complete
-          // childhood pneumococcal series and the 50+ dose due read "Not
-          // Complete, overdue" with the reason "Patient series is complete"
-          // and no dose number.
-          final needing = part
-              .where((s) => s.shouldRecieveAnotherDose)
-              .toList();
-          final vaxInfo = _extractForecastVaccineInfo(
-            needing.isEmpty ? part.first : needing.first,
-          );
-          final detail = _forecastDetail(part);
-          // A series that needs a dose may carry no reason; a finished
-          // series' reason must not stand in for it.
-          final blendedReason = needing.isEmpty
-              ? detail.reason
-              : _forecastDetail(needing).reason;
-          (result[groupName] ??= <VaccineGroupForecast>[]).add(
-            VaccineGroupForecast(
-              vaccineGroupName: groupName,
-              status: status,
-              earliestDate: earliest,
-              recommendedDate: recommended,
-              pastDueDate: pastDue,
-              latestDate: latest,
-              antigenNames: [antigen.targetDisease],
-              forecastCvxCodes: vaxInfo.cvx,
-              forecastVaccineDescriptions: vaxInfo.desc,
-              doseNumber: partDoseNum ?? vaxInfo.doseNum,
-              isRiskForecast: partIsRisk,
-              antigensNeedingDose: part.any((s) => s.shouldRecieveAnotherDose)
-                  ? <String>[antigen.targetDisease]
-                  : const <String>[],
-              // `series` is 0..1, so name it only when these agree on one.
-              seriesName: partSeriesNames.length == 1
-                  ? partSeriesNames.first
-                  : null,
-              seriesGroupName: partSeriesGroupNames.length == 1
-                  ? partSeriesGroupNames.first
-                  : null,
-              supportingReferences: _supportingReferences(patient, part),
-              forecastReason: blendedReason,
-              administrativeGuidance: detail.guidance,
-              contraindicatedCvxCodes: detail.contraCvx,
-              contributingSeries: part,
             ),
           );
         }

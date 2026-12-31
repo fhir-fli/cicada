@@ -1,9 +1,9 @@
 To: IISinfo@cdc.gov
-Subject: CDSi 4.66 supporting data: nine more problems (Tdap in pregnancy, yellow fever CVX, influenza and COVID-19 allergy observations, minimum age to start, transplant with no date, contraindicated series selection, series types in four test cases)
+Subject: CDSi 4.66 supporting data: ten more problems (Tdap in pregnancy, yellow fever CVX, influenza and COVID-19 allergy observations, minimum age to start, transplant with no date, contraindicated series selection, series types in three test cases, one forecast for each best patient series)
 
 Good day,
 
-Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found nine more.
+Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found ten more.
 
 Finding 10: Tdap in pregnancy falls past due a week before ACIP's window closes.
 
@@ -63,17 +63,23 @@ SELECTB-24 keeps a contraindicated series a candidate when every series of its g
 
 A related question on Table 8-3. In its fifth rule (more than one scorable series, one default, none complete, none in-process) must the default patient series be a scorable patient series? The table counts default series "in the series group" and SELECTB-7 defines one on a relevant patient series, so I read it as any relevant default. That decides which series answers for a patient whose started series are all Aged Out: a patient whose only valid polio dose was fractional IPV, seen at 19, is answered from "Polio 4-dose series", which reads the dose not valid, where "Polio fIPV series" reads it valid. Against that reading, Table 8-1 describes section 8.2 as choosing among scorable patient series, and the glossary defines a prioritized patient series as "a scorable patient series within a series group". No test case separates the two readings.
 
-Finding 18: four test cases name a series type for a dose that Table 8-14 does not select.
+Finding 18: three test cases name a series type for a dose that Table 8-14 does not select.
 
-2016-UC-0077 and 2016-UC-0084 (HPV, observation 169): Series_Type_1 says standard (Series_Type_2 of 2016-UC-0084 says risk); the risk 2-dose series is indicated and every standard HPV series names group 2 as equivalent, so rule 3 of Table 8-14 drops the standard series. 2023-UC-0049 (RSV, observation 200): Series_Type says risk; the standard 1-dose series is Complete and is best by rule 1. In all three the status and the forecast agree with the row. 2016-UC-0133 (Polio, observation 054): all five doses are expected Valid as standard, but the standard 4-dose series, the best standard series, evaluates dose 5 Extraneous; the risk adult series and the standard adult catch-up series (not complete, not selected) evaluate it Valid, and no one series gives five valid doses. Should Series_Type_5 be risk?
+2016-UC-0077 and 2016-UC-0084 (HPV, observation 169): Series_Type_1 says standard (Series_Type_2 of 2016-UC-0084 says risk); the risk 2-dose series is indicated and every standard HPV series names group 2 as equivalent, so rule 3 of Table 8-14 drops the standard series. In both the status and the forecast agree with the row. 2016-UC-0133 (Polio, observation 054): all five doses are expected Valid as standard, but the standard 4-dose series, the best standard series, evaluates dose 5 Extraneous; the risk adult series and the standard adult catch-up series (not complete, not selected) evaluate it Valid, and no one series gives five valid doses. Should Series_Type_5 be risk?
 
 A related request: the specification never says how to read the Equivalent Series Groups value. The glossary, the workbook column heading and the change history show it names the equivalent group, one way, per series. One sentence in section 8.8 would settle it.
+
+Finding 19: the Chapter 9 introduction says to blend best patient series of the same series type, and the domain rules give each its own forecast.
+
+Every child has two best standard pneumococcal series under Table 8-14: the childhood 4-dose series and the 50+ 1-dose PCV series (groups 1 and 3 are not equivalent), as your "Vaccine Recommendation Category Determination" document says. DEFFORECAST-012 and DEFFORECAST-016 give a single-antigen vaccine group forecast exactly one series group and exactly one patient series forecast, and SINGLEANTVG-1 gives it that series' status; SINGLEANTVG-2 and the Chapter 9 introduction speak of several. Section 9.2 has no status rule for a blend, and blending by Table 9-4 makes an infant's pneumococcal forecast Not Recommended where the healthy test cases expect Not Complete. One vaccine group forecast for each best patient series agrees with the test cases. Is that the intent?
+
+With it, a question on Table 8-14 rule 3: a risk prioritized series that is itself Not Recommended or Aged Out still removes the standard series of an equivalent group. A woman over 75 whose record carries an undated pregnancy reads Not Recommended for RSV, because "RSV risk pregnant 1-dose series" displaces "RSV 75 years+ 1-dose series". Should rule 3 ask for a risk series that is Not Complete or Complete?
 
 One more test case belongs with finding 5 of my first email: 2016-UC-0165 (pneumococcal, the same interval question as 2016-UC-0173 and 2016-UC-0178).
 
 One test case has a name and dates that describe different patients: 2016-UC-0060 (Hib) is named "36 months of age ... asplenia" but is dated as a 2.5-month-old with observation 004, sent with no observation date. It expects an earliest date of dose 2 plus 8 weeks, which no Hib series gives that child; the transplant series and the routine 4-dose series both give dose 2 plus 4 weeks as the earliest date.
 
-The full report, now with these as findings 10 to 18, is public:
+The full report, now with these as findings 10 to 19, is public:
 https://github.com/fhir-fli/cicada/blob/main/CDC-REPORT.md
 
 Thank you,

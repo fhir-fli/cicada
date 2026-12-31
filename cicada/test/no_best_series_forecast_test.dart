@@ -92,9 +92,11 @@ void main() {
     // 1-dose series" is relevant, and Not Recommended. The patient is now
     // over 75 and "RSV 75 years+ 1-dose series", which names the pregnant
     // series' group as equivalent, is Not Complete. Table 8-14 rule 3 read
-    // by its letter drops the routine series for the risk one; the engine
-    // does not report a Not Recommended series as best, so the forecast
-    // read Not Recommended (cicada_generator/results/dismissed_risk_census.tsv).
+    // by its letter drops the routine series for the risk one and the
+    // patient would read only Not Recommended
+    // (cicada_generator/results/dismissed_risk_census.tsv). The engine's one
+    // departure from the table keeps the routine series; the pregnant
+    // series is still a best patient series (rule 2) with its own forecast.
     final json = jsonDecode(
       jsonEncode(_case('2016-UC-0029').toJson()),
     ) as Map<String, dynamic>;
@@ -110,13 +112,15 @@ void main() {
     }
     expect(moved, 1);
     final result = evaluateForForecast(Parameters.fromJson(json));
-    final forecasts = result.vaccineGroupForecasts['RSV'];
-    expect(forecasts, hasLength(1));
-    expect(forecasts!.single.status, SeriesStatus.notComplete);
+    final forecasts = {
+      for (final f in result.vaccineGroupForecasts['RSV']!)
+        f.contributingSeries.single.series.seriesName: f.status,
+    };
     expect(
-      forecasts.single.contributingSeries.single.series.seriesName,
-      'RSV 75 years+ 1-dose series',
+      forecasts['RSV risk pregnant 1-dose series'],
+      SeriesStatus.notRecommended,
     );
+    expect(forecasts['RSV 75 years+ 1-dose series'], SeriesStatus.notComplete);
   });
 
   test('a child who started a series and aged out of it is told so, and '
@@ -143,37 +147,86 @@ void main() {
     );
   });
 
-  test('a forecast blended from a complete series and one that needs a dose '
-      'describes the dose that is needed', () {
+  test('each best patient series has its own forecast: a finished childhood '
+      'series and the adult dose that is due', () {
     // CDC healthy case 2013-0594 (born 2010-03-04, three infant PCV doses)
-    // assessed at 51. "Pneumococcal 4-dose series" and "Pneumococcal 50+
-    // 1-dose PCV series" are both best standard series (their series groups
-    // are not equivalent), and Table 9-4 makes the forecast Not Complete
-    // from the second. The reason and dose number had come from the first:
-    // "Patient series is complete", and no dose number.
+    // assessed at 51. "Pneumococcal 4-dose series" (Complete) and
+    // "Pneumococcal 50+ 1-dose PCV series" (Not Complete) are both best
+    // patient series; their series groups are not equivalent. DEFFORECAST-012
+    // and -016 give each its own vaccine group forecast. They had been
+    // blended into one, which read Not Complete with the reason "Patient
+    // series is complete" and no dose number.
     final result = evaluateForForecast(_assessedOn('2013-0594', '2061-03-05'));
-    final forecast = result.vaccineGroupForecasts['Pneumococcal']!.single;
-    expect(forecast.contributingSeries, hasLength(2));
-    expect(forecast.status, SeriesStatus.notComplete);
-    expect(forecast.earliestDate, isNotNull);
-    expect(
-      forecast.forecastReason,
-      isNot(ForecastReason.patientSeriesIsComplete),
-    );
-    expect(forecast.doseNumber, isNotNull);
+    final forecasts = {
+      for (final f in result.vaccineGroupForecasts['Pneumococcal']!)
+        f.contributingSeries.single.series.seriesName: f,
+    };
+    expect(forecasts.keys, {
+      'Pneumococcal 4-dose series',
+      'Pneumococcal 50+ 1-dose PCV series',
+    });
+    final child = forecasts['Pneumococcal 4-dose series']!;
+    expect(child.status, SeriesStatus.complete);
+    expect(child.forecastReason, ForecastReason.patientSeriesIsComplete);
+    expect(child.earliestDate, isNull);
+    final adult = forecasts['Pneumococcal 50+ 1-dose PCV series']!;
+    expect(adult.status, SeriesStatus.notComplete);
+    expect(adult.doseNumber, 1);
+    expect(adult.earliestDate, isNotNull);
+    expect(adult.forecastReason, isNull);
   });
 
-  test('an aged-out child is not judged by a series they are too young to '
-      'start', () {
-    // CDC case 2023-UC-0050: a 19-month-old given nirsevimab. No RSV series
-    // is best; "RSV 75 years+ 1-dose series" has a minimum age to start of
-    // 75 years and must not speak for the child.
+  test("an adult's valid childhood dose keeps its evaluation", () {
+    // CDC healthy case 2013-0579 (born 2026-08-05, two infant PCV doses)
+    // assessed at 51. The childhood series is Aged Out and is still a best
+    // patient series (Table 8-14 rule 3), so dose 1 is reported valid from
+    // it; the 50+ series reads both doses too young (section 4.4: "a status
+    // ... per dose per relevant patient series"). Until 2026-12-30 an Aged
+    // Out series was dropped before the table and only "too young" went out.
+    final result = evaluateForForecast(_assessedOn('2013-0579', '2077-09-01'));
+    final rows = {
+      for (final e in _evaluations(buildImmdsResponse(result)))
+        if (e.series!.valueString!.startsWith('Pneumococcal'))
+          [
+            e.immunizationEvent.reference!.valueString!.split('_').last,
+            e.series!.valueString,
+            e.doseStatus.coding!.first.code!.valueString,
+          ].join(' '),
+    };
+    expect(rows, {
+      'dose1 Pneumococcal 4-dose series valid',
+      'dose2 Pneumococcal 4-dose series notvalid',
+      'dose1 Pneumococcal 50+ 1-dose PCV series notvalid',
+      'dose2 Pneumococcal 50+ 1-dose PCV series notvalid',
+    });
+    final statuses = {
+      for (final f in result.vaccineGroupForecasts['Pneumococcal']!)
+        f.contributingSeries.single.series.seriesName: f.status,
+    };
+    expect(statuses, {
+      'Pneumococcal 4-dose series': SeriesStatus.agedOut,
+      'Pneumococcal 50+ 1-dose PCV series': SeriesStatus.notComplete,
+    });
+  });
+
+  test('every best patient series reports, an adult series for a toddler '
+      'included', () {
+    // CDC case 2023-UC-0050: a 19-month-old given nirsevimab. All three RSV
+    // series groups have a best patient series (the two routine ones do not
+    // lose their place to an Aged Out risk series, the engine's one
+    // departure from Table 8-14). CDC's "Vaccine Recommendation Category
+    // Determination" (supporting data 4.66, read 2026-12-30) says the best
+    // patient series include the adult series for a child and leaves
+    // showing it to the implementer.
     final result = evaluateForForecast(_case('2023-UC-0050'));
-    expect(result.bestPatientSeries['RSV'], isEmpty);
     final names = {
       for (final e in _evaluations(buildImmdsResponse(result)))
         e.series!.valueString!,
     };
-    expect(names, {'RSV 1-dose series', 'RSV risk under 20 months series'});
+    expect(names, {
+      'RSV 1-dose series',
+      'RSV risk under 20 months series',
+      'RSV 75 years+ 1-dose series',
+    });
   });
 }

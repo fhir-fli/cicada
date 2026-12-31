@@ -14,9 +14,11 @@
 // OpenEvidence archive, by section), CDC-REPORT.md (the findings sent to
 // CDC, by number) and CDSI-DISPUTED-CASES.md (the rows themselves). The
 // mismatch lines were taken from the suite run of 2026-09-23 (1,379 passed,
-// these 26), not typed. Four were added on 2026-12-30, when the suite began
-// comparing the evaluations the engine reports (30 in all; lines from that
-// day's run).
+// these 26), not typed. Three were added on 2026-12-30, when the suite began
+// comparing the evaluations the engine reports (29 in all; lines from that
+// day's run). A fourth, 2023-UC-0049, was added and deleted the same day:
+// CDC's row was right (the Aged Out risk series is a best patient series by
+// Table 8-14 rule 2 and carries the dose as Valid).
 
 /// One ruled case: where the ruling is written, and the exact lines the
 /// suite must produce for it.
@@ -304,7 +306,6 @@ const rulings = <String, Ruling>{
         'named only by the 50–74 years series)',
     mismatches: [
       '[RSV] status: expected=not complete actual=aged out',
-      '[RSV] doseNum: expected=1 actual=',
       '[RSV] earliest: expected=2023/10/01 actual=',
       '[RSV] recommended: expected=2023/10/01 actual=',
     ],
@@ -316,8 +317,7 @@ const rulings = <String, Ruling>{
         'before the season opens',
     mismatches: [
       '[RSV] status: expected=not complete actual=aged out',
-      '[RSV] doseNum: expected=1 actual=',
-      '[RSV] earliest: expected=2023/11/03 actual=',
+      '[RSV] earliest: expected=2023/11/03 actual=2026/10/01',
       '[RSV] recommended: expected=2023/11/03 actual=',
     ],
   ),
@@ -328,8 +328,7 @@ const rulings = <String, Ruling>{
         'before the season opens',
     mismatches: [
       '[RSV] status: expected=not complete actual=aged out',
-      '[RSV] doseNum: expected=2 actual=',
-      '[RSV] earliest: expected=2023/12/12 actual=',
+      '[RSV] earliest: expected=2023/12/12 actual=2026/10/01',
       '[RSV] recommended: expected=2023/12/12 actual=',
     ],
   ),
@@ -341,26 +340,15 @@ const rulings = <String, Ruling>{
         'through 2023-11-14) has no day in that season, so the series is '
         'not recommended, "window closed" (OpenEvidence 2026-12-24, '
         'oe_answers/engine-pregnancy-dating-recall-2026-12-24.md 1b and '
-        '"RSV also needs its seasonal limit"), and the group aggregates to '
-        'aged out with no dates; before, it forecast a dose on 2026-09-01, '
-        'three years after the pregnancy',
+        '"RSV also needs its seasonal limit"). The row is compared with the '
+        "pregnant series' own forecast (one forecast for each best patient "
+        'series since 2026-12-30), which still carries the 2026-09-01 season '
+        'dates beside its Not Recommended status',
     mismatches: [
-      '[RSV] status: expected=not complete actual=aged out',
-      '[RSV] doseNum: expected=1 actual=',
-      '[RSV] earliest: expected=2023/10/11 actual=',
-      '[RSV] recommended: expected=2023/10/11 actual=',
-      '[RSV] pastDue: expected=2023/11/14 actual=',
-    ],
-  ),
-  '2023-UC-0049': Ruling(
-    citation:
-        'CDSI-DISPUTED-CASES.md 2023-UC-0049; CDC-REPORT.md §18 (2026-12-30, '
-        "written for CDC, not yet sent): the row's Series_Type is risk; "
-        '"RSV 1-dose series" (standard) is Complete with the dose and is the '
-        'best patient series by Table 8-14 rule 1. Status (Valid) and '
-        'forecast agree with the row',
-    mismatches: [
-      'dose 2023-UC-0049_dose1: not found in any evaluated series (expected Valid, seriesType=risk)',
+      '[RSV] status: expected=not complete actual=not recommended',
+      '[RSV] earliest: expected=2023/10/11 actual=2026/09/01',
+      '[RSV] recommended: expected=2023/10/11 actual=2026/09/01',
+      '[RSV] pastDue: expected=2023/11/14 actual=2026/09/01',
     ],
   ),
   '2025-UC-0010': Ruling(

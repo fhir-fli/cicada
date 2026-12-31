@@ -15,11 +15,11 @@ list, each a [TO DO] until done:
   Discussion places the work at ELICIT's step 4.
 - [TO DO: AI-use statement: each ruling checked by the author against the primary ACIP
   source, with the date of the recommendations used.]
-- [TO DO: expect 3,000-3,500 words; the full mapping and all 30 rulings as supplementary
+- [TO DO: expect 3,000-3,500 words; the full mapping and all 29 rulings as supplementary
   data; the nine CDC problems as a table reviewers can check row by row, with CDC's
   response to each.]
 - [TO DO: a second clinician independently reviews a random sample of the code mappings
-  and all 30 rulings, with agreement reported. Needs a person Grey names.]
+  and all 29 rulings, with agreement reported. Needs a person Grey names.]
 
 ---
 
@@ -44,7 +44,7 @@ specification rule it implements, checked automatically on every change. We
 ran CDC's healthy childhood and adult test cases (version 4.47, 1,088 cases)
 and underlying-conditions test cases (version 4.6, 337 cases). Each
 disagreement was written up with CDC's row and the engine's answer; 21 of the
-30 were put to an evidence review against current ACIP recommendations. To
+29 were put to an evidence review against current ACIP recommendations. To
 read real charts, we mapped SNOMED CT and ICD-10-CM codes to CDSi's patient
 conditions. Every SNOMED CT pair and 19,154 of the 25,185 ICD-10-CM pairs
 had the evidence review; the other 6,031 ICD-10-CM pairs, codes that only share
@@ -52,10 +52,10 @@ a three-character category with an accepted code and plainly do not name the
 condition, were turned down by one reviewer.
 
 **Results.** The engine agreed with CDC on 1,087 of 1,088 healthy cases and
-308 of 337 condition cases. Four of the 30 disagreements, and two errors in
+309 of 337 condition cases. Three of the 29 disagreements, and three errors in
 the engine itself, were found only when the test began to read the dose
 evaluations the engine reports instead of its working state. The engine was built against these cases, so
-the figures show conformance, not independent validation. In 22 of the 30 disagreements the CDC case does
+the figures show conformance, not independent validation. In 22 of the 29 disagreements the CDC case does
 not fit current guidance, CDC's own data or CDSi's own rules (8 expect a
 schedule ACIP and the data no longer have, 7 a value the data or rules do not
 give, 4 an RSV season the data no longer carries, 2 test an observation CDC
@@ -223,8 +223,8 @@ receive that step's answer, and chose a series for itself; the chart page and
 the app copied it. No test read the reply's evaluations, and neither FITS nor
 AIRA's connector compares evaluations with CDC's.
 
-Making the test read the reported evaluations exposed two errors in the
-engine and four more disagreements. First, the engine had read CDSi's
+Making the test read the reported evaluations exposed three errors in the
+engine and three more disagreements. First, the engine had read CDSi's
 Equivalent Series Groups value as a label, two series groups being equivalent
 when their series carried the same value. CDC's glossary ("a series group
 which provides protection equivalent to an antigen series"), the workbook
@@ -236,7 +236,8 @@ answer. Under the label reading no standard and risk series group was
 equivalent in any of the 11 antigens that carry the field (15 of 17 group
 pairs read the other way), so rule 3 of Table 8-14 never dropped a standard
 series for a risk one, and 202 of the 337 condition cases held two forecasts
-for one vaccine group. Corrected, 91 do: 237 standard forecasts went. In none
+for one vaccine group. Corrected (measured before the third correction
+below), 91 did: 237 standard forecasts went. In none
 was the standard dose due at the assessment date while the remaining risk
 dose was not; in 25 the standard dates were earlier than the risk forecast's
 (23 already past at assessment, 2 in the future: 2018-UC-0002 meningococcal
@@ -247,21 +248,47 @@ comparison with CDC changed
 Second, a dose that failed the age or interval check left evaluation before
 the vaccine conflict step, against the specification's process model (Figure
 6-1), so its live virus conflict was never recorded; one healthy case had
-passed on another antigen's reason. With both corrected, the reported status
-differs from CDC's for 18 of the 2,969 doses, in 14 cases, each a recorded
-disagreement. In 10 the status is CDC's and only the series type is not the
-one CDC's row names; in 1 (2016-UC-0133) the adult risk series reports CDC's
-status and the standard series another; in 4 the status differs (2016-UC-0060,
-two doses, by the undated-transplant ruling; 2016-UC-0153 and 2020-UC-0003,
-one each); and 3 are the orthopoxvirus doses of 2022-UC-0030 and -0031, which
-no series evaluates since CDC removed the observation. The
+passed on another antigen's reason. Third, the engine dropped every series
+that was Aged Out or Not Recommended before applying Table 8-14, and blended
+the remaining best series of one series type into a single forecast using
+the status table for multiple-antigen vaccine groups (Table 9-4). Neither
+step is in the specification. Table 8-14 has no exception for those
+statuses, and CDC's supporting data says that the best patient series include
+"the routine age-based adult series for a pediatric patient" and lists Aged
+Out and Not Recommended among the statuses of a best patient series [src:
+"Vaccine Recommendation Category Determination.docx", supporting data
+4.66-508, read 2026-12-30]. The specification's domain rules give a
+single-antigen vaccine group forecast exactly one series group and one
+patient series forecast (DEFFORECAST-012, DEFFORECAST-016), while its Chapter
+9 introduction speaks of blending; blending by Table 9-4 turned an infant's
+pneumococcal forecast Not Recommended, which the dropped step had hidden. The
+cost was in the evaluations: an adult's valid childhood pneumococcal dose was
+reported only from the adult series, as too young. The engine now gives each
+best patient series its own forecast and reports each dose under each of
+them, so every one of the 1,088 healthy cases and 324 of the 337 condition
+cases has a vaccine group with more than one forecast, and for 166 doses in
+82 healthy cases CDC's status is reported from one best series and another
+status from a second. One departure from Table 8-14 remains and is stated:
+a risk series that is itself Not Recommended or Aged Out does not remove the
+routine series of an equivalent group. With all three corrected, no reported
+series of the row's series type carries CDC's status for 17 of the 2,969
+doses, in 13 cases, each a recorded disagreement. In 9 the status is CDC's
+and only the series type is not the one CDC's row names; in 1 (2016-UC-0133)
+the adult risk series reports CDC's status and the standard series another;
+in 4 the status differs (2016-UC-0060, two doses, by the undated-transplant
+ruling; 2016-UC-0153 and 2020-UC-0003, one each); and 3 are the
+orthopoxvirus doses of 2022-UC-0030 and -0031, which no series evaluates
+since CDC removed the observation. A dose passes when one reported series of
+the row's series type carries CDC's status, and a forecast row when one of
+the vaccine group's forecasts matches it in every field compared. The
 harness also counts a dose whose own status and reasons contradict each
 other as a disagreement. For each expected forecast: series status,
 dose number (unless blank or "-"), and the earliest, recommended and past-due
 dates where the row gives them, to the day. The latest date is not compared.
-CDC's row states a forecast for one vaccine group; where the engine gives a
-group a standard and a risk forecast, the test harness, not the engine, picks
-the one to compare. The engine was built and corrected against these same
+CDC's row states one forecast for a vaccine group; where the engine gives a
+group several, the row is met when one of them matches it, and when none does
+the test harness, not the engine, picks the one whose differences are
+reported. The engine was built and corrected against these same
 cases, so agreement is conformance to CDC's expected answers, not an
 independent validation. [src: cicada/test/cdc_suite.dart `cdcMismatches`;
 cicada/test/cdc_row_collapse.dart; antigen counts from
@@ -269,7 +296,9 @@ cicada/lib/generated_files/test_doses.dart and test_condition_doses.dart,
 2026-12-30; cicada/tool/dose_match_census.dart, output in
 cicada_generator/results/dose_match_census.txt and .tsv, 2026-12-30 (its
 "reported" rows are the old pick, its "now-reported" and "now-differs" rows
-the new: 2,457 healthy all; condition 494 all, 17 absent, 1 none); with
+the new: healthy 2,291 all, 166 some; condition 495 all, 16 absent, 1 none);
+cicada/tool/multi_forecast_census.dart, output in
+cicada_generator/results/multi_forecast_census.tsv, 2026-12-30; with
 inside and outside the group swapped as a control the tool reports 97 doses
 passing outside only or split; four of the 217 were confirmed
 in the old reply itself (2022-0003, 2016-UC-0042, 2016-UC-0063, 2016-UC-0108);
@@ -281,7 +310,7 @@ and multi_forecast_census.dart, 2026-12-30; CDC-REPORT.md findings 17 and 18]
 **Disagreements.** Each disagreeing case was printed with every populated
 column of CDC's row and the engine's answer [src: CDSI-DISPUTED-CASES.md] and
 put to an evidence review (OpenEvidence) against current ACIP
-recommendations. 20 of the 30 rulings cite that review (2016-UC-0060 for
+recommendations. 20 of the 29 rulings cite that review (2016-UC-0060 for
 its undated transplant only; reading its name against its dates is our own
 classification), four RSV cases (2023-UC-0047, -0048, -0050,
 -0051) on the season mismatch in CDC-REPORT.md finding 5, and two
@@ -291,7 +320,7 @@ ruled against the engine, the engine was changed, except in two cases:
 2016-UC-0153, where the engine stays with the CDSi specification, and
 2016-UC-0198, where the change had no specification rule and was removed. In
 every case the test suite asserts the ruled answer. [src:
-CDSI-OE-ADJUDICATED.md §§6, 11; test/rulings.dart, 30 cases] [TO DO:
+CDSI-OE-ADJUDICATED.md §§6, 11; test/rulings.dart, 29 cases] [TO DO:
 name the review tool's limits and say who checked the rulings.]
 
 **Reading charts.** CDSi describes patient conditions (for example
@@ -414,12 +443,12 @@ VaccineForecastConnector commit ff8008ba]
 | Suite | Cases | Agree | Disagree |
 | --- | --- | --- | --- |
 | Healthy childhood and adult (v4.47) | 1,088 | 1,087 | 1 |
-| Underlying conditions (v4.6) | 337 | 308 | 29 |
+| Underlying conditions (v4.6) | 337 | 309 | 28 |
 
-Four of the 29 were found on 2026-12-30 and are not in the table below or in
-any count of "the 26" in this paper: 2016-UC-0077, 2016-UC-0084, 2016-UC-0133
-and 2023-UC-0049. Each dose row names a series type that Table 8-14 does not
-select; in three the dose status and forecast agree with CDC, and in
+Three of the 28 were found on 2026-12-30 and are not in the table below or in
+any count of "the 26" in this paper: 2016-UC-0077, 2016-UC-0084 and
+2016-UC-0133. Each dose row names a series type that Table 8-14 does not
+select; in two the dose status and forecast agree with CDC, and in
 2016-UC-0133 CDC expects a fifth polio dose valid in a standard series that
 is complete at four. They are asked of CDC as finding 18 (not yet sent) and
 were not put to the evidence review.
@@ -640,7 +669,7 @@ for every disagreement. Earlier descriptions of forecasters report design and
 use; none we found reports this.
 
 What the figures mean is narrow. The engine was written and corrected against
-CDC's cases, so 1,087 of 1,088 and 308 of 337 show conformance to CDC's
+CDC's cases, so 1,087 of 1,088 and 309 of 337 show conformance to CDC's
 expected answers. FITS adds little: most of its cases are CDC's, and its FHIR
 connector could compare no dose evaluation. In the ELICIT framework's twelve
 evaluation steps this work is step 4, technical acceptability assessment,
@@ -651,7 +680,7 @@ outcomes, and we make no claim about effect on care.
 
 The underlying-conditions cases (version 4.6) were written before the
 supporting data they are run against (4.66); the healthy cases match their
-data version. Of the 30 disagreements, 12 are cases expecting a schedule or
+data version. Of the 29 disagreements, 12 are cases expecting a schedule or
 an RSV season the data no longer has. A forecaster tuned until every case
 passed would be tuned to guidance that has been replaced.
 
@@ -695,8 +724,8 @@ any clinical use.
 ## Conclusion
 
 An engine generated from CDC's supporting data, with each decision tied to a
-specification rule, agreed with CDC on 1,395 of 1,425 test cases, and each of
-the 30 disagreements has a written reason. In 22 the CDC case does not fit
+specification rule, agreed with CDC on 1,396 of 1,425 test cases, and each of
+the 29 disagreements has a written reason. In 22 the CDC case does not fit
 current guidance, CDC's own data or CDSi's own rules, and in 2 its name and
 dates describe different patients. Reporting agreement this way found defects in CDC's data and cases
 and in our own engine, including one no test case could see. The figures are

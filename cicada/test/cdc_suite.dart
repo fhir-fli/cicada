@@ -168,17 +168,26 @@ List<String> cdcMismatches({
         }
         actualReasons.addAll(actualDose.evalReasons);
       }
-      // Every reported evaluation must carry CDC's status, and CDC's reason
-      // among its reasons (Table 6-31 sets the status "with evaluation
-      // reasons", plural, and CDC's column holds one of them).
+      // A dose has an evaluation for each best patient series (section 4.4:
+      // "a status ... per dose per relevant patient series. An administered
+      // dose that is 'valid' for one relevant patient series may be 'not
+      // valid' for a different relevant patient series"). CDC's row holds
+      // one, and does not name the series, so it is met when one reported
+      // series of the row's series type carries CDC's status, with CDC's
+      // reason among its reasons (Table 6-31 sets the status "with
+      // evaluation reasons", plural, and CDC's column holds one of them).
+      // Until 2026-12-30 every reported evaluation had to match, which holds
+      // only if a single series speaks for the antigen.
       foundStatusMatch =
           foundAnyEval &&
-          entries.every((e) => e.dose.evalStatus == expectedDose.evalStatus);
+          entries.any((e) => e.dose.evalStatus == expectedDose.evalStatus);
       foundReasonMatch =
           foundStatusMatch &&
           hasExpectedReason &&
-          entries.every(
-            (e) => e.dose.evalReasons.contains(expectedDose.evalReason),
+          entries.any(
+            (e) =>
+                e.dose.evalStatus == expectedDose.evalStatus &&
+                e.dose.evalReasons.contains(expectedDose.evalReason),
           );
 
       final seriesTypeNote = expectedSeriesType == null
@@ -218,63 +227,76 @@ List<String> cdcMismatches({
       final excelVg = expected['vaccineGroup']!.trim();
       final engineVg = excelToEngine[excelVg] ?? excelVg;
 
-      final vgForecast = collapseForComparison(
-        result.vaccineGroupForecasts[engineVg],
-      );
-      if (vgForecast == null) {
+      // CDC's workbook holds one row for a vaccine group; the engine makes
+      // one forecast for each best patient series (DEFFORECAST-012, -016).
+      // The row is met when one of those forecasts matches it in every
+      // field compared. When none does, the differences reported are those
+      // of the forecast `collapseForComparison` picks, so a ruled case's
+      // recorded differences stay stable.
+      final candidates =
+          result.vaccineGroupForecasts[engineVg] ??
+          const <VaccineGroupForecast>[];
+      if (candidates.isEmpty) {
         mismatches.add('[$excelVg] no forecast produced');
         continue;
       }
-
-      // Series status
-      final expectedStatus = expected['seriesStatus']!.toLowerCase();
-      final actualStatus = vgForecast.status.toString().toLowerCase();
-      if (expectedStatus != actualStatus) {
-        mismatches.add(
-          '[$excelVg] status: '
-          'expected=$expectedStatus actual=$actualStatus',
-        );
-      }
-
-      // Dose number
-      final expectedDoseNum = expected['forecastNum'] ?? '';
-      if (expectedDoseNum.isNotEmpty && expectedDoseNum != '-') {
-        final actualDoseNum = vgForecast.doseNumber?.toString() ?? '';
-        if (expectedDoseNum != actualDoseNum) {
-          mismatches.add(
-            '[$excelVg] doseNum: '
-            'expected=$expectedDoseNum actual=$actualDoseNum',
+      List<String> against(VaccineGroupForecast vgForecast) {
+        final found = <String>[];
+        // Series status
+        final expectedStatus = expected['seriesStatus']!.toLowerCase();
+        final actualStatus = vgForecast.status.toString().toLowerCase();
+        if (expectedStatus != actualStatus) {
+          found.add(
+            '[$excelVg] status: '
+            'expected=$expectedStatus actual=$actualStatus',
           );
         }
+
+        // Dose number
+        final expectedDoseNum = expected['forecastNum'] ?? '';
+        if (expectedDoseNum.isNotEmpty && expectedDoseNum != '-') {
+          final actualDoseNum = vgForecast.doseNumber?.toString() ?? '';
+          if (expectedDoseNum != actualDoseNum) {
+            found.add(
+              '[$excelVg] doseNum: '
+              'expected=$expectedDoseNum actual=$actualDoseNum',
+            );
+          }
+        }
+
+        // Dates
+        final expectedEarliest = expected['earliestDate'] ?? '';
+        final expectedRecommended = expected['recommendedDate'] ?? '';
+        final expectedPastDue = expected['pastDueDate'] ?? '';
+
+        final actualEarliest = vgForecast.earliestDate?.toString() ?? '';
+        final actualRecommended = vgForecast.recommendedDate?.toString() ?? '';
+        final actualPastDue = vgForecast.pastDueDate?.toString() ?? '';
+
+        if (expectedEarliest.isNotEmpty && expectedEarliest != actualEarliest) {
+          found.add(
+            '[$excelVg] earliest: '
+            'expected=$expectedEarliest actual=$actualEarliest',
+          );
+        }
+        if (expectedRecommended.isNotEmpty &&
+            expectedRecommended != actualRecommended) {
+          found.add(
+            '[$excelVg] recommended: '
+            'expected=$expectedRecommended actual=$actualRecommended',
+          );
+        }
+        if (expectedPastDue.isNotEmpty && expectedPastDue != actualPastDue) {
+          found.add(
+            '[$excelVg] pastDue: '
+            'expected=$expectedPastDue actual=$actualPastDue',
+          );
+        }
+        return found;
       }
 
-      // Dates
-      final expectedEarliest = expected['earliestDate'] ?? '';
-      final expectedRecommended = expected['recommendedDate'] ?? '';
-      final expectedPastDue = expected['pastDueDate'] ?? '';
-
-      final actualEarliest = vgForecast.earliestDate?.toString() ?? '';
-      final actualRecommended = vgForecast.recommendedDate?.toString() ?? '';
-      final actualPastDue = vgForecast.pastDueDate?.toString() ?? '';
-
-      if (expectedEarliest.isNotEmpty && expectedEarliest != actualEarliest) {
-        mismatches.add(
-          '[$excelVg] earliest: '
-          'expected=$expectedEarliest actual=$actualEarliest',
-        );
-      }
-      if (expectedRecommended.isNotEmpty &&
-          expectedRecommended != actualRecommended) {
-        mismatches.add(
-          '[$excelVg] recommended: '
-          'expected=$expectedRecommended actual=$actualRecommended',
-        );
-      }
-      if (expectedPastDue.isNotEmpty && expectedPastDue != actualPastDue) {
-        mismatches.add(
-          '[$excelVg] pastDue: '
-          'expected=$expectedPastDue actual=$actualPastDue',
-        );
+      if (!candidates.any((f) => against(f).isEmpty)) {
+        mismatches.addAll(against(collapseForComparison(candidates)!));
       }
     }
   }

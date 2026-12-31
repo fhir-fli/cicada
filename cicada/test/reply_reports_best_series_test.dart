@@ -85,13 +85,26 @@ void main() {
               (type == null || seriesType == type);
         }).toList();
         expect(sent, isNotEmpty, reason: 'the reply evaluates $dose');
+        // One evaluation for each best patient series (section 4.4); CDC's
+        // row holds one of them.
         expect(
-          sent.where((r) => r.$3 != status),
-          isEmpty,
+          sent.where((r) => r.$3 == status),
+          isNotEmpty,
           reason: 'CDC expects $status for $dose',
         );
       });
     }
+  });
+
+  test("an adult's dose is reported from each best series, by name", () {
+    // CDC healthy case 2022-0003: a 65-year-old's PCV dose. The childhood
+    // series (Aged Out) reads it extraneous and the 50+ series valid; both
+    // are best patient series and both go out under their own names.
+    final reply = forecastFromParameters(caseById('2022-0003'));
+    expect(_replyRows(reply).toSet(), {
+      ('2022-0003_dose1', 'Pneumococcal 4-dose series', 'extraneous'),
+      ('2022-0003_dose1', 'Pneumococcal 50+ 1-dose PCV series', 'valid'),
+    });
   });
 
   test('for every CDC case the reply holds exactly the reported '
@@ -113,6 +126,22 @@ void main() {
         final reply = buildImmdsResponse(result);
         final sent = _replyRows(reply);
         expect(sent, expected, reason: id);
+        // DEFFORECAST-017: "A series group may contain only one best patient
+        // series." And what is reported is the best patient series, no
+        // more and no fewer, wherever an antigen has one (a single-antigen
+        // vaccine group; the multiple antigen groups blend by Table 9-4).
+        for (final entry in result.bestPatientSeries.entries) {
+          final groups = [
+            for (final s in entry.value) s.series.selectSeries?.seriesGroup,
+          ];
+          expect(groups.toSet().length, groups.length, reason: '$id groups');
+          if (entry.value.isEmpty) continue;
+          expect(
+            reportedSeries(result).toSet().containsAll(entry.value),
+            isTrue,
+            reason: '$id ${entry.key}: every best series is reported',
+          );
+        }
         // No dose loses its evaluation: a dose some series of an antigen
         // evaluated is reported for that antigen by some series. (A series
         // group with no default whose started series are all Aged Out would

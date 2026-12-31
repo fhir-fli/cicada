@@ -64,7 +64,11 @@ void main(List<String> args) {
             print(
               '  g=$key equiv=${s.series.equivalentSeriesGroups} '
               '${s.series.seriesType} "${s.series.seriesName}" '
-              'status=${s.seriesStatus} pri=${g.prioritizedSeries.contains(s)} '
+              'priority=${s.series.selectSeries?.seriesPriority} '
+              'status=${s.seriesStatus} reason=${s.forecastReason} '
+              'target=${s.targetDose} score=${s.score} '
+              'earliest=${s.candidateEarliestDate} '
+              'pri=${g.prioritizedSeries.contains(s)} '
               'best=${r.bestPatientSeries[a]!.contains(s)} '
               'reported=${reported.contains(s)} doses='
               '${s.doses.map((d) => '${d.doseId.split('_').last}:${d.evalStatus}/${d.evalReasons.join(",")}').toList()}',

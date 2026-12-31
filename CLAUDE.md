@@ -795,13 +795,23 @@ Uses `very_good_analysis`. The CDSi supporting data currently implemented is **4
 ## Vaccine group forecasts come in a list
 
 `ForecastResult.vaccineGroupForecasts` is
-`Map<String, List<VaccineGroupForecast>>`. A vaccine group whose standard and
-risk series groups are both best patient series under Table 8-14 (they are not
-equivalent, or the standard one is complete) gets **one forecast for each**: FORECASTVG-1
-scopes a forecast to a series group, and the Chapter 9 intro says such a patient
-"may end up with more than 1 vaccine group forecast". `$immds-forecast` emits a
-recommendation per forecast. Each carries `isRiskForecast`, `seriesGroupName`
-and `antigensNeedingDose` so a consumer can tell them apart.
+`Map<String, List<VaccineGroupForecast>>`. A single-antigen vaccine group gets
+**one forecast for each best patient series** (Table 8-14): DEFFORECAST-012
+makes a vaccine group forecast for exactly one series group, DEFFORECAST-016
+gives it exactly one patient series forecast, SINGLEANTVG-1 gives it that
+series' status, and the Chapter 9 intro says a patient "may end up with more
+than 1 vaccine group forecast". `$immds-forecast` emits a recommendation per
+forecast. Each carries `isRiskForecast`, `seriesGroupName`, `seriesName` and
+`antigensNeedingDose` so a consumer can tell them apart.
+
+Since 2026-12-30 that includes series that are Aged Out or Not Recommended:
+every one of the 1,088 healthy cases and 324 of the 337 condition cases has a
+vaccine group with more than one forecast (an infant has the routine
+pneumococcal forecast and a Not Recommended one from the 50+ series). CDC's
+"Vaccine Recommendation Category Determination.docx" (supporting data
+4.66-508, read 2026-12-30) says so and leaves showing or hiding such a
+forecast to the implementer. What the chart page and the app show is Grey's
+decision (asked 2026-12-30); the engine and the reply carry all of them.
 
 🛑 **The engine does not choose between them.** CDC's workbook records one row
 per case and never says which series group it means, so the test harness picks
@@ -843,17 +853,24 @@ series of any antigen.
   2018-UC-0002 MenACWY and 2016-UC-0043 HepB); one CDC forecast comparison
   changed, 2016-UC-0153's dose number (2 to 1, in its ruling).
   `tool/equivalent_groups_census.dart`, `tool/multi_forecast_census.dart`.
-- A consequence to know: a dose is reported from the series behind the forecast,
-  under that series' name, and that series may not be the one the dose was given
-  in. A 51-year-old with two infant PCV doses is forecast from "Pneumococcal 50+
-  1-dose PCV series" (the childhood series is Aged Out and set aside), and the
-  reply reads both infant doses "Not Valid, Age: Too Young" for that series; main
-  read dose 1 valid from the childhood series (130 of 42,193 synthetic runs).
-  Not changed; the forecast is right. Put to Grey 2026-12-30.
-- A forecast blended from several best series of one type (Table 9-4,
-  SINGLEANTVG-2) takes its dose number, vaccine and reason from the series that
-  still need a dose. In-process scoring counts most valid doses (SELECTB-19) and
-  closest to completion (SELECTB-5) for a series with no forecast date.
+- A dose has one evaluation for each best patient series (section 4.4, page 38
+  of the logic specification PDF, read 2026-12-30: a status "per dose per
+  relevant patient series"), each reported under its series' name. A
+  51-year-old with two infant PCV doses reads dose 1 valid under "Pneumococcal
+  4-dose series" (Aged Out) and both doses "Not Valid, Age: Too Young" under
+  "Pneumococcal 50+ 1-dose PCV series" (the forecast). CDC's row holds one
+  status for a dose, so the suite passes a dose when one reported series of the
+  row's series type carries it, and a forecast row when one of the group's
+  forecasts matches it in every field.
+- 🔴 The step that dropped Aged Out and Not Recommended series before Table
+  8-14 (commit 2d594c7e, 2026-02-09) was in no specification and is gone for
+  standard series. It existed because best series of one type were blended by
+  Table 9-4, the MULTIPLE antigen table, which turned an infant's pneumococcal
+  forecast Not Recommended. Grey 2026-12-30, furious: the spec and CDC's own
+  document answered this, and it was patched for five review rounds instead of
+  read.
+- In-process scoring counts most valid doses (SELECTB-19) and closest to
+  completion (SELECTB-5) for a series with no forecast date.
 - NOT reachable in 4.66, guarded by the sweep in
   `test/reply_reports_best_series_test.dart`: a series group with no default
   whose started series are all Aged Out or Not Recommended selects no series
@@ -861,14 +878,34 @@ series of any antigen.
   112,558 synthetic runs).
 - Every evaluation step runs (Figure 6-1): a dose that fails age or interval
   still records its live virus conflict and vaccine reasons.
-- KNOWN DEVIATIONS around Table 8-14, all in `forecast.dart`: an Aged Out or
-  Not Recommended prioritized series is not best (another Not Complete risk
-  series of the group stands in, `_riskFallback`); a risk series set aside that
-  way does not take a routine series' place under rule 3 (`_setAside`; found by
-  `tool/dismissed_risk_census.dart`: a woman over 75 with an undated pregnancy
-  record lost the RSV 75+ dose); with no best series a forecast is still made
-  when every group's prioritized series is Aged Out, Not Recommended or
-  Contraindicated. `test/no_best_series_forecast_test.dart`.
+- KNOWN DEVIATIONS around Table 8-14, all in `forecast.dart`:
+  (1) `_riskFallback`: when a RISK group's prioritized series is Aged Out or Not
+  Recommended and another risk series of the group is Not Complete, that one
+  stands in. Evidence it masks something upstream: CDC rows 2016-UC-0128 and
+  -0129 (asplenia at 60, Meningococcal) expect the priority B "risk 1-dose
+  series" where section 8.1 keeps the priority A infant series, and "risk 2-23
+  month" reads Not Complete, target dose 3, earliest = birth date for that
+  adult. NOT YET INVESTIGATED (chapter 7 status of a series whose doses are all
+  skipped; Table 8-5's "valid doses = 0" is coded as targetDose == 0).
+  (2) `_setAside`, rule 3 only: an Aged Out or Not Recommended risk series (it
+  is itself best, rule 2) does not remove the routine series of an equivalent
+  group (a woman over 75 with an undated pregnancy record would lose the RSV
+  75+ dose; found by `tool/dismissed_risk_census.dart`). Adds a forecast, never
+  removes one. CDC-REPORT.md finding 19.
+  (3) a contraindicated series the patient is too young to start is not best.
+  (4) with no best series a forecast is still made when every group's
+  prioritized series is Aged Out, Not Recommended or Contraindicated.
+  `test/no_best_series_forecast_test.dart`.
+- Seen 2026-12-30 and NOT fixed (chapter 7 and 9, same on main): an Aged Out or
+  Not Recommended series forecast can carry a dose number and dates
+  (2023-UC-0048 Aged Out with earliest 2026-10-01; 2023-UC-0051 Not
+  Recommended with 2026-09-01); a Contraindicated forecast lacks Table 7-10's
+  reason and still names the antigen as needing a dose (197 forecasts in the
+  condition cases); a multi-antigen Not Complete forecast carries a complete
+  antigen's reason where FORECASTVG-7 gives all reasons (18 CDC cases);
+  FORECASTDN-2 and FORECASTVG-9 are not implemented for multi-antigen groups;
+  Tables 8-9 and 8-11 code the n/a cells as 0; "can start earliest"
+  (SELECTB-14) reads the seasonal start date. Review 22, 2026-12-30.
 - Table 8-3's fifth rule takes the default series of the group, scorable or not
   (SELECTB-7 defines default on a relevant series; until 2026-12-30 it looked among
   scorable series only), so a child who started Hib and aged out reads Aged Out
@@ -893,8 +930,9 @@ series of any antigen.
   DEVIATION: a contraindicated series with a satisfied dose is classed
   in-process (CDC-REPORT.md finding 17); the minimum age to start gate reaches
   contraindicated series too.
-- Four rows became visible disagreements (2016-UC-0077, -0084, -0133,
-  2023-UC-0049; CDC-REPORT.md finding 18, not yet sent, not reviewed by
+- Three rows became visible disagreements (2016-UC-0077, -0084, -0133;
+  2023-UC-0049 was a fourth for some hours and CDC's row was right:
+  CDC-REPORT.md finding 18, not yet sent, not reviewed by
   OpenEvidence). `tool/case_series.dart <case> <antigen>` prints every series.
 
 ## Check every package, not the one you have open
@@ -917,10 +955,10 @@ and after any engine change — from `cicada/`, with absolute paths:
 ```bash
 dart test                            # every case passes — run THIS
 dart run test/healthy_test.dart      # 1,088 cases (1 ruled)
-dart run test/condition_test.dart    #  337 cases (29 ruled)
+dart run test/condition_test.dart    #  337 cases (28 ruled)
 ```
 
-🔑 **The 30 rows the project has ruled against are in `test/rulings.dart`**,
+🔑 **The 29 rows the project has ruled against are in `test/rulings.dart`**,
 each with where the ruling is written (CDSI-OE-ADJUDICATED.md by section,
 CDC-REPORT.md by finding, CDSI-DISPUTED-CASES.md). A ruled case asserts the
 ruling: the engine must differ from CDC's row in exactly the recorded way. If
@@ -940,7 +978,7 @@ expectation, asserted nothing and were counted as passes. Fixed in the generator
 
 - **Healthy (v4.47 cases, 4.66-508 data — versions match, so this is the gate; 1,088 cases).**
   Its 1 failure is `2018-0022`, a dose-**evaluation reason label**, not a forecast.
-🔴 **One of the 30 ruled rows is a deliberate non-conformance** — `2016-UC-0198`. Rules that had made them pass existed in **no CDSi
+🔴 **One of the 29 ruled rows is a deliberate non-conformance** — `2016-UC-0198`. Rules that had made them pass existed in **no CDSi
 specification** and were removed. **Do not "fix" them.** Before any engine
 change run `python3 tool_check_spec_citations.py` from `cicada/`: every
 decision-bearing function must name the rule it implements, and it exits

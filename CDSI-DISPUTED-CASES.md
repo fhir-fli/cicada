@@ -44,6 +44,3060 @@ General_Description      This test cases describes when a patient is administere
 
 **cicada answers:** status `Not Complete`, forecast #`1`, earliest `2026/10/09`, recommended `2026/10/09`, past due `2026/10/09`.
 
+### 2013-0576
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0576
+Test_Case_Name           Dose # 1 PCV 15 at age 18 months
+DOB                      2025-04-09
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2026-12-04
+Recommended_Date         2026-12-04
+Past_Due_Date            2026-12-04
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2013-01-01
+Date_Updated             2025-10-10
+Forecast_Test_Type       Recommended based on minimum interval from previous dose (catch-up)
+Reason_For_Change        v4.45 Vaccination history has been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer. Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #1 of the Pneumococcal vaccine is administered at age 18 months that the dose is considered to be valid and the patient is on a catch-up schedule.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2026/12/04`, recommended `2026/12/04`, past due `2026/12/04`.
+
+### 2013-0577
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0577
+Test_Case_Name           Dose # 1 of PCV 7 at age 24 months.  Need one dose PCV 13.
+DOB                      2008-03-01
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2010-03-01
+Vaccine_Name_1           PREVNAR 7
+CVX_1                    100
+MVX_1                    WAL
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2010-04-26
+Recommended_Date         2010-04-26
+Past_Due_Date            2010-04-26
+Vaccine_Group            PCV
+Assessment_Date          2010-03-01
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2013-01-01
+Date_Updated             2020-05-29
+Forecast_Test_Type       Recommended based on minimum interval from previous dose (catch-up)
+Reason_For_Change        V1.3: The first dose was PCV7 and was marked as not valid.  This dose is valid, but the patient still needs a valid PCV13.
+Changed_In_Version       1.3
+General_Description      This test case describes when dose #1 of the Pneumococcal 7 vaccine is administered at age 24 months that the dose is considered to be valid. Forecast another dose.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2010/04/26`, recommended `2010/04/26`, past due `2010/04/26`.
+
+### 2013-0578
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0578
+Test_Case_Name           Dose # 1 of PCV 20 at age 24 months.  Series complete.
+DOB                      2024-10-09
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2013-01-01
+Date_Updated             2025-11-04
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #1 of the Pneumococcal 20 vaccine is administered at age 24 months that the dose is considered to be valid.  No additional dose should be forecasted.  The series is complete.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2013-0579
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0579
+Test_Case_Name           Dose # 2 PCV 20 at age 10 weeks-5 days
+DOB                      2026-08-05
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-09-12
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Not Valid
+Evaluation_Reason_2      Age: Too Young
+Forecast_#               2
+Earliest_Date            2026-11-06
+Recommended_Date         2026-12-05
+Past_Due_Date            2027-02-01
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: Below Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #2 of the Pneumococcal 20 vaccine is administered at age 10 weeks - 5 days, that the dose is not valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2026/11/06`, recommended `2026/12/05`, past due `2027/02/01`.
+
+### 2013-0580
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0580
+Test_Case_Name           Dose # 2 PCV at age 10 weeks-4 days
+DOB                      2026-08-04
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-09-12
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Forecast_#               3
+Earliest_Date            2026-11-10
+Recommended_Date         2027-02-04
+Past_Due_Date            2027-03-31
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: At Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 CVX Code and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+v4.34 - Updated the CVX Code in dose #2 from PCV 13 to PCV20 to reflect recommendations per ACIP guidance that PCV20 is now authorized as a vaccine for children.
+v1.0 - Initial test case
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #2 of the Pneumococcal vaccine is administered at  age 10 weeks - 4 days, that the dose is considered to be valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`3`, earliest `2026/11/10`, recommended `2027/02/04`, past due `2027/03/31`.
+
+### 2013-0581
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0581
+Test_Case_Name           Dose # 2 PCV at age 10 weeks
+DOB                      2026-07-31
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-09-11
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Forecast_#               3
+Earliest_Date            2026-11-06
+Recommended_Date         2027-01-31
+Past_Due_Date            2027-03-28
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: At Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-10
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 Vaccination history has been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+v4.34 - Updated the CVX Code in dose #2 from PCV 13 to PCV20 to reflect recommendations per ACIP guidance that PCV20 is now authorized as a vaccine for children.
+v1.0 - Initial test case
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #2 of the Pneumococcal vaccine is administered at  age 10 weeks, that the dose is considered to be valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`3`, earliest `2026/11/06`, recommended `2027/01/31`, past due `2027/03/28`.
+
+### 2013-0582
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0582
+Test_Case_Name           Dose # 2 PCV 20 at age 4 months
+DOB                      2026-06-09
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-08-09
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Forecast_#               3
+Earliest_Date            2026-11-06
+Recommended_Date         2026-12-09
+Past_Due_Date            2027-02-05
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: At Recommended
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 Dose #1 CVX Code of the test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+v4.34 - Updated the CVX Code in dose #2 from PCV 13 to PCV20 to reflect recommendations per ACIP guidance that PCV20 is now authorized as a vaccine for children.
+v1.0 - Initial test case
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #2 of the Pneumococcal 20 vaccine is administered at age 4 months, that the dose is considered to be valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`3`, earliest `2026/11/06`, recommended `2026/12/09`, past due `2027/02/05`.
+
+### 2013-0583
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0583
+Test_Case_Name           Dose # 1 PCV 15 at age 7 months, dose # 2 at age 8 mos and current age ≥ 12 mos.
+DOB                      2025-10-09
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-05-09
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-06-09
+Vaccine_Name_2           VAXNEUVANCE
+CVX_2                    215
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Forecast_#               3
+Earliest_Date            2026-10-09
+Recommended_Date         2026-10-09
+Past_Due_Date            2027-03-08
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when a child is currently 12 months of age and was administered dose #1 of PCV15 at age 7 months and dose #2 at age 8 months of age that the doses are considered to be valid. A final dose is recommended at age 12 months.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`3`, earliest `2026/10/09`, recommended `2026/10/09`, past due `2027/03/08`.
+
+### 2013-0584
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0584
+Test_Case_Name           Dose # 1 PCV 20 at 12 mo; dose # 2 at 1 yr 8 wks-5 days
+DOB                      2025-08-19
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-08-19
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Not Valid
+Evaluation_Reason_2      Interval: too Soon
+Forecast_#               2
+Earliest_Date            2026-12-04
+Recommended_Date         2026-12-04
+Past_Due_Date            2026-12-04
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Interval: Below Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on minimum interval from invalid dose
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+V1.2: Condensed the past due date to align with the earliest and recommended date since this child is in catch-up
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #1 of the Pneumococcal 20 vaccine is administered at 12 months, and the #2 of the Pneumococcal 20 vaccine is administered 8 weeks minus 5 days later, that the second dose is not valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2026/12/04`, recommended `2026/12/04`, past due `2026/12/04`.
+
+### 2013-0585
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0585
+Test_Case_Name           Dose # 1 PCV 15 at age 12 mos; # 2 at 1 yr 8 wks-4 days
+DOB                      2025-08-18
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2026-08-18
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Interval: At Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  PCV13 Lot Expiration Date was 09/30/2025.
+v4.34 - Updated the CVX Code in dose #2 from PCV 13 to PCV20 to reflect recommendations per ACIP guidance that PCV20 is now authorized as a vaccine for children.
+v1.0 - Initial test case
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #1 of the Pneumococcal 15 vaccine is administered at 12 months, and the #2 dose of the Pneumococcal 20 vaccine is administered at 1 yr, 8 weeks - 4 days, that the second dose is valid. The patient is complete.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2013-0587
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0587
+Test_Case_Name           Dose # 1 PCV 20 at age 12 months; # 2 at age 14 mos.  Series complete.
+DOB                      2025-08-09
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2026-08-09
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #1 of the Pneumococcal 20 vaccine is administered at 12 months, and the #2 dose of the Pneumococcal 20 vaccine is administered at 14 months, that the second dose is considered to be valid.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2013-0588
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0588
+Test_Case_Name           Dose # 1 PCV 15 at 24 mo-5 days.  Valid but child needs another.
+DOB                      2024-10-14
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2026-12-04
+Recommended_Date         2026-12-04
+Past_Due_Date            2026-12-04
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on minimum interval from previous dose (catch-up)
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when a child is administered the first dose of the Pneumococcal 15 vaccine at 24 months - 5 days, that the dose is considered to be valid, but a second dose is still needed.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2026/12/04`, recommended `2026/12/04`, past due `2026/12/04`.
+
+### 2013-0589
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0589
+Test_Case_Name           Dose 1 PCV 20 at 24 m-4 days.  Series complete.
+DOB                      2024-10-13
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when a child is administered the first dose of the Pneumococcal 20 vaccine at 24 months - 4 days, that the dose is considered to be valid. No additional doses are recommended.  The series is complete.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2013-0590
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0590
+Test_Case_Name           Dose # 3 PCV 20 at age 14 weeks-5 days.
+DOB                      2026-07-08
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-08-16
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-09-13
+Vaccine_Name_2           VAXNEUVANCE
+CVX_2                    215
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-10-09
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Not Valid
+Evaluation_Reason_3      Age: Too Young
+Forecast_#               3
+Earliest_Date            2026-11-06
+Recommended_Date         2027-01-08
+Past_Due_Date            2027-03-07
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: Below Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #3 of the Pneumococcal 20 vaccine is administered to a child at 14 weeks- 5 days, that the dose is not valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`3`, earliest `2026/11/06`, recommended `2027/01/08`, past due `2027/03/07`.
+
+### 2013-0591
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0591
+Test_Case_Name           Dose # 3 PCV 20 at age 14 weeks-4 days.
+DOB                      2026-07-07
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-08-15
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-09-12
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-10-09
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Forecast_#               4
+Earliest_Date            2027-07-07
+Recommended_Date         2027-07-07
+Past_Due_Date            2027-12-04
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: At Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #3 of the Pneumococcal 20 vaccine is administered to a child at 14 weeks- 4 days, that the dose is considered to be valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`4`, earliest `2027/07/07`, recommended `2027/07/07`, past due `2027/12/04`.
+
+### 2013-0592
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0592
+Test_Case_Name           Dose # 3 PCV 15 at age 14 weeks
+DOB                      2026-07-03
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-08-14
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-09-11
+Vaccine_Name_2           VAXNEUVANCE
+CVX_2                    215
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-10-09
+Vaccine_Name_3           VAXNEUVANCE
+CVX_3                    215
+MVX_3                    MSD
+Evaluation_Status_3      Valid
+Forecast_#               4
+Earliest_Date            2027-07-03
+Recommended_Date         2027-07-03
+Past_Due_Date            2027-11-30
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: At Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #3 of the Pneumococcal 15 vaccine is administered to a child at 14 weeks, that the dose is considered to be valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`4`, earliest `2027/07/03`, recommended `2027/07/03`, past due `2027/11/30`.
+
+### 2013-0593
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0593
+Test_Case_Name           Dose # 3 PCV 20 at 6 mo.
+DOB                      2026-04-09
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-06-09
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-08-09
+Vaccine_Name_2           VAXNEUVANCE
+CVX_2                    215
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-10-09
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Forecast_#               4
+Earliest_Date            2027-04-09
+Recommended_Date         2027-04-09
+Past_Due_Date            2027-09-05
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: At Recommended
+Date_Added               2013-01-01
+Date_Updated             2025-10-10
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 Vaccination history and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+v4.34 - Updated the CVX Code in dose #3 from PCV 13 to PCV20 to reflect recommendations per ACIP guidance that PCV20 is now authorized as a vaccine for children.
+v1.0 - Initial test case
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #3 of the Pneumococcal 20 vaccine is administered to a child at 6 months, that the dose is considered to be valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`4`, earliest `2027/04/09`, recommended `2027/04/09`, past due `2027/09/05`.
+
+### 2013-0594
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0594
+Test_Case_Name           Mixed vaccines: dose # 1 PCV 7 at 6 mo; # 2 PCV 13 at 8 mo; # 3 PCV 13 at 12 months.  Series complete.
+DOB                      2010-03-04
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2010-09-04
+Vaccine_Name_1           PREVNAR 7
+CVX_1                    100
+MVX_1                    WAL
+Evaluation_Status_1      Valid
+Date_Administered_2      2010-11-04
+Vaccine_Name_2           PREVNAR 13
+CVX_2                    133
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Date_Administered_3      2011-03-04
+Vaccine_Name_3           PREVNAR 13
+CVX_3                    133
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Vaccine_Group            PCV
+Assessment_Date          2011-03-04
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2013-01-01
+Date_Updated             2025-11-04
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       1.0
+General_Description      This test case describes when dose #1 of PCV 7 is administered at 6 months, dose #2 of PCV 13 is administered at 8 months, and dose #3 of PCV 13 is administered at 12 months, that the doses are considered to be valid.  The series is complete.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2013-0595
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0595
+Test_Case_Name           Mixed vaccines: dose # 1 PCV 7 at 7 mo; # 2 PCV 7 at 8 mo; #3 PCV 13 at 12 months.  Series complete.
+DOB                      2009-06-01
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2010-01-01
+Vaccine_Name_1           PREVNAR 7
+CVX_1                    100
+MVX_1                    WAL
+Evaluation_Status_1      Valid
+Date_Administered_2      2010-02-01
+Vaccine_Name_2           PREVNAR 7
+CVX_2                    100
+MVX_2                    WAL
+Evaluation_Status_2      Valid
+Date_Administered_3      2010-06-01
+Vaccine_Name_3           PREVNAR 13
+CVX_3                    133
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Vaccine_Group            PCV
+Assessment_Date          2010-06-01
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2013-01-01
+Date_Updated             2025-11-04
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        Minor typo in test case name corrected.
+Changed_In_Version       1.1
+General_Description      This test case describes when dose #1 of PCV 7 is administered at 7 months, dose #2 of PCV 13 is administered at 8 months, and dose #3 of PCV 13 is administered at 12 months, that the doses are considered to be valid.  The series is complete.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2013-0597
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0597
+Test_Case_Name           Dose # 1 PCV 20 at 6 mo; # 2 at 11 mo, # 3 at 12 mo
+DOB                      2025-10-09
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-04-09
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-09-09
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-10-09
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Not Valid
+Evaluation_Reason_3      Interval: too Soon
+Forecast_#               3
+Earliest_Date            2026-12-04
+Recommended_Date         2026-12-04
+Past_Due_Date            2027-03-08
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Interval: Below Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on minimum interval from invalid dose
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  PCV13 Lot Expiration Date was 09/30/2025.
+V4.4 Updated the Evaluation test type from All valid doses: to Interval: Below Absolute Minimum
+V1.2: At 12 Months of age and after the spacing must be 8 weeks or more.  Dose 3 was given on 12 Months, but wasn't spaced 8 weeks.  The forecast in this case remains unchanged.
+Changed_In_Version       4.4
+General_Description      This test case describes when dose #1 of PCV 20 is administered at 6 months, dose #2 of PCV 20 is administered at 11 months, and dose #3 of PCV 20 is administered at 12 months, that dose #3 is not valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`3`, earliest `2026/12/04`, recommended `2026/12/04`, past due `2027/03/08`.
+
+### 2013-0598
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0598
+Test_Case_Name           Dose # 4 PCV 15 at age 12 mo-5 days
+DOB                      2025-10-14
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2025-12-14
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-02-14
+Vaccine_Name_2           VAXNEUVANCE
+CVX_2                    215
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-04-14
+Vaccine_Name_3           VAXNEUVANCE
+CVX_3                    215
+MVX_3                    MSD
+Evaluation_Status_3      Valid
+Date_Administered_4      2026-10-09
+Vaccine_Name_4           VAXNEUVANCE
+CVX_4                    215
+MVX_4                    MSD
+Evaluation_Status_4      Not Valid
+Evaluation_Reason_4      Age: Too Young
+Forecast_#               4
+Earliest_Date            2026-12-04
+Recommended_Date         2026-12-04
+Past_Due_Date            2027-03-13
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: Below Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on minimum interval from invalid dose
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #4 of the PCV15 vaccine is administered at age 12 months - 5 days that the dose is not valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`4`, earliest `2026/12/04`, recommended `2026/12/04`, past due `2027/03/13`.
+
+### 2013-0599
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0599
+Test_Case_Name           Dose # 4 PCV 20 at age 12 months-4 days.  Series complete.
+DOB                      2025-10-13
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2025-12-13
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-02-13
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-04-13
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Date_Administered_4      2026-10-09
+Vaccine_Name_4           PREVNAR 20
+CVX_4                    216
+MVX_4                    PFR
+Evaluation_Status_4      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: At Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #4 of the PCV20 vaccine is administered at age 12 months - 4 days that the dose is considered to be valid.  The series is complete.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2013-0600
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0600
+Test_Case_Name           Dose # 4 PCV 20 at 1 year.  Series complete.
+DOB                      2025-10-09
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2025-12-09
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-02-09
+Vaccine_Name_2           VAXNEUVANCE
+CVX_2                    215
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-04-09
+Vaccine_Name_3           VAXNEUVANCE
+CVX_3                    215
+MVX_3                    MSD
+Evaluation_Status_3      Valid
+Date_Administered_4      2026-10-09
+Vaccine_Name_4           PREVNAR 20
+CVX_4                    216
+MVX_4                    PFR
+Evaluation_Status_4      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: At Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-10
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        v4.45 Vaccination history has been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+v4.34 - Updated the CVX Code in dose #4 from PCV 13 to PCV20 to reflect recommendations per ACIP guidance that PCV20 is now authorized as a vaccine for children.
+v1.0 - Initial test case
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #4 of the PCV20 vaccine is administered at age 12 months that the dose is considered to be valid.  The series is complete.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2013-0601
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0601
+Test_Case_Name           4 doses of PCV 7, requires at least one higher - valent PCV vaccine.
+DOB                      2009-06-01
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2009-08-01
+Vaccine_Name_1           PREVNAR 7
+CVX_1                    100
+MVX_1                    WAL
+Evaluation_Status_1      Valid
+Date_Administered_2      2009-10-01
+Vaccine_Name_2           PREVNAR 7
+CVX_2                    100
+MVX_2                    WAL
+Evaluation_Status_2      Valid
+Date_Administered_3      2009-12-01
+Vaccine_Name_3           PREVNAR 7
+CVX_3                    100
+MVX_3                    WAL
+Evaluation_Status_3      Valid
+Date_Administered_4      2010-07-01
+Vaccine_Name_4           PREVNAR 7
+CVX_4                    100
+MVX_4                    WAL
+Evaluation_Status_4      Valid
+Forecast_#               5
+Earliest_Date            2010-08-26
+Recommended_Date         2010-08-26
+Past_Due_Date            2010-08-26
+Vaccine_Group            PCV
+Assessment_Date          2010-07-01
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2013-01-01
+Date_Updated             2026-08-03
+Forecast_Test_Type       Recommended based on minimum interval from previous dose (catch-up)
+Reason_For_Change        v4.46: Updated the name and description areas to remove the reference to PCV13 vaccine.  
+V1.3: Updated Eval and Forecast Test Type and adjusted the past due date to align with the earliest and recommended date per the subsequent dose recommendations of ACIP.
+Changed_In_Version       4.46
+General_Description      This test case describes when 4 doses of PCV 7 is administered that another dose of Pneumococcal is needed.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`5`, earliest `2010/08/26`, recommended `2010/08/26`, past due `2010/08/26`.
+
+### 2013-0602
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0602
+Test_Case_Name           Dose 1 invalid (age) as first of others
+DOB                      2026-04-09
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-05-10
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Not Valid
+Evaluation_Reason_1      Age: Too Young
+Date_Administered_2      2026-07-24
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-10-09
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Forecast_#               3
+Earliest_Date            2026-11-06
+Recommended_Date         2026-11-06
+Past_Due_Date            2026-12-06
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: Below Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on minimum interval from previous dose (catch-up)
+Reason_For_Change        v4.45 CVX Codes have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when the first dose of the Pneumococcal vaccine is not valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`3`, earliest `2026/11/06`, recommended `2026/11/06`, past due `2026/12/06`.
+
+### 2013-0603
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0603
+Test_Case_Name           Dose 2 invalid (age) in midst of others.
+DOB                      2026-05-09
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-06-18
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-07-13
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Not Valid
+Evaluation_Reason_2      Age: Too Young
+Date_Administered_3      2026-10-09
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Forecast_#               3
+Earliest_Date            2026-11-06
+Recommended_Date         2026-11-09
+Past_Due_Date            2027-01-05
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: Below Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 CVX Codes of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/330/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when the second dose of the Pneumococcal vaccine is  not valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`3`, earliest `2026/11/06`, recommended `2026/11/09`, past due `2027/01/05`.
+
+### 2013-0604
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0604
+Test_Case_Name           Dose # 3 invalid (age) in midst of others.   Four valid doses not required in this scenario.
+DOB                      2025-09-27
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2025-11-07
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2025-12-04
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Date_Administered_3      2025-12-15
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Not Valid
+Evaluation_Reason_3      Age: Too Young
+Date_Administered_4      2026-10-09
+Vaccine_Name_4           PREVNAR 20
+CVX_4                    216
+MVX_4                    PFR
+Evaluation_Status_4      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: Below Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        v4.45 CVX Codes of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when the third dose of the Pneumococcal vaccine is  not valid.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2013-0605
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0605
+Test_Case_Name           Dose 1 to dose 2 interval 28-5 days.
+DOB                      2026-07-16
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-09-16
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Not Valid
+Evaluation_Reason_2      Interval: too Soon
+Forecast_#               2
+Earliest_Date            2026-11-06
+Recommended_Date         2026-11-16
+Past_Due_Date            2027-01-12
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Interval: Below Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 CVX Codes of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when the interval between dose #1 and dose #2 of the Pnuemococal vaccine is 28 - 5 days that the second dose is not valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2026/11/06`, recommended `2026/11/16`, past due `2027/01/12`.
+
+### 2013-0606
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0606
+Test_Case_Name           Dose 1 to dose 2 interval 28-4 days
+DOB                      2026-07-15
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-09-15
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Forecast_#               3
+Earliest_Date            2026-11-06
+Recommended_Date         2027-01-15
+Past_Due_Date            2027-03-14
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Interval: At Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 CVX Codes of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer. Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #1 and dose #2 of the Pneumococcal 20 vaccine is administered at 28 - 4 days that the second dose is considered to be valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`3`, earliest `2026/11/06`, recommended `2027/01/15`, past due `2027/03/14`.
+
+### 2013-0607
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0607
+Test_Case_Name           Dose # 1 PCV 20 at age 6 weeks-4 days
+DOB                      2026-09-01
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2026-11-10
+Recommended_Date         2027-01-01
+Past_Due_Date            2027-02-28
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: At Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer. Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #1 of the Pneumococcal 20 vaccine is administered at 6 weeks - 4 days that the dose is considered to be valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2026/11/10`, recommended `2027/01/01`, past due `2027/02/28`.
+
+### 2013-0608
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0608
+Test_Case_Name           Dose 1 PCV 20 to dose 2 interval 28 days
+DOB                      2026-07-11
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-09-11
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Forecast_#               3
+Earliest_Date            2026-11-06
+Recommended_Date         2027-01-11
+Past_Due_Date            2027-03-10
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Interval: At Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #1 to dose #2 of the Pneumococcal 20 vaccine is administered at an interval of 28 days, that the second dose is considered to be valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`3`, earliest `2026/11/06`, recommended `2027/01/11`, past due `2027/03/10`.
+
+### 2013-0609
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0609
+Test_Case_Name           Dose 2 to dose 3  interval  28-5 days
+DOB                      2026-05-16
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-07-16
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-09-16
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-10-09
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Not Valid
+Evaluation_Reason_3      Interval: too Soon
+Forecast_#               3
+Earliest_Date            2026-11-06
+Recommended_Date         2026-11-16
+Past_Due_Date            2027-01-12
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Interval: Below Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 CVX Codes and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #2 to dose #3 of the Pneumococcal 20 vaccine is administered at 28-5 days that dose #3 is not valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`3`, earliest `2026/11/06`, recommended `2026/11/16`, past due `2027/01/12`.
+
+### 2013-0610
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0610
+Test_Case_Name           Dose 2 to dose 3 PCV 15 interval 28-4 days
+DOB                      2026-04-15
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-06-15
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-09-15
+Vaccine_Name_2           VAXNEUVANCE
+CVX_2                    215
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-10-09
+Vaccine_Name_3           VAXNEUVANCE
+CVX_3                    215
+MVX_3                    MSD
+Evaluation_Status_3      Valid
+Forecast_#               4
+Earliest_Date            2027-04-15
+Recommended_Date         2027-04-15
+Past_Due_Date            2027-09-11
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Interval: At Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #2 to dose #3 of the Pneumococcal 15 vaccine is administered at an interval of 28-4 days that dose #3 is considered to be valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`4`, earliest `2027/04/15`, recommended `2027/04/15`, past due `2027/09/11`.
+
+### 2013-0611
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0611
+Test_Case_Name           Dose 2 to dose 3 PCV 20 interval 28 days
+DOB                      2026-04-11
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-06-11
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-09-11
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-10-09
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Forecast_#               4
+Earliest_Date            2027-04-11
+Recommended_Date         2027-04-11
+Past_Due_Date            2027-09-07
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Interval: At Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #2 to dose #3 of the Pnuemococcal vaccine is administered at an interval of 28 days that dose #3 is considered to be valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`4`, earliest `2027/04/11`, recommended `2027/04/11`, past due `2027/09/07`.
+
+### 2013-0612
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0612
+Test_Case_Name           Dose 3 PCV 20 to dose 4 interval 8 weeks-5 days
+DOB                      2025-09-19
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-03-19
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-07-19
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-08-19
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Date_Administered_4      2026-10-09
+Vaccine_Name_4           PREVNAR 20
+CVX_4                    216
+MVX_4                    PFR
+Evaluation_Status_4      Not Valid
+Evaluation_Reason_4      Interval: too Soon
+Forecast_#               4
+Earliest_Date            2026-12-04
+Recommended_Date         2026-12-04
+Past_Due_Date            2027-02-15
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Interval: Below Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on minimum interval from invalid dose
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #3 to dose #4 of the Pneumococcal 20 vaccine is administered at an interval of 8 weeks -5 days that dose #4 is not valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`4`, earliest `2026/12/04`, recommended `2026/12/04`, past due `2027/02/15`.
+
+### 2013-0613
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0613
+Test_Case_Name           Dose 3 PCV 20 to dose 4 interval 8 wks-4 days.  Series complete.
+DOB                      2025-09-18
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2026-03-18
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-07-18
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-08-18
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Date_Administered_4      2026-10-09
+Vaccine_Name_4           PREVNAR 20
+CVX_4                    216
+MVX_4                    PFR
+Evaluation_Status_4      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Interval: At Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #3 to dose #4 of the Pneumococcal 20 vaccine is administered at an interval of 8 weeks -4 days that dose #4 is considered to be valid. The series is complete.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2013-0614
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0614
+Test_Case_Name           Dose 3 PCV 20 to dose 4 interval 8 weeks.  Series complete.
+DOB                      2025-09-14
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2026-03-14
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-07-14
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-08-14
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Date_Administered_4      2026-10-09
+Vaccine_Name_4           PREVNAR 20
+CVX_4                    216
+MVX_4                    PFR
+Evaluation_Status_4      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Interval: At Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-11-04
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #3 to dose #4 of the Pneumococcal 20 vaccine is administered at an interval of 8 weeks that dose #4 is considered to be valid. The series is complete.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2013-0615
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0615
+Test_Case_Name           Invalid dose 2 (interval) in midst of others
+DOB                      2025-10-09
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2025-11-26
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2025-12-19
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Not Valid
+Evaluation_Reason_2      Interval: too Soon
+Date_Administered_3      2026-04-09
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Date_Administered_4      2026-10-09
+Vaccine_Name_4           PREVNAR 20
+CVX_4                    216
+MVX_4                    PFR
+Evaluation_Status_4      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Interval: Below Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        v4.45 CVX Codes of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer. Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when the second dose of the Pneumococcal vaccine is not valid, but the patient is still complete since the last was after 12 months and 8 weeks from the previous dose.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2013-0616
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0616
+Test_Case_Name           Invalid dose 3 (interval) in midst of others
+DOB                      2025-09-09
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2026-01-09
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-04-17
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-05-09
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Not Valid
+Evaluation_Reason_3      Interval: too Soon
+Date_Administered_4      2026-10-09
+Vaccine_Name_4           PREVNAR 20
+CVX_4                    216
+MVX_4                    PFR
+Evaluation_Status_4      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Interval: Below Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        v4.45 CVX Code and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when the third dose of the Pneumococcal 20 vaccine is not valid, but the patient is still complete since the last dose was after 12 months of age and 8 weeks since the previous dose.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2013-0617
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0617
+Test_Case_Name           Invalid dose 4 (interval) in midst of others
+DOB                      2025-07-21
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2025-09-21
+Vaccine_Name_1           Pneumococcal conjugate PCV15, polysaccharide CRM197 conjugate, adjuvant, PF
+CVX_1                    215
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-01-21
+Vaccine_Name_2           VAXNEUVANCE
+CVX_2                    215
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-07-11
+Vaccine_Name_3           VAXNEUVANCE
+CVX_3                    215
+MVX_3                    MSD
+Evaluation_Status_3      Valid
+Date_Administered_4      2026-08-11
+Vaccine_Name_4           VAXNEUVANCE
+CVX_4                    215
+MVX_4                    MSD
+Evaluation_Status_4      Not Valid
+Evaluation_Reason_4      Interval: too Soon
+Date_Administered_5      2026-10-06
+Vaccine_Name_5           VAXNEUVANCE
+CVX_5                    215
+MVX_5                    MSD
+Evaluation_Status_5      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Interval: Below Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        v4.45 CVX Code and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when the fourth dose of the Pneumococcal 15 vaccine is not valid.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2013-0618
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0618
+Test_Case_Name           Dose # 1 PCV 20 at age 6 weeks
+DOB                      2026-08-28
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2026-11-06
+Recommended_Date         2026-12-28
+Past_Due_Date            2027-02-24
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: At Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer. Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when the dose #1 of the Pneumococcal 20 vaccine is administered at age 6 weeks, that the dose is considered to be valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2026/11/06`, recommended `2026/12/28`, past due `2027/02/24`.
+
+### 2013-0619
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0619
+Test_Case_Name           4 doses of PCV 7 and 1 dose of PCV 13=series complete
+DOB                      2008-06-06
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2008-08-06
+Vaccine_Name_1           PREVNAR 7
+CVX_1                    100
+MVX_1                    WAL
+Evaluation_Status_1      Valid
+Date_Administered_2      2008-10-06
+Vaccine_Name_2           PREVNAR 7
+CVX_2                    100
+MVX_2                    WAL
+Evaluation_Status_2      Valid
+Date_Administered_3      2008-12-06
+Vaccine_Name_3           PREVNAR 7
+CVX_3                    100
+MVX_3                    WAL
+Evaluation_Status_3      Valid
+Date_Administered_4      2009-12-06
+Vaccine_Name_4           PREVNAR 7
+CVX_4                    100
+MVX_4                    WAL
+Evaluation_Status_4      Valid
+Date_Administered_5      2012-03-05
+Vaccine_Name_5           PREVNAR 13
+CVX_5                    133
+MVX_5                    PFR
+Evaluation_Status_5      Valid
+Vaccine_Group            PCV
+Assessment_Date          2012-03-05
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2013-01-01
+Date_Updated             2025-11-04
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        The fourth dose of PCV7 was marked as Not Valid.  In fact this was a valid administration.  The PCV13 which followed completed the series. V1.3 updated Evaluation Test Type
+Changed_In_Version       1.3
+General_Description      This test case describes when 4 doses of the PCV 7 vaccine and 1 dose of the PCV13 vaccine has been administered that the doses are considered to be valid.  The series is complete.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2013-0622
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0622
+Test_Case_Name           Dose # 1 PCV 15 at age 2 months
+DOB                      2026-08-09
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2026-11-06
+Recommended_Date         2026-12-09
+Past_Due_Date            2027-02-05
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: At Recommended
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #1 of the Pneumococcal 15 vaccine is administered at age 2 months, that the dose is considered to be valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2026/11/06`, recommended `2026/12/09`, past due `2027/02/05`.
+
+### 2013-0624
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0624
+Test_Case_Name           Dose # 1 PCV 20 at age 11 months
+DOB                      2025-11-09
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2026-11-06
+Recommended_Date         2026-11-06
+Past_Due_Date            2026-11-06
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on minimum interval from previous dose (catch-up)
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer. Last PCV13 Lot Expiration Date was 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #1 of the Pneumococcal 20 vaccine is administered at age 11 months, that the dose is considered to be valid, but the patient is now on the catch-up schedule.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2026/11/06`, recommended `2026/11/06`, past due `2026/11/06`.
+
+### 2013-0625
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2013-0625
+Test_Case_Name           Dose # 1 PCV 20 at age 12 months
+DOB                      2025-10-09
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2026-12-04
+Recommended_Date         2026-12-04
+Past_Due_Date            2026-12-04
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2013-01-01
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on minimum interval from previous dose (catch-up)
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+v1.1 Past Due Date was incorrect.  Should be in alignment with the earliest and recommended.  Child is in catch-up schedule.
+Changed_In_Version       4.45
+General_Description      This test case describes when dose #1 of the Pneumococcal 20 vaccine is administered at age 12 months, that the dose is considered to be valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2026/12/04`, recommended `2026/12/04`, past due `2026/12/04`.
+
+### 2015-0021
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2015-0021
+Test_Case_Name           Pneumococcal: Patient has received PCV13 and PPSV23
+DOB                      1960-10-03
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2025-10-09
+Vaccine_Name_1           PREVNAR 13
+CVX_1                    133
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           PNEUMOVAX 23
+CVX_2                    33
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2015-06-23
+Date_Updated             2025-10-01
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        New test case for version 2.0 which expanded scope into Adult recommendations. Update due to  MMWR (9/4/2015 / Vol.64 / No. 34) changing the minimal and recommended interval from PCV13 to PPSV23 in adults 65+ from 6-12 months to 1 year.
+Changed_In_Version       1.0
+General_Description      This test case describes the assessment of a patient > age 65 years with a history of PCV13 and PPSV23 vaccine, that no additional doses are recommended.  The series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2015-0022
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2015-0022
+Test_Case_Name           Adult Patient has received PCV13 but has no history of PPSV23
+DOB                      1960-10-01
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2025-02-03
+Vaccine_Name_1           PREVNAR 13
+CVX_1                    133
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2026-02-03
+Recommended_Date         2026-02-03
+Vaccine_Group            PCV
+Assessment_Date          2025-10-01
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2015-06-23
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on interval
+Reason_For_Change        v4.45 Test case has been updated to be locked in time per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer.  Last PCV13 Lot Expiration Date was 09/30/2025.
+v1.0 New test case for version 2.0 which expanded scope into Adult recommendations. Update due to  MMWR (9/4/2015 / Vol.64 / No. 34) changing the minimal and recommended interval from PCV13 to PPSV23 in adults 65+ from 6-12 months to 1 year.
+Changed_In_Version       4.45
+General_Description      This test case describes the assessment of a patient age 65 years with a history of PCV13 vaccine, but no history of the PPSV23 vaccine.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2015-0023
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2015-0023
+Test_Case_Name           Adult Patient has received PPSV23 at age 65 but has no history of PCV.
+DOB                      1961-09-23
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           PNEUMOVAX 23
+CVX_1                    33
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2027-10-09
+Recommended_Date         2027-10-09
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2015-06-23
+Date_Updated             2022-01-31
+Forecast_Test_Type       Recommended based on interval
+Reason_For_Change        v4.19 Test case update per the new PCV recommendation (Jan 2022, MMWR) for healthy individuals >-65 years.
+v4.2 Test case updated per the new PCV recommendation (June 2019, ACIP Meeting) for healthy individuals >- 65 years.
+Changed_In_Version       4.19
+General_Description      This test case describes when a patient age 65 years with a history of PCV23 vaccine, but has not received a PCV vaccine that one should be forecast.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2019-0008
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2019-0008
+Test_Case_Name           Adult Patient 65 years with no history of Pneumococcal vaccine
+DOB                      1961-10-09
+gender                   M
+Series_Status            Not complete
+Forecast_#               1
+Earliest_Date            2011-10-09
+Recommended_Date         2011-10-09
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     No Doses Administered
+Date_Added               2019-07-02
+Date_Updated             2024-11-07
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        V.40: Updated forecast for this patient to reflect 50 years of age following ACIP vote in October 2024
+V4.27: Revived test case for updated Pneumococcal recommendations for those 65 years and older.
+Changed_In_Version       4.40
+General_Description      This test cases describes when an adult patient 65 years of age or older with no known history of Pneumococcal vaccine that a dose should be forecast.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2019-0009
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2019-0009
+Test_Case_Name           Adult Patient 65 years with a dose of PPSV23 vaccine and PCV
+DOB                      1960-10-09
+gender                   M
+Series_Status            Complete
+Date_Administered_1      2025-10-09
+Vaccine_Name_1           pneumococcal polysaccharide PPV23
+CVX_1                    33
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           Pneumococcal conjugate PCV20, polysaccharide CRM197 conjugate, adjuvant, PF
+CVX_2                    216
+Evaluation_Status_2      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2019-07-02
+Date_Updated             2024-11-07
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        4.19 - Updated test case title and dose to reflect description per the new MMWR 1/2022.
+Changed_In_Version       4.19
+General_Description      This test cases describes when an adult patient age 65 years has received a dose of PPSV23 vaccine, and  a dose of PCV that no additional doses should be forecast.  Series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2022-0003
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2022-0003
+Test_Case_Name           Adult Patient 65 years has received PCV15
+DOB                      1961-10-09
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           Pneumococcal conjugate PCV15, polysaccharide CRM197 conjugate, adjuvant, PF
+CVX_1                    215
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2027-10-09
+Recommended_Date         2027-10-09
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2015-06-23
+Date_Updated             2022-01-31
+Forecast_Test_Type       Recommended based on interval
+Changed_In_Version       4.19
+General_Description      This test case describes when a patient has received PCV15, that a dose of PPSV should be forecast.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2022-0004
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2022-0004
+Test_Case_Name           Adult Patient 65 years has received PCV20
+DOB                      1961-10-09
+gender                   M
+Series_Status            Complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           Pneumococcal conjugate PCV20, polysaccharide CRM197 conjugate, adjuvant, PF
+CVX_1                    216
+Evaluation_Status_1      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2015-06-23
+Date_Updated             2022-01-31
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.19
+General_Description      This test case describes when a patient has received PCV20, that no additional doses should be forecast.  Series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2022-0010
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2022-0010
+Test_Case_Name           Adult Patient 66 years has received PCV13 and PCV20
+DOB                      1960-10-09
+gender                   M
+Series_Status            Complete
+Date_Administered_1      2025-10-09
+Vaccine_Name_1           PREVNAR 13
+CVX_1                    133
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2015-06-23
+Date_Updated             2022-03-01
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.21
+General_Description      This test case describes when a patient has received PCV20 (due to provider not having PPSV23 vaccine in stock) after a previous dose of PCV13, that the dose is valid.  No additional doses should be forecast.  Series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2022-0011
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2022-0011
+Test_Case_Name           Adult Patient 66 years has received PCV15 and PCV20
+DOB                      1960-10-09
+gender                   M
+Series_Status            Complete
+Date_Administered_1      2025-10-09
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2015-06-23
+Date_Updated             2022-03-01
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.21
+General_Description      This test case describes when a patient has received PCV20 (due to provider not having PPSV23 vaccine in stock) after a previous dose of PCV15, that the dose is valid.  No additional doses should be forecast.  Series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2022-0012
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2022-0012
+Test_Case_Name           Adult Patient 66 years has received PCV15 and PPSV
+DOB                      1960-10-09
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2025-10-09
+Vaccine_Name_1           Pneumococcal conjugate PCV15, polysaccharide CRM197 conjugate, adjuvant, PF
+CVX_1                    215
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           PNEUMOVAX 23
+CVX_2                    33
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2015-06-23
+Date_Updated             2022-04-04
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.22
+General_Description      This test case describes when a patient has been administered a dose of PCV15 and a dose of PPSV that the doses are valid.  The series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2022-0072
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2022-0072
+Test_Case_Name           Dose # 1 PCV15 at age 18 months
+DOB                      2025-04-09
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2026-12-04
+Recommended_Date         2026-12-04
+Past_Due_Date            2026-12-04
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2013-01-01
+Date_Updated             2022-09-15
+Forecast_Test_Type       Recommended based on minimum interval from previous dose (catch-up)
+Changed_In_Version       4.27
+General_Description      This test case describes when dose #1 of the PCV15 vaccine is administered at age 18 months that the dose is considered to be valid and the patient is on a catch-up schedule.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2026/12/04`, recommended `2026/12/04`, past due `2026/12/04`.
+
+### 2022-0073
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2022-0073
+Test_Case_Name           Dose # 4 PCV15 at 1 year.  Series complete.
+DOB                      2025-10-09
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2025-12-09
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-02-09
+Vaccine_Name_2           VAXNEUVANCE
+CVX_2                    215
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-04-09
+Vaccine_Name_3           VAXNEUVANCE
+CVX_3                    215
+MVX_3                    MSD
+Evaluation_Status_3      Valid
+Date_Administered_4      2026-10-09
+Vaccine_Name_4           VAXNEUVANCE
+CVX_4                    215
+MVX_4                    MSD
+Evaluation_Status_4      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: At Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-11-04
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.27
+General_Description      This test case describes when dose #4 of the PCV15 vaccine is administered at age 12 months that the dose is considered to be valid.  The series is complete.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2022-0074
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2022-0074
+Test_Case_Name           Dose # 1 PCV15 at age 6 weeks-4 days
+DOB                      2026-09-01
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2026-11-10
+Recommended_Date         2027-01-01
+Past_Due_Date            2027-02-28
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: At Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2022-09-15
+Forecast_Test_Type       Recommended based on age
+Changed_In_Version       4.27
+General_Description      This test case describes when dose #1 of the PCV15 vaccine is administered at 6 weeks - 4 days that the dose is considered to be valid.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2026/11/10`, recommended `2027/01/01`, past due `2027/02/28`.
+
+### 2023-0001
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2023-0001
+Test_Case_Name           Adult Patient has received one PPSV23 one dose of PCV 13, and one dose of PCV15
+DOB                      1956-01-09
+gender                   M
+Series_Status            Complete
+Date_Administered_1      2021-01-09
+Vaccine_Name_1           PNEUMOVAX 23
+CVX_1                    33
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2021-10-09
+Vaccine_Name_2           PREVNAR 13
+CVX_2                    133
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-10-09
+Vaccine_Name_3           VAXNEUVANCE
+CVX_3                    215
+MVX_3                    MSD
+Evaluation_Status_3      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2015-06-23
+Date_Updated             2023-04-03
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.30
+General_Description      This test case describes when a patient has been administered a dose of PPSV23, PCV 13, and one dose of PCV15, that no additional doses should be forecast.  Series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2023-0002
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2023-0002
+Test_Case_Name           Adult Patient has received PCV13 and PPSV23 and PCV20 at five years later
+DOB                      1955-10-09
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2020-10-09
+Vaccine_Name_1           PREVNAR 13
+CVX_1                    133
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2021-10-09
+Vaccine_Name_2           PNEUMOVAX 23
+CVX_2                    33
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-10-09
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2015-06-23
+Date_Updated             2023-04-03
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.30
+General_Description      This test case describes that when a patient is greater than or equal to age 65 years with a history of PCV13, PPSV23 and a dose of PCV 20 at 5 years after the previous dose, that no additional doses are recommended.  The series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2023-0025
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2023-0025
+Test_Case_Name           Dose #1,#2, and #3 PCV15 Dose # 4 PCV20 at 12 months.  Series complete.
+DOB                      2025-10-09
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2025-12-09
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-02-09
+Vaccine_Name_2           VAXNEUVANCE
+CVX_2                    215
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-04-09
+Vaccine_Name_3           VAXNEUVANCE
+CVX_3                    215
+MVX_3                    MSD
+Evaluation_Status_3      Valid
+Date_Administered_4      2026-10-09
+Vaccine_Name_4           PREVNAR 20
+CVX_4                    216
+MVX_4                    PFR
+Evaluation_Status_4      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: At Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-11-04
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.34
+General_Description      This test case describes when a patient that is 12 months of age and is administered dose #1, dose#2, and dose #3 as PCV15 and dose #4 administered as PCV20 vaccine that the doses are considered to be valid.  The series is complete.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2023-0026
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2023-0026
+Test_Case_Name           Dose # 1 PCV 20 at age 6 weeks-4 days
+DOB                      2026-09-01
+gender                   M
+Series_Status            Not complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2026-11-10
+Recommended_Date         2027-01-01
+Past_Due_Date            2027-02-28
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: At Absolute Minimum
+Date_Added               2013-01-01
+Date_Updated             2023-11-27
+Forecast_Test_Type       Recommended based on age
+Changed_In_Version       4.34
+General_Description      This test case describes when a child is administered the first dose of a Pneumococcal vaccine as PCV20 at 6 weeks - 4 days that the dose is considered to be valid.  Another dose should be forecast.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2026/11/10`, recommended `2027/01/01`, past due `2027/02/28`.
+
+### 2023-0027
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2023-0027
+Test_Case_Name           Patient is a child with four doses of PCV20.  Series complete.
+DOB                      2025-10-09
+gender                   M
+Series_Status            Complete
+Date_Administered_1      2025-12-09
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-02-09
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Date_Administered_3      2026-04-09
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Date_Administered_4      2026-10-09
+Vaccine_Name_4           PREVNAR 20
+CVX_4                    216
+MVX_4                    PFR
+Evaluation_Status_4      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     Age: At Minimum
+Date_Added               2013-01-01
+Date_Updated             2025-11-04
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.34
+General_Description      This test case describes when a patient that is less than 12 months and has been administered four doses of PCV20  that the doses are considered to be valid.  The series is complete.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2024-0062
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2024-0062
+Test_Case_Name           Adult Patient 67 years with a dose of PCV21
+DOB                      1959-10-09
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           CAPVAXIVE
+CVX_1                    327
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2024-08-07
+Date_Updated             2024-08-23
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.39
+General_Description      This test case describes when a patient that is 67 years old and has been administered a dose of the PCV 21 vaccine that the dose is valid.  The series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2024-0063
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2024-0063
+Test_Case_Name           Adult Patient 68 years with a dose of PPSV23 and PCV21
+DOB                      1958-10-09
+gender                   M
+Series_Status            Complete
+Date_Administered_1      2025-10-09
+Vaccine_Name_1           PNEUMOVAX 23
+CVX_1                    33
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           CAPVAXIVE
+CVX_2                    327
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2024-08-07
+Date_Updated             2024-08-23
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.39
+General_Description      This test case describes when a patient that is 68 years old has been administered a dose of the PPSV23 vaccine and a dose of the PCV 21 vaccine that the doses are valid.  The series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2024-0064
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2024-0064
+Test_Case_Name           Adult Patient 80 years with a dose of PCV15 and PCV21.
+DOB                      1946-10-09
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2025-10-09
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           CAPVAXIVE
+CVX_2                    327
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2024-08-07
+Date_Updated             2024-08-23
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.39
+General_Description      This test case describes when a patient that is 80 years old has been administered a dose of the PCV15 and a dose of PCV 21 vaccine that the doses are valid.  The series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2024-0082
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2024-0082
+Test_Case_Name           Patient is 50 years of age and has not been administered a dose of the Pneumococcal vaccine.
+DOB                      1976-10-09
+gender                   F
+Series_Status            Not complete
+Forecast_#               1
+Earliest_Date            2026-10-09
+Recommended_Date         2026-10-09
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     No doses administered
+Date_Added               2024-10-30
+Date_Updated             2024-11-07
+Forecast_Test_Type       Recommended based on age
+Changed_In_Version       4.40
+General_Description      This test case describes when a patient that is 50 years old and has not been administered a dose of the PCV vaccine, that a dose should be forecast.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2024-0083
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2024-0083
+Test_Case_Name           Patient is 50 years of age and has been administered a dose of the Pneumococcal vaccine (PCV20)
+DOB                      1976-10-09
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           PREVNAR 20
+CVX_1                    216
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid Test
+Date_Added               2024-10-30
+Date_Updated             2024-11-07
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.40
+General_Description      This test case describes when a patient that is 50 years of age and has been administered a dose of the Pneumococcal vaccine (PCV 20), that the dose is valid.  Series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2024-0084
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2024-0084
+Test_Case_Name           Patient is 55 years of age and has been administered a dose of the Pneumococcal vaccine (PCV 21)
+DOB                      1971-10-09
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           CAPVAXIVE
+CVX_1                    327
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid Test
+Date_Added               2024-10-30
+Date_Updated             2024-11-07
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.40
+General_Description      This test case describes when a patient that is 55 years of age and has been administered a dose of the Pneumococcal vaccine (PCV 21), that the dose is valid.  Series is complete
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2024-0102
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2024-0102
+Test_Case_Name           Patient is 47 years of age and was administered a previous dose of PPSV23
+DOB                      1979-02-09
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2026-02-09
+Vaccine_Name_1           PNEUMOVAX 23
+CVX_1                    33
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2029-02-09
+Recommended_Date         2029-02-09
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2024-12-10
+Date_Updated             2024-12-12
+Forecast_Test_Type       Recommended based on age
+Changed_In_Version       4.41
+General_Description      This test case describes when a patient that is 47 years of age and was administered a previous dose of PPSV23 that the dose is valid.  Another dose should be forecast.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2025-0001
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2025-0001
+Test_Case_Name           Patient is 55 years of age and has been administered a dose of the Pneumococcal vaccine (PCV15)
+DOB                      1971-09-24
+gender                   M
+Series_Status            Not complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2027-10-09
+Recommended_Date         2027-10-09
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2025-01-15
+Date_Updated             2025-01-21
+Forecast_Test_Type       Recommend based on interval
+Changed_In_Version       4.42
+General_Description      This test case describes when a patient that is 55 years of age and has been administered a dose of the Pneumococcal (PCV15) vaccine, that the dose is valid.  Another dose should be forecast.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2025-0002
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2025-0002
+Test_Case_Name           Patient is 55 years of age and has been administered two doses of the Pneumococcal vaccine (PCV15 & PPSV23)
+DOB                      1971-09-24
+gender                   M
+Series_Status            Complete
+Date_Administered_1      2025-10-09
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           PNEUMOVAX 23
+CVX_2                    33
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2025-01-15
+Date_Updated             2025-01-21
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.42
+General_Description      This test case describes when a patient that is 55 years of age and has been administered two doses of the Pneumococcal (PCV15 and PPSV23) vaccine, that the doses are valid. The series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2025-0003
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2025-0003
+Test_Case_Name           Patient is 52 years of age and has been administered two doses of the Pneumococcal vaccine (PCV15 & PCV21))
+DOB                      1974-10-09
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2025-10-09
+Vaccine_Name_1           VAXNEUVANCE
+CVX_1                    215
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           CAPVAXIVE
+CVX_2                    327
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2025-01-15
+Date_Updated             2025-01-21
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.42
+General_Description      This test case describes when a patient that is 52 years of age and has been administered two doses of the Pneumococcal (PCV 15 & PCV21) vaccine, that the doses are valid.  Series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2025-0004
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2025-0004
+Test_Case_Name           Patient is 53 years of age and has been administered a previous dose of PCV13 vaccine
+DOB                      1972-06-16
+gender                   F
+Series_Status            Not complete
+Date_Administered_1      2024-10-02
+Vaccine_Name_1           PREVNAR 13
+CVX_1                    133
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2025-10-02
+Recommended_Date         2025-10-02
+Vaccine_Group            PCV
+Assessment_Date          2025-09-30
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2025-01-15
+Date_Updated             2025-10-09
+Forecast_Test_Type       Recommended based on interval
+Reason_For_Change        v4.45 Test case name, CVX Code, and description of test case have been updated per the discontinuation of the PCV13 vaccine announced on January 23, 2024, by Pfizer. Last PCV13 Lot Expiration Date was 09/30/2025. Test case has been locked in time so the PCV13 will always happen before 09/30/2025.
+Changed_In_Version       4.45
+General_Description      This test case describes when a patient that is currently 53 years of age and has been administered a previous dose of PCV13 vaccine, that the dose is valid.  Another dose should be forecast.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2025-0005
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2025-0005
+Test_Case_Name           Patient is 54 years of age and has been administered two doses of Pneumococcal (PCV13 and a dose of PCV20)  vaccine
+DOB                      1972-08-02
+gender                   M
+Series_Status            Complete
+Date_Administered_1      2022-10-09
+Vaccine_Name_1           PREVNAR 13
+CVX_1                    133
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2026-10-09
+Vaccine_Name_2           PREVNAR 20
+CVX_2                    216
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Vaccine_Group            PCV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2025-01-15
+Date_Updated             2025-01-23
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.42
+General_Description      This test case describes when a patient that is 54 years of age has been administered two doses of Pneumococcal (PCV13 & PCV 20), that the doses are valid.  Series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2025-0036
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2025-0036
+Test_Case_Name           Dose 1 of PCV 13 at 2 months
+DOB                      2023-06-04
+gender                   M
+Series_Status            Not complete
+Date_Administered_1      2023-08-04
+Vaccine_Name_1           PREVNAR 13
+CVX_1                    133
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Forecast_#               2
+Earliest_Date            2023-09-01
+Recommended_Date         2023-10-04
+Past_Due_Date            2023-12-01
+Vaccine_Group            PCV
+Assessment_Date          2023-08-04
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2025-10-09
+Date_Updated             2025-10-10
+Forecast_Test_Type       Recommended based on age
+Changed_In_Version       4.45
+General_Description      This test case describes when a child was administered a dose of PCV13 (historically) at 2 months of age that the dose was valid.  Another dose should be forecast.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`2`, earliest `2023/09/01`, recommended `2023/10/04`, past due `2023/12/01`.
+
+### 2025-0037
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2025-0037
+Test_Case_Name           Dose #1 and 2 PCV13 at 2 and 4 months with Dose #3 PCV20 at 6 months
+DOB                      2025-03-29
+gender                   M
+Series_Status            Not complete
+Date_Administered_1      2025-05-29
+Vaccine_Name_1           PREVNAR 13
+CVX_1                    133
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Date_Administered_2      2025-07-29
+Vaccine_Name_2           PREVNAR 13
+CVX_2                    133
+MVX_2                    PFR
+Evaluation_Status_2      Valid
+Date_Administered_3      2025-09-29
+Vaccine_Name_3           PREVNAR 20
+CVX_3                    216
+MVX_3                    PFR
+Evaluation_Status_3      Valid
+Forecast_#               4
+Earliest_Date            2026-03-29
+Recommended_Date         2026-03-29
+Past_Due_Date            2026-08-25
+Vaccine_Group            PCV
+Assessment_Date          2025-09-29
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2025-10-09
+Date_Updated             2025-10-10
+Forecast_Test_Type       Recommended based on age
+Changed_In_Version       4.45
+General_Description      This test case describes when a child was administered two valid doses of PCV13 (historically), and the third dose as PCV20 at an interval of 6 months that the doses were valid.  Another dose should be forecast.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`4`, earliest `2026/03/29`, recommended `2026/03/29`, past due `2026/08/25`.
+
+### 2023-0020
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2023-0020
+Test_Case_Name           Patient is 60 years of age and has been administered a RSV (Arexvy) vaccine dose
+DOB                      1966-09-06
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           Arexvy
+CVX_1                    303
+MVX_1                    SKB
+Evaluation_Status_1      Valid
+Vaccine_Group            RSV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2023-06-12
+Date_Updated             2025-07-15
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.32
+General_Description      This test case describes when a patient that is 60 years or older and has been administered a dose of the RSV vaccine, that the dose is valid.  The series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2023-0029
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2023-0029
+Test_Case_Name           Patient is a newborn and has received a dose of the RSV (Beyfortus) vaccine
+DOB                      2026-08-10
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2026-10-02
+Vaccine_Name_1           BEYFORTUS
+CVX_1                    306
+MVX_1                    PMC
+Evaluation_Status_1      Valid
+Vaccine_Group            RSV
+Assessment_Date          2026-10-02
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2023-06-12
+Date_Updated             2026-09-17
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        v4.47 Rolled test case Seasonal Recommendation Dates forward from 2025-2026 to 2026-2027.
+v4.44 Rolled test case Seasonal Recommendation Dates forward from 2024-2025 to 2025-2026.
+v4.37 Rolled test case Seasonal Recommendation Dates forward from 2023-2024 to 2024-2025.
+Changed_In_Version       4.47
+General_Description      This test case describes that when a patient that is a newborn infant and has been administered a dose of the RSV (Beyfortus) vaccine, that the dose is valid.  The series is complete.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2024-0012
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2024-0012
+Test_Case_Name           Patient is 52 years of age and has been administered a RSV (Arexvy) vaccine dose
+DOB                      1974-09-09
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           Arexvy
+CVX_1                    303
+MVX_1                    SKB
+Evaluation_Status_1      Valid
+Vaccine_Group            RSV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2023-06-12
+Date_Updated             2025-07-15
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        V4.40 Due to changes in the guidance where RSV vaccination is recommended for one singular lifetime regardless of when or why that dose was administered including pregnancy. Once a single dose is administered it can be considered valid. No further doses are recommended at this time.
+v 4.35 This test case was turned off.
+Changed_In_Version       4.40
+General_Description      This test case describes when a patient that is 52 years of age and has been administered a dose of the RSV (Arexvy) vaccine, that the dose is valid.  The series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2024-0055
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2024-0055
+Test_Case_Name           Patient is almost 75 years of age and hasn't been administered any doses of the RSV vaccine
+DOB                      1951-11-09
+gender                   F
+Series_Status            Not complete
+Forecast_#               1
+Earliest_Date            2026-11-09
+Recommended_Date         2026-11-09
+Vaccine_Group            RSV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     No Doses: Forecast Test
+Date_Added               2023-06-12
+Date_Updated             2025-11-10
+Forecast_Test_Type       Recommended based on age
+Reason_For_Change        v4.45: Updated Forecast Dose Number from 0 to 1. 0 is illogical. A patient with no doses administered should have a forecast dose number of 1.
+Changed_In_Version       4.45
+General_Description      This test case describes that when a patient is an adult who is not 75 years or older and has not been administered a dose of the RSV vaccine, that a dose should be forecast.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2024-0056
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2024-0056
+Test_Case_Name           Patient is 75 years of age and has been administered a RSV (Arexvy) vaccine dose
+DOB                      1951-09-06
+gender                   M
+Series_Status            Complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           Arexvy
+CVX_1                    303
+MVX_1                    SKB
+Evaluation_Status_1      Valid
+Vaccine_Group            RSV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2023-06-12
+Date_Updated             2024-08-05
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.38
+General_Description      This test case describes when a patient that is 75 years or older and has been administered a dose of the RSV vaccine, that the dose is valid.  The series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2024-0057
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2024-0057
+Test_Case_Name           Patient is 80 years of age and has been administered a RSV (mResvia) vaccine dose
+DOB                      1946-09-25
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           mRESVIA
+CVX_1                    326
+MVX_1                    MOD
+Evaluation_Status_1      Valid
+Vaccine_Group            RSV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2023-06-12
+Date_Updated             2024-08-05
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.38
+General_Description      This test case describes when a patient that is 80 years or older and has been administered a dose of the RSV vaccine, that the dose is valid.  The series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2025-0008
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2025-0008
+Test_Case_Name           Patient is a one-month-old infant who has been administered a dose of RSV (Clesrovimab) vaccine
+DOB                      2026-10-02
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2026-11-02
+Vaccine_Name_1           ENFLONSIA
+CVX_1                    332
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Vaccine_Group            RSV
+Assessment_Date          2026-11-02
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2025-07-03
+Date_Updated             2026-09-17
+Forecast_Test_Type       Not recommended: series complete
+Reason_For_Change        v4.47 Rolled test case Seasonal Recommendation Dates forward from 2025-2026 to 2026-2027.
+Changed_In_Version       4.47
+General_Description      This test case describes when a patient is a one-month-old infant who has been administered a dose of the RSV vaccine (Clesrovimab), that the dose is valid.  The series is complete.
+```
+
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+
+### 2025-0009
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2025-0009
+Test_Case_Name           Patient is 49 years of age and has been administered a dose of the RSV (Abrysvo) vaccine
+DOB                      1977-05-28
+gender                   F
+Series_Status            Complete
+Date_Administered_1      2026-10-09
+Vaccine_Name_1           ABRYSVO
+CVX_1                    305
+MVX_1                    PFR
+Evaluation_Status_1      Valid
+Vaccine_Group            RSV
+Assessment_Date          2026-10-09
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_Added               2025-07-15
+Date_Updated             2025-07-17
+Forecast_Test_Type       Not recommended: series complete
+Changed_In_Version       4.44
+General_Description      This test case describes when a patient that is 49 years of age and has been administered a dose of the RSV (Abrysvo) vaccine, that the dose is valid.  The series is complete.
+```
+
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+
+### 2025-0010
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2025-0010
+Test_Case_Name           Patient is an infant who has been administered a dose of Abrysvo at 1 month of age
+DOB                      2026-11-01
+gender                   M
+Series_Status            Not complete
+Date_Administered_1      2026-12-01
+Vaccine_Name_1           ABRYSVO
+CVX_1                    305
+MVX_1                    PFR
+Evaluation_Status_1      Not Valid
+Evaluation_Reason_1      Inadvertent Vaccine
+Forecast_#               1
+Earliest_Date            2026-12-01
+Recommended_Date         2026-12-01
+Vaccine_Group            RSV
+Assessment_Date          2026-12-01
+Evaluation_Test_Type     Inadvertent Vaccine
+Date_Added               2025-07-15
+Date_Updated             2026-09-17
+Forecast_Test_Type       Recommended based on Interval from Inadvertent Vaccine
+Reason_For_Change        v4.47 Rolled test case Seasonal Recommendation Dates forward from 2025-2026 to 2026-2027.
+Changed_In_Version       4.47
+General_Description      This test case describes when a patient that is 1 month old and has been administered a dose of the RSV (Abrysvo) vaccine, that the dose is not valid. Another dose should forecast.
+```
+
+**cicada answers:** status `Not Complete`, forecast #`1`, earliest `2026/12/01`, recommended `2026/12/01`, past due `2026/12/01`.
+
 
 ## Underlying-conditions cases (v4.6 — predate the supporting data)
 
@@ -901,7 +3955,7 @@ Forecast_Test_Type       Recommended based on Condition
 Changed_In_Version       4.5
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2023-UC-0048
 
@@ -927,7 +3981,7 @@ Forecast_Test_Type       Recommended based on Condition
 Changed_In_Version       4.5
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`1`, earliest `2026/10/01`, recommended `null`, past due `null`.
 
 ### 2023-UC-0049
 
@@ -957,7 +4011,7 @@ Forecast_Test_Type       Not Recommended: Series Complete
 Changed_In_Version       4.5
 ```
 
-**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`2`, earliest `2026/10/01`, recommended `null`, past due `null`.
 
 ### 2023-UC-0050
 
@@ -990,7 +4044,7 @@ Forecast_Test_Type       Recommended based on interval
 Changed_In_Version       4.5
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`2`, earliest `2026/10/01`, recommended `null`, past due `null`.
 
 ### 2023-UC-0051
 
@@ -1022,7 +4076,7 @@ Forecast_Test_Type       Recommended based on Condition
 Changed_In_Version       4.5
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Not Recommended`, forecast #`1`, earliest `2026/09/01`, recommended `2026/09/01`, past due `2026/09/01`.
 
 ### 2025-UC-0010
 

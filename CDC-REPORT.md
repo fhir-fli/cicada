@@ -1,11 +1,11 @@
-# Eighteen defects to report to CDC — CDSi 4.66-508
+# Nineteen defects to report to CDC — CDSi 4.66-508
 
 Found on 4.65-508. All nine were checked again on 2026-11-28 against 4.66-508
 (published 2026-10-09), in its Excel and its XML, and all nine are still there.
 Its release notes mention none of them.
 
 Found while running cicada against the published test cases. Findings 1-3 and
-7-14 are defects in the **supporting data**, 15, 16 and 17 are gaps in the **logic
+7-14 are defects in the **supporting data**, 15, 16, 17 and 19 are gaps in the **logic
 specification**, 4 and 18 are defective **test
 expectations**, 6 is an indication asked for by a test and carried by no series
 that could apply to that patient, and 5 is the underlying-conditions workbook as
@@ -631,11 +631,11 @@ Out and Contraindicated groups alike.
 
 ---
 
-## 18. Four test cases name a series type for a dose that Table 8-14 does not select
+## 18. Three test cases name a series type for a dose that Table 8-14 does not select
 
 Added 2026-12-30.
 
-The underlying-conditions workbook gives each dose a `Series_Type_n`. In four
+The underlying-conditions workbook gives each dose a `Series_Type_n`. In three
 cases the best patient series under Table 8-14, read with the supporting
 data's Equivalent Series Groups, is of the other type, or no one series gives
 the expected evaluations.
@@ -647,10 +647,6 @@ the expected evaluations.
   rule 3 of Table 8-14 the standard series is not a best patient series while
   a risk prioritized series stands in group 2. The evaluation status (Valid)
   and the forecast agree with the row; only the series type differs.
-- **`2023-UC-0049` (RSV, observation 200, age 5 days, one dose of CVX 306).**
-  The row says `risk`. "RSV 1-dose series" (standard) is Complete with that
-  dose, so it is a best patient series by rule 1. Status and forecast agree
-  with the row.
 - **`2016-UC-0133` (Polio, observation 054, adult, five doses of CVX 10).**
   The row expects all five doses Valid, each `standard`. "Polio 4-dose
   series" is complete at dose 4 and evaluates dose 5 Extraneous; "Polio risk
@@ -666,5 +662,58 @@ series negates the need for completion of this series", Polio 4.65) show it
 names the equivalent group, one way, per series. A sentence in section 8.8
 would settle it; cicada read it as a shared label until 2026-12-30.
 
-Cicada reports each dose's evaluation from the series its vaccine group
-forecast was made from (FORECASTVG-1).
+Cicada reports each dose's evaluation from each best patient series, one
+vaccine group forecast for each (FORECASTVG-1, finding 19).
+
+`2023-UC-0049` (RSV, observation 200) stood here on 2026-12-30 and was
+withdrawn the same day: its row says `risk`, and "RSV risk under 20 months
+series", though Aged Out in the 4.66 season data, is a best patient series by
+rule 2 of Table 8-14 and carries the dose as Valid. The row is right.
+
+---
+
+## 19. Chapter 9 says to blend best patient series of one type; the domain rules give each its own forecast
+
+Added 2026-12-30. Logic specification v4.6, read 2026-12-30 (PDF pages 92 to
+96 and 105 to 106).
+
+A single-antigen vaccine group can have several best patient series of the
+same series type: for every child, "Pneumococcal 4-dose series" and
+"Pneumococcal 50+ 1-dose PCV series" (series groups 1 and 3, not equivalent)
+are both best under Table 8-14, as "Vaccine Recommendation Category
+Determination.docx" in the 4.66-508 supporting data says ("This includes
+identifying the routine age-based adult series for a pediatric patient").
+
+- The Chapter 9 introduction says "it is important to only blend best patient
+  series of the same series type (e.g., risk with risk and standard with
+  standard)".
+- DEFFORECAST-012: "A vaccine group forecast must be made for exactly one
+  series group." DEFFORECAST-016: "A vaccine group forecast made for a single
+  antigen vaccine group must contain exactly one patient series forecast."
+  SINGLEANTVG-1 gives the forecast "the patient series status of the patient
+  series forecast contained", singular.
+- SINGLEANTVG-2 speaks of "all the patient series forecasts contained in the
+  vaccine group forecast", plural.
+
+Section 9.2 gives no rule for the status of a blended single-antigen
+forecast. Blending the two pneumococcal series by Table 9-4, the multiple
+antigen table, makes an infant's forecast Not Recommended (the 50+ series is
+before its minimum age to start), where the healthy test cases expect Not
+Complete. Giving each best patient series its own vaccine group forecast
+agrees with every one of the 1,425 test rows that does not already differ for
+another recorded reason. Cicada did the first until 2026-12-30 and now does
+the second.
+
+**Asked of CDC:** in a single-antigen vaccine group, is there one vaccine group
+forecast for each best patient series, and should the Chapter 9 introduction
+and SINGLEANTVG-2 say so?
+
+A second question, on Table 8-14 rule 3: a risk prioritized patient series
+that is itself Not Recommended or Aged Out still removes the standard series
+of an equivalent series group. A woman over 75 whose record carries an
+undated pregnancy has "RSV risk pregnant 1-dose series" (Not Recommended) as
+the prioritized series of group 2, and "RSV 75 years+ 1-dose series", which
+names group 2 as equivalent, is then not a best patient series: she reads
+Not Recommended for a dose that is due. Cicada keeps the standard series in
+that case, a stated departure. Should rule 3 ask for a risk series that is
+Not Complete or Complete?

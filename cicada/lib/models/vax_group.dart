@@ -409,7 +409,7 @@ class VaxGroup {
 
       // SELECTB-19 and SELECTB-5 count doses and need no forecast date.
       // Until 2026-12-30 they sat inside the date test above, so a series
-      // with no forecast date (Contraindicated, or Not Complete and on hold)
+      // with no forecast date (Contraindicated; no other reaches scoring in CDC's data)
       // was scored on the product path alone, and a patient with three
       // valid Japanese Encephalitis doses in one series was answered from
       // another that read the second dose not valid.
@@ -606,8 +606,9 @@ class VaxGroup {
       // so sections 8.3 to 8.7 as written select no prioritized series and
       // the vaccine group gets no forecast, where CDC's own test cases expect
       // 'Contraindicated' (2016-UC-0179, 2016-UC-0180, 2016-UC-0203). It is
-      // scored by the in-process rules; having no forecast dates, only the
-      // product path condition of Table 8-9 can award it points. This is
+      // scored by the in-process rules; having no forecast dates, the
+      // completable and can-finish-earliest conditions of Table 8-9 award
+      // it nothing, and the other three are scored. This is
       // reached only by a group with no default series (Table 8-3's fifth
       // rule takes the others first). Until
       // 2026-12-30 the first series listed in the group stood in instead.
