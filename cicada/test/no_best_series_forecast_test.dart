@@ -143,6 +143,26 @@ void main() {
     );
   });
 
+  test('a forecast blended from a complete series and one that needs a dose '
+      'describes the dose that is needed', () {
+    // CDC healthy case 2013-0594 (born 2010-03-04, three infant PCV doses)
+    // assessed at 51. "Pneumococcal 4-dose series" and "Pneumococcal 50+
+    // 1-dose PCV series" are both best standard series (their series groups
+    // are not equivalent), and Table 9-4 makes the forecast Not Complete
+    // from the second. The reason and dose number had come from the first:
+    // "Patient series is complete", and no dose number.
+    final result = evaluateForForecast(_assessedOn('2013-0594', '2061-03-05'));
+    final forecast = result.vaccineGroupForecasts['Pneumococcal']!.single;
+    expect(forecast.contributingSeries, hasLength(2));
+    expect(forecast.status, SeriesStatus.notComplete);
+    expect(forecast.earliestDate, isNotNull);
+    expect(
+      forecast.forecastReason,
+      isNot(ForecastReason.patientSeriesIsComplete),
+    );
+    expect(forecast.doseNumber, isNotNull);
+  });
+
   test('an aged-out child is not judged by a series they are too young to '
       'start', () {
     // CDC case 2023-UC-0050: a 19-month-old given nirsevimab. No RSV series

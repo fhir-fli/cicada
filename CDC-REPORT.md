@@ -566,7 +566,7 @@ https://github.com/fhir-fli/cicada/blob/main/CDSI-OE-ADJUDICATED.md.
 
 ---
 
-## 17. A contraindicated series with a valid dose has no class, so its vaccine group gets no forecast
+## 17. A contraindicated series with a valid dose has no class, so a series group with no default series gets no forecast
 
 Added 2026-12-30.
 
@@ -582,9 +582,10 @@ that holds a valid dose fits none of them:
   'Not Complete';
 - **zero valid doses** (section 8.6) needs no valid dose.
 
-Where the series group has a default patient series, Table 8-3's fifth rule
-has already made it the prioritized patient series (none complete, none
-in-process). Where it has none, there is no score, no prioritized patient
+Where the series group has a default patient series and more than one
+scorable series, Table 8-3's fifth rule has already made the default the
+prioritized patient series (none complete, none in-process); with one scorable
+series, the second rule has taken that one. Where it has none, there is no score, no prioritized patient
 series (section 8.7), no best patient series (Table 8-14) and no vaccine group
 forecast. Japanese Encephalitis group 1 and Meningococcal B group 1 have no
 default series, and the test cases expect a forecast: `2016-UC-0179` and `2016-UC-0180` (Japanese Encephalitis)
@@ -597,8 +598,10 @@ group whose series are all contraindicated.
 
 Where the group has no default series, Cicada classes a contraindicated
 series with a satisfied target dose as in-process and scores it by section
-8.5. Such a series has no forecast dates, so of Table 8-9's conditions only
-the product path can award it points.
+8.5. Such a series has no forecast date, so the two conditions of Table 8-9
+that need one (completable, SELECTB-3; can finish earliest, SELECTB-11) award
+it nothing; the product path, most valid doses (SELECTB-19) and closest to
+completion (SELECTB-5) are scored.
 
 **The same gap for an Aged Out series, and a question on Table 8-3.** A child
 with two Hib doses seen again at 7 years has several Hib series that hold
@@ -620,7 +623,8 @@ the letter, Table 8-1 describes section 8.2 as determining "if one scorable
 patient series is superior to the other scorable patient series", and the
 glossary calls a scorable patient series "a relevant patient series that has
 been selected for further consideration as a potential prioritized patient
-series". No test case separates the two readings. **Question:** in Table 8-3's
+series" and a prioritized patient series "a scorable patient series within a
+series group". No test case separates the two readings. **Question:** in Table 8-3's
 fifth rule, must the default patient series be a scorable patient series?
 Cicada reads the rule by its letter (any relevant default series), for Aged
 Out and Contraindicated groups alike.

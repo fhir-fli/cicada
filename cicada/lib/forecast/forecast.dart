@@ -735,8 +735,25 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
             if (g != null) partSeriesGroupNames.add(g);
           }
 
-          final vaxInfo = _extractForecastVaccineInfo(part.first);
+          // Table 9-4 and SINGLEANTVG-2 take the status and dates from the
+          // series that still need a dose, so the dose number, the vaccine
+          // and the reason are read from those first. Until 2026-12-30 they
+          // came from the first series listed: an adult with a complete
+          // childhood pneumococcal series and the 50+ dose due read "Not
+          // Complete, overdue" with the reason "Patient series is complete"
+          // and no dose number.
+          final needing = part
+              .where((s) => s.shouldRecieveAnotherDose)
+              .toList();
+          final vaxInfo = _extractForecastVaccineInfo(
+            needing.isEmpty ? part.first : needing.first,
+          );
           final detail = _forecastDetail(part);
+          // A series that needs a dose may carry no reason; a finished
+          // series' reason must not stand in for it.
+          final blendedReason = needing.isEmpty
+              ? detail.reason
+              : _forecastDetail(needing).reason;
           (result[groupName] ??= <VaccineGroupForecast>[]).add(
             VaccineGroupForecast(
               vaccineGroupName: groupName,
@@ -761,7 +778,7 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
                   ? partSeriesGroupNames.first
                   : null,
               supportingReferences: _supportingReferences(patient, part),
-              forecastReason: detail.reason,
+              forecastReason: blendedReason,
               administrativeGuidance: detail.guidance,
               contraindicatedCvxCodes: detail.contraCvx,
               contributingSeries: part,

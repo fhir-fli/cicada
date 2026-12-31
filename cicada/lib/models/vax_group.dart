@@ -397,26 +397,6 @@ class VaxGroup {
           series.score -= 3;
         }
 
-        /// A scorable patient series has the most valid doses.
-        if (numberOfValidDosesForSeries == maxNumberOfValidDoses) {
-          if (numberOfSeriesWithMaxValidDoses == 1) {
-            series.score += 2;
-          }
-        } else {
-          series.score -= 2;
-        }
-
-        /// A scorable patient series is closest to completion.
-        final missingDoses =
-            (series.series.seriesDose?.length ?? 99) - series.targetDose - 1;
-        if (missingDoses == minNumDosesToCompleteASeries) {
-          if (numberOfSeriesClosestToCompletion == 1) {
-            series.score += 2;
-          }
-        } else {
-          series.score -= 2;
-        }
-
         /// A scorable patient series can finish earliest.
         if (forecastFinishDate == earliestFinishDate) {
           if (numberOfSeriesWithEarliestFinishDate == 1) {
@@ -425,6 +405,32 @@ class VaxGroup {
         } else {
           series.score -= 1;
         }
+      }
+
+      // SELECTB-19 and SELECTB-5 count doses and need no forecast date.
+      // Until 2026-12-30 they sat inside the date test above, so a series
+      // with no forecast date (Contraindicated, or Not Complete and on hold)
+      // was scored on the product path alone, and a patient with three
+      // valid Japanese Encephalitis doses in one series was answered from
+      // another that read the second dose not valid.
+      /// A scorable patient series has the most valid doses.
+      if (numberOfValidDosesForSeries == maxNumberOfValidDoses) {
+        if (numberOfSeriesWithMaxValidDoses == 1) {
+          series.score += 2;
+        }
+      } else {
+        series.score -= 2;
+      }
+
+      /// A scorable patient series is closest to completion.
+      final missingDoses =
+          (series.series.seriesDose?.length ?? 99) - series.targetDose - 1;
+      if (missingDoses == minNumDosesToCompleteASeries) {
+        if (numberOfSeriesClosestToCompletion == 1) {
+          series.score += 2;
+        }
+      } else {
+        series.score -= 2;
       }
     }
 

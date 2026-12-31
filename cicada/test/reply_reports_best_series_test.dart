@@ -113,6 +113,27 @@ void main() {
         final reply = buildImmdsResponse(result);
         final sent = _replyRows(reply);
         expect(sent, expected, reason: id);
+        // No dose loses its evaluation: a dose some series of an antigen
+        // evaluated is reported for that antigen by some series. (A series
+        // group with no default whose started series are all Aged Out would
+        // select no series, Table 8-3 and section 8.3; no patient in CDC's
+        // 4.66 data reaches that, and this fails the day one does.)
+        final reported = {
+          for (final e in reportedEvaluations(result))
+            '${e.dose.doseId}|${e.series.targetDisease}',
+        };
+        for (final antigen in result.agMap.values) {
+          for (final series in antigen.groups.values.expand((g) => g.series)) {
+            for (final dose in series.doses) {
+              if (dose.evalStatus == null) continue;
+              expect(
+                reported,
+                contains('${dose.doseId}|${antigen.targetDisease}'),
+                reason: '$id ${series.series.seriesName}',
+              );
+            }
+          }
+        }
         // Each evaluation has its own id, and the id names dose, disease
         // and series group.
         final ids = [

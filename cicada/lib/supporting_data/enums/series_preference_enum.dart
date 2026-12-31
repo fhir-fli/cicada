@@ -26,41 +26,27 @@ enum SeriesPreference {
   none;
 
   static SeriesPreference? fromString(String? string) {
-    switch (string) {
-      case '1':
-        return SeriesPreference.one;
-      case '2':
-        return SeriesPreference.two;
-      case '3':
-        return SeriesPreference.three;
-      case '4':
-        return SeriesPreference.four;
-      case '5':
-        return SeriesPreference.five;
-      case '6':
-        return SeriesPreference.six;
-      case '7':
-        return SeriesPreference.seven;
-      case '8':
-        return SeriesPreference.eight;
-      case '9':
-        return SeriesPreference.nine;
-      case '10':
-        return SeriesPreference.ten;
-      case '':
-        return SeriesPreference.none;
-      default:
-        // A number this enum has no case for must not pass as "no
-        // preference"; text that is not a number (n/a) is none stated.
-        if (string != null && int.tryParse(string.trim()) != null) {
-          throw FormatException('Series Preference $string has no case');
-        }
-        return null;
+    if (string == null) return null;
+    final text = string.trim();
+    if (text.isEmpty) return SeriesPreference.none;
+    // Text that is not a number (n/a) states no preference. A number must
+    // be one of the ranks below: one that is not must not pass as "none".
+    final number = num.tryParse(text);
+    if (number == null) return null;
+    const ranks = [one, two, three, four, five, six, seven, eight, nine, ten];
+    if (number != number.roundToDouble() ||
+        number < 1 ||
+        number > ranks.length) {
+      throw FormatException('Series Preference $string has no case');
     }
+    return ranks[number.toInt() - 1];
   }
 
-  static SeriesPreference? fromJson(Object? json) =>
-      json is String ? fromString(json) : null;
+  static SeriesPreference? fromJson(Object? json) => switch (json) {
+    final String text => fromString(text),
+    final num number => fromString('$number'),
+    _ => null,
+  };
 
   @override
   String toString() {

@@ -843,6 +843,22 @@ series of any antigen.
   2018-UC-0002 MenACWY and 2016-UC-0043 HepB); one CDC forecast comparison
   changed, 2016-UC-0153's dose number (2 to 1, in its ruling).
   `tool/equivalent_groups_census.dart`, `tool/multi_forecast_census.dart`.
+- A consequence to know: a dose is reported from the series behind the forecast,
+  under that series' name, and that series may not be the one the dose was given
+  in. A 51-year-old with two infant PCV doses is forecast from "Pneumococcal 50+
+  1-dose PCV series" (the childhood series is Aged Out and set aside), and the
+  reply reads both infant doses "Not Valid, Age: Too Young" for that series; main
+  read dose 1 valid from the childhood series (130 of 42,193 synthetic runs).
+  Not changed; the forecast is right. Put to Grey 2026-12-30.
+- A forecast blended from several best series of one type (Table 9-4,
+  SINGLEANTVG-2) takes its dose number, vaccine and reason from the series that
+  still need a dose. In-process scoring counts most valid doses (SELECTB-19) and
+  closest to completion (SELECTB-5) for a series with no forecast date.
+- NOT reachable in 4.66, guarded by the sweep in
+  `test/reply_reports_best_series_test.dart`: a series group with no default
+  whose started series are all Aged Out or Not Recommended selects no series
+  (26 groups have no default; none has two such series for one patient in
+  112,558 synthetic runs).
 - Every evaluation step runs (Figure 6-1): a dose that fails age or interval
   still records its live virus conflict and vaccine reasons.
 - KNOWN DEVIATIONS around Table 8-14, all in `forecast.dart`: an Aged Out or
