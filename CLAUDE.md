@@ -902,7 +902,10 @@ series of any antigen.
   75+ dose; found by `tool/dismissed_risk_census.dart`). Adds a forecast, never
   removes one. An undated pregnancy series also yields to another Not Complete risk
   series of its own group (`_riskFallback`): a woman of 65 with heart disease keeps
-  the RSV 50-74 dose (outside review, 2026-12-31; same on main). CDC-REPORT.md finding 19.
+  the RSV 50-74 dose (outside review, 2026-12-31; main loses it). There the one
+  forecast replaces the pregnant series' and the 75+ one, and since she may be pregnant
+  it names only the vaccine both series prefer (Abrysvo), the reason
+  pregnancy-timing-unknown and the pregnant series' guidance (`_possiblePregnancy`). CDC-REPORT.md finding 19.
   (3) a contraindicated series the patient is too young to start is not best.
   (4) with no best series a forecast is still made when every group's
   prioritized series is Aged Out, Not Recommended or Contraindicated.

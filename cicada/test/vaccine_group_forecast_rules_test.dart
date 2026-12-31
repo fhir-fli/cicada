@@ -164,6 +164,13 @@ void main() {
     );
     expect(due.status, SeriesStatus.notComplete);
     expect(due.earliestDate, VaxDate(2011, 5, 1));
+    // She may be pregnant: only Abrysvo, the reason, and CDC's guidance.
+    expect(due.forecastCvxCodes, ['305']);
+    expect(due.forecastReasons, [ForecastReason.pregnancyTimingUnknown]);
+    expect(
+      due.administrativeGuidance,
+      contains('not licensed for pregnant women'),
+    );
     expect(
       jsonEncode(buildImmdsResponse(result).toJson()),
       contains('pregnancy-timing-unknown'),

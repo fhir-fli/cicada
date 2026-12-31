@@ -171,6 +171,22 @@ void main() {
     expect(find.textContaining('Risk'), findsNothing);
   });
 
+  testWidgets('a pregnancy that cannot be dated is on the card', (
+    tester,
+  ) async {
+    final rsv = ForecastService.runForecastOnChart(_pregnantAdult())
+        .vaccineGroupForecasts['RSV']!
+        .where((f) => f.isRiskForecast)
+        .toList();
+    await _pump(tester, rsv);
+    await tester.tap(find.text('RSV'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(ForecastReason.pregnancyTimingUnknown.toString()),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('a contraindicated card names the antigens still due and their '
       'dates', (tester) async {
     final forecast = ForecastService.runForecastOnChart(_pertussisAllergy())

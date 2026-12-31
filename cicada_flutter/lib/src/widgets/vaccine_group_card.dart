@@ -76,10 +76,12 @@ class VaccineGroupCard extends StatelessWidget {
                   _infoRow(context, 'Still needed', needed),
                 if (forecast.status == SeriesStatus.notComplete ||
                     ForecastView.stillNeeded(forecast) != null) ...[
-                  if (forecast.forecastReason?.isOnHold ?? false)
+                  if ((forecast.forecastReason?.isOnHold ?? false) ||
+                      forecast.forecastReason ==
+                          ForecastReason.pregnancyTimingUnknown)
                     _infoRow(
                       context,
-                      'On hold',
+                      forecast.forecastReason!.isOnHold ? 'On hold' : 'Note',
                       forecast.forecastReason.toString(),
                     ),
                   if (forecast.doseNumber != null)

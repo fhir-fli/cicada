@@ -309,8 +309,8 @@ no_series_pick_outside_engine_test.dart; cicada/tool/equivalent_groups_census.da
 and multi_forecast_census.dart, 2026-12-30; CDC-REPORT.md findings 17 and 18]
 
 **Disagreements.** Each disagreeing case was printed with every populated
-column of CDC's row and the engine's answer [src: CDSI-DISPUTED-CASES.md] and
-put to an evidence review (OpenEvidence) against current ACIP
+column of CDC's row and the engine's answer [src: CDSI-DISPUTED-CASES.md], and
+23 of the 35 were put to an evidence review (OpenEvidence) against current ACIP
 recommendations. 20 of the 35 rulings cite that review (2016-UC-0060 for
 its undated transplant only; reading its name against its dates is our own
 classification), four RSV cases (2023-UC-0047, -0048, -0050,

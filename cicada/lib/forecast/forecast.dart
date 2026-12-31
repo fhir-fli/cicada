@@ -257,6 +257,39 @@ bool _dismissed(VaxSeries pri) =>
     pri.seriesStatus == SeriesStatus.notRecommended ||
     _undatedPregnancy(pri);
 
+/// What [best] must still say when it stands in ([_riskFallback]) for a
+/// series that waits for a pregnancy date: the patient may be pregnant, so the
+/// vaccines are those both series prefer (Table 6-25's preferable vaccines of
+/// each series' next dose) and the waiting series' guidance goes along. For
+/// RSV that leaves Abrysvo; CDC's guidance on the pregnant series says Arexvy
+/// and Mresvia "are not licensed for pregnant women". Null when [best] stands
+/// for itself or the two share no vaccine (an infant's antibody).
+({List<String> cvx, List<String> desc, String? guidance})? _possiblePregnancy(
+  VaxSeries best,
+  VaxAntigen antigen,
+) {
+  final waiting =
+      antigen.groups[best.seriesGroupKey]?.prioritizedSeries.firstOrNull;
+  if (waiting == null || waiting == best || !_undatedPregnancy(waiting)) {
+    return null;
+  }
+  List<Vaccine> preferable(VaxSeries s) =>
+      s.series.seriesDose?.elementAtOrNull(s.targetDose)?.preferableVaccine ??
+      const [];
+  final own = {for (final v in preferable(best)) v.cvx};
+  final shared = [
+    for (final v in preferable(waiting))
+      if (v.cvx != null && own.contains(v.cvx)) v,
+  ];
+  if (shared.isEmpty) return null;
+  final guidance = waiting.administrativeGuidance.trim();
+  return (
+    cvx: [for (final v in shared) v.cvx!],
+    desc: [for (final v in shared) v.vaccineType ?? v.cvx!],
+    guidance: guidance.isEmpty ? null : guidance,
+  );
+}
+
 /// KNOWN DEVIATION from Table 8-14 (section 8.8), rule 3 only: a risk
 /// prioritized series that is Aged Out, Not Recommended or waiting for a
 /// pregnancy date ([_undatedPregnancy]), with no [_riskFallback], or a
@@ -700,8 +733,14 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
           // series could carry a dose number and dates left from its
           // candidate dates.
           final due = best.seriesStatus == SeriesStatus.notComplete;
-          final vaxInfo = _extractForecastVaccineInfo(best);
+          final ownVaccines = _extractForecastVaccineInfo(best);
           final detail = _forecastDetail(<VaxSeries>[best]);
+          final pregnancy = _possiblePregnancy(best, antigen);
+          final vaxInfo = (
+            cvx: pregnancy?.cvx ?? ownVaccines.cvx,
+            desc: pregnancy?.desc ?? ownVaccines.desc,
+            doseNum: ownVaccines.doseNum,
+          );
           (result[groupName] ??= <VaccineGroupForecast>[]).add(
             VaccineGroupForecast(
               vaccineGroupName: groupName,
@@ -723,9 +762,18 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
               antigensNeedingDose: due && best.shouldRecieveAnotherDose
                   ? <String>[antigen.targetDisease]
                   : const <String>[],
-              forecastReason: detail.reason,
-              forecastReasons: detail.reasons,
-              administrativeGuidance: detail.guidance,
+              forecastReason:
+                  detail.reason ??
+                  (pregnancy == null
+                      ? null
+                      : ForecastReason.pregnancyTimingUnknown),
+              forecastReasons: [
+                ...detail.reasons,
+                if (pregnancy != null) ForecastReason.pregnancyTimingUnknown,
+              ],
+              administrativeGuidance: pregnancy == null
+                  ? detail.guidance
+                  : [?detail.guidance, ?pregnancy.guidance].join('\n'),
               contraindicatedCvxCodes: detail.contraCvx,
               contributingSeries: <VaxSeries>[best],
             ),
