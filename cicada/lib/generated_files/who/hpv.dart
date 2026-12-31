@@ -11,7 +11,7 @@ final AntigenSupportingData whoHpv = AntigenSupportingData.fromJson({
       'seriesType': 'Standard',
       'requiredGender': ['Female'],
       'selectSeries': {
-        'defaultSeries': 'Yes',
+        'defaultSeries': 'No',
         'productPath': 'No',
         'seriesGroupName': 'Standard',
         'seriesGroup': '1',
@@ -66,13 +66,12 @@ final AntigenSupportingData whoHpv = AntigenSupportingData.fromJson({
       'targetDisease': 'HPV',
       'vaccineGroup': 'HPV',
       'seriesType': 'Standard',
-      'equivalentSeriesGroups': '1',
       'requiredGender': ['Female'],
       'selectSeries': {
         'defaultSeries': 'No',
         'productPath': 'No',
         'seriesGroupName': 'Standard',
-        'seriesGroup': '2',
+        'seriesGroup': '1',
         'seriesPriority': 'A',
         'seriesPreference': '2',
         'minAgeToStart': '21 years',

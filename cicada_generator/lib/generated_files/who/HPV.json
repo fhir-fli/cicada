@@ -11,7 +11,7 @@
                 "Female"
             ],
             "selectSeries": {
-                "defaultSeries": "Yes",
+                "defaultSeries": "No",
                 "productPath": "No",
                 "seriesGroupName": "Standard",
                 "seriesGroup": "1",
@@ -66,7 +66,6 @@
             "targetDisease": "HPV",
             "vaccineGroup": "HPV",
             "seriesType": "Standard",
-            "equivalentSeriesGroups": "1",
             "requiredGender": [
                 "Female"
             ],
@@ -74,7 +73,7 @@
                 "defaultSeries": "No",
                 "productPath": "No",
                 "seriesGroupName": "Standard",
-                "seriesGroup": "2",
+                "seriesGroup": "1",
                 "seriesPriority": "A",
                 "seriesPreference": "2",
                 "minAgeToStart": "21 years"

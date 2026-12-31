@@ -912,9 +912,31 @@ series of any antigen.
   recommends the vaccines of all of them (FORECASTVG-9). Over 42,193 synthetic
   patients no Not Complete forecast and no dose evaluation changed. FORECASTDN-2
   was already implemented. `test/vaccine_group_forecast_rules_test.dart`.
-- Still open: Tables 8-9 and 8-11 code the n/a cells as 0; "can start earliest"
-  (SELECTB-14) reads the seasonal start date, the specification defines no "start
-  date" (CDC-REPORT.md finding 20).
+- Scoring, 2026-12-31 (`VaxGroup`, `test/series_scoring_test.dart`, one test per
+  condition): the forecast finish date is the earliest date plus the latest minimum
+  interval of the remaining doses (SELECTB-12; until then it added a field no series
+  has, so it was always the earliest date); a series with no finish date is not
+  completable and cannot finish earliest (SELECTB-3, -11); an n/a cell of Tables 8-9
+  and 8-11 gives its points to every series that meets the condition (it was scored
+  0, which the tables write where they mean it). Over 42,193 synthetic patients the
+  changes together move nothing; the finish date alone moved 22 HepB forecasts.
+- Still open: "can start earliest" (SELECTB-14) reads the seasonal start date; the
+  specification defines no "start date" (CDC-REPORT.md finding 20, with the reading
+  of SELECTB-12 and of n/a).
+- WHO mode, 2026-12-31: alternative schedules (PCV 2+1 and 3+0, rotavirus RV1 and
+  RV5, HPV 1-dose and 2-dose) are one series group, as in CDC's rotavirus data; as
+  two groups each patient got two forecasts and a finished child was still due the
+  other schedule. The 1-dose HPV series is not a default: with it as default an
+  unvaccinated 25-year-old got the 1-dose series. The workbooks had CVX 116 and 119
+  the wrong way round (116 is pentavalent RotaTeq), so two RotaTeq doses read as a
+  complete RV1 series. `test/who_series_group_test.dart`. An infant with one PCV
+  dose is forecast on 3+0 (it finishes earlier), one with none on 2+1.
+- 🔴 WHO data known wrong, not fixed (each needs WHO's own text, its own PR): OPV
+  and measles-rubella vaccines conflict for 28 days in our sheet, where WHO's Table 3
+  (updated December 2026, read 2026-12-31) says OPV can be given at any time before
+  or after them; the OPV and RV1 conflict has no source; CVX 163 is Bexsero, not
+  MenAfriVac; 215 is PCV15, not PCV20 (216); 152 is unspecified PCV, not PCV15;
+  rotavirus stops at 8 months where WHO recommends it to 24 months.
 - Table 8-3's fifth rule takes the default series of the group, scorable or not
   (SELECTB-7 defines default on a relevant series; until 2026-12-30 it looked among
   scorable series only), so a child who started Hib and aged out reads Aged Out

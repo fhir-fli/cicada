@@ -137,12 +137,11 @@ final AntigenSupportingData whoPneumococcal = AntigenSupportingData.fromJson({
       'targetDisease': 'Pneumococcal',
       'vaccineGroup': 'PCV',
       'seriesType': 'Standard',
-      'equivalentSeriesGroups': '1',
       'selectSeries': {
         'defaultSeries': 'No',
         'productPath': 'No',
         'seriesGroupName': 'Standard',
-        'seriesGroup': '2',
+        'seriesGroup': '1',
         'seriesPriority': 'A',
         'seriesPreference': '2',
       },

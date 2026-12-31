@@ -253,12 +253,52 @@ class VaxGroup {
     return completeSeries;
   }
 
-  /// Section 8.5, In-Process Patient Series.
+  /// SELECTB-12: "The forecast finish date for a scorable patient series must
+  /// be calculated as the earliest date of the patient series forecast made
+  /// from the scorable patient series plus the latest minimum interval from
+  /// the remaining target dose(s)." Read as written: the one interval that
+  /// ends latest, not the sum (asked of CDC, CDC-REPORT.md finding 20). Null
+  /// when the forecast has no earliest date.
+  ///
+  /// Until 2026-12-31 this added the minimum interval of the allowable
+  /// interval, a field no series in CDC's data has, so the finish date was
+  /// always the earliest date.
+  VaxDate? _forecastFinishDate(VaxSeries series) {
+    final earliest = series.candidateEarliestDate;
+    if (earliest == null) return null;
+    var finish = earliest;
+    final remaining =
+        series.series.seriesDose?.skip(series.targetDose) ??
+        const Iterable<SeriesDose>.empty();
+    for (final dose in remaining) {
+      for (final interval in series.activeIntervals(dose, earliest)) {
+        final end = earliest.changeNullable(interval.minInt);
+        if (end != null && end > finish) finish = end;
+      }
+    }
+    return finish;
+  }
+
+  /// SELECTB-3: the forecast finish date of [series] when it is completable
+  /// ("the forecast finish date is less than the maximum age date of the last
+  /// target dose"), else null. A series with no forecast date is not.
+  VaxDate? _completableFinishDate(VaxSeries series) {
+    final finish = _forecastFinishDate(series);
+    return finish != null && finish < series.series.maxAgeDate(dob)
+        ? finish
+        : null;
+  }
+
+  /// Section 8.5, In-Process Patient Series, and section 8.6, No Valid Doses,
+  /// share one reading of their tables (8-9 and 8-11): where the column "true
+  /// for two or more scorable patient series" says n/a, the points do not
+  /// depend on how many series meet the condition, so each that does gets
+  /// them; where it says 0, sharing the condition earns nothing. Until
+  /// 2026-12-31 n/a was scored as 0, though the same tables write 0 where
+  /// they mean it. No sentence of the specification explains the n/a.
   List<VaxSeries> scoreInProcessSeries(List<VaxSeries> inProcessSeries) {
     /// Find what is the maximum number of valid doses in a series
     /// While we're at it, count how many series have that many doses
-    var numberOfProductSeriesWithAllValidDoses = 0;
-    var numberOfCompletableSeries = 0;
     var maxNumberOfValidDoses = 0;
     var numberOfSeriesWithMaxValidDoses = 0;
     var minNumDosesToCompleteASeries = 99;
@@ -271,61 +311,14 @@ class VaxGroup {
           .where((element) => element.evalStatus == EvalStatus.valid)
           .length;
 
-      /// A scorable patient series is a product patient series and has all
-      /// valid doses.
-      /// A patient series must be considered a product patient series if the
-      /// product path flag is 'Y' for the select patient series.
-      /// "All valid doses" means every dose evaluated in the series (valid
-      /// or notValid) received a Valid status. We check against doses (all
-      /// administered doses distributed to the series), not evaluatedDoses
-      /// (which only contains valid doses by construction).
-      final totalEvaluatedDoses = series.doses
-          .where(
-            (d) =>
-                d.evalStatus == EvalStatus.valid ||
-                d.evalStatus == EvalStatus.notValid,
-          )
-          .length;
-      if (series.series.selectSeries?.productPath == Binary.yes &&
-          totalEvaluatedDoses > 0 &&
-          numberOfValidDosesForSeries == totalEvaluatedDoses) {
-        numberOfProductSeriesWithAllValidDoses++;
-      }
-
-      /// The forecast finish date for a scorable patient series must be
-      /// calculated as the earliest date of the patient series forecast made
-      /// from the scorable patient series plus the latest minimum interval from
-      /// the remaining target dose(s).
-      var forecastFinishDate = series.candidateEarliestDate;
-      if (forecastFinishDate != null) {
-        for (
-          var i = series.targetDose;
-          i < (series.series.seriesDose?.length ?? 0);
-          i++
-        ) {
-          forecastFinishDate = forecastFinishDate!.change(
-            series.series.seriesDose?[i].allowableInterval?.minInt ?? '0 days',
-          );
-        }
-
-        /// A patient series must be considered completable if the forecast
-        /// finish date is less than the maximum age date of the last target
-        /// dose.
-        final maxAgeDateLastTargetDose = series.series.maxAgeDate(dob);
-
-        if (forecastFinishDate! < maxAgeDateLastTargetDose) {
-          numberOfCompletableSeries++;
-
-          /// A scorable patient series can finish earliest.
-          /// A patient series can finish earliest if the patient series is
-          /// completable and the forecast finish date is on or before the
-          /// forecast finish date in all other completable patient series.
-          if (forecastFinishDate < earliestFinishDate) {
-            earliestFinishDate = forecastFinishDate;
-            numberOfSeriesWithEarliestFinishDate = 1;
-          } else if (forecastFinishDate == earliestFinishDate) {
-            numberOfSeriesWithEarliestFinishDate++;
-          }
+      /// A scorable patient series can finish earliest (SELECTB-11).
+      final finishDate = _completableFinishDate(series);
+      if (finishDate != null) {
+        if (finishDate < earliestFinishDate) {
+          earliestFinishDate = finishDate;
+          numberOfSeriesWithEarliestFinishDate = 1;
+        } else if (finishDate == earliestFinishDate) {
+          numberOfSeriesWithEarliestFinishDate++;
         }
       }
 
@@ -368,50 +361,32 @@ class VaxGroup {
       if (series.series.selectSeries?.productPath == Binary.yes &&
           totalEvalDoses > 0 &&
           numberOfValidDosesForSeries == totalEvalDoses) {
-        if (numberOfProductSeriesWithAllValidDoses == 1) {
-          series.score += 2;
-        }
+        series.score += 2;
       } else {
         series.score -= 2;
       }
 
-      var forecastFinishDate = series.candidateEarliestDate;
-      if (forecastFinishDate != null) {
-        for (
-          var i = series.targetDose;
-          i < (series.series.seriesDose?.length ?? 0);
-          i++
-        ) {
-          forecastFinishDate = forecastFinishDate!.change(
-            series.series.seriesDose?[i].allowableInterval?.minInt ?? '0 days',
-          );
-        }
-        final maxAgeDateLastTargetDose = series.series.maxAgeDate(dob);
+      /// A scorable patient series is completable.
+      final finishDate = _completableFinishDate(series);
+      series.score += finishDate != null ? 3 : -3;
 
-        /// A scorable patient series is completable.
-        if (forecastFinishDate! < maxAgeDateLastTargetDose) {
-          if (numberOfCompletableSeries == 1) {
-            series.score += 3;
-          }
-        } else {
-          series.score -= 3;
+      /// A scorable patient series can finish earliest (SELECTB-11: "if the
+      /// patient series is completable and the forecast finish date is on or
+      /// before the forecast finish date in all other completable patient
+      /// series").
+      if (finishDate != null && finishDate == earliestFinishDate) {
+        if (numberOfSeriesWithEarliestFinishDate == 1) {
+          series.score += 1;
         }
-
-        /// A scorable patient series can finish earliest.
-        if (forecastFinishDate == earliestFinishDate) {
-          if (numberOfSeriesWithEarliestFinishDate == 1) {
-            series.score += 1;
-          }
-        } else {
-          series.score -= 1;
-        }
+      } else {
+        series.score -= 1;
       }
 
       // SELECTB-19 and SELECTB-5 count doses and need no forecast date.
       // Until 2026-12-30 they sat inside the date test above, so a series
-      // with no forecast date (Contraindicated; no other reaches scoring
-      // in CDC's data)
-      // was scored on the product path alone, and a patient with three
+      // with no forecast date (Contraindicated; no other reaches scoring in
+      // CDC's data) was scored on the product path alone, and a patient with
+      // three
       // valid Japanese Encephalitis doses in one series was answered from
       // another that read the second dose not valid.
       /// A scorable patient series has the most valid doses.
@@ -444,8 +419,6 @@ class VaxGroup {
   ) {
     var earliestStartDate = VaxDate.max();
     var numberOfSeriesWithEarliestStartDate = 0;
-    var numberOfCompletableSeries = 0;
-    var numberOfProductSeries = 0;
     for (final series in zeroValidDosesSeries) {
       /// A scorable patient series can start earliest.
       /// A patient series must be considered start earliest if the start date
@@ -462,35 +435,6 @@ class VaxGroup {
         } else if (startDate == earliestStartDate) {
           numberOfSeriesWithEarliestStartDate++;
         }
-      }
-
-      /// A scorable patient series is completable.
-      var forecastFinishDate = series.candidateEarliestDate;
-      if (forecastFinishDate != null) {
-        for (
-          var i = series.targetDose;
-          i < (series.series.seriesDose?.length ?? 0);
-          i++
-        ) {
-          forecastFinishDate = forecastFinishDate!.change(
-            series.series.seriesDose?[i].allowableInterval?.minInt ?? '0 days',
-          );
-        }
-        final maxAgeDateLastTargetDose = series.series.maxAgeDate(dob);
-
-        /// A scorable patient series is completable.
-        /// A patient series must be considered completable if the forecast
-        /// finish date is less than the maximum age date of the last target
-        /// dose.
-        if (forecastFinishDate! < maxAgeDateLastTargetDose) {
-          numberOfCompletableSeries++;
-        }
-      }
-
-      /// A patient series must be considered a product patient series if the
-      /// product path flag is 'Y' for the select patient series.
-      if (series.series.selectSeries?.productPath == Binary.yes) {
-        numberOfProductSeries++;
       }
     }
 
@@ -516,38 +460,12 @@ class VaxGroup {
       }
 
       /// A scorable patient series is completable.
-      var forecastFinishDate = series.candidateEarliestDate;
-      if (forecastFinishDate != null) {
-        for (
-          var i = series.targetDose;
-          i < (series.series.seriesDose?.length ?? 0);
-          i++
-        ) {
-          forecastFinishDate = forecastFinishDate!.change(
-            series.series.seriesDose?[i].allowableInterval?.minInt ?? '0 days',
-          );
-        }
-        final maxAgeDateLastTargetDose = series.series.maxAgeDate(dob);
-
-        /// A scorable patient series is completable.
-        /// A patient series must be considered completable if the forecast
-        /// finish date is less than the maximum age date of the last target
-        /// dose.
-        if (forecastFinishDate! < maxAgeDateLastTargetDose) {
-          if (numberOfCompletableSeries == 1) {
-            series.score += 1;
-          }
-        } else {
-          series.score -= 1;
-        }
-      }
+      series.score += _completableFinishDate(series) != null ? 1 : -1;
 
       /// A patient series must be considered a product patient series if the
       /// product path flag is 'Y' for the select patient series.
       if (series.series.selectSeries?.productPath == Binary.yes) {
-        if (numberOfProductSeries == 1) {
-          series.score -= 1;
-        }
+        series.score -= 1;
       } else {
         series.score += 1;
       }

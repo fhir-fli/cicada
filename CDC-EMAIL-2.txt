@@ -79,7 +79,7 @@ Finding 20: "Meningococcal ACWY risk 2-23 month" has no upper age, and four test
 
 The series has no indication end age, no maximum age to start, no maximum age on a dose and no series preference; its doses 1 to 3 are skipped from 7 months and dose 4 has no minimum age. So it is a relevant, Not Complete series for a never-vaccinated person of any age. Under SELECTSCORE-2 its priority A then keeps the priority B "risk 1-dose series" from being scorable for observations 070 and 164, and under Tables 8-5 and 8-11 it ties with "risk 2-dose series", with no series preference for SELECTBEST-2 to break the tie. Test cases 2016-UC-0114, 2016-UC-0123, 2016-UC-0128 and 2016-UC-0129 expect the 2-dose or the 1-dose series. Should the series carry a maximum age to start of 2 years, and the three priority A series a series preference?
 
-Two smaller questions: SELECTB-14 speaks of a series' "start date", which the specification does not define; and in SELECTB-12, is "the latest minimum interval from the remaining target dose(s)" one interval or the sum over the remaining doses?
+Three smaller questions: SELECTB-14 speaks of a series' "start date", which the specification does not define; in SELECTB-12, is "the latest minimum interval from the remaining target dose(s)" one interval or the sum over the remaining doses? And in Tables 8-9 and 8-11, does "n/a" under "true for two or more scorable patient series" mean that every series meeting the condition gets its points?
 
 One more test case belongs with finding 5 of my first email: 2016-UC-0165 (pneumococcal, the same interval question as 2016-UC-0173 and 2016-UC-0178).
 

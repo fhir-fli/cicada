@@ -28,7 +28,7 @@
                     "preferableVaccine": [
                         {
                             "vaccineType": "Rotavirus, monovalent (RV1)",
-                            "cvx": "116",
+                            "cvx": "119",
                             "beginAge": "6 weeks",
                             "endAge": "8 months",
                             "forecastVaccineType": "Y"
@@ -37,7 +37,7 @@
                     "allowableVaccine": [
                         {
                             "vaccineType": "Rotavirus, monovalent (RV1)",
-                            "cvx": "116",
+                            "cvx": "119",
                             "beginAge": "6 weeks",
                             "endAge": "8 months"
                         },
@@ -71,7 +71,7 @@
                     "preferableVaccine": [
                         {
                             "vaccineType": "Rotavirus, monovalent (RV1)",
-                            "cvx": "116",
+                            "cvx": "119",
                             "beginAge": "6 weeks",
                             "endAge": "8 months",
                             "forecastVaccineType": "Y"
@@ -80,7 +80,7 @@
                     "allowableVaccine": [
                         {
                             "vaccineType": "Rotavirus, monovalent (RV1)",
-                            "cvx": "116",
+                            "cvx": "119",
                             "beginAge": "6 weeks",
                             "endAge": "8 months"
                         },
@@ -100,12 +100,11 @@
             "targetDisease": "Rotavirus",
             "vaccineGroup": "Rotavirus",
             "seriesType": "Standard",
-            "equivalentSeriesGroups": "1",
             "selectSeries": {
                 "defaultSeries": "No",
                 "productPath": "Yes",
                 "seriesGroupName": "Standard",
-                "seriesGroup": "2",
+                "seriesGroup": "1",
                 "seriesPriority": "A",
                 "seriesPreference": "2"
             },
@@ -122,7 +121,7 @@
                     "preferableVaccine": [
                         {
                             "vaccineType": "Rotavirus, pentavalent (RV5)",
-                            "cvx": "119",
+                            "cvx": "116",
                             "beginAge": "6 weeks",
                             "endAge": "8 months",
                             "forecastVaccineType": "Y"
@@ -131,7 +130,7 @@
                     "allowableVaccine": [
                         {
                             "vaccineType": "Rotavirus, pentavalent (RV5)",
-                            "cvx": "119",
+                            "cvx": "116",
                             "beginAge": "6 weeks",
                             "endAge": "8 months"
                         },
@@ -165,7 +164,7 @@
                     "preferableVaccine": [
                         {
                             "vaccineType": "Rotavirus, pentavalent (RV5)",
-                            "cvx": "119",
+                            "cvx": "116",
                             "beginAge": "6 weeks",
                             "endAge": "8 months",
                             "forecastVaccineType": "Y"
@@ -174,7 +173,7 @@
                     "allowableVaccine": [
                         {
                             "vaccineType": "Rotavirus, pentavalent (RV5)",
-                            "cvx": "119",
+                            "cvx": "116",
                             "beginAge": "6 weeks",
                             "endAge": "8 months"
                         },
@@ -208,7 +207,7 @@
                     "preferableVaccine": [
                         {
                             "vaccineType": "Rotavirus, pentavalent (RV5)",
-                            "cvx": "119",
+                            "cvx": "116",
                             "beginAge": "6 weeks",
                             "endAge": "8 months",
                             "forecastVaccineType": "Y"
@@ -217,7 +216,7 @@
                     "allowableVaccine": [
                         {
                             "vaccineType": "Rotavirus, pentavalent (RV5)",
-                            "cvx": "119",
+                            "cvx": "116",
                             "beginAge": "6 weeks",
                             "endAge": "8 months"
                         },

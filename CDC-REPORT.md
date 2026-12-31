@@ -599,8 +599,8 @@ group whose series are all contraindicated.
 Where the group has no default series, Cicada classes a contraindicated
 series with a satisfied target dose as in-process and scores it by section
 8.5. Such a series has no forecast date, so the two conditions of Table 8-9
-that need one (completable, SELECTB-3; can finish earliest, SELECTB-11) award
-it nothing; the product path, most valid doses (SELECTB-19) and closest to
+that need one (completable, SELECTB-3; can finish earliest, SELECTB-11) are
+not true for it; the product path, most valid doses (SELECTB-19) and closest to
 completion (SELECTB-5) are scored.
 
 **The same gap for an Aged Out series, and a question on Table 8-3.** A child
@@ -768,8 +768,11 @@ with 12 weeks between the two doses where "risk 2-dose series" has 8.
 years (or its indications an end age), and should the three priority A
 series carry a series preference?
 
-Two smaller questions on the same sections. SELECTB-14 ("start earliest")
+Three smaller questions on the same sections. SELECTB-14 ("start earliest")
 speaks of a patient series' "start date", which the specification does not
 define. SELECTB-12 adds "the latest minimum interval from the remaining
 target dose(s)" to the earliest date: is that one interval, or the sum over
-the remaining doses?
+the remaining doses? Cicada reads one interval. And Tables 8-9 and 8-11 write
+"n/a" for some conditions under "true for two or more scorable patient
+series" and "0" for others: Cicada gives an n/a condition's points to every
+series that meets it. Is that the meaning?

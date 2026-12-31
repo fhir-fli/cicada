@@ -931,6 +931,10 @@ class VaxSeries {
     return filtered;
   }
 
+  /// The preferable intervals of [dose] in force on [date].
+  List<Interval> activeIntervals(SeriesDose dose, VaxDate date) =>
+      _filterIntervals(dose.preferableInterval, date);
+
   /// Get the last dose with evalStatus Valid or Not Valid (not inadvertent).
   /// This is the correct reference dose per CALCDTINT-1.
   VaxDose? _getLastValidOrNotValidDose() {
