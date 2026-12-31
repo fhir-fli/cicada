@@ -1,3 +1,7 @@
+/// CDSi Series Preference: the rank that breaks a tie between scored series
+/// (SELECTBEST-2). CDC's 4.66 data uses 1 to 10; until 2026-12-30 a 10 was
+/// read as no preference at all ("HepB Twinrix 4-dose series"). A value this
+/// does not know is an error, so the next one stops the build.
 enum SeriesPreference {
   one,
 
@@ -16,6 +20,8 @@ enum SeriesPreference {
   eight,
 
   nine,
+
+  ten,
 
   none;
 
@@ -39,9 +45,16 @@ enum SeriesPreference {
         return SeriesPreference.eight;
       case '9':
         return SeriesPreference.nine;
+      case '10':
+        return SeriesPreference.ten;
       case '':
         return SeriesPreference.none;
       default:
+        // A number this enum has no case for must not pass as "no
+        // preference"; text that is not a number (n/a) is none stated.
+        if (string != null && int.tryParse(string.trim()) != null) {
+          throw FormatException('Series Preference $string has no case');
+        }
         return null;
     }
   }
@@ -70,6 +83,8 @@ enum SeriesPreference {
         return '8';
       case SeriesPreference.nine:
         return '9';
+      case SeriesPreference.ten:
+        return '10';
       case SeriesPreference.none:
         return '';
     }

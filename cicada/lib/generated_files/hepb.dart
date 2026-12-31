@@ -3041,6 +3041,7 @@ final AntigenSupportingData hepb = AntigenSupportingData.fromJson({
         'seriesGroupName': 'Standard',
         'seriesGroup': '1',
         'seriesPriority': 'A',
+        'seriesPreference': '10',
         'maxAgeToStart': '60 years',
       },
       'seriesDose': [

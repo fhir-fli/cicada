@@ -168,18 +168,12 @@ class VaxGroup {
       if (completeSeries.length == 1) {
         return completeSeries.first;
       } else if (completeSeries.isEmpty) {
-        // SELECTB-16, with the KNOWN DEVIATION of [classifyScorableSeries]
-        // (CDC-REPORT.md finding 17): a Contraindicated series with a
-        // satisfied target dose counts as in-process here too, or this
-        // table's fifth rule would hand the group to its default series
-        // before that deviation is reached.
         final inProcessSeries = scorableSeries.where(
           (element) =>
               element.evaluatedTargetDose.values.contains(
                 TargetDoseStatus.satisfied,
               ) &&
-              (element.seriesStatus == SeriesStatus.notComplete ||
-                  element.seriesStatus == SeriesStatus.contraindicated),
+              element.seriesStatus == SeriesStatus.notComplete,
         );
         if (inProcessSeries.length == 1) {
           return inProcessSeries.first;
@@ -194,6 +188,12 @@ class VaxGroup {
           // child who had started Hib and aged out, whose default series
           // was not scorable, got no prioritized series here (and the
           // vaccine group forecast had lent the group its first series).
+          // The rule is read the same way whatever the series' status: a
+          // Contraindicated series is not in-process (SELECTB-16), so a
+          // contraindicated group that has a default is answered from it.
+          // Against this reading: Table 8-1 describes section 8.2 as
+          // choosing among scorable patient series. Asked of CDC in
+          // CDC-REPORT.md finding 17 (not sent).
           final defaultSeries = series
               .where(
                 (element) =>
@@ -600,7 +600,10 @@ class VaxGroup {
       // so sections 8.3 to 8.7 as written select no prioritized series and
       // the vaccine group gets no forecast, where CDC's own test cases expect
       // 'Contraindicated' (2016-UC-0179, 2016-UC-0180, 2016-UC-0203). It is
-      // scored as the series it would be without the contraindication. Until
+      // scored by the in-process rules; having no forecast dates, only the
+      // product path condition of Table 8-9 can award it points. This is
+      // reached only by a group with no default series (Table 8-3's fifth
+      // rule takes the others first). Until
       // 2026-12-30 the first series listed in the group stood in instead.
       // CDC-REPORT.md finding 17.
       final inProcessSeries = scorableSeries
@@ -645,11 +648,16 @@ class VaxGroup {
       // scorable patient series with the best ranked series preference".
       // Until 2026-12-30 this compared Series Priority, which section 8.1
       // has already used, and Series Preference was read nowhere, so a tie
-      // went to whichever series CDC's file lists first (the same series in
-      // all but the cases with no preference in the data). Series with the
-      // same preference, or none, stay in the data's order.
-      int rank(VaxSeries series) =>
-          series.series.selectSeries?.seriesPreference?.index ?? 99;
+      // went to whichever series CDC's file lists first. CDC does not list
+      // series in preference order (Hib group 1 runs 1, 3, 4, 5, 2). Series
+      // with the same preference, or none, stay in the data's order.
+      int rank(VaxSeries series) {
+        final preference = series.series.selectSeries?.seriesPreference;
+        return preference == null || preference == SeriesPreference.none
+            ? 99
+            : preference.index;
+      }
+
       final best = scoredSeries.map(rank).reduce((a, b) => a < b ? a : b);
       scoredSeries.retainWhere((element) => rank(element) == best);
       prioritizedSeries.addAll(scoredSeries);

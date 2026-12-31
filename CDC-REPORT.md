@@ -582,9 +582,12 @@ that holds a valid dose fits none of them:
   'Not Complete';
 - **zero valid doses** (section 8.6) needs no valid dose.
 
-With no class there is no score, no prioritized patient series (section 8.7),
-no best patient series (Table 8-14) and no vaccine group forecast. The test
-cases expect one: `2016-UC-0179` and `2016-UC-0180` (Japanese Encephalitis)
+Where the series group has a default patient series, Table 8-3's fifth rule
+has already made it the prioritized patient series (none complete, none
+in-process). Where it has none, there is no score, no prioritized patient
+series (section 8.7), no best patient series (Table 8-14) and no vaccine group
+forecast. Japanese Encephalitis group 1 and Meningococcal B group 1 have no
+default series, and the test cases expect a forecast: `2016-UC-0179` and `2016-UC-0180` (Japanese Encephalitis)
 and `2016-UC-0203` (Meningococcal B) each have one valid dose, an antigen
 contraindication, and an expected series status of Contraindicated.
 
@@ -592,8 +595,10 @@ contraindication, and an expected series status of Contraindicated.
 Complete', or say how a prioritized patient series is chosen for a series
 group whose series are all contraindicated.
 
-Cicada classes a contraindicated series with a satisfied target dose as
-in-process and scores it as it would be scored without the contraindication.
+Where the group has no default series, Cicada classes a contraindicated
+series with a satisfied target dose as in-process and scores it by section
+8.5. Such a series has no forecast dates, so of Table 8-9's conditions only
+the product path can award it points.
 
 **The same gap for an Aged Out series, and a question on Table 8-3.** A child
 with two Hib doses seen again at 7 years has several Hib series that hold
@@ -607,10 +612,18 @@ dose was fractional IPV, seen at 19, is answered from "Polio 4-dose series",
 which reads that dose not valid, where "Polio fIPV series" reads it valid; and
 an infant with one rotavirus dose given at 15 weeks, seen at 12 months, is
 answered from "Rotavirus 3-dose series" (dose too old) where "Rotavirus late
-start at 15 weeks 2-dose series" reads it valid. No test case separates the
-two readings. **Question:** in Table 8-3's fifth rule, must the default
-patient series be a scorable patient series? Cicada reads the rule by its
-letter (any relevant default series).
+start at 15 weeks 2-dose series" reads it valid. The same holds for a
+contraindicated group that has a default: a 19-year-old with one hepatitis A
+dose and a contraindication is answered from "HepA 2-dose series", which reads
+the dose not valid, where "HepA adult 2-dose series" reads it valid. Against
+the letter, Table 8-1 describes section 8.2 as determining "if one scorable
+patient series is superior to the other scorable patient series", and the
+glossary calls a scorable patient series "a relevant patient series that has
+been selected for further consideration as a potential prioritized patient
+series". No test case separates the two readings. **Question:** in Table 8-3's
+fifth rule, must the default patient series be a scorable patient series?
+Cicada reads the rule by its letter (any relevant default series), for Aged
+Out and Contraindicated groups alike.
 
 ---
 

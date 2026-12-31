@@ -856,12 +856,17 @@ series of any antigen.
 - Table 8-3's fifth rule takes the default series of the group, scorable or not
   (SELECTB-7 defines default on a relevant series; until 2026-12-30 it looked among
   scorable series only), so a child who started Hib and aged out reads Aged Out
-  from "Hib start at 2 months 4-dose series" with both doses evaluated. The
-  finding 17 deviation (a Contraindicated series with a satisfied dose is
-  in-process) applies in Table 8-3 as well as 8-5. Whether the default must be
-  scorable is asked of CDC in finding 17 (not sent). SELECTBEST-2's tie-break now
-  reads Series Preference (it read Series Priority); no CDC case and none of
-  42,193 synthetic runs changes.
+  from "Hib start at 2 months 4-dose series" with both doses evaluated. The same
+  letter answers a Contraindicated group that has a default (SELECTB-16: it is not
+  in-process), so the finding 17 deviation in `classifyScorableSeries` is reached
+  only by groups with no default (Japanese Encephalitis, Meningococcal B, risk
+  groups). Cost of the letter: the default may read a dose not valid that another
+  series reads valid (fractional-IPV adult; contraindicated 19-year-old with one
+  HepA dose). Whether the default must be scorable is asked of CDC in finding 17
+  (not sent). SELECTBEST-2's tie-break now reads Series Preference (it read Series
+  Priority, and a tie went to file order); CDC's preference 10 (HepB Twinrix
+  4-dose) was parsed as none, and an unknown number now stops the build.
+  `test/series_selection_test.dart`.
 - NOT changed, the table's letter: a risk series that is Not Complete takes the
   routine series' place even when its forecast has no date (a woman over 75 with
   an undated pregnancy record in RSV season gets "indicated in pregnancy, timing
