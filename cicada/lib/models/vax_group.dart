@@ -499,7 +499,6 @@ class VaxGroup {
       prioritizedSeries.add(tempPrioritizedSeries);
     } else {
       classifyScorableSeries(scorableSeries);
-      determineBestSeries();
     }
   }
 
@@ -609,20 +608,6 @@ class VaxGroup {
     }
   }
 
-  /// Section 8.8, Determine Best Patient Series.
-  void determineBestSeries() {
-    if (prioritizedSeries.length == 1) {
-      if (prioritizedSeries.first.seriesStatus == SeriesStatus.complete) {
-        bestSeries = prioritizedSeries.first;
-      } else if (prioritizedSeries.first.series.seriesType !=
-          SeriesType.evaluationOnly) {
-        if (prioritizedSeries.first.series.seriesType == SeriesType.risk) {
-          bestSeries = prioritizedSeries.first;
-        }
-      }
-    }
-  }
-
   String targetDisease;
   String vaccineGroup;
   String vaccineGroupName;
@@ -631,5 +616,4 @@ class VaxGroup {
   VaxDate dob;
   bool evidenceOfImmunity = false;
   List<VaxSeries> prioritizedSeries = <VaxSeries>[];
-  VaxSeries? bestSeries;
 }

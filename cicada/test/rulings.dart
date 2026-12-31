@@ -18,7 +18,9 @@
 // comparing the evaluations the engine reports (29 in all; lines from that
 // day's run). A fourth, 2023-UC-0049, was added and deleted the same day:
 // CDC's row was right (the Aged Out risk series is a best patient series by
-// Table 8-14 rule 2 and carries the dose as Valid).
+// Table 8-14 rule 2 and carries the dose as Valid). Two were added on
+// 2026-12-31 (31 in all), when a dose-number step that no rule states was
+// removed: 2016-UC-0093 and 2016-UC-0094.
 
 /// One ruled case: where the ruling is written, and the exact lines the
 /// suite must produce for it.
@@ -130,6 +132,24 @@ const rulings = <String, Ruling>{
       'dose 2016-UC-0088_dose2: not found in any evaluated series (expected Valid, seriesType=risk)',
       'dose 2016-UC-0088_dose3: not found in any evaluated series (expected Valid, seriesType=risk)',
     ],
+  ),
+  '2016-UC-0093': Ruling(
+    citation:
+        'CDSI-DISPUTED-CASES.md 2016-UC-0093; CDC-REPORT.md §21 (2026-12-31, '
+        'written for CDC, not yet sent): the MMR dose at 6 months is valid '
+        'only in the travel risk series, which is Complete; the standard '
+        '2-dose series has no satisfied target dose, so FORECASTDN-1 makes '
+        'the next dose number 1. Dates and status agree with the row',
+    mismatches: ['[MMR] doseNum: expected=2 actual=1'],
+  ),
+  '2016-UC-0094': Ruling(
+    citation:
+        'CDSI-DISPUTED-CASES.md 2016-UC-0094; CDC-REPORT.md §21 (2026-12-31, '
+        'written for CDC, not yet sent): both MMR doses came before '
+        'antiretroviral therapy, so neither satisfies a target dose of the '
+        '2-dose ART series and FORECASTDN-1 makes the next dose number 1. '
+        'Dates and status agree with the row',
+    mismatches: ['[MMR] doseNum: expected=3 actual=1'],
   ),
   '2016-UC-0110': Ruling(
     citation:

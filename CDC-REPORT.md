@@ -1,4 +1,4 @@
-# Twenty defects to report to CDC — CDSi 4.66-508
+# Twenty-one defects to report to CDC — CDSi 4.66-508
 
 Found on 4.65-508. All nine were checked again on 2026-11-28 against 4.66-508
 (published 2026-10-09), in its Excel and its XML, and all nine are still there.
@@ -6,7 +6,7 @@ Its release notes mention none of them.
 
 Found while running cicada against the published test cases. Findings 1-3 and
 7-14 and 20 are defects in the **supporting data**, 15, 16, 17 and 19 are gaps in the **logic
-specification**, 4 and 18 are defective **test
+specification**, 4, 18 and 21 are defective **test
 expectations**, 6 is an indication asked for by a test and carried by no series
 that could apply to that patient, and 5 is the underlying-conditions workbook as
 a whole being older than the data it is tested against. Each was
@@ -776,3 +776,23 @@ the remaining doses? Cicada reads one interval. And Tables 8-9 and 8-11 write
 "n/a" for some conditions under "true for two or more scorable patient
 series" and "0" for others: Cicada gives an n/a condition's points to every
 series that meets it. Is that the meaning?
+
+## 21. Two MMR test cases number the next dose by doses that do not count in the forecast series
+
+Added 2026-12-31.
+
+FORECASTDN-1 numbers a forecast dose by the satisfied target doses of its own
+patient series, plus 1, and FORECASTDN-2 takes the minimum or maximum over the
+patient series forecasts in the vaccine group forecast. The Chapter 9
+introduction keeps a risk and a standard series in separate forecasts.
+
+| Case | Patient | Row expects | The rules give |
+| --- | --- | --- | --- |
+| `2016-UC-0093` | 6 months, travelling, MMR at 6 months | next dose is number 2 | 1: the dose is valid only in the 1-dose travel series, which is Complete; the 2-dose series has none |
+| `2016-UC-0094` | 20 years, perinatal HIV, two MMR doses before antiretroviral therapy | next dose is number 3 | 1: neither dose satisfies a target dose of the 2-dose ART series |
+
+Status and dates agree in both. The risk series says that the earlier doses
+are repeated, so "dose 1 of 2" is what the patient needs next.
+
+**Asked of CDC:** should the next dose be numbered across series, and by which
+rule, or should the two rows read 1?

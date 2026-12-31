@@ -3404,6 +3404,83 @@ Changed_In_Version       4.0
 
 **cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
+### 2016-UC-0093
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2016-UC-0093
+Test_Case_Name           Patient is 6 months of age and is still traveling with parents from the U.S. for international travel and has received the Measles (MMR) risk 1-dose vaccine series.
+DOB                      2016-02-28
+Gender                   F
+Observation_Code_1       048
+Observation_Text_1       Travelling Internationally
+Series_Status            Not Complete
+Date_Administered_1      2016-08-28
+Vaccine_Name_1           MMR
+CVX_1                    03
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Series_Type_1            risk
+Forecast_#               2
+Earliest_Date            2017-02-28
+Recommended_Date         2017-02-28
+Past_Due_Date            2017-07-25
+Administrative_Guidance  Children who received MMR vaccine before age 12 months should be considered potentially susceptible to all three diseases and should be revaccinated with 2 doses of MMR vaccine, the first dose administered when the child is aged 12 through 15 months (12 months if the child remains in an area where disease risk is high) and the second dose at least 28 days later.
+Vaccine_Group            MMR
+Assessment_Date          2016-08-28
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_added               2016-08-18
+Date_updated             2019-04-25
+Forecast_Test_Type       Recommended based on interval
+Reason_For_Change        added description
+Changed_In_Version       4.0
+```
+
+**cicada answers:** status `Not Complete`, forecast #`1`, earliest `2017/02/28`, recommended `2017/02/28`, past due `2017/07/25`.
+
+### 2016-UC-0094
+
+CDC row, every populated column:
+
+```
+CDC_Test_ID              2016-UC-0094
+Test_Case_Name           Patient is an adult with perinatal HIV infection  who does not have  evidence of severe immunosuppression and who was vaccinated with MMR before establishment of antiviral therapy
+DOB                      1996-05-12
+Gender                   F
+Observation_Code_1       026
+Observation_Text_1       Persons with perinatal HIV infection who do not have evidence of severe immunosuppression and who were vaccinated with MMR before establishment of antiviral therapy [ART]
+Observation_Code_2       120
+Observation_Text_2       Begin Date of antiviral therapy [ART]
+Observation_Date_2       2016-06-12
+Series_Status            Not Complete
+Date_Administered_1      1997-05-12
+Vaccine_Name_1           MMR
+CVX_1                    03
+MVX_1                    MSD
+Evaluation_Status_1      Valid
+Series_Type_1            standard
+Date_Administered_2      2000-05-12
+Vaccine_Name_2           MMR
+CVX_2                    03
+MVX_2                    MSD
+Evaluation_Status_2      Valid
+Series_Type_2            standard
+Forecast_#               3
+Earliest_Date            2016-12-12
+Recommended_Date         2016-12-12
+Vaccine_Group            MMR
+Assessment_Date          2016-06-12
+Evaluation_Test_Type     All Valid: Forecast Test
+Date_added               2016-08-18
+Date_updated             2019-03-28
+Forecast_Test_Type       Recommended based on interval
+Reason_For_Change        added description
+Changed_In_Version       4.0
+```
+
+**cicada answers:** status `Not Complete`, forecast #`1`, earliest `2016/12/12`, recommended `2016/12/12`, past due `2016/12/12`.
+
 ### 2016-UC-0110
 
 CDC row, every populated column:

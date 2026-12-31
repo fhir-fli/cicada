@@ -2,7 +2,7 @@
 
 Written by cicada_generator/tool/rulings_summary.py. Do not edit; change its sources and run it again.
 
-cicada is an immunization forecasting engine that implements CDC's Clinical Decision Support for Immunization (CDSi) logic and supporting data. CDC publishes test cases with expected answers: healthy childhood and adult cases, and underlying-conditions cases. The engine differs from CDC's expected answer in 29 cases (1 healthy, 28 underlying-conditions). Each was looked at one by one and the engine was left differing on purpose. The test suite checks that each still differs in exactly the way written here.
+cicada is an immunization forecasting engine that implements CDC's Clinical Decision Support for Immunization (CDSi) logic and supporting data. CDC publishes test cases with expected answers: healthy childhood and adult cases, and underlying-conditions cases. The engine differs from CDC's expected answer in 31 cases (1 healthy, 30 underlying-conditions). Each was looked at one by one and the engine was left differing on purpose. The test suite checks that each still differs in exactly the way written here.
 
 "OpenEvidence" below is an outside evidence-review service the questions were put to, with ACIP and MMWR citations. "MMWR 69(9)" means volume 69, number 9. Section and finding numbers point to CDSI-OE-ADJUDICATED.md and CDC-REPORT.md in this repository.
 
@@ -15,8 +15,9 @@ cicada is an immunization forecasting engine that implements CDC's Clinical Deci
 | CDC took the observation the case tests out of use | 2 |
 | The case expects an evaluation reason the data cannot produce | 1 |
 | The case names a series type the selection rules do not select | 3 |
+| The case counts doses that the forecast series does not | 2 |
 | CDC's data has a defect; the engine follows the data and its answer is clinically wrong | 2 |
-| Total | 29 |
+| Total | 31 |
 
 ## The case expects a schedule that current ACIP recommendations and CDC's data do not have (8)
 
@@ -113,6 +114,17 @@ Finding 18 has no reply from CDC yet.
 | 2016-UC-0077 | Patient is a 9 years of age, female, has a history of sexual abuse/assault, and has received the first dose of the HPV vaccine. | dose 2016-UC-0077_dose1: not found in any evaluated series (expected Valid, seriesType=standard) | CDSI-DISPUTED-CASES.md 2016-UC-0077; CDC-REPORT.md §18 (2026-12-30, written for CDC, not yet sent): the row's Series_Type is standard; "HPV risk 2-dose series" is indicated by 169 and every standard HPV series names series group 2 as equivalent, so Table 8-14 rule 3 selects the risk series alone. Status (Valid) and forecast agree with the row |
 | 2016-UC-0084 | Patient is 9 years of age, male, has a history of sexual abuse/assault, and has received the 2nd dose of the Risk Male 2 dose HPV vaccine at 4 weeks. | dose 2016-UC-0084_dose1: not found in any evaluated series (expected Valid, seriesType=standard) | CDSI-DISPUTED-CASES.md 2016-UC-0084; CDC-REPORT.md §18 (2026-12-30, written for CDC, not yet sent): as 2016-UC-0077, "HPV risk male 2-dose series". Status (Valid) and forecast agree with the row |
 | 2016-UC-0133 | Patient is a laboratory worker who handles specimens that might contain Polio and has completed a Polio standard dose series and the additional risk dose. | dose 2016-UC-0133_dose5: evalStatus expected=Valid reason=null seriesType=standard | CDSI-DISPUTED-CASES.md 2016-UC-0133; CDC-REPORT.md §18 (2026-12-30, written for CDC, not yet sent): the row expects five valid doses, each standard. "Polio 4-dose series" is complete at dose 4 and evaluates dose 5 Extraneous (Table 6-31); only "Polio risk adult series" evaluates it Valid. Until 2026-12-30 the suite passed this on a standard series that is not a best patient series |
+
+## The case counts doses that the forecast series does not (2)
+
+Status and dates agree with CDC; only the number of the next dose differs. CDSi numbers it by the doses that count in the series being forecast (FORECASTDN-1). In both cases the earlier MMR doses do not count there: one was given for travel at 6 months, two before antiretroviral therapy. CDC's row numbers them in. Until 2026-12-31 the engine matched by a step that no rule states; it was removed. Written for CDC as finding 21; not yet sent, and not reviewed by the outside evidence review.
+
+Finding 21 has no reply from CDC yet.
+
+| Case | CDC's name for the case | Where the engine differs (expected = CDC) | Ruling and where it is written |
+| --- | --- | --- | --- |
+| 2016-UC-0093 | Patient is 6 months of age and is still traveling with parents from the U.S. for international travel and has received the Measles (MMR) risk 1-dose vaccine series. | [MMR] doseNum: expected=2 actual=1 | CDSI-DISPUTED-CASES.md 2016-UC-0093; CDC-REPORT.md §21 (2026-12-31, written for CDC, not yet sent): the MMR dose at 6 months is valid only in the travel risk series, which is Complete; the standard 2-dose series has no satisfied target dose, so FORECASTDN-1 makes the next dose number 1. Dates and status agree with the row |
+| 2016-UC-0094 | Patient is an adult with perinatal HIV infection who does not have evidence of severe immunosuppression and who was vaccinated with MMR before establishment of antiviral therapy | [MMR] doseNum: expected=3 actual=1 | CDSI-DISPUTED-CASES.md 2016-UC-0094; CDC-REPORT.md §21 (2026-12-31, written for CDC, not yet sent): both MMR doses came before antiretroviral therapy, so neither satisfies a target dose of the 2-dose ART series and FORECASTDN-1 makes the next dose number 1. Dates and status agree with the row |
 
 ## CDC's data has a defect; the engine follows the data and its answer is clinically wrong (2)
 

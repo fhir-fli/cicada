@@ -911,7 +911,12 @@ series of any antigen.
   multiple antigen forecast reads dates only from series that need a dose and
   recommends the vaccines of all of them (FORECASTVG-9). Over 42,193 synthetic
   patients no Not Complete forecast and no dose evaluation changed. FORECASTDN-2
-  was already implemented. `test/vaccine_group_forecast_rules_test.dart`.
+  took its minimum or maximum, but over an invented number: with a risk and a
+  standard series for one antigen, the doses valid in either plus 1, and the risk
+  series' vaccines in the standard forecast. Removed the same day; each forecast
+  reads its own series. 27 of 42,193 synthetic patients moved (MMR dose number)
+  and CDC rows 2016-UC-0093 and -0094 became rulings (CDC-REPORT.md finding 21).
+  `test/vaccine_group_forecast_rules_test.dart`.
 - Scoring, 2026-12-31 (`VaxGroup`, `test/series_scoring_test.dart`, one test per
   condition): the forecast finish date is the earliest date plus the latest minimum
   interval of the remaining doses (SELECTB-12; until then it added a field no series
@@ -986,10 +991,10 @@ and after any engine change — from `cicada/`, with absolute paths:
 ```bash
 dart test                            # every case passes — run THIS
 dart run test/healthy_test.dart      # 1,088 cases (1 ruled)
-dart run test/condition_test.dart    #  337 cases (28 ruled)
+dart run test/condition_test.dart    #  337 cases (30 ruled)
 ```
 
-🔑 **The 29 rows the project has ruled against are in `test/rulings.dart`**,
+🔑 **The 31 rows the project has ruled against are in `test/rulings.dart`**,
 each with where the ruling is written (CDSI-OE-ADJUDICATED.md by section,
 CDC-REPORT.md by finding, CDSI-DISPUTED-CASES.md). A ruled case asserts the
 ruling: the engine must differ from CDC's row in exactly the recorded way. If
@@ -1009,7 +1014,7 @@ expectation, asserted nothing and were counted as passes. Fixed in the generator
 
 - **Healthy (v4.47 cases, 4.66-508 data — versions match, so this is the gate; 1,088 cases).**
   Its 1 failure is `2018-0022`, a dose-**evaluation reason label**, not a forecast.
-🔴 **One of the 29 ruled rows is a deliberate non-conformance** — `2016-UC-0198`. Rules that had made them pass existed in **no CDSi
+🔴 **One of the 31 ruled rows is a deliberate non-conformance** — `2016-UC-0198`. Rules that had made them pass existed in **no CDSi
 specification** and were removed. **Do not "fix" them.** Before any engine
 change run `python3 tool_check_spec_citations.py` from `cicada/`: every
 decision-bearing function must name the rule it implements, and it exits

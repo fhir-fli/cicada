@@ -835,7 +835,7 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
       );
       if (statuses.isEmpty) continue;
 
-      // FORECASTVG-1: status
+      // Table 9-4: status
       final vgStatus = _aggregateStatus(statuses);
 
       // MULTIANTVG-1: earliest date per CDSi Table 9-5.
@@ -918,76 +918,27 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
 
       // For multi-antigen groups, collect vaccine info from each antigen.
       // FORECASTDN-2: use min doseNum when administerFullVaccineGroup='Y',
-      // max when 'N'.
-      // When both risk and non-risk best series exist for an antigen, use
-      // the union of unique valid doses across ALL best series + 1 so that
-      // prior valid doses from the standard series are counted even when the
-      // risk series can't see them (e.g., ART re-vaccination).
+      // max when 'N', over the forecasts contained in this vaccine group
+      // forecast. Until 2026-12-31 a patient with a risk and a standard
+      // series got the count of doses valid in either, plus 1: no rule says
+      // so (CDC-REPORT.md finding 21).
       var multiVaxInfo = (
         cvx: <String>[],
         desc: <String>[],
         doseNum: null as int?,
       );
       final doseNums = <int>[];
-      for (final antigen in antigens) {
-        final allBest = bestByAntigen[antigen.targetDisease]!;
-        final bestList = passBest[antigen.targetDisease]!;
-        if (bestList.isNotEmpty) {
-          // Determine which series to use for vaccine info.
-          // Prefer a Not Complete risk series; fall back to any Not Complete
-          // series; last resort is bestList.first (may be Complete → null
-          // doseNum, handled below).
-          final riskBest = allBest
-              .where((s) => s.series.seriesType == SeriesType.risk)
-              .toList();
-          final notCompleteRisk = riskBest
-              .where(
-                (s) =>
-                    s.seriesStatus != SeriesStatus.complete &&
-                    s.seriesStatus != SeriesStatus.immune,
-              )
-              .toList();
-          final infoSeries = notCompleteRisk.isNotEmpty
-              ? notCompleteRisk.first
-              : bestList.firstWhere(
-                  (s) =>
-                      s.seriesStatus != SeriesStatus.complete &&
-                      s.seriesStatus != SeriesStatus.immune,
-                  orElse: () => bestList.first,
-                );
-          final info = _extractForecastVaccineInfo(infoSeries);
-          // FORECASTVG-9: the recommended vaccines of every contained series
-          // forecast. Until 2026-12-30 only the first antigen's were kept.
-          for (var i = 0; i < info.cvx.length; i++) {
-            if (multiVaxInfo.cvx.contains(info.cvx[i])) continue;
-            multiVaxInfo.cvx.add(info.cvx[i]);
-            multiVaxInfo.desc.add(info.desc[i]);
-          }
-          // When mixed risk + non-risk best series exist, count unique valid
-          // doses across ALL best series so prior valid doses are reflected
-          // regardless of which series evaluated them. Two specific cases:
-          // 1. Risk series has no evaluated doses (ART re-vaccination: prior
-          //    standard doses count toward the risk forecast).
-          // 2. Risk series is Complete (e.g., 1-dose travel series finished;
-          //    its valid doses should count toward the standard forecast).
-          var antigenDoseNum = info.doseNum;
-          if (riskBest.isNotEmpty &&
-              riskBest.length < allBest.length &&
-              (riskBest.first.evaluatedDoses.isEmpty ||
-                  riskBest.first.seriesStatus == SeriesStatus.complete ||
-                  riskBest.first.seriesStatus == SeriesStatus.immune)) {
-            final uniqueValidDoseIds = <String>{};
-            for (final s in allBest) {
-              for (final d in s.evaluatedDoses) {
-                uniqueValidDoseIds.add(d.doseId);
-              }
-            }
-            antigenDoseNum = uniqueValidDoseIds.length + 1;
-          }
-          if (antigenDoseNum != null) {
-            doseNums.add(antigenDoseNum);
-          }
+      for (final best in passBest.values.expand((l) => l)) {
+        if (best.seriesStatus != SeriesStatus.notComplete) continue;
+        final info = _extractForecastVaccineInfo(best);
+        // FORECASTVG-9: the recommended vaccines of every contained series
+        // forecast. Until 2026-12-30 only the first antigen's were kept.
+        for (var i = 0; i < info.cvx.length; i++) {
+          if (multiVaxInfo.cvx.contains(info.cvx[i])) continue;
+          multiVaxInfo.cvx.add(info.cvx[i]);
+          multiVaxInfo.desc.add(info.desc[i]);
         }
+        if (info.doseNum != null) doseNums.add(info.doseNum!);
       }
       if (doseNums.isNotEmpty) {
         // Look up administerFullVaccineGroup flag
