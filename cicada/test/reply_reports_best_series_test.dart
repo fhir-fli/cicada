@@ -142,6 +142,41 @@ void main() {
             reason: '$id ${entry.key}: every best series is reported',
           );
         }
+        // Sections 7.4 and 7.5: dates, a dose number and vaccines are
+        // generated only "for the next target dose". A forecast whose
+        // status is not Not Complete has none.
+        for (final f in result.vaccineGroupForecasts.values.expand((l) => l)) {
+          if (f.status == SeriesStatus.notComplete) continue;
+          expect(
+            [f.earliestDate, f.recommendedDate, f.pastDueDate, f.latestDate],
+            everyElement(isNull),
+            reason: '$id ${f.vaccineGroupName} ${f.status}: dates',
+          );
+          expect(
+            f.doseNumber,
+            isNull,
+            reason: '$id ${f.vaccineGroupName} ${f.status}: dose number',
+          );
+          expect(
+            f.forecastCvxCodes,
+            isEmpty,
+            reason: '$id ${f.vaccineGroupName} ${f.status}: vaccines',
+          );
+          expect(
+            f.antigensNeedingDose,
+            isEmpty,
+            reason: '$id ${f.vaccineGroupName} ${f.status}: needs a dose',
+          );
+          // Table 7-10 gives a Contraindicated series its reason.
+          if (f.status == SeriesStatus.contraindicated &&
+              f.contributingSeries.length == 1) {
+            expect(
+              f.forecastReason,
+              ForecastReason.patientHasAContraindication,
+              reason: '$id ${f.vaccineGroupName}: contraindicated reason',
+            );
+          }
+        }
         // No dose loses its evaluation: a dose some series of an antigen
         // evaluated is reported for that antigen by some series. (A series
         // group with no default whose started series are all Aged Out would

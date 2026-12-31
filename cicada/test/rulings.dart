@@ -306,6 +306,7 @@ const rulings = <String, Ruling>{
         'named only by the 50–74 years series)',
     mismatches: [
       '[RSV] status: expected=not complete actual=aged out',
+      '[RSV] doseNum: expected=1 actual=',
       '[RSV] earliest: expected=2023/10/01 actual=',
       '[RSV] recommended: expected=2023/10/01 actual=',
     ],
@@ -317,7 +318,8 @@ const rulings = <String, Ruling>{
         'before the season opens',
     mismatches: [
       '[RSV] status: expected=not complete actual=aged out',
-      '[RSV] earliest: expected=2023/11/03 actual=2026/10/01',
+      '[RSV] doseNum: expected=1 actual=',
+      '[RSV] earliest: expected=2023/11/03 actual=',
       '[RSV] recommended: expected=2023/11/03 actual=',
     ],
   ),
@@ -328,7 +330,8 @@ const rulings = <String, Ruling>{
         'before the season opens',
     mismatches: [
       '[RSV] status: expected=not complete actual=aged out',
-      '[RSV] earliest: expected=2023/12/12 actual=2026/10/01',
+      '[RSV] doseNum: expected=2 actual=',
+      '[RSV] earliest: expected=2023/12/12 actual=',
       '[RSV] recommended: expected=2023/12/12 actual=',
     ],
   ),
@@ -346,9 +349,10 @@ const rulings = <String, Ruling>{
         'dates beside its Not Recommended status',
     mismatches: [
       '[RSV] status: expected=not complete actual=not recommended',
-      '[RSV] earliest: expected=2023/10/11 actual=2026/09/01',
-      '[RSV] recommended: expected=2023/10/11 actual=2026/09/01',
-      '[RSV] pastDue: expected=2023/11/14 actual=2026/09/01',
+      '[RSV] doseNum: expected=1 actual=',
+      '[RSV] earliest: expected=2023/10/11 actual=',
+      '[RSV] recommended: expected=2023/10/11 actual=',
+      '[RSV] pastDue: expected=2023/11/14 actual=',
     ],
   ),
   '2025-UC-0010': Ruling(

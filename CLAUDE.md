@@ -903,16 +903,18 @@ series of any antigen.
   (4) with no best series a forecast is still made when every group's
   prioritized series is Aged Out, Not Recommended or Contraindicated.
   `test/no_best_series_forecast_test.dart`.
-- Seen 2026-12-30 and NOT fixed (chapter 7 and 9, same on main): an Aged Out or
-  Not Recommended series forecast can carry a dose number and dates
-  (2023-UC-0048 Aged Out with earliest 2026-10-01; 2023-UC-0051 Not
-  Recommended with 2026-09-01); a Contraindicated forecast lacks Table 7-10's
-  reason and still names the antigen as needing a dose (197 forecasts in the
-  condition cases); a multi-antigen Not Complete forecast carries a complete
-  antigen's reason where FORECASTVG-7 gives all reasons (18 CDC cases);
-  FORECASTDN-2 and FORECASTVG-9 are not implemented for multi-antigen groups;
-  Tables 8-9 and 8-11 code the n/a cells as 0; "can start earliest"
-  (SELECTB-14) reads the seasonal start date. Review 22, 2026-12-30.
+- Fixed 2026-12-31 from chapters 7 and 9 (all were the same on main): a forecast
+  whose status is not Not Complete has no dates, dose number, vaccines or
+  antigens needing a dose (sections 7.4 and 7.5); a Contraindicated series carries
+  Table 7-10's reason; a vaccine group forecast carries the reasons of all its
+  series (`forecastReasons`, FORECASTVG-7; `forecastReason` is the first); a
+  multiple antigen forecast reads dates only from series that need a dose and
+  recommends the vaccines of all of them (FORECASTVG-9). Over 42,193 synthetic
+  patients no Not Complete forecast and no dose evaluation changed. FORECASTDN-2
+  was already implemented. `test/vaccine_group_forecast_rules_test.dart`.
+- Still open: Tables 8-9 and 8-11 code the n/a cells as 0; "can start earliest"
+  (SELECTB-14) reads the seasonal start date, the specification defines no "start
+  date" (CDC-REPORT.md finding 20).
 - Table 8-3's fifth rule takes the default series of the group, scorable or not
   (SELECTB-7 defines default on a relevant series; until 2026-12-30 it looked among
   scorable series only), so a child who started Hib and aged out reads Aged Out

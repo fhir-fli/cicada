@@ -80,7 +80,15 @@ class VaxAntigen {
       // (CDC case 2016-UC-0014).
       for (final key in groups.keys) {
         for (final s in groups[key]!.series) {
-          s.seriesStatus = SeriesStatus.contraindicated;
+          // Table 7-10: "No. The patient should not receive another dose.
+          // Patient Series Status is 'Contraindicated'. Forecast reason is
+          // 'Patient has a contraindication'." Until 2026-12-30 only the
+          // status was set here, so the forecast had no reason and still
+          // named the antigen as needing a dose.
+          s
+            ..seriesStatus = SeriesStatus.contraindicated
+            ..shouldRecieveAnotherDose = false
+            ..forecastReason = ForecastReason.patientHasAContraindication;
         }
         groups[key]!.selectPrioritizedSeries();
       }

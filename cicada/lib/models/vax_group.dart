@@ -409,7 +409,8 @@ class VaxGroup {
 
       // SELECTB-19 and SELECTB-5 count doses and need no forecast date.
       // Until 2026-12-30 they sat inside the date test above, so a series
-      // with no forecast date (Contraindicated; no other reaches scoring in CDC's data)
+      // with no forecast date (Contraindicated; no other reaches scoring
+      // in CDC's data)
       // was scored on the product path alone, and a patient with three
       // valid Japanese Encephalitis doses in one series was answered from
       // another that read the second dose not valid.

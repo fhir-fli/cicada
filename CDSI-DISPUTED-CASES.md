@@ -1849,7 +1849,7 @@ Changed_In_Version       1.0
 General_Description      This test case describes the assessment of a patient > age 65 years with a history of PCV13 and PPSV23 vaccine, that no additional doses are recommended.  The series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2015-0022
 
@@ -1881,7 +1881,7 @@ Changed_In_Version       4.45
 General_Description      This test case describes the assessment of a patient age 65 years with a history of PCV13 vaccine, but no history of the PPSV23 vaccine.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2015-0023
 
@@ -1913,7 +1913,7 @@ Changed_In_Version       4.19
 General_Description      This test case describes when a patient age 65 years with a history of PCV23 vaccine, but has not received a PCV vaccine that one should be forecast.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2019-0008
 
@@ -1940,7 +1940,7 @@ Changed_In_Version       4.40
 General_Description      This test cases describes when an adult patient 65 years of age or older with no known history of Pneumococcal vaccine that a dose should be forecast.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2019-0009
 
@@ -1971,7 +1971,7 @@ Changed_In_Version       4.19
 General_Description      This test cases describes when an adult patient age 65 years has received a dose of PPSV23 vaccine, and  a dose of PCV that no additional doses should be forecast.  Series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2022-0003
 
@@ -2000,7 +2000,7 @@ Changed_In_Version       4.19
 General_Description      This test case describes when a patient has received PCV15, that a dose of PPSV should be forecast.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2022-0004
 
@@ -2026,7 +2026,7 @@ Changed_In_Version       4.19
 General_Description      This test case describes when a patient has received PCV20, that no additional doses should be forecast.  Series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2022-0010
 
@@ -2058,7 +2058,7 @@ Changed_In_Version       4.21
 General_Description      This test case describes when a patient has received PCV20 (due to provider not having PPSV23 vaccine in stock) after a previous dose of PCV13, that the dose is valid.  No additional doses should be forecast.  Series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2022-0011
 
@@ -2090,7 +2090,7 @@ Changed_In_Version       4.21
 General_Description      This test case describes when a patient has received PCV20 (due to provider not having PPSV23 vaccine in stock) after a previous dose of PCV15, that the dose is valid.  No additional doses should be forecast.  Series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2022-0012
 
@@ -2121,7 +2121,7 @@ Changed_In_Version       4.22
 General_Description      This test case describes when a patient has been administered a dose of PCV15 and a dose of PPSV that the doses are valid.  The series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2022-0072
 
@@ -2262,7 +2262,7 @@ Changed_In_Version       4.30
 General_Description      This test case describes when a patient has been administered a dose of PPSV23, PCV 13, and one dose of PCV15, that no additional doses should be forecast.  Series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2023-0002
 
@@ -2299,7 +2299,7 @@ Changed_In_Version       4.30
 General_Description      This test case describes that when a patient is greater than or equal to age 65 years with a history of PCV13, PPSV23 and a dose of PCV 20 at 5 years after the previous dose, that no additional doses are recommended.  The series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2023-0025
 
@@ -2441,7 +2441,7 @@ Changed_In_Version       4.39
 General_Description      This test case describes when a patient that is 67 years old and has been administered a dose of the PCV 21 vaccine that the dose is valid.  The series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2024-0063
 
@@ -2473,7 +2473,7 @@ Changed_In_Version       4.39
 General_Description      This test case describes when a patient that is 68 years old has been administered a dose of the PPSV23 vaccine and a dose of the PCV 21 vaccine that the doses are valid.  The series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2024-0064
 
@@ -2505,7 +2505,7 @@ Changed_In_Version       4.39
 General_Description      This test case describes when a patient that is 80 years old has been administered a dose of the PCV15 and a dose of PCV 21 vaccine that the doses are valid.  The series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2024-0082
 
@@ -2530,7 +2530,7 @@ Changed_In_Version       4.40
 General_Description      This test case describes when a patient that is 50 years old and has not been administered a dose of the PCV vaccine, that a dose should be forecast.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2024-0083
 
@@ -2557,7 +2557,7 @@ Changed_In_Version       4.40
 General_Description      This test case describes when a patient that is 50 years of age and has been administered a dose of the Pneumococcal vaccine (PCV 20), that the dose is valid.  Series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2024-0084
 
@@ -2584,7 +2584,7 @@ Changed_In_Version       4.40
 General_Description      This test case describes when a patient that is 55 years of age and has been administered a dose of the Pneumococcal vaccine (PCV 21), that the dose is valid.  Series is complete
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2024-0102
 
@@ -2614,7 +2614,7 @@ Changed_In_Version       4.41
 General_Description      This test case describes when a patient that is 47 years of age and was administered a previous dose of PPSV23 that the dose is valid.  Another dose should be forecast.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2025-0001
 
@@ -2644,7 +2644,7 @@ Changed_In_Version       4.42
 General_Description      This test case describes when a patient that is 55 years of age and has been administered a dose of the Pneumococcal (PCV15) vaccine, that the dose is valid.  Another dose should be forecast.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2025-0002
 
@@ -2676,7 +2676,7 @@ Changed_In_Version       4.42
 General_Description      This test case describes when a patient that is 55 years of age and has been administered two doses of the Pneumococcal (PCV15 and PPSV23) vaccine, that the doses are valid. The series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2025-0003
 
@@ -2708,7 +2708,7 @@ Changed_In_Version       4.42
 General_Description      This test case describes when a patient that is 52 years of age and has been administered two doses of the Pneumococcal (PCV 15 & PCV21) vaccine, that the doses are valid.  Series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2025-0004
 
@@ -2739,7 +2739,7 @@ Changed_In_Version       4.45
 General_Description      This test case describes when a patient that is currently 53 years of age and has been administered a previous dose of PCV13 vaccine, that the dose is valid.  Another dose should be forecast.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2025-0005
 
@@ -2771,7 +2771,7 @@ Changed_In_Version       4.42
 General_Description      This test case describes when a patient that is 54 years of age has been administered two doses of Pneumococcal (PCV13 & PCV 20), that the doses are valid.  Series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2025-0036
 
@@ -2870,7 +2870,7 @@ Changed_In_Version       4.32
 General_Description      This test case describes when a patient that is 60 years or older and has been administered a dose of the RSV vaccine, that the dose is valid.  The series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2023-0029
 
@@ -2929,7 +2929,7 @@ Changed_In_Version       4.40
 General_Description      This test case describes when a patient that is 52 years of age and has been administered a dose of the RSV (Arexvy) vaccine, that the dose is valid.  The series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2024-0055
 
@@ -2955,7 +2955,7 @@ Changed_In_Version       4.45
 General_Description      This test case describes that when a patient is an adult who is not 75 years or older and has not been administered a dose of the RSV vaccine, that a dose should be forecast.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2024-0056
 
@@ -2982,7 +2982,7 @@ Changed_In_Version       4.38
 General_Description      This test case describes when a patient that is 75 years or older and has been administered a dose of the RSV vaccine, that the dose is valid.  The series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2024-0057
 
@@ -3009,7 +3009,7 @@ Changed_In_Version       4.38
 General_Description      This test case describes when a patient that is 80 years or older and has been administered a dose of the RSV vaccine, that the dose is valid.  The series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2025-0008
 
@@ -3064,7 +3064,7 @@ Changed_In_Version       4.44
 General_Description      This test case describes when a patient that is 49 years of age and has been administered a dose of the RSV (Abrysvo) vaccine, that the dose is valid.  The series is complete.
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2025-0010
 
@@ -3536,7 +3536,7 @@ Reason_For_Change        Updated test case description and first dose administra
 Changed_In_Version       4.0
 ```
 
-**cicada answers:** status `Complete`, forecast #`6`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Complete`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2016-UC-0153
 
@@ -3756,7 +3756,7 @@ v.4.0  Updated to reflect an additional contraindication/observation. Added desc
 Changed_In_Version       4.6
 ```
 
-**cicada answers:** status `Contraindicated`, forecast #`2`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Contraindicated`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2017-UC-0015
 
@@ -3955,7 +3955,7 @@ Forecast_Test_Type       Recommended based on Condition
 Changed_In_Version       4.5
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2023-UC-0048
 
@@ -3981,7 +3981,7 @@ Forecast_Test_Type       Recommended based on Condition
 Changed_In_Version       4.5
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`1`, earliest `2026/10/01`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2023-UC-0049
 
@@ -4011,7 +4011,7 @@ Forecast_Test_Type       Not Recommended: Series Complete
 Changed_In_Version       4.5
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`2`, earliest `2026/10/01`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2023-UC-0050
 
@@ -4044,7 +4044,7 @@ Forecast_Test_Type       Recommended based on interval
 Changed_In_Version       4.5
 ```
 
-**cicada answers:** status `Aged Out`, forecast #`2`, earliest `2026/10/01`, recommended `null`, past due `null`.
+**cicada answers:** status `Aged Out`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2023-UC-0051
 
@@ -4076,7 +4076,7 @@ Forecast_Test_Type       Recommended based on Condition
 Changed_In_Version       4.5
 ```
 
-**cicada answers:** status `Not Recommended`, forecast #`1`, earliest `2026/09/01`, recommended `2026/09/01`, past due `2026/09/01`.
+**cicada answers:** status `Not Recommended`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2025-UC-0010
 
@@ -4106,7 +4106,7 @@ Forecast_Test_Type       Not recommended: contraindicated
 Changed_In_Version       4.6
 ```
 
-**cicada answers:** status `Contraindicated`, forecast #`2`, earliest `null`, recommended `null`, past due `null`.
+**cicada answers:** status `Contraindicated`, forecast #`null`, earliest `null`, recommended `null`, past due `null`.
 
 ### 2025-UC-0015
 

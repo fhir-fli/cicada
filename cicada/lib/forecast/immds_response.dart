@@ -1126,8 +1126,9 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
         // shared clinical decision-making.
         forecastReason: () {
           final reasons = <CodeableConcept>[
-            if (vgf.forecastReason != null)
-              _mapForecastReason(vgf.forecastReason!),
+            // FORECASTVG-7: every contained series forecast's reason.
+            for (final reason in vgf.forecastReasons)
+              _mapForecastReason(reason),
             if (_isSharedDecisionSeries(vgf, ageInYears))
               _mapForecastReason(ForecastReason.sharedClinicalDecisionMaking),
           ];

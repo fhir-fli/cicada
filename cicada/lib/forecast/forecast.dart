@@ -33,6 +33,7 @@ class VaccineGroupForecast {
     this.antigensNeedingDose = const [],
     this.supportingReferences = const <SupportingResource>[],
     this.forecastReason,
+    this.forecastReasons = const [],
     this.administrativeGuidance,
     this.contraindicatedCvxCodes = const <String>[],
     this.contributingSeries = const <VaxSeries>[],
@@ -72,6 +73,13 @@ class VaccineGroupForecast {
   /// example strength, so reasons outside that value set travel on a second
   /// coding rather than being dropped.
   final ForecastReason? forecastReason;
+
+  /// FORECASTVG-7: "The forecast reasons explaining a vaccine group forecast
+  /// must be the forecast reasons of all the patient series forecasts
+  /// contained in the vaccine group forecast." Each reason once, a reason
+  /// that holds a dose first; [forecastReason] is the first of them. Until
+  /// 2026-12-30 only that one was kept.
+  final List<ForecastReason> forecastReasons;
 
   /// The series' own administrative guidance from the CDSi supporting data.
   /// Emitted in `recommendation.description`.
@@ -518,9 +526,15 @@ _extractForecastVaccineInfo(VaxSeries series) {
 /// A vaccine group forecast can blend several best patient series. Take the
 /// first reason present, join distinct guidance, and union the contraindicated
 /// CVX codes, so nothing the engine worked out is dropped on aggregation.
-({ForecastReason? reason, String? guidance, List<String> contraCvx})
+({
+  ForecastReason? reason,
+  List<ForecastReason> reasons,
+  String? guidance,
+  List<String> contraCvx,
+})
 _forecastDetail(Iterable<VaxSeries> series) {
   ForecastReason? reason;
+  final reasons = <ForecastReason>[];
   final guidance = <String>{};
   final contraCvx = <String>{};
   for (final s in series) {
@@ -530,6 +544,10 @@ _forecastDetail(Iterable<VaxSeries> series) {
       reason = s.forecastReason;
     }
     reason ??= s.forecastReason;
+    final r = s.forecastReason;
+    if (r != null && !reasons.contains(r)) {
+      r.isOnHold ? reasons.insert(0, r) : reasons.add(r);
+    }
     if (s.administrativeGuidance.trim().isNotEmpty) {
       guidance.add(s.administrativeGuidance.trim());
     }
@@ -537,6 +555,7 @@ _forecastDetail(Iterable<VaxSeries> series) {
   }
   return (
     reason: reason,
+    reasons: reasons,
     guidance: guidance.isEmpty ? null : guidance.join('\n'),
     contraCvx: contraCvx.toList()..sort(),
   );
@@ -607,6 +626,7 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
                 status: aggregated,
                 antigenNames: [antigen.targetDisease],
                 forecastReason: detail.reason,
+                forecastReasons: detail.reasons,
                 administrativeGuidance: detail.guidance,
                 contraindicatedCvxCodes: detail.contraCvx,
                 contributingSeries: allPrioritized,
@@ -676,30 +696,39 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
 
         {
           // SINGLEANTVG-1: the forecast has its one series' status and dates.
+          // Sections 7.4 and 7.5: "Determine forecast need determines if
+          // there is a need to forecast dates"; the dates, the dose number
+          // (FORECASTDN-1) and the recommended vaccines are generated "for
+          // the next target dose", so a series that Table 7-10 answers No
+          // for has none. Until 2026-12-30 an Aged Out or Not Recommended
+          // series could carry a dose number and dates left from its
+          // candidate dates.
+          final due = best.seriesStatus == SeriesStatus.notComplete;
           final vaxInfo = _extractForecastVaccineInfo(best);
           final detail = _forecastDetail(<VaxSeries>[best]);
           (result[groupName] ??= <VaccineGroupForecast>[]).add(
             VaccineGroupForecast(
               vaccineGroupName: groupName,
               status: best.seriesStatus,
-              earliestDate: best.candidateEarliestDate,
-              recommendedDate: best.adjustedRecommendedDate,
-              pastDueDate: best.adjustedPastDueDate,
-              latestDate: best.latestDate,
+              earliestDate: due ? best.candidateEarliestDate : null,
+              recommendedDate: due ? best.adjustedRecommendedDate : null,
+              pastDueDate: due ? best.adjustedPastDueDate : null,
+              latestDate: due ? best.latestDate : null,
               antigenNames: [antigen.targetDisease],
-              forecastCvxCodes: vaxInfo.cvx,
-              forecastVaccineDescriptions: vaxInfo.desc,
-              doseNumber: partDoseNum ?? vaxInfo.doseNum,
+              forecastCvxCodes: due ? vaxInfo.cvx : const [],
+              forecastVaccineDescriptions: due ? vaxInfo.desc : const [],
+              doseNumber: due ? partDoseNum ?? vaxInfo.doseNum : null,
               isRiskForecast: partIsRisk,
               seriesGroupName: best.series.selectSeries?.seriesGroupName,
               seriesName: best.series.seriesName,
               supportingReferences: _supportingReferences(patient, <VaxSeries>[
                 best,
               ]),
-              antigensNeedingDose: best.shouldRecieveAnotherDose
+              antigensNeedingDose: due && best.shouldRecieveAnotherDose
                   ? <String>[antigen.targetDisease]
                   : const <String>[],
               forecastReason: detail.reason,
+              forecastReasons: detail.reasons,
               administrativeGuidance: detail.guidance,
               contraindicatedCvxCodes: detail.contraCvx,
               contributingSeries: <VaxSeries>[best],
@@ -779,6 +808,9 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
         }
         for (final best in bestList) {
           statuses.add(best.seriesStatus);
+          // Sections 7.4 and 7.5: only a series that needs another dose has
+          // forecast dates for the rules below to read.
+          if (best.seriesStatus != SeriesStatus.notComplete) continue;
           if (best.candidateEarliestDate != null) {
             earliestDates.add(best.candidateEarliestDate!);
           }
@@ -924,8 +956,12 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
                   orElse: () => bestList.first,
                 );
           final info = _extractForecastVaccineInfo(infoSeries);
-          if (info.cvx.isNotEmpty && multiVaxInfo.cvx.isEmpty) {
-            multiVaxInfo = info;
+          // FORECASTVG-9: the recommended vaccines of every contained series
+          // forecast. Until 2026-12-30 only the first antigen's were kept.
+          for (var i = 0; i < info.cvx.length; i++) {
+            if (multiVaxInfo.cvx.contains(info.cvx[i])) continue;
+            multiVaxInfo.cvx.add(info.cvx[i]);
+            multiVaxInfo.desc.add(info.desc[i]);
           }
           // When mixed risk + non-risk best series exist, count unique valid
           // doses across ALL best series so prior valid doses are reflected
@@ -973,18 +1009,22 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
       }
 
       final multiDetail = _forecastDetail(passBest.values.expand((l) => l));
+      final vgDue = vgStatus == SeriesStatus.notComplete;
       (result[groupName] ??= <VaccineGroupForecast>[]).add(
         VaccineGroupForecast(
           vaccineGroupName: groupName,
           status: vgStatus,
-          earliestDate: vgEarliest,
-          recommendedDate: vgRecommended,
-          pastDueDate: vgPastDue,
-          latestDate: vgLatest,
+          // Sections 7.4 and 7.5: dates, a dose number and vaccines belong
+          // to a next target dose; a vaccine group that Table 9-4 answers
+          // other than Not Complete has none.
+          earliestDate: vgDue ? vgEarliest : null,
+          recommendedDate: vgDue ? vgRecommended : null,
+          pastDueDate: vgDue ? vgPastDue : null,
+          latestDate: vgDue ? vgLatest : null,
           antigenNames: antigenNames,
-          forecastCvxCodes: multiVaxInfo.cvx,
-          forecastVaccineDescriptions: multiVaxInfo.desc,
-          doseNumber: multiVaxInfo.doseNum,
+          forecastCvxCodes: vgDue ? multiVaxInfo.cvx : const [],
+          forecastVaccineDescriptions: vgDue ? multiVaxInfo.desc : const [],
+          doseNumber: vgDue ? multiVaxInfo.doseNum : null,
           isRiskForecast: forRisk,
           antigensNeedingDose: antigensNeedingDose,
           seriesName: passSeriesNames.length == 1
@@ -998,6 +1038,7 @@ Map<String, List<VaccineGroupForecast>> _aggregateVaccineGroupForecasts(
             passBest.values.expand((l) => l),
           ),
           forecastReason: multiDetail.reason,
+          forecastReasons: multiDetail.reasons,
           administrativeGuidance: multiDetail.guidance,
           contraindicatedCvxCodes: multiDetail.contraCvx,
           contributingSeries: passBest.values.expand((l) => l).toList(),
