@@ -1,6 +1,8 @@
 code	display	decision
 1234830005	14q32 duplication syndrome	-
 764860006	3-methylglutaconic aciduria type 7	-
+722189006	Abatacept therapy	158
+243123002	Ablative hormone therapy	-
 301570003	Able to mobilize using mobility aids	-
 289067006	Able to use feeding aid	-
 285053009	Able to use hearing aid	-
@@ -9,15 +11,20 @@ code	display	decision
 431456004	Accelerated rejection of bone marrow transplant	004
 433804007	Accelerated rejection of intestine transplant	157
 433809002	Accelerated rejection of pancreas transplant	157
+402428008	Accelerated rheumatoid nodulosis caused by methotrexate	-
 291796000	Accidental fluorinated corticosteroid poisoning	-
+295702001	Accidental methotrexate overdose	-
+290681002	Accidental methotrexate poisoning	-
 1149235008	Accidental poisoning caused by corticosteroid and/or corticosteroid derivative	-
 782740003	Acellular processed cadaver allograft of peripheral nerve to peripheral nerve	-
+726604000	Acitretin therapy	-
 703801008	Acquired angioedema due to lymphoproliferative disorder	-
 241955009	Acquired C1 esterase inhibitor deficiency	-
 1263485003	Acquired cystic disease of transplanted kidney	157
 236467001	Acquired Fanconi syndrome	-
 421851008	Acquired hemolytic anemia associated with AIDS	1072
 201160005	Acquired hypertrichosis lanuginosa	-
+735443007	Acquired lymphocytopenia	-
 724099000	Acquired monoclonal immunoglobulin light chain-associated Fanconi syndrome	-
 5876000	Acquired pancytopenia	-
 403638003	Acral erythema due to cytotoxic therapy	168
@@ -43,13 +50,87 @@ code	display	decision
 433592008	Acute rejection of pancreas transplant	157
 1259062000	Acute toxicity of brain due to and following radiotherapy of brain	-
 705154007	Acute vascular graft rejection	1074
+722334000	Adalimumab therapy	158
 764845008	Adenocarcinoma of anal canal	-
 422470007	Adenolymphoma	-
 47345008	Adhesion of vagina following radiotherapy	-
+1259201000	Adjuvant drug therapy	-
 711613003	Administration of cytotoxic agent via oral route	168
+235921000112100	Administration of human immunodeficiency virus post-exposure prophylaxis	-
+1287783000	Administration of human immunodeficiency virus pre-exposure prophylaxis	-
+51251000112106	Administration of low dose ketamine	-
+736459001	Administration of prophylactic agent after sexual exposure	-
+315054007	Administration of prophylactic angiotensin converting enzyme inhibitor	-
+395010006	Administration of prophylactic angiotensin II receptor antagonist	-
+865899005	Administration of prophylactic anti-infective agent for Pneumocystosis jirovecii pneumonia	-
+422181004	Administration of prophylactic antibiotic	-
+1373707009	Administration of prophylactic antibiotic following bite wound	-
+275843000	Administration of prophylactic antibiotic for icteric leptospirosis	-
+268502007	Administration of prophylactic antibiotic for leptospirosis	-
+170450005	Administration of prophylactic antibiotic for meningococcus	-
+923801000168109	Administration of prophylactic antibiotic for neonatal Streptococcus agalactiae infection during maternal intrapartum period	-
+1396778001	Administration of prophylactic antibiotic for recurrent erysipelas	-
+1373708004	Administration of prophylactic antibiotic for respiratory infection	-
+426931009	Administration of prophylactic antibiotic for subacute bacterial endocarditis	-
+1370995001	Administration of prophylactic antibiotic for upper gastrointestinal hemorrhage due to cirrhosis of liver	-
+421728001	Administration of prophylactic anticoagulant	-
+1373568003	Administration of prophylactic antiemetic	-
 1373564001	Administration of prophylactic antiemetic for chemotherapy-induced nausea and vomiting	-
+897018007	Administration of prophylactic antifungal	-
+170447007	Administration of prophylactic antihelminth	-
+420848008	Administration of prophylactic antimalarial	-
 420965003	Administration of prophylactic antineoplastic agent	168
+699618001	Administration of prophylactic antituberculosis agent	-
+897017002	Administration of prophylactic antiviral	-
+473382005	Administration of prophylactic antiviral after potential sexual exposure to human immunodeficiency virus	-
+1371348001	Administration of prophylactic antiviral for Cytomegalovirus	-
+1371341007	Administration of prophylactic antiviral for respiratory syncytial virus infection	-
+312452009	Administration of prophylactic aspirin	-
+275931000	Administration of prophylactic aspirin for ischemic heart disease	-
+718529005	Administration of prophylactic bendroflumethiazide	-
+315052006	Administration of prophylactic beta blocker	-
+700108001	Administration of prophylactic bisphosphonate	-
+408491002	Administration of prophylactic calcium channel blocker	-
+413081008	Administration of prophylactic clopidogrel	-
+787927008	Administration of prophylactic coagulation factor Xa inhibitor	-
+708002004	Administration of prophylactic combined calcium and vitamin D3 preparation	-
+407665006	Administration of prophylactic digoxin	-
+787929006	Administration of prophylactic direct thrombin inhibitor	-
+395011005	Administration of prophylactic diuretic	-
+182929008	Administration of prophylactic drug or medicament	-
+1373565000	Administration of prophylactic drug or medicament for allergy	-
+1371350009	Administration of prophylactic drug or medicament for asthma	-
+1371345003	Administration of prophylactic drug or medicament for cardiovascular disorder	-
+1371339006	Administration of prophylactic drug or medicament for drug-induced peptic ulcer	-
+1371342000	Administration of prophylactic drug or medicament for gastroesophageal reflux disease	-
+1172546004	Administration of prophylactic drug or medicament for gastrointestinal disorder	-
+868254008	Administration of prophylactic drug or medicament for graft-versus-host disease	158
+1371351008	Administration of prophylactic drug or medicament for heart disease	-
+1371343005	Administration of prophylactic drug or medicament for myocardial infarction	-
+1371344004	Administration of prophylactic drug or medicament for nausea	-
+1371346002	Administration of prophylactic drug or medicament for seizure	-
 1371340008	Administration of prophylactic drug or medicament for transplanted organ rejection	158
+718525004	Administration of prophylactic eplerenone	-
+442319005	Administration of prophylactic folic acid	-
+704153007	Administration of prophylactic histamine H2 receptor antagonist	-
+704139007	Administration of prophylactic intravenous bisphosphonate	-
+182935008	Administration of prophylactic iron	-
+182947002	Administration of prophylactic iron during pregnancy	-
+392129008	Administration of prophylactic low dose heparin	-
+1300202008	Administration of prophylactic magnesium sulfate	-
+718528002	Administration of prophylactic metolazone	-
+408488002	Administration of prophylactic nitroglycerin	-
+300041008	Administration of prophylactic penicillin	-
+840590007	Administration of prophylactic platelet aggregation inhibitor	-
+266716006	Administration of prophylactic salicylate	-
+407636000	Administration of prophylactic spironolactone	-
+315053001	Administration of prophylactic statin	-
+275933002	Administration of prophylactic vitamin	-
+275922000	Administration of prophylactic vitamin and iron during pregnancy	-
+182948007	Administration of prophylactic vitamin during pregnancy	-
+699041005	Administration of prophylactic warfarin	-
+718530000	Administration of prophylactic xipamide	-
+169406002	Administration of radiosensitizing drug	-
 297279009	Administration of steroid	-
 305318008	Admission by transplant surgeon	-
 308252005	Admission to radiotherapy department	-
@@ -94,6 +175,7 @@ code	display	decision
 682181000119106	ALK-positive anaplastic large cell lymphoma of lymph nodes of lower limb	1073
 682171000119108	ALK-positive anaplastic large cell lymphoma of lymph nodes of upper limb	1073
 294677009	Allergy to corticosteroid and/or corticosteroid derivative	-
+293771005	Allergy to methotrexate	-
 116372002	Allogeneic bone graft	-
 50223000	Allogeneic transplantation	-
 175021005	Allograft bypass of coronary artery	-
@@ -110,14 +192,19 @@ code	display	decision
 109982002	Alpha heavy chain disease	1073
 123313007	Alpha heavy chain disease, enteric form	1073
 25050002	Alpha heavy chain disease, respiratory form	1073
+1156669008	Ambrisentan therapy	-
 1332385000	AMeD syndrome	-
+717855001	Amiodarone therapy	-
 426676006	Amniotic membrane graft to cornea	-
+1338032009	Amoxicillin and clavulanic acid therapy	-
+1335909009	Amoxicillin therapy	-
 402453006	Amyloid light chain amyloidosis due to multiple myeloma	1073
 735448003	Anaphylaxis due to mast cell disorder	-
 448212009	Anaplastic large cell lymphoma, ALK negative	1073
 703626001	Anaplastic large cell lymphoma, T/Null cell, primary systemic type	1073
 830055006	Anaplastic lymphoma kinase fusion oncogene negative non-small cell lung cancer	-
 830151004	Anaplastic lymphoma kinase fusion oncogene positive non-small cell lung cancer	-
+707266006	Androgen deprivation therapy	-
 420543008	Anemia associated with AIDS	1072
 136281000119109	Anemia caused by antineoplastic agent	168
 767657005	Anemia due to and following chemotherapy	168
@@ -127,24 +214,53 @@ code	display	decision
 15960101000119104	Angina due to coronary arteriosclerosis in artery of transplanted heart	157
 15960181000119107	Angina pectoris due to arteriosclerosis of nonautologous biological coronary artery bypass graft	-
 127214002	Angiofollicular lymph node hyperplasia, plasma cell type	-
+410682003	Angiotensin converting enzyme inhibitor therapy	-
+410683008	Angiotensin II receptor antagonist therapy	-
+339702231000119109	Anifrolumab therapy	158
+764910004	Antacid therapy	-
 408828008	Antenatal HIV blood screening test sent	-
 408827003	Antenatal HIV blood screening test status	-
 1373780009	Antenatal HIV screening requested	-
 763031007	Antenatal screening for human immunodeficiency virus declined	-
+860724003	Antenatal therapeutic administration of corticosteroid	-
+50050141000188100	Anthracycline therapy	168
+50050151000188103	Anthraquinone therapy	168
+1363122006	Antibiotic inhalation therapy	-
+281789004	Antibiotic therapy	-
+724053002	Antibiotic therapy for prevention of recurrent infection	-
+190986006	Antibody deficiency with near-normal immunoglobulins or with hyperimmunoglobulinemia	1076
 35107003	Antibody dependent cellular cytotoxicity assay	-
 1381981002	Antibody-mediated rejection of transplant	1074
+182764009	Anticoagulant therapy	-
+46589004	Anticonvulsant therapy	-
+698456001	Antidepressant therapy	-
+1388531009	Antifungal inhalation therapy	-
+718526003	Antifungal therapy	-
+308116003	Antihypertensive therapy	-
+1287685000	Antimetabolite therapy	158
 292196008	Antineoplastic adverse reaction	-
 1388904004	Antineoplastic antibiotic therapy	168
 763897009	Antineoplastic chemotherapy regimen declined	-
 295597003	Antineoplastic overdose	-
+408490001	Antipsychotic drug therapy	-
+700214004	Antipsychotic drug therapy for dementia	-
+427314002	Antiviral therapy	-
+723558009	Anxiolytic drug therapy	-
+1335908001	Apixaban therapy	-
+720500008	Aplasia cutis congenita with intestinal lymphangiectasia syndrome	-
 118791000119106	Aplastic anemia caused by antineoplastic agent	168
+726603006	Apremilast therapy	-
+50050131000188107	Aprotinin therapy	-
 1269257006	Arteriosclerosis of nonautologous biological coronary artery bypass graft	-
+870432009	Artesunate therapy	-
+1381293002	Arthritis due to hematological malignancy	1073
 673881000119101	Arthritis due to leukemia	1073
 74253001	Arthroplasty of temporomandibular joint with allograft	-
 57589001	Arthroplasty, acetabular and proximal femoral prosthetic replacement, with allograft	-
 1351599008	Arthroscopic augmentation of ligament using allograft	-
 438625008	Arthroscopy of knee with osteochondral allograft	-
 30438009	Aspiration of bone marrow from donor for transplant	-
+717854002	Aspirin therapy	-
 90681000119107	Asymptomatic human immunodeficiency virus A1 infection	186
 90691000119105	Asymptomatic human immunodeficiency virus A2 infection	186
 91947003	Asymptomatic human immunodeficiency virus infection	186
@@ -164,20 +280,34 @@ code	display	decision
 20991001	Atypical lymphoproliferative disorder	-
 733626002	Atypical Norrie disease due to monosomy Xp11.3	-
 1351603008	Augmentation of extra-articular ligament using allograft	-
+1156666001	Auranofin therapy	-
 53088000	Autogenous transplantation	-
 116371009	Autograft of bone	-
 183005	Autoimmune pancytopenia	-
 778004006	Autoinflammation-PLCG2-associated antibody deficiency-immune dysregulation	1074
 829973009	Autoinflammatory syndrome with pyogenic bacterial infection and amylopectinosis	-
 1259057001	Autonomic disorder due to HIV infection	1072
+778006008	Autosomal dominant aplasia and myelodysplasia	1076
+782829002	Autosomal dominant Charcot-Marie-Tooth disease type 2O	-
+707273001	Autosomal dominant dyskeratosis congenita	1076
+707272006	Autosomal recessive dyskeratosis congenita	1076
+723821002	Autosomal recessive spastic paraplegia type 44	-
+1344959009	Avacopan therapy	158
+713551004	Azathioprine therapy	158
 720469008	Azoospermia caused by chemotherapy	-
 788874003	B-cell prolymphocytic leukemia in remission	-
 203731004	Bacterial endotoxin measurement, biological method	-
 838338001	Bacterial infection due to human immunodeficiency virus infection	1072
 236743008	Balanitis circumscripta plasmacellularis	-
+1269442001	Baricitinib therapy	158
 402543007	Basal cell carcinoma recurrent following radiotherapy	-
+1269443006	Belantamab mafodotin therapy	168
+1269444000	Belatacept therapy	158
+726601008	Belimumab therapy	158
 255192005	Benign cephalic histiocytosis	-
 92209004	Benign neoplasm of mastoid air cells	-
+770571009	Benzodiazepine therapy	-
+439630003	Beta adrenergic receptor blocking agent therapy	-
 1343420003	Beta radiation brachytherapy using surface mold applicator	159
 33356009	Betatron external beam radiation therapy	159
 15710321000119103	Bilateral atherosclerosis of nonautologous biological bypass graft of lower limbs	-
@@ -197,9 +327,12 @@ code	display	decision
 711469000	Biologically unacceptable dental restoration	-
 1293269004	Biopsy of transplanted kidney	157
 440512006	Biopsy of transplanted kidney using ultrasound guidance	157
+699944004	Bisoprolol therapy	-
+723950005	Bisphosphonate therapy	-
 445105005	Blastic plasmacytoid dendritic cell neoplasm	1073
 53721003	Bolus design and fabrication	-
 80983001	Bone graft	-
+307762000	Bone marrow depression	1074
 365834007	Bone marrow myeloid cells - finding	-
 405717004	Bone marrow myeloid dysplasia	-
 167928002	Bone marrow myeloid hypoplasia	-
@@ -218,14 +351,18 @@ code	display	decision
 448137007	Brachytherapy using radioiodine	159
 299687006	Breakdown of transplant urological anastomosis	157
 783541009	Breast implant-associated anaplastic large-cell lymphoma	1073
+707309004	Bridging anticoagulant therapy with low molecular weight heparin	-
 404170009	Bullous cutaneous mastocytosis	-
 1148891004	Bullous diffuse cutaneous mastocytosis	-
+719509001	Bupropion therapy	-
 48537004	Bypass graft	-
 10855008	Bypass graft with artificial transplant	-
 11173001	Bypass transplantation with allogeneic transplant	-
 12931005	Bypass transplantation with isogeneic transplant	-
 58844008	Bypass transplantation with xenogeneic transplant	-
 422003001	Cachexia associated with AIDS	1072
+1287686004	Calcineurin inhibitor therapy	158
+722047001	Calcium channel blocker therapy	-
 228729003	Calculation of brachytherapy	-
 228723002	Calculation of external beam radiation therapy	-
 228724008	Calculation of external beam radiation therapy parameters	-
@@ -233,17 +370,25 @@ code	display	decision
 228728006	Calculation of radiotherapy dose-volume histogram	-
 228726005	Calculation of radiotherapy isodose distribution	-
 228688003	Californium 252 brachytherapy	159
+352132381000119101	Canakinumab therapy	158
 373799005	Cancer diagnosis based on metastatic histological evidence	1073
+723949005	Cannabis therapy	-
 92654005	Carcinoma in situ of mastoid air cells	-
 133896000	Care of immunosuppressed patient	1074
 494884791000119105	Carrier of Fanconi anemia group C	-
+699138004	Carvedilol therapy	-
 337601000119109	Cataract of left eye caused by corticosteroid	-
 331981000119104	Cataract of right eye caused by corticosteroid	-
+406565005	CD4 T lymphocyte deficiency	1074
+1338038008	Cefazolin therapy	-
+1338039000	Ceftazidime therapy	-
+1340183007	Ceftriaxone therapy	-
 426871003	Cell-mediated cytotoxic disorder	-
 363008002	Cell-mediated cytotoxic reaction	-
 446468007	Cellular atypia caused by antineoplastic agent	-
 398293003	Cellular immune defect	1074
 109784009	Cellulitis of masticator space of mouth	-
+726602001	Certolizumab pegol therapy	158
 228677009	Cesium 137 brachytherapy	159
 312243002	Cesium 137 brachytherapy remote afterloading	159
 385786002	Chemotherapy care	-
@@ -262,6 +407,7 @@ code	display	decision
 18846006	Chemotherapy-induced nausea and vomiting	168
 705061009	Childhood myelodysplastic syndrome	1073
 716661006	Childhood neoplasm of heart	-
+1156961008	Chimeric antigen receptor T-cell immunotherapy	158
 1259614007	Chorea due to widespread metastatic malignant neoplastic disease	1073
 23991000	Chronic active graft rejection	1074
 86825002	Chronic arterial allograft rejection	1074
@@ -284,8 +430,10 @@ code	display	decision
 431953002	Chronic rejection of bone marrow transplant	004
 434270001	Chronic rejection of intestine transplant	157
 434271002	Chronic rejection of pancreas transplant	157
+725938001	Cirrhosis of liver caused by methotrexate	-
 1149103000	Citrullinemia type I	-
 75332002	Clostridium difficile toxin assay	-
+723948002	Clozapine therapy	-
 228681009	Cobalt 60 brachytherapy	159
 228682002	Cobalt 60 brachytherapy manual loading	159
 312244008	Cobalt 60 brachytherapy remote afterloading	159
@@ -310,6 +458,7 @@ code	display	decision
 52079000	Congenital human immunodeficiency virus infection	186
 276666007	Congenital human immunodeficiency virus positive status syndrome	186
 267460002	Congenital hypogammaglobulinemia	1074
+717333002	Congenital hypothyroidism due to transplacental passage of maternal thyroid stimulating hormone binding inhibitory antibody	-
 254246009	Congenital malformation caused by cytotoxic agents	-
 1303909005	Congenital spinal dermal sinus	-
 1370991005	Conjunctival limbal autograft to ocular surface	-
@@ -321,9 +470,12 @@ code	display	decision
 12566000	Consultation in computer dosimetry and isodose chart, external beam radiation therapy	-
 1144767008	Consultation in external beam radiation therapy	-
 309698005	Continuous infusion of chemotherapy	168
+427060008	Continuous thoracic epidural analgesia	-
 1085741000119102	Contour of existing restoration of tooth biologically incompatible with oral health	-
+732970000	Controlled ovarian stimulation	-
 183373009	Convalescence after chemotherapy	-
 183372004	Convalescence after radiotherapy	-
+170762008	Conversion to insulin	-
 314002005	Corneal allograft rejection	-
 420505005	Corneal endothelial allograft rejection	-
 421187003	Corneal epithelial allograft rejection	-
@@ -384,6 +536,7 @@ code	display	decision
 715461005	CT of urinary bladder with contrast for radiotherapy planning	-
 715291002	CT with contrast for radiotherapy planning	-
 61771005	Culture of biological indicator	-
+235978601000119107	Current use of chimeric antigen receptor T-cell immunotherapy	158
 403646002	Cutaneous atrophy caused by corticosteroids	-
 403637008	Cutaneous inflammation due to cytotoxic therapy	168
 397012002	Cutaneous mastocytosis	-
@@ -391,8 +544,11 @@ code	display	decision
 76621000	Cutaneous mastocytosis, infantile form	-
 240382000	Cutaneous tuberculous gumma	-
 403642000	Cutaneous ulceration due to cytotoxic therapy	168
+713550003	Cyclophosphamide therapy	158
+723945004	Cyclosporine therapy	158
 50632006	Cyclotron external beam radiation therapy	159
 228674002	Cyclotron neutron external beam radiation therapy	159
+1230290005	Cytokine release syndrome due to chimeric antigen receptor T-cell immunotherapy	158
 711614009	Cytotoxic agent given via oral route	168
 292216001	Cytotoxic antibiotic adverse reaction	-
 295658002	Cytotoxic antibiotic overdose	-
@@ -417,6 +573,8 @@ code	display	decision
 373867009	Death due to radiotherapy toxicity	-
 771988004	Deep anterior lamellar keratoplasty	-
 5304008	Deep radiation therapy, 200-300 KVP	159
+234555003	Defective immunoglobulin glycosylation	-
+1156668000	Deferasirox therapy	-
 784339002	Deficiency of interleukin 36 receptor antagonist	-
 112621000119104	Dehiscence of corneal transplant wound	-
 371135000	Delay of chemotherapy	-
@@ -427,6 +585,7 @@ code	display	decision
 1259492003	Dementia due to metastatic malignant neoplasm to brain	1073
 737223000	Dendritic cell neoplasm	1073
 1156495004	Dendritic cell sarcoma	1073
+700139004	Denosumab therapy	-
 1345083007	Dependence on corticosteroid due to harmful pattern of use	158
 1345088003	Dependence on corticosteroid in therapeutic use	158
 733205009	Dermal dendritic cell histiocytosis	-
@@ -441,10 +600,12 @@ code	display	decision
 285057005	Difficulty using hearing aid	-
 397014001	Diffuse erythrodermic mastocytosis	-
 1366589001	Diffuse large B-cell malignant lymphoma in remission	-
+735127005	Dipyridamole therapy	-
 306488005	Discharge by transplant surgeon	-
 306566007	Discharge from radiotherapy service	-
 306672003	Discharge from transplant surgery service	-
 738065000	Discussion about solid organ transplantation	-
+1340273002	Disease modifying drug therapy for multiple sclerosis	-
 234522008	Disease relapse in transplant marrow	004
 429490004	Disorder affecting transplanted structure	1074
 784360008	Disorder due to and following poisoning by biological substance	-
@@ -454,6 +615,7 @@ code	display	decision
 1336223005	Disorder due to radiotherapy	-
 1339013005	Disorder of brain due to and following radiotherapy	-
 61291000119103	Disorder of central nervous system co-occurrent and due to acute lymphoid leukemia in remission	-
+124950009	Disorder of immunoglobulin	-
 1338027008	Disorder of macula of retina due to and following radiotherapy	-
 471851005	Disorder of myocardium associated with rejection of cardiac transplant	157
 1339022006	Disorder of nervous system following radiotherapy	-
@@ -486,6 +648,7 @@ code	display	decision
 770411000	Distal monosomy 19p13.3	-
 399593007	Distant metastasis cannot be assessed	-
 399409002	Distant metastasis present	1073
+722048006	Diuretic therapy	-
 38970002	Doan-Wright syndrome	-
 301572006	Does mobilize using aids	-
 301573001	Does not mobilize using mobility aids	-
@@ -500,14 +663,20 @@ code	display	decision
 1362078002	Doppler ultrasonography of transplanted pancreas	157
 394993001	Drug compliance aid requested	-
 95917009	Drug resistance to corticoids	-
+416608005	Drug therapy	-
+702538008	Drug therapy for attention deficit hyperactivity disorder	-
+414060004	Drug treatment to delay menstruation	-
 47318007	Drug-induced neutropenia	-
+74911008	Dyskeratosis congenita	1076
 1339023001	Early delayed radiation induced brain injury	-
 1396201009	Early posttransplant hyperglycemia	1074
 1287593005	Early T-precursor lymphoblastic leukemia/lymphoma	1073
 232438004	Edema of larynx following radiotherapy	-
+1338036007	Edoxaban therapy	-
 110264005	Effects of chemotherapy	168
 109955005	Effects of immunosuppressant therapy	158
 722183007	Embolization of hepatic artery using selective internal radiation therapy	159
+371070000	Empirical antibiotic therapy	-
 1335745000	Encephalopathy following radiation therapy	-
 119943006	Endocrine gland transplantation	-
 1193752001	Enteritis of intestine due to human immunodeficiency virus disease	1072
@@ -517,16 +686,23 @@ code	display	decision
 129000002	Eosinophilic granuloma	-
 238476000	Eosinophilic granuloma of bone	-
 8090002	Eosinophilic granuloma of oral mucosa	-
+67716003	Epidural injection of anesthetic substance, therapeutic, caudal, continuous	-
+426309005	Epidural injection of anesthetic substance, therapeutic, continuous, cervical	-
+58611004	Epidural injection of anesthetic substance, therapeutic, lumbar, continuous	-
 784345005	Epilepsy of infancy with migrating focal seizures	-
 773335005	Epiretinal brachytherapy with vitrectomy	159
 1345082002	Episode of harmful use of corticosteroid	-
+25502009	Episodic lymphocytopenia	-
 699537002	Erdheim-Chester disease	-
 783615009	Erythropoietic uroporphyria associated with myeloid malignancy	1073
 236610003	Escape of urine from transplanted ureter	157
 430328004	Esophagitis due to chemotherapy	168
 860872005	Esophagitis due to human immunodeficiency virus disease	1072
 827087002	Esophagogastroduodenoscopy and fecal microbiota transplant	-
+243125009	Estrogen hormone therapy	-
+713549003	Etanercept therapy	158
 409513009	Event related to biological agent	-
+782708002	Everolimus therapy	158
 713591001	Ex vivo cultured autologous oral mucosal epithelial cell transplant to ocular surface	-
 713585003	Ex vivo cultured limbal epithelial cell allograft to ocular surface	-
 713639005	Ex vivo cultured living related limbal cell allograft to ocular surface	-
@@ -591,6 +767,7 @@ code	display	decision
 433495007	Family history of Hodgkin's disease	-
 438998000	Family history of human immunodeficiency virus infection	-
 160292002	Family history of leukemia	-
+71241000119100	Family history of malignant hematopoietic neoplasm	-
 429965009	Family history of malignant lymphoma	-
 434462008	Family history of multiple myeloma	-
 433450000	Family history of non-Hodgkin's lymphoma	-
@@ -604,6 +781,7 @@ code	display	decision
 765403009	FBXL4-related encephalomyopathic mitochondrial DNA depletion syndrome	-
 102920009	Fear of contracting HIV infection	-
 721036005	Fecal microbiota transplantation	-
+65986000	Fetal aminopterin syndrome	-
 1264091001	Fetal disorder caused by antineoplastic agent transmitted via placenta	-
 1303872001	Fetal twin anemia-polycythemia sequence	-
 302291005	Finding of hearing aid	-
@@ -673,9 +851,11 @@ code	display	decision
 1003535003	Glaucoma suspect of bilateral eyes caused by corticosteroid	-
 1003534004	Glaucoma suspect of left eye caused by corticosteroid	-
 1003532000	Glaucoma suspect of right eye caused by corticosteroid	-
+243127001	Glucocorticoid hormone therapy	-
 717821004	Glycogen storage disease with severe cardiomyopathy due to glycogenin deficiency	-
 61598006	Glycogenosis with glucoaminophosphaturia	-
 228689006	Gold 198 brachytherapy	159
+723946003	Golimumab therapy	158
 35006009	Graft failure due to recurrent recipient disease	-
 5456004	Graft of lymphatic structure	-
 783283000	Graft of skin to neck	-
@@ -684,7 +864,7 @@ code	display	decision
 106199004	Graft reaction AND/OR rejection	1074
 72627004	Graft rejection	1074
 246972003	Graft rejection line	-
-47650006	Graft versus host reaction	1074
+47650006	Graft versus host reaction	1074,004
 442950000	Grafting of bone to spine using cancellous bone chip allograft	-
 441478009	Grafting of bone using bulk allograft	-
 441500003	Grafting of bone using cancellous chip allograft	-
@@ -721,6 +901,8 @@ code	display	decision
 1260180004	Growing teratoma syndrome	-
 429514007	Growth hormone deficiency after bone marrow transplant	004
 774204006	Growth retardation, mild developmental delay, chronic hepatitis syndrome	-
+763186006	Grubben, De Cock, Borghgraef syndrome	-
+1269445004	Guselkumab therapy	158
 12481000132103	H/O: biological substance allergy	-
 161669001	H/O: bone tissue recipient	-
 161653008	H/O: chemotherapy	-
@@ -746,10 +928,14 @@ code	display	decision
 68979007	Heavy chain disease	1073
 312248006	Heavy ion external beam radiation therapy	159
 359936002	Hellstom operation for transplantation of aberrant renal artery	-
+129154003	Hematologic neoplasm	-
+109958007	Hematologic neoplasm of uncertain behavior	-
+315275009	Hematological malignancy suspected	-
 39646005	Hemibody radiotherapy	159
 234004000	Hemorrhage of transplant artery	-
 234077006	Hemorrhage of transplanted vein	-
 722453009	Hennekam Beemer syndrome	-
+103746007	Heparin therapy	-
 442134007	Hepatitis B associated with Human immunodeficiency virus infection	186
 771300001	Hereditary progressive mucinous histiocytosis	-
 1172699002	Hereditary thrombocytopenia with early-onset myelofibrosis	-
@@ -759,6 +945,7 @@ code	display	decision
 438629002	High dose rate electronic brachytherapy	159
 369767007	High grade (lymphoma)	1073
 773774000	High-grade neuroendocrine carcinoma of corpus uteri	-
+416234007	Highly active antiretroviral therapy	-
 109988003	Histiocytic sarcoma	1073
 127068004	Histiocytic syndrome	-
 711159002	Histiocytosis-lymphadenopathy plus syndrome	-
@@ -779,6 +966,7 @@ code	display	decision
 1098961000119105	History of cancer metastatic to lung	-
 1098931000119102	History of cancer metastatic to lymph nodes	-
 1098941000119106	History of cancer metastatic to skin	-
+824522871000119100	History of chimeric antigen receptor T-cell immunotherapy	-
 63581000119104	History of chronic lymphocytic leukemia	-
 88701000119109	History of disseminated malignant neoplasm	-
 16916711000119102	History of extranodal marginal zone B-cell lymphoma of mucosa-associated lymphoid tissue	-
@@ -787,12 +975,13 @@ code	display	decision
 49121000119104	History of histiocytosis	-
 473068004	History of Hodgkin lymphoma	-
 686976671000119100	History of human immunodeficiency virus pre-exposure prophylaxis	-
-472973001	History of immunodeficiency disorder	1074
+472973001	History of immunodeficiency disorder	-
 161651005	History of immunosuppressive therapy	-
 927778271000119101	History of langerhans cell histiocytosis	-
 161436008	History of leukemia	-
 473058009	History of lymphoid leukemia	-
 122571000119106	History of malignant cutaneous T-cell lymphoma	-
+699005005	History of malignant hematologic neoplasm	-
 429014004	History of malignant lymphoma	-
 1287652008	History of metastatic cancer	-
 833781161000119104	History of metastatic neoplasm to ovary	-
@@ -820,6 +1009,11 @@ code	display	decision
 174944001	Homograft pulmonary valve replacement	-
 174935002	Homograft tricuspid valve replacement	-
 232949004	Homograft truncal valve replacement	-
+278856006	Hormone implant replacement therapy	-
+309448001	Hormone manipulation	-
+266717002	Hormone replacement therapy	-
+182933001	Hormone replacement therapy ongoing treatment	-
+169413002	Hormone therapy	-
 51032003	Hospital admission, donor for transplant organ	-
 707276009	Hoyeraal-Hreidarsson syndrome	1074
 719727000	Human immunodeficiency virus 1 antibody indeterminate	-
@@ -849,6 +1043,7 @@ code	display	decision
 103075007	Humoral immune defect	1074
 1153397003	Hydroa vacciniforme-like cutaneous T-cell lymphoma	1073
 763719001	Hydroa vacciniforme-like lymphoma	1073
+782709005	Hydroxychloroquine therapy	-
 26522000	Hyperacute graft rejection	1074
 432782005	Hyperacute rejection of bone marrow transplant	004
 433600001	Hyperacute rejection of intestine transplant	157
@@ -869,6 +1064,7 @@ code	display	decision
 1338059001	Hypospermatogenesis due to and following radiotherapy	-
 1137378008	Hypothyroidism due to and following radiotherapy	-
 14779006	Hypothyroidism following external beam radiation therapy	-
+700106002	Ibandronic acid therapy	-
 702772003	Idiopathic environmental intolerance	-
 16697831000119103	Idiopathic mast cell activation syndrome	-
 1260194003	Idiopathic steroid-resistant nephrotic syndrome	-
@@ -895,11 +1091,13 @@ code	display	decision
 295799003	Immunosuppressant overdose	-
 68605000	Immunosuppression-related infectious disease	1074
 121796006	Immunosuppressive acidic protein measurement	-
+726082003	Immunotactoid glomerulonephritis	-
 1360081003	Immunotherapy induced hypophysitis	-
 442662004	Increased human immunodeficiency virus (HIV) viral load	186
+702541004	Incretin mimetic therapy	-
 721313009	Indeterminate dendritic cell neoplasm	1073
 409512004	Indirect exposure to biological agent via animal bite	-
-441313008	Indolent multiple myeloma	-
+441313008	Indolent multiple myeloma	1073
 70910003	Indolent systemic mastocytosis	-
 783565007	Indolent T-cell lymphoproliferative disorder of gastrointestinal tract	-
 62332007	Infantile nephropathic cystinosis	-
@@ -912,20 +1110,30 @@ code	display	decision
 1162918009	Infective dermatitis associated with human T-cell lymphotropic virus 1 infection	-
 1197521004	Inflammation of mucous membrane due to and following chemotherapy	168
 404100005	Inflammatory pseudotumor of the skin	-
+713517003	Infliximab therapy	158
 169421008	Infrared radiation therapy	-
 409510007	Inhalational exposure to biological agent	-
 710818004	Inhaled steroid therapy	-
 766707003	Inherited cancer-predisposing syndrome due to biallelic BRCA2 mutation	-
+7249009	Initial drug therapy for mental disorder	-
+440163003	Initiation of first time insulin therapy	-
+47188007	Injection of anesthetic substance, therapeutic, subarachnoid, continuous	-
+20381001	Injection of anesthetic substance, therapeutic, subarachnoid, differential	-
+82776005	Injection of anesthetic substance, therapeutic, subdural, continuous	-
+74527005	Injection of anesthetic substance, therapeutic, subdural, differential	-
 1217525002	Injection of antineoplastic agent into neoplasm of brain tissue	168
 745648008	Injection of cytotoxic substance	168
 288104008	Injection of cytotoxic substance into artery of head	168
 836429007	Injection of radioactive implant into malignant neoplasm for brachytherapy	159
 243061001	Injury due to biological warfare	-
+1296972008	Inotropic therapy	-
 438619009	Insertion of afterloading balloon catheter for radiotherapy into breast using imaging guidance	-
 443888005	Insertion of balloon catheter into breast for radiotherapy	-
 89971000146104	Insertion of brachytherapy device into uterus	159
 44194005	Instillation of antineoplastic agent into urinary bladder	-
+443199009	Instillation of mitomycin into urinary bladder	-
 703401001	Insufficient supracrestal attachment	-
+225302006	Insulin regime	-
 1351838008	Intellectual disability, early-onset cataract, microcephaly syndrome	-
 1373748007	Intellectual disability, speech delay, dysmorphic features, T cell abnormalities syndrome	1074
 1295420001	Intended postoperative presence of residual neoplasm following excision of neoplasm	-
@@ -933,8 +1141,11 @@ code	display	decision
 1156382005	Intensity modulated intracavitary brachytherapy	159
 441799006	Intensity modulated radiation therapy	159
 291797009	Intentional fluorinated corticosteroid poisoning	-
+295703006	Intentional methotrexate overdose	-
+290682009	Intentional methotrexate poisoning	-
 1149236009	Intentional poisoning caused by corticosteroid and/or corticosteroid derivative	-
 715664005	Interdigitating dendritic cell sarcoma	1073
+237019005	Internal iliac artery vasopressin infusion	-
 169359004	Internal radiotherapy - permanent seeds	159
 113120007	Interstitial brachytherapy	159
 169361008	Interstitial brachytherapy to brain using seed	159
@@ -960,12 +1171,21 @@ code	display	decision
 449155008	Intraluminal brachytherapy of esophagus	159
 448167001	Intraluminal brachytherapy of rectum	159
 449255003	Intraluminal brachytherapy of tracheobronchial tree	159
+736388004	Intramuscular administration of prophylactic vitamin K	-
+307520009	Intramuscular antibiotic therapy	-
+180240004	Intramuscular calcitonin therapy	-
+425917001	Intramuscular hormone therapy	-
+309699002	Intramuscular injection of methotrexate	158
 307513002	Intramuscular steroid therapy	-
 1269446003	Intranasal steroid therapy	-
 1287682002	Intraoperative electron beam radiotherapy for malignant colorectal neoplasm	159
 178021009	Intraperitoneal administration of cytotoxic drug	168
 1156383000	Intravascular brachytherapy	-
+281790008	Intravenous antibiotic therapy	-
 86036005	Intravenous chemotherapy administration by push technique	168
+297283009	Intravenous hydrocortisone therapy	-
+180223008	Intravenous immunotherapy	-
+309700001	Intravenous injection of methotrexate	158
 177827009	Introduction of cytotoxic substance into pleural cavity	168
 763772002	Invasive non-typhoidal salmonellosis	-
 1360080002	Invasive Scopulariopsis infection	-
@@ -978,16 +1198,20 @@ code	display	decision
 773990006	Isolated asymptomatic elevation of creatine phosphokinase	-
 1231735008	Isolated bone marrow mastocytosis	-
 378921000112103	Isolated limb infusion chemotherapy	168
+723947007	Isotretinoin therapy	-
+1269441008	Ixekizumab therapy	158
 715438008	Jacobsen syndrome	-
+156827081000119105	Janus kinase inhibitor therapy	158
 788972003	Juvenile myelomonocytic leukemia in remission	-
 722020006	Juvenile temporal arteritis	-
 703625002	Kaposi's sarcoma not associated with acquired immunodeficiency syndrome	-
-416485002	Keratoconjunctivitis sicca due to graft-versus-host disease	1074
+416485002	Keratoconjunctivitis sicca due to graft-versus-host disease	1074,004
 1370935004	Keratolimbal allograft	-
 1256052006	Keratosis following radiotherapy	-
 113127005	Kidney transplant evaluation	-
 233980003	Kinking of transplanted artery	-
 234071007	Kinking of transplanted vein	-
+1340185000	Lamotrigine therapy	-
 65399007	Langerhans cell histiocytosis	-
 404160007	Langerhans cell histiocytosis - Hashimoto-Pritzker type	-
 707431006	Langerhans cell histiocytosis of diaper area	-
@@ -1027,17 +1251,23 @@ code	display	decision
 1263562002	Late delayed necrosis of neuron due to and following radiotherapy	-
 431010004	Late effect of radiation therapy	-
 299686002	Leakage of transplant urological anastomosis	157
+717837005	Leflunomide therapy	158
 409715004	Left regional lymph node metastasis present	1073
+726600009	Lenalidomide therapy	158
+1338037003	Lercanidipine therapy	-
 719409004	Lethal Larsen-like syndrome	-
 93142004	Leukemia in remission	-
 315262009	Leukemia suspected	-
 414604009	Leukoplakia of tongue associated with HIV disease	1072
+724075000	Leuprorelin therapy	-
+788427000	Levothyroxine therapy	-
 127911000119105	Light chain nephropathy due to multiple myeloma	1073
 127901000119107	Light chain nephropathy due to plasma cell dyscrasia	-
 397554006	Limbal stem cell transplantation	-
 95692001	Lipidemia retinalis	-
 403652001	Lipoatrophy caused by injected corticosteroid	-
 403661001	Lipoatrophy caused by injected drug	-
+68852009	Lithium therapy	-
 235910007	Liver transplant disorder	157
 704201006	Liver transplant planned	-
 63175003	Localized extracutaneous mastocytosis	-
@@ -1052,7 +1282,9 @@ code	display	decision
 253099801000119101	Long term current use of mepolizumab	-
 133621000119103	Long term current use of non-steroidal anti-inflammatory drug	-
 564231491000119106	Long term current use of voclosporin	158
+581000119100	Long term methotrexate user	158
 12240661000119103	Long term systemic steroid user	158
+858219691000119101	Long term use of Janus kinase inhibitor	158
 123971000119106	Long-term current use of acitretin	-
 141381000119105	Long-term current use of ambrisentan	-
 139181000119106	Long-term current use of amiodarone	-
@@ -1135,17 +1367,21 @@ code	display	decision
 15625371000119108	Long-term current use of ustekinumab	158
 16772161000119102	Long-term current use of vedolizumab	158
 228371004	Long-term drug misuser	-
+266713003	Long-term drug therapy	-
 226086005	Low biological value protein diet	-
 1156707000	Low dose rate brachytherapy	159
 1156708005	Low dose rate brachytherapy using temporary radioactive source	159
 1370942004	Low energy contact X-ray brachytherapy of rectum	159
 369766003	Low grade (lymphoma)	1073
 425037004	Low grade lymphoma, stage 1	1073
+443464003	Low molecular weight heparin therapy	-
 1342344007	Lumbosacral plexopathy due to and following radiotherapy	-
 704202004	Lung transplant planned	-
 768962006	Lyell syndrome	-
 724859002	Lymphedema due to and following radiotherapy	-
 1153358006	Lymphocyte passenger syndrome following organ transplantation	157
+48813009	Lymphocytopenia	-
+866151004	Lymphocytopenia due to COVID-19	-
 1388662000	Lymphoid interstitial pneumonia due to immunodeficiency disorder	1074
 93169003	Lymphoid leukemia in remission	-
 385389007	Lymphoma stage finding	-
@@ -1168,12 +1404,14 @@ code	display	decision
 404104001	Lymphomatoid papulosis type B - mycosis fungoides-like	1073
 404105000	Lymphomatoid papulosis type C (anaplastic large-cell lymphoma-like)	1073
 426128009	Lymphomatous meningitis	1073
+866084002	Lymphopenia due to infection	-
 277466009	Lymphoproliferative disorder	-
 190817009	Macroglobulinemia	1073
 1172685001	Macrothrombocytopenia, lymphedema, developmental delay, facial dysmorphism, camptodactyly syndrome	-
 1332134000	Maculopapular cutaneous mastocytosis	-
 440449002	Magnetic resonance angiography of transplanted kidney	157
 764575008	Magnetic resonance imaging for radiotherapy planning	-
+6657007	Maintenance drug therapy for mental disorder	-
 228714000	Making of beam direction shell for radiotherapy	-
 228715004	Making of bite block for radiotherapy	-
 228716003	Making of compensator for radiotherapy	-
@@ -1181,7 +1419,9 @@ code	display	decision
 228720004	Making of shielding block for radiotherapy	-
 228721000	Making of surface mold for brachytherapy	-
 228719005	Making of template for radiotherapy	-
+1269273000	Malignancy diagnosed during pregnancy	-
 770686005	Malignant germ cell neoplasm of vagina	-
+127221002	Malignant hematopoietic neoplasm	1073
 118612006	Malignant histiocytosis	1073
 404169008	Malignant histiocytosis involving skin	1073
 93182006	Malignant histiocytosis of intra-abdominal lymph nodes	1073
@@ -1230,6 +1470,7 @@ code	display	decision
 434611000124106	Maternal antenatal administration of corticosteroids for fetal lung maturation	-
 402560002	Materno-fetal metastatic malignant melanoma	1073
 416154000	Measles inclusion body encephalitis	-
+439385008	Measurement of methotrexate in cerebrospinal fluid	-
 94148006	Megakaryocytic leukemia in remission	-
 46044009	Megavoltage radiation therapy	159
 449290006	Megavoltage radiation therapy using photons and electrons	159
@@ -1237,6 +1478,9 @@ code	display	decision
 285214007	Memory aided by use of labels	-
 285213001	Memory aided by use of lists	-
 1338020005	Menopause due to and following radiotherapy	-
+466579201000119109	Mepolizumab therapy	-
+724153004	Mercaptopurine therapy	158
+788426009	Mesalamine therapy	-
 1179096007	Metastasizing leiomyoma of uterus	-
 309760004	Metastatic calcification	-
 402731008	Metastatic calcification of skin	-
@@ -1245,7 +1489,16 @@ code	display	decision
 61517002	Metastatic disseminated retinitis AND retinochoroiditis	-
 317521000112104	Metastatic malignant neoplasm to lung suspected	-
 713425003	Metastatic spinal cord compression	1073
+1340186004	Metformin therapy	-
+1375995004	Methadone therapy	-
+292229001	Methotrexate adverse reaction	-
+370990004	Methotrexate excretion measurement	-
+236931002	Methotrexate injection into tubal pregnancy	-
+22189001	Methotrexate measurement	-
+295701008	Methotrexate overdose	-
+290680001	Methotrexate poisoning	-
 771444002	Methylmalonic aciduria due to transcobalamin receptor defect	-
+309807009	Methylprednisolone pulse therapy	158
 715482004	Microcephalic primordial dwarfism Toriello type	-
 1172683008	Microcephaly, congenital cataract, psoriasiform dermatitis syndrome	-
 1254651003	Microcephaly, intellectual disability, sensorineural hearing loss, epilepsy, abnormal muscle tone syndrome	-
@@ -1254,6 +1507,7 @@ code	display	decision
 26029002	Mild hereditary factor VIII deficiency disease	-
 1234831009	MIRAGE syndrome	1074
 783734000	Mitochondrial DNA depletion syndrome, hepatocerebral form due to DGUOK deficiency	-
+1388886001	Mitochondrial short-chain enoyl-CoA hydratase 1 deficiency disorder	-
 1156525005	Mixed beam external beam radiation therapy	159
 1186735007	Mixed neuroendocrine-non neuroendocrine neoplasm of pancreas	-
 160681005	Mobile outside with aid	-
@@ -1283,14 +1537,18 @@ code	display	decision
 764574007	MRI with contrast for radiotherapy planning	-
 61493004	Mu heavy chain disease	1073
 6137007	Mucinous histiocytosis of the colon	-
+698759007	Mucolytic drug therapy	-
+1388533007	Mucolytic inhalation therapy	-
 1363113005	Multifocal tuberculosis	-
 94704006	Multiple myeloma in remission	-
 414785000	Multiple solitary plasmacytomas	1073
 1399120004	Multivisceral transplantation	157
 71081000	Muscle graft	-
 723406000	Mycophenolate mofetil embryopathy	-
+713518008	Mycophenolate therapy	158
 866044006	Mycosis due to human immunodeficiency virus infection	1072
 519495561000119103	Mycosis fungoides in remission	-
+870253002	Myeloablative conditioning regimen	168
 1260406003	Myelodysplastic neoplasm with biallelic TP53 inactivation	1073
 1260217004	Myelodysplastic neoplasm with low blasts and SF3B1 mutation	1073
 109995007	Myelodysplastic syndrome	1073
@@ -1324,25 +1582,32 @@ code	display	decision
 1156407001	Myxopapillary ependymoma of spinal cord	-
 1251446004	NAD(P)HX dehydratase deficiency	-
 403303009	Nail dystrophy due to cytotoxic therapy	168
-402361002	Nail dystrophy due to graft-versus-host disease	1074
+402361002	Nail dystrophy due to graft-versus-host disease	1074,004
+782710000	Natalizumab therapy	158
 723496007	Natural killer cell enteropathy	-
+699722004	Nebivolol therapy	-
 160683008	Needs walking aid in home	-
 89474008	Negative for metastatic tumor	-
 391117001	Negative reversibility test to corticosteroid	-
 400001000004103	Neoadjuvant antineoplastic therapy	168
 1264092008	Neonatal disorder caused by antineoplastic agent transmitted via breast milk	-
 773662009	Neonatal inflammatory skin and bowel disease	-
+95624007	Neonatal lymphocytopenia	-
+414823004	Neoplasm affecting hematopoietic structure	-
 129771000119107	Neoplasm following transplantation of bone marrow	004
 128571000119108	Neoplasm following transplantation of kidney	157
 129791000119108	Neoplasm following transplantation of liver	157
+414825006	Neoplasm of hematopoietic cell type	-
 127008002	Neoplasm of mastoid air cells	-
 189435000	Neoplasm of uncertain behavior of mastoid air cells	-
 307253003	Nerve graft	-
 766752000	Neurolymphomatosis	1073
 230586003	Neuropathy due to multiple myeloma	1073
 230587007	Neuropathy in macroglobulinemia	1073
+129666005	Neurotoxicity caused by methotrexate	-
 767658000	Neutropenia due to and following chemotherapy	168
 403640008	Neutrophilic eccrine hidradenitis due to cytotoxic therapy	168
+151159008	Nicotine replacement therapy	-
 766753005	Nijmegen breakage syndrome-like disorder	1074
 1258932003	NK-lymphoblastic leukemia/lymphoma	1073
 165252001	No aid for walking	-
@@ -1351,16 +1616,20 @@ code	display	decision
 399647000	No regional lymph node metastasis	-
 1148888004	Nodular glomerulosclerosis due to heavy chain deposition disease	-
 72272002	Non malignant mast cell disease	-
+243124008	Non-ablative hormone therapy	-
 783211008	Non-chronic lymphocytic leukemia monoclonal B-cell lymphocytosis	-
 143291000119104	Non-Hodgkin's lymphoma in remission	-
-1197726006	Non-infective colitis due to graft-versus-host disease	1074
+1197726006	Non-infective colitis due to graft-versus-host disease	1074,004
 105603000	Non-malignant lymphocyte AND/OR plasma cell disorder	-
 713443004	Non-steroidal anti-inflammatory agent therapy	-
+703314001	Non-stimulant drug therapy for attention deficit hyperactivity disorder	-
 183503009	Non-urgent radiotherapy admission	-
-870351002	Noninfective enteritis of intestine due to graft-versus-host disease	1074
+870351002	Noninfective enteritis of intestine due to graft-versus-host disease	1074,004
 783143001	Noonan syndrome-like disorder with juvenile myelomonocytic leukemia	-
+830128004	Normal near vision	-
 403573007	Normocalcemic metastatic calcification of skin	-
 1187622004	NUT (nuclear protein in testis) carcinoma	-
+860788002	Ocrelizumab therapy	158
 1295531006	Ocular hypertension of left eye caused by corticosteroid	-
 1296477009	Ocular hypertension of right eye caused by corticosteroid	-
 34491000087101	Offering of donor solid organ for transplant to subject	-
@@ -1387,10 +1656,13 @@ code	display	decision
 771683006	Open repair of spigelian hernia using biological mesh	-
 771670005	Open repair of umbilical hernia using biological mesh	-
 80574002	Opera glass deformity of hands	-
+726582005	Opiate therapy	-
+719416003	Opioid therapy for breathlessness management	-
 771471002	Optic nerve edema, splenomegaly syndrome	-
 722606000	Optic neuropathy due to and following radiotherapy	-
+281791007	Oral antibiotic therapy	-
 402901009	Oral hairy leukoplakia associated with HIV disease	1072
-402362009	Oral mucosal disease due to graft-versus-host disease	1074
+402362009	Oral mucosal disease due to graft-versus-host disease	1074,004
 297280007	Oral steroid therapy	-
 120094005	Orbit transplantation	-
 172685009	Ossiculoplasty using biological graft	-
@@ -1399,9 +1671,11 @@ code	display	decision
 228725009	Outlining for radiotherapy dose calculation	-
 373837003	Ovarian ablation by external beam radiation therapy	159
 45055003	Ovarian failure following radiotherapy	-
+61285001	Ovulation induction	-
 870314008	Pachymeningitis due to secondary malignant neoplastic disease	1073
 315241008	Pain from metastases	1073
 168528006	Palliative course of radiotherapy	159
+1222646006	Palmoplantar keratoderma, hereditary motor and sensory neuropathy syndrome	-
 127034005	Pancytopenia	-
 328381000119105	Pancytopenia caused by anticonvulsant	-
 328391000119108	Pancytopenia caused by antidiabetic drug	-
@@ -1419,8 +1693,10 @@ code	display	decision
 870328002	Papular pruritic eruption of skin due to human immunodeficiency virus infection	1072
 765221009	Papular xanthoma	-
 1142049005	Parasitic disease due to human immunodeficiency virus infection	1072
+700103005	Parathyroid hormone therapy	-
 183083004	Patient advised about the risks of HIV	-
 405631006	Pediatric human immunodeficiency virus infection	186
+1156667005	Penicillamine therapy	-
 431530008	Percutaneous brachytherapy of hepatic artery using fluoroscopic guidance with contrast	159
 6571000179102	Percutaneous needle biopsy of transplanted pancreas	157
 433688005	Percutaneous thrombolysis of transplanted renal artery using fluoroscopic guidance	157
@@ -1439,8 +1715,10 @@ code	display	decision
 742876007	Peroxisome biogenesis disorder	-
 95892003	Persistent generalized lymphadenopathy caused by human immunodeficiency virus	186
 763864008	Persistent polyclonal B-cell lymphocytosis	-
+704032000	Phosphodiesterase 5 inhibitor therapy	-
 228691003	Phosphorus 32 brachytherapy	159
 1260182007	Phyllodes tumor of prostate	-
+1335907006	Piperacillin therapy	-
 1142046003	Pityriasis rubra pilaris due to human immunodeficiency virus infection	1072
 429057009	Plaque radiotherapy of lesion of retina	159
 235140005	Plasma cell cheilitis	-
@@ -1452,8 +1730,10 @@ code	display	decision
 62319002	Plasma cell mastitis	-
 415111003	Plasma cell neoplasm	1073
 238921004	Plasma cell vulvitis	-
+313823009	Plasma methotrexate measurement	-
 415112005	Plasmacytoma	1073
 687591000119100	Plasmacytoma in remission	-
+840595002	Platelet aggregation inhibitor therapy	-
 52166007	Pleurodesis with cancer chemotherapy substance	-
 1396024006	Pleuroparenchymal fibroelastosis following transplantation of lung	157
 405569006	Pneumonitis following radiotherapy	-
@@ -1468,10 +1748,17 @@ code	display	decision
 1365891008	Porto sinusoidal vascular disease	-
 391122001	Positive reversibility test to corticosteroids	-
 1259053002	Post cranial irradiation cataract	-
+1370974006	Post exposure antibiotic prophylaxis	-
+1370993008	Post exposure antibiotic prophylaxis for Bordetella pertussis infection	-
+1370999007	Post exposure antibiotic prophylaxis for Haemophilus influenzae type b infection	-
+1370998004	Post exposure antibiotic prophylaxis for Meningococcus infection	-
+1370997009	Post exposure antibiotic prophylaxis for Streptococcus pyogenes infection	-
+1370975007	Post exposure antimicrobial prophylaxis	-
 700504007	Post-chemotherapy monitoring	-
 237787007	Post-chemotherapy ovarian failure	-
 236813004	Post-chemotherapy testicular hypofunction	-
 871541008	Post-essential thrombocythemia myelofibrosis	-
+899020431000132100	Post-exposure herpesvirus infection prophylaxis	-
 1179409000	Post-immunosuppression viral warts	-
 871540009	Post-polycythemia vera myelofibrosis	-
 1231704002	Post-radiation combined bony and soft tissue deformity of orbit	-
@@ -1481,11 +1768,13 @@ code	display	decision
 1396958000	Post-renal transplant nephropathy caused by BK polyomavirus Banff class 2	157
 1396959008	Post-renal transplant nephropathy caused by BK polyomavirus Banff class 3	157
 703048006	Post-renal transplant vesicoureteric reflux	157
+1370880002	Post-splenectomy antibiotic prophylaxis	-
 773275000	Post-transplant acute limbic encephalitis	1074
 1303583003	Post-transplant evaluation of recipient	1074
 254289008	Post-transplant neoplasia	1074
 120127007	Posterior segment of eye transplantation	-
 14488001	Postirradiation vaginitis	-
+724158008	Postmenopausal hormone replacement therapy	-
 168525009	Postoperative course of radiotherapy	159
 169334008	Postoperative external beam radiotherapy	159
 1295428008	Postoperative unintended residual tumor following excision of tumor	-
@@ -1503,10 +1792,12 @@ code	display	decision
 1259821005	Primary anaplastic lymphoma kinase fusion oncogene positive non-small cell lung cancer	-
 179874005	Primary arthroscopic allograft ligament replacement	-
 1269347008	Primary carcinosarcoma of corpus uteri	-
+33762001	Primary chemoprophylaxis	-
 896745008	Primary cutaneous CD30 antigen positive T-cell lymphoproliferative disorder	1073
 788674000	Primary cutaneous CD4 positive small and medium T-cell lymphoproliferative disorder	1073
 404142007	Primary cutaneous plasmacytoma	1073
 1228842003	Primary cutaneous plasmacytosis	-
+1222675000	Primary desmosis coli	-
 724650000	Primary follicular dendritic cell sarcoma	1073
 84821000119100	Primary follicular dendritic cell sarcoma of spleen	1073
 1142045004	Primary human immunodeficiency virus infection	186
@@ -1518,19 +1809,25 @@ code	display	decision
 179737004	Primary open allograft replacement intra-articular ligament	-
 1268352008	Primary pituitary carcinoma	-
 402454000	Primary systemic amyloidosis due to occult plasma cell dyscrasia	-
+243126005	Progestogen hormone therapy	-
 765141005	Progressive nodular histiocytosis	-
 687651000119106	Prolymphocytic leukemia in remission	-
+723803000	Prophylactic aromatase inhibitor administration	-
+1340184001	Propranolol therapy	-
+870251000	Proton pump inhibitor therapy	-
 870271009	Pruritus due to human immunodeficiency virus infection	1072
 472703008	Pseudoacardia	-
 403641007	Pseudoscleroderma due to cytotoxic therapy	168
 1153344009	Pseudoxanthomatous nodular cutaneous mastocytosis	-
 1052325005	Psoriasis exacerbated by human immunodeficiency virus infection	1072
+90820002	Psychiatric drug therapy	-
 697904001	Pulmonary arterial hypertension associated with HIV infection	1072
 233674008	Pulmonary emphysema in alpha-1 PI deficiency	-
 28122003	Pulmonary eosinophilic granuloma	-
 405570007	Pulmonary fibrosis due to and following radiotherapy	-
 697922003	Pulmonary hypertension in Langerhans cell histiocytosis	-
 1156384006	Pulsed dose rate brachytherapy	159
+406601005	Rabies prophylaxis, post exposure	-
 267540007	Radiation agranulocytosis	1074
 763869003	Radiation myelitis	-
 420529003	Radiation plaque therapy	159
@@ -1629,12 +1926,14 @@ code	display	decision
 700357007	Radium 223 brachytherapy	159
 700356003	Radium 226 brachytherapy	159
 228692005	Radon 222 brachytherapy	159
+703990003	Raloxifene therapy	-
 702969000	Reactivation of hepatitis C viral hepatitis	-
 713745007	Reactive for both human immunodeficiency virus antibodies and p24 antigen	186
 10294000	Reactive mastocytosis	-
 1286801002	Real time neoplasm tracking external beam radiotherapy	159
 373832009	Reason for change in planned chemotherapy treatment	-
 373856008	Reason for change in radiotherapy course	-
+1237262009	Receptor tyrosine-protein kinase erbB-2 inhibitor therapy	-
 242974004	Recipient of obscene telephone call	-
 178991003	Reconstruction of bone with microvascular transferred free flap	-
 1345121009	Reconstruction of defect of nasal sinus with graft	-
@@ -1648,12 +1947,14 @@ code	display	decision
 1344619008	Reconstruction of vagina with tissue graft	-
 1344617005	Reconstruction of vulva with tissue graft	-
 1255577005	Recurrent glomerulonephritis following transplantation of kidney	157
+1144933009	Recurrent infection due to immunoglobulin isotype deficiency	1076
 306023009	Referral by transplant surgeon	-
 306141003	Referral to radiotherapy service	-
 306199002	Referral to surgical transplant service	-
 697982000	Referral to surgical transplant service for renal transplant evaluation	-
 306316000	Referral to transplant surgeon	-
 183566003	Referred for radiotherapy	-
+416215007	Regenerative injection therapy	-
 399374009	Regional lymph node metastasis present	1073
 213088004	Rejection of bone allograft	-
 281435002	Rejection of bone graft	-
@@ -1687,6 +1988,7 @@ code	display	decision
 720580006	Resistance to antineoplastic drug	-
 58496000	Restoration of eyebrow with graft	-
 24584003	Restrictive cardiomyopathy secondary to malignancy	-
+723512008	Revesz syndrome	1076
 179888009	Revision arthroscopic allograft ligament augmentation	-
 179884006	Revision arthroscopic allograft ligament replacement	-
 179790000	Revision augmentation of extra-articular ligament using allograft	-
@@ -1700,6 +2002,9 @@ code	display	decision
 1296900004	Rhenium 188 brachytherapy	159
 409714000	Right regional lymph node metastasis present	1073
 31325007	Ring chromosome 21 syndrome	-
+1287683007	Risankizumab therapy	158
+724159000	Rituximab therapy	158
+1335906002	Rivaroxaban therapy	-
 1304313004	Robotic radiotherapy	159
 403656003	Rosacea caused by topical corticosteroid	-
 34287003	Rosai-Dorfman disease	-
@@ -1710,6 +2015,7 @@ code	display	decision
 1254815008	Ruxolitinib dependence	-
 95248008	Salivary dysfunction caries following radiotherapy	-
 119911006	Salivary gland transplantation	-
+1287737006	Sarilumab therapy	158
 403726004	Scar due to and following radiotherapy	-
 1256051004	Scarring alopecia due to and following radiotherapy	-
 1217227009	Scedosporiosis	-
@@ -1717,10 +2023,12 @@ code	display	decision
 870344006	Seborrheic dermatitis due to human immunodeficiency virus infection	1072
 1144929002	Secondary agranulocytosis	-
 732963000	Secondary autoimmune hemolytic anemia due to lymphoproliferative disorder	-
+1680000	Secondary chemoprophylaxis	-
 1237617004	Secondary hypereosinophilic syndrome	-
 787092009	Secondary non-traumatic avascular necrosis of bone	-
 62011000000100	Secondary ocular hypertension caused by corticosteroid	-
 770683002	Secondary syringomyelia	-
+782711001	Secukinumab therapy	158
 305794006	Seen by radiotherapy service	-
 305727006	Seen by transplant surgeon	-
 305901004	Seen by transplant surgery service	-
@@ -1730,21 +2038,28 @@ code	display	decision
 722554000	Sequela of infection caused by Human immunodeficiency virus	186
 1208745002	Serotonin-producing neuroendocrine neoplasm of pancreas	-
 1230318000	Serous carcinoma of body of uterus	-
+313827005	Serum methotrexate measurement	-
 16872008	Severe hereditary factor VIII deficiency disease	-
 229026006	Sharing of sex aids	-
 429362002	Short stature associated with bone marrow transplant	004
+822959001	Short-term drug therapy	-
 789779005	Sigmoidoscopy and fecal microbiota transplantation	-
 1371293006	Simple allogeneic limbal epithelial transplantation	-
 1371291008	Simple autologous limbal epithelial transplantation	-
 1371280001	Simple limbal epithelial transplantation	-
+1338031002	Simvastatin therapy	-
+726599006	Sirolimus therapy	158
 1230207002	Skin care during radiation therapy	-
 402753005	Skin disease attributable to corticosteroid therapy	-
+225301004	Sliding scale insulin regime	-
 1208741006	SMARCA4-deficient undifferentiated neoplasm of thorax	-
-430338009	Smoldering chronic lymphocytic leukemia	-
-413587002	Smoldering myeloma	-
+713700008	Smoking cessation drug therapy	-
+430338009	Smoldering chronic lymphocytic leukemia	1073
+413587002	Smoldering myeloma	1073
 1231732006	Smoldering systemic mastocytosis	-
 426336007	Solitary osseous myeloma	1073
 418424006	Somnolence syndrome following radiotherapy	-
+1338035006	Sotalol therapy	-
 240794006	Splenic schistosomal giant cell lymphoma	1073
 703523004	Spondyloenchondrodysplasia with immune dysregulation	1074
 770602005	Squamous cell carcinoma of exocrine pancreas	-
@@ -1761,6 +2076,8 @@ code	display	decision
 434601000124108	Steroid therapy for fetal lung maturation	-
 193548006	Steroid-induced glaucoma glaucomatous stage	-
 73442001	Stevens-Johnson syndrome	-
+702536007	Stimulant drug therapy for attention deficit hyperactivity disorder	-
+788428005	Stimulant therapy	-
 1335854006	Stomatitis due to and following radiation therapy	-
 403636004	Stomatitis due to cytotoxic therapy	168
 403649009	Striae due to systemic corticosteroid therapy	-
@@ -1772,7 +2089,11 @@ code	display	decision
 442908000	Structural grafting of bone to spine using allograft	-
 427056005	Subacute leukemia in remission	-
 426370008	Subacute lymphoid leukemia in remission	-
+180256009	Subcutaneous immunotherapy	-
+439824001	Subcutaneous injection of methotrexate	158
+717856000	Sulfasalazine therapy	-
 782204001	Superficial radiation therapy	159
+169414008	Supportive pharmacotherapy	-
 14473006	Surface brachytherapy	159
 1297350006	Surface guided radiation therapy	159
 399457008	Surgical circumferential margin involved by lymphoma	-
@@ -1794,29 +2115,47 @@ code	display	decision
 898198006	T-cell prolymphocytic leukemia in remission	-
 427642009	T-lymphoblastic leukemia in remission	-
 420890002	T-lymphoblastic leukemia/lymphoblastic lymphoma	1073
+398055000	T-lymphocyte deficiency	1074
+724160005	Tacrolimus therapy	158
 1187615007	TAFRO syndrome	-
+724161009	Tamoxifen therapy	-
 228695007	Tantalum 182 brachytherapy	159
 448288001	Targeted radionuclide therapy	159
 8214000	Telangiectasia macularis eruptiva perstans	-
 277436002	Telangiectasis of vocal cord following radiotherapy	-
+1269419008	Telaprevir therapy	-
 271291003	Temporary implant radiotherapy	159
+416362002	Teriparatide therapy	-
 373841004	Testicular ablation by external beam radiation therapy	159
 1335741009	Testicular hypofunction due to and following radiotherapy	-
+724162002	Testosterone cypionate therapy	-
+724163007	Testosterone replacement therapy	-
+1344869002	Testosterone therapy	-
+764690001	Tetrasomy 21	-
+171791003	Therapeutic cervical epidural injection	-
+171789006	Therapeutic sacral epidural injection	-
+171790002	Therapeutic thoracic epidural injection	-
 721306009	Therapy related acute myeloid leukemia and myelodysplastic syndrome	1073
 762315004	Therapy related acute myeloid leukemia due to and following administration of antineoplastic agent	1073
+1156741008	Therapy using erythropoietin receptor agonist	-
 702476004	Therapy-related myelodysplastic syndrome	1073
 1162782007	Three dimensional external beam radiation therapy	159
 118641002	Three dimensional treatment planning for external beam radiation therapy	-
+426347000	Thrombolytic therapy	-
 442760001	Thrombophilia due to antineoplastic agent therapy	-
 234045008	Thrombosis of transplanted vein	-
 232417611000119100	Thrombotic microangiopathy following transplantation of hematopoietic stem cell	004
 287239002	Thymus transplantation	1074
+724166004	Thyroid hormone replacement therapy	-
+704078008	Thyroid stimulating hormone suppression therapy	-
+724164001	Tocilizumab therapy	158
+724165000	Tofacitinib therapy	158
 236837004	Topical vulval chemotherapy	-
 91621005	Total gastrectomy with intestinal interposition	-
 171995003	Total parathyroidectomy and parathyroid tissue transplantation	-
 1231413004	Total replacement of hip joint using bone allograft	-
 1222566006	Total replacement of knee joint with bone allograft	-
-402359006	Toxic epidermal necrolysis due to graft-versus-host disease	1074
+402359006	Toxic epidermal necrolysis due to graft-versus-host disease	1074,004
 1208932005	Toxic maculopathy of bilateral eyes caused by antimalarial drug	-
 399213007	Toxicity due to chemotherapy	168
 399119000	Toxicity due to radiotherapy	-
@@ -1901,7 +2240,8 @@ code	display	decision
 396787000	Tumor metastasis to non-regional lymph nodes present	1073
 1156526006	Two dimensional external beam radiation therapy	159
 172696001	Tympanoplasty using biological graft	-
-871633002	Ulcer of intestine due to graft-versus-host disease	1074
+871633002	Ulcer of intestine due to graft-versus-host disease	1074,004
+403643005	Ulcer of skin caused by methotrexate	-
 403722002	Ulcer of skin due to radiotherapy	-
 237098003	Ulcer of vagina following radiotherapy	-
 1197527000	Ulcerative inflammation of oral mucous membrane due to and following administration of antineoplastic agent	168
@@ -1920,18 +2260,27 @@ code	display	decision
 404168000	Undetermined cell histiocytosis	-
 780817000	Undifferentiated myeloproliferative disease	-
 15960341000119104	Unstable angina due to arteriosclerosis of coronary artery bypass graft of transplanted heart	157
+1269418000	Upadacitinib therapy	158
 1163003	Ureteroenterostomy	-
 241484009	US scan of transplant kidney	157
 241472007	US scan of transplant liver	157
 241474008	US scan of transplant pancreas	157
 365905000	Use of memory retrieval aids - finding	-
+726598003	Ustekinumab therapy	158
+1335910004	Vancomycin therapy	-
+719591006	Varenicline therapy	-
 816079005	Vascularized composite allotransplantation	157
 1144957009	Vasculitis due to lymphoproliferative disorder	-
+1388532002	Vasodilator agent inhalation therapy	-
+870386000	Vasopressor therapy	-
+782712008	Vedolizumab therapy	158
 175808002	Venous valve transplantation	-
 128871009	Virus-associated atypical lymphoproliferative disorder	-
+224370081000119106	Voclosporin therapy	158
 1156530009	Volumetric modulated arc therapy	159
 365112008	Walking aid use - finding	-
 219428004	War injury due to biological warfare	-
+722045009	Warfarin therapy	-
 402124001	Warts in immune-deficient state	1074
 247472004	Wheal	-
 737378009	World Health Organization 2007 Human immunodeficiency virus infection clinical stage 1	186
@@ -1940,9 +2289,12 @@ code	display	decision
 737381004	World Health Organization 2007 Human immunodeficiency virus infection clinical stage 4	1072
 1004006009	World Health Organization human immunodeficiency virus infection clinical stage	-
 719019000	WT limb blood syndrome	-
+771510006	X-linked central congenital hypothyroidism with late-onset testicular enlargement	-
+708536001	X-linked dyskeratosis congenita	1076
 711481001	X-linked immunodeficiency with magnesium defect, Epstein-Barr virus infection and neoplasia	1074
 719156006	X-linked intellectual disability with hypogammaglobulinemia and progressive neurological deterioration syndrome	1074
 169291001	X-ray beam therapy	159
 53959004	Xenogeneic transplantation	-
 710298005	Xerostomia following radiotherapy	-
 228696008	Yttrium 90 brachytherapy	159
+700105003	Zoledronic acid therapy	-

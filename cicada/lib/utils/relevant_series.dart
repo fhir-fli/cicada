@@ -87,15 +87,11 @@ List<Indication> applicableIndications(
     } else if (patient.observations.codeIndex(code) == -1) {
       return false;
     } else if (currentForecastMode == ForecastMode.who &&
-        !patient.observations.observation!.any(
-          (o) =>
-              o.observationCode == code &&
-              o.isCurrentOn(patient.assessmentDate),
-        )) {
-      // WHO's indications are present states: injected polio vaccine alone is
-      // for someone who IS immunodeficient (WER 2022;97(25)), so a course of
-      // steroids that ended brings no child onto that schedule. Observations
-      // that last ignore their end before this ([withEndRules]).
+        _hasEnded(patient, code)) {
+      // Injected polio vaccine alone is for someone who is immunodeficient
+      // (WHO polio position paper, WER 2022;97(25)), so a course of steroids
+      // that ended brings no child onto that schedule. One that has yet to
+      // start still counts: a trip or a job is vaccinated for beforehand.
       return false;
     }
     final beforeEnd =
@@ -107,6 +103,25 @@ List<Indication> applicableIndications(
         beforeEnd;
   }).toList();
 }
+
+/// WHO data's lifelong conditions: HIV and the primary immunodeficiencies. An
+/// end date on one is a closed record, not a cure, and WHO rules out oral
+/// polio vaccine for anyone with a primary immunodeficiency. 146 is not here:
+/// it holds transient hypogammaglobulinemia of infancy.
+const Set<String> _lifelong = {
+  '145', '147', '148', '149', '150', '151', '152', '153', '154', //
+  '186', '1072', '1076',
+};
+
+/// Whether every record of observation [code] ended before the assessment.
+bool _hasEnded(VaxPatient patient, String code) =>
+    !_lifelong.contains(code) &&
+    patient.observations.observation!
+        .where((o) => o.observationCode == code)
+        .every((o) {
+          final end = VaxDate.tryFhirEnd(o.period?.end);
+          return end != null && end < patient.assessmentDate;
+        });
 
 /// 🛑 DELIBERATE DEVIATION FROM CDSi. A recorded sex must not exclude a
 /// pregnant patient from Tdap.

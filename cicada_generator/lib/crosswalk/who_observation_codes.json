@@ -18,7 +18,7 @@
   },
   "1073": {
     "title": "Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer",
-    "why": "Measles position paper 2017: 'advanced leukaemia or lymphoma; other serious malignant disease'. Rubella 2020: 'malignancies'. No code says 'advanced', so any not in remission counts. A history (Z85), remission, in situ or smoldering disease does not. Myelodysplastic syndrome counts. The three-character-plus-one C86 and C88 codes were retired in October 2024 and stay for older charts.",
+    "why": "Measles position paper 2017: 'advanced leukaemia or lymphoma; other serious malignant disease'. Rubella 2020: 'malignancies'. No code says 'advanced', so any not in remission counts. A history (Z85), remission or in situ disease does not; smoldering myeloma counts, as its ICD-10-CM code C90.00 does. Myelodysplastic syndrome counts. The three-character-plus-one C86 and C88 codes were retired in October 2024 and stay for older charts.",
     "from_observations": [
       "178",
       "179",
@@ -58,7 +58,7 @@
     "exclude_icd10cm_prefixes": [
       "Z85"
     ],
-    "exclude_display": "in (complete |partial )?remission|history of|in situ|smou?ldering|indolent",
+    "exclude_display": "in (complete |partial )?remission|history of|in situ",
     "icd10cm": [
       "C86.0",
       "C86.1",
@@ -153,7 +153,9 @@
       "D71.8",
       "D71.9",
       "D81.32",
-      "D71"
+      "D71",
+      "D61.02",
+      "D61.03"
     ],
     "snomed_roots": [
       "234532001",
@@ -173,7 +175,11 @@
       "E32.1",
       "E32.8",
       "E32.9",
-      "C37"
+      "C37",
+      "C7A.091",
+      "D15.0",
+      "D38.4",
+      "D3A.091"
     ],
     "snomed_roots": [
       "20673009"
@@ -182,9 +188,10 @@
   },
   "004": {
     "title": "Recipient of a hematopoietic stem cell transplant",
-    "why": "SNOMED histories of a stem cell or bone marrow transplant, and aftercare following one.",
+    "why": "SNOMED histories of a stem cell or bone marrow transplant, and aftercare following one. Graft-versus-host disease counts as it does in ICD-10-CM (D89.81-), so it takes the same wait after it ends.",
     "icd10cm": [
-      "Z48.290"
+      "Z48.290",
+      "M31.11"
     ],
     "snomed_codes": [
       "2631000119108",
@@ -194,7 +201,9 @@
       "174251000112102",
       "737300001"
     ],
-    "snomed_roots": []
+    "snomed_roots": [
+      "234646005"
+    ]
   },
   "153": {
     "title": "Leukocyte adhesion defect",
@@ -223,6 +232,11 @@
       "737297006",
       "739024006",
       "739025007"
+    ],
+    "icd10cm": [
+      "J4A.0",
+      "J4A.8",
+      "J4A.9"
     ]
   },
   "186": {
@@ -231,7 +245,10 @@
     "snomed_codes": [
       "165816005"
     ],
-    "snomed_roots": []
+    "snomed_roots": [],
+    "icd10cm": [
+      "E88.14"
+    ]
   },
   "_mild": "complement|properdin|\\bfactor [BDHI]\\b|factor I anomaly|C3B|anaphylotoxin|decay accelerating|CD59|homologous restriction|alternative pathway|terminal component|mannan-|mannose-|tuftsin|immunoglobulin [ADEGM]\\d?\\b.*(deficiency|absence)|absence of immunoglobulin A|immunoglobulin (subclass|heavy chain|light chain) deficiency|(kappa|lambda) light chain|secretory piece|transient hypogamma|transient immunodeficiency of infancy|(specific|polysaccharide( [AC])?|protein|capsular .*|staphylococcal|alopecia) antibody deficiency|neutropeni|kostmann|shwachman|myelokathexis|chronic granulomatous|phagocyt|myeloperoxidase|lactoferrin|secondary granule|glucose-6|lipochrome|adenosine deaminase 2|polymorphonuclear neutrophil|localized juvenile periodontitis|neutrophil immunodeficiency|ficolin|MASP-2|mendelian susceptibility|interleukin-12 deficiency|CARD9|MyD88",
   "_mild_not": "hemophagocyt|ch[eé]diak|leukocyte adhesion|phagocytic cell adhesion|CEBPE|hypogammaglobulinemia, |X-linked dyserythro|hyperimmunoglobulin M|combined immunodeficiency|AIDS|due to multiple myeloma",
@@ -247,7 +264,10 @@
   "158": {
     "title": "Immunosuppressive therapy",
     "why": "SNOMED long-term use of an immunosuppressive drug, as ICD-10-CM Z79.52 and Z79.6-. Short or undated steroid treatment is not here: dose and length are not in the code.",
-    "snomed_roots": []
+    "snomed_roots": [],
+    "icd10cm": [
+      "Z79.61"
+    ]
   },
   "159": {
     "title": "Radiation therapy",

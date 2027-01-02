@@ -108,8 +108,9 @@ row for each vaccine. WER is the Weekly Epidemiological Record, year;volume(issu
   disorders; 1076 primary immunodeficiency short of severe. Every chart code they
   hold, by name: `cicada_generator/lib/crosswalk/who_observation_codes.tsv`
   (definitions in the `.json` beside it). SNOMED files many conditions outside the
-  tree their name suggests, so the words are searched too: 1,947 concepts found
-  that way were decided one by one in `who_snomed_word_search.tsv` ("-" is none).
+  tree their name suggests, so the words are searched too, and SNOMED's whole
+  "Drug therapy" tree is read: 2,299 concepts found that way are decided, mostly by
+  word rules whose results were then read, in `who_snomed_word_search.tsv` ("-" is none).
   Left out there on purpose: an HIV antibody test alone (an infant's may be the
   mother's), steroid treatment with no dose or length, a past treatment with no
   date, a transplant of cornea, skin, bone, valve or an unnamed tissue. The sorting of SNOMED's immunodeficiency
@@ -120,10 +121,19 @@ row for each vaccine. WER is the Weekly Epidemiological Record, year;volume(issu
   1075 block oral polio and yellow fever vaccines, where WHO says "primary
   immunodeficiency" and "thymus disorder"; 1076 also blocks BCG. Neither blocks
   measles-rubella.
-- Myelodysplastic syndrome counts as a blood cancer (1073).
-- A risk schedule applies only while its condition is current (both the injected-only
-  polio schedule and the influenza and HPV ones): a child whose steroid course ended
-  over 3 months ago is on the routine polio schedule. CDC mode is as it was.
+- Myelodysplastic syndrome counts as a blood cancer (1073), and so do smoldering myeloma
+  and smoldering leukemia, as their ICD-10-CM codes (C90.00, C91.10) do.
+- A named immunosuppressive drug therapy ("Infliximab therapy") counts as
+  immunosuppressive treatment (158). WHO names alkylating drugs, antimetabolites and
+  TNF inhibitors; the other biologics, JAK and calcineurin inhibitors are our reading.
+  Hydroxychloroquine, sulfasalazine, mesalamine, apremilast, mepolizumab and
+  "Drug therapy" with no drug named do not count.
+- "History of immunodeficiency disorder" alone rules out nothing.
+- A risk schedule stops once its condition has ended (both the injected-only polio
+  schedule and the influenza and HPV ones): a child whose steroid course ended over 3
+  months ago is on the routine polio schedule. A condition yet to start counts, because
+  a trip or a job is vaccinated for beforehand. An end date on HIV or a primary
+  immunodeficiency does not put a child back on oral polio vaccine. CDC mode is as it was.
 - A leukemia stated in remission with no date is over. An immunodeficiency,
   graft-versus-host disease or drug treatment stated resolved with no end date still
   counts: the waiting time after it cannot be worked out. Entering the date clears it.

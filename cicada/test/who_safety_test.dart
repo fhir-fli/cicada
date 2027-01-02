@@ -800,7 +800,6 @@ void main() {
       for (final code in [
         '165517008', // Neutropenia
         '1148847004', // follicular lymphoma in situ
-        '413587002', // smoldering myeloma
         '262779007', // hematoma of thymus
         'C50.911', // breast cancer
       ]) {
@@ -1095,5 +1094,124 @@ void main() {
         );
       },
     );
+  });
+
+  // Found by the fourth outside review, 2027-01-01.
+  group('reviewed a fourth time', () {
+    Map<String, dynamic> coded(String c, {String? onset}) => _condition(
+      RegExp('^[0-9]').hasMatch(c) ? _snomed : _icd,
+      c,
+      onset: onset,
+    );
+    final area = _condition(_own, '1012');
+    Map<String, dynamic> ended(String code, String from, String to) => {
+      ...coded(code, onset: from),
+      'clinicalStatus': {
+        'coding': [
+          {
+            'system':
+                'http://terminology.hl7.org/CodeSystem/condition-clinical',
+            'code': 'inactive',
+          },
+        ],
+      },
+      'abatementDateTime': to,
+    };
+
+    test('a trip or a job that starts next month is vaccinated for now', () {
+      for (final (code, group) in [
+        ('1012', 'Yellow Fever'),
+        ('1013', 'Cholera'),
+        ('1014', 'Typhoid'),
+        ('1010', 'Meningococcal'),
+        ('1015', 'Rabies'),
+        ('060', 'Rabies'),
+        ('1027', 'HepA'),
+        ('1020', 'Influenza'),
+      ]) {
+        final r = _who(
+          '2000-03-10',
+          '2026-04-20',
+          chart: [_condition(_own, code, onset: '2026-05-20')],
+        );
+        expect(
+          r.vaccineGroupForecasts[group]?.map((f) => f.status),
+          contains(SeriesStatus.notComplete),
+          reason: '$code $group',
+        );
+      }
+    });
+
+    test('a named immunosuppressive drug therapy rules out measles and oral '
+        'polio vaccines', () {
+      for (final code in [
+        '713517003', '722334000', '713549003', '713551004', '724153004',
+        '713518008', '717837005', '1287685000', '713550003', '724160005',
+        '723945004', '726599006', '724159000', '724164001', '782710000',
+        '860788002', '724165000', '156827081000119105', '581000119100',
+        '1156961008', '870253002', //
+      ]) {
+        for (final chart in [
+          [coded(code, onset: '2026-03-10'), area],
+          [_procedure(code, '2026-04-10'), area],
+        ]) {
+          final r = _who('2025-07-10', '2026-04-20', chart: chart);
+          expect(_status(r, 'MR'), SeriesStatus.contraindicated, reason: code);
+          expect(_one(r, 'Polio').forecastCvxCodes, ['10'], reason: code);
+        }
+      }
+    });
+
+    test('more diagnoses that rule out oral polio vaccine, and those that '
+        'rule out measles vaccine too', () {
+      for (final (code, measles) in [
+        ('D61.03', false),
+        ('D61.02', false),
+        ('190986006', false),
+        ('D15.0', false),
+        ('406565005', true),
+        ('413587002', true),
+        ('441313008', true),
+        ('430338009', true),
+        ('127221002', true),
+      ]) {
+        final r = _who('2025-07-10', '2026-04-20', chart: [coded(code), area]);
+        expect(_one(r, 'Polio').forecastCvxCodes, ['10'], reason: code);
+        expect(
+          _status(r, 'MR'),
+          measles ? SeriesStatus.contraindicated : SeriesStatus.notComplete,
+          reason: code,
+        );
+      }
+    });
+
+    test('an end date does not put a child with a lifelong immunodeficiency '
+        'back on oral polio vaccine', () {
+      for (final code in ['D82.0', 'D82.1', 'D83.9', 'D71.9', 'B20']) {
+        final r = _who(
+          '2025-07-10',
+          '2026-04-20',
+          chart: [ended(code, '2025-09-10', '2026-01-10')],
+        );
+        expect(_one(r, 'Polio').forecastCvxCodes, ['10'], reason: code);
+      }
+      final transient = _who(
+        '2025-07-10',
+        '2026-04-20',
+        chart: [ended('D80.7', '2025-09-10', '2026-01-10')],
+      );
+      expect(_one(transient, 'Polio').forecastCvxCodes, contains('178'));
+    });
+
+    test('graft-versus-host disease waits the same under either code', () {
+      for (final code in ['234646005', 'D89.813']) {
+        final r = _who(
+          '2018-07-10',
+          '2026-04-20',
+          chart: [ended(code, '2025-12-01', '2026-04-01')],
+        );
+        expect(_status(r, 'MR'), SeriesStatus.contraindicated, reason: code);
+      }
+    });
   });
 }

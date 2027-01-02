@@ -131,10 +131,11 @@ def add_words(out, words):
     for code, (display, decision) in words.items():
         if decision == '-':
             continue
-        if decision not in out:
-            sys.exit(f'{code} {display}: decision "{decision}" is no listed '
-                     'observation')
-        out[decision][SCT][code] = display
+        for obs in decision.split(','):
+            if obs not in out:
+                sys.exit(f'{code} {display}: decision "{decision}" is no '
+                         'listed observation')
+            out[obs][SCT][code] = display
 
 
 def build(defs, rows, mapped):

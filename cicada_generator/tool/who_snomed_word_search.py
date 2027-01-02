@@ -7,7 +7,8 @@ under neither leukemia nor lymphoma), so who_observation_codes.json's roots
 cannot be complete. This searches the words themselves on tx.fhir.org and lists
 every active finding, situation, event or procedure that no severe observation
 reaches, in lib/crosswalk/who_snomed_word_search.tsv. The decision column is
-filled by a person: an observation number, or "-" for none. The builder
+filled by a person: an observation number, two with a
+comma, or "-" for none. The builder
 (build_who_observation_codes.py) adds the decided codes and stops on a row with
 no decision. A rerun keeps every decision and leaves new concepts undecided.
 
@@ -43,13 +44,22 @@ WORDS = {
         'chemotherapy', 'antineoplastic', 'cytotoxic', 'systemic steroid',
         'corticosteroid', 'steroid therapy', 'biologic', 'radiotherapy',
         'pancytopenia', 'agranulocytosis', 'myelosuppression',
-        'long-term current use', 'long term current use', 'long-term drug'],
+        'long-term current use', 'long term current use', 'long-term drug',
+        'chimeric antigen', 'methotrexate', 'kinase inhibitor',
+        'lymphocyte deficiency', 'lymphocytopenia', 'lymphopenia',
+        'hematopoietic neoplasm', 'hematologic neoplasm',
+        'hematological malignancy', 'antibody deficiency', 'near-normal',
+        'immunoglobulin deficiency', 'dyskeratosis congenita',
+        'bone marrow depression', 'bone marrow failure', 'Shwachman'],
     PROCEDURE: [
         'immunosuppress', 'chemotherapy', 'antineoplastic', 'steroid therapy',
         'corticosteroid therapy', 'radiotherapy', 'radiation therapy',
         'brachytherapy', 'transplantation', 'transplant', 'allograft',
-        'cytotoxic', 'biologic'],
+        'cytotoxic', 'biologic', 'chimeric antigen', 'conditioning regimen',
+        'methotrexate', 'kinase inhibitor'],
 }
+# Read whole, whatever the name: 416608005 Drug therapy ("Infliximab therapy").
+TREES = ('416608005',)
 # Observations that already rule out live vaccines.
 SEVERE = set('004 013 145 146 147 148 149 150 151 152 153 154 156 157 158 159 '
              '168 190 216 246'.split())
@@ -84,6 +94,10 @@ def main():
                 jobs, pool.map(lambda j: search(*j), jobs)):
             print(word, root, len(hits), flush=True)
             found.update(hits)
+    for root in TREES:
+        tree = codes.expand(root)
+        print(root, len(tree), flush=True)
+        found.update(tree)
     mapped = codes.asserted()
     reached = {c for (obs, system), cs in mapped.items()
                if obs in SEVERE and system == codes.SCT for c in cs}

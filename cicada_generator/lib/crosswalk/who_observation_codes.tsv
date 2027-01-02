@@ -1,9 +1,21 @@
 observation	title	system	code	display
+004	Recipient of a hematopoietic stem cell transplant	http://hl7.org/fhir/sid/icd-10-cm	M31.11	
 004	Recipient of a hematopoietic stem cell transplant	http://hl7.org/fhir/sid/icd-10-cm	Z48.290	
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	108631000119101	History of autologous bone marrow transplant
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	1144907001	Late acute graft-versus-host disease
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	1144908006	Late chronic graft-versus-host disease
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	1144963000	Acute on chronic graft-versus-host disease
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	1177120001	Bronchiolitis obliterans syndrome following allogeneic stem cell transplant
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	1197726006	Non-infective colitis due to graft-versus-host disease
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	121131000119109	Chronic graft versus host disease after transplantation of bone marrow
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	12246211000119101	Infection due to and following bone marrow transplantation
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	1268379007	Graft versus host disease of intestine
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	1269349006	Stem cell transplant
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	128621000119106	Acute on chronic graft versus host disease following transplant of kidney
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	128641000119100	Acute graft-versus-host disease following transplant of kidney
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	128651000119103	Graft-versus-host disease following transplant of kidney
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	129771000119107	Neoplasm following transplantation of bone marrow
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	1388530005	Musculoskeletal chronic graft versus host disease
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	152621000119105	History of allotransplantation of bone marrow
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	153351000119102	History of peripheral stem cell transplant
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	16370261000119105	Disorder due to and following transplantation of stem cell
@@ -12,7 +24,17 @@ observation	title	system	code	display
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	234519006	Bone marrow transplant rejection
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	234520000	Bone marrow transplant failure
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	234522008	Disease relapse in transplant marrow
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	234646005	Graft versus host disease
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	2631000119108	History of bone marrow transplant
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	402355000	Acute graft-versus-host disease
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	402356004	Chronic graft-versus-host disease
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	402357008	Lichenoid chronic graft-versus-host disease
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	402358003	Sclerodermoid chronic graft-versus-host disease
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	402359006	Toxic epidermal necrolysis due to graft-versus-host disease
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	402360001	Materno-fetal graft-versus-host disease
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	402361002	Nail dystrophy due to graft-versus-host disease
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	402362009	Oral mucosal disease due to graft-versus-host disease
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	416485002	Keratoconjunctivitis sicca due to graft-versus-host disease
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	428103008	Disorder of transplanted bone marrow
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	429362002	Short stature associated with bone marrow transplant
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	429450002	Disorder related to bone marrow transplantation
@@ -21,7 +43,13 @@ observation	title	system	code	display
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	431862001	Acute rejection of bone marrow transplant
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	431953002	Chronic rejection of bone marrow transplant
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	432782005	Hyperacute rejection of bone marrow transplant
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	444547006	Cutaneous graft-versus-host disease
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	47650006	Graft versus host reaction
 004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	737300001	Bone marrow transplant present
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	762618008	Bronchiolitis obliterans syndrome due to and after lung transplantation
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	846606007	Graft versus host disease of liver
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	870351002	Noninfective enteritis of intestine due to graft-versus-host disease
+004	Recipient of a hematopoietic stem cell transplant	http://snomed.info/sct	871633002	Ulcer of intestine due to graft-versus-host disease
 1072	Symptomatic HIV infection or AIDS	http://hl7.org/fhir/sid/icd-10-cm	B20	
 1072	Symptomatic HIV infection or AIDS	http://snomed.info/sct	1003684003	Human immunodeficiency virus Centers for Disease Control and Prevention stage 3
 1072	Symptomatic HIV infection or AIDS	http://snomed.info/sct	1052325005	Psoriasis exacerbated by human immunodeficiency virus infection
@@ -1203,6 +1231,7 @@ observation	title	system	code	display
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	1269125001	Metastatic squamous cell carcinoma to small intestine
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	1269126000	Metastatic squamous cell carcinoma to stomach
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	127220001	Malignant lymphoma of lymph nodes
+1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	127221002	Malignant hematopoietic neoplasm
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	127225006	Chronic myelomonocytic leukemia
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	127911000119105	Light chain nephropathy due to multiple myeloma
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	1279882001	Metastatic embryonal rhabdomyosarcoma
@@ -1266,6 +1295,7 @@ observation	title	system	code	display
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	1363574004	Monomorphic epitheliotropic intestinal T-cell lymphoma
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	1373720007	Metastatic malignant meningioma
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	1380425008	B-cell lymphoma of lymph nodes of thorax
+1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	1381293002	Arthritis due to hematological malignancy
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	140633841000119106	Metastatic well-differentiated neuroendocrine tumor to regional lymph node
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	145501000119108	Metastatic malignant neoplasm to breast
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	145511000119106	Metastatic malignant neoplasm to genital organ
@@ -1653,6 +1683,7 @@ observation	title	system	code	display
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	413389003	Accelerated phase chronic myeloid leukemia
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	413441006	Acute monocytic leukemia
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	413537009	Angioimmunoblastic T-cell lymphoma
+1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	413587002	Smoldering myeloma
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	413656006	Blastic phase chronic myeloid leukemia
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	413842007	Chronic myeloid leukemia in lymphoid blast crisis
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	413843002	Chronic myeloid leukemia in myeloid blast crisis
@@ -1689,7 +1720,9 @@ observation	title	system	code	display
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	426128009	Lymphomatous meningitis
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	426336007	Solitary osseous myeloma
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	426885008	Hodgkin's disease, lymphocytic depletion of lymph nodes of head
+1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	430338009	Smoldering chronic lymphocytic leukemia
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	440422002	Asymptomatic multiple myeloma
+1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	441313008	Indolent multiple myeloma
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	441559006	Mantle cell lymphoma of spleen
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	441962003	Large cell lymphoma of intrapelvic lymph nodes
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	442537007	Non-Hodgkin lymphoma associated with Human immunodeficiency virus infection
@@ -2794,6 +2827,7 @@ observation	title	system	code	display
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	267540007	Radiation agranulocytosis
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	269295009	Transplanted organ failure
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	287239002	Thymus transplantation
+1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	307762000	Bone marrow depression
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	312514006	Netherton syndrome
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	33286000	Secondary immune deficiency disorder
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	3439009	SCID (severe combined immunodeficiency) due to absent peripheral T cell maturation
@@ -2810,6 +2844,7 @@ observation	title	system	code	display
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	370569000	Myelosuppression
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	37548006	Hypopigmentation-immunodeficiency disease
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	38013005	Immunosuppression
+1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	398055000	T-lymphocyte deficiency
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	398250003	Familial hemophagocytic lymphohistiocytosis
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	398293003	Cellular immune defect
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	402124001	Warts in immune-deficient state
@@ -2827,6 +2862,7 @@ observation	title	system	code	display
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	403836001	Autosomal recessive hyperimmunoglobulin M syndrome
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	403837005	Wiskott-Aldrich autosomal dominant variant syndrome
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	40442005	Acute cellular graft rejection
+1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	406565005	CD4 T lymphocyte deficiency
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	416485002	Keratoconjunctivitis sicca due to graft-versus-host disease
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	427889009	Hypertension associated with transplantation
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	429054002	Disorder related to transplantation
@@ -2839,7 +2875,6 @@ observation	title	system	code	display
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	445964006	Monomorphic posttransplant lymphoproliferative disorder
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	44940001	Adenosine deaminase deficiency
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	45390000	SCID (severe combined immunodeficiency) due to absent IL-2 (interleukin-2) production
-1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	472973001	History of immunodeficiency disorder
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	47650006	Graft versus host reaction
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	48119005	Dysplasia of thymus gland with immunodeficiency
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	49555001	SCID (severe combined immunodeficiency) due to absent T cell receptor
@@ -2962,6 +2997,10 @@ observation	title	system	code	display
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	http://snomed.info/sct	9893005	Immunodeficiency with thymoma
 1074	Immunodeficiency other than a mild antibody, complement or phagocyte defect	urn:oid:2.16.840.1.114222.4.5.274	VXC27	
 1075	Disorder of the thymus	http://hl7.org/fhir/sid/icd-10-cm	C37	
+1075	Disorder of the thymus	http://hl7.org/fhir/sid/icd-10-cm	C7A.091	
+1075	Disorder of the thymus	http://hl7.org/fhir/sid/icd-10-cm	D15.0	
+1075	Disorder of the thymus	http://hl7.org/fhir/sid/icd-10-cm	D38.4	
+1075	Disorder of the thymus	http://hl7.org/fhir/sid/icd-10-cm	D3A.091	
 1075	Disorder of the thymus	http://hl7.org/fhir/sid/icd-10-cm	E32.0	
 1075	Disorder of the thymus	http://hl7.org/fhir/sid/icd-10-cm	E32.1	
 1075	Disorder of the thymus	http://hl7.org/fhir/sid/icd-10-cm	E32.8	
@@ -3000,6 +3039,8 @@ observation	title	system	code	display
 1075	Disorder of the thymus	http://snomed.info/sct	94096009	Primary malignant neoplasm of thymus
 1075	Disorder of the thymus	http://snomed.info/sct	94632009	Metastatic malignant neoplasm to thymus
 1075	Disorder of the thymus	http://snomed.info/sct	95136000	Neoplasm of uncertain behavior of thymus
+1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://hl7.org/fhir/sid/icd-10-cm	D61.02	
+1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://hl7.org/fhir/sid/icd-10-cm	D61.03	
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://hl7.org/fhir/sid/icd-10-cm	D61.09	
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://hl7.org/fhir/sid/icd-10-cm	D70.0	
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://hl7.org/fhir/sid/icd-10-cm	D70.4	
@@ -3008,6 +3049,7 @@ observation	title	system	code	display
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://hl7.org/fhir/sid/icd-10-cm	D71.9	
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://hl7.org/fhir/sid/icd-10-cm	D81.32	
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	1003381002	Onycho-tricho-dysplasia neutropenia syndrome
+1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	1144933009	Recurrent infection due to immunoglobulin isotype deficiency
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	1162263002	Complement component 8 deficiency
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	1172892009	Autosomal recessive mendelian susceptibility to mycobacterial disease due to complete RORgamma receptor mutation
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	1172895006	Mendelian susceptibility to mycobacterial disease
@@ -3026,6 +3068,7 @@ observation	title	system	code	display
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	190979003	Selective immunoglobulin A deficiency
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	190980000	Selective immunoglobulin M deficiency
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	190981001	Selective immunoglobulin G deficiency
+1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	190986006	Antibody deficiency with near-normal immunoglobulins or with hyperimmunoglobulinemia
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	191347008	Cyclical neutropenia
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	21527007	Chronic granulomatous disease, type IV
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	234433009	Myeloperoxidase deficiency
@@ -3118,6 +3161,9 @@ observation	title	system	code	display
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	449853003	Interleukin-12 deficiency
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	703538003	Mannose-binding lectin deficiency
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	707152007	Phagocytic immunodeficiency
+1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	707272006	Autosomal recessive dyskeratosis congenita
+1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	707273001	Autosomal dominant dyskeratosis congenita
+1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	708536001	X-linked dyskeratosis congenita
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	716869006	Mendelian susceptibility to mycobacterial disease due to complete IL12RB1 deficiency
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	718230004	Mendelian susceptibility to mycobacterial disease due to complete interferon gamma receptor 1 deficiency
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	718232007	Pyogenic bacterial infection due to MyD88 deficiency
@@ -3129,11 +3175,13 @@ observation	title	system	code	display
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	723385003	Mendelian susceptibility to mycobacterial disease due to partial IRF8 deficiency
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	723386002	Mendelian susceptibility to mycobacterial disease due to partial STAT1 deficiency
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	723443003	Neutrophil immunodeficiency syndrome
+1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	723512008	Revesz syndrome
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	725137007	Neutropenia, monocytopenia, deafness syndrome
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	725150008	Autosomal dominant mendelian susceptibility to mycobacterial disease due to partial interferon gamma receptor 1 deficiency
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	725151007	Autosomal dominant mendelian susceptibility to mycobacterial disease due to partial interferon gamma receptor 2 deficiency
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	725431001	Autosomal recessive mendelian susceptibility to mycobacterial disease due to partial interferon gamma receptor 1 deficiency
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	725432008	Autosomal recessive mendelian susceptibility to mycobacterial disease due to partial interferon gamma receptor 2 deficiency
+1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	74911008	Dyskeratosis congenita
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	76243000	Chronic granulomatous disease, type IVA
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	766705006	Immunodeficiency due to ficolin 3 deficiency
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	770687001	Vasculitis due to adenosine deaminase 2 deficiency
@@ -3144,6 +3192,7 @@ observation	title	system	code	display
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	772126000	Poikiloderma with neutropenia
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	77330006	Chronic granulomatous disease, type II
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	775909002	Congenital neutropenia, myelofibrosis, nephromegaly syndrome
+1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	778006008	Autosomal dominant aplasia and myelodysplasia
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	778027003	Primary CD59 deficiency
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	783007005	Recurrent Neisseria infection due to factor D deficiency
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	783058007	Autosomal recessive severe congenital neutropenia due to G6PC3 deficiency
@@ -3161,6 +3210,9 @@ observation	title	system	code	display
 1076	Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)	http://snomed.info/sct	987840791000119102	Adenosine deaminase 2 deficiency
 148	T-lymphocyte partial defects	http://snomed.info/sct	190991007	DiGeorge syndrome
 153	Leukocyte adhesion defect	http://hl7.org/fhir/sid/icd-10-cm	D71.1	
+157	Solid organ transplantation	http://hl7.org/fhir/sid/icd-10-cm	J4A.0	
+157	Solid organ transplantation	http://hl7.org/fhir/sid/icd-10-cm	J4A.8	
+157	Solid organ transplantation	http://hl7.org/fhir/sid/icd-10-cm	J4A.9	
 157	Solid organ transplantation	http://snomed.info/sct	1144941009	Chronic tubulointerstitial nephritis following renal transplantation
 157	Solid organ transplantation	http://snomed.info/sct	1153358006	Lymphocyte passenger syndrome following organ transplantation
 157	Solid organ transplantation	http://snomed.info/sct	1197150002	Recurrent hepatitis C virus induced liver disease following liver transplant
@@ -3348,6 +3400,7 @@ observation	title	system	code	display
 157	Solid organ transplantation	http://snomed.info/sct	911661000000105	Fluoroscopy guided percutaneous transluminal angioplasty of transplanted portal vein with contrast
 157	Solid organ transplantation	http://snomed.info/sct	927531000000100	Ultrasonography of transplanted kidney with contrast
 157	Solid organ transplantation	http://snomed.info/sct	96601000119101	Aftercare for liver transplant done
+158	Immunosuppressive therapy	http://hl7.org/fhir/sid/icd-10-cm	Z79.61	
 158	Immunosuppressive therapy	http://snomed.info/sct	106511000119106	Long-term current use of mycophenolate
 158	Immunosuppressive therapy	http://snomed.info/sct	106521000119104	Long-term current use of cyclophosphamide
 158	Immunosuppressive therapy	http://snomed.info/sct	106581000119100	Long-term current use of cyclosporine
@@ -3359,43 +3412,92 @@ observation	title	system	code	display
 158	Immunosuppressive therapy	http://snomed.info/sct	113521000119108	Long term current use of adalimumab therapy
 158	Immunosuppressive therapy	http://snomed.info/sct	113531000119106	Long term current use of abatacept
 158	Immunosuppressive therapy	http://snomed.info/sct	113541000119102	Long-term current use of rituximab
+158	Immunosuppressive therapy	http://snomed.info/sct	1156961008	Chimeric antigen receptor T-cell immunotherapy
 158	Immunosuppressive therapy	http://snomed.info/sct	118911000119104	Long-term current use of lenalidomide
 158	Immunosuppressive therapy	http://snomed.info/sct	12240661000119103	Long term systemic steroid user
+158	Immunosuppressive therapy	http://snomed.info/sct	1230290005	Cytokine release syndrome due to chimeric antigen receptor T-cell immunotherapy
 158	Immunosuppressive therapy	http://snomed.info/sct	1234854000	Dermatosis caused by immunosuppressant
 158	Immunosuppressive therapy	http://snomed.info/sct	12384021000119106	Long-term current use of mercaptopurine
+158	Immunosuppressive therapy	http://snomed.info/sct	1269418000	Upadacitinib therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	1269441008	Ixekizumab therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	1269442001	Baricitinib therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	1269444000	Belatacept therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	1269445004	Guselkumab therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	1287683007	Risankizumab therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	1287685000	Antimetabolite therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	1287686004	Calcineurin inhibitor therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	1287737006	Sarilumab therapy
 158	Immunosuppressive therapy	http://snomed.info/sct	130721000119103	Long-term current use of golimumab
+158	Immunosuppressive therapy	http://snomed.info/sct	1344959009	Avacopan therapy
 158	Immunosuppressive therapy	http://snomed.info/sct	1345083007	Dependence on corticosteroid due to harmful pattern of use
 158	Immunosuppressive therapy	http://snomed.info/sct	1345088003	Dependence on corticosteroid in therapeutic use
 158	Immunosuppressive therapy	http://snomed.info/sct	1371340008	Administration of prophylactic drug or medicament for transplanted organ rejection
 158	Immunosuppressive therapy	http://snomed.info/sct	140561000119102	Long-term current use of azathioprine
 158	Immunosuppressive therapy	http://snomed.info/sct	15625371000119108	Long-term current use of ustekinumab
 158	Immunosuppressive therapy	http://snomed.info/sct	15625451000119105	Long-term current use of tofacitinib
+158	Immunosuppressive therapy	http://snomed.info/sct	156827081000119105	Janus kinase inhibitor therapy
 158	Immunosuppressive therapy	http://snomed.info/sct	16526761000119100	Long-term current use of secukinumab
 158	Immunosuppressive therapy	http://snomed.info/sct	16755631000119109	Long-term current use of natalizumab
 158	Immunosuppressive therapy	http://snomed.info/sct	16772161000119102	Long-term current use of vedolizumab
 158	Immunosuppressive therapy	http://snomed.info/sct	16772201000119107	Long-term current use of everolimus
 158	Immunosuppressive therapy	http://snomed.info/sct	16890821000119107	Long-term current use of ixekizumab
 158	Immunosuppressive therapy	http://snomed.info/sct	174236121000119109	Long-term current use of baricitinib
+158	Immunosuppressive therapy	http://snomed.info/sct	224370081000119106	Voclosporin therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	235978601000119107	Current use of chimeric antigen receptor T-cell immunotherapy
 158	Immunosuppressive therapy	http://snomed.info/sct	2360001000004109	Steroid dependent asthma
 158	Immunosuppressive therapy	http://snomed.info/sct	236894121000119100	Long term current use of canakinumab therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	309699002	Intramuscular injection of methotrexate
+158	Immunosuppressive therapy	http://snomed.info/sct	309700001	Intravenous injection of methotrexate
+158	Immunosuppressive therapy	http://snomed.info/sct	309807009	Methylprednisolone pulse therapy
 158	Immunosuppressive therapy	http://snomed.info/sct	329061000119105	Long-term current use of belimumab
 158	Immunosuppressive therapy	http://snomed.info/sct	329071000119104	Long-term current use of tocilizumab
+158	Immunosuppressive therapy	http://snomed.info/sct	339702231000119109	Anifrolumab therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	352132381000119101	Canakinumab therapy
 158	Immunosuppressive therapy	http://snomed.info/sct	416702871000119106	Long-term current use of sarilumab
+158	Immunosuppressive therapy	http://snomed.info/sct	439824001	Subcutaneous injection of methotrexate
 158	Immunosuppressive therapy	http://snomed.info/sct	483574341000119108	Long-term current use of upadacitinib
 158	Immunosuppressive therapy	http://snomed.info/sct	504762801000119102	Long term current use of abrocitinib
 158	Immunosuppressive therapy	http://snomed.info/sct	532100581000119108	Long term current use of immunomodulator
 158	Immunosuppressive therapy	http://snomed.info/sct	564231491000119106	Long term current use of voclosporin
+158	Immunosuppressive therapy	http://snomed.info/sct	581000119100	Long term methotrexate user
 158	Immunosuppressive therapy	http://snomed.info/sct	584833311000119102	Long-term current use of guselkumab
 158	Immunosuppressive therapy	http://snomed.info/sct	61251000119108	Long-term current use of tacrolimus
 158	Immunosuppressive therapy	http://snomed.info/sct	61261000119105	Long-term current use of sirolimus
 158	Immunosuppressive therapy	http://snomed.info/sct	707311008	Immunosuppressant drug therapy
 158	Immunosuppressive therapy	http://snomed.info/sct	710159007	Long-term current use of immunosuppressive drug
 158	Immunosuppressive therapy	http://snomed.info/sct	710816000	Long-term current use of steroid
+158	Immunosuppressive therapy	http://snomed.info/sct	713517003	Infliximab therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	713518008	Mycophenolate therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	713549003	Etanercept therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	713550003	Cyclophosphamide therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	713551004	Azathioprine therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	717837005	Leflunomide therapy
 158	Immunosuppressive therapy	http://snomed.info/sct	721912451000119106	Long-term current use of risankizumab
+158	Immunosuppressive therapy	http://snomed.info/sct	722189006	Abatacept therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	722334000	Adalimumab therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	723945004	Cyclosporine therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	723946003	Golimumab therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	724153004	Mercaptopurine therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	724159000	Rituximab therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	724160005	Tacrolimus therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	724164001	Tocilizumab therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	724165000	Tofacitinib therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	726598003	Ustekinumab therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	726599006	Sirolimus therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	726600009	Lenalidomide therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	726601008	Belimumab therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	726602001	Certolizumab pegol therapy
 158	Immunosuppressive therapy	http://snomed.info/sct	726806751000119107	Long-term current use of antimetabolite
 158	Immunosuppressive therapy	http://snomed.info/sct	768231311000119101	Long-term current use of calcineurin inhibitor
+158	Immunosuppressive therapy	http://snomed.info/sct	782708002	Everolimus therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	782710000	Natalizumab therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	782711001	Secukinumab therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	782712008	Vedolizumab therapy
 158	Immunosuppressive therapy	http://snomed.info/sct	821378911000119105	Long term current use of avacopan
 158	Immunosuppressive therapy	http://snomed.info/sct	836671891000119108	Long-term current use of belatacept
+158	Immunosuppressive therapy	http://snomed.info/sct	858219691000119101	Long term use of Janus kinase inhibitor
+158	Immunosuppressive therapy	http://snomed.info/sct	860788002	Ocrelizumab therapy
+158	Immunosuppressive therapy	http://snomed.info/sct	868254008	Administration of prophylactic drug or medicament for graft-versus-host disease
 158	Immunosuppressive therapy	http://snomed.info/sct	972426521000119100	Long term current use of anifrolumab
 159	Radiation therapy	http://snomed.info/sct	10611004	External beam radiation therapy using protons
 159	Radiation therapy	http://snomed.info/sct	113117004	External beam radiation therapy particulate radiation
@@ -3600,6 +3702,7 @@ observation	title	system	code	display
 168	Chemotherapy	http://snomed.info/sct	1197521004	Inflammation of mucous membrane due to and following chemotherapy
 168	Chemotherapy	http://snomed.info/sct	1197527000	Ulcerative inflammation of oral mucous membrane due to and following administration of antineoplastic agent
 168	Chemotherapy	http://snomed.info/sct	1217525002	Injection of antineoplastic agent into neoplasm of brain tissue
+168	Chemotherapy	http://snomed.info/sct	1269443006	Belantamab mafodotin therapy
 168	Chemotherapy	http://snomed.info/sct	136281000119109	Anemia caused by antineoplastic agent
 168	Chemotherapy	http://snomed.info/sct	1388904004	Antineoplastic antibiotic therapy
 168	Chemotherapy	http://snomed.info/sct	1396855001	Pressurized intraperitoneal aerosol chemotherapy
@@ -3633,6 +3736,8 @@ observation	title	system	code	display
 168	Chemotherapy	http://snomed.info/sct	420965003	Administration of prophylactic antineoplastic agent
 168	Chemotherapy	http://snomed.info/sct	423661009	Complication of chemotherapy
 168	Chemotherapy	http://snomed.info/sct	430328004	Esophagitis due to chemotherapy
+168	Chemotherapy	http://snomed.info/sct	50050141000188100	Anthracycline therapy
+168	Chemotherapy	http://snomed.info/sct	50050151000188103	Anthraquinone therapy
 168	Chemotherapy	http://snomed.info/sct	61371000210101	Systemic anti cancer therapy regimen
 168	Chemotherapy	http://snomed.info/sct	711613003	Administration of cytotoxic agent via oral route
 168	Chemotherapy	http://snomed.info/sct	711614009	Cytotoxic agent given via oral route
@@ -3643,7 +3748,9 @@ observation	title	system	code	display
 168	Chemotherapy	http://snomed.info/sct	784317004	Fatigue due to chemotherapy
 168	Chemotherapy	http://snomed.info/sct	847581000000105	Fluoroscopy guided intra-arterial injection of antineoplastic agent into ophthalmic artery with contrast
 168	Chemotherapy	http://snomed.info/sct	86036005	Intravenous chemotherapy administration by push technique
+168	Chemotherapy	http://snomed.info/sct	870253002	Myeloablative conditioning regimen
 168	Chemotherapy	http://snomed.info/sct	888457211000119106	Long-term current use of antineoplastic antibiotic
+186	HIV Infection	http://hl7.org/fhir/sid/icd-10-cm	E88.14	
 186	HIV Infection	http://snomed.info/sct	1003679009	Human immunodeficiency virus Centers for Disease Control and Prevention dual infection with HIV-1 and HIV-2
 186	HIV Infection	http://snomed.info/sct	1003680007	Human immunodeficiency virus Centers for Disease Control and Prevention undifferentiated type
 186	HIV Infection	http://snomed.info/sct	1003681006	Human immunodeficiency virus Centers for Disease Control and Prevention stage 0
