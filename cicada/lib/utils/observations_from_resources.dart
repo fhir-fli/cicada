@@ -828,11 +828,13 @@ bool? observationAnswer(Observation observation) {
     _ => null,
   };
   if (said.contains(true)) return true;
-  // A coded no whose text says there was no answer: "HIV test not done".
+  // A coded no whose text says there was no answer ("HIV test not done"), or
+  // that the patient is on treatment ("Viral load undetectable").
   if (said.isNotEmpty) {
-    return _noAnswerGiven.hasMatch(_plain(text)) && !_denies(text ?? '')
-        ? null
-        : false;
+    final doubt =
+        _noAnswerGiven.hasMatch(_plain(text)) ||
+        _treated.hasMatch(_plain(text));
+    return doubt && !_denies(text ?? '') ? null : false;
   }
   final words = [
     text ?? '',
@@ -841,9 +843,7 @@ bool? observationAnswer(Observation observation) {
         c.display?.valueString ?? '',
   ];
   if (ofNegative) return null;
-  if (words.any((w) => _treated.hasMatch(_plain(w))) && !words.any(_denies)) {
-    return null;
-  }
+  if (words.any(_isTreated)) return null;
   final negative = (observation.interpretation ?? const <CodeableConcept>[])
       .any(
         (i) =>
@@ -887,40 +887,40 @@ bool? _codingSays(Coding c, {required bool ofNegative}) {
   return contradicted ? null : byCode;
 }
 
-/// Whether [sent], the words beside a code of no, deny the condition too. Only
-/// the listed denials do, each a clause of its own: "HIV antibody negative,
-/// RNA not done", not "Not tested, partner negative". Any other words leave
-/// the condition standing, so a wording missing here withholds a live vaccine
-/// and never offers one. The one open case is a bare "No" with a comment
-/// ("No - IUD"): it denies unless the comment says there is no answer
-/// ([_noAnswerGiven]).
+/// Whether [sent], the words beside a code of no, deny the condition too. They
+/// do only when they open with a listed denial: "HIV antibody negative, RNA
+/// not done". Words that open with anything else are about something else, or
+/// an older or another test ("Not tested, partner negative", "Pending. Last
+/// test: negative"), and leave the condition standing. So a wording missing
+/// here withholds a live vaccine and never offers one. The one open case is a
+/// bare "No" with a comment ("No - IUD"): it denies unless the comment says
+/// there is no answer ([_noAnswerGiven]).
 bool _denies(String sent) {
-  final read = sent.length > 1000 ? sent.substring(0, 1000) : sent;
-  final clauses = [
-    for (final c in read.split(RegExp(r'[,;:.()]|\s[-\u2013\u2014]+\s?')))
-      if (_plain(c).isNotEmpty) _plain(c),
-  ];
-  // "Ab nonreactive, RNA detected" is an early infection, and "Possibly
-  // pregnant, denies test" no denial.
-  if (clauses.any(_mayBe.hasMatch)) return false;
-  for (var i = 0; i < clauses.length; i++) {
-    // "Viral load: not detected" is the viral load's answer.
-    final ofLoad =
-        i > 0 &&
-        _notFound.hasMatch(clauses[i]) &&
-        _viral.hasMatch(clauses[i - 1]);
-    if (!ofLoad && _denial.hasMatch(clauses[i])) return true;
-    if (_bareNo.hasMatch(clauses[i]) &&
-        (i == 0 || i == 1 && _question.hasMatch(clauses[0]))) {
-      final comment = clauses
-          .skip(i + 1)
-          .join('; ')
-          .replaceAll(_datesUnknown, '');
-      if (!_noAnswerGiven.hasMatch(comment)) return true;
-    }
+  final clauses = _clauses(sent);
+  if (clauses.isEmpty || clauses.any(_mayBe.hasMatch) || _isTreated(sent)) {
+    return false;
   }
-  return false;
+  // "Pregnant: No", "HIV test: negative".
+  final at = clauses.length > 1 && _question.hasMatch(clauses[0]) ? 1 : 0;
+  if (_denial.hasMatch(clauses[at]) && !_patientAway.hasMatch(clauses[at])) {
+    return true;
+  }
+  final comment = clauses.skip(at + 1).join('; ').replaceAll(_datesUnknown, '');
+  return _bareNo.hasMatch(clauses[at]) && !_noAnswerGiven.hasMatch(comment);
 }
+
+/// [sent], its first 1,000 characters, cut at commas, colons and dashes.
+List<String> _clauses(String sent) => [
+  for (final c in (sent.length > 1000 ? sent.substring(0, 1000) : sent).split(
+    RegExp(r'[,;:.()]|\s[-\u2013\u2014]+\s?'),
+  ))
+    if (_plain(c).isNotEmpty) _plain(c),
+];
+
+/// Whether [sent] tells of HIV under treatment, and no HIV antibody test in it
+/// is negative.
+bool _isTreated(String sent) =>
+    _treated.hasMatch(_plain(sent)) && !_clauses(sent).any(_noHiv.hasMatch);
 
 /// Whether [words] report the test asked about as positive. Each clause is
 /// read alone: in "Pregnancy test positive, O positive" the blood group does
@@ -986,12 +986,15 @@ final _noAnswerGiven = RegExp(
   r'|declin\w*(?! (contraception|birth control))|prefer\w*|possib\w*|maybe'
   '|(could|might) be|indeterminate|inconclusive|equivocal|invalid'
   '|cancell?ed|missing|untested|unclear|uncertain|undetermined|tbd|opted out'
-  '|left|unsure|not sure|deferred|rejected|insufficient|not sufficient|error'
+  '|(patient|pt) left|left (before|without)|unsure|not sure|deferred'
+  '|rejected|insufficient|not sufficient|error'
   '|n/a|to follow|sent|denie[sd] (testing|tests?|consent)|not present'
   '|none (available|done|performed|obtained|recorded|on file)'
-  '|(could|can|did) ?(not|n.t)|does not know'
-  '|(cannot|unable to)(?! (be|become|conceive|have))'
-  '|(not|never)( yet| been| be)* (known|done|obtained|performed|tested|asked'
+  '|(could|did) not|(could|did)n.t|can.t|does not know|waiting|too early'
+  '|needs? (a )?test(ing)?|test ordered'
+  '|(cannot|can not|unable to)(?! (be|become|conceive|have))'
+  '|(not|never)( yet| been| be)* (known(?! to be pregnant)|done|obtained'
+  '|performed|tested|asked'
   '|available|recorded|applicable|determined|collected|reported|assessed'
   '|evaluated|received|drawn|ordered|seen|screened|taken|given|provided'
   '|answered|documented|checked|completed|run|resulted|indicated|disclosed'
@@ -1006,9 +1009,25 @@ final _noAnswerGiven = RegExp(
 /// A suppressed viral load is how someone living with HIV does on treatment,
 /// not a test without HIV.
 final _treated = RegExp(
-  r'\b(undetectable|suppressed|target not detected|viral load|vl|copies'
-  '|rna (is )?(not detected|negative|undetected)'
-  r'|(on|taking) (treatment|art|arvs?|haart|antiretroviral\w*))\b',
+  r'\b(undetectable|suppressed|target not detected|copies'
+  '|(viral load|vl)(?! (is )?(pending|not (done|ordered|sent)))'
+  r'|(rna|pcr|naat)\b.*\b(not detected|negative|undetected|nonreactive)'
+  '|(?<!not )(on|taking) (treatment(?! for (?!hiv))|art|arvs?|haart'
+  r'|antiretroviral\w*))\b',
+  caseSensitive: false,
+);
+
+/// "HIV-1/2 antibody nonreactive", a test without HIV.
+final _noHiv = RegExp(
+  r'^(?!.*\b(rna|pcr|naat|viral|load|partner|mother|hepatitis|hep|hbv|hcv'
+  r'|syphilis)\b)(hiv\b.*|.*\b(antibody|antibodies|ab)\b.*)'
+  r'\b(neg|negative|non ?reactive)$',
+  caseSensitive: false,
+);
+
+/// "Patient absent" and "Pt not present" say nobody was tested.
+final _patientAway = RegExp(
+  r'\b(patient|pt|she|he)\b.*\b(absent|present)\b',
   caseSensitive: false,
 );
 
@@ -1017,21 +1036,13 @@ final _mayBe = RegExp(
   r'|\b(possibly|probably|likely|maybe|might be) (pregnant|hiv)\b',
   caseSensitive: false,
 );
-final _notFound = RegExp(
-  r'^(not detected|undetected|negative)$',
-  caseSensitive: false,
-);
-final _viral = RegExp(
-  r'\b(rna|viral load|vl|treatment|art|arvs?)\b',
-  caseSensitive: false,
-);
 
 /// A whole clause that denies the condition asked about ([_denies]).
 const String _asked =
     '((hiv|aids|1|2|ag|ab|antigen|antibody|antibodies|test|result|results'
     '|screen|screening|pregnancy|preg|hcg|beta|bhcg|upt|urine|serum|blood'
-    '|rapid|home|poc|combo|elisa|eia|she|he|the|is|was|states|reports'
-    r'|(patient|pt)(?! (was |is )?not present))\W+)*';
+    '|rapid|home|poc|combo|elisa|eia|4th|gen|generation|she|he|the|is|was'
+    r'|states|reports|patient|pt)\W+)*';
 final _denial = RegExp(
   '^$_asked(currently )?'
   '(neg|negative|non ?reactive|undetected|uninfected|seronegative|absent'
@@ -1045,7 +1056,7 @@ final _denial = RegExp(
   '|no positive tests?'
   '|no (hiv|hcg|hiv antibodies) (detected|found)'
   '|no ((known|prior|past|previous|personal|medical|documented|reported'
-  '|current|clinical) )*'
+  '|current|clinical) )*(?<!(prior|past|previous) (?=pregnan))'
   r'((evidence|history|signs?) of )?(hiv|pregnan\w*|infection|disease'
   r'|immuno\w+)( infection| history)?)'
   // "Negative test", never "No HIV test".
@@ -1056,14 +1067,15 @@ final _denial = RegExp(
 );
 final _bareNo = RegExp(r'^(no|n|false|none|never)$', caseSensitive: false);
 final _question = RegExp(
-  r'^((currently|is|patient) )*(pregnant|pregnancy|hiv)( status)?\??$',
+  '^((currently|is|patient|urine|serum|rapid) )*'
+  r'(pregnant|pregnancy|hiv|hcg|upt)( (status|test|screen|result))*\??$',
   caseSensitive: false,
 );
 
 /// "LMP unknown" is about a date, not the answer.
 final _datesUnknown = RegExp(
   r'\b((lmp|edd|edc|ega|ga|gestational age|due date|last period)( date)?'
-  '( is|:)? (unknown|not known|not recorded|n/a)'
+  '( is|[:;])? (unknown|not known|not recorded|n/a)'
   '|(unknown|unsure of|not sure of|does not know) '
   r'(her |the )?(lmp|edd|edc|last period|due date))\b',
   caseSensitive: false,
@@ -1105,7 +1117,9 @@ final _saysPositive = RegExp(
 /// not listed here counts, the cautious reading.
 final _otherPositive = RegExp(
   r'^(?!.*\bpatient and\b).*\b(partner|spouse|husband|wife|boyfriend|mother'
-  r'|maternal|father|baby|donor|contact|control)\b.*\bpositive\b'
+  r'|maternal|father|baby|donor|contact)\b.*\bpositive\b'
+  r'|^(?!.*\btest and\b).*\bcontrols?( lines?)? (is |are )?positive\b'
+  r'|\bpositive control\b'
   r'|^(?!.*\b(hiv|upt|hcg|preg\w*)\b)(((blood )?(group|type)\W+)?'
   r'(a|b|ab|o|rh\w*)\W*(rh\w*\W*)?positive\b'
   r'|.*\b(gbs|strep|covid|sars|flu|influenza|hepatitis|hbsag|hbv|hcv|syphilis'
@@ -1125,7 +1139,7 @@ final _saysPregnant = RegExp(
   '([0-9]{1,2}([.+][0-9]| [0-9]/7)? ?(w(ks?|eeks?)?( ?[0-9] ?d(ays?)?)?'
   r'|months?)\b|(1st|2nd|3rd|first|second|third) tri(mester)?\b'
   r'|(edd|edc|due|twins|triplets)\b(?!\W*(n/?a|no|none|unknown)\b))'
-  r'|,(?!.*([:?]\W*(no|n|none|false|unknown|n/?a)\b'
+  r'| ?[,;(](?!.*([:?]\W*(no|n|none|false|unknown|n/?a)\b'
   r'|\bnot (at|currently|now|pregnant|any ?more|known|sure|applicable|asked'
   r'|done)\b|\bdenie[sd]( (being )?pregnan\w*)?\W*$))'
   r'(?!\W*(no|none|false|n/?a|(status )?unknown|declined|pending|delivered'

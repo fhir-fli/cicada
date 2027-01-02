@@ -3243,6 +3243,10 @@ void main() {
           ('Negative (home), positive in clinic', true),
           ('No, UPT positive', true),
           ('No - UPT positive', true),
+          ('On birth control but UPT positive', true),
+          ('Test and control lines positive', true),
+          ('Pregnant (control positive)', true),
+          ('Negative (control positive)', false),
           ('Negative, O Rh(D) positive', false),
           ('Negative (internal control positive)', false),
           ('Negative. Call if positive', false),
@@ -3405,7 +3409,7 @@ void main() {
           ('NEG', 'Neg, viral load pending', false),
           ('NEG', 'Nonreactive, confirmation not performed', false),
           ('NO', 'No, LMP unknown', false),
-          ('NO', 'LMP unknown, not pregnant', false),
+          ('NO', 'LMP unknown, not pregnant', true),
           ('NO', 'Pregnant: No, per patient', false),
           ('NO', 'No - negative test', false),
           ('NO', 'No - test done 2026-02-01', false),
@@ -3483,6 +3487,21 @@ void main() {
             'No status recorded',
             'No - patient left before test',
             'Words nobody has listed',
+            // Twenty-third review: only the opening clause can deny.
+            'Test not done - patient absent',
+            'Patient absent',
+            'Patient currently not present',
+            'Unknown, no previous pregnancies',
+            'Test not done, never pregnant',
+            'HIV: not tested; HBV: negative',
+            'Not tested, partner: negative',
+            'Pending. Last test (2023): negative',
+            'Pregnancy test not done; HIV negative',
+            'Undetectable viral load, not pregnant',
+            'HIV-1 RNA: Not detected',
+            'No, waiting for results',
+            'No - patient left',
+            'No, too early to tell',
             'No, but possible',
             'No documented HIV test',
             'No - denied test',
@@ -3498,6 +3517,16 @@ void main() {
             ('NO', words, true),
           ('NO', 'No known history of HIV', false),
           ('NO', 'No, unsure of LMP', false),
+          ('NO', 'No, LMP: unknown', false),
+          ('NO', 'No (LMP: unknown)', false),
+          ('NO', 'No - left salpingectomy', false),
+          ('NO', 'No, cannot be pregnant', false),
+          ('NEG', 'HIV test: negative', false),
+          (
+            'NEG',
+            'HIV-1/2 Ag/Ab 4th gen nonreactive; no further testing needed',
+            false,
+          ),
           ('NO', 'No, declined birth control', false),
           ('NO', 'No, unable to conceive', false),
           ('NO', 'No, postmenopausal, test not needed', false),
@@ -3602,6 +3631,12 @@ void main() {
           ('HIV and hepatitis B positive', true), //
           ('HIV 1/2 Ag/Ab positive', true), //
           ('Nonreactive; HIV-1 RNA positive', true),
+          ('Viral load undetectable. Hepatitis C: negative', true),
+          ('Undetectable viral load, not immunocompromised', true),
+          ('On ART. Syphilis screen: nonreactive', true),
+          ('HIV-1 RNA: Not detected', true),
+          ('HIV-1 RNA, PCR: Not Detected', true),
+          ('HIV-1 viral load, 2026-02-10: not detected', true),
           ('Target not detected', true), ('Virally suppressed', true), //
           ('HIV-1/2 antibody nonreactive, HIV-1 RNA not detected', false),
           ('Undetectable viral load', true), ('HCV/HIV positive', true), //
@@ -3656,6 +3691,34 @@ void main() {
           contains('007'),
         );
         expect(clock.elapsed, lessThan(const Duration(seconds: 5)));
+      }
+    });
+
+    test('a coded no with a treated viral load in its text is no denial', () {
+      for (final mode in ForecastMode.values) {
+        for (final (text, hiv) in [
+          ('Viral load undetectable', true),
+          ('HIV test not done', true),
+          ('HIV-1/2 Ag/Ab 4th gen nonreactive', false),
+          ('Negative', false),
+        ]) {
+          expect(
+            observed(
+              mode,
+              [(_snomed, '86406008')],
+              {
+                'valueCodeableConcept': {
+                  'text': text,
+                  'coding': [
+                    {'system': _snomed, 'code': '260385009'},
+                  ],
+                },
+              },
+            ).contains('186'),
+            hiv,
+            reason: '$mode $text',
+          );
+        }
       }
     });
   });

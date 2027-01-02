@@ -982,8 +982,8 @@ series of any antigen.
   `_wordSays` and `_codingSays`: text that opens with "yes" is a yes whatever comment
   follows, unless the whole comment denies it ("Yes, no longer pregnant" is neither; "Yes, delivered" is a yes).
   Do not add comment words that take a yes back: each one tried lost real pregnancies.
-  A code of no with other words beside it is a no only when a clause of them is a listed
-  denial (`_denies`); a wording missing from that list withholds a vaccine and never offers one.
+  A code of no with other words beside it is a no only when they open with a listed denial
+  (`_denies`); a wording missing from that list withholds a vaccine and never offers one.
   After a bare "No" the comment is read against `_noAnswerGiven` instead, which is an open list.
 - WHO mode: a record with the engine's own code and a chart code is read as two records
   (`recordParts`, 2027-01-02), so the own code neither hides the chart code nor lifts its
