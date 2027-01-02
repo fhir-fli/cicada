@@ -3239,6 +3239,10 @@ void main() {
           ('Positive (urine)', true),
           ('Positive; EDD 2026-10-01', true),
           ('UPT positive', true),
+          ('Negative, repeat positive', true),
+          ('Negative (home), positive in clinic', true),
+          ('No, UPT positive', true),
+          ('No - UPT positive', true),
           ('Negative, O Rh(D) positive', false),
           ('Negative (internal control positive)', false),
           ('Negative. Call if positive', false),
@@ -3371,6 +3375,7 @@ void main() {
         ('Yes, former smoker, currently abstinent', false),
         ('Yes, quit, currently using nicotine gum', false),
         ('Yes, quit smoking, works as a nurse', false),
+        ('Yes, quit smoking, now on the patch', false),
         ('Yes, quit 2019, now on 5 cigarettes a day', true),
         ('Yes, former smoker, currently using cigarettes', true),
       ]) {
@@ -3459,6 +3464,51 @@ void main() {
           ('NO', 'Patient denies, test not done', false),
           ('NO', 'No, hysterectomy', false),
           ('NO', 'No history of HIV', false),
+          // Twenty-second review: a denial counts only as a clause of its own.
+          for (final words in [
+            'Pending, previous test negative',
+            'Not tested today, last HIV test negative 2023',
+            'Test not done - negative last month',
+            'Not tested, partner negative',
+            'HIV not tested, hepatitis B negative',
+            'Test not done, Rh negative',
+            'Test not done, patient was not present',
+            'Not tested, denies risk factors',
+            'Not known to have been tested',
+            'Unknown, no history of testing',
+            'Test not done, insurance denied',
+            'Unclear',
+            'Prefer not to say',
+            'TBD',
+            'No status recorded',
+            'No - patient left before test',
+            'Words nobody has listed',
+            'No, but possible',
+            'No documented HIV test',
+            'No - denied test',
+            'No AIDS',
+            'Denies pregnancy test, unknown',
+            'Possibly pregnant, denies test',
+            'No - UPT positive',
+            'No - result to follow',
+            'No - patient denied testing',
+            'Ab nonreactive, RNA detected',
+            'Viral load: not detected',
+          ])
+            ('NO', words, true),
+          ('NO', 'No known history of HIV', false),
+          ('NO', 'No, unsure of LMP', false),
+          ('NO', 'No, declined birth control', false),
+          ('NO', 'No, unable to conceive', false),
+          ('NO', 'No, postmenopausal, test not needed', false),
+          ('NO', 'Not pregnant per patient', false),
+          ('NEG', 'HIV Ab negative, RNA not detected', false),
+          ('NO', 'Not pregnant, on treatment for acne', false),
+          (
+            'NEG',
+            'HIV-1/2 antibody nonreactive, HIV-1 RNA not detected',
+            false,
+          ),
           ('NO', 'No - patient unsure', true),
           ('NO', 'No - insufficient sample', true),
           ('NO', 'No - N/A', true),
@@ -3529,6 +3579,7 @@ void main() {
         );
       }
       for (final text in [
+        'Yes, former nurse, no longer working', 'Yes, quit working', //
         'Yes, former nurse', 'Yes, former nurse, currently retired', //
       ]) {
         expect(
@@ -3550,6 +3601,9 @@ void main() {
           ('Confirmed positive', true), ('Positive on ART', true), //
           ('HIV and hepatitis B positive', true), //
           ('HIV 1/2 Ag/Ab positive', true), //
+          ('Nonreactive; HIV-1 RNA positive', true),
+          ('Target not detected', true), ('Virally suppressed', true), //
+          ('HIV-1/2 antibody nonreactive, HIV-1 RNA not detected', false),
           ('Undetectable viral load', true), ('HCV/HIV positive', true), //
           ('Positive for HIV', true), ('HIV-1 Ab positive', true), //
           ('Not positive', false), ('False positive', false), //

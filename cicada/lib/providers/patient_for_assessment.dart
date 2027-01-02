@@ -1340,12 +1340,15 @@ final _quit = RegExp(
 );
 final _again = RegExp(
   r'\b(now|current|currently)\b(?!\W*(abstinent|retired|unemployed|not'
-  r'|former|quit|((using|on) )?(a )?(nicotine|nrt|gum|patch\w*|vap\w*'
+  r'|former|quit|((using|on) )?((a|the) )?(nicotine|nrt|gum|patch\w*|vap\w*'
   '|varenicline|chantix|bupropion|leave|disability)))'
   r'|(?<!\b(not|never) )\brestarted\b',
   caseSensitive: false,
 );
-final _works = RegExp(r'\b(works|working)\b', caseSensitive: false);
+final _works = RegExp(
+  r'\bworks\b|(?<!\b(not|longer|stopped|quit) )\bworking\b',
+  caseSensitive: false,
+);
 
 /// The concept an Observation asserts, as the published guides send it
 /// (TEST-RESOURCE-REVIEW.md):
