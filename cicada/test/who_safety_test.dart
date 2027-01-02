@@ -4,6 +4,7 @@
 // WHO position papers, and WHO "Immunization in practice: a guide for health
 // workers" (2025), whose Module 1 has a contraindications row per vaccine.
 import 'package:cicada/cicada.dart';
+import 'package:cicada/generated_files/who/who_observation_codes.dart';
 import 'package:fhir_r4/fhir_r4.dart';
 import 'package:test/test.dart';
 
@@ -2510,6 +2511,260 @@ void main() {
           reason: code,
         );
       }
+    });
+  });
+
+  // Found by the eleventh outside review, 2027-01-02.
+  group('reviewed an eleventh time', () {
+    final area = _condition(_own, '1012');
+    Map<String, dynamic> concept(List<(String?, String, String?)> codings) => {
+      'coding': [
+        for (final (system, code, display) in codings)
+          {'system': ?system, 'code': code, 'display': ?display},
+      ],
+    };
+    Map<String, dynamic> allergy(
+      List<(String?, String, String?)> codings, {
+      bool rash = false,
+    }) => {
+      'resourceType': 'AllergyIntolerance',
+      'id': 'a',
+      'clinicalStatus': concept([
+        (
+          'http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical',
+          'active',
+          null,
+        ),
+      ]),
+      'code': concept(codings),
+      'patient': {'reference': 'Patient/p'},
+      if (rash)
+        'reaction': [
+          {
+            'manifestation': [
+              concept([(_snomed, '271807003', null)]),
+            ],
+            'severity': 'mild',
+          },
+        ],
+    };
+    Map<String, dynamic> condition(
+      List<(String?, String, String?)> codings, {
+      String? status,
+      String? end,
+    }) => {
+      ..._condition(_snomed, '1', onset: '2026-02-01'),
+      'code': concept(codings),
+      if (status != null)
+        'clinicalStatus': concept([
+          (
+            'http://terminology.hl7.org/CodeSystem/condition-clinical',
+            status,
+            null,
+          ),
+        ]),
+      'abatementDateTime': ?end,
+    };
+    const groups = ['MR', 'MMR', 'Rotavirus', 'BCG', 'HepB', 'Yellow Fever'];
+    Set<String> blocked(Map<String, dynamic> record, {String? born}) {
+      final r = _who(born ?? '2025-07-10', '2026-04-20', chart: [record, area]);
+      return {
+        for (final g in groups)
+          if ((r.vaccineGroupForecasts[g] ?? const []).any(
+            (f) => f.status == SeriesStatus.contraindicated,
+          ))
+            g,
+      };
+    }
+
+    test('an own code does not lift the allergy severity rules for the chart '
+        'code beside it', () {
+      for (final (own, system, code) in [
+        ('101', _snomed, '294468006'), ('101', _snomed, '294847001'), //
+        ('110', 'http://hl7.org/fhir/sid/cvx', '03'),
+      ]) {
+        final a = (_own, own, null);
+        final b = (system, code, null);
+        for (final make in [
+          allergy,
+          (List<(String?, String, String?)> c) => allergy(c, rash: true),
+          condition,
+        ]) {
+          expect(blocked(make([a, b])), {
+            ...blocked(make([a])),
+            ...blocked(make([b])),
+          }, reason: '$own beside $code');
+        }
+      }
+    });
+
+    test('a leukemia in remission is not current beside an own code', () {
+      for (final own in ['198', '186', '189']) {
+        for (final (system, code) in [
+          (_snomed, '93143009'),
+          (_icd, 'C81.90'),
+        ]) {
+          final r = blocked(
+            condition([
+              (_own, own, null),
+              (system, code, null),
+            ], status: 'remission'),
+            born: '2020-07-10',
+          );
+          expect(r, isNot(contains('MR')), reason: '$own $code');
+        }
+      }
+    });
+
+    test('an own code for a vaccine reaction counts beside the vaccine', () {
+      final r = blocked({
+        'resourceType': 'Observation',
+        'id': 'o',
+        'status': 'final',
+        'code': concept([
+          (_own, '091', null),
+          ('http://hl7.org/fhir/sid/cvx', '04', null),
+        ]),
+        'subject': {'reference': 'Patient/p'},
+        'effectiveDateTime': '2026-02-10',
+      });
+      expect(r, contains('MR'));
+    });
+
+    test('a code that says no denies when its display says neither', () {
+      for (final mode in ForecastMode.values) {
+        setForecastMode(mode);
+        for (final (code, display, no) in [
+          ('NEG', 'Negative (qualifier value)', true),
+          ('NEG', 'HIV negative', true),
+          ('NO', 'No HIV infection', true),
+          ('N', 'Normal', false),
+          ('NEG', 'Positive', false),
+        ]) {
+          expect(
+            observationSaysNo(
+              Observation.fromJson({
+                'resourceType': 'Observation',
+                'status': 'final',
+                'code': concept([(_snomed, '86406008', null)]),
+                'valueCodeableConcept': concept([(null, code, display)]),
+              }),
+            ),
+            no,
+            reason: '$mode $code $display',
+          );
+        }
+      }
+    });
+
+    // The rule itself, for every pair: a record with an own code and a chart
+    // code says what the two say in records of their own, less the exceptions
+    // recordParts names.
+    test('every own code beside every kind of chart code reads as two '
+        'records', () {
+      setForecastMode(ForecastMode.who);
+      final birth = VaxDate(2025, 7, 10);
+      const severity = {
+        '145', '146', '147', '148', '149', //
+        '150', '151', '152', '153', '1076',
+      };
+      const primary = {
+        'D80.1', 'D80.8', 'D80.9', 'D84.8', 'D84.89', '58606001', //
+        '36138009', '363040003', '267460002', '119250001', '363265005',
+        '103075007', '402791005',
+      };
+      const any = {'D84.9', '234532001', '71922006', '370388006'};
+      final own = [
+        for (final o in activeScheduleData.observations!.observation!)
+          o.observationCode!,
+      ];
+      // One chart code for each set of observations a code asserts, by system.
+      final kinds = <String, (String, String)>{};
+      for (final map in [
+        for (final e in observationConceptMap.entries) (e.key, e.value.keys),
+        for (final e in whoObservationCodes.entries) (e.key, e.value.keys),
+        for (final e in whoLastingCodes.entries) (e.key, e.value),
+      ]) {
+        for (final code in map.$2) {
+          final found = observationsFromCodeableConcept(
+            CodeableConcept(
+              coding: [Coding(system: FhirUri(map.$1), code: FhirCode(code))],
+            ),
+          );
+          if (found.isEmpty) continue;
+          final lasting = found.any((o) => o.endIgnored);
+          final key = [
+            map.$1,
+            lasting,
+            for (final o in found) o.observationCode,
+            if (primary.contains(code) || any.contains(code)) code,
+          ].join('|');
+          kinds.putIfAbsent(key, () => (map.$1, code));
+        }
+      }
+      expect(own, contains('101'));
+      expect(kinds.length, greaterThan(150));
+
+      var compared = 0;
+      for (final o in own) {
+        for (final (system, code) in kinds.values) {
+          final a = (_own, o, null);
+          final b = (system, code, null);
+          final drop =
+              severity.contains(o) &&
+                  (primary.contains(code) || any.contains(code)) ||
+              o == '155' && any.contains(code);
+          final without = o == '155' ? {'154', '1072'} : <String>{};
+          Set<String> ofCondition(Map<String, dynamic> json) => {
+            for (final v in conditionObservationVerdicts(
+              Condition.fromJson(json),
+              birth,
+            ))
+              '${v.observation.observationCode} ${v.assertion}',
+          };
+          Set<String> ofAllergy(Map<String, dynamic> json) => {
+            for (final v in allergyObservationVerdicts(
+              AllergyIntolerance.fromJson(json),
+            ))
+              '${v.observation.observationCode} ${v.assertion}',
+          };
+          // An observation met in either record is met.
+          Set<String> settle(Set<String> verdicts) => {
+            for (final v in verdicts)
+              if (!v.endsWith('verify') ||
+                  !verdicts.contains(
+                    '${v.split(' ').first} ${AllergyAssertion.met}',
+                  ))
+                v,
+          };
+          for (final (read, make) in [
+            (ofCondition, condition),
+            (
+              ofCondition,
+              (List<(String?, String, String?)> c) =>
+                  condition(c, status: 'remission'),
+            ),
+            (
+              ofAllergy,
+              (List<(String?, String, String?)> c) => allergy(c, rash: true),
+            ),
+          ]) {
+            final expected = {
+              ...read(make([a])),
+              if (!drop)
+                for (final v in read(make([b])))
+                  if (!without.contains(v.split(' ').first)) v,
+            };
+            final got = read(make([a, b]));
+            if (settle(got).length != settle(expected).length ||
+                !settle(got).containsAll(settle(expected))) {
+              fail('$o beside $system $code: $got, apart: $expected');
+            }
+            compared++;
+          }
+        }
+      }
+      expect(compared, greaterThan(40000));
     });
   });
 }

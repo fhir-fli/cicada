@@ -979,6 +979,11 @@ series of any antigen.
   not read as no, any yes in the value (or a value naming the condition) beats a no beside it, an
   interpretation of N is Normal, and for 074 and 243 (negative
   findings themselves) only a plain no denies.
+- WHO mode: a record with the engine's own code and a chart code is read as two records
+  (`recordParts`, 2027-01-02), so the own code neither hides the chart code nor lifts its
+  allergy, remission or end rules; the general-code exceptions are listed there. CDC mode:
+  the own code stands alone. `who_safety_test.dart` checks every own code beside every kind
+  of chart code.
 - WHO mode: a risk series stops once every record of its observation has ended, except
   lifelong ones; one yet to start counts (`applicableIndications`, `_hasEnded`). An end
   date on HIV or a primary immunodeficiency is ignored for indications and

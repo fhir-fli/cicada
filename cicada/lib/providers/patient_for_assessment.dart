@@ -794,11 +794,18 @@ class PatientForAssessment extends _$PatientForAssessment {
     // a record has no reaction or severity, so a severe-tier allergy
     // observation it reaches needs its code to be a severe reaction.
     for (final pair in otherResourceCodes) {
-      for (final obs in observationsFromCodeableConcept(
-        pair.code,
-        results: pair.results,
-        infant: madeBefore18Months(pair.period, bd),
-      )) {
+      for (final (part, obs) in [
+        // The engine's own code and a chart code in one record are read each
+        // by itself in WHO mode ([recordParts]).
+        for (final part in recordParts(pair.code))
+          for (final obs in observationsFromPart(
+            part,
+            whole: pair.code,
+            results: pair.results,
+            infant: madeBefore18Months(pair.period, bd),
+          ))
+            (part.concept, obs),
+      ]) {
         // DELIBERATE DEVIATION (no CDSi rule covers chart codes): a
         // MedicationStatement, MedicationRequest or MedicationAdministration
         // names a product given or ordered, never a reaction to it, so it
@@ -811,7 +818,10 @@ class PatientForAssessment extends _$PatientForAssessment {
         // dose given, not a reaction (found 2026-12-27 by review: a DTaP
         // Procedure raised "allergy to verify" for 086-088, and with R2's
         // diphtheria rows for 117 on the pneumococcal recommendation too).
-        if ((pair.medication || _namesVaccine(pair.code)) &&
+        // The engine's own code names the reaction, whatever vaccine code is
+        // beside it.
+        if ((pair.medication ||
+                _namesVaccine(part) && !isDirectCdsiCode(part)) &&
             (severeAllergyObservations.contains(obs.observationCode) ||
                 nonSevereAllergyObservations.contains(obs.observationCode))) {
           continue;
@@ -871,15 +881,12 @@ class PatientForAssessment extends _$PatientForAssessment {
               endIgnored: obs.endIgnored && !(_notFinal[pair.code] ?? false),
             ),
             // A CDSi observation code sent directly is met as stated.
-            assertion: isDirectCdsiCode(pair.code)
+            assertion: isDirectCdsiCode(part)
                 ? AllergyAssertion.met
-                : codedRecordAssertion(pair.code, obs.observationCode ?? ''),
-            reason: isDirectCdsiCode(pair.code)
+                : codedRecordAssertion(part, obs.observationCode ?? ''),
+            reason: isDirectCdsiCode(part)
                 ? null
-                : codedRecordDecision(
-                    pair.code,
-                    obs.observationCode ?? '',
-                  ).reason,
+                : codedRecordDecision(part, obs.observationCode ?? '').reason,
           ),
           pair.reference,
           pair.code,
@@ -1630,7 +1637,7 @@ List<ClinicalNote> _recordCodeNotes(
 }
 
 /// Whether [code] carries a CVX coding (a vaccine product).
-bool _namesVaccine(CodeableConcept code) => (code.coding ?? const <Coding>[])
+bool _namesVaccine(CodeableConcept? code) => (code?.coding ?? const <Coding>[])
     .any((c) => c.system?.toString() == 'http://hl7.org/fhir/sid/cvx');
 
 /// Whether [allergy] records a reaction coded as one of the reaction codes

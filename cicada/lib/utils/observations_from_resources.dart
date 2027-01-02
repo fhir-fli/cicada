@@ -79,8 +79,12 @@ const Set<String> _whoGeneralPrimary = {
   '402791005', // B-lymphocyte immunodeficiency
 };
 
-/// Codes for any immunodeficiency at all, HIV included: they add nothing
-/// beside a code of [_whoStatesSeverity] or 155.
+/// Codes that say only "immunodeficient", with no cause or part of the immune
+/// system named. They add nothing beside a code of [_whoStatesSeverity] or
+/// 155: we read them as that same condition put loosely. That is our choice,
+/// not the codes' meaning (ICD-10-CM D80-D89 leaves HIV disease out, and of
+/// these only SNOMED CT 234532001 holds AIDS). Immunosuppression (38013005,
+/// 370391006) is not here: it may be a treatment, a second reason.
 const Set<String> _whoGeneralAny = {
   'D84.9', // Immunodeficiency, unspecified
   '234532001', // Immunodeficiency disorder
@@ -88,28 +92,66 @@ const Set<String> _whoGeneralAny = {
   '370388006', // Patient immunocompromised
 };
 
-/// What a chart [coding] adds beside the engine's own codes [own] in the same
-/// record, of the observations [asserted] it stands for: all of them, so that
-/// a record naming severe combined immunodeficiency and 145 or 146 is never
-/// read as less than the chart code alone. The exceptions are where the own
-/// code is the more exact: a general code ([_whoGeneralPrimary],
-/// [_whoGeneralAny]), and severe or symptomatic HIV (154, 1072) beside 155,
-/// which says the HIV is not severe (CDC's case 2024-UC-0013 sends 155 with
-/// SNOMED CT 62479008 AIDS).
-Iterable<String> _besideOwn(
-  Coding coding,
-  Set<String> own,
-  Iterable<String> asserted,
-) {
-  final code = coding.code?.toString();
-  final severity = own.any(_whoStatesSeverity.contains);
-  if (_whoGeneralPrimary.contains(code) && severity ||
-      _whoGeneralAny.contains(code) && (severity || own.contains('155'))) {
-    return const <String>[];
+/// One part of a record's [concept]: codes read by themselves, less the
+/// observations [without].
+typedef RecordPart = ({CodeableConcept? concept, Set<String> without});
+
+/// [concept] as the parts to read it in.
+///
+/// In WHO mode a record that carries the engine's own code and a chart code is
+/// read as if each had its own record: the own code is met as stated, and the
+/// chart code says what it says alone, with the same allergy severity rules,
+/// remission rule and end rules. So a record never blocks a vaccine neither
+/// code rules out, nor allows one the chart code rules out. Until 2027-01-02
+/// the own code hid the chart code.
+///
+/// The exceptions are where the own code is the more exact: a general code
+/// ([_whoGeneralPrimary], [_whoGeneralAny]) is left out, and severe or
+/// symptomatic HIV (154, 1072) beside 155, which says the HIV is not severe
+/// (CDC's case 2024-UC-0013 sends 155 with SNOMED CT 62479008 AIDS).
+///
+/// CDC mode reads the record whole, where an own code stands alone.
+List<RecordPart> recordParts(CodeableConcept? concept) {
+  final whole = [(concept: concept, without: const <String>{})];
+  if (currentForecastMode != ForecastMode.who || !isDirectCdsiCode(concept)) {
+    return whole;
   }
-  return own.contains('155')
-      ? asserted.where((o) => o != '154' && o != '1072')
-      : asserted;
+  final codings = concept?.coding ?? const <Coding>[];
+  bool isOwn(Coding c) => cdsiObservationSystems.contains(c.system?.toString());
+  final own = {
+    for (final c in codings)
+      if (isOwn(c)) c.code?.toString(),
+  };
+  final severity = own.any(_whoStatesSeverity.contains);
+  bool givesWay(Coding c) {
+    final code = c.code?.toString();
+    return _whoGeneralPrimary.contains(code) && severity ||
+        _whoGeneralAny.contains(code) && (severity || own.contains('155'));
+  }
+
+  final chart = [
+    for (final c in codings)
+      if (!isOwn(c) && !givesWay(c)) c,
+  ];
+  return [
+    (
+      concept: CodeableConcept(
+        coding: [
+          for (final c in codings)
+            if (isOwn(c)) c,
+        ],
+        text: concept?.text,
+      ),
+      without: const <String>{},
+    ),
+    if (chart.isNotEmpty)
+      (
+        concept: CodeableConcept(coding: chart, text: concept?.text),
+        without: own.contains('155')
+            ? const <String>{'154', '1072'}
+            : const <String>{},
+      ),
+  ];
 }
 
 /// SNOMED CT "HIV detected": a test, not a diagnosis.
@@ -227,15 +269,31 @@ bool isDirectCdsiCode(CodeableConcept? concept) =>
 /// carrying the Condition's period. A severe-tier allergy observation from a
 /// Condition is met only when the code is itself a severe reaction or the
 /// severity is severe ([codedRecordAssertion], OpenEvidence 2026-12-13).
+///
+/// A record with the engine's own code and a chart code is read in parts
+/// ([recordParts]).
 List<ObservationVerdict> conditionObservationVerdicts(
   Condition condition,
+  VaxDate birthdate,
+) => [
+  for (final part in recordParts(condition.code))
+    for (final v in _conditionPartVerdicts(condition, part.concept, birthdate))
+      if (!part.without.contains(v.observation.observationCode)) v,
+];
+
+/// [conditionObservationVerdicts] for the codes [code] of [condition].
+List<ObservationVerdict> _conditionPartVerdicts(
+  Condition condition,
+  CodeableConcept? code,
   VaxDate birthdate,
 ) {
   final period = periodOfCondition(condition, birthdate);
   final illness = countsOnItsDateOnly(condition.code)
       ? illnessPeriod(condition, birthdate)
       : period;
-  final direct = isDirectCdsiCode(condition.code);
+  final direct = isDirectCdsiCode(code);
+  // An own code may last because of the chart code beside it.
+  final endCodes = direct ? condition.code?.coding : code?.coding;
   final infant = madeBefore18Months(
     period.start == null && period.end == null && condition.recordedDate != null
         ? Period(start: condition.recordedDate)
@@ -243,11 +301,11 @@ List<ObservationVerdict> conditionObservationVerdicts(
     birthdate,
   );
   final verdicts = <ObservationVerdict>[
-    for (final obs in _matchCodingsToObservations(condition.code?.coding))
+    for (final obs in _matchCodingsToObservations(code?.coding))
       if (direct
               ? (assertion: AllergyAssertion.met, reason: null)
               : codedRecordDecision(
-                  condition.code,
+                  code,
                   obs.observationCode ?? '',
                   severity: condition.severity,
                 )
@@ -281,7 +339,7 @@ List<ObservationVerdict> conditionObservationVerdicts(
           (
             observation: obs.copyWith(
               endIgnored: _whoEndIgnored(
-                condition.code?.coding,
+                endCodes,
                 obs.observationCode,
                 infant: infant,
               ),
@@ -293,7 +351,7 @@ List<ObservationVerdict> conditionObservationVerdicts(
                       period,
                       birthdate,
                       endIgnored: _whoEndIgnored(
-                        condition.code?.coding,
+                        endCodes,
                         obs.observationCode,
                         infant: infant,
                       ),
@@ -307,7 +365,7 @@ List<ObservationVerdict> conditionObservationVerdicts(
   final asserted = {for (final v in verdicts) v.observation.observationCode};
   return [
     ...verdicts,
-    for (final obs in possibleMatchObservations(condition.code?.coding))
+    for (final obs in possibleMatchObservations(code?.coding))
       if (!asserted.contains(obs.observationCode))
         (
           observation: obs.copyWith(period: period),
@@ -523,9 +581,11 @@ List<ObservationVerdict> allergyObservationVerdicts(
         : strongerDecision(before, decision);
   }
 
-  for (final concept in recordCodes) {
+  final parts = [for (final c in recordCodes) ...recordParts(c)];
+  for (final (:concept, :without) in parts) {
     final direct = isDirectCdsiCode(concept);
-    for (final obs in _matchCodingsToObservations(concept.coding)) {
+    for (final obs in _matchCodingsToObservations(concept?.coding)) {
+      if (without.contains(obs.observationCode)) continue;
       record(
         obs,
         direct
@@ -540,9 +600,10 @@ List<ObservationVerdict> allergyObservationVerdicts(
   }
   // A code the map gives the observation only as a possible match
   // ('inexact').
-  for (final concept in recordCodes) {
+  for (final (:concept, :without) in parts) {
     if (isDirectCdsiCode(concept)) continue;
-    for (final obs in possibleMatchObservations(concept.coding)) {
+    for (final obs in possibleMatchObservations(concept?.coding)) {
+      if (without.contains(obs.observationCode)) continue;
       record(obs, (
         assertion: AllergyAssertion.verify,
         reason: VerifyReason.possibleMatch,
@@ -629,25 +690,51 @@ CodeableConcept? raceOfPatient(Patient? patient) {
 /// [results] are the (system, code) results the resource carries, for map
 /// rows that hold only with a result: a laboratory antibody test is evidence
 /// of immunity only when it is positive. See [resultsOfObservation].
+///
+/// A concept with the engine's own code and a chart code is read in parts
+/// ([recordParts]), each observation once.
 List<VaxObservation> observationsFromCodeableConcept(
   CodeableConcept? code, {
   Set<(String, String)> results = const <(String, String)>{},
   bool infant = false,
 }) {
-  return [
-    for (final obs in _matchCodingsToObservations(
-      code?.coding,
+  final found = <String?, VaxObservation>{};
+  for (final part in recordParts(code)) {
+    for (final obs in observationsFromPart(
+      part,
+      whole: code,
       results: results,
-    ))
-      if (_whoEndIgnored(
-        code?.coding,
-        obs.observationCode,
-        results: results,
-        infant: infant,
-      ))
-        obs.copyWith(endIgnored: true)
-      else
-        obs,
+      infant: infant,
+    )) {
+      final before = found[obs.observationCode];
+      if (before == null || obs.endIgnored) found[obs.observationCode] = obs;
+    }
+  }
+  return [...found.values];
+}
+
+/// The observations one [part] of the concept [whole] asserts.
+List<VaxObservation> observationsFromPart(
+  RecordPart part, {
+  required CodeableConcept? whole,
+  Set<(String, String)> results = const <(String, String)>{},
+  bool infant = false,
+}) {
+  final codings = part.concept?.coding;
+  // An own code may last because of the chart code beside it.
+  final endCodes = isDirectCdsiCode(part.concept) ? whole?.coding : codings;
+  return [
+    for (final obs in _matchCodingsToObservations(codings, results: results))
+      if (!part.without.contains(obs.observationCode))
+        if (_whoEndIgnored(
+          endCodes,
+          obs.observationCode,
+          results: results,
+          infant: infant,
+        ))
+          obs.copyWith(endIgnored: true)
+        else
+          obs,
   ];
 }
 
@@ -739,14 +826,15 @@ bool? _codingSays(Coding c, {required bool ofNegative}) {
   // The answer names the condition itself, as "Pregnancy" does for LOINC
   // 82810-3 Pregnancy status.
   if (_matchCodingsToObservations([c]).isNotEmpty) return true;
-  // Otherwise by its words. Only a coding with no display is read by its
-  // code: "N" displayed "Normal" is not no, and a local system's own "N" may
-  // mean that too.
-  if (_plain(c.display?.valueString).isNotEmpty) {
-    return _wordSays(c.display?.valueString, ofNegative: ofNegative);
-  }
-  if (system != null &&
-      (_noAnswers.containsKey(system) || _plain(code).toUpperCase() == 'N')) {
+  // Otherwise by its words, then by its code. A bare "N" is read only with no
+  // system and no display: "N" displayed "Normal" is not no, and a local
+  // system's own "N" may mean that too.
+  final display = _plain(c.display?.valueString);
+  final said = _wordSays(display, ofNegative: ofNegative);
+  if (said != null) return said;
+  if (_noAnswers.containsKey(system) ||
+      _plain(code).toUpperCase() == 'N' &&
+          (system != null || display.isNotEmpty)) {
     return null;
   }
   return _wordSays(code, ofNegative: ofNegative);
@@ -959,26 +1047,6 @@ List<VaxObservation> _matchCodingsToObservations(
   // codes that reach 003 are split instead, because asymptomatic HIV is one.
   if (currentForecastMode == ForecastMode.who && direct.contains('003')) {
     direct.add(_whoImmunodeficiency);
-  }
-  // WHO mode: a lifelong chart code beside the engine's own code says what
-  // the condition is, so its observations stand too. Until 2027-01-02 the own
-  // code hid them, and an end date on the record brought live vaccines back.
-  // What it adds is limited by [_besideOwn].
-  if (currentForecastMode == ForecastMode.who && direct.isNotEmpty) {
-    final own = {...direct};
-    for (final c in codings) {
-      if (!cdsiObservationSystems.contains(c.system?.toString())) {
-        direct.addAll(
-          _besideOwn(
-            c,
-            own,
-            _matchCodingsToObservations([
-              c,
-            ], results: results).map((o) => o.observationCode).nonNulls,
-          ),
-        );
-      }
-    }
   }
   if (direct.isNotEmpty) {
     final found = inOrder(direct);
