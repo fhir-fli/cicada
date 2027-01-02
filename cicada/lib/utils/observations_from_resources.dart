@@ -42,7 +42,7 @@ const String _whoImmunodeficiency = '1074';
 /// transplant or a treatment the same code may also name.
 const Set<String> _whoLastingObservations = {
   '003', '145', '146', '147', '148', '149', '150', '151', '152', '153', //
-  '154', '155', '186', '246', '1072', '1074', '1076',
+  '154', '155', '186', '246', '1072', '1074', '1075', '1076',
 };
 
 /// Those of them a record naming the observation itself keeps too. Not 003,
@@ -60,18 +60,44 @@ const Set<String> _whoLastingWhenDirect = {
 /// 2022;97(25)), so the end is a closed record, not a cure. The list is by
 /// chart code (crosswalk/who_observation_codes.json, _lasting), because one
 /// observation holds lifelong, transient and acquired conditions.
-bool _whoEndIgnored(CodeableConcept? code, String? observation) =>
-    currentForecastMode == ForecastMode.who &&
-    (isDirectCdsiCode(code)
-        ? _whoLastingWhenDirect.contains(observation)
-        : _whoLastingObservations.contains(observation) &&
-              (code?.coding ?? const <Coding>[]).any(
-                (c) =>
-                    c.system != null &&
-                    (whoLastingCodes[canonicalCodeSystem(c.system.toString())]
-                            ?.contains(c.code?.toString()) ??
-                        false),
-              ));
+///
+/// Each coding speaks only for what it asserts itself, so a lifelong code
+/// beside a drug-induced one does not make the second lifelong. [results] are
+/// the coded results an Observation carries ([resultsOfObservation]).
+bool _whoEndIgnored(
+  List<Coding>? codings,
+  String? observation, {
+  Set<(String, String)> results = const <(String, String)>{},
+}) {
+  if (currentForecastMode != ForecastMode.who) return false;
+  // 003, 246 and 1074 sent as themselves name no condition, so a lifelong
+  // chart code beside one in the same record says what it is.
+  final unnamed =
+      const {'003', '246', '1074'}.contains(observation) &&
+      (codings ?? const <Coding>[]).any(
+        (c) =>
+            cdsiObservationSystems.contains(c.system?.toString()) &&
+            (c.code?.toString() == observation ||
+                c.code?.toString() == '003' &&
+                    observation == _whoImmunodeficiency),
+      );
+  return (codings ?? const <Coding>[]).any((c) {
+    if (c.system == null || c.code == null) return false;
+    if (cdsiObservationSystems.contains(c.system.toString())) {
+      return c.code.toString() == observation &&
+          _whoLastingWhenDirect.contains(observation);
+    }
+    return _whoLastingObservations.contains(observation) &&
+        (whoLastingCodes[canonicalCodeSystem(c.system.toString())]?.contains(
+              c.code.toString(),
+            ) ??
+            false) &&
+        (unnamed ||
+            _matchCodingsToObservations([
+              c,
+            ], results: results).any((o) => o.observationCode == observation));
+  });
+}
 
 /// The observations WHO mode adds for a chart code,
 /// beside whatever the reviewed map asserts for it: conditions WHO names as
@@ -165,7 +191,10 @@ List<ObservationVerdict> conditionObservationVerdicts(
         else
           (
             observation: obs.copyWith(
-              endIgnored: _whoEndIgnored(condition.code, obs.observationCode),
+              endIgnored: _whoEndIgnored(
+                condition.code?.coding,
+                obs.observationCode,
+              ),
               period: countsOnItsDateOnly(condition.code)
                   ? _onItsDate(illness)
                   : _byEndRule(
@@ -174,7 +203,7 @@ List<ObservationVerdict> conditionObservationVerdicts(
                       period,
                       birthdate,
                       endIgnored: _whoEndIgnored(
-                        condition.code,
+                        condition.code?.coding,
                         obs.observationCode,
                       ),
                     ),
@@ -513,7 +542,16 @@ List<VaxObservation> observationsFromCodeableConcept(
   CodeableConcept? code, {
   Set<(String, String)> results = const <(String, String)>{},
 }) {
-  return _matchCodingsToObservations(code?.coding, results: results);
+  return [
+    for (final obs in _matchCodingsToObservations(
+      code?.coding,
+      results: results,
+    ))
+      if (_whoEndIgnored(code?.coding, obs.observationCode, results: results))
+        obs.copyWith(endIgnored: true)
+      else
+        obs,
+  ];
 }
 
 /// The (system, code) results an [Observation] carries for map rows that

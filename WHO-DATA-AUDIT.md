@@ -146,7 +146,13 @@ row for each vaccine. WER is the Weekly Epidemiological Record, year;volume(issu
   a trip or a job is vaccinated for beforehand. HIV and the
   primary immunodeficiencies do not end: an end date on one is ignored for every
   vaccine, with a note to review the record. The list is by chart code ("lasting" in
-  `who_observation_codes.tsv`), so transient hypogammaglobulinemia of infancy does end. CDC mode is as it was.
+  `who_observation_codes.tsv`), so transient hypogammaglobulinemia of infancy does end. It
+  holds for any record type, and each code of a record speaks only for itself. IgA, IgM,
+  IgG subclass and specific antibody deficiency, a low CD4 count, and hemophagocytic
+  lymphohistiocytosis of no stated cause also end: they can resolve (PubMed 30269248,
+  31129864, 41009569, 41229043, 37933937, 39294904, 7986126) or the code takes in
+  secondary forms. A current record of any of them still counts. The mother's HIV
+  infection (428571000124107) is not the child's. CDC mode is as it was.
 - A leukemia stated in remission with no date is over. An immunodeficiency,
   graft-versus-host disease or drug treatment stated resolved with no end date still
   counts: the waiting time after it cannot be worked out. Entering the date clears it.

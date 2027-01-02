@@ -1243,8 +1243,14 @@ void main() {
         ('D81.7', true), ('191002000', true),
         ('82286005', true), ('191009009', true),
         ('D82.0', true), ('B20', true), ('62479008', true),
-        ('D80.2', false), ('190979003', false), ('D71.9', false),
-        ('D76.1', true), ('D89.82', true), ('E70.330', true),
+        ('D71.9', false), ('D89.82', true), ('E70.330', true),
+        // Found unmarked by the sixth review.
+        ('276665006', true), ('236406007', true), ('445945000', true),
+        ('10746341000119109', true), ('116133005', true),
+        ('60743005', true), ('24181002', true), ('191008001', true),
+        ('191018006', true), ('763065008', true), ('36138009', true),
+        ('737307003', true), ('234619000', false), ('1184703009', false),
+        ('442537007', true),
       ]) {
         final current = child([
           _condition(system(code), code, onset: '2025-09-10'),
@@ -1273,6 +1279,13 @@ void main() {
       for (final code in [
         'D80.7', '88714009', '234643002', // of infancy
         'D84.821', // due to drugs
+        // Until the sixth review these were held to last. IgA deficiency
+        // resolves in some children (PubMed 30269248, 31129864) and IgG
+        // subclass deficiency in most (41229043); the others take in
+        // secondary or unspecified conditions.
+        'D80.2', '190979003', '29260007', 'D80.3', '234546001', //
+        'D80.6', '234556002', 'D76.1', '234437005', 'D80.1',
+        '763713000', 'D84.89', '129643009',
       ]) {
         expect(
           _one(child([ended(code)]), 'Polio').forecastCvxCodes,
@@ -1325,6 +1338,183 @@ void main() {
         final r = child([_condition(system(code), code)]);
         expect(_status(r, 'MR'), SeriesStatus.notComplete, reason: code);
       }
+    });
+  });
+
+  // Found by the sixth outside review, 2027-01-02.
+  group('reviewed a sixth time', () {
+    final area = _condition(_own, '1012');
+    ForecastResult child(List<Map<String, dynamic>> chart) =>
+        _who('2025-07-10', '2026-04-20', chart: [...chart, area]);
+    String system(String code) => RegExp('^[0-9]{5}').hasMatch(code)
+        ? _snomed
+        : RegExp('^[0-9]').hasMatch(code)
+        ? _own
+        : _icd;
+    Map<String, dynamic> coding(String code) => {
+      'coding': [
+        {'system': system(code), 'code': code},
+      ],
+    };
+    const period = {'start': '2025-09-10', 'end': '2026-01-10'};
+    Map<String, dynamic> observation(
+      Map<String, dynamic> code, {
+      Map<String, dynamic>? value,
+      Map<String, dynamic> effective = period,
+    }) => {
+      'resourceType': 'Observation',
+      'id': 'o1',
+      'status': 'final',
+      'code': code,
+      'subject': {'reference': 'Patient/p'},
+      'effectivePeriod': effective,
+      'valueCodeableConcept': ?value,
+    };
+    Map<String, dynamic> ended(List<String> codes) => {
+      ..._condition(_icd, codes.first, onset: '2025-09-10'),
+      'code': {
+        'coding': [
+          for (final c in codes) {'system': system(c), 'code': c},
+        ],
+      },
+      'clinicalStatus': {
+        'coding': [
+          {
+            'system':
+                'http://terminology.hl7.org/CodeSystem/condition-clinical',
+            'code': 'inactive',
+          },
+        ],
+      },
+      'abatementDateTime': '2026-01-10',
+    };
+    Iterable<String> notes(ForecastResult r) =>
+        r.patient.clinicalNotes.map((n) => n.code);
+
+    test('an Observation or Procedure with an end does not end a lifelong '
+        'condition either', () {
+      for (final code in [
+        'B20', 'D83.9', '65880007', '86406008', '62479008', //
+        '147', '186', '1072',
+      ]) {
+        for (final record in [
+          observation(coding(code)),
+          observation(
+            coding(code),
+            effective: {'start': '2026-03-10', 'end': '2026-03-10'},
+          ),
+          {
+            'resourceType': 'Procedure',
+            'id': 'x1',
+            'status': 'completed',
+            'code': coding(code),
+            'subject': {'reference': 'Patient/p'},
+            'performedPeriod': period,
+          },
+        ]) {
+          final r = child([record]);
+          final reason = '$code ${record['resourceType']}';
+          // HIV infection with no symptoms does not rule out oral polio
+          // vaccine; the open record is the comparison.
+          final open = child([
+            _condition(system(code), code, onset: '2025-09-10'),
+          ]);
+          for (final group in ['Polio', 'BCG', 'MR', 'Influenza']) {
+            expect(
+              [_one(r, group).forecastCvxCodes, _status(r, group)],
+              [_one(open, group).forecastCvxCodes, _status(open, group)],
+              reason: '$reason $group',
+            );
+          }
+          if (!const {'86406008', '186'}.contains(code)) {
+            expect(_one(r, 'Polio').forecastCvxCodes, ['10'], reason: reason);
+          }
+          expect(
+            _status(r, 'BCG'),
+            SeriesStatus.contraindicated,
+            reason: reason,
+          );
+          expect(
+            notes(r),
+            contains('ended-record-still-counts'),
+            reason: reason,
+          );
+        }
+      }
+      for (final code in ['D80.7', 'D84.821']) {
+        final r = child([observation(coding(code))]);
+        expect(
+          _one(r, 'Polio').forecastCvxCodes,
+          contains('178'),
+          reason: code,
+        );
+        expect(notes(r), isNot(contains('ended-record-still-counts')));
+      }
+    });
+
+    test('each code of a Condition speaks only for itself', () {
+      // D71.9 lasts and rules out no measles vaccine; D84.821 does not last.
+      final drug = child([
+        ended(['D84.821']),
+      ]);
+      final both = child([
+        ended(['D71.9', 'D84.821']),
+      ]);
+      final alone = child([
+        ended(['D71.9']),
+      ]);
+      expect(_status(drug, 'MR'), SeriesStatus.notComplete);
+      expect(_status(alone, 'MR'), SeriesStatus.notComplete);
+      expect(_status(both, 'MR'), SeriesStatus.notComplete);
+      expect(_one(both, 'Polio').forecastCvxCodes, ['10']);
+      // The engine's own code beside a chart code that lasts.
+      for (final own in ['003', '1074', '246']) {
+        final r = child([
+          ended([own, 'D83.9']),
+        ]);
+        expect(_one(r, 'Polio').forecastCvxCodes, ['10'], reason: own);
+        expect(notes(r), contains('ended-record-still-counts'), reason: own);
+      }
+    });
+
+    test("the mother's HIV infection is not the child's", () {
+      final r = _who(
+        '2026-04-10',
+        '2026-04-20',
+        chart: [_condition(_snomed, '428571000124107')],
+      );
+      expect(_status(r, 'BCG'), SeriesStatus.notComplete);
+      expect(r.vaccineGroupForecasts['Influenza'] ?? const [], isEmpty);
+    });
+
+    test('no closed-record note without an ignored end date, or in CDC '
+        'mode', () {
+      for (final onset in ['2025-09-10', '2026-12-01']) {
+        final r = child([_condition(_icd, 'D83.9', onset: onset)]);
+        expect(notes(r), isNot(contains('ended-record-still-counts')));
+      }
+      final cdc = evaluateForForecast(
+        Parameters.fromJson({
+          'resourceType': 'Parameters',
+          'parameter': [
+            {'name': 'assessmentDate', 'valueDate': '2026-04-20'},
+            {
+              'name': 'patient',
+              'resource': {
+                'resourceType': 'Patient',
+                'id': 'p',
+                'birthDate': '2025-07-10',
+                'gender': 'female',
+              },
+            },
+            {
+              'name': 'condition',
+              'resource': ended(['D83.9']),
+            },
+          ],
+        }),
+      );
+      expect(notes(cdc), isNot(contains('ended-record-still-counts')));
     });
   });
 }

@@ -975,7 +975,8 @@ series of any antigen.
 - WHO mode: a risk series stops once every record of its observation has ended, except
   lifelong ones; one yet to start counts (`applicableIndications`, `_hasEnded`). An end
   date on HIV or a primary immunodeficiency is ignored for indications and
-  contraindications alike (`whoLastingCodes`, by chart code; `VaxObservation.endIgnored`); CDC mode reads indications undated, as before.
+  contraindications alike (`whoLastingCodes`, by chart code, for every record type; `VaxObservation.endIgnored`;
+  the list and its reasons: `_lasting` in `who_observation_codes.json`); CDC mode reads indications undated, as before.
 - FORECASTRECVAC-1 (`VaxSeries._recommendVaccines`, 2027-01-01, both modes): a forecast
   names no contraindicated vaccine and none outside its age on the forecast dates.
   Until then the filtered list was computed and dropped: an infant with a severe

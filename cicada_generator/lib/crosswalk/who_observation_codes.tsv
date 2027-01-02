@@ -61,6 +61,7 @@ observation	title	system	code	display
 1072	Symptomatic HIV infection or AIDS	http://snomed.info/sct	1142049005	Parasitic disease due to human immunodeficiency virus infection
 1072	Symptomatic HIV infection or AIDS	http://snomed.info/sct	1142055000	Human immunodeficiency virus modified skin disease
 1072	Symptomatic HIV infection or AIDS	http://snomed.info/sct	1148863007	Disorder of skin due to human immunodeficiency virus infection
+1072	Symptomatic HIV infection or AIDS	http://snomed.info/sct	1153348007	Primary effusion lymphoma due to human immune deficiency virus infection
 1072	Symptomatic HIV infection or AIDS	http://snomed.info/sct	1187000005	Infectious mononucleosis caused by human immunodeficiency virus
 1072	Symptomatic HIV infection or AIDS	http://snomed.info/sct	1187001009	Infectious mononucleosis caused by human immunodeficiency virus type I
 1072	Symptomatic HIV infection or AIDS	http://snomed.info/sct	1187156006	Periodontitis exacerbated by human immunodeficiency virus infection
@@ -162,6 +163,7 @@ observation	title	system	code	display
 1072	Symptomatic HIV infection or AIDS	http://snomed.info/sct	422194002	Hyperhidrosis with AIDS (acquired immunodeficiency syndrome)
 1072	Symptomatic HIV infection or AIDS	http://snomed.info/sct	422282000	Malignant neoplasm with AIDS (acquired immunodeficiency syndrome)
 1072	Symptomatic HIV infection or AIDS	http://snomed.info/sct	422337001	Coccidioidomycosis with AIDS (acquired immunodeficiency syndrome)
+1072	Symptomatic HIV infection or AIDS	http://snomed.info/sct	442537007	Non-Hodgkin lymphoma associated with Human immunodeficiency virus infection
 1072	Symptomatic HIV infection or AIDS	http://snomed.info/sct	445945000	Infectious disease with acquired immune deficiency syndrome
 1072	Symptomatic HIV infection or AIDS	http://snomed.info/sct	48794007	HIV infection with infectious mononucleosis-like syndrome
 1072	Symptomatic HIV infection or AIDS	http://snomed.info/sct	62479008	AIDS
@@ -1617,7 +1619,6 @@ observation	title	system	code	display
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	359782004	Metastatic malignant neoplasm to apex of urinary bladder
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	359785002	Metastatic malignant neoplasm to dome of urinary bladder
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	359987004	Krukenberg tumor
-1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	363500001	Multiple malignancy
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	369448007	Malignant tumor involving rectum by direct extension from endometrium
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	369449004	Malignant tumor involving rectum by direct extension from fallopian tube
 1073	Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer	http://snomed.info/sct	369450004	Malignant tumor involving rectum by direct extension from ovary
@@ -4016,7 +4017,6 @@ observation	title	system	code	display
 186	HIV Infection	http://snomed.info/sct	276666007	Congenital human immunodeficiency virus positive status syndrome
 186	HIV Infection	http://snomed.info/sct	405631006	Pediatric human immunodeficiency virus infection
 186	HIV Infection	http://snomed.info/sct	40780007	Human immunodeficiency virus I infection
-186	HIV Infection	http://snomed.info/sct	428571000124107	Maternal human immunodeficiency virus infection
 186	HIV Infection	http://snomed.info/sct	442134007	Hepatitis B associated with Human immunodeficiency virus infection
 186	HIV Infection	http://snomed.info/sct	442662004	Increased human immunodeficiency virus (HIV) viral load
 186	HIV Infection	http://snomed.info/sct	52079000	Congenital human immunodeficiency virus infection
@@ -4047,16 +4047,8 @@ lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D71
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D71.1	
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D71.8	
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D71.9	
-lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D76.1	Hemophagocytic lymphohistiocytosis
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D80.0	Hereditary hypogammaglobulinemia
-lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D80.1	Nonfamilial hypogammaglobulinemia
-lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D80.2	
-lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D80.3	
-lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D80.4	
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D80.5	Immunodeficiency with increased immunoglobulin M [IgM]
-lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D80.6	
-lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D80.8	Other immunodeficiencies with predominantly antibody defects
-lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D80.9	Immunodeficiency with predominantly antibody defects, unspecified
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D81.0	Severe combined immunodeficiency [SCID] with reticular dysgenesis
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D81.1	Severe combined immunodeficiency [SCID] with low T- and B-cell numbers
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D81.2	Severe combined immunodeficiency [SCID] with low or normal B-cell numbers
@@ -4086,8 +4078,6 @@ lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D83.8	Othe
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D83.9	Common variable immunodeficiency, unspecified
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D84.0	
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D84.1	Defects in the complement system
-lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D84.8	Other specified immunodeficiencies
-lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D84.89	Other immunodeficiencies
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D89.82	Autoimmune lymphoproliferative syndrome [ALPS]
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	E70.330	Chediak-Higashi syndrome
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	E88.14	
@@ -4101,6 +4091,7 @@ lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	O98.73	Hum
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	Q93.81	Velo-cardio-facial syndrome
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	Z21	Asymptomatic human immunodeficiency virus [HIV] infection status
 lasting	An end date does not end it	http://snomed.info/sct	1003381002	Onycho-tricho-dysplasia neutropenia syndrome
+lasting	An end date does not end it	http://snomed.info/sct	1003550007	Agenesis of thymus
 lasting	An end date does not end it	http://snomed.info/sct	1003679009	Human immunodeficiency virus Centers for Disease Control and Prevention dual infection with HIV-1 and HIV-2
 lasting	An end date does not end it	http://snomed.info/sct	1003680007	Human immunodeficiency virus Centers for Disease Control and Prevention undifferentiated type
 lasting	An end date does not end it	http://snomed.info/sct	1003681006	Human immunodeficiency virus Centers for Disease Control and Prevention stage 0
@@ -4110,6 +4101,7 @@ lasting	An end date does not end it	http://snomed.info/sct	1003684003	Human immu
 lasting	An end date does not end it	http://snomed.info/sct	1003685002	Human immunodeficiency virus Centers for Disease Control and Prevention stage unknown
 lasting	An end date does not end it	http://snomed.info/sct	1004006009	World Health Organization human immunodeficiency virus infection clinical stage
 lasting	An end date does not end it	http://snomed.info/sct	1052325005	Psoriasis exacerbated by human immunodeficiency virus infection
+lasting	An end date does not end it	http://snomed.info/sct	10746341000119109	Acquired immune deficiency syndrome complicating childbirth
 lasting	An end date does not end it	http://snomed.info/sct	10755671000119100	Human immunodeficiency virus in mother complicating childbirth
 lasting	An end date does not end it	http://snomed.info/sct	111396008	Chédiak-Higashi syndrome
 lasting	An end date does not end it	http://snomed.info/sct	111584000	Reticular dysgenesis
@@ -4119,8 +4111,9 @@ lasting	An end date does not end it	http://snomed.info/sct	1142045004	Primary hu
 lasting	An end date does not end it	http://snomed.info/sct	1142046003	Pityriasis rubra pilaris due to human immunodeficiency virus infection
 lasting	An end date does not end it	http://snomed.info/sct	1142049005	Parasitic disease due to human immunodeficiency virus infection
 lasting	An end date does not end it	http://snomed.info/sct	1142055000	Human immunodeficiency virus modified skin disease
-lasting	An end date does not end it	http://snomed.info/sct	1144933009	Recurrent infection due to immunoglobulin isotype deficiency
 lasting	An end date does not end it	http://snomed.info/sct	1148863007	Disorder of skin due to human immunodeficiency virus infection
+lasting	An end date does not end it	http://snomed.info/sct	1153348007	Primary effusion lymphoma due to human immune deficiency virus infection
+lasting	An end date does not end it	http://snomed.info/sct	116133005	Congenital agammaglobulinemia
 lasting	An end date does not end it	http://snomed.info/sct	1162263002	Complement component 8 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	1162828001	X-linked lymphoproliferative disease due to SH2D1A deficiency
 lasting	An end date does not end it	http://snomed.info/sct	1162830004	X-linked lymphoproliferative disease due to XIAP deficiency
@@ -4134,6 +4127,7 @@ lasting	An end date does not end it	http://snomed.info/sct	1179285006	Combined i
 lasting	An end date does not end it	http://snomed.info/sct	1179286007	Combined immunodeficiency due to GINS1 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	1179288008	Combined immunodeficiency due to TFRC deficiency
 lasting	An end date does not end it	http://snomed.info/sct	1179300002	BENTA disease
+lasting	An end date does not end it	http://snomed.info/sct	1184703009	Periodontitis due to infantile genetic agranulocytosis
 lasting	An end date does not end it	http://snomed.info/sct	1186652002	Inflammatory bowel disease, recurrent sinopulmonary infection syndrome
 lasting	An end date does not end it	http://snomed.info/sct	1186654001	Immune dysregulation, inflammatory bowel disease, arthritis, recurrent infection, lymphopenia syndrome
 lasting	An end date does not end it	http://snomed.info/sct	1186712009	Combined immunodeficiency due to CARMIL2 deficiency
@@ -4145,6 +4139,7 @@ lasting	An end date does not end it	http://snomed.info/sct	1186725001	Warts, imm
 lasting	An end date does not end it	http://snomed.info/sct	1186965009	Periodontitis exacerbated by cyclical neutropenia
 lasting	An end date does not end it	http://snomed.info/sct	1187000005	Infectious mononucleosis caused by human immunodeficiency virus
 lasting	An end date does not end it	http://snomed.info/sct	1187001009	Infectious mononucleosis caused by human immunodeficiency virus type I
+lasting	An end date does not end it	http://snomed.info/sct	1187148008	Periodontitis exacerbated by Chédiak-Higashi syndrome
 lasting	An end date does not end it	http://snomed.info/sct	1187156006	Periodontitis exacerbated by human immunodeficiency virus infection
 lasting	An end date does not end it	http://snomed.info/sct	1187233008	Leukocyte adhesion deficiency
 lasting	An end date does not end it	http://snomed.info/sct	1187623009	PGM3-related congenital disorder of glycosylation
@@ -4167,18 +4162,20 @@ lasting	An end date does not end it	http://snomed.info/sct	1222681008	Autoimmune
 lasting	An end date does not end it	http://snomed.info/sct	1229940001	Autosomal recessive T-cell negative, B-cell positive severe combined immunodeficiency due to IL-7Ralpha deficiency
 lasting	An end date does not end it	http://snomed.info/sct	1229941002	Autosomal recessive T-cell negative, B-cell positive severe combined immunodeficiency due to CD45 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	1229942009	Severe combined immunodeficiency due to CORO1A deficiency
+lasting	An end date does not end it	http://snomed.info/sct	1230295000	B-cell immunodeficiency, limb anomaly, urogenital malformation syndrome
+lasting	An end date does not end it	http://snomed.info/sct	1234831009	MIRAGE syndrome
 lasting	An end date does not end it	http://snomed.info/sct	1254946006	Griscelli syndrome type 1
 lasting	An end date does not end it	http://snomed.info/sct	1254947002	Griscelli syndrome type 3
 lasting	An end date does not end it	http://snomed.info/sct	1259057001	Autonomic disorder due to HIV infection
+lasting	An end date does not end it	http://snomed.info/sct	1259708007	Chorea due to ataxia telangiectasia syndrome
 lasting	An end date does not end it	http://snomed.info/sct	1260096003	AIDS (acquired immunodeficiency syndrome) wasting syndrome
-lasting	An end date does not end it	http://snomed.info/sct	12631000119106	Immunoglobulin G deficiency
+lasting	An end date does not end it	http://snomed.info/sct	1260334009	Dystonia due to ataxia telangiectasia syndrome
 lasting	An end date does not end it	http://snomed.info/sct	1263535005	Motor neuron disease due to human immunodeficiency virus infection
 lasting	An end date does not end it	http://snomed.info/sct	1269234000	Predisposition to severe viral infection due to IRF7 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	1269277004	Leukocyte adhesion deficiency type III
 lasting	An end date does not end it	http://snomed.info/sct	1279842008	Autosomal recessive mendelian susceptibility to mycobacterial disease due to partial JAK1 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	1279887007	Complement hyperactivation, angiopathic thrombosis, protein losing enteropathy syndrome
 lasting	An end date does not end it	http://snomed.info/sct	1285021005	Fanconi anemia of complementation group C
-lasting	An end date does not end it	http://snomed.info/sct	129643009	Chronic hypoplastic neutropenia
 lasting	An end date does not end it	http://snomed.info/sct	1297036006	Autosomal recessive agammaglobulinemia
 lasting	An end date does not end it	http://snomed.info/sct	1332385000	AMeD syndrome
 lasting	An end date does not end it	http://snomed.info/sct	1335927007	T-cell negative B-cell positive severe combined immunodeficiency
@@ -4223,6 +4220,8 @@ lasting	An end date does not end it	http://snomed.info/sct	1351576009	Autosomal 
 lasting	An end date does not end it	http://snomed.info/sct	1351577000	Autosomal recessive hyperimmunoglobulin M syndrome due to INO80 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	1351613000	Severe combined immunodeficiency due to BCL11B deficiency
 lasting	An end date does not end it	http://snomed.info/sct	1351642008	X-linked common variable immunodeficiency due to SH3KBP1 deficiency
+lasting	An end date does not end it	http://snomed.info/sct	1351647002	Autosomal dominant agammaglobulinemia due to PU.1 deficiency
+lasting	An end date does not end it	http://snomed.info/sct	1351648007	Autosomal recessive agammaglobulinemia due to FNIP1 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	1351650004	Autosomal recessive combined immunodeficiency due to RELB mutation
 lasting	An end date does not end it	http://snomed.info/sct	1351651000	X-linked combined immunodeficiency due to SASH3 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	1351652007	Autosomal recessive combined immunodeficiency due to COPG1 deficiency
@@ -4280,6 +4279,7 @@ lasting	An end date does not end it	http://snomed.info/sct	1371052007	Recurrent 
 lasting	An end date does not end it	http://snomed.info/sct	1371054008	Autosomal recessive mendelian susceptibility to mycobacterial disease due to IL23R deficiency
 lasting	An end date does not end it	http://snomed.info/sct	1371275005	Autosomal recessive severe combined immunodeficiency due to DNA POLD3 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	1371407003	Perinatal infection of fetus and/or neonate caused by human immunodeficiency virus
+lasting	An end date does not end it	http://snomed.info/sct	1373748007	Intellectual disability, speech delay, dysmorphic features, T cell abnormalities syndrome
 lasting	An end date does not end it	http://snomed.info/sct	1386284002	Autosomal dominant severe congenital neutropenia due to GFI1 mutation
 lasting	An end date does not end it	http://snomed.info/sct	1388546002	Combined immunodeficiency due to TBX1 mutation
 lasting	An end date does not end it	http://snomed.info/sct	1388562008	Infection caused by Pneumocystis jirovecii with infection caused by human immunodeficiency virus
@@ -4290,20 +4290,19 @@ lasting	An end date does not end it	http://snomed.info/sct	186706006	Human immun
 lasting	An end date does not end it	http://snomed.info/sct	186707002	Human immunodeficiency virus infection with neurological disease
 lasting	An end date does not end it	http://snomed.info/sct	186708007	Human immunodeficiency virus infection with secondary clinical infectious disease
 lasting	An end date does not end it	http://snomed.info/sct	18827005	Complement abnormality
-lasting	An end date does not end it	http://snomed.info/sct	190979003	Selective immunoglobulin A deficiency
-lasting	An end date does not end it	http://snomed.info/sct	190980000	Selective immunoglobulin M deficiency
-lasting	An end date does not end it	http://snomed.info/sct	190981001	Selective immunoglobulin G deficiency
-lasting	An end date does not end it	http://snomed.info/sct	190986006	Antibody deficiency with near-normal immunoglobulins or with hyperimmunoglobulinemia
 lasting	An end date does not end it	http://snomed.info/sct	190991007	DiGeorge syndrome
+lasting	An end date does not end it	http://snomed.info/sct	190995003	Thymic aplasia or dysplasia with immunodeficiency
 lasting	An end date does not end it	http://snomed.info/sct	190996002	Severe combined immunodeficiency with reticular dysgenesis
 lasting	An end date does not end it	http://snomed.info/sct	190997006	Severe combined immunodeficiency with low T- and B-cell numbers
 lasting	An end date does not end it	http://snomed.info/sct	190998001	Severe combined immunodeficiency with low or normal B-cell numbers
 lasting	An end date does not end it	http://snomed.info/sct	191002000	Major histocompatibility complex class II deficiency
+lasting	An end date does not end it	http://snomed.info/sct	191008001	Immunodeficiency following hereditary defective response to Epstein-Barr virus
 lasting	An end date does not end it	http://snomed.info/sct	191009009	Hyperimmunoglobulin E syndrome
 lasting	An end date does not end it	http://snomed.info/sct	191010004	Common variable immunodeficiency
 lasting	An end date does not end it	http://snomed.info/sct	191011000	Common variable immunodeficiency with predominant abnormalities of B-cell numbers and functions
 lasting	An end date does not end it	http://snomed.info/sct	191012007	Common variable immunodeficiency with predominant immunoregulatory T-cell disorders
 lasting	An end date does not end it	http://snomed.info/sct	191013002	Common variable immunodeficiency with autoantibodies to B- or T-cells
+lasting	An end date does not end it	http://snomed.info/sct	191018006	Lymphocyte function antigen-1 defect
 lasting	An end date does not end it	http://snomed.info/sct	191347008	Cyclical neutropenia
 lasting	An end date does not end it	http://snomed.info/sct	21527007	Chronic granulomatous disease, type IV
 lasting	An end date does not end it	http://snomed.info/sct	22406001	SCID (severe combined immunodeficiency) due to absent lymphoid stem cells
@@ -4313,31 +4312,14 @@ lasting	An end date does not end it	http://snomed.info/sct	230598008	Neuropathy 
 lasting	An end date does not end it	http://snomed.info/sct	23238000	Common variable agammaglobulinemia
 lasting	An end date does not end it	http://snomed.info/sct	234146006	Hennekam syndrome
 lasting	An end date does not end it	http://snomed.info/sct	234433009	Myeloperoxidase deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234437005	Hemophagocytic lymphohistiocytosis
-lasting	An end date does not end it	http://snomed.info/sct	234535004	Selective immunoglobulin dysfunction
+lasting	An end date does not end it	http://snomed.info/sct	234533006	X-linked agammaglobulinemia with growth hormone deficiency
+lasting	An end date does not end it	http://snomed.info/sct	234534000	Autosomal agammaglobulinemia with absent B-cells
 lasting	An end date does not end it	http://snomed.info/sct	234539005	Immunoglobulin heavy chain deficiency
 lasting	An end date does not end it	http://snomed.info/sct	234540007	Selective immunoglobulin E deficiency
 lasting	An end date does not end it	http://snomed.info/sct	234541006	Selective immunoglobulin D deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234542004	Selective immunoglobulin M and immunoglobulin A deficiency
 lasting	An end date does not end it	http://snomed.info/sct	234543009	Immunoglobulin light chain deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234544003	Immunoglobulin subclass deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234546001	Immunoglobulin G2 deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234547005	Combined immunoglobulin G2 and G4 deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234548000	Immunoglobulin G3 deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234549008	Immunoglobulin G4 deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234550008	Immunoglobulin G1 deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234551007	Immunoglobulin A1 deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234552000	Immunoglobulin A2 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	234553005	Immunoglobulin-associated molecule deficiency
 lasting	An end date does not end it	http://snomed.info/sct	234554004	Secretory piece deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234556002	Specific antibody deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234557006	Anti-polysaccharide antibody deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234558001	Anti-Haemophilus influenzae type b capsular polysaccharide antibody deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234559009	Anti-pneumococcal polysaccharide antibody deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234560004	Anti-meningococcal polysaccharide A antibody deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234561000	Anti-meningococcal polysaccharide C antibody deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234562007	Anti-protein antibody deficiency
-lasting	An end date does not end it	http://snomed.info/sct	234563002	Anti-staphylococcal antibody deficiency
 lasting	An end date does not end it	http://snomed.info/sct	234570002	Severe combined immunodeficiency with maternofetal engraftment
 lasting	An end date does not end it	http://snomed.info/sct	234571003	Warts, hypogammaglobulinemia, infections, and myelokathexis
 lasting	An end date does not end it	http://snomed.info/sct	234572005	Benign combined immunodeficiency
@@ -4379,6 +4361,8 @@ lasting	An end date does not end it	http://snomed.info/sct	234615006	Complement 
 lasting	An end date does not end it	http://snomed.info/sct	234616007	Complement 8 alpha-gamma deficiency
 lasting	An end date does not end it	http://snomed.info/sct	234617003	Complement 9 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	234618008	Complement regulatory factor defect
+lasting	An end date does not end it	http://snomed.info/sct	234619000	Hereditary C1 esterase inhibitor deficiency - deficient factor
+lasting	An end date does not end it	http://snomed.info/sct	234620006	Hereditary C1 esterase inhibitor deficiency - dysfunctional factor
 lasting	An end date does not end it	http://snomed.info/sct	234621005	Factor I deficiency
 lasting	An end date does not end it	http://snomed.info/sct	234622003	Factor H deficiency
 lasting	An end date does not end it	http://snomed.info/sct	234623008	Complement 4 binding protein deficiency
@@ -4401,7 +4385,9 @@ lasting	An end date does not end it	http://snomed.info/sct	234639001	Triple X sy
 lasting	An end date does not end it	http://snomed.info/sct	234640004	Immunodeficiency associated with 18p syndrome
 lasting	An end date does not end it	http://snomed.info/sct	234641000	Immunodeficiency associated with multiple organ system abnormalities
 lasting	An end date does not end it	http://snomed.info/sct	235726002	Human immunodeficiency virus enteropathy
+lasting	An end date does not end it	http://snomed.info/sct	236406007	Acquired immune deficiency syndrome-related nephropathy
 lasting	An end date does not end it	http://snomed.info/sct	240103002	Human immunodeficiency virus myopathy
+lasting	An end date does not end it	http://snomed.info/sct	24181002	Aplasia of thymus gland with immunodeficiency
 lasting	An end date does not end it	http://snomed.info/sct	24419001	Disorder of complement
 lasting	An end date does not end it	http://snomed.info/sct	24743004	Complement deficiency disease
 lasting	An end date does not end it	http://snomed.info/sct	247860002	Familial neutropenia
@@ -4409,11 +4395,12 @@ lasting	An end date does not end it	http://snomed.info/sct	24974008	Myelokathexi
 lasting	An end date does not end it	http://snomed.info/sct	254067002	Immuno-osseous dysplasia
 lasting	An end date does not end it	http://snomed.info/sct	26252007	Chronic granulomatous disease, type IIA
 lasting	An end date does not end it	http://snomed.info/sct	263661007	Complement 5 dysfunction
+lasting	An end date does not end it	http://snomed.info/sct	267460002	Congenital hypogammaglobulinemia
 lasting	An end date does not end it	http://snomed.info/sct	267524009	Constitutional aplastic anemia with malformation
+lasting	An end date does not end it	http://snomed.info/sct	276665006	Congenital acquired immune deficiency syndrome
 lasting	An end date does not end it	http://snomed.info/sct	276666007	Congenital human immunodeficiency virus positive status syndrome
 lasting	An end date does not end it	http://snomed.info/sct	281388009	HIV-related sclerosing cholangitis
 lasting	An end date does not end it	http://snomed.info/sct	28975000	Constitutional aplastic anemia
-lasting	An end date does not end it	http://snomed.info/sct	29260007	Immunoglobulin A deficiency
 lasting	An end date does not end it	http://snomed.info/sct	29272001	Chronic granulomatous disease, type I
 lasting	An end date does not end it	http://snomed.info/sct	302874002	Phagocytic cell dysfunction
 lasting	An end date does not end it	http://snomed.info/sct	30575002	Fanconi's anemia
@@ -4424,12 +4411,14 @@ lasting	An end date does not end it	http://snomed.info/sct	3439009	SCID (severe 
 lasting	An end date does not end it	http://snomed.info/sct	350353007	De Vaal's syndrome
 lasting	An end date does not end it	http://snomed.info/sct	351287008	Reticular dysgenesis with congenital aleukocytosis
 lasting	An end date does not end it	http://snomed.info/sct	36070007	Wiskott-Aldrich syndrome
+lasting	An end date does not end it	http://snomed.info/sct	36138009	Congenital immunodeficiency disease
 lasting	An end date does not end it	http://snomed.info/sct	362993009	Autosomal recessive SCID (severe combined immunodeficiency disease)
 lasting	An end date does not end it	http://snomed.info/sct	363009005	Complement component deficiency
-lasting	An end date does not end it	http://snomed.info/sct	363265005	Predominant humoral immune deficiency
+lasting	An end date does not end it	http://snomed.info/sct	363040003	Congenital immunodeficiency involving the hematopoietic system
 lasting	An end date does not end it	http://snomed.info/sct	36980009	SCID (severe combined immunodeficiency) due to absent adenosine deaminase
 lasting	An end date does not end it	http://snomed.info/sct	37548006	Hypopigmentation-immunodeficiency disease
 lasting	An end date does not end it	http://snomed.info/sct	387759001	Chronic granulomatous disease
+lasting	An end date does not end it	http://snomed.info/sct	38824008	Congenital anomaly of the thymus
 lasting	An end date does not end it	http://snomed.info/sct	39674000	Familial C3B inhibitor deficiency syndrome
 lasting	An end date does not end it	http://snomed.info/sct	397763006	Human immunodeficiency virus encephalopathy
 lasting	An end date does not end it	http://snomed.info/sct	398250003	Familial hemophagocytic lymphohistiocytosis
@@ -4520,22 +4509,25 @@ lasting	An end date does not end it	http://snomed.info/sct	422189002	Low vision 
 lasting	An end date does not end it	http://snomed.info/sct	422194002	Hyperhidrosis with AIDS (acquired immunodeficiency syndrome)
 lasting	An end date does not end it	http://snomed.info/sct	422282000	Malignant neoplasm with AIDS (acquired immunodeficiency syndrome)
 lasting	An end date does not end it	http://snomed.info/sct	422337001	Coccidioidomycosis with AIDS (acquired immunodeficiency syndrome)
-lasting	An end date does not end it	http://snomed.info/sct	428571000124107	Maternal human immunodeficiency virus infection
 lasting	An end date does not end it	http://snomed.info/sct	442134007	Hepatitis B associated with Human immunodeficiency virus infection
 lasting	An end date does not end it	http://snomed.info/sct	442459007	Combined immunodeficiency disease
+lasting	An end date does not end it	http://snomed.info/sct	442537007	Non-Hodgkin lymphoma associated with Human immunodeficiency virus infection
 lasting	An end date does not end it	http://snomed.info/sct	442662004	Increased human immunodeficiency virus (HIV) viral load
 lasting	An end date does not end it	http://snomed.info/sct	4434006	Bloom syndrome
+lasting	An end date does not end it	http://snomed.info/sct	445945000	Infectious disease with acquired immune deficiency syndrome
 lasting	An end date does not end it	http://snomed.info/sct	449187006	Kappa light chain deficiency
 lasting	An end date does not end it	http://snomed.info/sct	449384005	Lambda light chain deficiency
 lasting	An end date does not end it	http://snomed.info/sct	44940001	Adenosine deaminase deficiency
 lasting	An end date does not end it	http://snomed.info/sct	449853003	Interleukin-12 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	45390000	SCID (severe combined immunodeficiency) due to absent IL-2 (interleukin-2) production
 lasting	An end date does not end it	http://snomed.info/sct	46760003	Estren-Dameshek anemia
+lasting	An end date does not end it	http://snomed.info/sct	48119005	Dysplasia of thymus gland with immunodeficiency
 lasting	An end date does not end it	http://snomed.info/sct	48794007	HIV infection with infectious mononucleosis-like syndrome
 lasting	An end date does not end it	http://snomed.info/sct	49555001	SCID (severe combined immunodeficiency) due to absent T cell receptor
 lasting	An end date does not end it	http://snomed.info/sct	52079000	Congenital human immunodeficiency virus infection
 lasting	An end date does not end it	http://snomed.info/sct	55602000	Nezelof's syndrome
 lasting	An end date does not end it	http://snomed.info/sct	58606001	Primary immune deficiency disorder
+lasting	An end date does not end it	http://snomed.info/sct	60743005	Purine-nucleoside phosphorylase deficiency
 lasting	An end date does not end it	http://snomed.info/sct	62479008	AIDS
 lasting	An end date does not end it	http://snomed.info/sct	65880007	X-linked agammaglobulinemia
 lasting	An end date does not end it	http://snomed.info/sct	68504005	Ataxia-telangiectasia syndrome
@@ -4545,13 +4537,17 @@ lasting	An end date does not end it	http://snomed.info/sct	699433000	Human immun
 lasting	An end date does not end it	http://snomed.info/sct	699869003	Interleukin-1 receptor-associated kinase 4 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	700053002	Sepsis with acquired immunodeficiency syndrome
 lasting	An end date does not end it	http://snomed.info/sct	702444009	Autoimmune lymphoproliferative syndrome
+lasting	An end date does not end it	http://snomed.info/sct	702623002	Aplasia of thymus
+lasting	An end date does not end it	http://snomed.info/sct	703523004	Spondyloenchondrodysplasia with immune dysregulation
 lasting	An end date does not end it	http://snomed.info/sct	703525006	Anhidrotic ectodermal dysplasia with immune deficiency
 lasting	An end date does not end it	http://snomed.info/sct	703538003	Mannose-binding lectin deficiency
 lasting	An end date does not end it	http://snomed.info/sct	707152007	Phagocytic immunodeficiency
 lasting	An end date does not end it	http://snomed.info/sct	707272006	Autosomal recessive dyskeratosis congenita
 lasting	An end date does not end it	http://snomed.info/sct	707273001	Autosomal dominant dyskeratosis congenita
+lasting	An end date does not end it	http://snomed.info/sct	707276009	Hoyeraal-Hreidarsson syndrome
 lasting	An end date does not end it	http://snomed.info/sct	708536001	X-linked dyskeratosis congenita
 lasting	An end date does not end it	http://snomed.info/sct	711480000	Activated PI3K-delta syndrome
+lasting	An end date does not end it	http://snomed.info/sct	711481001	X-linked immunodeficiency with magnesium defect, Epstein-Barr virus infection and neoplasia
 lasting	An end date does not end it	http://snomed.info/sct	713008009	Human immunodeficiency virus p24 antigen detected
 lasting	An end date does not end it	http://snomed.info/sct	713260006	Subacute adenoviral encephalitis co-occurrent with human immunodeficiency virus infection
 lasting	An end date does not end it	http://snomed.info/sct	713275003	Splenomegaly co-occurrent with human immunodeficiency virus infection
@@ -4635,6 +4631,7 @@ lasting	An end date does not end it	http://snomed.info/sct	718232007	Pyogenic ba
 lasting	An end date does not end it	http://snomed.info/sct	718717004	Primary immunodeficiency syndrome due to p14 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	718882006	X-linked severe congenital neutropenia
 lasting	An end date does not end it	http://snomed.info/sct	719019000	WT limb blood syndrome
+lasting	An end date does not end it	http://snomed.info/sct	719156006	X-linked intellectual disability with hypogammaglobulinemia and progressive neurological deterioration syndrome
 lasting	An end date does not end it	http://snomed.info/sct	719522009	Candidiasis of upper respiratory tract co-occurrent with human immunodeficiency virus infection
 lasting	An end date does not end it	http://snomed.info/sct	719685004	Absent thumb with short stature and immunodeficiency syndrome
 lasting	An end date does not end it	http://snomed.info/sct	719814009	X-linked mendelian susceptibility to mycobacterial disease
@@ -4644,12 +4641,14 @@ lasting	An end date does not end it	http://snomed.info/sct	720345008	Severe T-ce
 lasting	An end date does not end it	http://snomed.info/sct	720520009	Attenuated Chédiak-Higashi syndrome
 lasting	An end date does not end it	http://snomed.info/sct	720853005	Severe combined immunodeficiency, microcephaly, growth retardation, sensitivity to ionizing radiation syndrome
 lasting	An end date does not end it	http://snomed.info/sct	720986005	Anhidrotic ectodermal dysplasia, immunodeficiency, osteopetrosis, lymphedema syndrome
+lasting	An end date does not end it	http://snomed.info/sct	721093000	Dianzani autoimmune lymphoproliferative disease
 lasting	An end date does not end it	http://snomed.info/sct	721166000	Human immunodeficiency virus complicating pregnancy childbirth and the puerperium
 lasting	An end date does not end it	http://snomed.info/sct	721876004	Mendelian susceptibility to mycobacterial disease due to complete interferon gamma receptor 2 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	721877008	Mendelian susceptibility to mycobacterial disease due to complete interleukin 12 subunit beta deficiency
 lasting	An end date does not end it	http://snomed.info/sct	721903007	Microcephaly, hypogammaglobulinemia, abnormal immunity syndrome
 lasting	An end date does not end it	http://snomed.info/sct	721977007	Lung fibrosis, immunodeficiency, 46,XX gonadal dysgenesis syndrome
 lasting	An end date does not end it	http://snomed.info/sct	722067005	Severe combined immunodeficiency with hypereosinophilia
+lasting	An end date does not end it	http://snomed.info/sct	722281001	Agammaglobulinemia, microcephaly, craniosynostosis, severe dermatitis syndrome
 lasting	An end date does not end it	http://snomed.info/sct	722288007	Autoimmune enteropathy and endocrinopathy with susceptibility to chronic infection syndrome
 lasting	An end date does not end it	http://snomed.info/sct	722290008	Autoimmune lymphoproliferative syndrome with recurrent viral infection
 lasting	An end date does not end it	http://snomed.info/sct	722554000	Sequela of infection caused by Human immunodeficiency virus
@@ -4661,6 +4660,7 @@ lasting	An end date does not end it	http://snomed.info/sct	723386002	Mendelian s
 lasting	An end date does not end it	http://snomed.info/sct	723443003	Neutrophil immunodeficiency syndrome
 lasting	An end date does not end it	http://snomed.info/sct	723508002	RAS-associated autoimmune leukoproliferative disease
 lasting	An end date does not end it	http://snomed.info/sct	723512008	Revesz syndrome
+lasting	An end date does not end it	http://snomed.info/sct	723555007	Thymic, renal, anal, lung dysplasia syndrome
 lasting	An end date does not end it	http://snomed.info/sct	723995003	Schimke immuno-osseous dysplasia
 lasting	An end date does not end it	http://snomed.info/sct	724177005	LIG4 syndrome
 lasting	An end date does not end it	http://snomed.info/sct	724179008	Laron syndrome with immunodeficiency
@@ -4685,24 +4685,27 @@ lasting	An end date does not end it	http://snomed.info/sct	735525005	Human immun
 lasting	An end date does not end it	http://snomed.info/sct	735526006	Human immunodeficiency virus World Health Organization 2007 stage 3 co-occurrent with malaria
 lasting	An end date does not end it	http://snomed.info/sct	735527002	Human immunodeficiency virus World Health Organization 2007 stage 4 co-occurrent with tuberculosis
 lasting	An end date does not end it	http://snomed.info/sct	735528007	Human immunodeficiency virus World Health Organization 2007 stage 4 co-occurrent with malaria
+lasting	An end date does not end it	http://snomed.info/sct	737307003	Natural-killer cell deficiency
 lasting	An end date does not end it	http://snomed.info/sct	737378009	World Health Organization 2007 Human immunodeficiency virus infection clinical stage 1
 lasting	An end date does not end it	http://snomed.info/sct	737379001	World Health Organization 2007 Human immunodeficiency virus infection clinical stage 2
 lasting	An end date does not end it	http://snomed.info/sct	737380003	World Health Organization 2007 Human immunodeficiency virus infection clinical stage 3
 lasting	An end date does not end it	http://snomed.info/sct	737381004	World Health Organization 2007 Human immunodeficiency virus infection clinical stage 4
 lasting	An end date does not end it	http://snomed.info/sct	74911008	Dyskeratosis congenita
 lasting	An end date does not end it	http://snomed.info/sct	76243000	Chronic granulomatous disease, type IVA
+lasting	An end date does not end it	http://snomed.info/sct	763065008	Ataxia telangiectasia variant
 lasting	An end date does not end it	http://snomed.info/sct	763623001	Severe combined immunodeficiency due to CTPS1 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	763668009	Lichtenstein syndrome
-lasting	An end date does not end it	http://snomed.info/sct	763713000	Idiopathic CD4 lymphocytopenia
 lasting	An end date does not end it	http://snomed.info/sct	764858009	Isolated agammaglobulinemia
 lasting	An end date does not end it	http://snomed.info/sct	764946008	Constitutional mismatch repair deficiency syndrome
 lasting	An end date does not end it	http://snomed.info/sct	765145001	T cell negative B cell positive severe combined immunodeficiency due to gamma chain deficiency
 lasting	An end date does not end it	http://snomed.info/sct	765188009	Severe combined immunodeficiency due to complete RAG1 and/or RAG2 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	765327005	Congenital sideroblastic anemia, B-cell immunodeficiency, periodic fever, developmental delay syndrome
 lasting	An end date does not end it	http://snomed.info/sct	766705006	Immunodeficiency due to ficolin 3 deficiency
+lasting	An end date does not end it	http://snomed.info/sct	766753005	Nijmegen breakage syndrome-like disorder
 lasting	An end date does not end it	http://snomed.info/sct	766879006	Combined immunodeficiency due to OX40 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	766983005	Susceptibility to respiratory infection associated with CD8alpha chain mutation
 lasting	An end date does not end it	http://snomed.info/sct	767263007	22q11.2 deletion syndrome
+lasting	An end date does not end it	http://snomed.info/sct	768556005	Ataxia pancytopenia syndrome
 lasting	An end date does not end it	http://snomed.info/sct	768560008	MDA5 deficiency
 lasting	An end date does not end it	http://snomed.info/sct	770625006	Combined immunodeficiency with faciooculoskeletal anomalies syndrome
 lasting	An end date does not end it	http://snomed.info/sct	770687001	Vasculitis due to adenosine deaminase 2 deficiency
@@ -4731,6 +4734,7 @@ lasting	An end date does not end it	http://snomed.info/sct	773730002	Osteopetros
 lasting	An end date does not end it	http://snomed.info/sct	774071007	Pancytopenia with developmental delay syndrome
 lasting	An end date does not end it	http://snomed.info/sct	774211005	Severe dermatitis, multiple allergies, metabolic wasting syndrome
 lasting	An end date does not end it	http://snomed.info/sct	775909002	Congenital neutropenia, myelofibrosis, nephromegaly syndrome
+lasting	An end date does not end it	http://snomed.info/sct	778004006	Autoinflammation-PLCG2-associated antibody deficiency-immune dysregulation
 lasting	An end date does not end it	http://snomed.info/sct	778006008	Autosomal dominant aplasia and myelodysplasia
 lasting	An end date does not end it	http://snomed.info/sct	778023004	Syndromic multisystem autoimmune disease due to ITCH deficiency
 lasting	An end date does not end it	http://snomed.info/sct	778024005	Monocytopenia with susceptibility to infections
@@ -4767,7 +4771,6 @@ lasting	An end date does not end it	http://snomed.info/sct	82317007	Chronic gran
 lasting	An end date does not end it	http://snomed.info/sct	838338001	Bacterial infection due to human immunodeficiency virus infection
 lasting	An end date does not end it	http://snomed.info/sct	838377003	Chronic hepatitis C co-occurrent with human immunodeficiency virus infection
 lasting	An end date does not end it	http://snomed.info/sct	840442003	Encephalitis caused by human immunodeficiency virus type 2
-lasting	An end date does not end it	http://snomed.info/sct	840472009	Deficiency of immunoglobulin A with immunoglobulin G subclass deficiency
 lasting	An end date does not end it	http://snomed.info/sct	840498003	Encephalitis caused by human immunodeficiency virus type 1
 lasting	An end date does not end it	http://snomed.info/sct	860871003	Eosinophilic folliculitis due to human immunodeficiency virus infection
 lasting	An end date does not end it	http://snomed.info/sct	860872005	Esophagitis due to human immunodeficiency virus disease
@@ -4781,7 +4784,9 @@ lasting	An end date does not end it	http://snomed.info/sct	89454001	Shwachman sy
 lasting	An end date does not end it	http://snomed.info/sct	89655007	Congenital neutropenia
 lasting	An end date does not end it	http://snomed.info/sct	90681000119107	Asymptomatic human immunodeficiency virus A1 infection
 lasting	An end date does not end it	http://snomed.info/sct	90691000119105	Asymptomatic human immunodeficiency virus A2 infection
+lasting	An end date does not end it	http://snomed.info/sct	91918005	Congenital absence of thymus
 lasting	An end date does not end it	http://snomed.info/sct	91947003	Asymptomatic human immunodeficiency virus infection
 lasting	An end date does not end it	http://snomed.info/sct	91948008	Asymptomatic human immunodeficiency virus infection in pregnancy
+lasting	An end date does not end it	http://snomed.info/sct	93297002	Congenital hypoplasia of thymus
 lasting	An end date does not end it	http://snomed.info/sct	95892003	Persistent generalized lymphadenopathy
 lasting	An end date does not end it	http://snomed.info/sct	987840791000119102	Adenosine deaminase 2 deficiency

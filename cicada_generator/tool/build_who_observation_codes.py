@@ -229,6 +229,15 @@ def lasting(codes, rows, mapped):
         for c in [c for c, n in by.items()
                   if not_.search(n) or c in rule['exclude_codes']]:
             del by[c]
+    known = {c: n for o in codes for c, n in codes[o][SCT].items()}
+    for (_, system), by in mapped.items():
+        if system == SCT:
+            known.update(by)
+    known.update({c: n for _, c, n in rows})
+    for c in rule['snomed_also']:
+        if c not in known:
+            sys.exit(f'_lasting snomed_also {c} reaches no observation')
+        out[SCT][c] = known[c]
     return out
 
 

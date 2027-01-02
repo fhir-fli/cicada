@@ -1917,7 +1917,7 @@ code	display	decision
 1255730003	Mast cell sarcoma of lymph nodes of neck	1073
 1255809000	Mast cell sarcoma of lymph nodes of upper limb	1073
 434611000124106	Maternal antenatal administration of corticosteroids for fetal lung maturation	-
-428571000124107	Maternal human immunodeficiency virus infection	186
+428571000124107	Maternal human immunodeficiency virus infection	-
 402560002	Materno-fetal metastatic malignant melanoma	1073
 421418009	Mature T-cell AND/OR natural killer cell neoplasm	1073
 416154000	Measles inclusion body encephalitis	-
@@ -2020,7 +2020,7 @@ code	display	decision
 698759007	Mucolytic drug therapy	-
 1388533007	Mucolytic inhalation therapy	-
 1363113005	Multifocal tuberculosis	-
-363500001	Multiple malignancy	1073
+363500001	Multiple malignancy	-
 94704006	Multiple myeloma in remission	-
 414785000	Multiple solitary plasmacytomas	1073
 1399120004	Multivisceral transplantation	157
