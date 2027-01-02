@@ -857,11 +857,19 @@ bool? _codingSays(Coding c, {required bool ofNegative}) {
   }
   final byCode = _wordSays(code, ofNegative: ofNegative);
   // A code of no whose words say yes ("NEG", "HIV positive") or that there is
-  // no answer ("NO", "Not obtained") is neither. A code of yes stands.
-  final contradicted =
-      _noAnswerGiven.hasMatch(display) ||
-      _yesInside.hasMatch(display) && !_negation.hasMatch(display);
-  return byCode == false && contradicted ? null : byCode;
+  // no answer ("NO", "Not obtained") is neither, unless they say no first:
+  // "Negative, confirmation pending" is a no. A code of yes stands, except
+  // over words that say it has ended ("Yes, delivered").
+  final noAnswer = _noAnswerGiven.firstMatch(display);
+  final contradicted = switch (byCode) {
+    false =>
+      noAnswer != null &&
+              !_negation.hasMatch(display.substring(0, noAnswer.start)) ||
+          _yesInside.hasMatch(display) && !_negation.hasMatch(display),
+    true => _yesButOver.hasMatch(display),
+    null => false,
+  };
+  return contradicted ? null : byCode;
 }
 
 /// Whether the whole of [text] says yes (true), no (false) or neither.
@@ -870,7 +878,7 @@ bool? _wordSays(String? text, {required bool ofNegative}) {
   if (_plainNo.hasMatch(words)) return false;
   if (!ofNegative && _negativeWords.hasMatch(words)) return false;
   return _yesWords.hasMatch(words) ||
-          _opensWithYes.hasMatch(words) && !_negation.hasMatch(words)
+          _opensWithYes.hasMatch(words) && !_yesButOver.hasMatch(words)
       ? true
       : null;
 }
@@ -903,16 +911,17 @@ final _negativeWords = RegExp(
 /// ([_codingSays]).
 final _yesInside = RegExp(r'\b(yes|positive)\b', caseSensitive: false);
 final _negation = RegExp(
-  r'\b(no|non|not|never|false|negative|without|denie[sd])\b',
+  r'\b(no|non|not|never|false|neg|negative|without|denie[sd]|absent|none'
+  r'|undetected|nonreactive)\b',
   caseSensitive: false,
 );
 
-/// Words that open a display saying there is no answer. Only the opening
-/// counts: "Negative, confirmation pending" is a no.
+/// Words that say there is no answer: "Not obtained", "Pregnancy status
+/// unknown".
 final _noAnswerGiven = RegExp(
-  '^((result|test) )?(unknown|pending|awaiting|declined|indeterminate'
-  '|inconclusive|cancell?ed|not (known|done|obtained|performed|tested|asked'
-  r'|available|recorded|applicable|determined|collected|reported|assessed))\b',
+  r'\b(unknown|pending|awaiting|declined|refused|indeterminate|inconclusive'
+  '|cancell?ed|not (known|done|obtained|performed|tested|asked|available'
+  r'|recorded|applicable|determined|collected|reported|assessed))\b',
   caseSensitive: false,
 );
 
@@ -927,9 +936,28 @@ final _yesWords = RegExp(
   caseSensitive: false,
 );
 
-/// "Yes, pregnant" and "Yes - 12 weeks" are a yes, as version 2 sends them in
-/// text when the answer names no coding system.
-final _opensWithYes = RegExp(r'^yes\b', caseSensitive: false);
+/// "Yes, pregnant", "Yes, no complications" and "Pregnant, 12 weeks" are a
+/// yes, as version 2 sends them in text when the answer names no coding system.
+const String _yesOpening =
+    r'^(yes|((the )?(patient|pt|she) (is )?|is )?(currently )?pregnant)\b';
+final _opensWithYes = RegExp(_yesOpening, caseSensitive: false);
+
+/// What, straight after a yes, says it has ended or takes it back: "Yes,
+/// delivered 2026-03-01", "Yes, quit 2019", "Pregnant: no".
+final _yesButOver = RegExp(
+  '$_yesOpening\\W*((but|and|now|recently|has|just|status) )*'
+  '(${_endedWords.join('|')})(\\b|\$)',
+  caseSensitive: false,
+);
+const List<String> _endedWords = [
+  'delivered', 'miscarried', 'aborted', 'terminated', 'post ?partum',
+  'breast ?feeding', 'lactating', 'quit', 'stopped', 'ended', 'former',
+  'formerly', 'ex', 'previous', 'previously', 'in the past',
+  'in (19|20)[0-9][0-9]', 'last year', 'negative', 'unknown', 'denie[sd]',
+  'never', 'no longer', 'no more',
+  'not (currently |now )?(pregnant|known|sure|anymore|any more)',
+  r'(no|n|not)\W*$', //
+];
 
 /// The published codes that answer yes, each display read 2027-01-02 on
 /// tx.fhir.org (SNOMED CT, LOINC).

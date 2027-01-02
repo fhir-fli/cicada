@@ -3163,4 +3163,161 @@ void main() {
       }
     });
   });
+
+  // Found by the fifteenth outside review, 2027-01-02.
+  group('reviewed a fifteenth time', () {
+    Set<String?> observed(
+      ForecastMode mode,
+      List<(String, String)> codes,
+      Map<String, dynamic> value,
+    ) {
+      setForecastMode(mode);
+      return {
+        for (final o in evaluateForForecast(
+          Parameters.fromJson({
+            'resourceType': 'Parameters',
+            'parameter': [
+              {'name': 'assessmentDate', 'valueDate': '2026-04-20'},
+              {
+                'name': 'patient',
+                'resource': {
+                  'resourceType': 'Patient',
+                  'id': 'p',
+                  'birthDate': '1998-01-01',
+                  'gender': 'female',
+                },
+              },
+              {
+                'name': 'observation',
+                'resource': {
+                  'resourceType': 'Observation',
+                  'id': 'o',
+                  'status': 'final',
+                  'code': {
+                    'coding': [
+                      for (final (system, code) in codes)
+                        {'system': system, 'code': code},
+                    ],
+                  },
+                  'subject': {'reference': 'Patient/p'},
+                  'effectiveDateTime': '2026-02-10',
+                  ...value,
+                },
+              },
+            ],
+          }),
+          mode: mode,
+        ).patient.observations.observation!)
+          o.observationCode,
+      };
+    }
+
+    const question = ('http://loinc.org', '82810-3');
+
+    test('free text that opens with a yes is one, unless it has ended', () {
+      for (final mode in ForecastMode.values) {
+        for (final (text, pregnant) in [
+          ('Yes, no complications', true),
+          ('Yes, not high risk', true),
+          ('Yes, history of miscarriage', true),
+          ('Yes, delivery due 2026-08', true),
+          ('Pregnant, 12 weeks', true),
+          ('Pregnant - 2nd trimester', true),
+          ('Pregnant, no complications', true),
+          ('Patient is pregnant', true),
+          ('Currently pregnant, 12 weeks', true),
+          ('Yes, delivered 2026-03-01', false),
+          ('Yes, miscarried 2026-02-01', false),
+          ('Yes, postpartum', false),
+          ('Yes, breastfeeding', false),
+          ('Yes, but not pregnant', false),
+          ('Yes, negative', false),
+          ('Pregnant: no', false),
+          ('Pregnant? Unknown', false),
+          ('Pregnant in 2019', false),
+          ('Pregnancy status unknown', false),
+        ]) {
+          for (final value in <Map<String, dynamic>>[
+            {'valueString': text},
+            {
+              'valueCodeableConcept': {'text': text},
+            },
+            if (text.startsWith('Yes'))
+              {
+                'valueCodeableConcept': {
+                  'coding': [
+                    {'system': 'http://local', 'code': 'Y', 'display': text},
+                  ],
+                },
+              },
+          ]) {
+            expect(
+              observed(mode, [question], value).contains('007'),
+              pregnant,
+              reason: '$mode $value',
+            );
+          }
+        }
+      }
+    });
+
+    test('a smoker who quit is not a smoker', () {
+      for (final (text, smoker) in [
+        ('Yes', true), ('Yes, quit 2019', false), //
+        ('Yes, former smoker', false), ('Yes, 1 pack a day', true), //
+      ]) {
+        expect(
+          observed(
+            ForecastMode.cdc,
+            [('http://loinc.org', '72166-2'), (_snomed, '77176002')],
+            {'valueString': text},
+          ).isNotEmpty,
+          smoker,
+          reason: text,
+        );
+      }
+    });
+
+    test('a code of no with words that say unknown is not a no, unless they '
+        'say no first', () {
+      for (final mode in ForecastMode.values) {
+        for (final (code, display, stands) in [
+          ('NO', 'Pregnancy status unknown', true),
+          ('NO', 'Pregnancy test not done', true),
+          ('NO', 'Results pending', true),
+          ('NO', 'Patient declined', true),
+          ('NEG', 'HIV status unknown', true),
+          ('NEG', 'HIV test not done', true),
+          ('NEG', 'Negative, confirmation pending', false),
+          ('NEG', 'Neg, viral load pending', false),
+          ('NEG', 'Nonreactive, confirmation not performed', false),
+          ('NO', 'No, LMP unknown', false),
+        ]) {
+          for (final (asked, own) in [
+            ('77386006', '007'), ('86406008', '186'), //
+          ]) {
+            expect(
+              observed(
+                mode,
+                [(_snomed, asked)],
+                {
+                  'valueCodeableConcept': {
+                    'coding': [
+                      {
+                        'system': 'http://local',
+                        'code': code,
+                        'display': display,
+                      },
+                    ],
+                  },
+                },
+              ).contains(own),
+              stands,
+              reason: '$mode $asked $code $display',
+            );
+          }
+        }
+      }
+    });
+  });
 }
