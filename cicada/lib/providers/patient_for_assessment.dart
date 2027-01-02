@@ -1359,10 +1359,14 @@ CodeableConcept? _observationConcept(Observation observation) {
         ],
       );
     }
-    // With no answer at all, a code beside the question that names a condition
-    // stands: 007, or SNOMED CT 77386006, with an unanswered 82810-3. Any
-    // answer, "not yet confirmed" or "never smoked" too, is the answer.
-    if (observation.valueX == null &&
+    // A code beside the question that names a condition (007, or SNOMED CT
+    // 77386006, beside 82810-3) stands when the answer is yes, or when there
+    // is none and no reason given for that. Any other answer, "not yet
+    // confirmed", "unknown" or "never smoked" too, is the answer.
+    if (((observationAnswer(observation) ?? false) ||
+            observation.valueX == null &&
+                observation.dataAbsentReason == null) &&
+        (value == null || observationsFromCodeableConcept(value).isEmpty) &&
         observationsFromCodeableConcept(
           observation.code,
           results: resultsOfObservation(observation),

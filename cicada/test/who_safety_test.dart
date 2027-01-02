@@ -3030,6 +3030,14 @@ void main() {
             ('NEG', 'HIV positive', true),
             ('NO', 'Not obtained', true),
             ('NEG', 'Result pending', true),
+            ('NO', 'Not collected', true),
+            // Fourteenth review: a no with a comment after it is a no.
+            ('NEG', 'Negative, confirmation pending', false),
+            ('NEG', 'Negative; confirmation not performed', false),
+            ('NEG', 'HIV antibody negative, RNA not done', false),
+            ('NO', 'No, LMP unknown', false),
+            ('NO', 'No - not known to be pregnant', false),
+            ('NEG', 'No evidence of HIV, prior status unknown', false),
           ]) {
             final value = {
               'valueCodeableConcept': concept([(system, code, display)]),
@@ -3089,6 +3097,56 @@ void main() {
             reason: '$mode $value',
           );
         }
+      }
+      for (final mode in ForecastMode.values) {
+        final codes = [(loinc, '82810-3', null), (_snomed, '77386006', null)];
+        for (final (more, holds) in <(Map<String, dynamic>, bool)>[
+          ({}, true),
+          ({'valueString': 'Yes, 12 weeks'}, true),
+          ({'valueString': 'Currently pregnant'}, true),
+          ({'valueString': 'Yes, negative'}, false),
+          (
+            {
+              'dataAbsentReason': concept([
+                (
+                  'http://terminology.hl7.org/CodeSystem/data-absent-reason',
+                  'asked-declined',
+                  null,
+                ),
+              ]),
+            },
+            false,
+          ),
+        ]) {
+          expect(
+            observed(mode, codes, more).contains('007'),
+            holds,
+            reason: '$mode $more',
+          );
+        }
+        expect(
+          observed(
+            mode,
+            [(loinc, '82810-3', null)],
+            {
+              'valueCodeableConcept': {'text': 'Yes, pregnant'},
+            },
+          ),
+          contains('007'),
+        );
+      }
+      for (final yes in <Map<String, dynamic>>[
+        {'valueBoolean': true},
+        {'valueString': 'Yes'},
+      ]) {
+        expect(
+          observed(ForecastMode.cdc, [
+            (loinc, '72166-2', null),
+            (_snomed, '77176002', null),
+          ], yes),
+          isNotEmpty,
+          reason: '$yes',
+        );
       }
       for (final value in ['266919005', '8517006']) {
         expect(

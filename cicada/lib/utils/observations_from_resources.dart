@@ -869,7 +869,10 @@ bool? _wordSays(String? text, {required bool ofNegative}) {
   final words = _plain(text);
   if (_plainNo.hasMatch(words)) return false;
   if (!ofNegative && _negativeWords.hasMatch(words)) return false;
-  return _yesWords.hasMatch(words) ? true : null;
+  return _yesWords.hasMatch(words) ||
+          _opensWithYes.hasMatch(words) && !_negation.hasMatch(words)
+      ? true
+      : null;
 }
 
 /// Whether an interpretation coding says the result is negative. A bare "N"
@@ -903,9 +906,13 @@ final _negation = RegExp(
   r'\b(no|non|not|never|false|negative|without|denie[sd])\b',
   caseSensitive: false,
 );
+
+/// Words that open a display saying there is no answer. Only the opening
+/// counts: "Negative, confirmation pending" is a no.
 final _noAnswerGiven = RegExp(
-  r'\b(unknown|pending|not (known|done|obtained|performed|tested|asked'
-  r'|available|recorded|applicable|determined))\b',
+  '^((result|test) )?(unknown|pending|awaiting|declined|indeterminate'
+  '|inconclusive|cancell?ed|not (known|done|obtained|performed|tested|asked'
+  r'|available|recorded|applicable|determined|collected|reported|assessed))\b',
   caseSensitive: false,
 );
 
@@ -915,9 +922,14 @@ final _negativeFlagWords = RegExp(
   caseSensitive: false,
 );
 final _yesWords = RegExp(
-  r'^(yes|y|true|pos|positive|present|detected|reactive|pregnant)\.?$',
+  '^(yes|y|true|pos|positive|present|detected|reactive'
+  r'|(currently )?pregnant)\.?$',
   caseSensitive: false,
 );
+
+/// "Yes, pregnant" and "Yes - 12 weeks" are a yes, as version 2 sends them in
+/// text when the answer names no coding system.
+final _opensWithYes = RegExp(r'^yes\b', caseSensitive: false);
 
 /// The published codes that answer yes, each display read 2027-01-02 on
 /// tx.fhir.org (SNOMED CT, LOINC).
