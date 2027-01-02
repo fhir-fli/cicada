@@ -3234,6 +3234,17 @@ void main() {
           ('Positive, no complications', true),
           ('hCG positive, EDD not known', true),
           ('Pregnancy test positive', true),
+          ('Positive pregnancy test', true),
+          ('Positive - 8 weeks', true),
+          ('Positive (urine)', true),
+          ('Positive; EDD 2026-10-01', true),
+          ('UPT positive', true),
+          ('Home pregnancy test positive', true),
+          ('Pregnancy test is positive', true),
+          ('Pregnancy status: positive', true),
+          ('AB positive', false),
+          ('Tubal ligation, O positive', false),
+          ('Yes, no longer pregnant 2026-03-01', false),
           ('O positive', false),
           ('Rh positive', false),
           ('GBS positive', false),
@@ -3374,8 +3385,26 @@ void main() {
           ('NO', 'No - test done 2026-02-01', false),
           ('NO', 'No - information per patient', false),
           ('NO', 'No - declined test', false),
-          ('NO', 'No pregnancy test done, tubal ligation', false),
-          ('NEG', 'No test evidence of HIV', false),
+          ('NO', 'No pregnancy test done, tubal ligation', true),
+          ('NEG', 'No test evidence of HIV', true),
+          // Nineteenth review. In doubt the condition stays, so "No test
+          // evidence of HIV" counts too.
+          for (final dash in [' - ', ', ', '; ', ' (', ': ', ' \u2013 '])
+            for (final first in [
+              'No pregnancy test performed', 'No HIV test on file', //
+              'No results', 'No information', 'No results available', //
+            ])
+              for (final then in [
+                'not indicated', 'status unknown', 'pending', //
+                'not asked', 'patient declined', 'awaiting lab', //
+              ])
+                ('NO', '$first$dash$then', true),
+          ('NO', 'No results available at this time', true),
+          ('NEG', 'No information provided by patient', true),
+          ('NO', 'No sample received by lab', true),
+          ('NO', 'No test performed today', true),
+          ('NO', 'No testing done', true),
+          ('NO', 'No specimen received', true),
           ('NO', 'No test performed', true),
           ('NO', 'No pregnancy test done', true),
           ('NO', 'No HIV test results available', true),
@@ -3384,7 +3413,7 @@ void main() {
           ('NO', 'No data', true),
           ('NO', 'No sample', true),
           ('NO', 'No information, test not done', true),
-          ('NO', 'No data to suggest infection', false),
+          ('NO', 'No data to suggest infection', true),
           ('NO', 'No positive test', false),
           ('NEG', 'Pending, prior negative', true),
           ('NEG', 'No result available, pending', true),
@@ -3418,14 +3447,20 @@ void main() {
     });
 
     test('an occupation answered yes stands, unless it is over', () {
-      expect(
-        observed(
-          ForecastMode.cdc,
-          [('http://loinc.org', '11341-5'), (_snomed, '223366009')],
-          {'valueString': 'Yes, former EMT, now RN'},
-        ),
-        contains('055'),
-      );
+      for (final text in [
+        'Yes, former EMT, now RN', 'Yes, former EMT, currently RN', //
+        'Yes, former military, works as nurse', 'Yes, previously vaccinated', //
+      ]) {
+        expect(
+          observed(
+            ForecastMode.cdc,
+            [('http://loinc.org', '11341-5'), (_snomed, '223366009')],
+            {'valueString': text},
+          ),
+          contains('055'),
+          reason: text,
+        );
+      }
       expect(
         observed(
           ForecastMode.cdc,
@@ -3440,6 +3475,8 @@ void main() {
       for (final mode in ForecastMode.values) {
         for (final (text, hiv) in [
           ('HIV positive', true), ('Positive, on ART', true), //
+          ('Confirmed positive', true), ('Positive on ART', true), //
+          ('Positive for HIV', true), ('HIV-1 Ab positive', true), //
           ('Not positive', false), ('False positive', false), //
           ('Uninfected, mother HIV positive', false), //
           ('Mother HIV positive', false), //

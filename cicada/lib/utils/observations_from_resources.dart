@@ -856,26 +856,30 @@ bool? _codingSays(Coding c, {required bool ofNegative}) {
     return null;
   }
   final byCode = _wordSays(code, ofNegative: ofNegative);
-  // A code of no whose words say yes ("NEG", "HIV positive") or that there is
-  // no answer ("NO", "Not obtained") is neither, unless they say no first:
-  // "Negative, confirmation pending" is a no. A code of yes stands, except
-  // over words that deny it ("Yes, no longer pregnant").
-  final noAnswer =
-      _noResult.firstMatch(
-        // "No - negative test" is a no with a comment, not "no test".
-        _plain(c.display?.valueString?.replaceAll(RegExp(r'\s-\s'), ', ')),
-      ) ??
-      _noAnswerGiven.firstMatch(display);
+  // A code of yes stands unless its words deny it ("Yes, no longer
+  // pregnant"). A code of no stands only when its words do not say yes or
+  // that there is no answer: when in doubt the condition stays.
   final contradicted = switch (byCode) {
     false =>
-      noAnswer != null &&
-              !_negation.hasMatch(display.substring(0, noAnswer.start)) &&
-              !_deniesAfter.hasMatch(display.substring(noAnswer.end)) ||
-          _yesInside.hasMatch(display) && !_negation.hasMatch(display),
+      !_opensWithNo.hasMatch(c.display?.valueString?.trim() ?? '') &&
+          _isDoubtful(display),
     true => _yesButDenied.hasMatch(display),
     null => false,
   };
   return contradicted ? null : byCode;
+}
+
+/// Whether [display] makes a code of no doubtful: it says yes ("HIV
+/// positive"), or that there is no answer ("No test performed", "Pregnancy
+/// status unknown") without saying no first ("HIV antibody negative, RNA not
+/// done").
+bool _isDoubtful(String display) {
+  if (_noResult.hasMatch(display)) return true;
+  if (_yesInside.hasMatch(display) && !_negation.hasMatch(display)) return true;
+  final noAnswer = _noAnswerGiven.firstMatch(display);
+  return noAnswer != null &&
+      !_negation.hasMatch(display.substring(0, noAnswer.start)) &&
+      !_deniesAfter.hasMatch(display.substring(noAnswer.end));
 }
 
 /// Whether the whole of [text] says yes (true), no (false) or neither.
@@ -886,7 +890,7 @@ bool? _wordSays(String? text, {required bool ofNegative}) {
   return _yesWords.hasMatch(words) ||
           _opensWithYes.hasMatch(words) && !_yesButDenied.hasMatch(words) ||
           _saysPregnant.hasMatch(words) ||
-          _saysPositive.hasMatch(words)
+          _saysPositive.hasMatch(words) && !_otherPositive.hasMatch(words)
       ? true
       : null;
 }
@@ -933,14 +937,19 @@ final _noAnswerGiven = RegExp(
   caseSensitive: false,
 );
 
-/// "No test performed", "No results found" and "No HIV test on file, status
-/// unknown": the whole display, so that "No test evidence of HIV" stays a no.
+/// A no followed by a comment: "No - negative test", "Negative, confirmation
+/// pending". Read on the display as sent, dashes and all.
+final _opensWithNo = RegExp(
+  '^(no|neg|negative|none|never|absent|(not|non)[ -]?(detected|present'
+  r'|reactive|pregnant))(\s*[,;:.(/]|\s+[-\u2013\u2014]|\s*$)',
+  caseSensitive: false,
+);
+
+/// "No test performed", "No results available at this time". "No test evidence
+/// of HIV" is caught too, and the condition stays: the cautious reading.
 final _noResult = RegExp(
-  r'^no ((?!positive|negative)\w+ )?'
-  '(test results?|results?|information|data|answer|response|sample|test)'
-  '( (found|yet|done|performed|available|provided|given|recorded|reported'
-  '|received|obtained|on file|on record))*'
-  r'(\W*|\W.*\b(unknown|pending|not \w+)\W*)$',
+  r'\bno ((?!positive|negative)\w+ )?(results?|information|data|answer'
+  r'|response|sample|specimen|test(s|ing)?)\b',
   caseSensitive: false,
 );
 
@@ -969,15 +978,27 @@ final _yesWords = RegExp(
 final _opensWithYes = RegExp(r'^(pregnant\W+)?yes\b', caseSensitive: false);
 final _yesButDenied = RegExp(
   r'^yes\W+(but )?(negative|no|no longer( pregnant)?|not (anymore|any more)'
-  r'|not (currently |now )?pregnant)\W*$',
+  r'|not (currently |now )?pregnant)[\W\d]*$',
   caseSensitive: false,
 );
 
-/// "HIV positive" and "Positive, on ART": the test the question asks for. Not
-/// "O positive", "GBS positive" or "Mother HIV positive".
+/// "Positive pregnancy test", "Positive, no complications", "UPT positive".
 final _saysPositive = RegExp(
-  '^((hiv|hcg|pregnancy|urine|serum|blood|test|result|screen|antibody|ab|1|2)'
-  r'\W+)*positive(\W*$|,(?!.*\bnegative\b))',
+  r'^positive\b(?!.*\bnegative\b)'
+  r'|^((?!\b(no|non|not|never|false|neg|negative|without|denie[sd]'
+  r'|uninfected|seronegative)\b).)*\bpositive(\W*$| ?[,;(](?!.*\bnegative\b))',
+  caseSensitive: false,
+);
+
+/// A positive that answers another question: a blood group, another person or
+/// another infection. What is not listed here counts, the cautious reading.
+final _otherPositive = RegExp(
+  r'((^|[,;]\s*)((blood )?(group|type)\W+)?(a|b|ab|o|rh\w*)\W*(rh\w*\W*)?'
+  r'|\b(gbs|strep|covid|sars|flu|influenza|hepatitis|hbsag|hbv|hcv|syphilis'
+  '|rpr|chlamydia|gonorrh?ea|partner|spouse|husband|wife|boyfriend|mother'
+  r'|maternal|father|baby|donor|contact)\b.*)\bpositive\b'
+  r'|\bpositive for (gbs|strep|covid|sars|flu|influenza|hepatitis|hbsag|hbv'
+  r'|hcv|syphilis|chlamydia|gonorrh?ea|uti)\b',
   caseSensitive: false,
 );
 

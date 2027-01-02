@@ -982,6 +982,7 @@ series of any antigen.
   `_wordSays` and `_codingSays`: text that opens with "yes" is a yes whatever comment
   follows, unless the whole comment denies it ("Yes, no longer pregnant" is neither; "Yes, delivered" is a yes).
   Do not add comment words that take a yes back: each one tried lost real pregnancies.
+  A code of no whose words are in doubt ("No test performed") leaves the condition standing.
 - WHO mode: a record with the engine's own code and a chart code is read as two records
   (`recordParts`, 2027-01-02), so the own code neither hides the chart code nor lifts its
   allergy, remission or end rules; the general-code exceptions are listed there. CDC mode:
