@@ -4291,6 +4291,7 @@ lasting	An end date does not end it	http://snomed.info/sct	1388546002	Combined i
 lasting	An end date does not end it	http://snomed.info/sct	1388562008	Infection caused by Pneumocystis jirovecii with infection caused by human immunodeficiency virus
 lasting	An end date does not end it	http://snomed.info/sct	1388563003	Infection caused by Pneumocystis jirovecii with acquired immunodeficiency syndrome
 lasting	An end date does not end it	http://snomed.info/sct	15928141000119107	Human immunodeficiency virus infection with cognitive impairment
+lasting	An end date does not end it	http://snomed.info/sct	165816005	HIV detected
 lasting	An end date does not end it	http://snomed.info/sct	186706006	Human immunodeficiency virus infection constitutional disease
 lasting	An end date does not end it	http://snomed.info/sct	186707002	Human immunodeficiency virus infection with neurological disease
 lasting	An end date does not end it	http://snomed.info/sct	186708007	Human immunodeficiency virus infection with secondary clinical infectious disease
@@ -4403,6 +4404,7 @@ lasting	An end date does not end it	http://snomed.info/sct	263661007	Complement 
 lasting	An end date does not end it	http://snomed.info/sct	267460002	Congenital hypogammaglobulinemia
 lasting	An end date does not end it	http://snomed.info/sct	267524009	Constitutional aplastic anemia with malformation
 lasting	An end date does not end it	http://snomed.info/sct	276665006	Congenital acquired immune deficiency syndrome
+lasting	An end date does not end it	http://snomed.info/sct	276666007	Congenital human immunodeficiency virus positive status syndrome
 lasting	An end date does not end it	http://snomed.info/sct	281388009	HIV-related sclerosing cholangitis
 lasting	An end date does not end it	http://snomed.info/sct	28975000	Constitutional aplastic anemia
 lasting	An end date does not end it	http://snomed.info/sct	29272001	Chronic granulomatous disease, type I
@@ -4419,7 +4421,6 @@ lasting	An end date does not end it	http://snomed.info/sct	36138009	Congenital i
 lasting	An end date does not end it	http://snomed.info/sct	362993009	Autosomal recessive SCID (severe combined immunodeficiency disease)
 lasting	An end date does not end it	http://snomed.info/sct	363009005	Complement component deficiency
 lasting	An end date does not end it	http://snomed.info/sct	363040003	Congenital immunodeficiency involving the hematopoietic system
-lasting	An end date does not end it	http://snomed.info/sct	363265005	Predominant humoral immune deficiency
 lasting	An end date does not end it	http://snomed.info/sct	36980009	SCID (severe combined immunodeficiency) due to absent adenosine deaminase
 lasting	An end date does not end it	http://snomed.info/sct	37548006	Hypopigmentation-immunodeficiency disease
 lasting	An end date does not end it	http://snomed.info/sct	387759001	Chronic granulomatous disease

@@ -143,18 +143,19 @@ row for each vaccine. WER is the Weekly Epidemiological Record, year;volume(issu
 - A risk schedule stops once its condition has ended (both the injected-only polio
   schedule and the influenza and HPV ones): a child whose steroid course ended over 3
   months ago is on the routine polio schedule. A condition yet to start counts, because
-  a trip or a job is vaccinated for beforehand. HIV and the
-  primary immunodeficiencies do not end: an end date on one is ignored for every
-  vaccine, with a note to review the record. The list is by chart code ("lasting" in
-  `who_observation_codes.tsv`), so transient hypogammaglobulinemia of infancy does end. It
-  holds for any record type, and each code of a record speaks only for itself. IgA, IgM,
-  IgG subclass and specific antibody deficiency and idiopathic CD4 lymphocytopenia also
-  end: they can resolve (PubMed 30269248, 31129864, 41009569, 41229043, 37933937,
-  39294904, 18456875). So does a positive HIV test, which in an infant may be the
-  mother's antibodies. An ICD-10-CM code that is the only one for a lifelong disease does
-  not end, though it also covers conditions that do (D76.1, D80.1, D80.8, D84.89).
-  An Observation answered no, negative or not detected asserts nothing, in both modes. A current record of any of them still counts. The mother's HIV
-  infection (428571000124107) is not the child's. CDC mode is as it was.
+  a trip or a job is vaccinated for beforehand. HIV and the primary immunodeficiencies
+  do not end: an end date on one is ignored for every vaccine, with a note to review the
+  record. The list is by chart code ("lasting" in `who_observation_codes.tsv`), so
+  transient hypogammaglobulinemia of infancy does end. It holds for any record type, and
+  each code of a record speaks only for itself. IgA, IgM, IgG subclass and specific
+  antibody deficiency and idiopathic CD4 lymphocytopenia also end: they can resolve
+  (PubMed 30269248, 31129864, 41009569, 41229043, 37933937, 39294904, 18456875). So does
+  a positive HIV test recorded before 18 months of age, which may be the mother's
+  antibodies. A current record of any of these still counts. An ICD-10-CM code that is
+  the only one for a lifelong disease does not end, though it also covers conditions
+  that do (D76.1, D80.1, D80.8, D84.89). An Observation answered no, negative or not
+  detected asserts nothing, in both modes. The mother's HIV infection (428571000124107)
+  is not the child's. Nothing else changes in CDC mode.
 - A leukemia stated in remission with no date is over. An immunodeficiency,
   graft-versus-host disease or drug treatment stated resolved with no end date still
   counts: the waiting time after it cannot be worked out. Entering the date clears it.

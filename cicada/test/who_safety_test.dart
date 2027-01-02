@@ -1667,7 +1667,7 @@ void main() {
         ),
         'abatementDateTime': '2026-01-10',
       };
-      for (final own in ['003', '146', '246', '1022', '1073', '1074', '1075']) {
+      for (final own in ['003', '246', '1022', '1073', '1074', '1075']) {
         final r = child([pair(own, 'D83.9')]);
         expect(_status(r, 'MR'), SeriesStatus.contraindicated, reason: own);
         expect(_one(r, 'Polio').forecastCvxCodes, ['10'], reason: own);
@@ -1694,6 +1694,274 @@ void main() {
         isNot(contains('ended-record-still-counts')),
       );
       expect(_status(r, 'MR'), SeriesStatus.contraindicated);
+    });
+  });
+
+  // Found by the eighth outside review, 2027-01-02.
+  group('reviewed an eighth time', () {
+    final area = _condition(_own, '1012');
+    Map<String, dynamic> coded(String? system, String code, [String? text]) => {
+      'coding': [
+        {'system': ?system, 'code': code, 'display': ?text},
+      ],
+    };
+    const flag =
+        'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation';
+    Map<String, dynamic> observation(
+      String system,
+      String code, [
+      Map<String, dynamic> more = const {},
+      Map<String, dynamic> effective = const {
+        'effectiveDateTime': '2026-02-10',
+      },
+    ]) => {
+      'resourceType': 'Observation',
+      'id': 'o$code',
+      'status': 'final',
+      'code': coded(system, code),
+      'subject': {'reference': 'Patient/p'},
+      ...effective,
+      ...more,
+    };
+    const closed = {
+      'effectivePeriod': {'start': '2025-09-10', 'end': '2026-01-10'},
+    };
+    final negativeFlag = {
+      'interpretation': [coded(flag, 'NEG')],
+    };
+    Set<String?> asserted(
+      Map<String, dynamic> record, {
+      ForecastMode mode = ForecastMode.cdc,
+    }) {
+      setForecastMode(mode);
+      return {
+        for (final o in evaluateForForecast(
+          Parameters.fromJson({
+            'resourceType': 'Parameters',
+            'parameter': [
+              {'name': 'assessmentDate', 'valueDate': '2026-04-20'},
+              {
+                'name': 'patient',
+                'resource': {
+                  'resourceType': 'Patient',
+                  'id': 'p',
+                  'birthDate': '1996-07-10',
+                  'gender': 'female',
+                },
+              },
+              {'name': 'observation', 'resource': record},
+            ],
+          }),
+          mode: mode,
+        ).patient.observations.observation!)
+          o.observationCode,
+      };
+    }
+
+    test('a positive HIV test lasts unless made before 18 months', () {
+      final positive = {'valueCodeableConcept': coded(_snomed, '165816005')};
+      for (final (born, status) in [
+        ('2025-07-10', SeriesStatus.notComplete), // 2 months at the test
+        ('2024-03-11', SeriesStatus.notComplete), // one day under 18 months
+        ('2024-03-10', SeriesStatus.contraindicated), // 18 months
+        ('2012-07-10', SeriesStatus.contraindicated),
+      ]) {
+        for (final record in [
+          observation('http://loinc.org', '75325-1', positive, closed),
+          {
+            ..._condition(_snomed, '165816005', onset: '2025-09-10'),
+            'clinicalStatus': coded(
+              'http://terminology.hl7.org/CodeSystem/condition-clinical',
+              'inactive',
+            ),
+            'abatementDateTime': '2026-01-10',
+          },
+        ]) {
+          final r = _who(born, '2026-04-20', chart: [record, area]);
+          expect(
+            _status(r, 'BCG'),
+            status,
+            reason: '$born ${record['resourceType']}',
+          );
+        }
+      }
+    });
+
+    test('an own code that states the severity is not widened, and lasts '
+        'with the chart code beside it', () {
+      for (final (own, code) in [
+        ('146', 'D80.1'), ('146', 'D83.9'), ('149', 'D84.89'), //
+        ('151', 'D84.89'), ('152', 'D84.89'),
+      ]) {
+        for (final ended in [false, true]) {
+          final r = _who(
+            '2025-07-10',
+            '2026-04-20',
+            chart: [
+              {
+                ..._condition(_icd, code, onset: '2025-09-10'),
+                'code': {
+                  'coding': [
+                    {'system': _own, 'code': own},
+                    {'system': _icd, 'code': code},
+                  ],
+                },
+                if (ended) ...{
+                  'clinicalStatus': coded(
+                    'http://terminology.hl7.org/CodeSystem/condition-clinical',
+                    'inactive',
+                  ),
+                  'abatementDateTime': '2026-01-10',
+                },
+              },
+              area,
+            ],
+          );
+          final reason = '$own $code ended: $ended';
+          expect(_status(r, 'MR'), SeriesStatus.notComplete, reason: reason);
+          expect(
+            _status(r, 'Rotavirus'),
+            isNot(SeriesStatus.contraindicated),
+            reason: reason,
+          );
+          expect(
+            _status(r, 'BCG'),
+            SeriesStatus.contraindicated,
+            reason: reason,
+          );
+          expect(_one(r, 'Polio').forecastCvxCodes, ['10'], reason: reason);
+        }
+      }
+    });
+
+    test('every way of saying no is read, in both modes', () {
+      const loinc = 'http://loinc.org';
+      final noes = <Map<String, dynamic>>[
+        for (final c in [
+          '260385009', '260415000', '131194007', '2667000', //
+          '410516002', '410594000', '373067005', '60001007', '165815009',
+        ])
+          {'valueCodeableConcept': coded(_snomed, c)},
+        for (final c in [
+          'LA32-8', 'LA6577-6', 'LA11883-8', 'LA9634-2', //
+          'LA15256-3', 'LA26683-5',
+        ])
+          {'valueCodeableConcept': coded(loinc, c)},
+        for (final (system, c) in [
+          ('http://terminology.hl7.org/CodeSystem/v2-0136', 'N'),
+          ('http://terminology.hl7.org/CodeSystem/v2-0532', 'NP'),
+          ('urn:oid:2.16.840.1.113883.12.136', 'N'),
+          (null, 'N'),
+        ])
+          {'valueCodeableConcept': coded(system, c)},
+        {'valueCodeableConcept': coded('http://local', 'X1', 'No')},
+        for (final t in [
+          'No',
+          'Negative',
+          'not detected',
+          'Non-reactive',
+          'N',
+        ]) ...[
+          {'valueString': t},
+          {
+            'valueCodeableConcept': {'text': t},
+          },
+        ],
+        {'valueBoolean': false},
+        for (final (system, c) in [
+          (flag, 'NEG'), (flag, 'ND'), (flag, 'NR'), //
+          ('urn:oid:2.16.840.1.113883.5.83', 'NEG'),
+          ('urn:oid:2.16.840.1.113883.12.78', 'NEG'),
+        ])
+          {
+            'interpretation': [coded(system, c)],
+          },
+      ];
+      for (final no in noes) {
+        for (final mode in ForecastMode.values) {
+          expect(
+            asserted(observation(_snomed, '86406008', no), mode: mode),
+            isNot(contains('186')),
+            reason: '$mode $no',
+          );
+        }
+        expect(
+          asserted(observation(_snomed, '77386006', no)),
+          isNot(contains('007')),
+          reason: 'pregnancy $no',
+        );
+      }
+    });
+
+    test('a yes, an unknown or a sentence is not a no, and a negative flag '
+        'does not undo a yes', () {
+      final answers = <Map<String, dynamic>>[
+        {},
+        {'valueBoolean': true},
+        {'valueCodeableConcept': coded(_snomed, '10828004')},
+        {
+          'valueCodeableConcept': coded(
+            'http://terminology.hl7.org/CodeSystem/v2-0532',
+            'Y',
+          ),
+        },
+        {
+          'valueCodeableConcept': coded(
+            'http://terminology.hl7.org/CodeSystem/v2-0532',
+            'UNK',
+          ),
+        },
+        {'valueString': 'Yes'},
+      ];
+      for (final answer in answers) {
+        for (final mode in ForecastMode.values) {
+          for (final more in [
+            answer,
+            if (answer.isNotEmpty) {...answer, ...negativeFlag},
+          ]) {
+            expect(
+              asserted(observation(_snomed, '86406008', more), mode: mode),
+              contains('186'),
+              reason: '$mode $more',
+            );
+          }
+        }
+      }
+      expect(
+        asserted(
+          observation(_snomed, '86406008', {
+            'valueString': 'No change since the last visit',
+          }),
+        ),
+        contains('186'),
+      );
+    });
+
+    test('a negative test is what 243 and 074 state; only a plain no denies '
+        'them', () {
+      for (final own in ['243', '074']) {
+        for (final (more, holds) in [
+          (negativeFlag, true),
+          ({'valueCodeableConcept': coded(_snomed, '260415000')}, true),
+          ({'valueString': 'Negative'}, true),
+          ({'valueString': 'No'}, false),
+          ({'valueBoolean': false}, false),
+          ({'valueCodeableConcept': coded(_snomed, '373067005')}, false),
+        ]) {
+          expect(
+            asserted(observation(_own, own, more)).contains(own),
+            holds,
+            reason: '$own $more',
+          );
+        }
+      }
+    });
+
+    test('a transplant date answered no is still a transplant date record', () {
+      expect(
+        asserted(observation(_own, '171', {'valueBoolean': false})),
+        contains('171'),
+      );
     });
   });
 }

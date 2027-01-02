@@ -797,6 +797,7 @@ class PatientForAssessment extends _$PatientForAssessment {
       for (final obs in observationsFromCodeableConcept(
         pair.code,
         results: pair.results,
+        infant: madeBefore18Months(pair.period, bd),
       )) {
         // DELIBERATE DEVIATION (no CDSi rule covers chart codes): a
         // MedicationStatement, MedicationRequest or MedicationAdministration

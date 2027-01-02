@@ -285,7 +285,7 @@
     "snomed_roots": []
   },
   "_lasting": {
-    "why": "Polio position paper 2022: 'Individuals with primary immunodeficiency disorders should not be vaccinated with OPV'. HIV and a primary immunodeficiency do not end, so an end date on the record (a closed problem-list entry) is ignored and noted for the clinician. Not transient hypogammaglobulinemia or transient immunodeficiency of infancy, nor anything acquired. Not a positive HIV test alone either (165816005 and its kin): an infant's antibodies may be the mother's and go. An ICD-10-CM code that is the only one for a lifelong disease stays, though it takes in others that end: D80.1 (common variable agammaglobulinemia), D76.1 (familial hemophagocytic reticulosis), D80.8 (kappa light chain deficiency), D84.89 (natural killer cell deficiency). The chart cannot say which, and the note asks for a review. SNOMED has a code for each, so its general codes end.",
+    "why": "Polio position paper 2022: 'Individuals with primary immunodeficiency disorders should not be vaccinated with OPV'. HIV and a primary immunodeficiency do not end, so an end date on the record (a closed problem-list entry) is ignored and noted for the clinician. Not transient hypogammaglobulinemia or transient immunodeficiency of infancy, nor anything acquired. Not an HIV antibody test alone either. A positive HIV test (165816005) lasts only when recorded at 18 months of age or later; before that the antibodies may be the mother's and go (the engine checks the age). An ICD-10-CM code that is the only one for a lifelong disease stays, though it takes in others that end: D80.1 (common variable agammaglobulinemia), D76.1 (familial hemophagocytic reticulosis), D80.8 (kappa light chain deficiency), D84.89 (natural killer cell deficiency). The chart cannot say which, and the note asks for a review. SNOMED has a code for each, so its general codes end.",
     "observations": [
       "145",
       "147",
@@ -358,8 +358,7 @@
       "190980000",
       "234535004",
       "1144933009",
-      "165816005",
-      "276666007"
+      "363265005"
     ],
     "icd10cm": [
       "D84.0"

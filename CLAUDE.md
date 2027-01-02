@@ -972,10 +972,11 @@ series of any antigen.
   the WHO data by script, change `lib/generated_files/who/*.json`, then
   `dart run lib/write_who_workbooks.dart --from-json` (stops unless every workbook
   parses back the same), then `main.dart --who`.
-- An Observation coded as a condition and answered no (false, a coded no, a negative
-  interpretation) asserts nothing, in both modes (`observationSaysNo`, 2027-01-02; 171
+- An Observation coded as a condition and answered no (false, a coded no, the word, or a
+  negative interpretation with no coded value) asserts nothing, in both modes (`observationSaysNo`, 2027-01-02; 171
   keeps its own reading). Before, "HIV infection: negative" counted as HIV. Unknown is
-  not read as no.
+  not read as no, a yes with a negative flag stays a yes, and for 074 and 243 (negative
+  findings themselves) only a plain no denies.
 - WHO mode: a risk series stops once every record of its observation has ended, except
   lifelong ones; one yet to start counts (`applicableIndications`, `_hasEnded`). An end
   date on HIV or a primary immunodeficiency is ignored for indications and
