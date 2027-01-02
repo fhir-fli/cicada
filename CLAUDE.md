@@ -979,8 +979,9 @@ series of any antigen.
   not read as no, any yes in the value (or a value naming the condition) beats a no beside it, an
   interpretation of N is Normal, and for 074 and 243 (negative
   findings themselves) only a plain no denies. Words in a display or in text are read by
-  `_wordSays` and `_codingSays`: "Yes, no complications" and "Pregnant, 12 weeks" are a yes,
-  "Yes, delivered" is neither.
+  `_wordSays` and `_codingSays`: text that opens with "yes" is a yes whatever comment
+  follows, unless the whole comment ends or denies it ("Yes, delivered 2026-03-01" is neither).
+  Do not add comment words that take a yes back: each one tried lost real pregnancies.
 - WHO mode: a record with the engine's own code and a chart code is read as two records
   (`recordParts`, 2027-01-02), so the own code neither hides the chart code nor lifts its
   allergy, remission or end rules; the general-code exceptions are listed there. CDC mode:

@@ -1307,6 +1307,24 @@ bool _isOpenRequest(ServiceRequest request) =>
     request.intent.toString() != 'option' &&
     request.doNotPerform?.valueBoolean != true;
 
+/// Whether the answer's words say the habit is over.
+bool _saysQuit(Observation observation) {
+  final value = observation.valueX;
+  final words = [
+    if (value is FhirString) value.valueString,
+    if (value is CodeableConcept) ...[
+      value.text?.valueString,
+      for (final c in value.coding ?? const <Coding>[]) c.display?.valueString,
+    ],
+  ];
+  return words.any(
+    (w) => RegExp(
+      r'\b(quit|former|formerly|ex|stopped|previous|previously)\b',
+      caseSensitive: false,
+    ).hasMatch(w ?? ''),
+  );
+}
+
 /// The concept an Observation asserts, as the published guides send it
 /// (TEST-RESOURCE-REVIEW.md):
 /// - a social-history Observation (occupation LOINC 11341-5, smoking status
@@ -1362,8 +1380,10 @@ CodeableConcept? _observationConcept(Observation observation) {
     // A code beside the question that names a condition (007, or SNOMED CT
     // 77386006, beside 82810-3) stands when the answer is yes, or when there
     // is none and no reason given for that. Any other answer, "not yet
-    // confirmed", "unknown" or "never smoked" too, is the answer.
-    if (((observationAnswer(observation) ?? false) ||
+    // confirmed", "unknown" or "never smoked" too, is the answer. "Yes, quit
+    // 2019" to the smoking question is no smoker.
+    if (!(!pregnancyStatus && _saysQuit(observation)) &&
+        ((observationAnswer(observation) ?? false) ||
             observation.valueX == null &&
                 observation.dataAbsentReason == null) &&
         (value == null || observationsFromCodeableConcept(value).isEmpty) &&

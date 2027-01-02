@@ -864,7 +864,8 @@ bool? _codingSays(Coding c, {required bool ofNegative}) {
   final contradicted = switch (byCode) {
     false =>
       noAnswer != null &&
-              !_negation.hasMatch(display.substring(0, noAnswer.start)) ||
+              !_negation.hasMatch(display.substring(0, noAnswer.start)) &&
+              !_deniesAfter.hasMatch(display.substring(noAnswer.end)) ||
           _yesInside.hasMatch(display) && !_negation.hasMatch(display),
     true => _yesButOver.hasMatch(display),
     null => false,
@@ -878,7 +879,8 @@ bool? _wordSays(String? text, {required bool ofNegative}) {
   if (_plainNo.hasMatch(words)) return false;
   if (!ofNegative && _negativeWords.hasMatch(words)) return false;
   return _yesWords.hasMatch(words) ||
-          _opensWithYes.hasMatch(words) && !_yesButOver.hasMatch(words)
+          _opensWithYes.hasMatch(words) && !_yesButOver.hasMatch(words) ||
+          _saysPregnant.hasMatch(words)
       ? true
       : null;
 }
@@ -919,9 +921,16 @@ final _negation = RegExp(
 /// Words that say there is no answer: "Not obtained", "Pregnancy status
 /// unknown".
 final _noAnswerGiven = RegExp(
-  r'\b(unknown|pending|awaiting|declined|refused|indeterminate|inconclusive'
+  r'\b(no (results?|information|data|answer|response|sample|(\w+ )?test)'
+  '|unknown|pending|awaiting|declined|refused|indeterminate|inconclusive'
   '|cancell?ed|not (known|done|obtained|performed|tested|asked|available'
   r'|recorded|applicable|determined|collected|reported|assessed))\b',
+  caseSensitive: false,
+);
+
+/// "LMP unknown, not pregnant" is a no.
+final _deniesAfter = RegExp(
+  r'\b(not (currently )?pregnant|negative)\b',
   caseSensitive: false,
 );
 
@@ -936,28 +945,36 @@ final _yesWords = RegExp(
   caseSensitive: false,
 );
 
-/// "Yes, pregnant", "Yes, no complications" and "Pregnant, 12 weeks" are a
-/// yes, as version 2 sends them in text when the answer names no coding system.
-const String _yesOpening =
-    r'^(yes|((the )?(patient|pt|she) (is )?|is )?(currently )?pregnant)\b';
-final _opensWithYes = RegExp(_yesOpening, caseSensitive: false);
-
-/// What, straight after a yes, says it has ended or takes it back: "Yes,
-/// delivered 2026-03-01", "Yes, quit 2019", "Pregnant: no".
-final _yesButOver = RegExp(
-  '$_yesOpening\\W*((but|and|now|recently|has|just|status) )*'
-  '(${_endedWords.join('|')})(\\b|\$)',
+/// Text that opens with "yes" is a yes whatever comment follows ("Yes, unknown
+/// EDD"), as version 2 sends it when the answer names no coding system. Only
+/// an ending or a denial that is the whole comment, but for a date, takes it
+/// back: "Yes, delivered 2026-03-01". Read more of the comment than that and
+/// "Yes, previous C-section" stops being a pregnancy.
+final _opensWithYes = RegExp(
+  r'^(pregnant ?[:?]\W*)?yes\b',
   caseSensitive: false,
 );
-const List<String> _endedWords = [
-  'delivered', 'miscarried', 'aborted', 'terminated', 'post ?partum',
-  'breast ?feeding', 'lactating', 'quit', 'stopped', 'ended', 'former',
-  'formerly', 'ex', 'previous', 'previously', 'in the past',
-  'in (19|20)[0-9][0-9]', 'last year', 'negative', 'unknown', 'denie[sd]',
-  'never', 'no longer', 'no more',
-  'not (currently |now )?(pregnant|known|sure|anymore|any more)',
-  r'(no|n|not)\W*$', //
-];
+final _yesButOver = RegExp(
+  r'^yes\W+(but )?(delivered|miscarried|post ?partum|negative'
+  r'|not (currently |now )?pregnant)[\W\d]*$',
+  caseSensitive: false,
+);
+
+/// A statement of pregnancy with its stage, or with a comment after a comma:
+/// "Pregnant - 2nd trimester", "Pregnant, no complications". Anything else
+/// after the word is not read, since "Pregnant: No, LMP 2026-04-01" and
+/// "Pregnant or breastfeeding: No" only repeat the question.
+final _saysPregnant = RegExp(
+  '^((the )?(patient|pt|she) (is )?|is )?(currently )?pregnant'
+  r'(\.?$|\W*(at )?((about|approx\w*) )?'
+  r'([0-9]{1,2}( [0-9]/7|\+[0-9])? ?(w|wks?|weeks?|months?)\b'
+  '|(1st|2nd|3rd|first|second|third) trimester)'
+  r'|,(?!.*([:?]|\bnot\b|\bdenie[sd]\b))'
+  r'(?!\W*(no|none|false|n/?a|(status )?unknown|declined|pending|delivered'
+  '|miscarried|post ?partum|previously|formerly|in the past'
+  r'|in (19|20)[0-9]{2}|last year)[\W\d]*$).*$)',
+  caseSensitive: false,
+);
 
 /// The published codes that answer yes, each display read 2027-01-02 on
 /// tx.fhir.org (SNOMED CT, LOINC).
