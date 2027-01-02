@@ -37,6 +37,42 @@ const String _whoCurrentCancer = '1073';
 /// WHO data's 1074, an immunodeficiency not known to be mild.
 const String _whoImmunodeficiency = '1074';
 
+/// The observations a lifelong condition keeps whatever its record's end date:
+/// those that stand for the immunodeficiency itself, not for a cancer, a
+/// transplant or a treatment the same code may also name.
+const Set<String> _whoLastingObservations = {
+  '003', '145', '146', '147', '148', '149', '150', '151', '152', '153', //
+  '154', '155', '186', '246', '1072', '1074', '1076',
+};
+
+/// Those of them a record naming the observation itself keeps too. Not 003,
+/// 246 and 1074, which hold acquired conditions; not 146, which holds
+/// transient hypogammaglobulinemia of infancy.
+const Set<String> _whoLastingWhenDirect = {
+  '145', '147', '148', '149', '150', '151', '152', '153', //
+  '154', '155', '186', '1072', '1076',
+};
+
+/// Whether, in WHO mode, an end date on a record coded [code] leaves its
+/// observation [observation] standing. HIV and the primary immunodeficiencies
+/// do not end, and WHO rules oral polio vaccine out for "Individuals with
+/// primary immunodeficiency disorders" (polio position paper, WER
+/// 2022;97(25)), so the end is a closed record, not a cure. The list is by
+/// chart code (crosswalk/who_observation_codes.json, _lasting), because one
+/// observation holds lifelong, transient and acquired conditions.
+bool _whoEndIgnored(CodeableConcept? code, String? observation) =>
+    currentForecastMode == ForecastMode.who &&
+    (isDirectCdsiCode(code)
+        ? _whoLastingWhenDirect.contains(observation)
+        : _whoLastingObservations.contains(observation) &&
+              (code?.coding ?? const <Coding>[]).any(
+                (c) =>
+                    c.system != null &&
+                    (whoLastingCodes[canonicalCodeSystem(c.system.toString())]
+                            ?.contains(c.code?.toString()) ??
+                        false),
+              ));
+
 /// The observations WHO mode adds for a chart code,
 /// beside whatever the reviewed map asserts for it: conditions WHO names as
 /// contraindications and no CDSi observation stands for (1072 to 1076), and a
@@ -129,6 +165,7 @@ List<ObservationVerdict> conditionObservationVerdicts(
         else
           (
             observation: obs.copyWith(
+              endIgnored: _whoEndIgnored(condition.code, obs.observationCode),
               period: countsOnItsDateOnly(condition.code)
                   ? _onItsDate(illness)
                   : _byEndRule(
@@ -136,6 +173,10 @@ List<ObservationVerdict> conditionObservationVerdicts(
                       condition,
                       period,
                       birthdate,
+                      endIgnored: _whoEndIgnored(
+                        condition.code,
+                        obs.observationCode,
+                      ),
                     ),
             ),
             assertion: d.assertion,
@@ -167,8 +208,9 @@ Period _byEndRule(
   String? code,
   Condition condition,
   Period given,
-  VaxDate birthdate,
-) {
+  VaxDate birthdate, {
+  bool endIgnored = false,
+}) {
   // What a transplant record (004, 171) says about when the transplant was
   // ([TransplantWhen]): OpenEvidence 2026-12-29
   // (oe_answers/undated-transplant-hib-2026-12-29.md). A recipient record
@@ -201,7 +243,7 @@ Period _byEndRule(
     );
   }
   final end = VaxDate.tryFhir(period.end);
-  if (observationIgnoresEnd(code) && end != null) {
+  if ((endIgnored || observationIgnoresEnd(code)) && end != null) {
     return Period(
       start: period.start,
       end: end.change('1 day').toFhirDateTime(),

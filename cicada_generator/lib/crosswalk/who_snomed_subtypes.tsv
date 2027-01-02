@@ -2,6 +2,7 @@ root	code	display
 1003550007	1003550007	Agenesis of thymus
 108631000119101	108631000119101	History of autologous bone marrow transplant
 109989006	109989006	Multiple myeloma
+109989006	122981000119101	Plasma cell leukemia in relapse
 109989006	277579002	Light chain myeloma
 109989006	277580004	Non-secretory myeloma
 109989006	285420006	IgA myeloma
@@ -14,6 +15,7 @@ root	code	display
 109989006	425657001	Osteosclerotic myeloma
 109989006	440422002	Asymptomatic multiple myeloma
 109989006	441313008	Indolent multiple myeloma
+109989006	452291000124109	Relapse multiple myeloma
 109989006	739301006	Osteoporosis co-occurrent and due to multiple myeloma
 109989006	94704006	Multiple myeloma in remission
 109989006	95209008	Plasma cell leukemia in remission
@@ -103,6 +105,7 @@ root	code	display
 118599009	404157000	Specific skin infiltration in Hodgkin's disease
 118599009	426071002	Hodgkin's disease in remission
 118599009	426885008	Hodgkin's disease, lymphocytic depletion of lymph nodes of head
+118599009	461311000124107	Refractory Hodgkin's lymphoma
 118599009	685231000119109	Hodgkin disease, lymphocytic depletion of lymph nodes of axilla
 118599009	685251000119103	Hodgkin disease, lymphocytic depletion of lymph nodes of inguinal region
 118599009	685291000119108	Hodgkin disease of lymph nodes of inguinal region
@@ -163,6 +166,8 @@ root	code	display
 118600007	1157162007	Intravascular large B-cell lymphoma
 118600007	1162264008	Malignant lymphoma of uveal tract
 118600007	116701000119101	Marginal zone lymphoma of lymph nodes of pelvis
+118600007	116711000119103	Marginal zone lymphoma of inguinal lymph node
+118600007	116741000119104	Marginal zone lymphoma of thoracic lymph node
 118600007	116811000119106	Non-Hodgkin lymphoma of central nervous system metastatic to lymph node of lower limb
 118600007	116821000119104	Non-Hodgkin lymphoma of central nervous system metastatic to lymph node of upper limb
 118600007	116841000119105	Marginal zone lymphoma of lymph nodes of multiple sites
@@ -172,6 +177,9 @@ root	code	display
 118600007	116891000119102	Mantle cell lymphoma of lymph nodes of lower limb
 118600007	116911000119100	Mantle cell lymphoma of lymph nodes of upper limb
 118600007	116941000119101	Mantle cell lymphoma of lymph nodes of thorax
+118600007	117061000119101	Peripheral T-cell lymphoma of spleen
+118600007	117091000119108	Peripheral T-cell lymphoma of axillary lymph node
+118600007	117111000119100	Peripheral T-cell lymphoma of thoracic lymph node
 118600007	117211000119105	Peripheral T-cell lymphoma of lymph nodes of multiple sites
 118600007	1172704005	High grade B-cell lymphoma with MYC and BCL2 and/or BCL6 rearrangements
 118600007	118599009	Hodgkin's disease
@@ -514,11 +522,17 @@ root	code	display
 118600007	449318001	Non-Hodgkin's lymphoma of prostate
 118600007	449418000	Follicular non-Hodgkin's lymphoma of testis
 118600007	449419008	Follicular non-Hodgkin's lymphoma of intestine
+118600007	450521000124109	Marginal zone lymphoma of axillary lymph node
+118600007	456911000124108	Diffuse non-Hodgkin's lymphoma Lugano stage III
+118600007	461311000124107	Refractory Hodgkin's lymphoma
 118600007	519495561000119103	Mycosis fungoides in remission
 118600007	58961005	Lethal midline granuloma
 118600007	682161000119102	ALK-negative anaplastic large cell lymphoma of spleen
 118600007	682571000119104	B-cell lymphoma of lymph nodes of upper limb
 118600007	682581000119101	B-cell lymphoma of lymph nodes of lower limb
+118600007	68261000119102	Diffuse non-Hodgkin's lymphoma Lugano stage I
+118600007	68271000119108	Diffuse non-Hodgkin's lymphoma Lugano stage II
+118600007	68291000119109	Diffuse non-Hodgkin's lymphoma Lugano stage IV
 118600007	682941000119104	Burkitt lymphoma of lymph nodes of axilla
 118600007	682971000119106	Burkitt lymphoma of lymph nodes of inguinal region
 118600007	684791000119103	Follicular non-Hodgkin lymphoma of lymph nodes of upper limb
@@ -633,12 +647,17 @@ root	code	display
 118600007	95230004	Reticulosarcoma of lymph nodes of multiple sites
 118600007	95231000	Reticulosarcoma of spleen
 118600007	95263006	Sézary's disease of spleen
+128462008	103511000119103	Melanoma carcinomatosis
 128462008	105041000119109	Metastatic squamous cell carcinoma to lung
 128462008	105051000119106	Metastatic undifferentiated large cell carcinoma to lung
 128462008	107811000119106	Metastatic small cell neuroendocrine carcinoma to liver
 128462008	107831000119101	Metastatic squamous cell carcinoma to liver
 128462008	1079531000119106	Metastatic malignant neoplasm to left kidney
 128462008	1079541000119102	Metastatic malignant neoplasm to right kidney
+128462008	108101000119101	Malignant melanoma metastatic to kidney
+128462008	108131000119108	Small cell carcinoma metastatic to kidney
+128462008	108201000119105	Secondary undifferentiated large cell malignant neoplasm of kidney
+128462008	108211000119108	Secondary adenocarcinoma of kidney
 128462008	1082601000112109	Metastatic malignant neoplasm to viscera
 128462008	1155991005	Metastatic malignant neoplasm to leptomeninges
 128462008	116811000119106	Non-Hodgkin lymphoma of central nervous system metastatic to lymph node of lower limb
@@ -948,6 +967,7 @@ root	code	display
 128462008	1339051005	Metastatic germinoma
 128462008	1343682000	Metastatic well-differentiated neuroendocrine tumor to lung
 128462008	134421000	Pathologic fracture of bone at site of metastatic neoplasm
+128462008	135091000119106	Metastatic neuroendocrine carcinoma to peritoneum
 128462008	1359858006	Metastatic carcinoma to vermilion of upper lip
 128462008	1373720007	Metastatic malignant meningioma
 128462008	140633841000119106	Metastatic well-differentiated neuroendocrine tumor to regional lymph node
@@ -988,6 +1008,7 @@ root	code	display
 128462008	188645002	Leukemic reticuloendotheliosis of lymph nodes of head, face and neck
 128462008	188648000	Leukemic reticuloendotheliosis of lymph nodes of axilla and upper limb
 128462008	188649008	Leukemic reticuloendotheliosis of lymph nodes of inguinal region and lower limb
+128462008	19090001000004101	Metastatic neoplasm of left basal ganglia
 128462008	230156002	Malignant meningitis
 128462008	233940007	Pulmonary neoplasm embolism
 128462008	236512004	Leukemic infiltrate of kidney
@@ -1069,6 +1090,9 @@ root	code	display
 128462008	449631002	Metastatic malignant neoplasm to skin of upper arm
 128462008	449632009	Metastatic malignant neoplasm to lower leg
 128462008	449633004	Metastatic malignant neoplasm to upper arm
+128462008	457721000124104	Metastatic non-small cell lung cancer
+128462008	458321000124102	Metastatic urothelial carcinoma
+128462008	458581000124106	Metastatic HER2 positive gastroesophageal junction cancer
 128462008	543826841000119109	Metastatic well-differentiated neuroendocrine tumor to right lung
 128462008	702392008	Metastatic renal cell carcinoma
 128462008	704152002	Metastatic neuroblastoma
@@ -1083,10 +1107,12 @@ root	code	display
 128462008	836274002	Carcinomatosis of peritoneum
 128462008	836486002	Lymphomatous infiltrate of kidney
 128462008	866087009	Pathologic fracture of vertebra at site of metastatic neoplasm
+128462008	91181000119105	Squamous cell carcinoma metastatic to pleura
 128462008	91191000119108	Metastatic adenocarcinoma to pleura
 128462008	91211000119109	Metastatic small cell neuroendocrine carcinoma to pleura
 128462008	91221000119102	Metastatic malignant melanoma to pleura
 128462008	91231000119104	Metastatic adenocarcinoma to skin
+128462008	91251000119105	Small cell carcinoma metastatic to skin
 128462008	91271000119101	Metastatic squamous cell carcinoma to bone
 128462008	91281000119103	Metastatic adenocarcinoma to bone
 128462008	93144003	Leukemic reticuloendotheliosis of intra-abdominal lymph nodes
@@ -1125,6 +1151,7 @@ root	code	display
 128462008	94185003	Metastatic malignant neoplasm to biliary tract
 128462008	94186002	Metastatic malignant neoplasm to urinary bladder
 128462008	94187006	Metastatic malignant neoplasm to blood vessel of abdomen
+128462008	941871000124103	Metastatic neoplasm of right basal ganglia
 128462008	94189009	Metastatic malignant neoplasm to blood vessel of axilla
 128462008	94190000	Metastatic malignant neoplasm to blood vessel of buttock
 128462008	94191001	Metastatic malignant neoplasm to blood vessel of face
@@ -1600,6 +1627,8 @@ root	code	display
 128462008	94681006	Metastatic malignant neoplasm to vulva
 128462008	94682004	Metastatic malignant neoplasm to Waldeyer's ring
 128462008	94683009	Metastatic malignant neoplasm to zygomatic bone
+128462008	96901000119105	Prostate cancer metastatic to eye
+128462008	97051000119105	Malignant melanoma metastatic to pancreas
 152621000119105	152621000119105	History of allotransplantation of bone marrow
 153351000119102	153351000119102	History of peripheral stem cell transplant
 161665007	161665007	History of renal transplant
@@ -2296,9 +2325,11 @@ root	code	display
 234646005	1144908006	Late chronic graft-versus-host disease
 234646005	1144963000	Acute on chronic graft-versus-host disease
 234646005	1177120001	Bronchiolitis obliterans syndrome following allogeneic stem cell transplant
+234646005	121121000119106	Acute graft-versus-host reaction following bone marrow transplant
 234646005	121131000119109	Chronic graft versus host disease after transplantation of bone marrow
 234646005	1268379007	Graft versus host disease of intestine
 234646005	128621000119106	Acute on chronic graft versus host disease following transplant of kidney
+234646005	128631000119109	Chronic graft-versus-host disease following kidney transplant
 234646005	128641000119100	Acute graft-versus-host disease following transplant of kidney
 234646005	128651000119103	Graft-versus-host disease following transplant of kidney
 234646005	1388530005	Musculoskeletal chronic graft versus host disease
@@ -3450,10 +3481,16 @@ root	code	display
 93143009	118613001	Hairy cell leukemia
 93143009	1187123005	Mixed phenotype acute leukemia
 93143009	12281000132104	Relapsing acute myeloid leukemia
+93143009	122881000119107	Chronic monocytic leukemia in relapse
+93143009	122901000119109	Myeloid leukemia in relapse
 93143009	12291000132102	Refractory acute myeloid leukemia
+93143009	122951000119108	Lymphoid leukemia in relapse
+93143009	122961000119105	Chronic lymphoid leukemia in relapse
+93143009	122981000119101	Plasma cell leukemia in relapse
 93143009	12301000132103	Acute lymphoid leukemia relapse
 93143009	12311000132101	Refractory acute lymphoid leukemia
 93143009	1237368006	Acute myeloid leukemia with BCR-ABL1
+93143009	123781000119107	Chronic leukemia in relapse
 93143009	1264458000	Acute undifferentiated leukemia
 93143009	127225006	Chronic myelomonocytic leukemia
 93143009	188645002	Leukemic reticuloendotheliosis of lymph nodes of head, face and neck
@@ -3534,6 +3571,8 @@ root	code	display
 93143009	445448008	Acute myeloid leukemia with myelodysplasia-related changes
 93143009	61291000119103	Disorder of central nervous system co-occurrent and due to acute lymphoid leukemia in remission
 93143009	61301000119102	Disorder of central nervous system co-occurrent and due to acute lymphoid leukemia
+93143009	61311000119104	Acute myeloid leukemia, minimal differentiation, FAB M0 in remission
+93143009	61321000119106	Acute myeloid leukemia without maturation, FAB M1 in remission
 93143009	681461000119102	Relapsing acute basophilic leukemia
 93143009	681471000119108	Acute basophilic leukemia in remission
 93143009	683161000119108	Chronic myelomonocytic leukemia in remission

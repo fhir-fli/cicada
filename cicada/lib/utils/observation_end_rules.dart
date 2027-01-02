@@ -53,6 +53,12 @@ const String artBeginObservation = '120';
 bool observationIgnoresEnd(String? code) =>
     lastingObservations.contains(code) || transplantObservations.contains(code);
 
+/// Whether an end date leaves [observation] as it was, by its own rule or by
+/// what its record names ([VaxObservation.endIgnored]).
+bool _ignoresEnd(VaxObservation observation) =>
+    observation.endIgnored ||
+    observationIgnoresEnd(observation.observationCode);
+
 /// How long an observation keeps its contraindication around the record's
 /// dates, as CDC writes them ("3 months", "48 hours"): [before] a therapy
 /// starts; [afterEvent] from an immune globulin or blood product given, its
@@ -197,8 +203,7 @@ List<VaxObservation> withEndRules(List<VaxObservation> observations) {
       // it takes the wait and not the plain "ignore the end".
       if (waits[o.observationCode] case final w? when w.afterEvent != null)
         o.copyWith(period: _waited(o.period, w))
-      else if (observationIgnoresEnd(o.observationCode) &&
-          o.period?.end != null)
+      else if (_ignoresEnd(o) && o.period?.end != null)
         o.copyWith(period: Period(start: o.period!.start))
       else if (waits[o.observationCode] case final w?)
         o.copyWith(period: _waited(o.period, w))
@@ -257,7 +262,8 @@ List<ClinicalNote> endedLastingNotes(
   final notes = <ClinicalNote>[];
   final codes = {
     for (final o in observations)
-      if (lastingObservations.contains(o.observationCode)) o.observationCode!,
+      if (lastingObservations.contains(o.observationCode) || o.endIgnored)
+        o.observationCode!,
   };
   for (final code in codes.toList()..sort()) {
     final mine = observations.where((o) => o.observationCode == code);
@@ -274,6 +280,7 @@ List<ClinicalNote> endedLastingNotes(
     if (mine.any(open)) continue;
     final ended = mine.where(
       (o) =>
+          (lastingObservations.contains(code) || o.endIgnored) &&
           o.period?.end != null &&
           (VaxDate.tryFhir(o.period?.start) ?? VaxDate.min()) <= assessedOn,
     );

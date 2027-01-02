@@ -16,17 +16,29 @@ Usage: who_snomed_word_search.py
 """
 import concurrent.futures
 import csv
-import json
 import os
 import sys
-import urllib.parse
-import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_who_observation_codes as codes  # noqa: E402
+import umls_snomed  # noqa: E402
+
+UMLS = '/home/grey/dev/graiai/2025AB/META'
 
 CLINICAL = ('404684003', '243796009', '272379006')  # finding, situation, event
 PROCEDURE = ('71388002',)
+# Immunosuppressive drugs, for "Administration of tocilizumab" and the like.
+DRUGS = (
+    'abatacept abrocitinib adalimumab alemtuzumab anakinra anifrolumab '
+    'antithymocyte avacopan azathioprine baricitinib basiliximab belatacept '
+    'belimumab canakinumab certolizumab cladribine cyclophosphamide '
+    'cyclosporin ciclosporin daclizumab eculizumab etanercept everolimus '
+    'fingolimod golimumab guselkumab infliximab ixekizumab leflunomide '
+    'lenalidomide mercaptopurine mycophenolate natalizumab ocrelizumab '
+    'ofatumumab pomalidomide risankizumab rituximab ruxolitinib sarilumab '
+    'secukinumab siltuximab sirolimus tacrolimus teriflunomide thalidomide '
+    'tioguanine tocilizumab tofacitinib upadacitinib ustekinumab vedolizumab '
+    'voclosporin').split()
 WORDS = {
     CLINICAL: [
         'human immunodeficiency virus', 'HIV', 'AIDS', 'leukemia', 'lymphoma',
@@ -50,13 +62,17 @@ WORDS = {
         'hematopoietic neoplasm', 'hematologic neoplasm',
         'hematological malignancy', 'antibody deficiency', 'near-normal',
         'immunoglobulin deficiency', 'dyskeratosis congenita',
-        'bone marrow depression', 'bone marrow failure', 'Shwachman'],
+        'bone marrow depression', 'bone marrow failure', 'Shwachman',
+        'thymoma', 'thymus', 'thymic', 'Pneumocystis', 'aplastic anemia',
+        'effector cell', 'interleukin', 'immunomodulator', 'hydroxyurea',
+        'in relapse', 'stage III', 'stage IV', 'stage 4', *DRUGS],
     PROCEDURE: [
         'immunosuppress', 'chemotherapy', 'antineoplastic', 'steroid therapy',
         'corticosteroid therapy', 'radiotherapy', 'radiation therapy',
         'brachytherapy', 'transplantation', 'transplant', 'allograft',
         'cytotoxic', 'biologic', 'chimeric antigen', 'conditioning regimen',
-        'methotrexate', 'kinase inhibitor'],
+        'methotrexate', 'kinase inhibitor', 'stem cell', 'effector cell',
+        'interleukin', 'immunomodulator', 'hydroxyurea', *DRUGS],
 }
 # Read whole, whatever the name: 416608005 Drug therapy ("Infliximab therapy").
 TREES = ('416608005',)
@@ -65,23 +81,22 @@ SEVERE = set('004 013 145 146 147 148 149 150 151 152 153 154 156 157 158 159 '
              '168 190 216 246'.split())
 
 
-def search(word, root):
-    out, total = {}, None
-    while total is None or len(out) < total:
-        url = 'https://tx.fhir.org/r4/ValueSet/$expand?' + urllib.parse.urlencode({
-            'url': f'{codes.SCT}?fhir_vs=isa/{root}', 'filter': word,
-            'count': codes.PAGE, 'offset': len(out)})
-        request = urllib.request.Request(
-            url, headers={'Accept': 'application/fhir+json'})
-        with urllib.request.urlopen(request, timeout=90) as reply:
-            e = json.load(reply)['expansion']
-        total = e.get('total', len(e.get('contains', [])))
-        page = {c['code']: c['display'] for c in e.get('contains', [])}
-        if not set(page) - set(out):
-            break
-        out.update(page)
-    if len(out) != total:
-        sys.exit(f'{word} under {root}: {len(out)} of {total} read')
+def from_nlm_map():
+    """SNOMED concepts NLM maps to an ICD-10-CM code that rules out a live
+    vaccine: a second route to what the words miss (UMLS, umls_snomed.py)."""
+    mapped = codes.asserted()
+    severe = {c for (obs, system), cs in mapped.items()
+              if obs in SEVERE and system == codes.ICD for c in cs}
+    for by_system in codes.build(
+            codes.load(), codes.read_rows(), mapped).values():
+        severe |= set(by_system[codes.ICD])
+    aui_code, names = umls_snomed.snomed_atoms(UMLS)
+    out = {}
+    for icd, sources in umls_snomed.nlm_icd10cm_sources(UMLS).items():
+        if icd in severe:
+            out.update({c: codes.TAG.sub('', names[c])
+                        for c in sources if c in names})
+    print('NLM map', len(out), flush=True)
     return out
 
 
@@ -91,13 +106,14 @@ def main():
     found = {}
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
         for (word, root), hits in zip(
-                jobs, pool.map(lambda j: search(*j), jobs)):
+                jobs, pool.map(lambda j: codes.expand(j[1], j[0]), jobs)):
             print(word, root, len(hits), flush=True)
             found.update(hits)
     for root in TREES:
         tree = codes.expand(root)
         print(root, len(tree), flush=True)
         found.update(tree)
+    found = {**from_nlm_map(), **found}
     mapped = codes.asserted()
     reached = {c for (obs, system), cs in mapped.items()
                if obs in SEVERE and system == codes.SCT for c in cs}

@@ -188,7 +188,7 @@
   },
   "004": {
     "title": "Recipient of a hematopoietic stem cell transplant",
-    "why": "SNOMED histories of a stem cell or bone marrow transplant, and aftercare following one. Graft-versus-host disease counts as it does in ICD-10-CM (D89.81-), so it takes the same wait after it ends.",
+    "why": "SNOMED histories of a stem cell or bone marrow transplant, and aftercare following one. Graft-versus-host disease counts as it does in ICD-10-CM (D89.81-), where 24 months run from its start, a day by which the transplant had happened. While it lasts 1074 rules the vaccines out too.",
     "icd10cm": [
       "Z48.290",
       "M31.11"
@@ -266,7 +266,8 @@
     "why": "SNOMED long-term use of an immunosuppressive drug, as ICD-10-CM Z79.52 and Z79.6-. Short or undated steroid treatment is not here: dose and length are not in the code.",
     "snomed_roots": [],
     "icd10cm": [
-      "Z79.61"
+      "Z79.61",
+      "T80.82XA"
     ]
   },
   "159": {
@@ -278,5 +279,51 @@
     "title": "Chemotherapy",
     "why": "SNOMED chemotherapy given, and its toxic effects, as D70.1.",
     "snomed_roots": []
+  },
+  "_lasting": {
+    "why": "Polio position paper 2022: 'Individuals with primary immunodeficiency disorders should not be vaccinated with OPV'. HIV and a primary immunodeficiency do not end, so an end date on the record (a closed problem-list entry) is ignored and noted for the clinician. Not transient hypogammaglobulinemia or transient immunodeficiency of infancy, nor anything acquired. Not an HIV antibody test alone either: an infant's may be the mother's and go.",
+    "observations": [
+      "145",
+      "147",
+      "148",
+      "149",
+      "150",
+      "151",
+      "152",
+      "153",
+      "186",
+      "1072",
+      "1076"
+    ],
+    "snomed_roots": [
+      "58606001"
+    ],
+    "icd10cm_prefixes_of_1074": [
+      "D76.1",
+      "D80",
+      "D81",
+      "D82",
+      "D83",
+      "D84.0",
+      "D84.1",
+      "D84.8",
+      "D89.82",
+      "E70.330"
+    ],
+    "exclude_display": "^(?!.*(immunodeficiency virus|immunodeficiency syndrome|AIDS)).*(transient|acquired|drug-induced|secondary (?!granule)|macrophage activation|due to (infection|monoclonal gammopathy|multiple myeloma|and following)|associated with malignant|antithyroid|radiation agran|DROP)|virus( \\d)? antibody detected",
+    "exclude_codes": [
+      "D80.7",
+      "D84.81",
+      "D84.82",
+      "D84.821",
+      "D84.822"
+    ],
+    "icd10cm": [
+      "D80.2",
+      "D80.3",
+      "D80.4",
+      "D80.6",
+      "D84.0"
+    ]
   }
 }

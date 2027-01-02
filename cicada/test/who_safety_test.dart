@@ -1214,4 +1214,117 @@ void main() {
       }
     });
   });
+
+  // Found by the fifth outside review, 2027-01-02.
+  group('reviewed a fifth time', () {
+    final area = _condition(_own, '1012');
+    String system(String code) =>
+        RegExp('^[0-9]').hasMatch(code) ? _snomed : _icd;
+    Map<String, dynamic> ended(String code, {String to = '2026-01-10'}) => {
+      ..._condition(system(code), code, onset: '2025-09-10'),
+      'clinicalStatus': {
+        'coding': [
+          {
+            'system':
+                'http://terminology.hl7.org/CodeSystem/condition-clinical',
+            'code': 'inactive',
+          },
+        ],
+      },
+      'abatementDateTime': to,
+    };
+    ForecastResult child(List<Map<String, dynamic>> chart) =>
+        _who('2025-07-10', '2026-04-20', chart: [...chart, area]);
+
+    test('an end date ends no lifelong immunodeficiency, for any vaccine '
+        'it rules out, in either code system', () {
+      for (final (code, measles) in [
+        ('D83.9', true), ('191010004', true), //
+        ('D81.7', true), ('191002000', true),
+        ('82286005', true), ('191009009', true),
+        ('D82.0', true), ('B20', true), ('62479008', true),
+        ('D80.2', false), ('190979003', false), ('D71.9', false),
+        ('D76.1', true), ('D89.82', true), ('E70.330', true),
+      ]) {
+        final current = child([
+          _condition(system(code), code, onset: '2025-09-10'),
+        ]);
+        final r = child([ended(code)]);
+        expect(_one(r, 'Polio').forecastCvxCodes, ['10'], reason: code);
+        if (measles) {
+          expect(_status(r, 'MR'), SeriesStatus.contraindicated, reason: code);
+        }
+        for (final group in ['MR', 'BCG', 'Yellow Fever', 'Rotavirus']) {
+          expect(
+            _status(r, group),
+            _status(current, group),
+            reason: '$code $group: ended and current answer the same',
+          );
+        }
+        expect(
+          r.patient.clinicalNotes.map((n) => n.code),
+          contains('ended-record-still-counts'),
+          reason: code,
+        );
+      }
+    });
+
+    test('a transient or acquired one does end', () {
+      for (final code in [
+        'D80.7', '88714009', '234643002', // of infancy
+        'D84.821', // due to drugs
+      ]) {
+        expect(
+          _one(child([ended(code)]), 'Polio').forecastCvxCodes,
+          contains('178'),
+          reason: code,
+        );
+      }
+      expect(
+        _one(
+          child([ended('D80.7'), ended('88714009')]),
+          'Polio',
+        ).forecastCvxCodes,
+        contains('178'),
+      );
+    });
+
+    test('a cancer recorded as occurring with HIV ends; the HIV does not', () {
+      // 713718006 Diffuse non-Hodgkin immunoblastic lymphoma with HIV.
+      final r = child([ended('713718006')]);
+      final on = VaxDate.fromString('2026-04-20');
+      bool now(String code) => r.patient.observations.observation!.any(
+        (o) => o.observationCode == code && o.isCurrentOn(on),
+      );
+      expect(now('1072'), isTrue);
+      expect(now('1073'), isFalse);
+    });
+
+    test('the US Edition of SNOMED is read too, and more drug treatments', () {
+      for (final code in [
+        '122951000119108', '122901000119109', '123781000119107', //
+        '452291000124109', '457721000124104', '128631000119109',
+        '456911000124108', // cancers in relapse or spread
+        '711131000124107', '455291000124101', '461391000124102', //
+        '711121000124109', '140541000119101', // drug treatments
+        '1179723002', '1179729003', '1344960004', '72255009',
+        '415125002', '1230414002', 'T80.82XA', '472973001',
+      ]) {
+        final r = child([_condition(system(code), code, onset: '2026-03-10')]);
+        expect(_status(r, 'MR'), SeriesStatus.contraindicated, reason: code);
+        expect(_one(r, 'Polio').forecastCvxCodes, ['10'], reason: code);
+      }
+      for (final code in [
+        '444231005', '230685009', '267524009', '28975000', //
+      ]) {
+        final r = child([_condition(system(code), code)]);
+        expect(_one(r, 'Polio').forecastCvxCodes, ['10'], reason: code);
+        expect(_status(r, 'MR'), SeriesStatus.notComplete, reason: code);
+      }
+      for (final code in ['50050151000188103', '307762000']) {
+        final r = child([_condition(system(code), code)]);
+        expect(_status(r, 'MR'), SeriesStatus.notComplete, reason: code);
+      }
+    });
+  });
 }

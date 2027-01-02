@@ -94,6 +94,7 @@ class VaxObservation {
     this.clarifyingText,
     this.codedValues,
     this.period,
+    this.endIgnored = false,
   });
 
   factory fromJson(Map<String, dynamic> json) {
@@ -122,6 +123,12 @@ class VaxObservation {
   final CodedValues? codedValues;
   final Period? period;
 
+  /// Whether the record behind this observation names a condition that does not
+  /// end, so its end date is ignored whatever the observation's own rule says
+  /// (WHO mode: HIV and the primary immunodeficiencies). Set while a chart is
+  /// read; not part of the schedule data, so not in the JSON.
+  final bool endIgnored;
+
   /// Whether this observation holds on [date]: its period starts on or before
   /// it and ends on or after it, a missing start or end open. The end is the
   /// last day it holds: R4 Period.end, read 2026-12-27 in
@@ -142,6 +149,7 @@ class VaxObservation {
     String? clarifyingText,
     CodedValues? codedValues,
     Period? period,
+    bool? endIgnored,
   }) {
     return VaxObservation(
       observationCode: observationCode ?? this.observationCode,
@@ -152,6 +160,7 @@ class VaxObservation {
       clarifyingText: clarifyingText ?? this.clarifyingText,
       codedValues: codedValues ?? this.codedValues,
       period: period ?? this.period,
+      endIgnored: endIgnored ?? this.endIgnored,
     );
   }
 

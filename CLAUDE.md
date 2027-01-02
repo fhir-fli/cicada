@@ -973,7 +973,9 @@ series of any antigen.
   `dart run lib/write_who_workbooks.dart --from-json` (stops unless every workbook
   parses back the same), then `main.dart --who`.
 - WHO mode: a risk series stops once every record of its observation has ended, except
-  lifelong ones; one yet to start counts (`applicableIndications`, `_hasEnded`); CDC mode reads indications undated, as before.
+  lifelong ones; one yet to start counts (`applicableIndications`, `_hasEnded`). An end
+  date on HIV or a primary immunodeficiency is ignored for indications and
+  contraindications alike (`whoLastingCodes`, by chart code; `VaxObservation.endIgnored`); CDC mode reads indications undated, as before.
 - FORECASTRECVAC-1 (`VaxSeries._recommendVaccines`, 2027-01-01, both modes): a forecast
   names no contraindicated vaccine and none outside its age on the forecast dates.
   Until then the filtered list was computed and dropped: an infant with a severe

@@ -108,9 +108,10 @@ row for each vaccine. WER is the Weekly Epidemiological Record, year;volume(issu
   disorders; 1076 primary immunodeficiency short of severe. Every chart code they
   hold, by name: `cicada_generator/lib/crosswalk/who_observation_codes.tsv`
   (definitions in the `.json` beside it). SNOMED files many conditions outside the
-  tree their name suggests, so the words are searched too, and SNOMED's whole
-  "Drug therapy" tree is read: 2,299 concepts found that way are decided, mostly by
-  word rules whose results were then read, in `who_snomed_word_search.tsv` ("-" is none).
+  tree their name suggests, so the words are searched too, SNOMED's whole
+  "Drug therapy" tree is read, and so is every concept the National Library of
+  Medicine's map takes to an ICD-10-CM code on these lists: 3,106 concepts found those
+  ways are decided, mostly by word rules whose results were then read, in `who_snomed_word_search.tsv` ("-" is none).
   Left out there on purpose: an HIV antibody test alone (an infant's may be the
   mother's), steroid treatment with no dose or length, a past treatment with no
   date, a transplant of cornea, skin, bone, valve or an unnamed tissue. The sorting of SNOMED's immunodeficiency
@@ -128,12 +129,24 @@ row for each vaccine. WER is the Weekly Epidemiological Record, year;volume(issu
   TNF inhibitors; the other biologics, JAK and calcineurin inhibitors are our reading.
   Hydroxychloroquine, sulfasalazine, mesalamine, apremilast, mepolizumab and
   "Drug therapy" with no drug named do not count.
-- "History of immunodeficiency disorder" alone rules out nothing.
+- "History of immunodeficiency disorder" counts, as an immunodeficiency stated
+  resolved with no date does.
+- SNOMED is read in its US Edition, which holds the International Edition and the
+  codes US charts add ("Lymphoid leukemia in relapse"). Other national editions are not.
+- Solid cancers count when the code says stage IV, metastatic or extending into another
+  organ. Pathology findings about one specimen ("Tumor invades dermis") do not.
+- Bone marrow depression, pancytopenia and aplastic anemia with no cause named do not
+  count; the inherited forms do. WHO names none of them.
+- An adverse reaction to, or poisoning by, a cancer drug is not taken as current treatment.
+- Graft-versus-host disease rules the vaccines out while it lasts, and until 24 months
+  from its start (the transplant came before it). Nothing is added after it ends.
 - A risk schedule stops once its condition has ended (both the injected-only polio
   schedule and the influenza and HPV ones): a child whose steroid course ended over 3
   months ago is on the routine polio schedule. A condition yet to start counts, because
-  a trip or a job is vaccinated for beforehand. An end date on HIV or a primary
-  immunodeficiency does not put a child back on oral polio vaccine. CDC mode is as it was.
+  a trip or a job is vaccinated for beforehand. HIV and the
+  primary immunodeficiencies do not end: an end date on one is ignored for every
+  vaccine, with a note to review the record. The list is by chart code ("lasting" in
+  `who_observation_codes.tsv`), so transient hypogammaglobulinemia of infancy does end. CDC mode is as it was.
 - A leukemia stated in remission with no date is over. An immunodeficiency,
   graft-versus-host disease or drug treatment stated resolved with no end date still
   counts: the waiting time after it cannot be worked out. Entering the date clears it.
