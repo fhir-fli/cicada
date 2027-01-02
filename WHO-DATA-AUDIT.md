@@ -13,7 +13,11 @@ vaccine codes and the observations in `cicada_generator/lib/WHO/`, read against:
 - SNOMED CT displays from tx.fhir.org, 2026-12-31.
 
 "Run" means a made-up patient was put through `ForecastMode.who` and showed it.
-Nothing below is fixed yet.
+
+**2027-01-01: rows 1 to 7, 9, 10, 20 and the vaccine codes are fixed**
+(`cicada/test/who_safety_test.dart`, one patient per row, each seen failing on
+the data of 2026-12-31; the edit is `cicada_generator/tool/who_safety_2027_01_01.py`).
+Rows 8, 11 to 19 and 21 are not.
 
 ## Wrong for a patient
 
@@ -38,6 +42,8 @@ Nothing below is fixed yet.
 | 17 | DTP doses 1-4 allow only children's vaccines at any age; 6 doses at any starting age | From 7 years only Td, and only acellular pertussis; started in adolescence, 5 doses; started at 1-7 years, 0, 1, 6 months (note 4, Table 3) | Run: 10-year-old and 30-year-old due infant series; vaccine list from data |
 | 18 | Pertussis booster has no upper age | 1-6 years (note 4) | Data |
 | 19 | Hib booster 8 weeks after dose 3 | At least 6 months (note 5) | Data |
+| 20 | Pregnancy, health workers, immunocompromised and chronically ill people (1020, 1022, 1023, 1024) had no chart code, so influenza, COVID-19 and the immunocompromised HPV schedule were never due from a chart | Groups WHO names for them (notes 10, 22, 24) | Run: adult with diabetes, no influenza forecast |
+| 21 | Age groups (1021, 1025, 1026: young children, older adults) still have no chart code, so age alone never makes influenza or COVID-19 due | Notes 22 and 24 | Data |
 
 ## Vaccine codes
 
@@ -79,3 +85,116 @@ schedule for adults over 40 and cholera revaccination are absent.
    (polio), else what our data holds now; mumps only when asked for.
 
 Every row gets a test seen failing first, from the made-up patients above.
+
+## Contraindications, and where each comes from (added 2027-01-01)
+
+WHO names a category; the numbers are the CDSi observations we read it as. "IIP"
+below is WHO, "Immunization in practice: a guide for health workers" (2025, ISBN
+9789240113275, iris.who.int 10665/385080), whose Module 1 has a contraindications
+row for each vaccine. WER is the Weekly Epidemiological Record, year;volume(issue).
+
+- **Our reading, not WHO's words:** which CDSi observations stand for "severe
+  immunodeficiency"; PEG and polysorbate 80 as the components that rule out the
+  mRNA and protein COVID-19 vaccines; and that a combined vaccine is ruled out by
+  what rules out any of its parts.
+- Rotavirus: IIP Table 1.16 says "but not HIV infection", and IIP Table 5.1 says
+  do not vaccinate in symptomatic HIV infection or AIDS. We follow Table 5.1.
+- BCG in HIV: WHO allows it when the patient is on antiretroviral therapy,
+  clinically well and immunologically stable. No chart code says that, so any HIV
+  rules it out; the guidance text says when it may be given.
+- Pregnancy does not rule out yellow fever vaccine (a risk-benefit assessment).
+- Who must not have oral polio vaccine gets a 3-dose injected series: "should
+  receive IPV alone" (WER 2022;97(25)), 3 doses from 6 weeks, 4 weeks apart, no
+  booster since March 2025 (Table 2 note 3).
+- High fever and acute illness, which WHO calls a reason to postpone, are not
+  contraindications here.
+- Not built, because no CVX code names the vaccine: live Japanese encephalitis
+  vaccine. The live series was removed; ours had it under CVX 39, an inactivated
+  vaccine.
+
+| Antigen | Vaccines | Observations | Source |
+| --- | --- | --- | --- |
+| COVID-19 | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of COVID-19 (122) | WER 2026;101(30): an alternative COVID-19 vaccine type may be given |
+| COVID-19 | CVX 211, 313 | 187, 288 | WER 2026;101(30) |
+| COVID-19 | CVX 207, 208, 217, 218, 219, 221, 227, 228, 229, 230, 300, 301, 302, 308, 309, 310, 311, 312, 334, 519, 520 | 188, 287 | WER 2026;101(30) |
+| Cholera | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of cholera (119) | WHO Immunization in practice (2025), Table 1.1 |
+| Diphtheria | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Diphtheria (087); Severe allergic reaction to diphtheria toxoid (117) | WHO Immunization in practice (2025), Table 1.2 |
+| Diphtheria | CVX 110, 120, 130, 132, 146, 170 | 081, 107, 108, 109 | WHO Immunization in practice (2025), Table 1.15; WER 2022;97(25) |
+| Diphtheria | CVX 01, 20, 22, 50, 102, 106, 107, 110, 115, 120, 130, 132, 146, 170, 198 | 086 | WHO Immunization in practice (2025), Table 1.13 |
+| Diphtheria | CVX 01, 09, 20, 22, 28, 50, 102, 106, 107, 110, 113, 115, 120, 130, 132, 138, 139, 146, 170, 196, 198 | 088, 118 | WHO Immunization in practice (2025), Table 1.19 |
+| Diphtheria | CVX 102, 110, 132, 146, 198 | 097, 110 | WHO Immunization in practice (2025), Table 1.4 |
+| Diphtheria | CVX 22, 50, 102, 120, 132, 146, 170, 198 | 098 | WHO Immunization in practice (2025), Table 1.3 |
+| Diphtheria | CVX 110, 120, 130, 132, 146, 170 | 111 | WHO Immunization in practice (2025), Table 1.15 |
+| HPV | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of HPV (090); Hypersensitivity to yeast (110) | WHO Immunization in practice (2025), Table 1.5 |
+| HPV | all | Pregnant (007) | WHO position paper, WER 2022;97(50) |
+| HepA | all | Severe allergic reaction after previous dose of Hepatitis A (096) | WHO position paper, WER 2022;97(40) |
+| HepA | all | Adverse reaction to vaccine component (080) | WHO Immunization in practice (2025), Module 5 section 3.2 |
+| HepA | CVX 169 | 007, 013, 1072, 145, 147, 148, 150, 153, 154, 156, 157, 158, 159, 168, 190, 246 | WER 2022;97(40) |
+| HepA | CVX 104, 193 | 097, 110 | WHO Immunization in practice (2025), Table 1.4 |
+| HepB | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Hepatitis B (097); Hypersensitivity to yeast (110) | WHO Immunization in practice (2025), Table 1.4 |
+| HepB | CVX 110, 132, 146 | 081, 107, 108, 109 | WHO Immunization in practice (2025), Table 1.15; WER 2022;97(25) |
+| HepB | CVX 102, 110, 132, 146, 198 | 086 | WHO Immunization in practice (2025), Table 1.13 |
+| HepB | CVX 102, 110, 132, 146, 198 | 087, 117 | WHO Immunization in practice (2025), Table 1.2 |
+| HepB | CVX 102, 110, 132, 146, 198 | 088, 118 | WHO Immunization in practice (2025), Table 1.19 |
+| HepB | CVX 104, 193 | 096 | WHO position paper, WER 2022;97(40) |
+| HepB | CVX 51, 102, 132, 146, 198 | 098 | WHO Immunization in practice (2025), Table 1.3 |
+| HepB | CVX 110, 132, 146 | 111 | WHO Immunization in practice (2025), Table 1.15 |
+| Hib | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Hib (098) | WHO Immunization in practice (2025), Table 1.3 |
+| Hib | CVX 120, 132, 146, 170 | 081, 107, 108, 109 | WHO Immunization in practice (2025), Table 1.15; WER 2022;97(25) |
+| Hib | CVX 22, 50, 102, 120, 132, 146, 170, 198 | 086 | WHO Immunization in practice (2025), Table 1.13 |
+| Hib | CVX 22, 50, 102, 120, 132, 146, 170, 198 | 087, 117 | WHO Immunization in practice (2025), Table 1.2 |
+| Hib | CVX 22, 50, 102, 120, 132, 146, 170, 198 | 088, 118 | WHO Immunization in practice (2025), Table 1.19 |
+| Hib | CVX 148 | 095 | WHO Immunization in practice (2025), Table 1.11 |
+| Hib | CVX 51, 102, 132, 146, 198 | 097, 110 | WHO Immunization in practice (2025), Table 1.4 |
+| Hib | CVX 120, 132, 146, 170 | 111 | WHO Immunization in practice (2025), Table 1.15 |
+| Influenza | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Influenza (085) | WHO Immunization in practice (2025), Table 1.18 |
+| Influenza | CVX 111, 149, 151, 333 | 003, 007, 013, 014, 015, 016, 017, 027, 066, 076, 1072, 145, 147, 148, 150, 153, 154, 155, 156, 157, 158, 159, 161, 168, 186, 190, 204, 206, 246, 253, 279 | WHO Immunization in practice (2025), Table 1.18 |
+| Japanese Encephalitis | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Japanese Encephalitis (082) | WHO Immunization in practice (2025), Table 1.6 |
+| Japanese Encephalitis | CVX 134 | 115 | WHO Immunization in practice (2025), Table 1.6 |
+| Measles | all | Pregnant (007); Adverse reaction to vaccine component (080); Severe allergic reaction to gelatin (102); Severe allergic reaction to neomycin (107); Severe Combined Immunodeficiency [SCID] (013); B-lymphocyte [humoral] - Severe antibody deficiencies (145); T-lymphocyte [cell-mediated and humoral] - Complete defects (147); T-lymphocyte [cell-mediated and humoral] - Partial defects (148); T-lymphocyte [cell-mediated and humoral] - interferon-gamma or interferon-alpha deficiencies (150); Phagocytic function - Leukocyte adhesion defect, and myeloperoxidase deficiency (153); HIV/AIDS - severely immunocompromised (154); Generalized malignant neoplasm (156); Solid organ transplantation (157); Immunosuppressive therapy (158); Radiation therapy (159); Chemotherapy (168); Active treatment for hematologic malignancies (190); Severe immunocompromise (246); Symptomatic HIV infection or AIDS (1072); Severe allergic reaction after previous dose of Measles (091) | WHO Immunization in practice (2025), Table 1.10 |
+| Measles | CVX 03, 04, 94 | 031, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141 | WHO position paper, WER 2020;95(27) |
+| Measles | CVX 03, 94 | 092 | WHO Immunization in practice (2025), Table 1.12 |
+| Measles | CVX 03, 04, 94 | 093 | WHO Immunization in practice (2025), Table 1.17 |
+| Meningococcal | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Meningococcal (095) | WHO Immunization in practice (2025), Table 1.11 |
+| Meningococcal | CVX 114, 136, 328 | 117 | WHO Immunization in practice (2025), Table 1.11 |
+| Meningococcal | CVX 203, 316 | 118 | WHO Immunization in practice (2025), Table 1.11 |
+| Mumps | all | Pregnant (007); Adverse reaction to vaccine component (080); Severe allergic reaction to gelatin (102); Severe allergic reaction to neomycin (107); Severe Combined Immunodeficiency [SCID] (013); B-lymphocyte [humoral] - Severe antibody deficiencies (145); T-lymphocyte [cell-mediated and humoral] - Complete defects (147); T-lymphocyte [cell-mediated and humoral] - Partial defects (148); T-lymphocyte [cell-mediated and humoral] - interferon-gamma or interferon-alpha deficiencies (150); Phagocytic function - Leukocyte adhesion defect, and myeloperoxidase deficiency (153); HIV/AIDS - severely immunocompromised (154); Generalized malignant neoplasm (156); Solid organ transplantation (157); Immunosuppressive therapy (158); Radiation therapy (159); Chemotherapy (168); Active treatment for hematologic malignancies (190); Severe immunocompromise (246); Symptomatic HIV infection or AIDS (1072); Severe allergic reaction after previous dose of Mumps (092) | WHO Immunization in practice (2025), Table 1.12 |
+| Mumps | CVX 03, 38, 94 | 031, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141 | WHO position paper, WER 2020;95(27) |
+| Mumps | CVX 03, 94 | 091 | WHO Immunization in practice (2025), Table 1.10 |
+| Mumps | CVX 03, 38, 94 | 093 | WHO Immunization in practice (2025), Table 1.17 |
+| Pertussis | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Pertussis (086) | WHO Immunization in practice (2025), Table 1.13 |
+| Pertussis | CVX 110, 120, 130, 132, 146, 170 | 081, 107, 108, 109 | WHO Immunization in practice (2025), Table 1.15; WER 2022;97(25) |
+| Pertussis | CVX 01, 20, 22, 50, 102, 106, 107, 110, 115, 120, 130, 132, 146, 170, 198 | 087, 117 | WHO Immunization in practice (2025), Table 1.2 |
+| Pertussis | CVX 01, 20, 22, 50, 102, 106, 107, 110, 115, 120, 130, 132, 146, 170, 198 | 088, 118 | WHO Immunization in practice (2025), Table 1.19 |
+| Pertussis | CVX 102, 110, 132, 146, 198 | 097, 110 | WHO Immunization in practice (2025), Table 1.4 |
+| Pertussis | CVX 22, 50, 102, 120, 132, 146, 170, 198 | 098 | WHO Immunization in practice (2025), Table 1.3 |
+| Pertussis | CVX 110, 120, 130, 132, 146, 170 | 111 | WHO Immunization in practice (2025), Table 1.15 |
+| Pneumococcal | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Pneumococcal (094) | WHO Immunization in practice (2025), Table 1.14 |
+| Pneumococcal | CVX 215, 216 | 117 | WHO Immunization in practice (2025), Table 1.14 |
+| Polio | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Polio (081); Severe allergic reaction to neomycin (107); Severe allergic reaction to streptomycin (108); Severe allergic reaction to polymyxin B (109) | WHO Immunization in practice (2025), Table 1.15; WER 2022;97(25) |
+| Polio | CVX 02, 178, 179, 182 | 003, 004, 013, 1072, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 156, 157, 158, 159, 168, 190, 216, 246 | WHO Immunization in practice (2025), Table 1.15; WER 2022;97(25) |
+| Polio | CVX 110, 120, 130, 132, 146, 170 | 086 | WHO Immunization in practice (2025), Table 1.13 |
+| Polio | CVX 110, 120, 130, 132, 146, 170, 195 | 087, 117 | WHO Immunization in practice (2025), Table 1.2 |
+| Polio | CVX 110, 120, 130, 132, 146, 170, 195 | 088, 118 | WHO Immunization in practice (2025), Table 1.19 |
+| Polio | CVX 110, 132, 146 | 097, 110 | WHO Immunization in practice (2025), Table 1.4 |
+| Polio | CVX 120, 132, 146, 170 | 098 | WHO Immunization in practice (2025), Table 1.3 |
+| Polio | CVX 10, 324, 110, 120, 130, 132, 146, 170, 195 | 111 | WHO Immunization in practice (2025), Table 1.15 |
+| Rabies | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Rabies (113) | WER 2018;93(16): give an alternative rabies vaccine product; no contraindication after an exposure |
+| Rotavirus | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Rotavirus (083); Intussusception (028); Severe Combined Immunodeficiency [SCID] (013); T-lymphocyte [cell-mediated and humoral] - Complete defects (147); HIV/AIDS - severely immunocompromised (154); Severe immunocompromise (246); Symptomatic HIV infection or AIDS (1072) | WHO Immunization in practice (2025), Table 1.16 and Table 5.1 |
+| Rubella | all | Pregnant (007); Adverse reaction to vaccine component (080); Severe allergic reaction to gelatin (102); Severe allergic reaction to neomycin (107); Severe Combined Immunodeficiency [SCID] (013); B-lymphocyte [humoral] - Severe antibody deficiencies (145); T-lymphocyte [cell-mediated and humoral] - Complete defects (147); T-lymphocyte [cell-mediated and humoral] - Partial defects (148); T-lymphocyte [cell-mediated and humoral] - interferon-gamma or interferon-alpha deficiencies (150); Phagocytic function - Leukocyte adhesion defect, and myeloperoxidase deficiency (153); HIV/AIDS - severely immunocompromised (154); Generalized malignant neoplasm (156); Solid organ transplantation (157); Immunosuppressive therapy (158); Radiation therapy (159); Chemotherapy (168); Active treatment for hematologic malignancies (190); Severe immunocompromise (246); Symptomatic HIV infection or AIDS (1072); Severe allergic reaction after previous dose of Rubella (093) | WHO Immunization in practice (2025), Table 1.17 |
+| Rubella | all | Tuberculosis (031); Tetanus IG administration (125); Hep A IG administration (126); Hep B IG administration (127); Rabies IG administration (128); Varicella IG administration (129); Measles prophylaxis IG administration - Standard (130); Measles prophylaxis IG administration - Immunocompromised Contact (131); RBC [adenine-saline added] blood transfusion (132); Packed RBC blood transfusion (133); Whole blood transfusion (134); Plasma/platelet products blood transfusion (135); Cytomegalovirus IGIV (136); IGIV - Replacement therapy for immune deficiencies (137); IGIV - Immune thrombocytopenic purpura treatment (138); IGIV - Postexposure varicella prophylaxis (139); IGIV - Immune thrombocytopenic purpura treatment (140); IGIV - Kawasaki disease (141) | WHO position paper, WER 2020;95(27) |
+| Rubella | CVX 03, 04, 94 | 091 | WHO Immunization in practice (2025), Table 1.10 |
+| Rubella | CVX 03, 38, 94 | 092 | WHO Immunization in practice (2025), Table 1.12 |
+| Tetanus | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Tetanus (088); Severe allergic reaction to tetanus toxoid (118) | WHO Immunization in practice (2025), Table 1.19 |
+| Tetanus | CVX 110, 120, 130, 132, 146, 170 | 081, 107, 108, 109 | WHO Immunization in practice (2025), Table 1.15; WER 2022;97(25) |
+| Tetanus | CVX 01, 20, 22, 50, 102, 106, 107, 110, 115, 120, 130, 132, 146, 170, 198 | 086 | WHO Immunization in practice (2025), Table 1.13 |
+| Tetanus | CVX 01, 09, 20, 22, 28, 50, 102, 106, 107, 110, 113, 115, 120, 130, 132, 138, 139, 146, 170, 196, 198 | 087, 117 | WHO Immunization in practice (2025), Table 1.2 |
+| Tetanus | CVX 102, 110, 132, 146, 198 | 097, 110 | WHO Immunization in practice (2025), Table 1.4 |
+| Tetanus | CVX 22, 50, 102, 120, 132, 146, 170, 198 | 098 | WHO Immunization in practice (2025), Table 1.3 |
+| Tetanus | CVX 110, 120, 130, 132, 146, 170 | 111 | WHO Immunization in practice (2025), Table 1.15 |
+| Tuberculosis | all | Adverse reaction to vaccine component (080) | WHO Immunization in practice (2025), Table 1.20 |
+| Tuberculosis | all | Pregnant (007) | WHO position paper, WER 2018;93(8) |
+| Tuberculosis | all | Immunocompromised (003); Severe Combined Immunodeficiency [SCID] (013); B-lymphocyte [humoral] - Severe antibody deficiencies (145); B-lymphocyte [humoral] - Less severe antibody deficiencies (146); T-lymphocyte [cell-mediated and humoral] - Complete defects (147); T-lymphocyte [cell-mediated and humoral] - Partial defects (148); T-lymphocyte [cell-mediated and humoral] - interferon-gamma/Interleukin 12 axis deficiencies (149); T-lymphocyte [cell-mediated and humoral] - interferon-gamma or interferon-alpha deficiencies (150); Persistent complement, properdin, or factor B deficiency (151); Phagocytic function - Chronic granulomatous disease (152); Phagocytic function - Leukocyte adhesion defect, and myeloperoxidase deficiency (153); HIV/AIDS - severely immunocompromised (154); HIV Infection (186); Symptomatic HIV infection or AIDS (1072); Generalized malignant neoplasm (156); Leukemia (178); Lymphoma (179); Hodgkin's disease (180); Multiple myeloma (181); Cancer (198); Active treatment for solid tumors (189); Active treatment for hematologic malignancies (190); Solid organ transplantation (157); Immunosuppressive therapy (158); Radiation therapy (159); Chemotherapy (168); Iatrogenic Immunosuppression (216); Severe immunocompromise (246) | WHO Immunization in practice (2025), Table 1.20; vaccinate if HIV infected, on antiretroviral therapy, clinically well and immunologically stable |
+| Typhoid | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Typhoid (084) | WHO Immunization in practice (2025), Table 1.21 |
+| Typhoid | CVX 25 | 003, 007, 013, 035, 1072, 145, 147, 148, 149, 150, 152, 153, 154, 156, 157, 158, 159, 168, 190, 246 | WER 2026;101(32) |
+| Yellow Fever | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Yellow Fever (099); Allergic reaction to egg protein (101); Severe allergic reaction to gelatin (102); Severe allergic reaction to chicken protein (105); Severe Combined Immunodeficiency [SCID] (013); B-lymphocyte [humoral] - Severe antibody deficiencies (145); T-lymphocyte [cell-mediated and humoral] - Complete defects (147); T-lymphocyte [cell-mediated and humoral] - Partial defects (148); T-lymphocyte [cell-mediated and humoral] - interferon-gamma or interferon-alpha deficiencies (150); Phagocytic function - Leukocyte adhesion defect, and myeloperoxidase deficiency (153); HIV/AIDS - severely immunocompromised (154); Generalized malignant neoplasm (156); Solid organ transplantation (157); Immunosuppressive therapy (158); Radiation therapy (159); Chemotherapy (168); Active treatment for hematologic malignancies (190); Severe immunocompromise (246); Symptomatic HIV infection or AIDS (1072) | WHO Immunization in practice (2025), Table 1.22 and Table 5.1; WER 2013;88(27) |

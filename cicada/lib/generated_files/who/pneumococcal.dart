@@ -3,6 +3,48 @@ import 'package:cicada/cicada.dart';
 final AntigenSupportingData whoPneumococcal = AntigenSupportingData.fromJson({
   'targetDisease': 'Pneumococcal',
   'vaccineGroup': 'PCV',
+  'contraindications': {
+    'vaccineGroup': {
+      'contraindication': [
+        {
+          'observationCode': '080',
+          'observationTitle': 'Adverse reaction to vaccine component',
+          'contraindicationText':
+              'Do not vaccinate if the patient has had an adverse reaction '
+              'to a vaccine component.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.14',
+        },
+        {
+          'observationCode': '094',
+          'observationTitle':
+              'Severe allergic reaction after previous dose of Pneumococcal',
+          'contraindicationText':
+              'Do not vaccinate if the patient has had a severe allergic '
+              'reaction after a previous dose of Pneumococcal vaccine.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.14',
+        },
+      ],
+    },
+    'vaccine': {
+      'contraindication': [
+        {
+          'observationCode': '117',
+          'observationTitle': 'Severe allergic reaction to diphtheria toxoid',
+          'contraindicationText':
+              'Do not vaccinate if the patient has had a severe allergic '
+              'reaction to diphtheria toxoid.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.14',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'Pneumococcal conjugate PCV 15', 'cvx': '215'},
+            {'vaccineType': 'Pneumococcal conjugate PCV 20', 'cvx': '216'},
+          ],
+        },
+      ],
+    },
+  },
   'series': [
     {
       'seriesName': 'WHO Pneumococcal 2+1 series',
@@ -29,25 +71,48 @@ final AntigenSupportingData whoPneumococcal = AntigenSupportingData.fromJson({
           ],
           'preferableVaccine': [
             {
-              'vaccineType': 'PCV13',
+              'vaccineType': 'Pneumococcal conjugate PCV 13',
               'cvx': '133',
               'beginAge': '6 weeks',
               'forecastVaccineType': 'Y',
             },
             {
-              'vaccineType': 'PCV15',
-              'cvx': '152',
+              'vaccineType': 'pneumococcal conjugate PCV10',
+              'cvx': '177',
               'beginAge': '6 weeks',
-              'forecastVaccineType': 'N',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 15',
+              'cvx': '215',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
             },
           ],
           'allowableVaccine': [
-            {'vaccineType': 'PCV13', 'cvx': '133', 'beginAge': '6 weeks'},
-            {'vaccineType': 'PCV15', 'cvx': '152', 'beginAge': '6 weeks'},
-            {'vaccineType': 'PCV20', 'cvx': '215', 'beginAge': '6 weeks'},
             {
-              'vaccineType': 'Pneumococcal conjugate, unspecified',
+              'vaccineType': 'Pneumococcal conjugate PCV 13',
+              'cvx': '133',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal Conjugate, unspecified formulation',
               'cvx': '152',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 15',
+              'cvx': '215',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'pneumococcal conjugate PCV10',
+              'cvx': '177',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 20',
+              'cvx': '216',
               'beginAge': '6 weeks',
             },
           ],
@@ -72,22 +137,50 @@ final AntigenSupportingData whoPneumococcal = AntigenSupportingData.fromJson({
           ],
           'preferableVaccine': [
             {
-              'vaccineType': 'PCV13',
+              'vaccineType': 'Pneumococcal conjugate PCV 13',
               'cvx': '133',
               'beginAge': '6 weeks',
               'forecastVaccineType': 'Y',
             },
             {
-              'vaccineType': 'PCV15',
-              'cvx': '152',
+              'vaccineType': 'pneumococcal conjugate PCV10',
+              'cvx': '177',
               'beginAge': '6 weeks',
-              'forecastVaccineType': 'N',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 15',
+              'cvx': '215',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
             },
           ],
           'allowableVaccine': [
-            {'vaccineType': 'PCV13', 'cvx': '133', 'beginAge': '6 weeks'},
-            {'vaccineType': 'PCV15', 'cvx': '152', 'beginAge': '6 weeks'},
-            {'vaccineType': 'PCV20', 'cvx': '215', 'beginAge': '6 weeks'},
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 13',
+              'cvx': '133',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal Conjugate, unspecified formulation',
+              'cvx': '152',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 15',
+              'cvx': '215',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'pneumococcal conjugate PCV10',
+              'cvx': '177',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 20',
+              'cvx': '216',
+              'beginAge': '6 weeks',
+            },
           ],
           'recurringDose': 'No',
         },
@@ -111,22 +204,50 @@ final AntigenSupportingData whoPneumococcal = AntigenSupportingData.fromJson({
           ],
           'preferableVaccine': [
             {
-              'vaccineType': 'PCV13',
+              'vaccineType': 'Pneumococcal conjugate PCV 13',
               'cvx': '133',
               'beginAge': '6 weeks',
               'forecastVaccineType': 'Y',
             },
             {
-              'vaccineType': 'PCV15',
-              'cvx': '152',
+              'vaccineType': 'pneumococcal conjugate PCV10',
+              'cvx': '177',
               'beginAge': '6 weeks',
-              'forecastVaccineType': 'N',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 15',
+              'cvx': '215',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
             },
           ],
           'allowableVaccine': [
-            {'vaccineType': 'PCV13', 'cvx': '133', 'beginAge': '6 weeks'},
-            {'vaccineType': 'PCV15', 'cvx': '152', 'beginAge': '6 weeks'},
-            {'vaccineType': 'PCV20', 'cvx': '215', 'beginAge': '6 weeks'},
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 13',
+              'cvx': '133',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal Conjugate, unspecified formulation',
+              'cvx': '152',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 15',
+              'cvx': '215',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'pneumococcal conjugate PCV10',
+              'cvx': '177',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 20',
+              'cvx': '216',
+              'beginAge': '6 weeks',
+            },
           ],
           'recurringDose': 'No',
         },
@@ -157,16 +278,50 @@ final AntigenSupportingData whoPneumococcal = AntigenSupportingData.fromJson({
           ],
           'preferableVaccine': [
             {
-              'vaccineType': 'PCV13',
+              'vaccineType': 'Pneumococcal conjugate PCV 13',
               'cvx': '133',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'pneumococcal conjugate PCV10',
+              'cvx': '177',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 15',
+              'cvx': '215',
               'beginAge': '6 weeks',
               'forecastVaccineType': 'Y',
             },
           ],
           'allowableVaccine': [
-            {'vaccineType': 'PCV13', 'cvx': '133', 'beginAge': '6 weeks'},
-            {'vaccineType': 'PCV15', 'cvx': '152', 'beginAge': '6 weeks'},
-            {'vaccineType': 'PCV20', 'cvx': '215', 'beginAge': '6 weeks'},
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 13',
+              'cvx': '133',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal Conjugate, unspecified formulation',
+              'cvx': '152',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 15',
+              'cvx': '215',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'pneumococcal conjugate PCV10',
+              'cvx': '177',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 20',
+              'cvx': '216',
+              'beginAge': '6 weeks',
+            },
           ],
           'recurringDose': 'No',
         },
@@ -189,16 +344,50 @@ final AntigenSupportingData whoPneumococcal = AntigenSupportingData.fromJson({
           ],
           'preferableVaccine': [
             {
-              'vaccineType': 'PCV13',
+              'vaccineType': 'Pneumococcal conjugate PCV 13',
               'cvx': '133',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'pneumococcal conjugate PCV10',
+              'cvx': '177',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 15',
+              'cvx': '215',
               'beginAge': '6 weeks',
               'forecastVaccineType': 'Y',
             },
           ],
           'allowableVaccine': [
-            {'vaccineType': 'PCV13', 'cvx': '133', 'beginAge': '6 weeks'},
-            {'vaccineType': 'PCV15', 'cvx': '152', 'beginAge': '6 weeks'},
-            {'vaccineType': 'PCV20', 'cvx': '215', 'beginAge': '6 weeks'},
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 13',
+              'cvx': '133',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal Conjugate, unspecified formulation',
+              'cvx': '152',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 15',
+              'cvx': '215',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'pneumococcal conjugate PCV10',
+              'cvx': '177',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 20',
+              'cvx': '216',
+              'beginAge': '6 weeks',
+            },
           ],
           'recurringDose': 'No',
         },
@@ -221,16 +410,50 @@ final AntigenSupportingData whoPneumococcal = AntigenSupportingData.fromJson({
           ],
           'preferableVaccine': [
             {
-              'vaccineType': 'PCV13',
+              'vaccineType': 'Pneumococcal conjugate PCV 13',
               'cvx': '133',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'pneumococcal conjugate PCV10',
+              'cvx': '177',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 15',
+              'cvx': '215',
               'beginAge': '6 weeks',
               'forecastVaccineType': 'Y',
             },
           ],
           'allowableVaccine': [
-            {'vaccineType': 'PCV13', 'cvx': '133', 'beginAge': '6 weeks'},
-            {'vaccineType': 'PCV15', 'cvx': '152', 'beginAge': '6 weeks'},
-            {'vaccineType': 'PCV20', 'cvx': '215', 'beginAge': '6 weeks'},
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 13',
+              'cvx': '133',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal Conjugate, unspecified formulation',
+              'cvx': '152',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 15',
+              'cvx': '215',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'pneumococcal conjugate PCV10',
+              'cvx': '177',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Pneumococcal conjugate PCV 20',
+              'cvx': '216',
+              'beginAge': '6 weeks',
+            },
           ],
           'recurringDose': 'No',
         },

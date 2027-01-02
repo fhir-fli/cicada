@@ -189,6 +189,18 @@ class ScheduleSheetParser {
         }
       }
 
+      // ICD-10-CM (Code): a column of ours, in the WHO workbook only.
+      if (row.length > 8 && row[8].trim().isNotEmpty) {
+        for (final codeString in row[8].trim().split(';')) {
+          final (code, text) = _extractCodeAndText(codeString);
+          if (code.isNotEmpty) {
+            codedValues.add(
+              CodedValue(code: code, text: text, codeSystem: 'ICD10CM'),
+            );
+          }
+        }
+      }
+
       final observation = VaxObservation(
         observationCode: obsCode,
         observationTitle: obsTitle,

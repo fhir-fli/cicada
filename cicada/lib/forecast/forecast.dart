@@ -600,16 +600,12 @@ _extractForecastVaccineInfo(VaxSeries series) {
   if (seriesDoses == null || td >= seriesDoses.length) {
     return (cvx: <String>[], desc: <String>[], doseNum: null);
   }
-  final prefVaccines = seriesDoses[td].preferableVaccine;
   final cvxCodes = <String>[];
   final descriptions = <String>[];
-  if (prefVaccines != null) {
-    for (final v in prefVaccines) {
-      if (v.forecastVaccineType == 'Y' && v.cvx != null) {
-        cvxCodes.add(v.cvx!);
-        descriptions.add(v.vaccineType ?? '');
-      }
-    }
+  for (final v in series.recommendedVaccines) {
+    if (v.cvx == null) continue;
+    cvxCodes.add(v.cvx!);
+    descriptions.add(v.vaccineType ?? '');
   }
   // FORECASTDN-1: the forecast dose number is the count of satisfied target
   // doses plus 1; for a series dose with a seasonal recommendation start date,

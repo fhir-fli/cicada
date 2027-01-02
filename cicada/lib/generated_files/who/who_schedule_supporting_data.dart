@@ -4,105 +4,1852 @@ final whoScheduleSupportingData = ScheduleSupportingData.fromJson({
   'liveVirusConflicts': {
     'liveVirusConflict': [
       {
-        'previous': {'vaccineType': 'OPV, bivalent', 'cvx': '178'},
-        'current': {'vaccineType': 'OPV, bivalent', 'cvx': '178'},
-        'conflictBeginInterval': '1 day',
-        'minConflictEndInterval': '24 days',
-        'conflictEndInterval': '28 days',
-      },
-      {
-        'previous': {'vaccineType': 'OPV, bivalent', 'cvx': '178'},
-        'current': {'vaccineType': 'Measles/Rubella (MR)', 'cvx': '04'},
-        'conflictBeginInterval': '1 day',
-        'minConflictEndInterval': '24 days',
-        'conflictEndInterval': '28 days',
-      },
-      {
-        'previous': {'vaccineType': 'Measles/Rubella (MR)', 'cvx': '04'},
-        'current': {'vaccineType': 'OPV, bivalent', 'cvx': '178'},
-        'conflictBeginInterval': '1 day',
-        'minConflictEndInterval': '24 days',
-        'conflictEndInterval': '28 days',
-      },
-      {
-        'previous': {'vaccineType': 'Measles/Rubella (MR)', 'cvx': '04'},
-        'current': {'vaccineType': 'Measles/Rubella (MR)', 'cvx': '04'},
-        'conflictBeginInterval': '1 day',
-        'minConflictEndInterval': '24 days',
-        'conflictEndInterval': '28 days',
-      },
-      {
-        'previous': {'vaccineType': 'Measles/Rubella (MR)', 'cvx': '04'},
-        'current': {'vaccineType': 'MMR', 'cvx': '03'},
-        'conflictBeginInterval': '1 day',
-        'minConflictEndInterval': '24 days',
-        'conflictEndInterval': '28 days',
-      },
-      {
-        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
-        'current': {'vaccineType': 'Measles/Rubella (MR)', 'cvx': '04'},
-        'conflictBeginInterval': '1 day',
-        'minConflictEndInterval': '24 days',
-        'conflictEndInterval': '28 days',
-      },
-      {
         'previous': {'vaccineType': 'MMR', 'cvx': '03'},
         'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
-        'minConflictEndInterval': '24 days',
-        'conflictEndInterval': '28 days',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
       },
       {
-        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
-        'current': {'vaccineType': 'Measles/Rubella (MR)', 'cvx': '04'},
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'M/R', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
-        'minConflictEndInterval': '24 days',
-        'conflictEndInterval': '28 days',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
       },
       {
-        'previous': {'vaccineType': 'Measles/Rubella (MR)', 'cvx': '04'},
-        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
-        'minConflictEndInterval': '24 days',
-        'conflictEndInterval': '28 days',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
       },
       {
-        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
-        'current': {'vaccineType': 'MMR', 'cvx': '03'},
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'rubella', 'cvx': '06'},
         'conflictBeginInterval': '1 day',
-        'minConflictEndInterval': '24 days',
-        'conflictEndInterval': '28 days',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'mumps', 'cvx': '07'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
       },
       {
         'previous': {'vaccineType': 'MMR', 'cvx': '03'},
         'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
         'conflictBeginInterval': '1 day',
-        'minConflictEndInterval': '24 days',
-        'conflictEndInterval': '28 days',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMR', 'cvx': '03'},
+        'current': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'M/R', 'cvx': '04'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'M/R', 'cvx': '04'},
+        'current': {'vaccineType': 'M/R', 'cvx': '04'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'M/R', 'cvx': '04'},
+        'current': {'vaccineType': 'measles', 'cvx': '05'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'M/R', 'cvx': '04'},
+        'current': {'vaccineType': 'rubella', 'cvx': '06'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'M/R', 'cvx': '04'},
+        'current': {'vaccineType': 'mumps', 'cvx': '07'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'M/R', 'cvx': '04'},
+        'current': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'M/R', 'cvx': '04'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'M/R', 'cvx': '04'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'M/R', 'cvx': '04'},
+        'current': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'M/R', 'cvx': '04'},
+        'current': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'M/R', 'cvx': '04'},
+        'current': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'M/R', 'cvx': '04'},
+        'current': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'M/R', 'cvx': '04'},
+        'current': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'M/R', 'cvx': '04'},
+        'current': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'measles', 'cvx': '05'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'measles', 'cvx': '05'},
+        'current': {'vaccineType': 'M/R', 'cvx': '04'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'measles', 'cvx': '05'},
+        'current': {'vaccineType': 'measles', 'cvx': '05'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'measles', 'cvx': '05'},
+        'current': {'vaccineType': 'rubella', 'cvx': '06'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'measles', 'cvx': '05'},
+        'current': {'vaccineType': 'mumps', 'cvx': '07'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'measles', 'cvx': '05'},
+        'current': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'measles', 'cvx': '05'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'measles', 'cvx': '05'},
+        'current': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'measles', 'cvx': '05'},
+        'current': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'measles', 'cvx': '05'},
+        'current': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'measles', 'cvx': '05'},
+        'current': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'measles', 'cvx': '05'},
+        'current': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'measles', 'cvx': '05'},
+        'current': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'M/R', 'cvx': '04'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'measles', 'cvx': '05'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'rubella', 'cvx': '06'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'mumps', 'cvx': '07'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella', 'cvx': '06'},
+        'current': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella', 'cvx': '06'},
+        'current': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella', 'cvx': '06'},
+        'current': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella', 'cvx': '06'},
+        'current': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella', 'cvx': '06'},
+        'current': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella', 'cvx': '06'},
+        'current': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'M/R', 'cvx': '04'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'measles', 'cvx': '05'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'rubella', 'cvx': '06'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'mumps', 'cvx': '07'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'mumps', 'cvx': '07'},
+        'current': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'mumps', 'cvx': '07'},
+        'current': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'mumps', 'cvx': '07'},
+        'current': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'mumps', 'cvx': '07'},
+        'current': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'mumps', 'cvx': '07'},
+        'current': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'mumps', 'cvx': '07'},
+        'current': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'M/R', 'cvx': '04'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'measles', 'cvx': '05'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'rubella', 'cvx': '06'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'mumps', 'cvx': '07'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'current': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'current': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'current': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'current': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'current': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'current': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'M/R', 'cvx': '04'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'measles', 'cvx': '05'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'rubella', 'cvx': '06'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'mumps', 'cvx': '07'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'current': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'M/R', 'cvx': '04'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'measles', 'cvx': '05'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'rubella', 'cvx': '06'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'mumps', 'cvx': '07'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'current': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'M/R', 'cvx': '04'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'measles', 'cvx': '05'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'rubella', 'cvx': '06'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'mumps', 'cvx': '07'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'current': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'current': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'current': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'current': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'current': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'current': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
       },
       {
         'previous': {
-          'vaccineType': 'Rotavirus, monovalent (RV1)',
-          'cvx': '119',
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
         },
-        'current': {'vaccineType': 'OPV, bivalent', 'cvx': '178'},
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
         'conflictBeginInterval': '1 day',
-        'minConflictEndInterval': '24 days',
-        'conflictEndInterval': '28 days',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
       },
       {
-        'previous': {'vaccineType': 'OPV, bivalent', 'cvx': '178'},
-        'current': {'vaccineType': 'Rotavirus, monovalent (RV1)', 'cvx': '119'},
+        'previous': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'current': {'vaccineType': 'M/R', 'cvx': '04'},
         'conflictBeginInterval': '1 day',
-        'minConflictEndInterval': '24 days',
-        'conflictEndInterval': '28 days',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
       },
       {
-        'previous': {'vaccineType': 'BCG', 'cvx': '19'},
-        'current': {'vaccineType': 'BCG', 'cvx': '19'},
+        'previous': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'current': {'vaccineType': 'measles', 'cvx': '05'},
         'conflictBeginInterval': '1 day',
-        'minConflictEndInterval': '24 days',
-        'conflictEndInterval': '28 days',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'current': {'vaccineType': 'rubella', 'cvx': '06'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'current': {'vaccineType': 'mumps', 'cvx': '07'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'current': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'current': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'current': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'current': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'current': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'current': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'current': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'current': {'vaccineType': 'M/R', 'cvx': '04'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'current': {'vaccineType': 'measles', 'cvx': '05'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'current': {'vaccineType': 'rubella', 'cvx': '06'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'current': {'vaccineType': 'mumps', 'cvx': '07'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'current': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'current': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'current': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'current': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'current': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'current': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'current': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'current': {'vaccineType': 'M/R', 'cvx': '04'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'current': {'vaccineType': 'measles', 'cvx': '05'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'current': {'vaccineType': 'rubella', 'cvx': '06'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'current': {'vaccineType': 'mumps', 'cvx': '07'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'current': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'current': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'current': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'current': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'current': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'current': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'current': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'current': {'vaccineType': 'M/R', 'cvx': '04'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'current': {'vaccineType': 'measles', 'cvx': '05'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'current': {'vaccineType': 'rubella', 'cvx': '06'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'current': {'vaccineType': 'mumps', 'cvx': '07'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'current': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'current': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'current': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'current': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'current': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'current': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'current': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'current': {'vaccineType': 'MMR', 'cvx': '03'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'current': {'vaccineType': 'M/R', 'cvx': '04'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'current': {'vaccineType': 'measles', 'cvx': '05'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'current': {'vaccineType': 'rubella', 'cvx': '06'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'current': {'vaccineType': 'mumps', 'cvx': '07'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'current': {'vaccineType': 'rubella/mumps', 'cvx': '38'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'current': {'vaccineType': 'MMRV', 'cvx': '94'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'current': {'vaccineType': 'Yellow Fever', 'cvx': '37'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'current': {'vaccineType': 'Yellow fever vaccine - alt', 'cvx': '183'},
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'current': {
+          'vaccineType': 'Yellow fever, unspecified formulation',
+          'cvx': '184',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'current': {
+          'vaccineType': 'influenza, live, trivalent, intranasal',
+          'cvx': '111',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'current': {
+          'vaccineType': 'Influenza, live, quadrivalent, intranasal',
+          'cvx': '149',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'current': {
+          'vaccineType': 'influenza, nasal, unspecified formulation',
+          'cvx': '151',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
+      },
+      {
+        'previous': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'current': {
+          'vaccineType':
+              'Influenza, live, trivalent, intranasal, self/caregiver '
+              'admin, PF',
+          'cvx': '333',
+        },
+        'conflictBeginInterval': '1 day',
+        'minConflictEndInterval': '4 weeks',
+        'conflictEndInterval': '4 weeks',
       },
     ],
   },
@@ -212,10 +1959,57 @@ final whoScheduleSupportingData = ScheduleSupportingData.fromJson({
   'cvxToAntigenMap': {
     'cvxMap': [
       {
-        'cvx': '19',
-        'shortDescription': 'BCG',
+        'cvx': '01',
+        'shortDescription': 'DTP',
         'association': [
-          {'antigen': 'Tuberculosis'},
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+        ],
+      },
+      {
+        'cvx': '02',
+        'shortDescription': 'OPV',
+        'association': [
+          {'antigen': 'Polio'},
+        ],
+      },
+      {
+        'cvx': '03',
+        'shortDescription': 'MMR',
+        'association': [
+          {'antigen': 'Measles'},
+          {'antigen': 'Mumps'},
+          {'antigen': 'Rubella'},
+        ],
+      },
+      {
+        'cvx': '04',
+        'shortDescription': 'M/R',
+        'association': [
+          {'antigen': 'Measles'},
+          {'antigen': 'Rubella'},
+        ],
+      },
+      {
+        'cvx': '05',
+        'shortDescription': 'measles',
+        'association': [
+          {'antigen': 'Measles'},
+        ],
+      },
+      {
+        'cvx': '06',
+        'shortDescription': 'rubella',
+        'association': [
+          {'antigen': 'Rubella'},
+        ],
+      },
+      {
+        'cvx': '07',
+        'shortDescription': 'mumps',
+        'association': [
+          {'antigen': 'Mumps'},
         ],
       },
       {
@@ -226,26 +2020,60 @@ final whoScheduleSupportingData = ScheduleSupportingData.fromJson({
         ],
       },
       {
-        'cvx': '43',
-        'shortDescription': 'Hep B, adult',
+        'cvx': '09',
+        'shortDescription': 'Td (adult), adsorbed',
         'association': [
-          {'antigen': 'HepB'},
-        ],
-      },
-      {
-        'cvx': '45',
-        'shortDescription': 'Hep B, unspecified',
-        'association': [
-          {'antigen': 'HepB'},
-        ],
-      },
-      {
-        'cvx': '01',
-        'shortDescription': 'DTP',
-        'association': [
-          {'antigen': 'Diphtheria'},
           {'antigen': 'Tetanus'},
+          {'antigen': 'Diphtheria'},
+        ],
+      },
+      {
+        'cvx': '10',
+        'shortDescription': 'IPV',
+        'association': [
+          {'antigen': 'Polio'},
+        ],
+      },
+      {
+        'cvx': '11',
+        'shortDescription': 'pertussis',
+        'association': [
           {'antigen': 'Pertussis'},
+        ],
+      },
+      {
+        'cvx': '15',
+        'shortDescription': 'influenza, split (incl. purified surface antigen)',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '16',
+        'shortDescription': 'influenza, whole',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '17',
+        'shortDescription': 'Hib, unspecified formulation',
+        'association': [
+          {'antigen': 'Hib'},
+        ],
+      },
+      {
+        'cvx': '18',
+        'shortDescription': 'Rabies, intramuscular injection',
+        'association': [
+          {'antigen': 'Rabies'},
+        ],
+      },
+      {
+        'cvx': '19',
+        'shortDescription': 'BCG',
+        'association': [
+          {'antigen': 'Tuberculosis'},
         ],
       },
       {
@@ -258,80 +2086,132 @@ final whoScheduleSupportingData = ScheduleSupportingData.fromJson({
         ],
       },
       {
-        'cvx': '198',
-        'shortDescription': 'DTP-HepB-Hib (Pentavalent)',
+        'cvx': '22',
+        'shortDescription': 'DTP-Hib',
         'association': [
           {'antigen': 'Diphtheria'},
           {'antigen': 'Tetanus'},
           {'antigen': 'Pertussis'},
-          {'antigen': 'HepB'},
           {'antigen': 'Hib'},
         ],
       },
       {
-        'cvx': '51',
-        'shortDescription': 'Hep B-Hib',
+        'cvx': '25',
+        'shortDescription': 'Typhoid oral, live, attenuated',
         'association': [
-          {'antigen': 'HepB'},
-          {'antigen': 'Hib'},
+          {'antigen': 'Typhoid'},
         ],
       },
       {
-        'cvx': '120',
-        'shortDescription': 'DTaP-IPV/Hib',
+        'cvx': '26',
+        'shortDescription': 'cholera, unspecified formulation',
         'association': [
-          {'antigen': 'Diphtheria'},
-          {'antigen': 'Tetanus'},
-          {'antigen': 'Pertussis'},
-          {'antigen': 'Polio'},
-          {'antigen': 'Hib'},
+          {'antigen': 'Cholera'},
         ],
       },
       {
-        'cvx': '130',
-        'shortDescription': 'DTaP-IPV',
-        'association': [
-          {'antigen': 'Diphtheria'},
-          {'antigen': 'Tetanus'},
-          {'antigen': 'Pertussis'},
-          {'antigen': 'Polio'},
-        ],
-      },
-      {
-        'cvx': '09',
-        'shortDescription': 'Td adult',
+        'cvx': '28',
+        'shortDescription': 'DT (pediatric)',
         'association': [
           {'antigen': 'Diphtheria'},
           {'antigen': 'Tetanus'},
         ],
       },
       {
-        'cvx': '138',
-        'shortDescription': 'Td, unspecified',
+        'cvx': '31',
+        'shortDescription': 'Hep A, pediatric, unspecified formulation',
         'association': [
-          {'antigen': 'Diphtheria'},
-          {'antigen': 'Tetanus'},
+          {'antigen': 'HepA'},
         ],
       },
       {
-        'cvx': '115',
-        'shortDescription': 'Tdap',
+        'cvx': '32',
+        'shortDescription': 'meningococcal MPSV4',
         'association': [
-          {'antigen': 'Diphtheria'},
-          {'antigen': 'Tetanus'},
-          {'antigen': 'Pertussis'},
+          {'antigen': 'Meningococcal'},
+        ],
+      },
+      {
+        'cvx': '33',
+        'shortDescription': 'pneumococcal polysaccharide PPV23',
+        'association': [
+          {'antigen': 'Pneumococcal'},
         ],
       },
       {
         'cvx': '35',
-        'shortDescription': 'TT',
+        'shortDescription': 'tetanus toxoid, adsorbed',
         'association': [
           {'antigen': 'Tetanus'},
         ],
       },
       {
-        'cvx': '17',
-        'shortDescription': 'Hib, unspecified',
+        'cvx': '37',
+        'shortDescription': 'Yellow Fever',
+        'association': [
+          {'antigen': 'Yellow Fever'},
+        ],
+      },
+      {
+        'cvx': '38',
+        'shortDescription': 'rubella/mumps',
+        'association': [
+          {'antigen': 'Rubella'},
+          {'antigen': 'Mumps'},
+        ],
+      },
+      {
+        'cvx': '39',
+        'shortDescription': 'Japanese encephalitis SC',
+        'association': [
+          {'antigen': 'Japanese Encephalitis'},
+        ],
+      },
+      {
+        'cvx': '40',
+        'shortDescription': 'rabies, intradermal injection',
+        'association': [
+          {'antigen': 'Rabies'},
+        ],
+      },
+      {
+        'cvx': '41',
+        'shortDescription': 'typhoid, parenteral',
+        'association': [
+          {'antigen': 'Typhoid'},
+        ],
+      },
+      {
+        'cvx': '42',
+        'shortDescription': 'Hep B, adolescent/high risk infant',
+        'association': [
+          {'antigen': 'HepB'},
+        ],
+      },
+      {
+        'cvx': '43',
+        'shortDescription': 'Hep B, adult',
+        'association': [
+          {'antigen': 'HepB'},
+        ],
+      },
+      {
+        'cvx': '44',
+        'shortDescription': 'Hep B, dialysis',
+        'association': [
+          {'antigen': 'HepB'},
+        ],
+      },
+      {
+        'cvx': '45',
+        'shortDescription': 'Hep B, unspecified formulation',
+        'association': [
+          {'antigen': 'HepB'},
+        ],
+      },
+      {
+        'cvx': '46',
+        'shortDescription': 'Hib (PRP-D)',
         'association': [
           {'antigen': 'Hib'},
         ],
@@ -351,69 +2231,105 @@ final whoScheduleSupportingData = ScheduleSupportingData.fromJson({
         ],
       },
       {
-        'cvx': '10',
-        'shortDescription': 'IPV',
+        'cvx': '49',
+        'shortDescription': 'Hib (PRP-OMP)',
         'association': [
-          {'antigen': 'Polio'},
+          {'antigen': 'Hib'},
         ],
       },
       {
-        'cvx': '02',
-        'shortDescription': 'OPV, trivalent',
+        'cvx': '50',
+        'shortDescription': 'DTaP-Hib',
         'association': [
-          {'antigen': 'Polio'},
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'Hib'},
         ],
       },
       {
-        'cvx': '178',
-        'shortDescription': 'OPV, bivalent',
+        'cvx': '51',
+        'shortDescription': 'Hib-Hep B',
         'association': [
-          {'antigen': 'Polio'},
+          {'antigen': 'Hib'},
+          {'antigen': 'HepB'},
+        ],
+      },
+      {
+        'cvx': '52',
+        'shortDescription': 'Hep A, adult',
+        'association': [
+          {'antigen': 'HepA'},
+        ],
+      },
+      {
+        'cvx': '53',
+        'shortDescription': 'typhoid, parenteral, AKD (U.S. military)',
+        'association': [
+          {'antigen': 'Typhoid'},
+        ],
+      },
+      {
+        'cvx': '62',
+        'shortDescription': 'HPV, quadrivalent',
+        'association': [
+          {'antigen': 'HPV'},
+        ],
+      },
+      {
+        'cvx': '74',
+        'shortDescription': 'rotavirus, tetravalent',
+        'association': [
+          {'antigen': 'Rotavirus'},
+        ],
+      },
+      {
+        'cvx': '83',
+        'shortDescription': 'Hep A, ped/adol, 2 dose',
+        'association': [
+          {'antigen': 'HepA'},
+        ],
+      },
+      {
+        'cvx': '84',
+        'shortDescription': 'Hep A, ped/adol, 3 dose',
+        'association': [
+          {'antigen': 'HepA'},
+        ],
+      },
+      {
+        'cvx': '85',
+        'shortDescription': 'Hep A, unspecified formulation',
+        'association': [
+          {'antigen': 'HepA'},
+        ],
+      },
+      {
+        'cvx': '88',
+        'shortDescription': 'influenza, unspecified formulation',
+        'association': [
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '89',
-        'shortDescription': 'Polio, unspecified',
+        'shortDescription': 'polio, unspecified formulation',
         'association': [
           {'antigen': 'Polio'},
         ],
       },
       {
-        'cvx': '03',
-        'shortDescription': 'MMR',
+        'cvx': '90',
+        'shortDescription': 'Rabies, unspecified formulation',
         'association': [
-          {'antigen': 'Measles'},
-          {'antigen': 'Mumps'},
-          {'antigen': 'Rubella'},
+          {'antigen': 'Rabies'},
         ],
       },
       {
-        'cvx': '04',
-        'shortDescription': 'Measles/Rubella (MR)',
+        'cvx': '91',
+        'shortDescription': 'typhoid, unspecified formulation',
         'association': [
-          {'antigen': 'Measles'},
-          {'antigen': 'Rubella'},
-        ],
-      },
-      {
-        'cvx': '05',
-        'shortDescription': 'Measles',
-        'association': [
-          {'antigen': 'Measles'},
-        ],
-      },
-      {
-        'cvx': '06',
-        'shortDescription': 'Rubella',
-        'association': [
-          {'antigen': 'Rubella'},
-        ],
-      },
-      {
-        'cvx': '07',
-        'shortDescription': 'Mumps',
-        'association': [
-          {'antigen': 'Mumps'},
+          {'antigen': 'Typhoid'},
         ],
       },
       {
@@ -426,59 +2342,131 @@ final whoScheduleSupportingData = ScheduleSupportingData.fromJson({
         ],
       },
       {
-        'cvx': '133',
-        'shortDescription': 'PCV13',
+        'cvx': '100',
+        'shortDescription': 'pneumococcal conjugate PCV 7',
         'association': [
           {'antigen': 'Pneumococcal'},
         ],
       },
       {
-        'cvx': '152',
-        'shortDescription': 'PCV15',
+        'cvx': '101',
+        'shortDescription': 'Typhoid capsular polysaccharide',
+        'association': [
+          {'antigen': 'Typhoid'},
+        ],
+      },
+      {
+        'cvx': '102',
+        'shortDescription': 'DTP-Hib-Hep B',
+        'association': [
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'Hib'},
+          {'antigen': 'HepB'},
+        ],
+      },
+      {
+        'cvx': '103',
+        'shortDescription': 'meningococcal C conjugate',
+        'association': [
+          {'antigen': 'Meningococcal'},
+        ],
+      },
+      {
+        'cvx': '104',
+        'shortDescription': 'Hep A-Hep B',
+        'association': [
+          {'antigen': 'HepA'},
+          {'antigen': 'HepB'},
+        ],
+      },
+      {
+        'cvx': '106',
+        'shortDescription': 'DTaP, 5 pertussis antigens',
+        'association': [
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+        ],
+      },
+      {
+        'cvx': '107',
+        'shortDescription': 'DTaP, unspecified formulation',
+        'association': [
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+        ],
+      },
+      {
+        'cvx': '108',
+        'shortDescription': 'meningococcal, unspecified formulation',
+        'association': [
+          {'antigen': 'Meningococcal'},
+        ],
+      },
+      {
+        'cvx': '109',
+        'shortDescription': 'pneumococcal, unspecified formulation',
         'association': [
           {'antigen': 'Pneumococcal'},
         ],
       },
       {
-        'cvx': '215',
-        'shortDescription': 'PCV20',
+        'cvx': '110',
+        'shortDescription': 'DTaP-Hep B-IPV',
         'association': [
-          {'antigen': 'Pneumococcal'},
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'HepB'},
+          {'antigen': 'Polio'},
+        ],
+      },
+      {
+        'cvx': '111',
+        'shortDescription': 'influenza, live, trivalent, intranasal',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '112',
+        'shortDescription': 'tetanus toxoid, unspecified formulation',
+        'association': [
+          {'antigen': 'Tetanus'},
+        ],
+      },
+      {
+        'cvx': '113',
+        'shortDescription': 'Td (adult) preservative free',
+        'association': [
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Diphtheria'},
+        ],
+      },
+      {
+        'cvx': '114',
+        'shortDescription': 'meningococcal MCV4P',
+        'association': [
+          {'antigen': 'Meningococcal'},
+        ],
+      },
+      {
+        'cvx': '115',
+        'shortDescription': 'Tdap',
+        'association': [
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Pertussis'},
         ],
       },
       {
         'cvx': '116',
-        'shortDescription': 'Rotavirus, pentavalent (RV5)',
+        'shortDescription': 'rotavirus, pentavalent',
         'association': [
           {'antigen': 'Rotavirus'},
-        ],
-      },
-      {
-        'cvx': '119',
-        'shortDescription': 'Rotavirus, monovalent (RV1)',
-        'association': [
-          {'antigen': 'Rotavirus'},
-        ],
-      },
-      {
-        'cvx': '122',
-        'shortDescription': 'Rotavirus, unspecified',
-        'association': [
-          {'antigen': 'Rotavirus'},
-        ],
-      },
-      {
-        'cvx': '165',
-        'shortDescription': 'HPV, 9-valent',
-        'association': [
-          {'antigen': 'HPV'},
-        ],
-      },
-      {
-        'cvx': '62',
-        'shortDescription': 'HPV, quadrivalent',
-        'association': [
-          {'antigen': 'HPV'},
         ],
       },
       {
@@ -489,170 +2477,944 @@ final whoScheduleSupportingData = ScheduleSupportingData.fromJson({
         ],
       },
       {
-        'cvx': '83',
-        'shortDescription': 'HepA, pediatric/adolescent',
+        'cvx': '119',
+        'shortDescription': 'rotavirus, monovalent',
         'association': [
-          {'antigen': 'HepA'},
+          {'antigen': 'Rotavirus'},
         ],
       },
       {
-        'cvx': '52',
-        'shortDescription': 'HepA, adult',
+        'cvx': '120',
+        'shortDescription': 'DTaP-Hib-IPV',
         'association': [
-          {'antigen': 'HepA'},
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'Hib'},
+          {'antigen': 'Polio'},
         ],
       },
       {
-        'cvx': '104',
-        'shortDescription': 'HepA-HepB (Twinrix)',
+        'cvx': '122',
+        'shortDescription': 'rotavirus, unspecified formulation',
         'association': [
-          {'antigen': 'HepA'},
+          {'antigen': 'Rotavirus'},
+        ],
+      },
+      {
+        'cvx': '129',
+        'shortDescription': 'Japanese Encephalitis, unspecified formulation',
+        'association': [
+          {'antigen': 'Japanese Encephalitis'},
+        ],
+      },
+      {
+        'cvx': '130',
+        'shortDescription': 'DTaP-IPV',
+        'association': [
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'Polio'},
+        ],
+      },
+      {
+        'cvx': '132',
+        'shortDescription': 'DTaP-IPV-HIB-HEP B, historical',
+        'association': [
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'Polio'},
+          {'antigen': 'Hib'},
           {'antigen': 'HepB'},
         ],
       },
       {
-        'cvx': '37',
-        'shortDescription': 'Yellow Fever',
+        'cvx': '133',
+        'shortDescription': 'Pneumococcal conjugate PCV 13',
         'association': [
-          {'antigen': 'Yellow Fever'},
+          {'antigen': 'Pneumococcal'},
         ],
       },
       {
         'cvx': '134',
-        'shortDescription': 'JE, inactivated (Ixiaro)',
+        'shortDescription': 'Japanese Encephalitis, VC',
         'association': [
           {'antigen': 'Japanese Encephalitis'},
         ],
       },
       {
-        'cvx': '39',
-        'shortDescription': 'JE, unspecified',
+        'cvx': '135',
+        'shortDescription': 'Influenza, high dose, trivalent, PF',
         'association': [
-          {'antigen': 'Japanese Encephalitis'},
-        ],
-      },
-      {
-        'cvx': '163',
-        'shortDescription': 'MenA conjugate (MenAfriVac)',
-        'association': [
-          {'antigen': 'Meningococcal'},
-        ],
-      },
-      {
-        'cvx': '108',
-        'shortDescription': 'Meningococcal ACWY',
-        'association': [
-          {'antigen': 'Meningococcal'},
-        ],
-      },
-      {
-        'cvx': '114',
-        'shortDescription': 'Meningococcal ACWY (Menactra)',
-        'association': [
-          {'antigen': 'Meningococcal'},
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '136',
-        'shortDescription': 'Meningococcal ACWY (Menveo)',
+        'shortDescription': 'Meningococcal MCV4O',
         'association': [
           {'antigen': 'Meningococcal'},
         ],
       },
       {
-        'cvx': '190',
-        'shortDescription': 'Typhoid conjugate (TCV)',
+        'cvx': '137',
+        'shortDescription': 'HPV, unspecified formulation',
         'association': [
-          {'antigen': 'Typhoid'},
+          {'antigen': 'HPV'},
         ],
       },
       {
-        'cvx': '101',
-        'shortDescription': 'Typhoid Vi polysaccharide',
+        'cvx': '138',
+        'shortDescription': 'Td (adult)',
         'association': [
-          {'antigen': 'Typhoid'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Diphtheria'},
         ],
       },
       {
-        'cvx': '25',
-        'shortDescription': 'Typhoid oral (Ty21a)',
+        'cvx': '139',
+        'shortDescription': 'Td(adult) unspecified formulation',
         'association': [
-          {'antigen': 'Typhoid'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Diphtheria'},
         ],
       },
       {
-        'cvx': '26',
-        'shortDescription': 'Cholera, oral (BivWC)',
-        'association': [
-          {'antigen': 'Cholera'},
-        ],
-      },
-      {
-        'cvx': '18',
-        'shortDescription': 'Rabies, IM',
-        'association': [
-          {'antigen': 'Rabies'},
-        ],
-      },
-      {
-        'cvx': '40',
-        'shortDescription': 'Rabies, ID',
-        'association': [
-          {'antigen': 'Rabies'},
-        ],
-      },
-      {
-        'cvx': '90',
-        'shortDescription': 'Rabies, unspecified',
-        'association': [
-          {'antigen': 'Rabies'},
-        ],
-      },
-      {
-        'cvx': '150',
-        'shortDescription': 'Influenza, injectable, quadrivalent',
+        'cvx': '140',
+        'shortDescription': 'Influenza, split virus, trivalent, PF',
         'association': [
           {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '141',
-        'shortDescription': 'Influenza, injectable',
+        'shortDescription': 'Influenza, split virus, trivalent, preservative',
         'association': [
           {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '142',
+        'shortDescription': 'tetanus toxoid, not adsorbed',
+        'association': [
+          {'antigen': 'Tetanus'},
+        ],
+      },
+      {
+        'cvx': '144',
+        'shortDescription':
+            'influenza, seasonal, intradermal, preservative free',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '146',
+        'shortDescription': 'DTaP, IPV, Hib, HepB',
+        'association': [
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'Polio'},
+          {'antigen': 'Hib'},
+          {'antigen': 'HepB'},
+        ],
+      },
+      {
+        'cvx': '147',
+        'shortDescription': 'meningococcal MCV4, unspecified formulation',
+        'association': [
+          {'antigen': 'Meningococcal'},
+        ],
+      },
+      {
+        'cvx': '148',
+        'shortDescription': 'Meningococcal C/Y-HIB PRP',
+        'association': [
+          {'antigen': 'Meningococcal'},
+          {'antigen': 'Hib'},
         ],
       },
       {
         'cvx': '149',
-        'shortDescription': 'Influenza, live intranasal',
+        'shortDescription': 'Influenza, live, quadrivalent, intranasal',
         'association': [
           {'antigen': 'Influenza'},
         ],
       },
       {
-        'cvx': '208',
-        'shortDescription': 'COVID-19, mRNA (Pfizer)',
+        'cvx': '150',
+        'shortDescription': 'Influenza, split virus, quadrivalent, PF',
         'association': [
-          {'antigen': 'COVID-19'},
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '151',
+        'shortDescription': 'influenza, nasal, unspecified formulation',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '152',
+        'shortDescription': 'Pneumococcal Conjugate, unspecified formulation',
+        'association': [
+          {'antigen': 'Pneumococcal'},
+        ],
+      },
+      {
+        'cvx': '153',
+        'shortDescription': 'Influenza, MDCK, trivalent, PF',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '155',
+        'shortDescription': 'Influenza, recombinant, trivalent, PF',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '158',
+        'shortDescription':
+            'Influenza, split virus, quadrivalent, preservative',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '161',
+        'shortDescription':
+            'Influenza, injectable, quadrivalent, preservative free, '
+            'pediatric',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '165',
+        'shortDescription': 'HPV9',
+        'association': [
+          {'antigen': 'HPV'},
+        ],
+      },
+      {
+        'cvx': '166',
+        'shortDescription':
+            'influenza, intradermal, quadrivalent, preservative free',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '167',
+        'shortDescription': 'meningococcal, unknown serogroups',
+        'association': [
+          {'antigen': 'Meningococcal'},
+        ],
+      },
+      {
+        'cvx': '168',
+        'shortDescription': 'Influenza, adjuvanted, trivalent, PF',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '169',
+        'shortDescription': 'Hep A, live attenuated',
+        'association': [
+          {'antigen': 'HepA'},
+        ],
+      },
+      {
+        'cvx': '170',
+        'shortDescription': 'DTAP/IPV/HIB - non-US',
+        'association': [
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'Polio'},
+          {'antigen': 'Hib'},
+        ],
+      },
+      {
+        'cvx': '171',
+        'shortDescription': 'Influenza, MDCK, quadrivalent, PF',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '172',
+        'shortDescription': 'cholera, WC-rBS',
+        'association': [
+          {'antigen': 'Cholera'},
+        ],
+      },
+      {
+        'cvx': '173',
+        'shortDescription': 'cholera, BivWC',
+        'association': [
+          {'antigen': 'Cholera'},
+        ],
+      },
+      {
+        'cvx': '174',
+        'shortDescription': 'cholera, live attenuated',
+        'association': [
+          {'antigen': 'Cholera'},
+        ],
+      },
+      {
+        'cvx': '175',
+        'shortDescription': 'Rabies - IM Diploid cell culture',
+        'association': [
+          {'antigen': 'Rabies'},
+        ],
+      },
+      {
+        'cvx': '176',
+        'shortDescription': 'Rabies - IM fibroblast culture',
+        'association': [
+          {'antigen': 'Rabies'},
+        ],
+      },
+      {
+        'cvx': '177',
+        'shortDescription': 'pneumococcal conjugate PCV10',
+        'association': [
+          {'antigen': 'Pneumococcal'},
+        ],
+      },
+      {
+        'cvx': '178',
+        'shortDescription': 'OPV bivalent',
+        'association': [
+          {'antigen': 'Polio'},
+        ],
+      },
+      {
+        'cvx': '179',
+        'shortDescription': 'OPV ,monovalent, unspecified',
+        'association': [
+          {'antigen': 'Polio'},
+        ],
+      },
+      {
+        'cvx': '182',
+        'shortDescription': 'OPV, Unspecified',
+        'association': [
+          {'antigen': 'Polio'},
+        ],
+      },
+      {
+        'cvx': '183',
+        'shortDescription': 'Yellow fever vaccine - alt',
+        'association': [
+          {'antigen': 'Yellow Fever'},
+        ],
+      },
+      {
+        'cvx': '184',
+        'shortDescription': 'Yellow fever, unspecified formulation',
+        'association': [
+          {'antigen': 'Yellow Fever'},
+        ],
+      },
+      {
+        'cvx': '185',
+        'shortDescription': 'Influenza, recombinant, quadrivalent, PF',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '186',
+        'shortDescription': 'Influenza, MDCK, quadrivalent, preservative',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '189',
+        'shortDescription': 'Hep B, adjuvanted',
+        'association': [
+          {'antigen': 'HepB'},
+        ],
+      },
+      {
+        'cvx': '190',
+        'shortDescription': 'Typhoid conjugate vaccine (TCV)',
+        'association': [
+          {'antigen': 'Typhoid'},
+        ],
+      },
+      {
+        'cvx': '191',
+        'shortDescription': 'meningococcal A polysaccharide',
+        'association': [
+          {'antigen': 'Meningococcal'},
+        ],
+      },
+      {
+        'cvx': '192',
+        'shortDescription': 'meningococcal AC polysaccharide',
+        'association': [
+          {'antigen': 'Meningococcal'},
+        ],
+      },
+      {
+        'cvx': '193',
+        'shortDescription': 'Hep A-Hep B, pediatric/adolescent',
+        'association': [
+          {'antigen': 'HepA'},
+          {'antigen': 'HepB'},
+        ],
+      },
+      {
+        'cvx': '194',
+        'shortDescription':
+            'Influenza, Southern Hemisphere, unspecified formulation',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '195',
+        'shortDescription': 'DT, IPV adsorbed',
+        'association': [
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Polio'},
+        ],
+      },
+      {
+        'cvx': '196',
+        'shortDescription':
+            'Td, adsorbed, preservative free, adult use, Lf unspecified',
+        'association': [
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Diphtheria'},
+        ],
+      },
+      {
+        'cvx': '197',
+        'shortDescription': 'Influenza, high-dose, quadrivalent, PF',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '198',
+        'shortDescription': 'DTP-HepB-Hib Pentavalent Non-US',
+        'association': [
+          {'antigen': 'Diphtheria'},
+          {'antigen': 'Tetanus'},
+          {'antigen': 'Pertussis'},
+          {'antigen': 'HepB'},
+          {'antigen': 'Hib'},
+        ],
+      },
+      {
+        'cvx': '200',
+        'shortDescription':
+            'Influenza, Southern Hemisphere, pediatric, preservative free',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '201',
+        'shortDescription': 'Influenza, Southern Hemisphere, preservative free',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '202',
+        'shortDescription':
+            'Influenza, Southern Hemisphere, quadrivalent, with preservative',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '203',
+        'shortDescription':
+            'Meningococcal Polysaccharide groups A, C, Y, W-135 TT Conjugate',
+        'association': [
+          {'antigen': 'Meningococcal'},
+        ],
+      },
+      {
+        'cvx': '205',
+        'shortDescription': 'Influenza, adjuvanted, quadrivalent, PF',
+        'association': [
+          {'antigen': 'Influenza'},
         ],
       },
       {
         'cvx': '207',
-        'shortDescription': 'COVID-19, mRNA (Moderna)',
+        'shortDescription': 'COVID-19, mRNA, LNP-S, PF, 100 mcg/0.5 mL dose',
         'association': [
           {'antigen': 'COVID-19'},
         ],
       },
       {
-        'cvx': '212',
-        'shortDescription': 'COVID-19, viral vector (J&J)',
+        'cvx': '208',
+        'shortDescription': 'COVID-19, mRNA, LNP-S, PF, 30 mcg/0.3 mL dose',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '210',
+        'shortDescription':
+            'COVID-19 vaccine, vector-nr, rS-ChAdOx1, PF, 0.5 mL',
         'association': [
           {'antigen': 'COVID-19'},
         ],
       },
       {
         'cvx': '211',
-        'shortDescription': 'COVID-19, protein subunit (Novavax)',
+        'shortDescription':
+            'COVID-19 vaccine, Subunit, rS-nanoparticle+Matrix-M1 '
+            'Adjuvant, PF, 0.5 mL',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '212',
+        'shortDescription':
+            'SARS-COV-2 (COVID-19) vaccine, vector non-replicating, '
+            'recombinant spike protein-Ad26, preservative free, 0.5 mL',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '213',
+        'shortDescription':
+            'SARS-COV-2 (COVID-19), vaccine Unspecified Formulation',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '215',
+        'shortDescription': 'Pneumococcal conjugate PCV 15',
+        'association': [
+          {'antigen': 'Pneumococcal'},
+        ],
+      },
+      {
+        'cvx': '216',
+        'shortDescription': 'Pneumococcal conjugate PCV 20',
+        'association': [
+          {'antigen': 'Pneumococcal'},
+        ],
+      },
+      {
+        'cvx': '217',
+        'shortDescription':
+            'COVID-19, mRNA, LNP-S, PF, 30 mcg/0.3 mL dose, tris-sucrose',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '218',
+        'shortDescription':
+            'COVID-19, mRNA, LNP-S, PF, 10 mcg/0.2 mL dose, tris-sucrose',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '219',
+        'shortDescription':
+            'COVID-19, mRNA, LNP-S, PF, 3 mcg/0.2 mL dose, tris-sucrose',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '220',
+        'shortDescription': 'HepB recombinant, 3-antigen, Al(OH)3',
+        'association': [
+          {'antigen': 'HepB'},
+        ],
+      },
+      {
+        'cvx': '221',
+        'shortDescription': 'COVID-19, mRNA, LNP-S, PF, 50 mcg/0.5 mL dose',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '227',
+        'shortDescription':
+            'COVID-19, mRNA, LNP-S, PF, pediatric 50 mcg/0.5 mL dose',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '228',
+        'shortDescription':
+            'COVID-19, mRNA, LNP-S, PF, pediatric 25 mcg/0.25 mL dose',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '229',
+        'shortDescription':
+            'COVID-19, mRNA, LNP-S, bivalent, PF, 50 mcg/0.5 mL or 25 '
+            'mcg/0.25 mL dose',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '230',
+        'shortDescription':
+            'COVID-19, mRNA, LNP-S, bivalent, PF, 10 mcg/0.2 mL',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '231',
+        'shortDescription':
+            'influenza, Southern Hemisphere, high-dose, quadrivalent',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '300',
+        'shortDescription':
+            'COVID-19, mRNA, LNP-S, bivalent, PF, 30 mcg/0.3 mL dose',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '301',
+        'shortDescription':
+            'COVID-19, mRNA, LNP-S, bivalent, PF, 10 mcg/0.2 mL dose',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '302',
+        'shortDescription':
+            'COVID-19, mRNA, LNP-S, bivalent, PF, 3 mcg/0.2 mL dose',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '308',
+        'shortDescription':
+            'COVID-19, mRNA, LNP-S, PF, tris-sucrose, 3 mcg/0.3 mL',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '309',
+        'shortDescription':
+            'COVID-19, mRNA, LNP-S, PF, tris-sucrose, 30 mcg/0.3 mL',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '310',
+        'shortDescription':
+            'COVID-19, mRNA, LNP-S, PF, tris-sucrose, 10 mcg/0.3 mL',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '311',
+        'shortDescription': 'COVID-19, mRNA, LNP-S, PF, 25 mcg/0.25 mL',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '312',
+        'shortDescription': 'COVID-19, mRNA, LNP-S, PF, 50 mcg/0.5 mL',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '313',
+        'shortDescription':
+            'COVID-19, subunit, rS-nanoparticle, adjuvanted, PF, 5 mcg/0.5 '
+            'mL',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '316',
+        'shortDescription':
+            'meningococcal polysaccharide (MenACWY-TT conjugate), (MenB), PF',
+        'association': [
+          {'antigen': 'Meningococcal'},
+        ],
+      },
+      {
+        'cvx': '320',
+        'shortDescription': 'Influenza, MDCK, trivalent, preservative',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '324',
+        'shortDescription': 'Poliovirus, inactivated, fractional-dose (fIPV)',
+        'association': [
+          {'antigen': 'Polio'},
+        ],
+      },
+      {
+        'cvx': '327',
+        'shortDescription': 'Pneumococcal conjugate PCV 21',
+        'association': [
+          {'antigen': 'Pneumococcal'},
+        ],
+      },
+      {
+        'cvx': '328',
+        'shortDescription':
+            'Meningococcal oligosaccharide (MenACWY), (MenB), PF',
+        'association': [
+          {'antigen': 'Meningococcal'},
+        ],
+      },
+      {
+        'cvx': '331',
+        'shortDescription': 'Influenza, Southern Hemisphere, trivalent, PF',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '333',
+        'shortDescription':
+            'Influenza, live, trivalent, intranasal, self/caregiver admin, '
+            'PF',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '334',
+        'shortDescription': 'COVID-19, mRNA, LNP-S, PF, 10 mcg/0.2 mL',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '337',
+        'shortDescription':
+            'Influenza, Southern Hemisphere, high-dose, trivalent, PF',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '338',
+        'shortDescription': 'Influenza, mRNA, trivalent, PF',
+        'association': [
+          {'antigen': 'Influenza'},
+        ],
+      },
+      {
+        'cvx': '500',
+        'shortDescription': 'COVID-19 Non-US Vaccine, Product Unknown',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '501',
+        'shortDescription': 'COVID-19 IV Non-US Vaccine (QAZCOVID-IN)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '502',
+        'shortDescription': 'COVID-19 IV Non-US Vaccine (COVAXIN)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '503',
+        'shortDescription': 'COVID-19 LAV Non-US Vaccine (COVIVAC)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '504',
+        'shortDescription': 'COVID-19 VVnr Non-US Vaccine (Sputnik Light)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '505',
+        'shortDescription': 'COVID-19 VVnr Non-US Vaccine (Sputnik V)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '506',
+        'shortDescription':
+            'COVID-19 VVnr Non-US Vaccine (CanSino Biological Inc./Beijing '
+            'Institute of Biotechnology)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '507',
+        'shortDescription':
+            'COVID-19 PS Non-US Vaccine (Anhui Zhifei Longcom '
+            'Biopharmaceutical + Institute of Microbiology Chinese academy '
+            'of Sciences)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '508',
+        'shortDescription':
+            'COVID-19 PS Non-US Vaccine (Jiangsu Province Centers for '
+            'Disease Control and Prevention)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '509',
+        'shortDescription': 'COVID-19 PS Non-US Vaccine (EpiVacCorona)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '510',
+        'shortDescription': 'COVID-19 IV Non-US Vaccine (BIBP, Sinopharm)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '511',
+        'shortDescription': 'COVID-19 IV Non-US Vaccine (CoronaVac, Sinovac)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '512',
+        'shortDescription': 'COVID-19 VLP Non-US Vaccine (Medicago, Covifenz)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '513',
+        'shortDescription':
+            'COVID-19 PS Non-US Vaccine (Anhui Zhifei Longcom, Zifivax)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '514',
+        'shortDescription':
+            'COVID-19 DNA Non-US Vaccine (Zydus Cadila, ZyCoV-D)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '515',
+        'shortDescription': 'COVID-19 PS Non-US Vaccine (Medigen, MVC-COV1901)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '516',
+        'shortDescription':
+            'COVID-19 Inactivated Non-US Vaccine (Minhai Biotechnology Co, '
+            'KCONVAC)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '517',
+        'shortDescription':
+            'COVID-19 PS Non-US Vaccine (Biological E Limited, Corbevax)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '518',
+        'shortDescription':
+            'COVID-19 Inactivated Non-US Vaccine (VLA2001, Valneva)',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '519',
+        'shortDescription':
+            'COVID-19 mRNA, bivalent, original/Omicron BA.1 Non-US Vaccine '
+            'Product (Spikevax Bivalent), Moderna',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '520',
+        'shortDescription':
+            'COVID-19 mRNA, bivalent, original/Omicron BA.1 Non-US Vaccine '
+            'Product (Comirnaty Bivalent), Pfizer-BioNTech',
+        'association': [
+          {'antigen': 'COVID-19'},
+        ],
+      },
+      {
+        'cvx': '521',
+        'shortDescription':
+            'COVID-19 SP, protein-based, adjuvanted (VidPrevtyn Beta), '
+            'Sanofi-GSK',
         'association': [
           {'antigen': 'COVID-19'},
         ],
@@ -665,15 +3427,6 @@ final whoScheduleSupportingData = ScheduleSupportingData.fromJson({
         'observationCode': '1010',
         'observationTitle': 'Lives in meningitis belt',
         'indicationText': 'Patient lives in the African meningitis belt',
-        'codedValues': {
-          'codedValue': [
-            {
-              'code': '161152002',
-              'codeSystem': 'SNOMED',
-              'text': 'Lives in meningitis belt',
-            },
-          ],
-        },
       },
       {
         'observationCode': '1011',
@@ -681,30 +3434,12 @@ final whoScheduleSupportingData = ScheduleSupportingData.fromJson({
         'indicationText':
             'Patient lives in or is traveling to a Japanese Encephalitis '
             'endemic area',
-        'codedValues': {
-          'codedValue': [
-            {
-              'code': '161152002',
-              'codeSystem': 'SNOMED',
-              'text': 'Lives in JE endemic area',
-            },
-          ],
-        },
       },
       {
         'observationCode': '1012',
         'observationTitle': 'Lives in or traveling to YF endemic area',
         'indicationText':
             'Patient lives in or is traveling to a Yellow Fever endemic area',
-        'codedValues': {
-          'codedValue': [
-            {
-              'code': '161152002',
-              'codeSystem': 'SNOMED',
-              'text': 'Lives in or traveling to YF endemic area',
-            },
-          ],
-        },
       },
       {
         'observationCode': '1013',
@@ -712,30 +3447,12 @@ final whoScheduleSupportingData = ScheduleSupportingData.fromJson({
         'indicationText':
             'Patient lives in or is traveling to a cholera endemic or '
             'outbreak area',
-        'codedValues': {
-          'codedValue': [
-            {
-              'code': '161152002',
-              'codeSystem': 'SNOMED',
-              'text': 'Lives in cholera endemic/outbreak area',
-            },
-          ],
-        },
       },
       {
         'observationCode': '1014',
         'observationTitle': 'Lives in typhoid endemic area',
         'indicationText':
             'Patient lives in or is traveling to a typhoid endemic area',
-        'codedValues': {
-          'codedValue': [
-            {
-              'code': '161152002',
-              'codeSystem': 'SNOMED',
-              'text': 'Lives in typhoid endemic area',
-            },
-          ],
-        },
       },
       {
         'observationCode': '1015',
@@ -743,72 +3460,11 @@ final whoScheduleSupportingData = ScheduleSupportingData.fromJson({
         'indicationText':
             'Patient has high risk of rabies exposure (occupational, '
             'animal contact, travel)',
-        'codedValues': {
-          'codedValue': [
-            {
-              'code': '170497006',
-              'codeSystem': 'SNOMED',
-              'text': 'High risk of rabies exposure',
-            },
-          ],
-        },
-      },
-      {
-        'observationCode': '1070',
-        'observationTitle': 'Serologic evidence of HepB immunity',
-        'indicationText':
-            'Serologic evidence of immunity (anti-HBs ≥10 mIU/mL)',
-        'codedValues': {
-          'codedValue': [
-            {
-              'code': '365861007',
-              'codeSystem': 'SNOMED',
-              'text': 'Serologic evidence of HepB immunity',
-            },
-          ],
-        },
-      },
-      {
-        'observationCode': '1071',
-        'observationTitle': 'Laboratory evidence of Measles immunity',
-        'indicationText': 'Laboratory evidence of immunity for Measles',
-        'codedValues': {
-          'codedValue': [
-            {
-              'code': '365861007',
-              'codeSystem': 'SNOMED',
-              'text': 'Laboratory evidence of Measles immunity',
-            },
-          ],
-        },
-      },
-      {
-        'observationCode': '1020',
-        'observationTitle': 'Healthcare worker',
-        'indicationText':
-            'Patient is a healthcare worker with occupational exposure risk',
       },
       {
         'observationCode': '1021',
         'observationTitle': 'Older adult 60+ years',
         'indicationText': 'Patient is an older adult (60 years or older)',
-      },
-      {
-        'observationCode': '1022',
-        'observationTitle': 'Immunocompromised individual',
-        'indicationText': 'Patient is immunocompromised',
-      },
-      {
-        'observationCode': '1023',
-        'observationTitle': 'Pregnant',
-        'indicationText': 'Patient is pregnant',
-      },
-      {
-        'observationCode': '1024',
-        'observationTitle': 'Chronic medical condition',
-        'indicationText':
-            'Patient has a chronic medical condition increasing influenza '
-            'risk',
       },
       {
         'observationCode': '1025',
@@ -829,6 +3485,971 @@ final whoScheduleSupportingData = ScheduleSupportingData.fromJson({
         'indicationText':
             'Patient lives in a hepatitis A intermediate or high '
             'endemicity area',
+      },
+      {
+        'observationCode': '1072',
+        'observationTitle': 'Symptomatic HIV infection or AIDS',
+        'contraindicationText':
+            'Do not vaccinate if the patient has symptomatic HIV infection '
+            'or AIDS.',
+        'codedValues': {
+          'codedValue': [
+            {'code': '62479008', 'codeSystem': 'SNOMED', 'text': 'AIDS'},
+            {
+              'code': 'B20',
+              'codeSystem': 'ICD10CM',
+              'text': 'Human immunodeficiency virus [HIV] disease',
+            },
+          ],
+        },
+      },
+      {
+        'observationCode': '003',
+        'observationTitle': 'Immunocompromised',
+        'contraindicationText':
+            'Do not vaccinate if the patient is immunocompromised.',
+      },
+      {
+        'observationCode': '004',
+        'observationTitle': 'Recipient of a hematopoietic stem cell transplant',
+        'indicationText':
+            'Administer to recipients of a hematopoietic stem cell '
+            'transplant [HSCT] 6 to 12 months after a successful '
+            'transplant, regardless of vaccination history.',
+      },
+      {
+        'observationCode': '007',
+        'observationTitle': 'Pregnant',
+        'indicationText': 'Administer to persons who are pregnant.',
+        'contraindicationText': 'Do not vaccinate if the patient is pregnant.',
+      },
+      {
+        'observationCode': '013',
+        'observationTitle': 'Severe Combined Immunodeficiency [SCID]',
+        'contraindicationText':
+            'Do not vaccinate if the patient has severe combined '
+            'immunodeficiency.',
+      },
+      {
+        'observationCode': '014',
+        'observationTitle': 'Diabetes',
+        'indicationText': 'Administer to persons who have diabetes.',
+      },
+      {
+        'observationCode': '015',
+        'observationTitle': 'Chronic liver disease',
+        'indicationText':
+            'Administer to persons who have chronic liver disease.',
+        'clarifyingText': 'Includes cirrhosis',
+      },
+      {
+        'observationCode': '016',
+        'observationTitle': 'Chronic heart disease',
+        'indicationText':
+            'Administer to persons who have chronic heart disease.',
+        'contraindicationText':
+            'Do not vaccinate persons who have chronic heart disease.',
+        'clarifyingText':
+            'e.g. congestive heart failure and cardiomyopathies, excluding '
+            'hypertension',
+      },
+      {
+        'observationCode': '017',
+        'observationTitle': 'Chronic lung disease',
+        'indicationText':
+            'Administer to persons who have chronic lung disease.',
+        'clarifyingText':
+            'e.g. chronic obstructive lung disease, emphysema but not asthma',
+      },
+      {
+        'observationCode': '019',
+        'observationTitle':
+            'Laboratory Evidence of Immunity or confirmation of Hepatitis '
+            'B disease',
+      },
+      {
+        'observationCode': '020',
+        'observationTitle': 'Laboratory Evidence of Immunity for Measles',
+      },
+      {
+        'observationCode': '027',
+        'observationTitle': 'Asthma',
+        'indicationText': 'Administer to persons who have asthma.',
+        'contraindicationText': 'Do not vaccinate if the patient has asthma.',
+      },
+      {
+        'observationCode': '028',
+        'observationTitle': 'Intussusception',
+        'contraindicationText':
+            'Do not vaccinate if the patient has intussusception.',
+        'clarifyingText':
+            'Includes history of uncorrected congenital malformation of '
+            'the gastrointestinal tract that would predispose the infant '
+            'to intussusception or history of intussusception.',
+      },
+      {
+        'observationCode': '031',
+        'observationTitle': 'Tuberculosis',
+        'indicationText': 'Administer to persons who have tuberculosis',
+        'contraindicationText':
+            'Do not vaccinate if the patient has active untreated '
+            'tuberculosis.',
+      },
+      {
+        'observationCode': '035',
+        'observationTitle':
+            'Antimicrobial or antimalarial taken within 72 hours',
+        'contraindicationText':
+            'Do not vaccinate if the patient  has taken antimicrobial or '
+            'antimalarial medications  within the previous 72 hours.',
+        'clarifyingText':
+            'A longer interval should be considered for long-acting '
+            'antimicrobials [e.g., the antimalarial agents mefloquine and '
+            'chloroquine and the combinations atovaquone/proguanil and '
+            'pyrimethamine/sulfadoxine can, at doses used for prophylaxis, '
+            'be administered together with the Ty21a vaccine; however, the '
+            'manufacturer advises that other antimalarial agents only be '
+            'administered at least 3 days after the last vaccine dose).',
+      },
+      {
+        'observationCode': '053',
+        'observationTitle': 'Rabies researchers',
+        'indicationText': 'Administer to Rabies researchers.',
+      },
+      {
+        'observationCode': '055',
+        'observationTitle': 'Health care personnel',
+        'indicationText':
+            'Administer to healthcare personnel without evidence of '
+            'immunity.',
+        'clarifyingText':
+            'A general definition of health care personnel is given in the '
+            'National Healthcare Safety Network [NHSN] manual '
+            '[https://www.cdc.gov/nhsn/pdfs/hps-manual/hps_manual-exp-plus-flu-portfolio.pdf] '
+            'in the definitions section.',
+      },
+      {
+        'observationCode': '060',
+        'observationTitle': 'Veterinarians and their staff',
+        'indicationText': 'Administer to veterinarians and their staff.',
+      },
+      {
+        'observationCode': '061',
+        'observationTitle': 'Animal handlers',
+        'indicationText': 'Administer to animal handlers.',
+      },
+      {
+        'observationCode': '062',
+        'observationTitle':
+            'Persons whose activities bring them into frequent contact '
+            'with rabies virus or potentially rabid animals',
+        'indicationText':
+            'Administer to persons whose activities bring them into '
+            'frequent contact with rabies virus or potentially rabid '
+            'animals.',
+        'clarifyingText':
+            'Occupational or recreational activities that typically '
+            'involve contact with animals include 1) veterinarians, '
+            'technicians, animal control officers, and their students or '
+            'trainees; 2) persons who handle wildlife reservoir species '
+            '(e.g., wildlife biologists, rehabilitators, and trappers); '
+            'and 3) spelunkers',
+      },
+      {
+        'observationCode': '066',
+        'observationTitle': 'Chronic renal failure',
+        'indicationText': 'Administer to persons with chronic renal failure.',
+        'contraindicationText':
+            'Do not vaccinate if the patient has chronic renal failure.',
+      },
+      {
+        'observationCode': '076',
+        'observationTitle': 'Progressive neurologic disorder',
+        'contraindicationText':
+            'Do not vaccinate if the patient has progressive neurologic '
+            'disorder until a treatment regimen has been\r established and '
+            'the condition has stabilized.',
+        'clarifyingText':
+            'Includes infantile spasms, uncontrolled epilepsy, or '
+            'progressive encephalopathy for the administration of any '
+            'pertussis-containing\r vaccine',
+      },
+      {
+        'observationCode': '080',
+        'observationTitle': 'Adverse reaction to vaccine component',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had an adverse reaction '
+            'to a vaccine component.',
+      },
+      {
+        'observationCode': '081',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Polio',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Polio vaccine.',
+      },
+      {
+        'observationCode': '082',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Japanese '
+            'Encephalitis',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Japanese Encephalitis '
+            'vaccine.',
+      },
+      {
+        'observationCode': '083',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Rotavirus',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Rotavirus vaccine.',
+      },
+      {
+        'observationCode': '084',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Typhoid',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Typhoid vaccine.',
+      },
+      {
+        'observationCode': '085',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Influenza',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Influenza vaccine.',
+      },
+      {
+        'observationCode': '086',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Pertussis',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Pertussis vaccine.',
+      },
+      {
+        'observationCode': '087',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Diphtheria',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Diphtheria vaccine.',
+      },
+      {
+        'observationCode': '088',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Tetanus',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Tetanus vaccine.',
+      },
+      {
+        'observationCode': '090',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of HPV',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of HPV vaccine.',
+      },
+      {
+        'observationCode': '091',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Measles',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Measles vaccine.',
+      },
+      {
+        'observationCode': '092',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Mumps',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Mumps vaccine.',
+      },
+      {
+        'observationCode': '093',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Rubella',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Rubella vaccine.',
+      },
+      {
+        'observationCode': '094',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Pneumococcal',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Pneumococcal vaccine.',
+      },
+      {
+        'observationCode': '095',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Meningococcal',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Meningococcal vaccine.',
+      },
+      {
+        'observationCode': '096',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Hepatitis A',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Hepatitis A vaccine.',
+      },
+      {
+        'observationCode': '097',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Hepatitis B',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Hepatitis B vaccine.',
+      },
+      {
+        'observationCode': '098',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Hib',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Hib vaccine.',
+      },
+      {
+        'observationCode': '099',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Yellow Fever',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Yellow Fever vaccine.',
+      },
+      {
+        'observationCode': '101',
+        'observationTitle': 'Allergic reaction to egg protein',
+        'contraindicationText':
+            'Do not vaccinate if the patient has a history of egg allergy.',
+      },
+      {
+        'observationCode': '102',
+        'observationTitle': 'Severe allergic reaction to gelatin',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction to gelatin.',
+      },
+      {
+        'observationCode': '105',
+        'observationTitle': 'Severe allergic reaction to chicken protein',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction to chicken protein.',
+      },
+      {
+        'observationCode': '107',
+        'observationTitle': 'Severe allergic reaction to neomycin',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction to neomycin.',
+      },
+      {
+        'observationCode': '108',
+        'observationTitle': 'Severe allergic reaction to streptomycin',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction to streptomycin.',
+      },
+      {
+        'observationCode': '109',
+        'observationTitle': 'Severe allergic reaction to polymyxin B',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction to polymyxin B.',
+      },
+      {
+        'observationCode': '110',
+        'observationTitle': 'Hypersensitivity to yeast',
+        'contraindicationText':
+            'Do not vaccinate if the patient has a hypersensitivity to '
+            'yeast.',
+      },
+      {
+        'observationCode': '111',
+        'observationTitle':
+            'Hypersensitivity to the preservative 2-phenoxyethanol',
+        'contraindicationText':
+            'Do not vaccinate if the patient has a hypersensitivity to the '
+            'preservative 2-phenoxyethanol.',
+      },
+      {
+        'observationCode': '113',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of Rabies',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of Rabies vaccine.',
+      },
+      {
+        'observationCode': '115',
+        'observationTitle': 'Severe allergic reaction to protamine sulfate',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction to protamine sulfate.',
+      },
+      {
+        'observationCode': '117',
+        'observationTitle': 'Severe allergic reaction to diphtheria toxoid',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction to diphtheria toxoid.',
+      },
+      {
+        'observationCode': '118',
+        'observationTitle': 'Severe allergic reaction to tetanus toxoid',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction to tetanus toxoid.',
+      },
+      {
+        'observationCode': '119',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of cholera',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of cholera vaccine.',
+      },
+      {
+        'observationCode': '122',
+        'observationTitle':
+            'Severe allergic reaction after previous dose of COVID-19',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had a severe allergic '
+            'reaction after a previous dose of COVID-19 vaccine.',
+      },
+      {
+        'observationCode': '125',
+        'observationTitle': 'Tetanus IG administration',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had Tetanus IG '
+            'administered in the previous 3 months.',
+      },
+      {
+        'observationCode': '126',
+        'observationTitle': 'Hep A IG administration',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had Hepatitis A IG '
+            'administered in the previous 3 months.',
+      },
+      {
+        'observationCode': '127',
+        'observationTitle': 'Hep B IG administration',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had Hepatitis B IG '
+            'administered in the previous 3 months.',
+      },
+      {
+        'observationCode': '128',
+        'observationTitle': 'Rabies IG administration',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had Rabies IG '
+            'administered in the previous 3 months.',
+      },
+      {
+        'observationCode': '129',
+        'observationTitle': 'Varicella IG administration',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had Varicella IG '
+            'administered in the previous 3 months.',
+      },
+      {
+        'observationCode': '130',
+        'observationTitle': 'Measles prophylaxis IG administration - Standard',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had Measles IG at a '
+            'standard dose [0.25 mL/kg] administered in the previous 3 '
+            'months.',
+      },
+      {
+        'observationCode': '131',
+        'observationTitle':
+            'Measles prophylaxis IG administration - Immunocompromised '
+            'Contact',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had Measles IG at an '
+            'immunocompromised dose [0.5 mL/kg] administered in the '
+            'previous 3 months.',
+      },
+      {
+        'observationCode': '132',
+        'observationTitle': 'RBC [adenine-saline added] blood transfusion',
+        'contraindicationText':
+            'Do not vaccinate if the patient has received a blood '
+            'transfusion of adenine-saline added RBCs in the previous 3 '
+            'months.',
+      },
+      {
+        'observationCode': '133',
+        'observationTitle': 'Packed RBC blood transfusion',
+        'contraindicationText':
+            'Do not vaccinate if the patient has received a blood '
+            'transfusion of packed RBCs in the previous 3 months.',
+      },
+      {
+        'observationCode': '134',
+        'observationTitle': 'Whole blood transfusion',
+        'contraindicationText':
+            'Do not vaccinate if the patient has received a whole blood '
+            'transfusion in the previous 3 months.',
+      },
+      {
+        'observationCode': '135',
+        'observationTitle': 'Plasma/platelet products blood transfusion',
+        'contraindicationText':
+            'Do not vaccinate if the patient has received a blood '
+            'transfusion of plasma or platelet product in the previous 3 '
+            'months.',
+      },
+      {
+        'observationCode': '136',
+        'observationTitle': 'Cytomegalovirus IGIV',
+        'contraindicationText':
+            'Do not vaccinate if the patient has received Cytomegalovirus '
+            'IGIV in the previous 3 months.',
+      },
+      {
+        'observationCode': '137',
+        'observationTitle':
+            'IGIV - Replacement therapy for immune deficiencies',
+        'contraindicationText':
+            'Do not vaccinate if the patient has received IGIV '
+            '[Replacement therapy for immune deficiencies] in the previous '
+            '3 months.',
+      },
+      {
+        'observationCode': '138',
+        'observationTitle': 'IGIV - Immune thrombocytopenic purpura treatment',
+        'contraindicationText':
+            'Do not vaccinate if the patient has received IGIV [Immune '
+            'thrombocytopenic purpura treatment [400 mg/kg IV]] in the '
+            'previous 3 months.',
+        'clarifyingText': '400 mg/kg IV',
+      },
+      {
+        'observationCode': '139',
+        'observationTitle': 'IGIV - Postexposure varicella prophylaxis',
+        'contraindicationText':
+            'Do not vaccinate if the patient has received IGIV '
+            '[Postexposure varicella prophylaxis] in the previous 3 months.',
+      },
+      {
+        'observationCode': '140',
+        'observationTitle': 'IGIV - Immune thrombocytopenic purpura treatment',
+        'contraindicationText':
+            'Do not vaccinate if the patient has received IGIV [Immune '
+            'thrombocytopenic purpura treatment [1000 mg/kg IV]] in the '
+            'previous 3 months.',
+        'clarifyingText': '1000 mg/kg IV',
+      },
+      {
+        'observationCode': '141',
+        'observationTitle': 'IGIV - Kawasaki disease',
+        'contraindicationText':
+            'Do not vaccinate if the patient has received IGIV [Kawasaki '
+            'disease] in the previous 3 months.',
+      },
+      {
+        'observationCode': '145',
+        'observationTitle':
+            'B-lymphocyte [humoral] - Severe antibody deficiencies',
+        'indicationText':
+            'Administer to persons who have severe B-lymphocyte [humoral] '
+            '- antibody deficiencies [e.g., X-linked agammaglobulinemia '
+            'and common variable immunodeficiency].',
+        'contraindicationText':
+            'Do not vaccinate if the patient has severe B-lymphocyte '
+            '[humoral] - antibody deficiencies [e.g., X-linked '
+            'agammaglobulinemia and common variable immunodeficiency].',
+        'clarifyingText':
+            'e.g., X-linked agammaglobulinemia and common variable '
+            'immunodeficiency',
+      },
+      {
+        'observationCode': '146',
+        'observationTitle':
+            'B-lymphocyte [humoral] - Less severe antibody deficiencies',
+        'indicationText':
+            'Administer to persons who have less severe B-lymphocyte '
+            '[humoral] - antibody deficiencies [e.g., selective IgA '
+            'deficiency and IgG subclass deficiency].',
+        'contraindicationText':
+            'Do not vaccinate if the patient has less severe B-lymphocyte '
+            '[humoral] - antibody deficiencies [e.g., selective IgA '
+            'deficiency and IgG subclass deficiency].',
+        'clarifyingText':
+            'e.g., selective IgA deficiency and IgG subclass deficiency',
+      },
+      {
+        'observationCode': '147',
+        'observationTitle':
+            'T-lymphocyte [cell-mediated and humoral] - Complete defects',
+        'indicationText':
+            'Administer to persons who have complete cell-mediated or '
+            'humoral T-lymphocyte defects [e.g., severe combined '
+            'immunodeficiency [SCID] disease, complete DiGeorge syndrome].',
+        'contraindicationText':
+            'Do not vaccinate if the patient has complete cell-mediated or '
+            'humoral T-lymphocyte defects [e.g., severe combined '
+            'immunodeficiency [SCID] disease, complete DiGeorge syndrome].',
+        'clarifyingText':
+            'e.g., severe combined immunodeficiency [SCID] disease, '
+            'complete DiGeorge syndrome',
+      },
+      {
+        'observationCode': '148',
+        'observationTitle':
+            'T-lymphocyte [cell-mediated and humoral] - Partial defects',
+        'indicationText':
+            'Administer to persons who have partial cell-mediated or '
+            'humoral T-lymphocyte defects [e.g., most patients with '
+            'DiGeorge syndrome, Wiskott-Aldrich syndrome, ataxia- '
+            'telangiectasia].',
+        'contraindicationText':
+            'Do not vaccinate if the patient has partial cell-mediated or '
+            'humoral T-lymphocyte defects [e.g., most patients with '
+            'DiGeorge syndrome, Wiskott-Aldrich syndrome, ataxia- '
+            'telangiectasia].',
+        'clarifyingText':
+            'e.g., most patients with DiGeorge syndrome, Wiskott-Aldrich '
+            'syndrome, ataxia- telangiectasia',
+      },
+      {
+        'observationCode': '149',
+        'observationTitle':
+            'T-lymphocyte [cell-mediated and humoral] - '
+            'interferon-gamma/Interleukin 12 axis deficiencies',
+        'indicationText':
+            'Administer to persons who have T-lymphocyte [cell-mediated '
+            'and humoral] - interferon-gamma or interferon-alpha.',
+        'contraindicationText':
+            'Do not vaccinate with live attenuated typhoid virus [Ty21a] '
+            'if the patient has T-lymphocyte [cell-mediated and humoral] - '
+            'interferon-gamma/Interleukin 12 axis deficiencies.',
+      },
+      {
+        'observationCode': '150',
+        'observationTitle':
+            'T-lymphocyte [cell-mediated and humoral] - interferon-gamma '
+            'or interferon-alpha deficiencies',
+        'indicationText':
+            'Administer to persons who have T-lymphocyte [cell-mediated '
+            'and humoral] - interferon-gamma or interferon-alpha '
+            'deficiencies.',
+        'contraindicationText':
+            'Do not vaccinate if the patient has cell-mediated or humoral '
+            'T-lymphocyte defects related to interferon-gamma or '
+            'interferon-alpha deficiencies.',
+      },
+      {
+        'observationCode': '151',
+        'observationTitle':
+            'Persistent complement, properdin, or factor B deficiency',
+        'indicationText':
+            'Administer to persons who have persistent complement '
+            'component deficiencies, including inherited or chronic '
+            'deficiencies in C3, C5-9, properdin, factor D, factor H, or '
+            'who are taking eculizumab [Soliris].',
+      },
+      {
+        'observationCode': '152',
+        'observationTitle':
+            'Phagocytic function - Chronic granulomatous disease',
+        'indicationText':
+            'Administer to persons who have chronic granulomatous disease.',
+        'contraindicationText':
+            'Do not vaccinate if the patient has phagocytic function - '
+            'chronic granulomatous disease.',
+      },
+      {
+        'observationCode': '153',
+        'observationTitle':
+            'Phagocytic function - Leukocyte adhesion defect, and '
+            'myeloperoxidase deficiency',
+        'indicationText':
+            'Administer to persons who have a phagocytic function defect '
+            '[e.g. leukocyte adhesion defect and myeloperoxidase '
+            'deficiency].',
+        'contraindicationText':
+            'Do not vaccinate if the patient has a phagocytic function '
+            'defect [e.g. leukocyte adhesion defect and myeloperoxidase '
+            'deficiency].',
+        'clarifyingText':
+            'Phagocytic deficiencies that are undefined or accompanied by '
+            'defects in T-cell and NK cell dysfunction (such as a '
+            'Chediak-Higashi syndrome, Leukocyte Adhesion Deficiency '
+            '[LAD], and myeloperoxidase deficiency)',
+      },
+      {
+        'observationCode': '154',
+        'observationTitle': 'HIV/AIDS - severely immunocompromised',
+        'indicationText':
+            'Administer to persons who have HIV/AIDS and are severely '
+            'immunocompromised [See the CDC general recommendations for a '
+            'definition of "severely immunocompromised"].',
+        'contraindicationText':
+            'Do not vaccinate if the patient has HIV/AIDS and is severely '
+            'immunocompromised [See the CDC general recommendations for a '
+            'definition of "severely immunocompromised"].',
+        'clarifyingText':
+            'See CDC general recommendations for guidance on defining '
+            '"severely immunocompromised"',
+      },
+      {
+        'observationCode': '155',
+        'observationTitle': 'HIV/AIDS - not severely immunocompromised',
+        'indicationText':
+            'Administer to persons who have HIV/AIDS and are not severely '
+            'immunocompromised [See the CDC general recommendations for a '
+            'definition of "severely immunocompromised"].',
+        'clarifyingText':
+            'See CDC general recommendations for guidance on defining "not '
+            'severely immunocompromised"',
+      },
+      {
+        'observationCode': '156',
+        'observationTitle': 'Generalized malignant neoplasm',
+        'indicationText':
+            'Administer to persons who have generalized malignant neoplasm.',
+        'contraindicationText':
+            'Do not vaccinate if the patient has generalized malignant '
+            'neoplasm.',
+      },
+      {
+        'observationCode': '157',
+        'observationTitle': 'Solid organ transplantation',
+        'indicationText':
+            'Administer to persons who have received a solid organ '
+            'transplant.',
+        'contraindicationText':
+            'Do not vaccinate if the patient received a solid organ '
+            'transplant.',
+      },
+      {
+        'observationCode': '158',
+        'observationTitle': 'Immunosuppressive therapy',
+        'indicationText':
+            'Administer to persons who are undergoing immunosuppressive '
+            'therapy. Immunosuppressive medications include those given to '
+            'prevent solid organ transplant rejection, human immune '
+            'mediators like interleukins and colony-stimulating factors, '
+            'immune modulators like levamisol and BCG bladder-tumor '
+            'therapy, and medicines like tumor necrosis factor alpha '
+            'inhibitors and anti-B cell antibodies.',
+        'contraindicationText':
+            'Do not vaccinate if the patient is undergoing '
+            'immunosuppressive therapy. Immunosuppressive medications '
+            'include those given to prevent solid organ transplant '
+            'rejection, human immune mediators like interleukins and '
+            'colony-stimulating factors, immune modulators like levamisol '
+            'and BCG bladder-tumor therapy, and medicines like tumor '
+            'necrosis factor alpha inhibitors and anti-B cell antibodies.',
+        'clarifyingText':
+            'Immunosuppressive medications include those given to prevent '
+            'solid organ transplant rejection, human immune mediators like '
+            'interleukins and colony-stimulating factors, immune '
+            'modulators like levamisol and BCG bladder-tumor therapy, and '
+            'medicines like tumor necrosis factor alpha inhibitors and '
+            'anti-B cell antibodies.',
+      },
+      {
+        'observationCode': '159',
+        'observationTitle': 'Radiation therapy',
+        'indicationText':
+            'Administer to persons who are undergoing radiation therapy.',
+        'contraindicationText':
+            'Do not vaccinate if the patient is undergoing radiation '
+            'therapy.',
+      },
+      {
+        'observationCode': '161',
+        'observationTitle': 'Chronic kidney disease',
+        'indicationText': 'Administer to persons with chronic kidney disease.',
+        'contraindicationText':
+            'Do not vaccinate if the patient has chronic kidney disease.',
+      },
+      {
+        'observationCode': '168',
+        'observationTitle': 'Chemotherapy',
+        'indicationText':
+            'Administer to persons who are undergoing chemotherapy.',
+        'contraindicationText':
+            'Do not vaccinate if the patient is undergoing chemotherapy, '
+            'including 14 days before the start of therapy and 3 months '
+            'after the completion of therapy.',
+      },
+      {
+        'observationCode': '178',
+        'observationTitle': 'Leukemia',
+        'indicationText': 'Administer to persons with leukemia.',
+      },
+      {
+        'observationCode': '179',
+        'observationTitle': 'Lymphoma',
+        'indicationText': 'Administer to persons with lymphoma.',
+      },
+      {
+        'observationCode': '180',
+        'observationTitle': "Hodgkin's disease",
+        'indicationText': "Administer to persons with Hodgkin's disease.",
+      },
+      {
+        'observationCode': '181',
+        'observationTitle': 'Multiple myeloma',
+        'indicationText': 'Administer to persons with multiple myeloma.',
+      },
+      {
+        'observationCode': '186',
+        'observationTitle': 'HIV Infection',
+        'indicationText': 'Administer to persons with HIV Infection',
+        'contraindicationText':
+            'Do not vaccinate if the patient has an HIV Infection.',
+      },
+      {
+        'observationCode': '187',
+        'observationTitle': 'Allergic reaction to polysorbate 80',
+        'contraindicationText':
+            'Do not vaccinate if the patient has had an immediate allergic '
+            'reaction of any severity to polysorbate 80.',
+      },
+      {
+        'observationCode': '188',
+        'observationTitle': 'Known allergy to Polyethylene glycol [PEG]',
+        'contraindicationText':
+            'Do not vaccinate if the patient has known allergy to '
+            'Polyethylene glycol [PEG].',
+      },
+      {
+        'observationCode': '189',
+        'observationTitle': 'Active treatment for solid tumors',
+        'indicationText':
+            'Administer to persons receiving active treatment for solid '
+            'tumors',
+      },
+      {
+        'observationCode': '190',
+        'observationTitle': 'Active treatment for hematologic malignancies',
+        'indicationText':
+            'Administer to persons receiving active treatment for '
+            'hematologic malignancies',
+      },
+      {
+        'observationCode': '198',
+        'observationTitle': 'Cancer',
+        'indicationText': 'Administer to persons with cancer',
+      },
+      {
+        'observationCode': '204',
+        'observationTitle': 'Obesity',
+        'indicationText': 'Administer to persons with obesity',
+        'clarifyingText':
+            'includes BMIs categories of overweight, obese, and severely '
+            'obese',
+      },
+      {
+        'observationCode': '206',
+        'observationTitle': 'Cerebrovascular disease',
+        'indicationText':
+            'Administer to persons with cerebrovascular disease such as '
+            'having a stroke',
+      },
+      {
+        'observationCode': '216',
+        'observationTitle': 'Iatrogenic Immunosuppression',
+        'indicationText':
+            'Administer to persons with iatrogenic Immunosuppression',
+        'clarifyingText':
+            'Diseases requiring treatment with immunosuppressive drugs, '
+            'including long-term systemic corticosteroids and radiation '
+            'therapy',
+      },
+      {
+        'observationCode': '217',
+        'observationTitle':
+            'Persons working in rabies vaccine production facilities',
+        'indicationText':
+            'Administer to persons working in rabies vaccine production '
+            'facilities',
+      },
+      {
+        'observationCode': '218',
+        'observationTitle':
+            'Persons performing testing for rabies in diagnostic '
+            'laboratories',
+        'indicationText':
+            'Administer to persons performing testing for rabies in '
+            'diagnostic laboratories',
+      },
+      {
+        'observationCode': '219',
+        'observationTitle': 'Persons who frequently handle bats',
+        'indicationText': 'Administer to persons who frequently handle bats.',
+      },
+      {
+        'observationCode': '221',
+        'observationTitle':
+            'Persons who frequently enter high-density bat environments',
+        'indicationText':
+            'Administer to persons who frequently enter high-density bat '
+            'environments.',
+      },
+      {
+        'observationCode': '246',
+        'observationTitle': 'Severe immunocompromise',
+        'indicationText': 'Administer to persons with severe immunocompromise.',
+        'contraindicationText':
+            'Do not vaccinate persons with severe immunocompromise.',
+      },
+      {
+        'observationCode': '253',
+        'observationTitle': 'Moderate persistent or severe persistent asthma',
+        'indicationText':
+            'Administer to persons who have Moderate persistent or severe '
+            'persistent asthma.',
+        'contraindicationText':
+            'Do not vaccinate with live attenuated influenza vaccine if '
+            'the patient has severe asthma.',
+      },
+      {
+        'observationCode': '279',
+        'observationTitle': 'Hemoglobinopathy disorder',
+        'indicationText':
+            'Administer to persons with a hemoglobinopathy disorder',
+        'contraindicationText':
+            'Do not vaccinate if the patient has a hemoglobinopathy '
+            'disorder.',
+      },
+      {
+        'observationCode': '287',
+        'observationTitle':
+            'Severe allergic reaction (e.g., anaphylaxis) after a previous '
+            'dose or to a component of an mRNA COVID-19 vaccine',
+        'contraindicationText':
+            'Do not administer an mRNA COVID-19 vaccine to persons who '
+            'experienced a severe allergic reaction (e.g., anaphylaxis) '
+            'after a previous dose or to a component of an mRNA COVID-19 '
+            'vaccine',
+      },
+      {
+        'observationCode': '288',
+        'observationTitle':
+            'Severe allergic reaction (e.g., anaphylaxis) after a previous '
+            'dose or to a component of a Novavax COVID-19 vaccine',
+        'contraindicationText':
+            'Do not administer a Novavax COVID-19 vaccine to persons who '
+            'experienced a severe allergic reaction (e.g., anaphylaxis) '
+            'after a previous dose or to a component of a Novavax COVID-19 '
+            'vaccine',
       },
     ],
   },

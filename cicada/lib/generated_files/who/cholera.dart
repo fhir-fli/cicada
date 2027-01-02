@@ -3,6 +3,31 @@ import 'package:cicada/cicada.dart';
 final AntigenSupportingData whoCholera = AntigenSupportingData.fromJson({
   'targetDisease': 'Cholera',
   'vaccineGroup': 'Cholera',
+  'contraindications': {
+    'vaccineGroup': {
+      'contraindication': [
+        {
+          'observationCode': '080',
+          'observationTitle': 'Adverse reaction to vaccine component',
+          'contraindicationText':
+              'Do not vaccinate if the patient has had an adverse reaction '
+              'to a vaccine component.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.1',
+        },
+        {
+          'observationCode': '119',
+          'observationTitle':
+              'Severe allergic reaction after previous dose of cholera',
+          'contraindicationText':
+              'Do not vaccinate if the patient has had a severe allergic '
+              'reaction after a previous dose of cholera vaccine.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.1',
+        },
+      ],
+    },
+  },
   'series': [
     {
       'seriesName': 'WHO Cholera single-dose series',
@@ -37,17 +62,27 @@ final AntigenSupportingData whoCholera = AntigenSupportingData.fromJson({
           ],
           'preferableVaccine': [
             {
-              'vaccineType': 'Cholera, oral (BivWC)',
-              'cvx': '26',
+              'vaccineType': 'cholera, BivWC',
+              'cvx': '173',
               'beginAge': '1 year',
               'forecastVaccineType': 'Y',
             },
           ],
           'allowableVaccine': [
             {
-              'vaccineType': 'Cholera, oral (BivWC)',
+              'vaccineType': 'cholera, BivWC',
+              'cvx': '173',
+              'beginAge': '1 year',
+            },
+            {
+              'vaccineType': 'cholera, unspecified formulation',
               'cvx': '26',
               'beginAge': '1 year',
+            },
+            {
+              'vaccineType': 'cholera, WC-rBS',
+              'cvx': '172',
+              'beginAge': '6 years',
             },
           ],
           'recurringDose': 'No',
@@ -87,17 +122,27 @@ final AntigenSupportingData whoCholera = AntigenSupportingData.fromJson({
           ],
           'preferableVaccine': [
             {
-              'vaccineType': 'Cholera, oral (BivWC)',
-              'cvx': '26',
+              'vaccineType': 'cholera, BivWC',
+              'cvx': '173',
               'beginAge': '1 year',
               'forecastVaccineType': 'Y',
             },
           ],
           'allowableVaccine': [
             {
-              'vaccineType': 'Cholera, oral (BivWC)',
+              'vaccineType': 'cholera, BivWC',
+              'cvx': '173',
+              'beginAge': '1 year',
+            },
+            {
+              'vaccineType': 'cholera, unspecified formulation',
               'cvx': '26',
               'beginAge': '1 year',
+            },
+            {
+              'vaccineType': 'cholera, WC-rBS',
+              'cvx': '172',
+              'beginAge': '6 years',
             },
           ],
           'recurringDose': 'No',
@@ -114,17 +159,27 @@ final AntigenSupportingData whoCholera = AntigenSupportingData.fromJson({
           ],
           'preferableVaccine': [
             {
-              'vaccineType': 'Cholera, oral (BivWC)',
-              'cvx': '26',
+              'vaccineType': 'cholera, BivWC',
+              'cvx': '173',
               'beginAge': '1 year',
               'forecastVaccineType': 'Y',
             },
           ],
           'allowableVaccine': [
             {
-              'vaccineType': 'Cholera, oral (BivWC)',
+              'vaccineType': 'cholera, BivWC',
+              'cvx': '173',
+              'beginAge': '1 year',
+            },
+            {
+              'vaccineType': 'cholera, unspecified formulation',
               'cvx': '26',
               'beginAge': '1 year',
+            },
+            {
+              'vaccineType': 'cholera, WC-rBS',
+              'cvx': '172',
+              'beginAge': '6 years',
             },
           ],
           'recurringDose': 'No',

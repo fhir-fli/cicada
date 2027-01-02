@@ -1,9 +1,9 @@
 To: IISinfo@cdc.gov
-Subject: CDSi 4.66 supporting data: twelve more problems (Tdap in pregnancy, yellow fever CVX, influenza and COVID-19 allergy observations, minimum age to start, transplant with no date, contraindicated series selection, series types in three test cases, one forecast for each best patient series, the Meningococcal ACWY risk 2-23 month series)
+Subject: CDSi 4.66 supporting data: thirteen more problems (Tdap in pregnancy, yellow fever CVX, influenza and COVID-19 allergy observations, minimum age to start, transplant with no date, contraindicated series selection, series types in three test cases, one forecast for each best patient series, the Meningococcal ACWY risk 2-23 month series)
 
 Good day,
 
-Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found twelve more.
+Following my earlier email about nine problems in the CDSi 4.66 supporting data, I found thirteen more.
 
 Finding 10: Tdap in pregnancy falls past due a week before ACIP's window closes.
 
@@ -87,11 +87,15 @@ Finding 21: six test cases number the next dose by doses that do not count in th
 
 2016-UC-0058 (Hib), 2016-UC-0093 and 2016-UC-0094 (MMR), 2016-UC-0132 (polio), 2016-UC-0166 and 2016-UC-0167 (pneumococcal). FORECASTDN-1 counts the satisfied target doses of the forecast series; each row's number is the count of doses valid in any series of the patient, plus 1. In 2016-UC-0132 none of four childhood doses counts in "Polio risk adult series", so the rule gives dose 1 where the row says 5. Status and dates agree in all six. Is the next dose to be numbered across all the patient's series, and by which rule, or should the six rows be corrected?
 
+Finding 22: the recommended vaccine's age is tested on the earliest date, which can be years past.
+
+FORECASTRECVAC-1 recommends a vaccine only if the earliest or the adjusted recommended date falls between its begin and end age. For an overdue dose both dates are in the past. A 26-year-old owed dose 3 of "Pneumococcal risk 19+ years CSF Leaks or Cochlear Implants PCV-PPSV series", with an earliest date at age 13, is recommended no vaccine, because PCV20 and PCV21 begin at 19 years for that dose. Should an overdue dose test the vaccine's age on the assessment date?
+
 One more test case belongs with finding 5 of my first email: 2016-UC-0165 (pneumococcal, the same interval question as 2016-UC-0173 and 2016-UC-0178).
 
 One test case has a name and dates that describe different patients: 2016-UC-0060 (Hib) is named "36 months of age ... asplenia" but is dated as a 2.5-month-old with observation 004, sent with no observation date. It expects an earliest date of dose 2 plus 8 weeks, which no Hib series gives that child; the transplant series and the routine 4-dose series both give dose 2 plus 4 weeks as the earliest date.
 
-The full report, now with these as findings 10 to 21, is public:
+The full report, now with these as findings 10 to 22, is public:
 https://github.com/fhir-fli/cicada/blob/main/CDC-REPORT.md
 
 Thank you,

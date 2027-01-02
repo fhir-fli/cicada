@@ -394,6 +394,7 @@ class VaxSeries {
       }
       _applyPregnancyTiming();
       _applyUndatedTransplant();
+      if (candidateEarliestDate != null) _recommendVaccines();
       ForecastTrace.current?.log(
         '7 forecast dates',
         '$targetDisease / ${series.seriesName}',
@@ -1418,34 +1419,40 @@ class VaxSeries {
       //   there is an active patient observation for the patient.
       administrativeGuidance += series.seriesAdminGuidance?.join('\n') ?? '';
 
-      /// A recommended series dose, must be a preferable vaccine
-      final preferableVaccines = seriesDose.preferableVaccine?.toList();
-      preferableVaccines?.retainWhere((element) {
-        /// The forecast vaccine type of the dose is 'Y'
-        if (element.forecastVaccineType != 'Y') {
-          return false;
-        }
-        // TODO(Dokotela): - check contraindications
-        /// The earliest date of the patient series forecast is on or after the
-        /// preferable vaccine type begin age date and before the preferable
-        /// vaccine type end age date of the series dose vaccine.
-        else if (earliestDate != null &&
-            earliestDate >= dob.changeNullable(element.beginAge, false)! &&
-            earliestDate < dob.changeNullable(element.endAge, true)!) {
-          return true;
-        } else {
-          /// The adjusted recommended date of the patient series forecast is on
-          /// or after the preferable vaccine type begin age date and before the
-          /// preferable vaccine type end age date of the series dose vaccine.
-          return adjustedRecommendedDate != null &&
-              adjustedRecommendedDate! >=
-                  dob.changeNullable(element.beginAge, false)! &&
-              adjustedRecommendedDate! <
-                  dob.changeNullable(element.endAge, true)!;
-        }
-      });
+      _recommendVaccines();
     }
   }
+
+  /// FORECASTRECVAC-1: the vaccines this series' forecast recommends. All of:
+  /// a preferable vaccine of the target dose; forecast vaccine type 'Y' (Table
+  /// 7-12 reads an empty flag as 'N'); no vaccine contraindication involving
+  /// its type; and the earliest or the adjusted recommended date inside its
+  /// begin and end age. Until 2027-01-01 this list was worked out and dropped,
+  /// and the forecast named every flagged vaccine, a contraindicated one too.
+  ///
+  /// Run again after a rule of ours moves the dates; a series put on hold
+  /// (no dates) keeps the vaccines of the dates it had.
+  void _recommendVaccines() {
+    bool inAge(VaxDate? date, Vaccine v) =>
+        date != null &&
+        date >= dob.changeNullable(v.beginAge, false)! &&
+        date < dob.changeNullable(v.endAge, true)!;
+    recommendedVaccines = [
+      for (final v
+          in series.seriesDose
+                  ?.elementAtOrNull(targetDose)
+                  ?.preferableVaccine ??
+              const <Vaccine>[])
+        if (v.forecastVaccineType == 'Y' &&
+            !contraindicatedCvxCodes.contains('${v.cvxAsInt}') &&
+            (inAge(candidateEarliestDate, v) ||
+                inAge(adjustedRecommendedDate, v)))
+          v,
+    ];
+  }
+
+  /// The vaccines this series' forecast recommends ([_recommendVaccines]).
+  List<Vaccine> recommendedVaccines = const <Vaccine>[];
 
   VaxDate? latestDate;
   String targetDisease;

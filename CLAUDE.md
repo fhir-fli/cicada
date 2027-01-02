@@ -951,9 +951,22 @@ series of any antigen.
   the wrong way round (116 is pentavalent RotaTeq), so two RotaTeq doses read as a
   complete RV1 series. `test/who_series_group_test.dart`. An infant with one PCV
   dose is forecast on 3+0 (it finishes earlier), one with none on 2+1.
-- 🔴 WHO data is wrong for patients in 19 ways, not fixed: `WHO-DATA-AUDIT.md`
-  (2026-12-31, against WHO Tables 2 and 3 of December 2026). Do not rely on
-  `ForecastMode.who` until it is.
+- 🔴 WHO data, `WHO-DATA-AUDIT.md` (against WHO Tables 2 and 3 of December 2026):
+  the safety rows (contraindications, wrong SNOMED and CVX codes, early measles
+  doses, hepatitis B, influenza, oral polio conflicts) were fixed 2027-01-01
+  (`test/who_safety_test.dart`). The schedule rows (8, 11 to 19, 21) are not. Do not
+  rely on `ForecastMode.who` until they are.
+- WHO mode reads CDC mode's reviewed chart code map plus its own coded values, and
+  asserts only observations the WHO schedule lists (`_whoMap`). WHO data uses
+  CDSi's observation numbers for what CDSi names, 1010 and up for the rest. To edit
+  the WHO data by script, change `lib/generated_files/who/*.json`, then
+  `dart run lib/write_who_workbooks.dart --from-json` (stops unless every workbook
+  parses back the same), then `main.dart --who`.
+- FORECASTRECVAC-1 (`VaxSeries._recommendVaccines`, 2027-01-01, both modes): a forecast
+  names no contraindicated vaccine and none outside its age on the forecast dates.
+  Until then the filtered list was computed and dropped: an infant with a severe
+  diphtheria toxoid allergy was recommended PCV15 and PCV20. CDC-REPORT.md finding 22:
+  the rule tests age on the earliest date, so an overdue adult dose can name none.
 - Table 8-3's fifth rule takes the default series of the group, scorable or not
   (SELECTB-7 defines default on a relevant series; until 2026-12-30 it looked among
   scorable series only), so a child who started Hib and aged out reads Aged Out

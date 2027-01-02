@@ -41,11 +41,23 @@ const Map<String, String> _cdsiSystemToFhir = {
   'CPT': 'http://www.ama-assn.org/go/cpt',
 };
 
-/// WHO mode has its own observation numbers (1010-1071) and no ConceptMap,
-/// so its schedule data's own coded values are read as 'equivalent' rows,
-/// which is how they were matched before the map existed.
+/// WHO mode's map: CDC mode's reviewed map, plus the coded values of the WHO
+/// schedule data, read as 'equivalent' rows.
+///
+/// WHO data uses CDSi's observation numbers for what CDSi already names (007
+/// Pregnant, 154 severely immunocompromised HIV, 091 a severe reaction to a
+/// measles vaccine) and its own numbers (1010 on) for the rest. An observation
+/// the WHO schedule data does not list is never asserted: every pass of
+/// [_matchCodingsToObservations] returns only the active schedule's
+/// observations. Until 2027-01-01 WHO mode read only its own coded values, so
+/// no chart code for a pregnancy, an allergy or an immunodeficiency reached it.
 final Map<String, Map<String, List<ObservationMapTarget>>> _whoMap = () {
-  final map = <String, Map<String, List<ObservationMapTarget>>>{};
+  final map = <String, Map<String, List<ObservationMapTarget>>>{
+    for (final system in observationConceptMap.entries)
+      system.key: {
+        for (final row in system.value.entries) row.key: [...row.value],
+      },
+  };
   for (final obs
       in whoScheduleSupportingData.observations?.observation ??
           const <VaxObservation>[]) {

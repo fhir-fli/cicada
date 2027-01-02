@@ -717,9 +717,19 @@ void main() {
     );
   });
 
-  test("WHO mode reads WHO's own codes", () {
+  test('WHO mode reads the reviewed map and its own codes, and asserts only '
+      'observations the WHO schedule lists', () {
     setForecastMode(ForecastMode.who);
     addTearDown(() => setForecastMode(ForecastMode.cdc));
-    expect(_codes(_snomed, '161152002'), contains('1010'));
+    expect(_codes(_snomed, '77386006'), contains('007'));
+    expect(_codes(_snomed, '62479008'), contains('1072'));
+    // 161152002 is "Social problem". Until 2027-01-01 this test asserted that
+    // it meant living in a meningitis belt (WHO-DATA-AUDIT.md, row 3).
+    expect(_codes(_snomed, '161152002'), isEmpty);
+    final listed = {
+      for (final o in whoScheduleSupportingData.observations!.observation!)
+        o.observationCode,
+    };
+    expect(listed, containsAll(_codes(_icd10, 'B20')));
   });
 }

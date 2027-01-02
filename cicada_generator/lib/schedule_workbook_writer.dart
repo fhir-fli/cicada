@@ -34,6 +34,12 @@ class ScheduleWorkbookWriter {
   Excel _codedObservations(VaxObservations? obs) {
     final excel = Excel.createExcel();
     final sheet = excel['Conditions'];
+    // CDC's sheet has no ICD-10-CM column; it is written only when used.
+    final icd = (obs?.observation ?? const <VaxObservation>[]).any(
+      (o) => (o.codedValues?.codedValue ?? const <CodedValue>[]).any(
+        (c) => c.codeSystem == 'ICD10CM',
+      ),
+    );
     _add(sheet, [
       'Observation Code',
       'Observation Title',
@@ -43,6 +49,7 @@ class ScheduleWorkbookWriter {
       'SNOMED (Code)',
       'CVX (Code)',
       'PHIN VS (Code)',
+      if (icd) 'ICD-10-CM (Code)',
     ]);
     for (final o in obs?.observation ?? const <VaxObservation>[]) {
       final values = o.codedValues?.codedValue ?? const <CodedValue>[];
@@ -62,6 +69,7 @@ class ScheduleWorkbookWriter {
         bySystem('SNOMED'),
         bySystem('CVX'),
         bySystem('CDCPHINVS'),
+        if (icd) bySystem('ICD10CM'),
       ]);
     }
     _changeHistory(excel);

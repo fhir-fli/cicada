@@ -834,3 +834,25 @@ until 2026-12-31, by a step that no rule states, and now follows FORECASTDN-1.
 
 **Asked of CDC:** is the next dose to be numbered across all the patient's
 series, and by which rule, or should the six rows be corrected?
+
+## 22. The recommended vaccine's age is tested on the earliest date, which can be years past
+
+Added 2027-01-01.
+
+FORECASTRECVAC-1 recommends a preferable vaccine only if the earliest date or
+the adjusted recommended date of the forecast falls between the vaccine's begin
+and end age. An overdue dose has both dates in the past, when the patient was
+younger. In a synthetic patient built on `2016-UC-0161`, born 2008-09-14 and
+assessed 2034-10-14 at 26, dose 3 of "Pneumococcal risk 19+ years CSF Leaks or
+Cochlear Implants PCV-PPSV series" has an earliest and a recommended date of
+2021-11-09, age 13. PCV20 and PCV21 begin at 19 years for that dose, so no
+vaccine is recommended, though both are right for the patient today.
+
+Cicada follows the rule as written since 2027-01-01. Among 42,193 synthetic
+patients 398 forecasts name fewer vaccines than the flags alone would give, and
+89 name none (60 of them this pneumococcal dose or its immunocompromised
+counterpart; 29 are "HepA adult Twinrix 3-dose series", where naming none to a
+young child is right).
+
+**Asked of CDC:** should an overdue dose test the vaccine's age on the
+assessment date?
