@@ -256,6 +256,12 @@
             "indication": [
                 {
                     "observationCode": {
+                        "text": "Healthcare worker",
+                        "code": "1020"
+                    }
+                },
+                {
+                    "observationCode": {
                         "text": "Health care personnel",
                         "code": "055"
                     }
@@ -267,6 +273,12 @@
                     },
                     "description": "Patient is an older adult (60 years or older)",
                     "beginAge": "60 years"
+                },
+                {
+                    "observationCode": {
+                        "text": "Immunocompromised individual",
+                        "code": "1022"
+                    }
                 },
                 {
                     "observationCode": {
@@ -368,6 +380,36 @@
                     "observationCode": {
                         "text": "HIV Infection",
                         "code": "186"
+                    }
+                },
+                {
+                    "observationCode": {
+                        "text": "Recipient of a hematopoietic stem cell transplant",
+                        "code": "004"
+                    }
+                },
+                {
+                    "observationCode": {
+                        "text": "Iatrogenic Immunosuppression",
+                        "code": "216"
+                    }
+                },
+                {
+                    "observationCode": {
+                        "text": "Symptomatic HIV infection or AIDS",
+                        "code": "1072"
+                    }
+                },
+                {
+                    "observationCode": {
+                        "text": "Current leukemia, lymphoma, myeloma or metastatic cancer",
+                        "code": "1073"
+                    }
+                },
+                {
+                    "observationCode": {
+                        "text": "Graft-versus-host disease or combined immunodeficiency",
+                        "code": "1074"
                     }
                 }
             ],

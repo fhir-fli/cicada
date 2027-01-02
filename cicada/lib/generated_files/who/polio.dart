@@ -62,35 +62,20 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
     'vaccine': {
       'contraindication': [
         {
-          'observationCode': '003',
-          'observationTitle': 'Immunocompromised',
-          'contraindicationText':
-              'Do not vaccinate if the patient is immunocompromised.',
-          'contraindicationGuidance':
-              'WHO Immunization in practice (2025), Table 1.15; WER '
-              '2022;97(25)',
-          'contraindicatedVaccine': [
-            {'vaccineType': 'OPV', 'cvx': '02'},
-            {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
-            {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
-          ],
-        },
-        {
           'observationCode': '004',
           'observationTitle':
               'Recipient of a hematopoietic stem cell transplant',
           'contraindicationText':
-              'Do not vaccinate if the patient has: Recipient of a '
-              'hematopoietic stem cell transplant.',
+              'Do not vaccinate if the patient received a hematopoietic '
+              'stem cell transplant in the previous 24 months.',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.15; WER '
               '2022;97(25)',
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -105,8 +90,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -200,7 +185,7 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'observationCode': '1072',
           'observationTitle': 'Symptomatic HIV infection or AIDS',
           'contraindicationText':
-              'Do not vaccinate if the patient has symptomatic HIV '
+              'Do not vaccinate if the patient has: Symptomatic HIV '
               'infection or AIDS.',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.15; WER '
@@ -208,8 +193,57 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
+          ],
+        },
+        {
+          'observationCode': '1073',
+          'observationTitle':
+              'Current leukemia, lymphoma, myeloma or metastatic cancer',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Current leukemia, '
+              'lymphoma, myeloma or metastatic cancer.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.15; WER '
+              '2022;97(25)',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'OPV', 'cvx': '02'},
+            {'vaccineType': 'OPV bivalent', 'cvx': '178'},
+            {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
+          ],
+        },
+        {
+          'observationCode': '1074',
+          'observationTitle':
+              'Graft-versus-host disease or combined immunodeficiency',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Graft-versus-host '
+              'disease or combined immunodeficiency.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.15; WER '
+              '2022;97(25)',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'OPV', 'cvx': '02'},
+            {'vaccineType': 'OPV bivalent', 'cvx': '178'},
+            {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
+          ],
+        },
+        {
+          'observationCode': '1075',
+          'observationTitle': 'Disorder of the thymus',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Disorder of the thymus.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.15; WER '
+              '2022;97(25)',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'OPV', 'cvx': '02'},
+            {'vaccineType': 'OPV bivalent', 'cvx': '178'},
+            {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -248,6 +282,7 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
             {'vaccineType': 'DTaP, IPV, Hib, HepB', 'cvx': '146'},
             {'vaccineType': 'DTAP/IPV/HIB - non-US', 'cvx': '170'},
             {'vaccineType': 'DT, IPV adsorbed', 'cvx': '195'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -300,8 +335,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -318,8 +353,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -337,8 +372,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -356,8 +391,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -375,8 +410,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -394,8 +429,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -411,8 +446,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -428,8 +463,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -447,8 +482,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -465,8 +500,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -481,8 +516,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -497,8 +532,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -519,8 +554,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -535,8 +570,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -552,8 +587,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -568,8 +603,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -584,8 +619,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
         {
@@ -599,8 +634,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'contraindicatedVaccine': [
             {'vaccineType': 'OPV', 'cvx': '02'},
             {'vaccineType': 'OPV bivalent', 'cvx': '178'},
-            {'vaccineType': 'OPV ,monovalent, unspecified', 'cvx': '179'},
             {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
           ],
         },
       ],
@@ -653,11 +688,6 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
               'vaccineType': 'DTaP-Hib-IPV',
               'cvx': '120',
               'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'OPV ,monovalent, unspecified',
-              'cvx': '179',
-              'beginAge': '0 days',
             },
             {
               'vaccineType': 'OPV, Unspecified',
@@ -736,11 +766,6 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
               'vaccineType': 'DTaP-Hib-IPV',
               'cvx': '120',
               'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'OPV ,monovalent, unspecified',
-              'cvx': '179',
-              'beginAge': '0 days',
             },
             {
               'vaccineType': 'OPV, Unspecified',
@@ -825,11 +850,6 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
               'vaccineType': 'DTaP-Hib-IPV',
               'cvx': '120',
               'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'OPV ,monovalent, unspecified',
-              'cvx': '179',
-              'beginAge': '0 days',
             },
             {
               'vaccineType': 'OPV, Unspecified',
@@ -935,11 +955,6 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
               'beginAge': '6 weeks',
             },
             {
-              'vaccineType': 'OPV ,monovalent, unspecified',
-              'cvx': '179',
-              'beginAge': '0 days',
-            },
-            {
               'vaccineType': 'OPV, Unspecified',
               'cvx': '182',
               'beginAge': '0 days',
@@ -954,6 +969,7 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
       'targetDisease': 'Polio',
       'vaccineGroup': 'Polio',
       'seriesType': 'Risk',
+      'equivalentSeriesGroups': '1',
       'selectSeries': {
         'defaultSeries': 'No',
         'productPath': 'No',
@@ -963,9 +979,6 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
         'seriesPreference': '1',
       },
       'indication': [
-        {
-          'observationCode': {'text': 'Immunocompromised', 'code': '003'},
-        },
         {
           'observationCode': {
             'text': 'Recipient of a hematopoietic stem cell transplant',
@@ -1092,6 +1105,21 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
             'code': '1072',
           },
         },
+        {
+          'observationCode': {
+            'text': 'Current leukemia, lymphoma, myeloma or metastatic cancer',
+            'code': '1073',
+          },
+        },
+        {
+          'observationCode': {
+            'text': 'Graft-versus-host disease or combined immunodeficiency',
+            'code': '1074',
+          },
+        },
+        {
+          'observationCode': {'text': 'Disorder of the thymus', 'code': '1075'},
+        },
       ],
       'seriesDose': [
         {
@@ -1112,30 +1140,7 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {'vaccineType': 'OPV bivalent', 'cvx': '178', 'beginAge': '0 days'},
-            {'vaccineType': 'OPV', 'cvx': '02', 'beginAge': '0 days'},
             {'vaccineType': 'IPV', 'cvx': '10', 'beginAge': '6 weeks'},
-            {
-              'vaccineType': 'polio, unspecified formulation',
-              'cvx': '89',
-              'beginAge': '0 days',
-            },
-            {'vaccineType': 'DTaP-IPV', 'cvx': '130', 'beginAge': '6 weeks'},
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'OPV ,monovalent, unspecified',
-              'cvx': '179',
-              'beginAge': '0 days',
-            },
-            {
-              'vaccineType': 'OPV, Unspecified',
-              'cvx': '182',
-              'beginAge': '0 days',
-            },
             {
               'vaccineType': 'Poliovirus, inactivated, fractional-dose (fIPV)',
               'cvx': '324',
@@ -1146,6 +1151,12 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
               'cvx': '110',
               'beginAge': '6 weeks',
             },
+            {
+              'vaccineType': 'DTaP-Hib-IPV',
+              'cvx': '120',
+              'beginAge': '6 weeks',
+            },
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'DTaP-IPV-HIB-HEP B, historical',
               'cvx': '132',
@@ -1195,30 +1206,7 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {'vaccineType': 'OPV bivalent', 'cvx': '178', 'beginAge': '0 days'},
-            {'vaccineType': 'OPV', 'cvx': '02', 'beginAge': '0 days'},
             {'vaccineType': 'IPV', 'cvx': '10', 'beginAge': '6 weeks'},
-            {
-              'vaccineType': 'polio, unspecified formulation',
-              'cvx': '89',
-              'beginAge': '0 days',
-            },
-            {'vaccineType': 'DTaP-IPV', 'cvx': '130', 'beginAge': '6 weeks'},
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'OPV ,monovalent, unspecified',
-              'cvx': '179',
-              'beginAge': '0 days',
-            },
-            {
-              'vaccineType': 'OPV, Unspecified',
-              'cvx': '182',
-              'beginAge': '0 days',
-            },
             {
               'vaccineType': 'Poliovirus, inactivated, fractional-dose (fIPV)',
               'cvx': '324',
@@ -1229,6 +1217,12 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
               'cvx': '110',
               'beginAge': '6 weeks',
             },
+            {
+              'vaccineType': 'DTaP-Hib-IPV',
+              'cvx': '120',
+              'beginAge': '6 weeks',
+            },
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'DTaP-IPV-HIB-HEP B, historical',
               'cvx': '132',
@@ -1278,30 +1272,7 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
             },
           ],
           'allowableVaccine': [
-            {'vaccineType': 'OPV bivalent', 'cvx': '178', 'beginAge': '0 days'},
-            {'vaccineType': 'OPV', 'cvx': '02', 'beginAge': '0 days'},
             {'vaccineType': 'IPV', 'cvx': '10', 'beginAge': '6 weeks'},
-            {
-              'vaccineType': 'polio, unspecified formulation',
-              'cvx': '89',
-              'beginAge': '0 days',
-            },
-            {'vaccineType': 'DTaP-IPV', 'cvx': '130', 'beginAge': '6 weeks'},
-            {
-              'vaccineType': 'DTaP-Hib-IPV',
-              'cvx': '120',
-              'beginAge': '6 weeks',
-            },
-            {
-              'vaccineType': 'OPV ,monovalent, unspecified',
-              'cvx': '179',
-              'beginAge': '0 days',
-            },
-            {
-              'vaccineType': 'OPV, Unspecified',
-              'cvx': '182',
-              'beginAge': '0 days',
-            },
             {
               'vaccineType': 'Poliovirus, inactivated, fractional-dose (fIPV)',
               'cvx': '324',
@@ -1312,6 +1283,12 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
               'cvx': '110',
               'beginAge': '6 weeks',
             },
+            {
+              'vaccineType': 'DTaP-Hib-IPV',
+              'cvx': '120',
+              'beginAge': '6 weeks',
+            },
+            {'vaccineType': 'DTaP-IPV', 'cvx': '130', 'beginAge': '6 weeks'},
             {
               'vaccineType': 'DTaP-IPV-HIB-HEP B, historical',
               'cvx': '132',

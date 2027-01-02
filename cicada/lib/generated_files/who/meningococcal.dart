@@ -45,6 +45,14 @@ final AntigenSupportingData whoMeningococcal = AntigenSupportingData.fromJson({
                   'Meningococcal oligosaccharide (MenACWY), (MenB), PF',
               'cvx': '328',
             },
+            {
+              'vaccineType': 'meningococcal, unspecified formulation',
+              'cvx': '108',
+            },
+            {
+              'vaccineType': 'meningococcal MCV4, unspecified formulation',
+              'cvx': '147',
+            },
           ],
         },
         {
@@ -67,6 +75,14 @@ final AntigenSupportingData whoMeningococcal = AntigenSupportingData.fromJson({
                   'meningococcal polysaccharide (MenACWY-TT conjugate), '
                   '(MenB), PF',
               'cvx': '316',
+            },
+            {
+              'vaccineType': 'meningococcal, unspecified formulation',
+              'cvx': '108',
+            },
+            {
+              'vaccineType': 'meningococcal MCV4, unspecified formulation',
+              'cvx': '147',
             },
           ],
         },

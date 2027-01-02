@@ -223,8 +223,12 @@ final AntigenSupportingData whoHib = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to diphtheria toxoid.',
           'contraindicationGuidance':
-              'WHO Immunization in practice (2025), Table 1.2',
+              'WHO position paper, WER 2013;88(39): diphtheria toxoid or '
+              'CRM197 carrier',
           'contraindicatedVaccine': [
+            {'vaccineType': 'Hib (PRP-D)', 'cvx': '46'},
+            {'vaccineType': 'Hib (HbOC)', 'cvx': '47'},
+            {'vaccineType': 'Hib, unspecified formulation', 'cvx': '17'},
             {'vaccineType': 'DTP-Hib', 'cvx': '22'},
             {'vaccineType': 'DTaP-Hib', 'cvx': '50'},
             {'vaccineType': 'DTP-Hib-Hep B', 'cvx': '102'},
@@ -242,16 +246,19 @@ final AntigenSupportingData whoHib = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to tetanus toxoid.',
           'contraindicationGuidance':
-              'WHO Immunization in practice (2025), Table 1.19',
+              'WHO position paper, WER 2013;88(39): tetanus toxoid carrier',
           'contraindicatedVaccine': [
-            {'vaccineType': 'DTP-Hib', 'cvx': '22'},
+            {'vaccineType': 'Hib (PRP-T)', 'cvx': '48'},
             {'vaccineType': 'DTaP-Hib', 'cvx': '50'},
             {'vaccineType': 'DTP-Hib-Hep B', 'cvx': '102'},
             {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
             {'vaccineType': 'DTaP-IPV-HIB-HEP B, historical', 'cvx': '132'},
             {'vaccineType': 'DTaP, IPV, Hib, HepB', 'cvx': '146'},
+            {'vaccineType': 'Meningococcal C/Y-HIB PRP', 'cvx': '148'},
             {'vaccineType': 'DTAP/IPV/HIB - non-US', 'cvx': '170'},
             {'vaccineType': 'DTP-HepB-Hib Pentavalent Non-US', 'cvx': '198'},
+            {'vaccineType': 'Hib, unspecified formulation', 'cvx': '17'},
+            {'vaccineType': 'DTP-Hib', 'cvx': '22'},
           ],
         },
       ],
@@ -288,6 +295,18 @@ final AntigenSupportingData whoHib = AntigenSupportingData.fromJson({
               'cvx': '198',
               'beginAge': '6 weeks',
               'endAge': '5 years',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Hib (PRP-T)',
+              'cvx': '48',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Hib (PRP-OMP)',
+              'cvx': '49',
+              'beginAge': '6 weeks',
               'forecastVaccineType': 'Y',
             },
           ],
@@ -411,6 +430,18 @@ final AntigenSupportingData whoHib = AntigenSupportingData.fromJson({
               'endAge': '5 years',
               'forecastVaccineType': 'Y',
             },
+            {
+              'vaccineType': 'Hib (PRP-T)',
+              'cvx': '48',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Hib (PRP-OMP)',
+              'cvx': '49',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
           ],
           'allowableVaccine': [
             {
@@ -530,6 +561,18 @@ final AntigenSupportingData whoHib = AntigenSupportingData.fromJson({
               'cvx': '198',
               'beginAge': '6 weeks',
               'endAge': '5 years',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Hib (PRP-T)',
+              'cvx': '48',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Hib (PRP-OMP)',
+              'cvx': '49',
+              'beginAge': '6 weeks',
               'forecastVaccineType': 'Y',
             },
           ],
@@ -661,6 +704,18 @@ final AntigenSupportingData whoHib = AntigenSupportingData.fromJson({
               'endAge': '5 years',
               'forecastVaccineType': 'Y',
             },
+            {
+              'vaccineType': 'Hib (PRP-T)',
+              'cvx': '48',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Hib (PRP-OMP)',
+              'cvx': '49',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
           ],
           'allowableVaccine': [
             {
@@ -780,6 +835,18 @@ final AntigenSupportingData whoHib = AntigenSupportingData.fromJson({
               'cvx': '198',
               'beginAge': '6 weeks',
               'endAge': '5 years',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Hib (PRP-T)',
+              'cvx': '48',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Hib (PRP-OMP)',
+              'cvx': '49',
+              'beginAge': '6 weeks',
               'forecastVaccineType': 'Y',
             },
           ],
@@ -903,6 +970,18 @@ final AntigenSupportingData whoHib = AntigenSupportingData.fromJson({
               'endAge': '5 years',
               'forecastVaccineType': 'Y',
             },
+            {
+              'vaccineType': 'Hib (PRP-T)',
+              'cvx': '48',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Hib (PRP-OMP)',
+              'cvx': '49',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
           ],
           'allowableVaccine': [
             {
@@ -1023,6 +1102,12 @@ final AntigenSupportingData whoHib = AntigenSupportingData.fromJson({
               'cvx': '48',
               'beginAge': '6 weeks',
               'endAge': '5 years',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Hib (PRP-OMP)',
+              'cvx': '49',
+              'beginAge': '6 weeks',
               'forecastVaccineType': 'Y',
             },
           ],

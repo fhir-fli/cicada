@@ -333,12 +333,21 @@ final AntigenSupportingData whoCovid19 = AntigenSupportingData.fromJson({
       },
       'indication': [
         {
+          'observationCode': {'text': 'Healthcare worker', 'code': '1020'},
+        },
+        {
           'observationCode': {'text': 'Health care personnel', 'code': '055'},
         },
         {
           'observationCode': {'text': 'Older adult 60+ years', 'code': '1021'},
           'description': 'Patient is an older adult (60 years or older)',
           'beginAge': '60 years',
+        },
+        {
+          'observationCode': {
+            'text': 'Immunocompromised individual',
+            'code': '1022',
+          },
         },
         {
           'observationCode': {'text': 'Immunocompromised', 'code': '003'},
@@ -432,6 +441,36 @@ final AntigenSupportingData whoCovid19 = AntigenSupportingData.fromJson({
         },
         {
           'observationCode': {'text': 'HIV Infection', 'code': '186'},
+        },
+        {
+          'observationCode': {
+            'text': 'Recipient of a hematopoietic stem cell transplant',
+            'code': '004',
+          },
+        },
+        {
+          'observationCode': {
+            'text': 'Iatrogenic Immunosuppression',
+            'code': '216',
+          },
+        },
+        {
+          'observationCode': {
+            'text': 'Symptomatic HIV infection or AIDS',
+            'code': '1072',
+          },
+        },
+        {
+          'observationCode': {
+            'text': 'Current leukemia, lymphoma, myeloma or metastatic cancer',
+            'code': '1073',
+          },
+        },
+        {
+          'observationCode': {
+            'text': 'Graft-versus-host disease or combined immunodeficiency',
+            'code': '1074',
+          },
         },
       ],
       'seriesDose': [

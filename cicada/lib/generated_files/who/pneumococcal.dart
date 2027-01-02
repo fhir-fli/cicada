@@ -36,10 +36,34 @@ final AntigenSupportingData whoPneumococcal = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to diphtheria toxoid.',
           'contraindicationGuidance':
-              'WHO Immunization in practice (2025), Table 1.14',
+              'WHO position paper, WER 2025;100(39): CRM197 or diphtheria '
+              'toxoid carrier',
           'contraindicatedVaccine': [
+            {'vaccineType': 'Pneumococcal conjugate PCV 13', 'cvx': '133'},
+            {'vaccineType': 'pneumococcal conjugate PCV10', 'cvx': '177'},
             {'vaccineType': 'Pneumococcal conjugate PCV 15', 'cvx': '215'},
             {'vaccineType': 'Pneumococcal conjugate PCV 20', 'cvx': '216'},
+            {
+              'vaccineType': 'Pneumococcal Conjugate, unspecified formulation',
+              'cvx': '152',
+            },
+          ],
+        },
+        {
+          'observationCode': '118',
+          'observationTitle': 'Severe allergic reaction to tetanus toxoid',
+          'contraindicationText':
+              'Do not vaccinate if the patient has had a severe allergic '
+              'reaction to tetanus toxoid.',
+          'contraindicationGuidance':
+              'WHO position paper, WER 2025;100(39): one PCV10 has a '
+              'tetanus toxoid carrier',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'pneumococcal conjugate PCV10', 'cvx': '177'},
+            {
+              'vaccineType': 'Pneumococcal Conjugate, unspecified formulation',
+              'cvx': '152',
+            },
           ],
         },
       ],

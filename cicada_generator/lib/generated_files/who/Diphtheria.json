@@ -572,7 +572,7 @@
                             "vaccineType": "DTP",
                             "cvx": "01",
                             "beginAge": "6 weeks",
-                            "forecastVaccineType": "N"
+                            "forecastVaccineType": "Y"
                         },
                         {
                             "vaccineType": "DTaP",
@@ -683,6 +683,12 @@
                             "cvx": "198",
                             "beginAge": "6 weeks",
                             "forecastVaccineType": "Y"
+                        },
+                        {
+                            "vaccineType": "DTP",
+                            "cvx": "01",
+                            "beginAge": "6 weeks",
+                            "forecastVaccineType": "Y"
                         }
                     ],
                     "allowableVaccine": [
@@ -785,6 +791,12 @@
                         {
                             "vaccineType": "DTP-HepB-Hib Pentavalent Non-US",
                             "cvx": "198",
+                            "beginAge": "6 weeks",
+                            "forecastVaccineType": "Y"
+                        },
+                        {
+                            "vaccineType": "DTP",
+                            "cvx": "01",
                             "beginAge": "6 weeks",
                             "forecastVaccineType": "Y"
                         }

@@ -956,9 +956,15 @@ series of any antigen.
   doses, hepatitis B, influenza, oral polio conflicts) were fixed 2027-01-01
   (`test/who_safety_test.dart`). The schedule rows (8, 11 to 19, 21) are not. Do not
   rely on `ForecastMode.who` until they are.
-- WHO mode reads CDC mode's reviewed chart code map plus its own coded values, and
-  asserts only observations the WHO schedule lists (`_whoMap`). WHO data uses
-  CDSi's observation numbers for what CDSi names, 1010 and up for the rest. To edit
+- WHO mode reads CDC mode's reviewed chart code map and asserts only observations
+  the WHO schedule lists. WHO data uses CDSi's observation numbers for what CDSi
+  names, 1010 and up for the rest. 1072 to 1075 (AIDS; current blood or metastatic
+  cancer; GVHD or combined immunodeficiency; thymus disorders) have their own chart
+  codes, added to what the map gives: `crosswalk/who_observation_codes.json` ->
+  `tool/build_who_observation_codes.py` (`--fetch` rereads SNOMED subtypes) ->
+  `generated_files/who/who_observation_codes.dart`.
+  `cicada/tool/who_contraindication_sweep.dart` lists any due forecast that names no
+  vaccine (none on 2027-01-01). To edit
   the WHO data by script, change `lib/generated_files/who/*.json`, then
   `dart run lib/write_who_workbooks.dart --from-json` (stops unless every workbook
   parses back the same), then `main.dart --who`.

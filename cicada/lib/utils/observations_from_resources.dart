@@ -1,4 +1,5 @@
 import 'package:cicada/cicada.dart';
+import 'package:cicada/generated_files/who/who_observation_codes.dart';
 import 'package:fhir_r4/fhir_r4.dart';
 
 /// The system URIs a CDSi observation code may arrive under: the IG's own
@@ -30,53 +31,25 @@ const Map<String, String> _systemAliases = {
 /// [system] under the URI the observation map keys it by ([_systemAliases]).
 String canonicalCodeSystem(String system) => _systemAliases[system] ?? system;
 
-/// The CDSi coded-value system names WHO's schedule data uses, as FHIR URIs.
-const Map<String, String> _cdsiSystemToFhir = {
-  'SNOMED': 'http://snomed.info/sct',
-  'CVX': 'http://hl7.org/fhir/sid/cvx',
-  'CDCPHINVS': 'urn:oid:2.16.840.1.114222.4.5.274',
-  'ICD10CM': 'http://hl7.org/fhir/sid/icd-10-cm',
-  'LOINC': 'http://loinc.org',
-  'RXNORM': 'http://www.nlm.nih.gov/research/umls/rxnorm',
-  'CPT': 'http://www.ama-assn.org/go/cpt',
-};
-
-/// WHO mode's map: CDC mode's reviewed map, plus the coded values of the WHO
-/// schedule data, read as 'equivalent' rows.
+/// The WHO-only observations (1072 to 1075) a chart code asserts in WHO mode,
+/// beside whatever the reviewed map asserts for it: conditions WHO names as
+/// contraindications and no CDSi observation stands for
+/// (cicada_generator/lib/crosswalk/who_observation_codes.json).
 ///
-/// WHO data uses CDSi's observation numbers for what CDSi already names (007
-/// Pregnant, 154 severely immunocompromised HIV, 091 a severe reaction to a
-/// measles vaccine) and its own numbers (1010 on) for the rest. An observation
-/// the WHO schedule data does not list is never asserted: every pass of
-/// [_matchCodingsToObservations] returns only the active schedule's
-/// observations. Until 2027-01-01 WHO mode read only its own coded values, so
-/// no chart code for a pregnancy, an allergy or an immunodeficiency reached it.
-final Map<String, Map<String, List<ObservationMapTarget>>> _whoMap = () {
-  final map = <String, Map<String, List<ObservationMapTarget>>>{
-    for (final system in observationConceptMap.entries)
-      system.key: {
-        for (final row in system.value.entries) row.key: [...row.value],
-      },
-  };
-  for (final obs
-      in whoScheduleSupportingData.observations?.observation ??
-          const <VaxObservation>[]) {
-    final obsCode = obs.observationCode;
-    if (obsCode == null) continue;
-    for (final cv in obs.codedValues?.codedValue ?? const <CodedValue>[]) {
-      final system = _cdsiSystemToFhir[cv.codeSystem];
-      final code = cv.code;
-      if (system == null || code == null) continue;
-      ((map[system] ??= {})[code] ??= []).add(
-        ObservationMapTarget(obsCode, 'equivalent'),
-      );
-    }
-  }
-  return map;
-}();
-
-Map<String, Map<String, List<ObservationMapTarget>>> get _activeMap =>
-    currentForecastMode == ForecastMode.who ? _whoMap : observationConceptMap;
+/// Both modes read the one reviewed map. WHO data uses CDSi's observation
+/// numbers for what CDSi names (007 Pregnant, 091 a severe reaction to a
+/// measles vaccine) and its own (1010 on) for the rest, and an observation the
+/// WHO schedule data does not list is never asserted. Until 2027-01-01 WHO
+/// mode read only its own coded values, so no chart code for a pregnancy, an
+/// allergy or an immunodeficiency reached it.
+Iterable<String> _whoOnly(List<Coding> codings) => [
+  if (currentForecastMode == ForecastMode.who)
+    for (final c in codings)
+      if (c.system != null && c.code != null)
+        ...?whoObservationCodes[canonicalCodeSystem(c.system.toString())]?[c
+            .code
+            .toString()],
+];
 
 /// A CDSi observation a record asserted, with the record's verdict on it
 /// (see [AllergyAssertion]); only allergy observations can be other than met.
@@ -528,7 +501,7 @@ List<VaxObservation> possibleMatchObservations(List<Coding>? codings) {
     for (final o in _matchCodingsToObservations(codings)) o.observationCode,
   };
   Iterable<String> possible(String system, String code) =>
-      (_activeMap[system]?[code] ?? const <ObservationMapTarget>[])
+      (observationConceptMap[system]?[code] ?? const <ObservationMapTarget>[])
           .where((t) => t.equivalence == 'inexact')
           .map((t) => t.observationCode);
   final found = <String>{
@@ -585,7 +558,7 @@ List<VaxObservation> _matchCodingsToObservations(
 
   // The observation codes the map asserts for (system, code).
   Iterable<String> asserted(String system, String code) =>
-      (_activeMap[system]?[code] ?? const <ObservationMapTarget>[])
+      (observationConceptMap[system]?[code] ?? const <ObservationMapTarget>[])
           .where((t) => t.assertsWith(results))
           .map((t) => t.observationCode);
 
@@ -610,7 +583,8 @@ List<VaxObservation> _matchCodingsToObservations(
           coding.code.toString(),
         ),
   };
-  if (exact.isNotEmpty) return inOrder(exact);
+  final whoOnly = _whoOnly(codings);
+  if (exact.isNotEmpty) return inOrder({...exact, ...whoOnly});
 
   // Pass 3: nothing asserted exactly. SNOMED is a hierarchy and clinicians
   // record specific concepts, so try the listed concepts this code falls under.
@@ -630,5 +604,5 @@ List<VaxObservation> _matchCodingsToObservations(
             in snomedClosure[coding.code.toString()] ?? const <String>[])
           ...asserted(_snomedSystemUri, ancestor),
   };
-  return inOrder(viaAncestors);
+  return inOrder({...viaAncestors, ...whoOnly});
 }

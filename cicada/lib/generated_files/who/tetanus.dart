@@ -318,6 +318,12 @@ final AntigenSupportingData whoTetanus = AntigenSupportingData.fromJson({
               'beginAge': '6 weeks',
               'forecastVaccineType': 'Y',
             },
+            {
+              'vaccineType': 'DTP',
+              'cvx': '01',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
           ],
           'allowableVaccine': [
             {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks'},
@@ -441,6 +447,12 @@ final AntigenSupportingData whoTetanus = AntigenSupportingData.fromJson({
               'beginAge': '6 weeks',
               'forecastVaccineType': 'Y',
             },
+            {
+              'vaccineType': 'DTP',
+              'cvx': '01',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
           ],
           'allowableVaccine': [
             {'vaccineType': 'DTP', 'cvx': '01', 'beginAge': '6 weeks'},
@@ -561,6 +573,12 @@ final AntigenSupportingData whoTetanus = AntigenSupportingData.fromJson({
             {
               'vaccineType': 'DTP-HepB-Hib Pentavalent Non-US',
               'cvx': '198',
+              'beginAge': '6 weeks',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'DTP',
+              'cvx': '01',
               'beginAge': '6 weeks',
               'forecastVaccineType': 'Y',
             },

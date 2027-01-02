@@ -454,4 +454,266 @@ void main() {
       }
     });
   });
+
+  // Found by outside review of the first version of this change, 2027-01-01.
+  group('reviewed', () {
+    List<Map<String, dynamic>> icd(String c) => [_condition(_icd, c)];
+    List<Map<String, dynamic>> sct(String c) => [_condition(_snomed, c)];
+    Iterable<VaccineGroupForecast> due(ForecastResult r, String group) =>
+        (r.vaccineGroupForecasts[group] ?? const []).where(
+          (f) => f.status == SeriesStatus.notComplete,
+        );
+
+    test('three oral polio doses do not complete polio for a child who must '
+        'not have more', () {
+      const opv = [
+        ('178', '2025-02-15'),
+        ('178', '2025-03-15'),
+        ('178', '2025-04-15'),
+      ];
+      for (final chart in [
+        sct('31323000'),
+        icd('Z79.52'),
+        icd('D80.2'),
+        icd('B20'),
+      ]) {
+        final r = _who('2025-01-01', '2026-04-20', given: opv, chart: chart);
+        final polio = due(r, 'Polio');
+        expect(polio, hasLength(1), reason: '$chart');
+        expect(polio.single.forecastCvxCodes, ['10']);
+      }
+      // Asymptomatic HIV: "OPV Vaccinate" (Immunization in practice 5.1).
+      final hiv = _who('2026-01-01', '2026-04-20', chart: icd('Z21'));
+      expect(_one(hiv, 'Polio').forecastCvxCodes, contains('178'));
+    });
+
+    test('one HPV dose is not enough with HIV or a transplant', () {
+      for (final chart in [sct('86406008'), icd('Z21'), icd('Z94.0')]) {
+        final r = _who(
+          '2013-01-01',
+          '2026-04-20',
+          given: [('165', '2025-10-01')],
+          chart: chart,
+        );
+        expect(due(r, 'HPV').single.doseNumber, 2, reason: '$chart');
+      }
+      final healthy = _who(
+        '2013-01-01',
+        '2026-04-20',
+        given: [('165', '2025-10-01')],
+      );
+      expect(_status(healthy, 'HPV'), SeriesStatus.complete);
+    });
+
+    test('live vaccines are ruled out by every severe immunodeficiency WHO '
+        'names, however it is coded', () {
+      for (final chart in [
+        sct('420721002'), // AIDS-associated disorder
+        sct('420403001'), // Pneumocystosis with AIDS
+        icd('C91.00'), // acute lymphoblastic leukaemia
+        sct('91857003'),
+        icd('C83.50'), // lymphoma
+        icd('C79.9'), // metastatic cancer
+        sct('94222008'), // metastasis to bone
+        icd('Z94.84'), // stem cell transplant, no date
+        sct('234336002'),
+        icd('D89.810'), // graft-versus-host disease
+        icd('D81.9'), // combined immunodeficiency
+      ]) {
+        final r = _who(
+          '2025-10-01',
+          '2026-04-20',
+          chart: [...chart, _condition(_own, '1012')],
+        );
+        for (final g in ['MR', 'MMR', 'BCG', 'Yellow Fever', 'Rotavirus']) {
+          final f = r.vaccineGroupForecasts[g]!;
+          expect(
+            f.map((x) => x.status),
+            everyElement(SeriesStatus.contraindicated),
+            reason: '$g $chart',
+          );
+        }
+        for (final f in r.vaccineGroupForecasts['Polio']!) {
+          expect(f.forecastCvxCodes, isNot(contains('178')), reason: '$chart');
+        }
+        expect(_one(r, 'DTP').status, SeriesStatus.notComplete);
+      }
+    });
+
+    test(
+      'remission, a past cancer and an old transplant do not rule out MR',
+      () {
+        for (final chart in [
+          icd('C91.01'),
+          sct('91856007'),
+          icd('Z85.6'),
+          [_condition(_icd, 'Z94.84', onset: '2022-01-10')],
+        ]) {
+          final r = _who('2018-01-01', '2026-04-20', chart: chart);
+          expect(_status(r, 'MR'), SeriesStatus.notComplete, reason: '$chart');
+        }
+        final recent = _who(
+          '2018-01-01',
+          '2026-04-20',
+          chart: [_condition(_icd, 'Z94.84', onset: '2025-01-10')],
+        );
+        expect(_status(recent, 'MR'), SeriesStatus.contraindicated);
+      },
+    );
+
+    test('a thymus disorder rules out yellow fever and oral polio vaccine', () {
+      final r = _who(
+        '2026-01-01',
+        '2026-10-20',
+        chart: [...icd('E32.9'), _condition(_own, '1012')],
+      );
+      expect(_status(r, 'Yellow Fever'), SeriesStatus.contraindicated);
+      expect(_one(r, 'Polio').forecastCvxCodes, ['10']);
+      expect(_status(r, 'MR'), SeriesStatus.notComplete);
+    });
+
+    test('toxoid allergies rule out the conjugates that carry the toxoid', () {
+      final d = _who(
+        '2026-01-01',
+        '2026-04-20',
+        chart: [_condition(_own, '117')],
+      );
+      expect(_status(d, 'PCV'), SeriesStatus.contraindicated);
+      final t = _who(
+        '2024-01-01',
+        '2026-04-20',
+        chart: [_condition(_own, '118'), _condition(_own, '1014')],
+      );
+      for (final f in t.vaccineGroupForecasts['Typhoid']!) {
+        expect(f.forecastCvxCodes, isNot(contains('190')));
+      }
+      for (final f in t.vaccineGroupForecasts['Hib']!) {
+        expect(f.forecastCvxCodes, isNot(contains('48')));
+      }
+    });
+
+    test('hepatitis B from 12 months: dose 3 not 8 weeks after dose 1', () {
+      for (final third in ['2024-02-26', '2024-03-05']) {
+        final r = _who(
+          '1990-01-01',
+          '2024-04-01',
+          given: [('43', '2024-01-01'), ('43', '2024-02-01'), ('43', third)],
+        );
+        expect(_status(r, 'HepB'), SeriesStatus.notComplete, reason: third);
+      }
+      final done = _who(
+        '1990-01-01',
+        '2024-08-01',
+        given: [
+          ('43', '2024-01-01'),
+          ('43', '2024-02-01'),
+          ('43', '2024-07-01'),
+        ],
+      );
+      expect(_status(done, 'HepB'), SeriesStatus.complete);
+    });
+
+    test('no one over 7 years is recommended the infant pentavalent for '
+        'hepatitis B', () {
+      for (final given in [
+        <(String, String)>[],
+        [('08', '1996-01-01')],
+        [('08', '1996-01-01'), ('198', '1996-02-20')],
+      ]) {
+        final r = _who('1996-01-01', '2026-04-20', given: given);
+        final f = _one(r, 'HepB');
+        expect(f.status, SeriesStatus.notComplete);
+        expect(f.forecastCvxCodes, isNot(contains('198')), reason: '$given');
+        expect(f.forecastCvxCodes, contains('43'), reason: '$given');
+      }
+    });
+
+    test('measles-rubella 9 days after varicella or dengue vaccine does not '
+        'count', () {
+      for (final cvx in ['21', '56']) {
+        final r = _who(
+          '2024-06-01',
+          '2025-06-10',
+          given: [(cvx, '2025-04-01'), ('04', '2025-04-10')],
+        );
+        expect(_dose(r, 'Measles', 0), EvalStatus.notValid, reason: cvx);
+      }
+    });
+
+    test('a hepatitis B, Hib or yeast allergy leaves DTP and Hib a vaccine '
+        'to give', () {
+      for (final (code, group, cvx) in [
+        ('097', 'DTP', '01'),
+        ('098', 'DTP', '01'),
+        ('110', 'DTP', '01'),
+        ('097', 'Hib', '48'),
+        ('086', 'Hib', '48'),
+        ('118', 'Hib', '49'),
+        ('091', 'MMR', '07'),
+      ]) {
+        final r = _who(
+          '2026-01-01',
+          '2026-04-20',
+          chart: [_condition(_own, code)],
+        );
+        final named = _one(r, group).forecastCvxCodes;
+        expect(named, contains(cvx), reason: code);
+        // The pentavalent holds all of them.
+        expect(named, isNot(contains('198')), reason: code);
+      }
+    });
+
+    test('no polio vaccine left is Contraindicated, not due', () {
+      final r = _who(
+        '2026-01-01',
+        '2026-04-20',
+        chart: [...sct('31323000'), _condition(_own, '111')],
+      );
+      expect(due(r, 'Polio'), isEmpty);
+    });
+
+    test('monovalent oral polio vaccine is not a routine dose', () {
+      final r = _who(
+        '2025-01-01',
+        '2026-04-20',
+        given: [('179', '2025-02-15')],
+      );
+      expect(_one(r, 'Polio').doseNumber, 1);
+    });
+
+    test('the observation codes WHO mode had before still work', () {
+      for (final code in ['1020', '1022', '1023', '1024']) {
+        final r = _who(
+          '1990-01-01',
+          '2026-04-20',
+          chart: [_condition(_own, code)],
+        );
+        expect(due(r, 'Influenza'), isNotEmpty, reason: code);
+      }
+      final r = _who(
+        '1990-01-01',
+        '2026-04-20',
+        chart: [_condition(_own, '1023')],
+      );
+      expect(_status(r, 'MR'), SeriesStatus.contraindicated);
+      for (final (code, group) in [('1070', 'HepB')]) {
+        final r = _who(
+          '2023-01-01',
+          '2024-02-10',
+          chart: [_condition(_own, code)],
+        );
+        expect(_status(r, group), SeriesStatus.immune);
+      }
+    });
+
+    test('a yeast allergy leaves HPV vaccine CVX 118', () {
+      final r = _who(
+        '2014-01-01',
+        '2026-04-20',
+        chart: [_condition(_own, '110')],
+      );
+      expect(_one(r, 'HPV').status, SeriesStatus.notComplete);
+      expect(_one(r, 'HPV').forecastCvxCodes, ['118']);
+    });
+  });
 }

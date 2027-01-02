@@ -23,6 +23,13 @@ final AntigenSupportingData whoTuberculosis = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WHO position paper, WER 2018;93(8)',
         },
         {
+          'observationCode': '1023',
+          'observationTitle': 'Pregnant',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Pregnant.',
+          'contraindicationGuidance': 'WHO position paper, WER 2018;93(8)',
+        },
+        {
           'observationCode': '003',
           'observationTitle': 'Immunocompromised',
           'contraindicationText':
@@ -164,6 +171,18 @@ final AntigenSupportingData whoTuberculosis = AntigenSupportingData.fromJson({
               'and immunologically stable',
         },
         {
+          'observationCode': '004',
+          'observationTitle':
+              'Recipient of a hematopoietic stem cell transplant',
+          'contraindicationText':
+              'Do not vaccinate if the patient received a hematopoietic '
+              'stem cell transplant in the previous 24 months.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.20; vaccinate '
+              'if HIV infected, on antiretroviral therapy, clinically well '
+              'and immunologically stable',
+        },
+        {
           'observationCode': '154',
           'observationTitle': 'HIV/AIDS - severely immunocompromised',
           'contraindicationText':
@@ -190,8 +209,32 @@ final AntigenSupportingData whoTuberculosis = AntigenSupportingData.fromJson({
           'observationCode': '1072',
           'observationTitle': 'Symptomatic HIV infection or AIDS',
           'contraindicationText':
-              'Do not vaccinate if the patient has symptomatic HIV '
+              'Do not vaccinate if the patient has: Symptomatic HIV '
               'infection or AIDS.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.20; vaccinate '
+              'if HIV infected, on antiretroviral therapy, clinically well '
+              'and immunologically stable',
+        },
+        {
+          'observationCode': '1073',
+          'observationTitle':
+              'Current leukemia, lymphoma, myeloma or metastatic cancer',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Current leukemia, '
+              'lymphoma, myeloma or metastatic cancer.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.20; vaccinate '
+              'if HIV infected, on antiretroviral therapy, clinically well '
+              'and immunologically stable',
+        },
+        {
+          'observationCode': '1074',
+          'observationTitle':
+              'Graft-versus-host disease or combined immunodeficiency',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Graft-versus-host '
+              'disease or combined immunodeficiency.',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.20; vaccinate '
               'if HIV infected, on antiretroviral therapy, clinically well '
@@ -203,46 +246,6 @@ final AntigenSupportingData whoTuberculosis = AntigenSupportingData.fromJson({
           'contraindicationText':
               'Do not vaccinate if the patient has generalized malignant '
               'neoplasm.',
-          'contraindicationGuidance':
-              'WHO Immunization in practice (2025), Table 1.20; vaccinate '
-              'if HIV infected, on antiretroviral therapy, clinically well '
-              'and immunologically stable',
-        },
-        {
-          'observationCode': '178',
-          'observationTitle': 'Leukemia',
-          'contraindicationText':
-              'Do not vaccinate if the patient has: Leukemia.',
-          'contraindicationGuidance':
-              'WHO Immunization in practice (2025), Table 1.20; vaccinate '
-              'if HIV infected, on antiretroviral therapy, clinically well '
-              'and immunologically stable',
-        },
-        {
-          'observationCode': '179',
-          'observationTitle': 'Lymphoma',
-          'contraindicationText':
-              'Do not vaccinate if the patient has: Lymphoma.',
-          'contraindicationGuidance':
-              'WHO Immunization in practice (2025), Table 1.20; vaccinate '
-              'if HIV infected, on antiretroviral therapy, clinically well '
-              'and immunologically stable',
-        },
-        {
-          'observationCode': '180',
-          'observationTitle': "Hodgkin's disease",
-          'contraindicationText':
-              "Do not vaccinate if the patient has: Hodgkin's disease.",
-          'contraindicationGuidance':
-              'WHO Immunization in practice (2025), Table 1.20; vaccinate '
-              'if HIV infected, on antiretroviral therapy, clinically well '
-              'and immunologically stable',
-        },
-        {
-          'observationCode': '181',
-          'observationTitle': 'Multiple myeloma',
-          'contraindicationText':
-              'Do not vaccinate if the patient has: Multiple myeloma.',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.20; vaccinate '
               'if HIV infected, on antiretroviral therapy, clinically well '
@@ -347,6 +350,17 @@ final AntigenSupportingData whoTuberculosis = AntigenSupportingData.fromJson({
           'observationTitle': 'Severe immunocompromise',
           'contraindicationText':
               'Do not vaccinate persons with severe immunocompromise.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.20; vaccinate '
+              'if HIV infected, on antiretroviral therapy, clinically well '
+              'and immunologically stable',
+        },
+        {
+          'observationCode': '1022',
+          'observationTitle': 'Immunocompromised individual',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Immunocompromised '
+              'individual.',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.20; vaccinate '
               'if HIV infected, on antiretroviral therapy, clinically well '

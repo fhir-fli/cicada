@@ -26,20 +26,38 @@ final AntigenSupportingData whoHpv = AntigenSupportingData.fromJson({
               'WHO Immunization in practice (2025), Table 1.5',
         },
         {
+          'observationCode': '007',
+          'observationTitle': 'Pregnant',
+          'contraindicationText':
+              'Do not vaccinate if the patient is pregnant.',
+          'contraindicationGuidance': 'WHO position paper, WER 2022;97(50)',
+        },
+        {
+          'observationCode': '1023',
+          'observationTitle': 'Pregnant',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Pregnant.',
+          'contraindicationGuidance': 'WHO position paper, WER 2022;97(50)',
+        },
+      ],
+    },
+    'vaccine': {
+      'contraindication': [
+        {
           'observationCode': '110',
           'observationTitle': 'Hypersensitivity to yeast',
           'contraindicationText':
               'Do not vaccinate if the patient has a hypersensitivity to '
               'yeast.',
           'contraindicationGuidance':
-              'WHO Immunization in practice (2025), Table 1.5',
-        },
-        {
-          'observationCode': '007',
-          'observationTitle': 'Pregnant',
-          'contraindicationText':
-              'Do not vaccinate if the patient is pregnant.',
-          'contraindicationGuidance': 'WHO position paper, WER 2022;97(50)',
+              'WHO Immunization in practice (2025), Module 5 section 3.2 '
+              '(any ingredient); yeast-made products as in CDSi, CVX 118 '
+              'is not',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'HPV, quadrivalent', 'cvx': '62'},
+            {'vaccineType': 'HPV9', 'cvx': '165'},
+            {'vaccineType': 'HPV, unspecified formulation', 'cvx': '137'},
+          ],
         },
       ],
     },
@@ -78,6 +96,12 @@ final AntigenSupportingData whoHpv = AntigenSupportingData.fromJson({
             {
               'vaccineType': 'HPV9',
               'cvx': '165',
+              'beginAge': '9 years',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'HPV, bivalent',
+              'cvx': '118',
               'beginAge': '9 years',
               'forecastVaccineType': 'Y',
             },
@@ -137,6 +161,12 @@ final AntigenSupportingData whoHpv = AntigenSupportingData.fromJson({
               'beginAge': '9 years',
               'forecastVaccineType': 'Y',
             },
+            {
+              'vaccineType': 'HPV, bivalent',
+              'cvx': '118',
+              'beginAge': '9 years',
+              'forecastVaccineType': 'Y',
+            },
           ],
           'allowableVaccine': [
             {'vaccineType': 'HPV9', 'cvx': '165', 'beginAge': '9 years'},
@@ -175,6 +205,12 @@ final AntigenSupportingData whoHpv = AntigenSupportingData.fromJson({
               'beginAge': '9 years',
               'forecastVaccineType': 'Y',
             },
+            {
+              'vaccineType': 'HPV, bivalent',
+              'cvx': '118',
+              'beginAge': '9 years',
+              'forecastVaccineType': 'Y',
+            },
           ],
           'allowableVaccine': [
             {'vaccineType': 'HPV9', 'cvx': '165', 'beginAge': '9 years'},
@@ -203,7 +239,6 @@ final AntigenSupportingData whoHpv = AntigenSupportingData.fromJson({
       'targetDisease': 'HPV',
       'vaccineGroup': 'HPV',
       'seriesType': 'Risk',
-      'equivalentSeriesGroups': '1',
       'requiredGender': ['Female'],
       'selectSeries': {
         'defaultSeries': 'No',
@@ -215,6 +250,12 @@ final AntigenSupportingData whoHpv = AntigenSupportingData.fromJson({
         'minAgeToStart': '9 years',
       },
       'indication': [
+        {
+          'observationCode': {
+            'text': 'Immunocompromised individual',
+            'code': '1022',
+          },
+        },
         {
           'observationCode': {'text': 'Immunocompromised', 'code': '003'},
         },
@@ -308,6 +349,36 @@ final AntigenSupportingData whoHpv = AntigenSupportingData.fromJson({
         {
           'observationCode': {'text': 'HIV Infection', 'code': '186'},
         },
+        {
+          'observationCode': {
+            'text': 'Recipient of a hematopoietic stem cell transplant',
+            'code': '004',
+          },
+        },
+        {
+          'observationCode': {
+            'text': 'Iatrogenic Immunosuppression',
+            'code': '216',
+          },
+        },
+        {
+          'observationCode': {
+            'text': 'Symptomatic HIV infection or AIDS',
+            'code': '1072',
+          },
+        },
+        {
+          'observationCode': {
+            'text': 'Current leukemia, lymphoma, myeloma or metastatic cancer',
+            'code': '1073',
+          },
+        },
+        {
+          'observationCode': {
+            'text': 'Graft-versus-host disease or combined immunodeficiency',
+            'code': '1074',
+          },
+        },
       ],
       'seriesDose': [
         {
@@ -323,6 +394,12 @@ final AntigenSupportingData whoHpv = AntigenSupportingData.fromJson({
             {
               'vaccineType': 'HPV9',
               'cvx': '165',
+              'beginAge': '9 years',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'HPV, bivalent',
+              'cvx': '118',
               'beginAge': '9 years',
               'forecastVaccineType': 'Y',
             },
@@ -364,6 +441,12 @@ final AntigenSupportingData whoHpv = AntigenSupportingData.fromJson({
               'beginAge': '9 years',
               'forecastVaccineType': 'Y',
             },
+            {
+              'vaccineType': 'HPV, bivalent',
+              'cvx': '118',
+              'beginAge': '9 years',
+              'forecastVaccineType': 'Y',
+            },
           ],
           'allowableVaccine': [
             {'vaccineType': 'HPV9', 'cvx': '165', 'beginAge': '9 years'},
@@ -399,6 +482,12 @@ final AntigenSupportingData whoHpv = AntigenSupportingData.fromJson({
             {
               'vaccineType': 'HPV9',
               'cvx': '165',
+              'beginAge': '9 years',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'HPV, bivalent',
+              'cvx': '118',
               'beginAge': '9 years',
               'forecastVaccineType': 'Y',
             },

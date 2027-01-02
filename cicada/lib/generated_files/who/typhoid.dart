@@ -37,6 +37,20 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
+          ],
+        },
+        {
+          'observationCode': '004',
+          'observationTitle':
+              'Recipient of a hematopoietic stem cell transplant',
+          'contraindicationText':
+              'Do not vaccinate if the patient received a hematopoietic '
+              'stem cell transplant in the previous 24 months.',
+          'contraindicationGuidance': 'WER 2026;101(32)',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -47,6 +61,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -58,6 +73,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -70,17 +86,98 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
+          ],
+        },
+        {
+          'observationCode': '1022',
+          'observationTitle': 'Immunocompromised individual',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Immunocompromised '
+              'individual.',
+          'contraindicationGuidance': 'WER 2026;101(32)',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
+          ],
+        },
+        {
+          'observationCode': '1023',
+          'observationTitle': 'Pregnant',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Pregnant.',
+          'contraindicationGuidance': 'WER 2026;101(32)',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
           'observationCode': '1072',
           'observationTitle': 'Symptomatic HIV infection or AIDS',
           'contraindicationText':
-              'Do not vaccinate if the patient has symptomatic HIV '
+              'Do not vaccinate if the patient has: Symptomatic HIV '
               'infection or AIDS.',
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
+          ],
+        },
+        {
+          'observationCode': '1073',
+          'observationTitle':
+              'Current leukemia, lymphoma, myeloma or metastatic cancer',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Current leukemia, '
+              'lymphoma, myeloma or metastatic cancer.',
+          'contraindicationGuidance': 'WER 2026;101(32)',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
+          ],
+        },
+        {
+          'observationCode': '1074',
+          'observationTitle':
+              'Graft-versus-host disease or combined immunodeficiency',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Graft-versus-host '
+              'disease or combined immunodeficiency.',
+          'contraindicationGuidance': 'WER 2026;101(32)',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
+          ],
+        },
+        {
+          'observationCode': '117',
+          'observationTitle': 'Severe allergic reaction to diphtheria toxoid',
+          'contraindicationText':
+              'Do not vaccinate if the patient has had a severe allergic '
+              'reaction to diphtheria toxoid.',
+          'contraindicationGuidance':
+              'WHO position paper, WER 2026;101(32): carrier is tetanus '
+              'toxoid, diphtheria toxoid or CRM197 by product, and CVX 190 '
+              'does not say which',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'Typhoid conjugate vaccine (TCV)', 'cvx': '190'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
+          ],
+        },
+        {
+          'observationCode': '118',
+          'observationTitle': 'Severe allergic reaction to tetanus toxoid',
+          'contraindicationText':
+              'Do not vaccinate if the patient has had a severe allergic '
+              'reaction to tetanus toxoid.',
+          'contraindicationGuidance':
+              'WHO position paper, WER 2026;101(32): carrier is tetanus '
+              'toxoid, diphtheria toxoid or CRM197 by product, and CVX 190 '
+              'does not say which',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'Typhoid conjugate vaccine (TCV)', 'cvx': '190'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -94,6 +191,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -108,6 +206,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -122,6 +221,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -136,6 +236,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -150,6 +251,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -162,6 +264,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -176,6 +279,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -189,6 +293,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -200,6 +305,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -211,6 +317,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -228,6 +335,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -239,6 +347,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -251,6 +360,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -262,6 +372,19 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
+          ],
+        },
+        {
+          'observationCode': '216',
+          'observationTitle': 'Iatrogenic Immunosuppression',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Iatrogenic '
+              'Immunosuppression.',
+          'contraindicationGuidance': 'WER 2026;101(32)',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
         {
@@ -272,6 +395,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
           ],
         },
       ],

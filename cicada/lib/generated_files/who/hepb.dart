@@ -11,6 +11,11 @@ final AntigenSupportingData whoHepb = AntigenSupportingData.fromJson({
             'Laboratory Evidence of Immunity or confirmation of Hepatitis '
             'B disease',
       },
+      {
+        'guidelineCode': '1070',
+        'guidelineTitle':
+            'Serologic evidence of immunity (anti-HBs ≥10 mIU/mL)',
+      },
     ],
   },
   'contraindications': {
@@ -228,7 +233,7 @@ final AntigenSupportingData whoHepb = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction to tetanus toxoid.',
           'contraindicationGuidance':
-              'WHO Immunization in practice (2025), Table 1.19',
+              'WHO position paper, WER 2013;88(39): tetanus toxoid carrier',
           'contraindicatedVaccine': [
             {'vaccineType': 'DTP-Hib-Hep B', 'cvx': '102'},
             {'vaccineType': 'DTaP-Hep B-IPV', 'cvx': '110'},
@@ -247,7 +252,7 @@ final AntigenSupportingData whoHepb = AntigenSupportingData.fromJson({
       'vaccineGroup': 'HepB',
       'seriesType': 'Standard',
       'selectSeries': {
-        'defaultSeries': 'Yes',
+        'defaultSeries': 'No',
         'productPath': 'No',
         'seriesGroupName': 'Standard',
         'seriesGroup': '1',
@@ -264,6 +269,7 @@ final AntigenSupportingData whoHepb = AntigenSupportingData.fromJson({
               'minAge': '0 days',
               'earliestRecAge': '0 days',
               'latestRecAge': '24 hours',
+              'maxAge': '12 months',
             },
           ],
           'preferableVaccine': [
@@ -352,6 +358,7 @@ final AntigenSupportingData whoHepb = AntigenSupportingData.fromJson({
               'absMinAge': '4 weeks',
               'minAge': '4 weeks',
               'earliestRecAge': '6 weeks',
+              'maxAge': '7 years',
             },
           ],
           'interval': [
@@ -373,7 +380,7 @@ final AntigenSupportingData whoHepb = AntigenSupportingData.fromJson({
               'vaccineType': 'Hep B, adolescent or pediatric',
               'cvx': '08',
               'beginAge': '0 days',
-              'forecastVaccineType': 'N',
+              'forecastVaccineType': 'Y',
             },
           ],
           'allowableVaccine': [
@@ -454,6 +461,7 @@ final AntigenSupportingData whoHepb = AntigenSupportingData.fromJson({
               'absMinAge': '8 weeks',
               'minAge': '8 weeks',
               'earliestRecAge': '14 weeks',
+              'maxAge': '7 years',
             },
           ],
           'interval': [
@@ -475,7 +483,7 @@ final AntigenSupportingData whoHepb = AntigenSupportingData.fromJson({
               'vaccineType': 'Hep B, adolescent or pediatric',
               'cvx': '08',
               'beginAge': '0 days',
-              'forecastVaccineType': 'N',
+              'forecastVaccineType': 'Y',
             },
           ],
           'allowableVaccine': [
@@ -762,7 +770,14 @@ final AntigenSupportingData whoHepb = AntigenSupportingData.fromJson({
               'fromPrevious': 'Y',
               'absMinInt': '4 weeks',
               'minInt': '4 weeks',
-              'earliestRecInt': '5 months',
+              'earliestRecInt': '4 weeks',
+            },
+            {
+              'fromPrevious': 'N',
+              'fromTargetDose': '1',
+              'absMinInt': '16 weeks',
+              'minInt': '6 months',
+              'earliestRecInt': '6 months',
             },
           ],
           'preferableVaccine': [

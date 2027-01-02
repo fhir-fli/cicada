@@ -42,6 +42,16 @@ final AntigenSupportingData whoRubella = AntigenSupportingData.fromJson({
               'WHO Immunization in practice (2025), Table 1.17',
         },
         {
+          'observationCode': '004',
+          'observationTitle':
+              'Recipient of a hematopoietic stem cell transplant',
+          'contraindicationText':
+              'Do not vaccinate if the patient received a hematopoietic '
+              'stem cell transplant in the previous 24 months.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.17',
+        },
+        {
           'observationCode': '013',
           'observationTitle': 'Severe Combined Immunodeficiency [SCID]',
           'contraindicationText':
@@ -182,6 +192,15 @@ final AntigenSupportingData whoRubella = AntigenSupportingData.fromJson({
               'WHO Immunization in practice (2025), Table 1.17',
         },
         {
+          'observationCode': '216',
+          'observationTitle': 'Iatrogenic Immunosuppression',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Iatrogenic '
+              'Immunosuppression.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.17',
+        },
+        {
           'observationCode': '246',
           'observationTitle': 'Severe immunocompromise',
           'contraindicationText':
@@ -193,8 +212,28 @@ final AntigenSupportingData whoRubella = AntigenSupportingData.fromJson({
           'observationCode': '1072',
           'observationTitle': 'Symptomatic HIV infection or AIDS',
           'contraindicationText':
-              'Do not vaccinate if the patient has symptomatic HIV '
+              'Do not vaccinate if the patient has: Symptomatic HIV '
               'infection or AIDS.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.17',
+        },
+        {
+          'observationCode': '1073',
+          'observationTitle':
+              'Current leukemia, lymphoma, myeloma or metastatic cancer',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Current leukemia, '
+              'lymphoma, myeloma or metastatic cancer.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.17',
+        },
+        {
+          'observationCode': '1074',
+          'observationTitle':
+              'Graft-versus-host disease or combined immunodeficiency',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Graft-versus-host '
+              'disease or combined immunodeficiency.',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.17',
         },
@@ -205,6 +244,14 @@ final AntigenSupportingData whoRubella = AntigenSupportingData.fromJson({
           'contraindicationText':
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Rubella vaccine.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.17',
+        },
+        {
+          'observationCode': '1023',
+          'observationTitle': 'Pregnant',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Pregnant.',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.17',
         },

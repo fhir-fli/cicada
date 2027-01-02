@@ -1,0 +1,31 @@
+{
+  "_": "Chart codes for the WHO-only observations (WHO-DATA-AUDIT.md). WHO names these conditions as contraindications and no CDSi observation stands for them. Read by tool/build_who_observation_codes.py. 'from_observations' takes the codes the reviewed ConceptMap asserts for a CDSi observation; 'snomed_roots' takes a concept and every subtype.",
+  "1072": {
+    "title": "Symptomatic HIV infection or AIDS",
+    "why": "Immunization in practice (2025) Table 5.1, 'Symptomatic HIV infection/AIDS'. CDSi grades AIDS 'relatedto' 154, so it asserts nothing there.",
+    "icd10cm": ["B20"],
+    "snomed_roots": ["62479008"]
+  },
+  "1073": {
+    "title": "Current leukemia, lymphoma, myeloma or metastatic cancer",
+    "why": "Measles position paper 2017: 'advanced leukaemia or lymphoma; other serious malignant disease'. No code says 'advanced', so any that is not in remission counts. A history (Z85) or a remission code does not.",
+    "from_observations": ["178", "179", "180", "181"],
+    "icd10cm_prefixes_of_198": ["C77", "C78", "C79", "C7B", "C80.0"],
+    "snomed_roots": ["93143009", "399600009", "118600007", "118599009", "109989006", "128462008"],
+    "exclude_icd10cm_prefixes": ["Z85"],
+    "exclude_display": "in (complete |partial )?remission|history of"
+  },
+  "1074": {
+    "title": "Graft-versus-host disease or combined immunodeficiency",
+    "why": "'Severe immunodeficiency'. ICD-10-CM D81.9 reaches only 003, and D89.81- only 003 and 004.",
+    "icd10cm": ["D81.9", "D89.810", "D89.811", "D89.812", "D89.813"],
+    "snomed_roots": ["234646005", "442459007"]
+  },
+  "1075": {
+    "title": "Disorder of the thymus",
+    "why": "Yellow fever position paper 2013 ('thymus disorder') and polio position paper 2022 ('disorders of the thymus').",
+    "icd10cm": ["E32.0", "E32.1", "E32.8", "E32.9", "C37"],
+    "snomed_roots": ["20673009"],
+    "exclude_display": "injury|laceration|hematoma|hemorrhage|accessory|ectopic|remnant|abnormal shape|malposition|cleft|cyst"
+  }
+}
