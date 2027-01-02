@@ -1,5 +1,5 @@
 {
-  "_": "Chart codes WHO mode adds to the reviewed ConceptMap (WHO-DATA-AUDIT.md). 1072 to 1076 are conditions WHO names as contraindications that no CDSi observation stands for; the CDSi numbers at the end take codes the reviewed map does not reach. Read by tool/build_who_observation_codes.py. from_observations: the codes the map asserts for a CDSi observation. snomed_roots: a concept and every subtype. snomed_codes: that concept alone. keep_display / exclude_display: regular expressions on the concept's name. root_exclude: exclude_display for one root only. Every code that results is listed in who_observation_codes.tsv, to be read.",
+  "_": "Chart codes WHO mode adds to the reviewed ConceptMap (WHO-DATA-AUDIT.md). 1072 to 1076 are conditions WHO names as contraindications that no CDSi observation stands for; the CDSi numbers at the end take codes the reviewed map does not reach. Read by tool/build_who_observation_codes.py. from_observations: the codes the map asserts for a CDSi observation. snomed_roots: a concept and every subtype. snomed_codes: that concept alone. keep_display / exclude_display: regular expressions on the concept's name. root_exclude: exclude_display for one root only. Every code that results is listed in who_observation_codes.tsv, to be read. Codes found by word and decided one by one are in who_snomed_word_search.tsv.",
   "1072": {
     "title": "Symptomatic HIV infection or AIDS",
     "why": "Immunization in practice (2025) Table 5.1, 'Symptomatic HIV infection/AIDS'. An illness recorded as occurring with HIV counts as symptomatic. Persistent generalized lymphadenopathy is WHO clinical stage 1, as asymptomatic infection is.",
@@ -18,7 +18,7 @@
   },
   "1073": {
     "title": "Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer",
-    "why": "Measles position paper 2017: 'advanced leukaemia or lymphoma; other serious malignant disease'. Rubella 2020: 'malignancies'. No code says 'advanced', so any not in remission counts. A history (Z85), remission, in situ or smoldering disease does not.",
+    "why": "Measles position paper 2017: 'advanced leukaemia or lymphoma; other serious malignant disease'. Rubella 2020: 'malignancies'. No code says 'advanced', so any not in remission counts. A history (Z85), remission, in situ or smoldering disease does not. Myelodysplastic syndrome counts. The three-character-plus-one C86 and C88 codes were retired in October 2024 and stay for older charts.",
     "from_observations": [
       "178",
       "179",
@@ -44,7 +44,8 @@
       "C96.9",
       "C96.A",
       "C96.Z",
-      "D47.Z1"
+      "D47.Z1",
+      "D46"
     ],
     "snomed_roots": [
       "93143009",
@@ -57,11 +58,26 @@
     "exclude_icd10cm_prefixes": [
       "Z85"
     ],
-    "exclude_display": "in (complete |partial )?remission|history of|in situ|smou?ldering|indolent"
+    "exclude_display": "in (complete |partial )?remission|history of|in situ|smou?ldering|indolent",
+    "icd10cm": [
+      "C86.0",
+      "C86.1",
+      "C86.2",
+      "C86.3",
+      "C86.4",
+      "C86.5",
+      "C86.6",
+      "C88.0",
+      "C88.2",
+      "C88.3",
+      "C88.4",
+      "C88.8",
+      "C88.9"
+    ]
   },
   "1074": {
     "title": "Immunodeficiency other than a mild antibody, complement or phagocyte defect",
-    "why": "'Severe immunodeficiency'; rubella position paper 2020: 'congenital immune disorders'. Every code the reviewed map calls immunocompromised (003), less those another listed observation already carries, a mild defect, HIV without symptoms, or a cancer in remission. A code that says only 'immunodeficiency' counts.",
+    "why": "'Severe immunodeficiency'; rubella position paper 2020: 'congenital immune disorders'. Every code the reviewed map calls immunocompromised (003), less those another listed observation already carries, a mild defect, HIV without symptoms, or a cancer in remission. A code that says only 'immunodeficiency' counts. An unnamed transplanted organ (Z94.9) counts here: CDSi has no live-vaccine observation for it.",
     "from_observations": [
       "003"
     ],
@@ -119,6 +135,12 @@
     ],
     "cdcphinvs": [
       "VXC27"
+    ],
+    "icd10cm": [
+      "D76.2",
+      "D80.5",
+      "D81.3",
+      "Z94.9"
     ]
   },
   "1076": {
@@ -130,7 +152,8 @@
       "D70.4",
       "D71.8",
       "D71.9",
-      "D81.32"
+      "D81.32",
+      "D71"
     ],
     "snomed_roots": [
       "234532001",
@@ -187,12 +210,12 @@
     "snomed_codes": [
       "161665007",
       "161666008",
-      "161667004",
       "161672008",
       "784266000",
       "698367001",
       "698362007",
-      "293711000119108"
+      "293711000119108",
+      "161671001"
     ],
     "snomed_roots": [
       "737295003",
@@ -200,8 +223,7 @@
       "737297006",
       "739024006",
       "739025007"
-    ],
-    "exclude_display": "valve"
+    ]
   },
   "186": {
     "title": "HIV Infection",
@@ -212,6 +234,29 @@
     "snomed_roots": []
   },
   "_mild": "complement|properdin|\\bfactor [BDHI]\\b|factor I anomaly|C3B|anaphylotoxin|decay accelerating|CD59|homologous restriction|alternative pathway|terminal component|mannan-|mannose-|tuftsin|immunoglobulin [ADEGM]\\d?\\b.*(deficiency|absence)|absence of immunoglobulin A|immunoglobulin (subclass|heavy chain|light chain) deficiency|(kappa|lambda) light chain|secretory piece|transient hypogamma|transient immunodeficiency of infancy|(specific|polysaccharide( [AC])?|protein|capsular .*|staphylococcal|alopecia) antibody deficiency|neutropeni|kostmann|shwachman|myelokathexis|chronic granulomatous|phagocyt|myeloperoxidase|lactoferrin|secondary granule|glucose-6|lipochrome|adenosine deaminase 2|polymorphonuclear neutrophil|localized juvenile periodontitis|neutrophil immunodeficiency|ficolin|MASP-2|mendelian susceptibility|interleukin-12 deficiency|CARD9|MyD88",
-  "_mild_not": "hemophagocyt|ch[eé]diak|leukocyte adhesion|phagocytic cell adhesion|CEBPE|hypogammaglobulinemia, |X-linked dyserythro|hyperimmunoglobulin M|combined immunodeficiency|AIDS",
-  "_drop": "neutrophilia|leukemoid|C1 esterase|interleukin 36|hypercatabolism|catabolism abnormality|hypergammaglobulinemia|(acquired|drug-induced|immune|isoimmune|autoimmune|benign|metabolic|toxic|febrile|maternal transfer|idiopathic|splenic|caused|induced) neutropeni|(acquired|transient neonatal|alloimmune neonatal|neonatal acquired|benign ethnic|chloramphenicol-induced) neutropenia|neutropenia (associated|due to and|of the small)|^neutropenic disorder$|agranulocytosis|abnormality of granulocytes|disorder of neutrophils|phagocytic cell number|^disorder of immunoglobulin$|immunoglobulin glycosylation|glutathione|gluthathione|Blau|Majeed|granulomatous inflammatory arthritis|sterile multifocal|pyogenic arthritis, pyoderma|periodic fever, infantile|autoinflammatory syndrome with|neonatal inflammatory skin|infantile inflammatory bowel disease with neuro|macrophage activation|pseudoneutro"
+  "_mild_not": "hemophagocyt|ch[eé]diak|leukocyte adhesion|phagocytic cell adhesion|CEBPE|hypogammaglobulinemia, |X-linked dyserythro|hyperimmunoglobulin M|combined immunodeficiency|AIDS|due to multiple myeloma",
+  "_drop": "neutrophilia|leukemoid|C1 esterase|interleukin 36|hypercatabolism|catabolism abnormality|hypergammaglobulinemia|(acquired|drug-induced|immune|isoimmune|autoimmune|benign|metabolic|toxic|febrile|maternal transfer|idiopathic|splenic|caused|induced) neutropeni|(acquired|transient neonatal|alloimmune neonatal|neonatal acquired|benign ethnic|chloramphenicol-induced) neutropenia|neutropenia (associated|due to and|of the small)|^neutropenic disorder$|agranulocytosis|abnormality of granulocytes|disorder of neutrophils|phagocytic cell number|^disorder of immunoglobulin$|immunoglobulin glycosylation|glutathione|gluthathione|Blau|Majeed|granulomatous inflammatory arthritis|sterile multifocal|pyogenic arthritis, pyoderma|periodic fever, infantile|autoinflammatory syndrome with|neonatal inflammatory skin|infantile inflammatory bowel disease with neuro|pseudoneutro",
+  "148": {
+    "title": "T-lymphocyte partial defects",
+    "why": "Retired SNOMED DiGeorge concept; current ones and D82.1 reach 148.",
+    "snomed_roots": [],
+    "snomed_codes": [
+      "190991007"
+    ]
+  },
+  "158": {
+    "title": "Immunosuppressive therapy",
+    "why": "SNOMED long-term use of an immunosuppressive drug, as ICD-10-CM Z79.52 and Z79.6-. Short or undated steroid treatment is not here: dose and length are not in the code.",
+    "snomed_roots": []
+  },
+  "159": {
+    "title": "Radiation therapy",
+    "why": "SNOMED radiotherapy given; the map has few of them.",
+    "snomed_roots": []
+  },
+  "168": {
+    "title": "Chemotherapy",
+    "why": "SNOMED chemotherapy given, and its toxic effects, as D70.1.",
+    "snomed_roots": []
+  }
 }

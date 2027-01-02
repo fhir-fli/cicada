@@ -17,7 +17,7 @@ vaccine codes and the observations in `cicada_generator/lib/WHO/`, read against:
 **2027-01-01: rows 1 to 7, 9, 10, 20 and the vaccine codes are fixed**
 (`cicada/test/who_safety_test.dart`, each test seen failing first; an outside
 review of the first version found more, its tests are the group "reviewed"; the edit is `cicada_generator/tool/who_safety_2027_01_01.py`).
-Rows 8, 11 to 19 and 21 to 23 are not.
+Rows 8, 11 to 19 and 21 to 24 are not.
 
 ## Wrong for a patient
 
@@ -46,6 +46,7 @@ Rows 8, 11 to 19 and 21 to 23 are not.
 | 21 | Age groups (1021, 1025, 1026: young children, older adults) still have no chart code, so age alone never makes influenza or COVID-19 due | Notes 22 and 24 | Data |
 | 22 | ICD-10 codes (`http://hl7.org/fhir/sid/icd-10`, not -CM) reach no observation at all, so a chart coded in ICD-10 gets no contraindication | Countries that use WHO's ICD-10 | Run: B24, outside review 2027-01-01 |
 | 23 | HPV when immunocompromised or HIV-infected: dose 2 accepted at 4 weeks, recommended at 2 months | "at least two HPV vaccine doses (minimum 6 months interval)" (note 10) | Run |
+| 24 | Medicines sent by RxNorm code (methotrexate, prednisone, tacrolimus, rituximab, ...) assert nothing, so immunosuppression known only from the medication list blocks no live vaccine | "treatment with high-dose steroids, alkylating agents or antimetabolites" (measles 2017) | Run, outside review 2027-01-01; CDC mode has no drug codes either |
 
 ## Vaccine codes
 
@@ -106,7 +107,12 @@ row for each vaccine. WER is the Weekly Epidemiological Record, year;volume(issu
   unless treated); 1074 immunodeficiency not known to be mild; 1075 thymus
   disorders; 1076 primary immunodeficiency short of severe. Every chart code they
   hold, by name: `cicada_generator/lib/crosswalk/who_observation_codes.tsv`
-  (definitions in the `.json` beside it). The sorting of SNOMED's immunodeficiency
+  (definitions in the `.json` beside it). SNOMED files many conditions outside the
+  tree their name suggests, so the words are searched too: 1,947 concepts found
+  that way were decided one by one in `who_snomed_word_search.tsv` ("-" is none).
+  Left out there on purpose: an HIV antibody test alone (an infant's may be the
+  mother's), steroid treatment with no dose or length, a past treatment with no
+  date, a transplant of cornea, skin, bone, valve or an unnamed tissue. The sorting of SNOMED's immunodeficiency
   tree into 1074, 1076 or neither was done by name and read through once; no
   outside clinician has reviewed it.
 - 1074 blocks every live vaccine. 1076 (IgA and IgG subclass deficiency,
@@ -114,6 +120,13 @@ row for each vaccine. WER is the Weekly Epidemiological Record, year;volume(issu
   1075 block oral polio and yellow fever vaccines, where WHO says "primary
   immunodeficiency" and "thymus disorder"; 1076 also blocks BCG. Neither blocks
   measles-rubella.
+- Myelodysplastic syndrome counts as a blood cancer (1073).
+- A risk schedule applies only while its condition is current (both the injected-only
+  polio schedule and the influenza and HPV ones): a child whose steroid course ended
+  over 3 months ago is on the routine polio schedule. CDC mode is as it was.
+- A leukemia stated in remission with no date is over. An immunodeficiency,
+  graft-versus-host disease or drug treatment stated resolved with no end date still
+  counts: the waiting time after it cannot be worked out. Entering the date clears it.
 - HIV: an infant with HIV and no symptoms may have oral polio, measles-rubella,
   rotavirus and yellow fever vaccines. ICD-10-CM R75 (inconclusive HIV test) blocks
   nothing: WHO wants BCG given when the infant's status is unknown.
@@ -244,6 +257,6 @@ row for each vaccine. WER is the Weekly Epidemiological Record, year;volume(issu
 | Tuberculosis | all | Pregnant (007); Pregnant (1023) | WHO position paper, WER 2018;93(8) |
 | Tuberculosis | all | Severe Combined Immunodeficiency [SCID] (013); B-lymphocyte [humoral] - Severe antibody deficiencies (145); B-lymphocyte [humoral] - Less severe antibody deficiencies (146); T-lymphocyte [cell-mediated and humoral] - Complete defects (147); T-lymphocyte [cell-mediated and humoral] - Partial defects (148); T-lymphocyte [cell-mediated and humoral] - interferon-gamma/Interleukin 12 axis deficiencies (149); T-lymphocyte [cell-mediated and humoral] - interferon-gamma or interferon-alpha deficiencies (150); Persistent complement, properdin, or factor B deficiency (151); Phagocytic function - Chronic granulomatous disease (152); Phagocytic function - Leukocyte adhesion defect, and myeloperoxidase deficiency (153); Recipient of a hematopoietic stem cell transplant (004); HIV/AIDS - severely immunocompromised (154); HIV Infection (186); Symptomatic HIV infection or AIDS (1072); Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer (1073); Immunodeficiency other than a mild antibody, complement or phagocyte defect (1074); Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis) (1076); Generalized malignant neoplasm (156); Cancer (198); Active treatment for solid tumors (189); Active treatment for hematologic malignancies (190); Solid organ transplantation (157); Immunosuppressive therapy (158); Radiation therapy (159); Chemotherapy (168); Iatrogenic Immunosuppression (216); Severe immunocompromise (246); Immunocompromised individual (1022) | WHO Immunization in practice (2025), Table 1.20; vaccinate if HIV infected, on antiretroviral therapy, clinically well and immunologically stable |
 | Typhoid | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Typhoid (084) | WHO Immunization in practice (2025), Table 1.21 |
-| Typhoid | CVX 25, 91 | 003, 004, 007, 013, 035, 1022, 1023, 1072, 1073, 1074, 145, 147, 148, 149, 150, 152, 153, 154, 156, 157, 158, 159, 168, 190, 216, 246 | WER 2026;101(32) |
+| Typhoid | CVX 25, 91 | 003, 004, 007, 013, 035, 1022, 1023, 1072, 1073, 1074, 1076, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 156, 157, 158, 159, 168, 190, 216, 246 | WER 2026;101(32) |
 | Typhoid | CVX 190, 91 | 117, 118 | WHO position paper, WER 2026;101(32): carrier is tetanus toxoid, diphtheria toxoid or CRM197 by product, and CVX 190 does not say which: give a product with another carrier |
 | Yellow Fever | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Yellow Fever (099); Allergic reaction to egg protein (101); Severe allergic reaction to gelatin (102); Severe allergic reaction to chicken protein (105); B-lymphocyte [humoral] - Less severe antibody deficiencies (146); T-lymphocyte [cell-mediated and humoral] - interferon-gamma/Interleukin 12 axis deficiencies (149); Persistent complement, properdin, or factor B deficiency (151); Phagocytic function - Chronic granulomatous disease (152); Disorder of the thymus (1075); Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis) (1076); Recipient of a hematopoietic stem cell transplant (004); Severe Combined Immunodeficiency [SCID] (013); B-lymphocyte [humoral] - Severe antibody deficiencies (145); T-lymphocyte [cell-mediated and humoral] - Complete defects (147); T-lymphocyte [cell-mediated and humoral] - Partial defects (148); T-lymphocyte [cell-mediated and humoral] - interferon-gamma or interferon-alpha deficiencies (150); Phagocytic function - Leukocyte adhesion defect, and myeloperoxidase deficiency (153); HIV/AIDS - severely immunocompromised (154); Generalized malignant neoplasm (156); Solid organ transplantation (157); Immunosuppressive therapy (158); Radiation therapy (159); Chemotherapy (168); Active treatment for hematologic malignancies (190); Iatrogenic Immunosuppression (216); Severe immunocompromise (246); Symptomatic HIV infection or AIDS (1072); Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer (1073); Immunodeficiency other than a mild antibody, complement or phagocyte defect (1074); Immunocompromised individual (1022) | WHO Immunization in practice (2025), Table 1.22 and Table 5.1; WER 2013;88(27) |

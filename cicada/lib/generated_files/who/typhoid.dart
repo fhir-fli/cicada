@@ -153,6 +153,21 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           ],
         },
         {
+          'observationCode': '1076',
+          'observationTitle':
+              'Primary immunodeficiency short of severe (mild antibody, '
+              'complement, phagocyte, interferon-gamma axis)',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Primary '
+              'immunodeficiency short of severe (mild antibody, '
+              'complement, phagocyte, interferon-gamma axis).',
+          'contraindicationGuidance': 'WER 2026;101(32)',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
+          ],
+        },
+        {
           'observationCode': '117',
           'observationTitle': 'Severe allergic reaction to diphtheria toxoid',
           'contraindicationText':
@@ -190,6 +205,20 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has severe B-lymphocyte '
               '[humoral] - antibody deficiencies [e.g., X-linked '
               'agammaglobulinemia and common variable immunodeficiency].',
+          'contraindicationGuidance': 'WER 2026;101(32)',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
+          ],
+        },
+        {
+          'observationCode': '146',
+          'observationTitle':
+              'B-lymphocyte [humoral] - Less severe antibody deficiencies',
+          'contraindicationText':
+              'Do not vaccinate if the patient has less severe '
+              'B-lymphocyte [humoral] - antibody deficiencies [e.g., '
+              'selective IgA deficiency and IgG subclass deficiency].',
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
@@ -250,6 +279,19 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has cell-mediated or '
               'humoral T-lymphocyte defects related to interferon-gamma or '
               'interferon-alpha deficiencies.',
+          'contraindicationGuidance': 'WER 2026;101(32)',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
+            {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
+          ],
+        },
+        {
+          'observationCode': '151',
+          'observationTitle':
+              'Persistent complement, properdin, or factor B deficiency',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Persistent complement, '
+              'properdin, or factor B deficiency.',
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},

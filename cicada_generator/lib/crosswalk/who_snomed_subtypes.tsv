@@ -1605,7 +1605,7 @@ root	code	display
 161665007	161665007	History of renal transplant
 161666008	161666008	H/O: heart recipient
 161666008	784266000	History of heart-lung transplant recipient
-161667004	161667004	H/O: heart valve recipient
+161671001	161671001	H/O: liver recipient
 161672008	161672008	H/O: lung recipient
 161672008	784266000	History of heart-lung transplant recipient
 165816005	1003680007	Human immunodeficiency virus Centers for Disease Control and Prevention undifferentiated type
@@ -1628,6 +1628,7 @@ root	code	display
 165816005	737380003	World Health Organization 2007 Human immunodeficiency virus infection clinical stage 3
 165816005	737381004	World Health Organization 2007 Human immunodeficiency virus infection clinical stage 4
 174251000112102	174251000112102	History of transplantation of allogeneic hematopoietic stem cell
+190991007	190991007	DiGeorge syndrome
 190995003	190995003	Thymic aplasia or dysplasia with immunodeficiency
 20673009	1003550007	Agenesis of thymus
 20673009	105111000119109	Primary squamous cell carcinoma of thymus

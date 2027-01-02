@@ -80,11 +80,22 @@ List<Indication> applicableIndications(
     if (code == null || code.isEmpty) return false;
     // Pregnant (007) applies only while the pregnancy lasts on the assessment
     // date: DELIBERATE DEVIATION FROM CDSi, OpenEvidence 2026-12-19
-    // ([pregnancyPeriods]). Every other indication is read as CDSi gives it,
+    // ([pregnancyPeriods]). In CDC mode the others are read as CDSi gives them,
     // undated: a history keeps counting (OpenEvidence 2026-12-19, Z85).
     if (code == pregnantObservation) {
       if (!pregnantOn(patient, patient.assessmentDate)) return false;
     } else if (patient.observations.codeIndex(code) == -1) {
+      return false;
+    } else if (currentForecastMode == ForecastMode.who &&
+        !patient.observations.observation!.any(
+          (o) =>
+              o.observationCode == code &&
+              o.isCurrentOn(patient.assessmentDate),
+        )) {
+      // WHO's indications are present states: injected polio vaccine alone is
+      // for someone who IS immunodeficient (WER 2022;97(25)), so a course of
+      // steroids that ended brings no child onto that schedule. Observations
+      // that last ignore their end before this ([withEndRules]).
       return false;
     }
     final beforeEnd =

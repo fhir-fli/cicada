@@ -36,6 +36,19 @@ Map<String, dynamic> _condition(
   'onsetDateTime': ?onset,
 };
 
+Map<String, dynamic> _procedure(String code, String performed) => {
+  'resourceType': 'Procedure',
+  'id': 'x$code',
+  'status': 'completed',
+  'code': {
+    'coding': [
+      {'system': _snomed, 'code': code},
+    ],
+  },
+  'subject': {'reference': 'Patient/p'},
+  'performedDateTime': performed,
+};
+
 ForecastResult _who(
   String born,
   String assessed, {
@@ -71,7 +84,11 @@ ForecastResult _who(
             'occurrenceDateTime': date,
           },
         },
-      for (final r in chart) {'name': 'condition', 'resource': r},
+      for (final r in chart)
+        {
+          'name': r['resourceType'] == 'Procedure' ? 'procedure' : 'condition',
+          'resource': r,
+        },
     ],
   }),
   mode: ForecastMode.who,
@@ -967,5 +984,116 @@ void main() {
         unorderedEquals(['Diphtheria', 'Tetanus']),
       );
     });
+  });
+
+  // Found by the third outside review, 2027-01-01. SNOMED files these outside
+  // the trees their names suggest (who_snomed_word_search.tsv).
+  group('reviewed a third time', () {
+    Map<String, dynamic> coded(String c) =>
+        _condition(RegExp('^[0-9]').hasMatch(c) ? _snomed : _icd, c);
+    final area = _condition(_own, '1012');
+
+    test('measles and oral polio vaccines are ruled out by these codes', () {
+      for (final code in [
+        '161671001', // H/O: liver recipient
+        '737381004', '737380003', '1003684003', // HIV stages 4, 3 and CDC 3
+        '697904001', '281388009', '866044006', // due to HIV
+        'D46.0', 'D46.1', 'D46.20', 'D46.21', 'D46.4', 'D46.A', 'D46.B',
+        'D46.C', '109995007', '398623004', '415283002', '415284008',
+        '705061009', '702476004', // myelodysplastic
+        '420890002', '277545003', '738770003', '448212009', '762315004',
+        '766045006', // leukemia and lymphoma
+        '710159007', '12240661000119103', // immunosuppressive drugs
+        '767658000', '350691000119103', '328301000119102', '1177084005',
+        '119250001', '119249001', '267460002', '398293003', '103075007',
+        '190991007', // immunodeficiency
+        '714153000', '234519006', '431506006', '737294004', 'Z94.9',
+        '16894711000119103', '16318001000119107', // due to myeloma
+        'C86.0', 'C86.6', 'C88.0', 'C88.4', 'C88.9', 'D81.3', 'D76.2',
+      ]) {
+        final r = _who('2025-07-10', '2026-04-20', chart: [coded(code), area]);
+        for (final g in ['MR', 'Yellow Fever']) {
+          expect(
+            r.vaccineGroupForecasts[g]!.map((f) => f.status),
+            everyElement(SeriesStatus.contraindicated),
+            reason: '$code $g',
+          );
+        }
+        expect(_one(r, 'Polio').forecastCvxCodes, ['10'], reason: code);
+      }
+    });
+
+    test('a procedure that treats with radiation or a stem cell transplant '
+        'rules out measles vaccine', () {
+      for (final code in ['33195004', '1269349006']) {
+        final r = _who(
+          '2016-07-10',
+          '2026-04-20',
+          chart: [_procedure(code, '2026-04-01')],
+        );
+        expect(_status(r, 'MR'), SeriesStatus.contraindicated, reason: code);
+      }
+    });
+
+    test('BCG is ruled out by any HIV infection', () {
+      for (final code in ['737381004', '737379001', '699433000', '86406008']) {
+        final r = _who('2026-01-01', '2026-04-20', chart: [coded(code)]);
+        expect(_status(r, 'BCG'), SeriesStatus.contraindicated, reason: code);
+      }
+    });
+
+    test('a heart valve recipient is refused nothing', () {
+      final r = _who(
+        '2018-07-10',
+        '2026-04-20',
+        chart: [coded('161667004'), area],
+      );
+      expect(_status(r, 'MR'), SeriesStatus.notComplete);
+      expect(_one(r, 'Polio').forecastCvxCodes, contains('178'));
+    });
+
+    test('chronic granulomatous disease under its retired code, and Fanconi '
+        'anemia: no oral polio, BCG or live typhoid vaccine', () {
+      for (final code in ['D71', '30575002']) {
+        final r = _who('2025-07-10', '2026-04-20', chart: [coded(code), area]);
+        expect(_status(r, 'BCG'), SeriesStatus.contraindicated, reason: code);
+        expect(_one(r, 'Polio').forecastCvxCodes, ['10'], reason: code);
+        expect(_status(r, 'MR'), SeriesStatus.notComplete, reason: code);
+      }
+    });
+
+    test(
+      'immunosuppression that has ended leaves the routine polio schedule',
+      () {
+        final r = _who(
+          '2025-01-01',
+          '2026-04-20',
+          given: [
+            ('178', '2025-02-15'),
+            ('178', '2025-03-15'),
+            ('178', '2025-04-15'),
+            ('10', '2025-10-20'),
+          ],
+          chart: [
+            {
+              ..._condition(_icd, 'Z79.52', onset: '2025-11-01'),
+              'clinicalStatus': {
+                'coding': [
+                  {
+                    'system': 'http://terminology.hl7.org/CodeSystem/condition-clinical',
+                    'code': 'resolved',
+                  },
+                ],
+              },
+              'abatementDateTime': '2025-11-22',
+            },
+          ],
+        );
+        expect(
+          r.vaccineGroupForecasts['Polio']!.map((f) => f.status),
+          everyElement(SeriesStatus.complete),
+        );
+      },
+    );
   });
 }

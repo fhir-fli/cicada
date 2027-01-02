@@ -954,15 +954,17 @@ series of any antigen.
 - 🔴 WHO data, `WHO-DATA-AUDIT.md` (against WHO Tables 2 and 3 of December 2026):
   the safety rows (contraindications, wrong SNOMED and CVX codes, early measles
   doses, hepatitis B, influenza, oral polio conflicts) were fixed 2027-01-01
-  (`test/who_safety_test.dart`). The rest (8, 11 to 19, 21 to 23; 22 is ICD-10 codes reaching nothing) are not. Do not
+  (`test/who_safety_test.dart`). The rest (8, 11 to 19, 21 to 24; 22 is ICD-10 codes and 24 medicines reaching nothing) are not. Do not
   rely on `ForecastMode.who` until they are.
 - WHO mode reads CDC mode's reviewed chart code map and asserts only observations
   the WHO schedule lists. WHO data uses CDSi's observation numbers for what CDSi
   names, 1010 and up for the rest. 1072 to 1076 (symptomatic HIV; current blood or
   metastatic cancer; immunodeficiency not known to be mild; thymus disorders; mild
-  primary immunodeficiency), and a few codes the map lacks for 004, 153, 157, 186,
+  primary immunodeficiency), and a few codes the map lacks for 004, 148, 153, 157, 158, 159, 168, 186,
   come from `crosswalk/who_observation_codes.json` ->
-  `tool/build_who_observation_codes.py` (`--fetch` rereads SNOMED subtypes; read the
+  `who_snomed_word_search.tsv` (concepts outside the trees, found by word with
+  `tool/who_snomed_word_search.py`, each decided by hand; rerun it after a SNOMED
+  release) -> `tool/build_who_observation_codes.py` (`--fetch` rereads SNOMED subtypes; read the
   `.tsv` it lists them in after any change) ->
   `generated_files/who/who_observation_codes.dart`.
   `cicada/tool/who_contraindication_sweep.dart` lists any due forecast that names no
@@ -970,6 +972,8 @@ series of any antigen.
   the WHO data by script, change `lib/generated_files/who/*.json`, then
   `dart run lib/write_who_workbooks.dart --from-json` (stops unless every workbook
   parses back the same), then `main.dart --who`.
+- WHO mode: a risk series applies only while its observation is current
+  (`applicableIndications`); CDC mode reads indications undated, as before.
 - FORECASTRECVAC-1 (`VaxSeries._recommendVaccines`, 2027-01-01, both modes): a forecast
   names no contraindicated vaccine and none outside its age on the forecast dates.
   Until then the filtered list was computed and dropped: an infant with a severe

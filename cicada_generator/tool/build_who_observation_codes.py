@@ -8,6 +8,9 @@ short of the server's own total stops the build); without it that file is used.
 
 Usage: build_who_observation_codes.py [--fetch]
 
+Concepts outside every root, found by word and decided one by one, come from
+lib/crosswalk/who_snomed_word_search.tsv (who_snomed_word_search.py).
+
 The codes that result are also written, with names, to
 lib/crosswalk/who_observation_codes.tsv, so they can be read.
 """
@@ -25,6 +28,7 @@ DEFS = os.path.join(CROSS, 'who_observation_codes.json')
 SUBTYPES = os.path.join(CROSS, 'who_snomed_subtypes.tsv')
 MAP = os.path.join(CROSS, 'ConceptMap-cdsi-observations.json')
 LISTED = os.path.join(CROSS, 'who_observation_codes.tsv')
+WORDS = os.path.join(CROSS, 'who_snomed_word_search.tsv')
 CLOSURE = os.path.join(CROSS, 'snomed_closure.tsv')
 OUT = os.path.join(
     ROOT, 'cicada', 'lib', 'generated_files', 'who',
@@ -115,6 +119,24 @@ def read_rows():
     return rows
 
 
+def read_words():
+    """code -> (display, decision) from the word search."""
+    with open(WORDS, encoding='utf-8', newline='') as f:
+        return {r['code']: (r['display'], r['decision'])
+                for r in csv.DictReader(f, delimiter='\t')}
+
+
+def add_words(out, words):
+    """Put each decided concept under its observation."""
+    for code, (display, decision) in words.items():
+        if decision == '-':
+            continue
+        if decision not in out:
+            sys.exit(f'{code} {display}: decision "{decision}" is no listed '
+                     'observation')
+        out[decision][SCT][code] = display
+
+
 def build(defs, rows, mapped):
     """observation -> {system: {code: display}}."""
     never = re.compile('(?!)')
@@ -150,11 +172,14 @@ def build(defs, rows, mapped):
             CDC: {c: '' for c in d.get('cdcphinvs', [])},
         }
     for obs, d in defs.items():
+        # A code named here one by one stays, whatever else carries it.
+        named = {*d.get('icd10cm', []), *d.get('snomed_codes', [])}
         for other in d.get('minus_observations', []):
             for system in SYSTEMS:
                 for c in out.get(other, {}).get(system, {}) | mapped.get(
                         (other, system), {}):
-                    out[obs][system].pop(c, None)
+                    if c not in named:
+                        out[obs][system].pop(c, None)
     return out
 
 
@@ -163,6 +188,7 @@ def main():
     if '--fetch' in sys.argv:
         fetch(defs)
     codes = build(defs, read_rows(), asserted())
+    add_words(codes, read_words())
     with open(LISTED, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, delimiter='\t', lineterminator='\n')
         w.writerow(['observation', 'title', 'system', 'code', 'display'])

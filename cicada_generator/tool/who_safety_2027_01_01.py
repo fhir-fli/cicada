@@ -268,7 +268,7 @@ MRNA=['207','208','217','218','219','221','227','228','229','230','300','301','3
 VAC={ # antigen: [(codes, vaccines, source)]
  'Polio':[(NOOPV,OPV,IIP+'15; WER 2022;97(25)'),(['111'],IPV,IIP+'15')],
  'Influenza':[(['007','003','155','186','253']+SEV+CHRONIC,LAIV,IIP+'18')],
- 'Typhoid':[(['117','118'],['190'],'WHO position paper, WER 2026;101(32): carrier is tetanus toxoid, diphtheria toxoid or CRM197 by product, and CVX 190 does not say which: give a product with another carrier'),(['003','007','035','149','152']+SEV,['25'],'WER 2026;101(32)')],
+ 'Typhoid':[(['117','118'],['190'],'WHO position paper, WER 2026;101(32): carrier is tetanus toxoid, diphtheria toxoid or CRM197 by product, and CVX 190 does not say which: give a product with another carrier'),(['003','007','035','146','149','151','152','1076']+SEV,['25'],'WER 2026;101(32)')],
  'HepA':[(['007']+SEV,['169'],'WER 2022;97(40)')],
  'Japanese Encephalitis':[(['115'],['134','39','129'],IIP+'6')],
  'HPV':[(['110'],['62','165'],IIP.replace('Table 1.','Module 5 section 3.2')+' (any ingredient); yeast-made products as in CDSi, CVX 118 is not')],
