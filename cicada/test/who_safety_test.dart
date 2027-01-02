@@ -3782,5 +3782,128 @@ void main() {
         }
       }
     });
+
+    // Twenty-fifth review: until then only a local code's display was held to
+    // the list.
+    test('every word beside a coded no must deny, in the text and in a '
+        'published display too', () {
+      const hl7No = 'http://terminology.hl7.org/CodeSystem/v2-0136';
+      for (final mode in ForecastMode.values) {
+        for (final (words, stands) in [
+          ('No - left AMA', true),
+          ('No, pregnancy cannot be excluded', true),
+          ('No, pregnancy not excluded', true),
+          ('No, results not back', true),
+          ('No, period 3 weeks late', true),
+          ('Pregnancy test: none', true),
+          ('Pregnancy test: denied', true),
+          ('Pregnancy test: patient denied', true),
+          ('No, EDD 2026-10-01', true),
+          ('No - UPT done, results not back', true),
+          ('No, UPT done, faint line', true),
+          ('No, LMP 1/2026, pregnancy suspected', true),
+          ('No, tubal pregnancy', true),
+          ('No, patient denies, UPT pos', true),
+          ('Words nobody has listed', true),
+          ('No', false),
+          ('No (qualifier value)', false),
+          ('Negative', false),
+          ('Not pregnant', false),
+          ('Pregnant: No', false),
+          ('No - IUD in place', false),
+          ('No, LMP 2026-01-20', false),
+          ('No, UPT negative', false),
+          ('No, hysterectomy 2015', false),
+          ('No, per patient, IUD', false),
+        ]) {
+          for (final value in [
+            {
+              'text': words,
+              'coding': [
+                {'system': _snomed, 'code': '373067005'},
+              ],
+            },
+            {
+              'text': words,
+              'coding': [
+                {'system': hl7No, 'code': 'N', 'display': 'No'},
+              ],
+            },
+            {
+              'text': words,
+              'coding': [
+                {'code': 'NO'},
+              ],
+            },
+            {
+              'coding': [
+                {'system': hl7No, 'code': 'N', 'display': words},
+              ],
+            },
+            {
+              'coding': [
+                {'system': 'http://local', 'code': 'NO', 'display': words},
+              ],
+            },
+          ]) {
+            expect(
+              observed(
+                mode,
+                [(_snomed, '77386006')],
+                {'valueCodeableConcept': value},
+              ).contains('007'),
+              stands,
+              reason: '$mode $value',
+            );
+          }
+        }
+        for (final (words, stands) in [
+          ('HIV-1/2 Ab nonreactive, HIV-1 RNA detected', true),
+          ('HIV-1/2 Ag/Ab: nonreactive, HIV-1 NAT: detected', true),
+          ('HIV antibody: negative, NAT reactive', true),
+          ('HIV antibody: negative, acute infection suspected', true),
+          ('Test: HIV-2 negative', true),
+          ('HIV antibody: HIV-2 negative', true),
+          ('Rapid HIV-2 antibody: negative', true),
+          ('HIV screening: patient denied', true),
+          ('HIV test: none reported', true),
+          ('No HIV-1 RNA detected', true),
+          ('HIV-1 RNA: none detected', true),
+          ('HIV-1 RNA <20', true),
+          ('HIV-1 NAT not detected', true),
+          ('Below detectable limits', true),
+          ('TND', true),
+          ('On Biktarvy', true),
+          ('On HIV treatment', true),
+          ('No, patient denies; on Biktarvy', true),
+          ('No, per patient, HIV+ per chart', true),
+          ('HIV-1/2 antibody: negative', false),
+          ('HIV-1/HIV-2 antibody negative', false),
+          ('HIV antibody negative, RNA not done', false),
+          ('Human immunodeficiency virus not detected (finding)', false),
+          ('Known absent', false),
+          ('Definitely not present', false),
+        ]) {
+          for (final coding in [
+            {'system': _snomed, 'code': '260385009', 'display': words},
+            {'system': 'http://local', 'code': 'NEG', 'display': words},
+          ]) {
+            expect(
+              observed(
+                mode,
+                [(_snomed, '86406008')],
+                {
+                  'valueCodeableConcept': {
+                    'coding': [coding],
+                  },
+                },
+              ).contains('186'),
+              stands,
+              reason: '$mode $coding',
+            );
+          }
+        }
+      }
+    });
   });
 }
