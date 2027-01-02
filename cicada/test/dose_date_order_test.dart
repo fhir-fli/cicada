@@ -10,40 +10,39 @@ import 'cdc_suite.dart';
 ForecastResult _run(
   List<(String, String)> given, {
   ForecastMode mode = ForecastMode.cdc,
-}) => evaluateForForecast(
-  Parameters.fromJson({
-    'resourceType': 'Parameters',
-    'parameter': [
-      {'name': 'assessmentDate', 'valueDate': '2026-04-20'},
+}) => evaluateForForecast(_parameters(given), mode: mode);
+
+Parameters _parameters(List<(String, String)> given) => Parameters.fromJson({
+  'resourceType': 'Parameters',
+  'parameter': [
+    {'name': 'assessmentDate', 'valueDate': '2026-04-20'},
+    {
+      'name': 'patient',
+      'resource': {
+        'resourceType': 'Patient',
+        'id': 'p',
+        'gender': 'female',
+        'birthDate': '2020-01-01',
+      },
+    },
+    for (final (cvx, date) in given)
       {
-        'name': 'patient',
+        'name': 'immunization',
         'resource': {
-          'resourceType': 'Patient',
-          'id': 'p',
-          'gender': 'female',
-          'birthDate': '2020-01-01',
+          'resourceType': 'Immunization',
+          'id': 'd$cvx-$date',
+          'status': 'completed',
+          'vaccineCode': {
+            'coding': [
+              {'system': 'http://hl7.org/fhir/sid/cvx', 'code': cvx},
+            ],
+          },
+          'patient': {'reference': 'Patient/p'},
+          'occurrenceDateTime': date,
         },
       },
-      for (final (cvx, date) in given)
-        {
-          'name': 'immunization',
-          'resource': {
-            'resourceType': 'Immunization',
-            'id': 'd$cvx-$date',
-            'status': 'completed',
-            'vaccineCode': {
-              'coding': [
-                {'system': 'http://hl7.org/fhir/sid/cvx', 'code': cvx},
-              ],
-            },
-            'patient': {'reference': 'Patient/p'},
-            'occurrenceDateTime': date,
-          },
-        },
-    ],
-  }),
-  mode: mode,
-);
+  ],
+});
 
 List<List<T>> _orders<T>(List<T> items) => items.length < 2
     ? [items]
@@ -85,6 +84,31 @@ void main() {
     });
   }
 
+  test('the FHIR reply names each dose by its own record, newest first', () {
+    final given = _parameters([
+      ('10', '2024-04-15'),
+      ('10', '2020-09-15'),
+      ('10', '2020-04-15'),
+      ('10', '2020-02-15'),
+    ]);
+    final reply = forecastFromParameters(given);
+    final polio = [
+      for (final p in reply.parameter!)
+        if (p.resource case final ImmunizationEvaluation e)
+          (
+            e.immunizationEvent.reference.toString().split('/').last,
+            e.doseStatus.coding!.first.code.toString().toLowerCase(),
+          ),
+    ];
+    expect(polio.map((e) => e.$1).toSet(), {
+      'd10-2020-02-15',
+      'd10-2020-04-15',
+      'd10-2020-09-15',
+      'd10-2024-04-15',
+    });
+    expect(polio.map((e) => e.$2).toSet(), {'valid'});
+  });
+
   // Every CDC case with its dose records listed newest first. Doses of one day
   // keep their order, which is all the record says about them.
   for (final file in ['healthy', 'condition']) {
@@ -110,8 +134,8 @@ void main() {
 String _when(ParametersParameter p) =>
     (p.resource! as Immunization).occurrenceX.toString();
 
-/// [given] with its immunizations newest first, or null when that is the order
-/// they are in.
+/// [given] with its immunizations newest first, or null when its doses are all
+/// on one day.
 Parameters? _newestFirst(Parameters given) {
   final all = given.parameter!;
   final doses = [

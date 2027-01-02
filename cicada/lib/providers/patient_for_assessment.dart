@@ -1816,8 +1816,11 @@ List<ClinicalNote> influenzaTypePrecautionNotes(
 
 /// [doses] by date given, those of one day in the order they came in
 /// (`List.sort` is not stable, so the position breaks the tie). Logic
-/// specification 4.6, Table 4-3 (logic-spec-acip-rec-4.6.txt line 2248,
-/// verbatim): "*Sorted by antigen and then by date". A sender may list its
+/// specification 4.6, section 4.2 step 3 (logic-spec-acip-rec-4.6.txt line
+/// 2273, verbatim): "sort the antigen administered records by antigen and then
+/// by ascending date order". It gives no order for doses of one day, nor for a
+/// date with no day or month, which reads as the first (asked of OpenEvidence,
+/// OE-PASTE/004). A sender may list its
 /// records in any order; until 2027-01-01 that order was the order evaluated.
 List<VaxDose> _byDate(List<VaxDose> doses) {
   final indexed = doses.indexed.toList()
