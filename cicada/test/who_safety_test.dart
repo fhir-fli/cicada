@@ -3262,6 +3262,27 @@ void main() {
           ('Pregnant: pending', false),
           ('Pregnant, no', false),
           ('Pregnant partner', false),
+          // Seventeenth review.
+          ('Yes, delivered on 2026-03-01', false),
+          ('Yes, delivered March 2026', false),
+          ('Yes, terminated 2026-02-20', false),
+          ('Yes, miscarriage 2026-02-20', false),
+          ('Yes, no longer pregnant', false),
+          ('Yes, not anymore', false),
+          ('Yes, no', false),
+          ('Pregnant, negative test', false),
+          ('Pregnant, no longer', false),
+          ('Pregnant 12w3d', true),
+          ('Pregnant - 12w3d', true),
+          ('Pregnant - 12.5 weeks', true),
+          ('Pregnant - 2nd tri', true),
+          ('Pregnant, EDD: 2026-08-01', true),
+          ('Pregnant, not high risk', true),
+          ('Pregnant, denies bleeding', true),
+          ('Pregnant - EDD 2026-08-01', true),
+          ('Pregnant (EDD 2026-08-01)', true),
+          ('Pregnant - twins', true),
+          ('Pregnant - Yes, 12 weeks', true),
           ('Yes, but not pregnant', false),
           ('Yes, negative', false),
           ('Pregnant: no', false),
@@ -3297,6 +3318,10 @@ void main() {
       for (final (text, smoker) in [
         ('Yes', true), ('Yes, quit 2019', false), //
         ('Yes, former smoker', false), ('Yes, 1 pack a day', true), //
+        ('Yes, trying to quit', true), ('Yes, has not quit', true), //
+        ('Yes, not ready to quit', true),
+        ('Yes, stopped then restarted', true),
+        ('Yes, previous attempts to quit', true),
       ]) {
         expect(
           observed(
@@ -3326,6 +3351,13 @@ void main() {
           ('NO', 'No, LMP unknown', false),
           ('NO', 'LMP unknown, not pregnant', false),
           ('NO', 'Pregnant: No, per patient', false),
+          ('NO', 'No - negative test', false),
+          ('NO', 'No - test done 2026-02-01', false),
+          ('NO', 'No - information per patient', false),
+          ('NO', 'No - declined test', false),
+          ('NO', 'No pregnancy test done, tubal ligation', false),
+          ('NEG', 'No test evidence of HIV', false),
+          ('NEG', 'Pending, prior negative', true),
           ('NEG', 'No result available, pending', true),
           ('NEG', 'No HIV test on file, status unknown', true),
         ]) {
@@ -3352,6 +3384,45 @@ void main() {
               reason: '$mode $asked $code $display',
             );
           }
+        }
+      }
+    });
+
+    test('an occupation answered yes stands, whatever was before it', () {
+      expect(
+        observed(
+          ForecastMode.cdc,
+          [('http://loinc.org', '11341-5'), (_snomed, '223366009')],
+          {'valueString': 'Yes, former EMT, now RN'},
+        ),
+        contains('055'),
+      );
+    });
+
+    test('words that say positive beat a negative flag', () {
+      for (final mode in ForecastMode.values) {
+        for (final (text, hiv) in [
+          ('HIV positive', true), ('Positive, on ART', true), //
+          ('Not positive', false), ('False positive', false), //
+        ]) {
+          expect(
+            observed(
+              mode,
+              [(_snomed, '86406008')],
+              {
+                'valueString': text,
+                'interpretation': [
+                  {
+                    'coding': [
+                      {'code': 'NEG'},
+                    ],
+                  },
+                ],
+              },
+            ).contains('186'),
+            hiv,
+            reason: '$mode $text',
+          );
         }
       }
     });

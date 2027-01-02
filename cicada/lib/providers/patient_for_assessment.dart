@@ -1307,7 +1307,8 @@ bool _isOpenRequest(ServiceRequest request) =>
     request.intent.toString() != 'option' &&
     request.doNotPerform?.valueBoolean != true;
 
-/// Whether the answer's words say the habit is over.
+/// Whether the answer's words say the smoking is over: "quit 2019", not
+/// "trying to quit", "has not quit" or "stopped then restarted".
 bool _saysQuit(Observation observation) {
   final value = observation.valueX;
   final words = [
@@ -1319,7 +1320,8 @@ bool _saysQuit(Observation observation) {
   ];
   return words.any(
     (w) => RegExp(
-      r'\b(quit|former|formerly|ex|stopped|previous|previously)\b',
+      r'^(?!.*\brestarted\b).*\b((?<!\b(to|not) )quit'
+      r'|former|formerly|ex|stopped|previous(?! attempt)|previously)\b',
       caseSensitive: false,
     ).hasMatch(w ?? ''),
   );
@@ -1382,7 +1384,8 @@ CodeableConcept? _observationConcept(Observation observation) {
     // is none and no reason given for that. Any other answer, "not yet
     // confirmed", "unknown" or "never smoked" too, is the answer. "Yes, quit
     // 2019" to the smoking question is no smoker.
-    if (!(!pregnancyStatus && _saysQuit(observation)) &&
+    if (!(codes.any((c) => c.code?.toString() == '72166-2') &&
+            _saysQuit(observation)) &&
         ((observationAnswer(observation) ?? false) ||
             observation.valueX == null &&
                 observation.dataAbsentReason == null) &&

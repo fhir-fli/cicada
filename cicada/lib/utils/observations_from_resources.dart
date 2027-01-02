@@ -880,7 +880,8 @@ bool? _wordSays(String? text, {required bool ofNegative}) {
   if (!ofNegative && _negativeWords.hasMatch(words)) return false;
   return _yesWords.hasMatch(words) ||
           _opensWithYes.hasMatch(words) && !_yesButOver.hasMatch(words) ||
-          _saysPregnant.hasMatch(words)
+          _saysPregnant.hasMatch(words) ||
+          _saysPositive.hasMatch(words) && !_negation.hasMatch(words)
       ? true
       : null;
 }
@@ -922,6 +923,7 @@ final _negation = RegExp(
 /// unknown".
 final _noAnswerGiven = RegExp(
   r'\b(no (results?|information|data|answer|response|sample|(\w+ )?test)'
+  ' (available|provided|given|recorded|received|on file)'
   '|unknown|pending|awaiting|declined|refused|indeterminate|inconclusive'
   '|cancell?ed|not (known|done|obtained|performed|tested|asked|available'
   r'|recorded|applicable|determined|collected|reported|assessed))\b',
@@ -930,7 +932,7 @@ final _noAnswerGiven = RegExp(
 
 /// "LMP unknown, not pregnant" is a no.
 final _deniesAfter = RegExp(
-  r'\b(not (currently )?pregnant|negative)\b',
+  r'\bnot (currently )?pregnant\b',
   caseSensitive: false,
 );
 
@@ -950,13 +952,20 @@ final _yesWords = RegExp(
 /// an ending or a denial that is the whole comment, but for a date, takes it
 /// back: "Yes, delivered 2026-03-01". Read more of the comment than that and
 /// "Yes, previous C-section" stops being a pregnancy.
-final _opensWithYes = RegExp(
-  r'^(pregnant ?[:?]\W*)?yes\b',
+final _opensWithYes = RegExp(r'^(pregnant\W+)?yes\b', caseSensitive: false);
+final _yesButOver = RegExp(
+  r'^yes\W+(but )?(delivered|miscarried|miscarriage|terminated|post ?partum'
+  '|negative|no|no longer( pregnant)?|not (anymore|any more)'
+  '|not (currently |now )?pregnant)'
+  r'(\W|\d|\b(on|in|at|by|st|nd|rd|th|ago|last|days?|weeks?|months?|years?'
+  '|jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?'
+  r'|sep(t|tember)?|oct(ober)?|nov(ember)?|dec(ember)?)\b)*$',
   caseSensitive: false,
 );
-final _yesButOver = RegExp(
-  r'^yes\W+(but )?(delivered|miscarried|post ?partum|negative'
-  r'|not (currently |now )?pregnant)[\W\d]*$',
+
+/// "HIV positive" and "Positive, on ART".
+final _saysPositive = RegExp(
+  r'^positive\b|\bpositive\.?$',
   caseSensitive: false,
 );
 
@@ -966,12 +975,16 @@ final _yesButOver = RegExp(
 /// "Pregnant or breastfeeding: No" only repeat the question.
 final _saysPregnant = RegExp(
   '^((the )?(patient|pt|she) (is )?|is )?(currently )?pregnant'
-  r'(\.?$|\W*(at )?((about|approx\w*) )?'
-  r'([0-9]{1,2}( [0-9]/7|\+[0-9])? ?(w|wks?|weeks?|months?)\b'
-  '|(1st|2nd|3rd|first|second|third) trimester)'
-  r'|,(?!.*([:?]|\bnot\b|\bdenie[sd]\b))'
+  r'(\.?$|\W*(at |with )?((about|approx\w*) )?'
+  '([0-9]{1,2}([.+][0-9]| [0-9]/7)? ?(w(ks?|eeks?)?( ?[0-9] ?d(ays?)?)?'
+  r'|months?)\b|(1st|2nd|3rd|first|second|third) tri(mester)?\b'
+  r'|(edd|edc|due|twins|triplets)\b(?!\W*(n/?a|no|none|unknown)\b))'
+  r'|,(?!.*([:?]\W*(no|n|none|false|unknown|n/?a)\b'
+  r'|\bnot (at|currently|now|pregnant|any ?more|known|sure|applicable|asked'
+  r'|done)\b|\bdenie[sd]( (being )?pregnan\w*)?\W*$))'
   r'(?!\W*(no|none|false|n/?a|(status )?unknown|declined|pending|delivered'
   '|miscarried|post ?partum|previously|formerly|in the past'
+  '|negative( test)?|no longer( pregnant)?'
   r'|in (19|20)[0-9]{2}|last year)[\W\d]*$).*$)',
   caseSensitive: false,
 );
