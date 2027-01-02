@@ -984,7 +984,7 @@ series of any antigen.
   Do not add comment words that take a yes back: each one tried lost real pregnancies.
   A code of no with other words beside it is a no only when they open with a listed denial
   (`_denies`); a wording missing from that list withholds a vaccine and never offers one.
-  After a bare "No" the comment is read against `_noAnswerGiven` instead, which is an open list.
+  A comment after a bare "No" must be a listed one too (`_plainComment`).
 - WHO mode: a record with the engine's own code and a chart code is read as two records
   (`recordParts`, 2027-01-02), so the own code neither hides the chart code nor lifts its
   allergy, remission or end rules; the general-code exceptions are listed there. CDC mode:

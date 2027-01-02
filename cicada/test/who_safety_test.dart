@@ -3501,6 +3501,17 @@ void main() {
             'HIV-1 RNA: Not detected',
             'No, waiting for results',
             'No - patient left',
+            // Twenty-fourth review: a comment after "No" must be a listed one.
+            'No, pregnancy cannot be excluded',
+            'No, cannot be ruled out',
+            'No - cannot be confirmed',
+            'No - left AMA',
+            'No - she left',
+            'No, a comment nobody listed',
+            'Pregnancy test: none',
+            'HIV test: No',
+            'UPT: none',
+            'HIV-2 antibody: negative',
             'No, too early to tell',
             'No, but possible',
             'No documented HIV test',
@@ -3522,6 +3533,14 @@ void main() {
           ('NO', 'No - left salpingectomy', false),
           ('NO', 'No, cannot be pregnant', false),
           ('NEG', 'HIV test: negative', false),
+          ('NEG', 'HIV antibody: negative', false),
+          ('NEG', 'HIV-1/2 Ag/Ab: Non-Reactive', false),
+          ('NO', "No, can't be pregnant", false),
+          ('NO', 'No - IUD in place', false),
+          ('NO', 'No, on birth control', false),
+          ('NO', 'No, patient denies', false),
+          ('NO', 'No - not sexually active', false),
+          ('NO', 'No - delivered 2026-01-10', false),
           (
             'NEG',
             'HIV-1/2 Ag/Ab 4th gen nonreactive; no further testing needed',
@@ -3635,6 +3654,13 @@ void main() {
           ('Undetectable viral load, not immunocompromised', true),
           ('On ART. Syphilis screen: nonreactive', true),
           ('HIV-1 RNA: Not detected', true),
+          ('On ART; CMV antibody negative', true),
+          ('HIV-1 RNA not detected, HIV-2 antibody negative', true),
+          ('Not on ART', true),
+          ('Not detected (HIV-1 RNA)', true),
+          ('HIV-1 RNA non-reactive', true),
+          ('On cART', true),
+          ('HIV-1 RNA below limit of quantification', true),
           ('HIV-1 RNA, PCR: Not Detected', true),
           ('HIV-1 viral load, 2026-02-10: not detected', true),
           ('Target not detected', true), ('Virally suppressed', true), //
@@ -3717,6 +3743,41 @@ void main() {
             ).contains('186'),
             hiv,
             reason: '$mode $text',
+          );
+        }
+      }
+    });
+
+    test('a published no code displayed as a treated viral load is no '
+        'denial', () {
+      for (final mode in ForecastMode.values) {
+        for (final (codings, hiv) in [
+          ([(_snomed, '260415000', 'Undetectable')], true),
+          ([(_snomed, '260415000', 'Target not detected')], true),
+          ([(_snomed, '260415000', 'Not detected')], false),
+          (
+            [
+              (_snomed, '260415000', null),
+              ('http://local', 'X1', 'Undetectable'),
+            ],
+            true,
+          ),
+        ]) {
+          expect(
+            observed(
+              mode,
+              [(_snomed, '86406008')],
+              {
+                'valueCodeableConcept': {
+                  'coding': [
+                    for (final (system, code, display) in codings)
+                      {'system': system, 'code': code, 'display': ?display},
+                  ],
+                },
+              },
+            ).contains('186'),
+            hiv,
+            reason: '$mode $codings',
           );
         }
       }
