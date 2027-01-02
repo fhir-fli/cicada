@@ -850,20 +850,18 @@ bool? _codingSays(Coding c, {required bool ofNegative}) {
   final display = _plain(c.display?.valueString);
   final said = _wordSays(display, ofNegative: ofNegative);
   if (said != null) return said;
-  // The code and the words contradict each other ("NEG", "HIV positive";
-  // "NO", "Not obtained"): neither.
-  if (_saysYesSomewhere.hasMatch(display) ||
-      display.isNotEmpty &&
-          _plainNo.hasMatch(_plain(code)) &&
-          !_saysNoSomewhere.hasMatch(display)) {
-    return null;
-  }
   if (_noAnswers.containsKey(system) ||
       _plain(code).toUpperCase() == 'N' &&
           (system != null || display.isNotEmpty)) {
     return null;
   }
-  return _wordSays(code, ofNegative: ofNegative);
+  final byCode = _wordSays(code, ofNegative: ofNegative);
+  // A code of no whose words say yes ("NEG", "HIV positive") or that there is
+  // no answer ("NO", "Not obtained") is neither. A code of yes stands.
+  final contradicted =
+      _noAnswerGiven.hasMatch(display) ||
+      _yesInside.hasMatch(display) && !_negation.hasMatch(display);
+  return byCode == false && contradicted ? null : byCode;
 }
 
 /// Whether the whole of [text] says yes (true), no (false) or neither.
@@ -898,11 +896,16 @@ final _negativeWords = RegExp(
   caseSensitive: false,
 );
 
-/// Words that, anywhere in a display, contradict a code that says no, or bear
-/// out a code of "NO".
-final _saysYesSomewhere = RegExp(r'\b(yes|positive)\b', caseSensitive: false);
-final _saysNoSomewhere = RegExp(
-  r'\b(no|negative|absent|none|not (detected|present|reactive|pregnant))\b',
+/// Words inside a longer display, read only against a code that says no
+/// ([_codingSays]).
+final _yesInside = RegExp(r'\b(yes|positive)\b', caseSensitive: false);
+final _negation = RegExp(
+  r'\b(no|non|not|never|false|negative|without|denie[sd])\b',
+  caseSensitive: false,
+);
+final _noAnswerGiven = RegExp(
+  r'\b(unknown|pending|not (known|done|obtained|performed|tested|asked'
+  r'|available|recorded|applicable|determined))\b',
   caseSensitive: false,
 );
 

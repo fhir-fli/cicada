@@ -2960,4 +2960,149 @@ void main() {
       expect(listed, greaterThan(0));
     });
   });
+
+  // Found by the thirteenth outside review, 2027-01-02.
+  group('reviewed a thirteenth time', () {
+    Map<String, dynamic> concept(List<(String?, String, String?)> codings) => {
+      'coding': [
+        for (final (system, code, display) in codings)
+          {'system': ?system, 'code': code, 'display': ?display},
+      ],
+    };
+    const loinc = 'http://loinc.org';
+    Set<String?> observed(
+      ForecastMode mode,
+      List<(String?, String, String?)> codes,
+      Map<String, dynamic> more,
+    ) {
+      setForecastMode(mode);
+      return {
+        for (final o in evaluateForForecast(
+          Parameters.fromJson({
+            'resourceType': 'Parameters',
+            'parameter': [
+              {'name': 'assessmentDate', 'valueDate': '2026-04-20'},
+              {
+                'name': 'patient',
+                'resource': {
+                  'resourceType': 'Patient',
+                  'id': 'p',
+                  'birthDate': '1998-01-01',
+                  'gender': 'female',
+                },
+              },
+              {
+                'name': 'observation',
+                'resource': {
+                  'resourceType': 'Observation',
+                  'id': 'o',
+                  'status': 'final',
+                  'code': concept(codes),
+                  'subject': {'reference': 'Patient/p'},
+                  'effectiveDateTime': '2026-02-10',
+                  ...more,
+                },
+              },
+            ],
+          }),
+          mode: mode,
+        ).patient.observations.observation!)
+          o.observationCode,
+      };
+    }
+
+    test('a code of yes stands whatever its words; a code of no gives way '
+        'only to words that say yes or give no answer', () {
+      for (final mode in ForecastMode.values) {
+        for (final system in [null, 'http://local']) {
+          for (final (code, display, yes) in [
+            ('Y', 'Yes, pregnant', true),
+            ('Y', 'Yes, currently pregnant', true),
+            ('POS', 'Pregnancy test positive', true),
+            ('yes', 'Yes - 12 weeks', true),
+            ('Y', 'Ja', true),
+            ('NO', 'Denies', false),
+            ('NO', 'Never', false),
+            ('NO', 'Not currently pregnant', false),
+            ('NO', 'Non', false),
+            ('NEG', 'False positive', false),
+            ('NEG', 'HIV-1 Ab not positive', false),
+            ('NEG', 'HIV positive', true),
+            ('NO', 'Not obtained', true),
+            ('NEG', 'Result pending', true),
+          ]) {
+            final value = {
+              'valueCodeableConcept': concept([(system, code, display)]),
+            };
+            for (final (codes, own) in [
+              ([(_snomed, '77386006', null)], '007'),
+              ([(_snomed, '86406008', null)], '186'),
+            ]) {
+              expect(
+                observed(mode, codes, value).contains(own),
+                yes,
+                reason: '$mode $own $system $code $display',
+              );
+            }
+            if (const {'Y', 'POS', 'yes'}.contains(code)) {
+              expect(
+                observed(mode, [(loinc, '82810-3', null)], value),
+                contains('007'),
+                reason: '$mode 82810-3 $system $code $display',
+              );
+              expect(
+                observed(
+                  mode,
+                  [(_snomed, '86406008', null)],
+                  {
+                    ...value,
+                    'interpretation': [
+                      concept([(null, 'NEG', null)]),
+                    ],
+                  },
+                ),
+                contains('186'),
+                reason: '$mode $code $display with a negative flag',
+              );
+            }
+          }
+        }
+      }
+    });
+
+    test('any answer to a LOINC question is the answer', () {
+      for (final mode in ForecastMode.values) {
+        for (final value in [
+          concept([
+            (_snomed, '152231000119106', 'Pregnancy not yet confirmed'),
+          ]),
+          concept([(_snomed, '86569001', 'Postpartum state')]),
+          concept([(loinc, 'LA4489-6', 'Unknown')]),
+        ]) {
+          expect(
+            observed(
+              mode,
+              [(loinc, '82810-3', null), (_snomed, '77386006', null)],
+              {'valueCodeableConcept': value},
+            ),
+            isNot(contains('007')),
+            reason: '$mode $value',
+          );
+        }
+      }
+      for (final value in ['266919005', '8517006']) {
+        expect(
+          observed(
+            ForecastMode.cdc,
+            [(loinc, '72166-2', null), (_snomed, '77176002', null)],
+            {
+              'valueCodeableConcept': concept([(_snomed, value, null)]),
+            },
+          ),
+          isEmpty,
+          reason: value,
+        );
+      }
+    });
+  });
 }
