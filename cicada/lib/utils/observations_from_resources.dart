@@ -110,6 +110,9 @@ typedef RecordPart = ({CodeableConcept? concept, Set<String> without});
 /// symptomatic HIV (154, 1072) beside 155, which says the HIV is not severe
 /// (CDC's case 2024-UC-0013 sends 155 with SNOMED CT 62479008 AIDS).
 ///
+/// One pregnancy is one pregnancy: 007 beside a code that gives its weeks
+/// (Z3A.38) ends when those weeks say ([pregnancyPeriods]).
+///
 /// CDC mode reads the record whole, where an own code stands alone.
 List<RecordPart> recordParts(CodeableConcept? concept) {
   final whole = [(concept: concept, without: const <String>{})];
@@ -258,11 +261,17 @@ typedef ObservationVerdict = ({
 /// chart codes the map reaches, not to a record that names the CDSi
 /// observation itself (some of CDC's test cases send one, for observations
 /// CDC lists no code for).
+///
+/// Only a code the mode's schedule data lists is one: WHO mode's own numbers
+/// (1010 on) name nothing in CDC mode, and a record that carries one is read
+/// by its chart codes.
 bool isDirectCdsiCode(CodeableConcept? concept) =>
     (concept?.coding ?? const <Coding>[]).any(
       (c) =>
           cdsiObservationSystems.contains(c.system?.toString()) &&
-          c.code != null,
+          (activeScheduleData.observations?.observation ??
+                  const <VaxObservation>[])
+              .any((o) => o.observationCode == c.code?.toString()),
     );
 
 /// The observations one Condition asserts, each with its verdict and
@@ -288,6 +297,11 @@ List<ObservationVerdict> _conditionPartVerdicts(
   VaxDate birthdate,
 ) {
   final period = periodOfCondition(condition, birthdate);
+  // CDC's VXC23 dates only the illness it stands for, not what another code
+  // in the record says.
+  bool onItsDate(VaxObservation obs) =>
+      obs.observationCode == acuteIllnessObservation &&
+      countsOnItsDateOnly(condition.code);
   final illness = countsOnItsDateOnly(condition.code)
       ? illnessPeriod(condition, birthdate)
       : period;
@@ -322,11 +336,11 @@ List<ObservationVerdict> _conditionPartVerdicts(
           // A blood or metastatic cancer stated inactive, resolved or in
           // remission is not current, whatever its code says.
           ...<ObservationVerdict>[]
-        else if (countsOnItsDateOnly(condition.code) &&
+        else if (onItsDate(obs) &&
             conditionStatedOver(condition) &&
             illness.end?.valueDateTime == null)
           ...<ObservationVerdict>[]
-        else if (countsOnItsDateOnly(condition.code) &&
+        else if (onItsDate(obs) &&
             illness.start?.valueDateTime == null &&
             illness.end?.valueDateTime == null)
           // No date to count from: listed, never met for ever (R3).
@@ -343,7 +357,7 @@ List<ObservationVerdict> _conditionPartVerdicts(
                 obs.observationCode,
                 infant: infant,
               ),
-              period: countsOnItsDateOnly(condition.code)
+              period: onItsDate(obs)
                   ? _onItsDate(illness)
                   : _byEndRule(
                       obs.observationCode,
@@ -436,6 +450,9 @@ Period _byEndRule(
   return period;
 }
 
+/// CDSi 030, acute febrile illness.
+const String acuteIllnessObservation = '030';
+
 /// CDC's VXC23, current fever with moderate-to-severe illness, meets 030
 /// acute febrile illness only on the date it was recorded. OpenEvidence
 /// 2026-12-22 (oe_answers/v2-condition-codes-2026-12-22.md), A7: "030: yes,
@@ -443,6 +460,7 @@ Period _byEndRule(
 /// default expiry or a re-verify flag". No source gives a length, so the
 /// record counts on its own date, and after it is listed for the clinician
 /// to re-check (patient_for_assessment.dart, VerifyReason.illnessRecheck).
+/// Only 030 itself ([acuteIllnessObservation]) is dated so.
 bool countsOnItsDateOnly(CodeableConcept? code) =>
     (code?.coding ?? const <Coding>[]).any(
       (c) =>
@@ -832,6 +850,14 @@ bool? _codingSays(Coding c, {required bool ofNegative}) {
   final display = _plain(c.display?.valueString);
   final said = _wordSays(display, ofNegative: ofNegative);
   if (said != null) return said;
+  // The code and the words contradict each other ("NEG", "HIV positive";
+  // "NO", "Not obtained"): neither.
+  if (_saysYesSomewhere.hasMatch(display) ||
+      display.isNotEmpty &&
+          _plainNo.hasMatch(_plain(code)) &&
+          !_saysNoSomewhere.hasMatch(display)) {
+    return null;
+  }
   if (_noAnswers.containsKey(system) ||
       _plain(code).toUpperCase() == 'N' &&
           (system != null || display.isNotEmpty)) {
@@ -869,6 +895,14 @@ final _plainNo = RegExp(r'^(no|n|false)\.?$', caseSensitive: false);
 final _negativeWords = RegExp(
   '^(neg|negative|absent|none|none detected|undetected|non ?reactive'
   r'|not (detected|present|reactive|pregnant))\.?$',
+  caseSensitive: false,
+);
+
+/// Words that, anywhere in a display, contradict a code that says no, or bear
+/// out a code of "NO".
+final _saysYesSomewhere = RegExp(r'\b(yes|positive)\b', caseSensitive: false);
+final _saysNoSomewhere = RegExp(
+  r'\b(no|negative|absent|none|not (detected|present|reactive|pregnant))\b',
   caseSensitive: false,
 );
 

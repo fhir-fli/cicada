@@ -1185,10 +1185,12 @@ ImmunizationRecommendation _buildRecommendation(ForecastResult result) {
         // bears on this recommendation, since met it would contraindicate a
         // vaccine here, and the outcome parameter says why it is listed.
         supportingPatientInformation: () {
-          final refs = <SupportingResource>[
+          // A set: one record can be met by one of its codes and be left to
+          // verify for another.
+          final refs = <SupportingResource>{
             ...vgf.supportingReferences,
             ..._allergiesToVerify(vgf, result.patient),
-          ];
+          };
           return refs.isEmpty
               ? null
               : refs

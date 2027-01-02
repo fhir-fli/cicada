@@ -2767,4 +2767,197 @@ void main() {
       expect(compared, greaterThan(40000));
     });
   });
+
+  // Found by the twelfth outside review, 2027-01-02.
+  group('reviewed a twelfth time', () {
+    Map<String, dynamic> concept(List<(String?, String, String?)> codings) => {
+      'coding': [
+        for (final (system, code, display) in codings)
+          {'system': ?system, 'code': code, 'display': ?display},
+      ],
+    };
+    const cvx = 'http://hl7.org/fhir/sid/cvx';
+    const phin = 'urn:oid:2.16.840.1.114222.4.5.274';
+    ForecastResult run(
+      ForecastMode mode,
+      List<Map<String, dynamic>> chart, {
+      String born = '1998-01-01',
+    }) {
+      setForecastMode(mode);
+      return evaluateForForecast(
+        Parameters.fromJson({
+          'resourceType': 'Parameters',
+          'parameter': [
+            {'name': 'assessmentDate', 'valueDate': '2026-04-20'},
+            {
+              'name': 'patient',
+              'resource': {
+                'resourceType': 'Patient',
+                'id': 'p',
+                'birthDate': born,
+                'gender': 'female',
+              },
+            },
+            for (final r in chart)
+              {
+                'name': (r['resourceType']! as String).toLowerCase(),
+                'resource': r,
+              },
+          ],
+        }),
+        mode: mode,
+      );
+    }
+
+    Set<String?> observed(ForecastResult r) => {
+      for (final o in r.patient.observations.observation!) o.observationCode,
+    };
+    Map<String, dynamic> record(
+      String type,
+      List<(String?, String, String?)> codings, [
+      Map<String, dynamic> more = const {},
+    ]) => {
+      'resourceType': type,
+      'id': 'r',
+      'status': type == 'Procedure' ? 'completed' : 'final',
+      'code': concept(codings),
+      'subject': {'reference': 'Patient/p'},
+      if (type == 'Procedure')
+        'performedDateTime': '2026-02-10'
+      else
+        'effectiveDateTime': '2026-02-10',
+      ...more,
+    };
+
+    test('a dose given is no reaction beside an own code the mode does not '
+        'list', () {
+      for (final type in ['Procedure', 'Observation']) {
+        for (final own in ['1012', '1072', '999', '91']) {
+          for (final vaccine in ['03', '94', '20', '08', '133']) {
+            final r = run(ForecastMode.cdc, [
+              record(type, [(_own, own, null), (cvx, vaccine, null)]),
+            ], born: '2025-01-10');
+            expect(observed(r), isEmpty, reason: '$type $own $vaccine');
+          }
+        }
+        // 091 is the reaction itself.
+        for (final mode in ForecastMode.values) {
+          expect(
+            observed(
+              run(mode, [
+                record(type, [(_own, '091', null), (cvx, '03', null)]),
+              ], born: '2025-01-10'),
+            ),
+            {'091'},
+            reason: '$mode $type',
+          );
+        }
+      }
+    });
+
+    test('a passing fever in the record does not date the other codes', () {
+      for (final mode in ForecastMode.values) {
+        for (final (system, code, expected) in [
+          (_own, '154', '154'), (_own, '145', '145'), (_icd, 'B20', '186'), //
+        ]) {
+          final r = run(mode, [
+            {
+              ..._condition(system, code, onset: '2026-03-01'),
+              'code': concept([(system, code, null), (phin, 'VXC23', null)]),
+            },
+          ]);
+          final o = r.patient.observations.observation!.singleWhere(
+            (o) => o.observationCode == expected,
+            orElse: () => fail('$mode $code: no $expected'),
+          );
+          expect(o.period?.end, isNull, reason: '$mode $code');
+        }
+      }
+      expect(
+        _status(
+          run(ForecastMode.cdc, [
+            {
+              ..._condition(_own, '154', onset: '2026-03-01'),
+              'code': concept([(_own, '154', null), (phin, 'VXC23', null)]),
+            },
+          ]),
+          'MMR',
+        ),
+        SeriesStatus.contraindicated,
+      );
+    });
+
+    test('a pregnancy code beside an unanswered pregnancy question stands', () {
+      for (final mode in ForecastMode.values) {
+        for (final (system, code) in [(_own, '007'), (_snomed, '77386006')]) {
+          final codes = [
+            (system, code, null),
+            ('http://loinc.org', '82810-3', null),
+          ];
+          expect(
+            observed(run(mode, [record('Observation', codes)])),
+            contains('007'),
+            reason: '$mode $code',
+          );
+          expect(
+            observed(
+              run(mode, [
+                record('Observation', codes, {'valueBoolean': false}),
+              ]),
+            ),
+            isNot(contains('007')),
+            reason: '$mode $code, no',
+          );
+        }
+      }
+    });
+
+    test('a code of no with words that contradict it is not a no', () {
+      for (final (code, display) in [
+        ('NEG', 'HIV positive'), ('NO', 'Not obtained'), //
+      ]) {
+        expect(
+          observed(
+            run(ForecastMode.cdc, [
+              record(
+                'Observation',
+                [(_snomed, '86406008', null)],
+                {
+                  'valueCodeableConcept': concept([(null, code, display)]),
+                },
+              ),
+            ]),
+          ),
+          contains('186'),
+          reason: '$code $display',
+        );
+      }
+    });
+
+    test('the reply lists a record once, met by one code and left to verify '
+        'for the other', () {
+      final r = run(ForecastMode.who, [
+        {
+          ..._condition(_own, '145', onset: '2026-02-01'),
+          'id': 'r',
+          'code': concept([(_own, '145', null), (_snomed, '294468006', null)]),
+        },
+      ], born: '2025-07-10');
+      var listed = 0;
+      for (final p in buildImmdsResponse(r).parameter!) {
+        final resource = p.resource;
+        if (resource is! ImmunizationRecommendation) continue;
+        for (final rec in resource.recommendation) {
+          final refs = [
+            for (final s
+                in rec.supportingPatientInformation ?? const <Reference>[])
+              s.reference?.valueString,
+          ];
+          expect(refs.toSet().length, refs.length, reason: '$refs');
+          listed += refs.length;
+        }
+      }
+      expect(listed, greaterThan(0));
+    });
+  });
 }

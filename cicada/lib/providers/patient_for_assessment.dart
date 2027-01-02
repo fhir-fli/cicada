@@ -663,6 +663,7 @@ class PatientForAssessment extends _$PatientForAssessment {
         // (con-4 broken) is not read, so it re-checks.
         final lapsed =
             v.assertion == AllergyAssertion.met &&
+            v.observation.observationCode == acuteIllnessObservation &&
             countsOnItsDateOnly(condition.code) &&
             periodOfCondition(condition, bd).end == null &&
             end != null &&
@@ -1357,6 +1358,15 @@ CodeableConcept? _observationConcept(Observation observation) {
           ),
         ],
       );
+    }
+    // A code that names a condition beside the question stands when the value
+    // names none: 007, or SNOMED CT 77386006, with an unanswered 82810-3.
+    if (observationsFromCodeableConcept(value).isEmpty &&
+        observationsFromCodeableConcept(
+          observation.code,
+          results: resultsOfObservation(observation),
+        ).isNotEmpty) {
+      return observation.code;
     }
     return value;
   }
