@@ -107,7 +107,7 @@ dart format cicada
 The core pipeline in `forecast/forecast.dart` runs these steps:
 
 1. **Parse** — `PatientForAssessment` provider extracts a `VaxPatient` from FHIR `Parameters` (patient, immunizations, conditions, allergies)
-2. **Map** — `antigenMap()` builds a `Map<String, VaxAntigen>` keyed by target disease, distributing past doses to matching antigens
+2. **Map** — `antigenMap()` builds a `Map<String, VaxAntigen>` keyed by target disease, distributing past doses to matching antigens. Doses are sorted by date first (Table 4-3; `_byDate` in `patient_for_assessment.dart`): until 2027-01-01 they were evaluated in the order the sender listed them, so a newest-first list lost valid doses (`test/dose_date_order_test.dart`)
 3. **Evaluate** — Each `VaxAntigen` → `VaxGroup` → `VaxSeries` evaluates past doses against CDSi rules (age validity, intervals, live virus conflicts, allowable vaccine types)
 4. **Forecast** — Each series determines forecast need (immunity, contraindications, series completeness), then generates recommended dates via conditional skip logic and interval calculations
 5. **Select Best Series** — `VaxGroup` scores and prioritizes series (complete > in-process > zero-dose) to pick the best recommendation

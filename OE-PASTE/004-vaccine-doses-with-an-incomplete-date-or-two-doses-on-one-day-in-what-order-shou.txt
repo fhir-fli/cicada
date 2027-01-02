@@ -1,0 +1,14 @@
+Vaccine doses with an incomplete date, or two doses on one day: in what order should they be evaluated?
+
+CDC's immunization decision-support logic (CDSi, Logic Specification 4.6) evaluates a patient's doses in ascending date order. It gives no order for two doses given on the same day, and it says nothing about a dose whose date has only a year, or only a month and year. Records copied from paper vaccination cards often have such dates.
+
+Example A: a child born 1 March 2020 has one MMR dose dated 15 March 2024 and another dated only "2024". If "2024" is read as 1 January 2024, both doses are valid and the series is complete. If it is read as 31 December 2024 both are valid too. If it was given on 1 April 2024, the two doses are 17 days apart and the second is not valid.
+
+Example B: an adult born in 1960 has recombinant zoster vaccine (Shingrix) on 10 January 2020, and both Shingrix and live zoster vaccine (Zostavax) recorded on 10 June 2020. Read in one order the Shingrix series is complete; in the other order it is not, and another dose is due.
+
+1. Should a dose with only a month and year, or only a year, count toward a series? If it can count, must every possible date in that month or year keep the minimum age and the minimum interval from the doses around it, or is one assumed date (first day, middle, last day) acceptable?
+2. If such a dose cannot be shown valid, should a forecasting system ignore it, or call it not valid and time the next dose from the latest day it could have been given?
+3. When two products for the same disease are recorded on the same day, which should be evaluated first: the one that is valid, the preferred product, or neither rule? Is one of the two more likely a recording error?
+4. Does the answer differ for live vaccines, or for a patient whose only record is a home-held vaccination card?
+
+Give the reason and a source for each answer.
