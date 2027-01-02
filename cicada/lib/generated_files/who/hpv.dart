@@ -369,14 +369,26 @@ final AntigenSupportingData whoHpv = AntigenSupportingData.fromJson({
         },
         {
           'observationCode': {
-            'text': 'Current leukemia, lymphoma, myeloma or metastatic cancer',
+            'text':
+                'Current leukemia, lymphoma, myeloma, other blood cancer '
+                'or metastatic cancer',
             'code': '1073',
           },
         },
         {
           'observationCode': {
-            'text': 'Graft-versus-host disease or combined immunodeficiency',
+            'text':
+                'Immunodeficiency other than a mild antibody, complement '
+                'or phagocyte defect',
             'code': '1074',
+          },
+        },
+        {
+          'observationCode': {
+            'text':
+                'Primary immunodeficiency short of severe (mild antibody, '
+                'complement, phagocyte, interferon-gamma axis)',
+            'code': '1076',
           },
         },
       ],

@@ -30,16 +30,6 @@ final AntigenSupportingData whoTuberculosis = AntigenSupportingData.fromJson({
           'contraindicationGuidance': 'WHO position paper, WER 2018;93(8)',
         },
         {
-          'observationCode': '003',
-          'observationTitle': 'Immunocompromised',
-          'contraindicationText':
-              'Do not vaccinate if the patient is immunocompromised.',
-          'contraindicationGuidance':
-              'WHO Immunization in practice (2025), Table 1.20; vaccinate '
-              'if HIV infected, on antiretroviral therapy, clinically well '
-              'and immunologically stable',
-        },
-        {
           'observationCode': '013',
           'observationTitle': 'Severe Combined Immunodeficiency [SCID]',
           'contraindicationText':
@@ -219,10 +209,11 @@ final AntigenSupportingData whoTuberculosis = AntigenSupportingData.fromJson({
         {
           'observationCode': '1073',
           'observationTitle':
-              'Current leukemia, lymphoma, myeloma or metastatic cancer',
+              'Current leukemia, lymphoma, myeloma, other blood cancer or '
+              'metastatic cancer',
           'contraindicationText':
               'Do not vaccinate if the patient has: Current leukemia, '
-              'lymphoma, myeloma or metastatic cancer.',
+              'lymphoma, myeloma, other blood cancer or metastatic cancer.',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.20; vaccinate '
               'if HIV infected, on antiretroviral therapy, clinically well '
@@ -231,10 +222,25 @@ final AntigenSupportingData whoTuberculosis = AntigenSupportingData.fromJson({
         {
           'observationCode': '1074',
           'observationTitle':
-              'Graft-versus-host disease or combined immunodeficiency',
+              'Immunodeficiency other than a mild antibody, complement or '
+              'phagocyte defect',
           'contraindicationText':
-              'Do not vaccinate if the patient has: Graft-versus-host '
-              'disease or combined immunodeficiency.',
+              'Do not vaccinate if the patient has: Immunodeficiency other '
+              'than a mild antibody, complement or phagocyte defect.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.20; vaccinate '
+              'if HIV infected, on antiretroviral therapy, clinically well '
+              'and immunologically stable',
+        },
+        {
+          'observationCode': '1076',
+          'observationTitle':
+              'Primary immunodeficiency short of severe (mild antibody, '
+              'complement, phagocyte, interferon-gamma axis)',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Primary '
+              'immunodeficiency short of severe (mild antibody, '
+              'complement, phagocyte, interferon-gamma axis).',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.20; vaccinate '
               'if HIV infected, on antiretroviral therapy, clinically well '

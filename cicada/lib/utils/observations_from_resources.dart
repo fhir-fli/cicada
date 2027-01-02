@@ -31,9 +31,16 @@ const Map<String, String> _systemAliases = {
 /// [system] under the URI the observation map keys it by ([_systemAliases]).
 String canonicalCodeSystem(String system) => _systemAliases[system] ?? system;
 
-/// The WHO-only observations (1072 to 1075) a chart code asserts in WHO mode,
+/// WHO data's 1073, a current blood cancer or metastatic cancer.
+const String _whoCurrentCancer = '1073';
+
+/// WHO data's 1074, an immunodeficiency not known to be mild.
+const String _whoImmunodeficiency = '1074';
+
+/// The observations WHO mode adds for a chart code,
 /// beside whatever the reviewed map asserts for it: conditions WHO names as
-/// contraindications and no CDSi observation stands for
+/// contraindications and no CDSi observation stands for (1072 to 1076), and a
+/// few codes the map does not reach
 /// (cicada_generator/lib/crosswalk/who_observation_codes.json).
 ///
 /// Both modes read the one reviewed map. WHO data uses CDSi's observation
@@ -99,7 +106,14 @@ List<ObservationVerdict> conditionObservationVerdicts(
         // nothing. With an end date the date decides: con-4 makes every
         // abated Condition inactive, and version 2 writes 30944-3 (an
         // expiry, possibly still to come) as the abatement.
-        if (countsOnItsDateOnly(condition.code) &&
+        if (obs.observationCode == _whoCurrentCancer &&
+            !direct &&
+            conditionStatedOver(condition) &&
+            period.end?.valueDateTime == null)
+          // A blood or metastatic cancer stated inactive, resolved or in
+          // remission is not current, whatever its code says.
+          ...<ObservationVerdict>[]
+        else if (countsOnItsDateOnly(condition.code) &&
             conditionStatedOver(condition) &&
             illness.end?.valueDateTime == null)
           ...<ObservationVerdict>[]
@@ -569,6 +583,12 @@ List<VaxObservation> _matchCodingsToObservations(
           coding.code != null)
         coding.code.toString(),
   };
+  // CDSi 003 Immunocompromised sent as itself says no more than that, so WHO
+  // mode reads it as an immunodeficiency not known to be mild (1074). Chart
+  // codes that reach 003 are split instead, because asymptomatic HIV is one.
+  if (currentForecastMode == ForecastMode.who && direct.contains('003')) {
+    direct.add(_whoImmunodeficiency);
+  }
   if (direct.isNotEmpty) {
     final found = inOrder(direct);
     if (found.isNotEmpty) return found;

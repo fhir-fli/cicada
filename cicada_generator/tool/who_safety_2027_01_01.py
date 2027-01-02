@@ -20,7 +20,7 @@ COBS={o['observationCode']:o for o in cdc['observations']['observation']}
 ags={a['antigen'] for m in who['cvxToAntigenMap']['cvxMap'] for a in m['association']}
 data={a:L(W+a+'.json') for a in ags}
 _defs=L(os.path.join(B,'..','crosswalk','who_observation_codes.json'))
-TITLE={c:_defs[c]['title'] for c in('1072','1073','1074','1075')}
+TITLE={c:_defs[c]['title'] for c in('1072','1073','1074','1075','1076')}
 OLD={o['observationCode']:o for o in who['observations']['observation']}
 for c in('1020','1022','1023','1024','1070','1071'): TITLE[c]=OLD[c]['observationTitle']
 # every preferable vaccine keeps its flag; one added here is 'Y'
@@ -118,7 +118,7 @@ data['Japanese Encephalitis']['series']=S['Japanese Encephalitis']=[je]
 for a in('Measles','Rubella'):
     for s in S[a]: s['seriesDose'][0]['age'][0]['absMinAge']='9 months'
 # ---------- polio: who must not have OPV gets IPV alone
-NOOPV=['004','013','145','146','147','148','149','150','151','152','153','154','156','157','158','159','168','190','216','246','1072','1073','1074','1075']
+NOOPV=['004','013','145','146','147','148','149','150','151','152','153','154','156','157','158','159','168','190','216','246','1072','1073','1074','1075','1076']
 p1=S['Polio'][0]; p1['equivalentSeriesGroups']='2'
 ipv=copy.deepcopy(p1); ipv['seriesName']='WHO Polio IPV-only 3-dose series (OPV contraindicated)'; ipv['seriesType']='Risk'; ipv.pop('equivalentSeriesGroups')
 ipv['selectSeries'].update(defaultSeries='No',seriesGroupName='Increased Risk',seriesGroup='2')
@@ -128,8 +128,14 @@ INJ=['10','324','110','120','130','132','146','170','195']
 for x in ipv['seriesDose']:
     x['preferableVaccine']=[V('10','6 weeks')]
     x['allowableVaccine']=[V(c,'6 weeks') for c in INJ]
-ipv['equivalentSeriesGroups']='1'
-ipv['indication']=[{'observationCode':{'text':TITLE.get(c) or COBS[c]['observationTitle'],'code':c}} for c in NOOPV]
+# Dosed from the last dose that counts, so an oral dose given the same day or
+# since (which does not count) moves nothing.
+for i,x in enumerate(ipv['seriesDose'][1:],1):
+    x['interval'][0].update(fromPrevious='N',fromTargetDose=str(i))
+# No equivalent group: a complete routine series of oral doses does not answer
+# for a child who must have injected ones.
+ipv.pop('equivalentSeriesGroups',None)
+ipv['indication']=[{'observationCode':{'text':TITLE.get(c) or COBS[c]['observationTitle'],'code':c}} for c in NOOPV+['1022']]
 data['Polio']['series']=S['Polio']=[p1,ipv]
 for a,c in(('Diphtheria','01'),('Tetanus','01'),('Pertussis','01'),('Hib','48'),('HepB','08')):
     for q in S[a]:
@@ -140,8 +146,8 @@ for a,c in(('Diphtheria','01'),('Tetanus','01'),('Pertussis','01'),('Hib','48'),
                 if not any(v['cvx']==c for v in pv): pv.append(V(c,'6 weeks'))
 # and the single product left when a component of the usual one is ruled out:
 # mumps alone (measles or rubella part), PRP-OMP (tetanus toxoid carrier),
-# CVX 118 (yeast)
-for a,c,begin in(('Mumps','07',None),('Hib','49','6 weeks'),('HPV','118','9 years')):
+# CVX 118 (yeast), the protein vaccine (PEG, in the mRNA ones)
+for a,c,begin in(('Mumps','07',None),('Hib','49','6 weeks'),('HPV','118','9 years'),('COVID-19','313','12 years')):
     for q in S[a]:
         for i,x in enumerate(q['seriesDose']):
             pv=x['preferableVaccine']
@@ -168,7 +174,7 @@ late=copy.deepcopy(hb); late['seriesName']='WHO HepB 3-dose series (0, 1, 6 mont
 late['selectSeries'].update(defaultSeries='No',seriesPreference='2',minAgeToStart='12 months'); late['selectSeries'].pop('maxAgeToStart')
 l1,l2,l3=late['seriesDose']
 l1['age']=[{'absMinAge':'0 days','minAge':'12 months','earliestRecAge':'12 months'}]
-l1['preferableVaccine']=l2['preferableVaccine']=l3['preferableVaccine']=[V('08','0 days'),V('43','0 days')]
+l1['preferableVaccine']=l2['preferableVaccine']=l3['preferableVaccine']=[dict(V('08','0 days'),endAge='15 years'),V('43','15 years')] # Table 3: the child dose is for under 15 years
 l2['interval'][0]['earliestRecInt']='1 month'
 # "the third dose 6 months after the first dose"; after an interruption "the
 # second and third doses separated by a minimum interval of at least 4 weeks".
@@ -176,7 +182,14 @@ l2['interval'][0]['earliestRecInt']='1 month'
 l3['interval'].append({'fromPrevious':'N','fromTargetDose':'1','absMinInt':'16 weeks','minInt':'6 months','earliestRecInt':'6 months'})
 for x in(l2,l3): x.pop('age',None)
 hb['seriesName']='WHO HepB 3-dose series'
-data['HepB']['series']=[hb,late]
+# Table 3: "the dose for infants and children (aged < 15 years) is half the
+# recommended adult dose". A forecast names vaccines by age on its own dates
+# (FORECASTRECVAC-1), so a first dose from 15 years needs its own series.
+adult=copy.deepcopy(late); adult['seriesName']='WHO HepB adult 3-dose series (0, 1, 6 months)'
+adult['selectSeries'].update(seriesPreference='3',minAgeToStart='15 years')
+adult['seriesDose'][0]['age']=[{'absMinAge':'15 years','minAge':'15 years','earliestRecAge':'15 years'}]
+late['selectSeries']['maxAgeToStart']='15 years'; l1['age'][0]['maxAge']='15 years'
+data['HepB']['series']=[hb,late,adult]
 # ---------- influenza
 f=S['Influenza'][0]; a1,a2=f['seriesDose']
 a2['recurringDose']='No'
@@ -197,7 +210,7 @@ def swap(s,old,new):
         for n in new_i:
             if n['observationCode']['code'] not in seen: seen.add(n['observationCode']['code']); out.append(n)
     s['indication']=out
-NEW={'1020':['1020','055'],'1022':['1022']+IMM+[h for h in HIV if h not in IMM]+['004','216','1072','1073','1074'],'1023':['1023','007'],'1024':['1024']+CHRONIC}
+NEW={'1020':['1020','055'],'1022':['1022']+IMM+[h for h in HIV if h not in IMM]+['004','216','1072','1073','1074','1076'],'1023':['1023','007'],'1024':['1024']+CHRONIC}
 for a in('Influenza','COVID-19','HPV'):
     for s in S[a]:
         if s.get('indication'): swap(s,NEW,NEW)
@@ -210,7 +223,7 @@ data['HepB']['immunity']['clinicalHistory'][0].update(guidelineCode='019',guidel
 data['Measles']['immunity']['clinicalHistory'][0].update(guidelineCode='020',guidelineTitle=COBS['020']['observationTitle'])
 # ---------- contraindications
 IIP='WHO Immunization in practice (2025), Table 1.'
-TXT={**{c:f'Do not vaccinate if the patient has: {TITLE[c]}.' for c in('1072','1073','1074','1075','1022','1023')},
+TXT={**{c:f'Do not vaccinate if the patient has: {TITLE[c]}.' for c in('1072','1073','1074','1075','1076','1022','1023')},
  # WHO: "recent haematopoietic stem cell transplantation", no number. 24 months is ACIP's (General Best Practice Guidelines, Altered Immunocompetence).
  '004':'Do not vaccinate if the patient received a hematopoietic stem cell transplant in the previous 24 months.',
 '013':'Do not vaccinate if the patient has severe combined immunodeficiency.',
@@ -229,15 +242,15 @@ G={ # antigen: [(codes, source)]
  'Mumps':[(MMR+['092'],IIP+'12')],
  'Rubella':[(MMR+['093'],IIP+'17'),(['031']+GIG,'WHO position paper, WER 2020;95(27)')],
  'Tuberculosis':[(['080'],IIP+'20'),(['007'],'WHO position paper, WER 2018;93(8)'),
-   (['003','013']+PID+['004','154','186','1072','1073','1074','156','198','189','190','157','158','159','168','216','246'],IIP+'20; vaccinate if HIV infected, on antiretroviral therapy, clinically well and immunologically stable')],
+   (['013']+PID+['004','154','186','1072','1073','1074','1076','156','198','189','190','157','158','159','168','216','246'],IIP+'20; vaccinate if HIV infected, on antiretroviral therapy, clinically well and immunologically stable')],
  'Rotavirus':[(['080','083','028']+[c for c in SEV if c not in('145','150','153','158')],IIP+'16 and Table 5.1')],
- 'Yellow Fever':[(['080','099','101','102','105','146','149','152','1075']+SEV,IIP+'22 and Table 5.1; WER 2013;88(27)')],
+ 'Yellow Fever':[(['080','099','101','102','105','146','149','151','152','1075','1076']+SEV,IIP+'22 and Table 5.1; WER 2013;88(27)')],
  'HPV':[(['080','090'],IIP+'5'),(['007'],'WHO position paper, WER 2022;97(50)')],
  'HepB':[(['080','097','110'],IIP+'4')],
  'Hib':[(['080','098'],IIP+'3')],
  'Diphtheria':[(['080','087','117'],IIP+'2')],
  'Tetanus':[(['080','088','118'],IIP+'19')],
- 'Pertussis':[(['080','086'],IIP+'13')],
+ 'Pertussis':[(['080','086'],IIP+'13; give DT or Td: diphtheria and tetanus doses are still needed')],
  'Pneumococcal':[(['080','094'],IIP+'14')],
  'Polio':[(['080','081','107','108','109'],IIP+'15; WER 2022;97(25)')],
  'Meningococcal':[(['080','095'],IIP+'11')],
@@ -255,9 +268,9 @@ MRNA=['207','208','217','218','219','221','227','228','229','230','300','301','3
 VAC={ # antigen: [(codes, vaccines, source)]
  'Polio':[(NOOPV,OPV,IIP+'15; WER 2022;97(25)'),(['111'],IPV,IIP+'15')],
  'Influenza':[(['007','003','155','186','253']+SEV+CHRONIC,LAIV,IIP+'18')],
- 'Typhoid':[(['117','118'],['190'],'WHO position paper, WER 2026;101(32): carrier is tetanus toxoid, diphtheria toxoid or CRM197 by product, and CVX 190 does not say which'),(['003','007','035','149','152']+SEV,['25'],'WER 2026;101(32)')],
+ 'Typhoid':[(['117','118'],['190'],'WHO position paper, WER 2026;101(32): carrier is tetanus toxoid, diphtheria toxoid or CRM197 by product, and CVX 190 does not say which: give a product with another carrier'),(['003','007','035','149','152']+SEV,['25'],'WER 2026;101(32)')],
  'HepA':[(['007']+SEV,['169'],'WER 2022;97(40)')],
- 'Japanese Encephalitis':[(['115'],['134'],IIP+'6')],
+ 'Japanese Encephalitis':[(['115'],['134','39','129'],IIP+'6')],
  'HPV':[(['110'],['62','165'],IIP.replace('Table 1.','Module 5 section 3.2')+' (any ingredient); yeast-made products as in CDSi, CVX 118 is not')],
  'Pneumococcal':[(['117'],['100','133','177','215','216'],'WHO position paper, WER 2025;100(39): CRM197 or diphtheria toxoid carrier'),(['118'],['177'],'WHO position paper, WER 2025;100(39): one PCV10 has a tetanus toxoid carrier')],
  'Hib':[(['117'],['46','47'],'WHO position paper, WER 2013;88(39): diphtheria toxoid or CRM197 carrier'),(['118'],['48','50','102','120','132','146','148','170','198'],'WHO position paper, WER 2013;88(39): tetanus toxoid carrier')],
@@ -266,7 +279,7 @@ VAC={ # antigen: [(codes, vaccines, source)]
 }
 UNSPEC={'Polio':['89'],'Hib':['17'],'Pneumococcal':['109','152'],'Typhoid':['91'],'Meningococcal':['108','147','167'],'HPV':['137'],'Influenza':[]}
 for a,l in VAC.items(): VAC[a]=[(cs,vs+UNSPEC.get(a,[]),src) for cs,vs,src in l]
-ALIAS={'007':'1023','003':'1022'}
+ALIAS={'007':'1023','1074':'1022'}
 for T in(G,VAC):
     for a,l in T.items(): T[a]=[(cs+[ALIAS[c] for c in cs if c in ALIAS],*r) for cs,*r in l]
 title=lambda c: TITLE.get(c) or COBS[c]['observationTitle']
@@ -306,7 +319,7 @@ for o in who['observations']['observation']:
     c=o['observationCode']
     o.pop('codedValues',None)
     oo.append(o)
-for c in('1072','1073','1074','1075'): oo.append({'observationCode':c,'observationTitle':TITLE[c],'contraindicationText':TXT[c]})
+for c in('1072','1073','1074','1075','1076'): oo.append({'observationCode':c,'observationTitle':TITLE[c],'contraindicationText':TXT[c]})
 oo=[o for o in oo if o['observationCode'].startswith('1') and len(o['observationCode'])==4]
 have={o['observationCode'] for o in oo}
 for c in sorted(obs_used-have):

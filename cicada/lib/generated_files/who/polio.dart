@@ -102,7 +102,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Pertussis vaccine.',
           'contraindicationGuidance':
-              'WHO Immunization in practice (2025), Table 1.13',
+              'WHO Immunization in practice (2025), Table 1.13; give DT or '
+              'Td: diphtheria and tetanus doses are still needed',
           'contraindicatedVaccine': [
             {'vaccineType': 'DTaP-Hep B-IPV', 'cvx': '110'},
             {'vaccineType': 'DTaP-Hib-IPV', 'cvx': '120'},
@@ -182,6 +183,22 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           ],
         },
         {
+          'observationCode': '1022',
+          'observationTitle': 'Immunocompromised individual',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Immunocompromised '
+              'individual.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.15; WER '
+              '2022;97(25)',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'OPV', 'cvx': '02'},
+            {'vaccineType': 'OPV bivalent', 'cvx': '178'},
+            {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
+          ],
+        },
+        {
           'observationCode': '1072',
           'observationTitle': 'Symptomatic HIV infection or AIDS',
           'contraindicationText':
@@ -200,10 +217,11 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
         {
           'observationCode': '1073',
           'observationTitle':
-              'Current leukemia, lymphoma, myeloma or metastatic cancer',
+              'Current leukemia, lymphoma, myeloma, other blood cancer or '
+              'metastatic cancer',
           'contraindicationText':
               'Do not vaccinate if the patient has: Current leukemia, '
-              'lymphoma, myeloma or metastatic cancer.',
+              'lymphoma, myeloma, other blood cancer or metastatic cancer.',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.15; WER '
               '2022;97(25)',
@@ -217,10 +235,11 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
         {
           'observationCode': '1074',
           'observationTitle':
-              'Graft-versus-host disease or combined immunodeficiency',
+              'Immunodeficiency other than a mild antibody, complement or '
+              'phagocyte defect',
           'contraindicationText':
-              'Do not vaccinate if the patient has: Graft-versus-host '
-              'disease or combined immunodeficiency.',
+              'Do not vaccinate if the patient has: Immunodeficiency other '
+              'than a mild antibody, complement or phagocyte defect.',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.15; WER '
               '2022;97(25)',
@@ -236,6 +255,25 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           'observationTitle': 'Disorder of the thymus',
           'contraindicationText':
               'Do not vaccinate if the patient has: Disorder of the thymus.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.15; WER '
+              '2022;97(25)',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'OPV', 'cvx': '02'},
+            {'vaccineType': 'OPV bivalent', 'cvx': '178'},
+            {'vaccineType': 'OPV, Unspecified', 'cvx': '182'},
+            {'vaccineType': 'polio, unspecified formulation', 'cvx': '89'},
+          ],
+        },
+        {
+          'observationCode': '1076',
+          'observationTitle':
+              'Primary immunodeficiency short of severe (mild antibody, '
+              'complement, phagocyte, interferon-gamma axis)',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Primary '
+              'immunodeficiency short of severe (mild antibody, '
+              'complement, phagocyte, interferon-gamma axis).',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.15; WER '
               '2022;97(25)',
@@ -969,7 +1007,6 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
       'targetDisease': 'Polio',
       'vaccineGroup': 'Polio',
       'seriesType': 'Risk',
-      'equivalentSeriesGroups': '1',
       'selectSeries': {
         'defaultSeries': 'No',
         'productPath': 'No',
@@ -1107,18 +1144,36 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
         },
         {
           'observationCode': {
-            'text': 'Current leukemia, lymphoma, myeloma or metastatic cancer',
+            'text':
+                'Current leukemia, lymphoma, myeloma, other blood cancer '
+                'or metastatic cancer',
             'code': '1073',
           },
         },
         {
           'observationCode': {
-            'text': 'Graft-versus-host disease or combined immunodeficiency',
+            'text':
+                'Immunodeficiency other than a mild antibody, complement '
+                'or phagocyte defect',
             'code': '1074',
           },
         },
         {
           'observationCode': {'text': 'Disorder of the thymus', 'code': '1075'},
+        },
+        {
+          'observationCode': {
+            'text':
+                'Primary immunodeficiency short of severe (mild antibody, '
+                'complement, phagocyte, interferon-gamma axis)',
+            'code': '1076',
+          },
+        },
+        {
+          'observationCode': {
+            'text': 'Immunocompromised individual',
+            'code': '1022',
+          },
         },
       ],
       'seriesDose': [
@@ -1191,7 +1246,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           ],
           'interval': [
             {
-              'fromPrevious': 'Y',
+              'fromPrevious': 'N',
+              'fromTargetDose': '1',
               'absMinInt': '4 weeks',
               'minInt': '4 weeks',
               'earliestRecInt': '4 weeks',
@@ -1257,7 +1313,8 @@ final AntigenSupportingData whoPolio = AntigenSupportingData.fromJson({
           ],
           'interval': [
             {
-              'fromPrevious': 'Y',
+              'fromPrevious': 'N',
+              'fromTargetDose': '2',
               'absMinInt': '4 weeks',
               'minInt': '4 weeks',
               'earliestRecInt': '4 weeks',

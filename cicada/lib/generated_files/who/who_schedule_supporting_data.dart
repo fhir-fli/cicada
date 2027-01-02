@@ -5095,24 +5095,36 @@ final whoScheduleSupportingData = ScheduleSupportingData.fromJson({
       {
         'observationCode': '1073',
         'observationTitle':
-            'Current leukemia, lymphoma, myeloma or metastatic cancer',
+            'Current leukemia, lymphoma, myeloma, other blood cancer or '
+            'metastatic cancer',
         'contraindicationText':
             'Do not vaccinate if the patient has: Current leukemia, '
-            'lymphoma, myeloma or metastatic cancer.',
+            'lymphoma, myeloma, other blood cancer or metastatic cancer.',
       },
       {
         'observationCode': '1074',
         'observationTitle':
-            'Graft-versus-host disease or combined immunodeficiency',
+            'Immunodeficiency other than a mild antibody, complement or '
+            'phagocyte defect',
         'contraindicationText':
-            'Do not vaccinate if the patient has: Graft-versus-host '
-            'disease or combined immunodeficiency.',
+            'Do not vaccinate if the patient has: Immunodeficiency other '
+            'than a mild antibody, complement or phagocyte defect.',
       },
       {
         'observationCode': '1075',
         'observationTitle': 'Disorder of the thymus',
         'contraindicationText':
             'Do not vaccinate if the patient has: Disorder of the thymus.',
+      },
+      {
+        'observationCode': '1076',
+        'observationTitle':
+            'Primary immunodeficiency short of severe (mild antibody, '
+            'complement, phagocyte, interferon-gamma axis)',
+        'contraindicationText':
+            'Do not vaccinate if the patient has: Primary immunodeficiency '
+            'short of severe (mild antibody, complement, phagocyte, '
+            'interferon-gamma axis).',
       },
       {
         'observationCode': '003',

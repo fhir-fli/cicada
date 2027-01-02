@@ -1,8 +1,6 @@
 """The WHO-only chart codes: the table in the engine is the one the definitions
 give, and remission, history and minor thymus findings are left out."""
-import csv
 import importlib.util
-import json
 import os
 import re
 import unittest
@@ -18,15 +16,7 @@ spec.loader.exec_module(tool)
 class WhoObservationCodes(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with open(tool.DEFS, encoding='utf-8') as f:
-            cls.defs = {k: v for k, v in json.load(f).items() if k != '_'}
-        rows = []
-        for path, root, code in ((tool.SUBTYPES, 'root', 'code'),
-                                 (tool.CLOSURE, 'ancestor', 'descendant')):
-            with open(path, encoding='utf-8', newline='') as f:
-                rows += [(r[root], r[code], r['display'])
-                         for r in csv.DictReader(f, delimiter='\t')]
-        cls.codes = tool.build(cls.defs, rows, tool.asserted())
+        cls.codes = tool.build(tool.load(), tool.read_rows(), tool.asserted())
 
     def test_engine_table_is_current(self):
         want = {(s, c, o) for o, by in self.codes.items()
@@ -35,7 +25,7 @@ class WhoObservationCodes(unittest.TestCase):
         system = None
         with open(tool.OUT, encoding='utf-8') as f:
             for line in f:
-                if m := re.match(r"  '(http[^']+)': \{", line):
+                if m := re.match(r"  '((?:http|urn)[^']+)': \{", line):
                     system = m.group(1)
                 elif m := re.match(r"    '([^']+)': \[(.*)\],", line):
                     got |= {(system, m.group(1), o)

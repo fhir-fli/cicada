@@ -193,7 +193,12 @@ List<VaxObservation> withEndRules(List<VaxObservation> observations) {
   final waits = waitingPeriods;
   return [
     for (final o in observations)
-      if (observationIgnoresEnd(o.observationCode) && o.period?.end != null)
+      // A transplant with a wait (WHO data's 004) is timed from its start, so
+      // it takes the wait and not the plain "ignore the end".
+      if (waits[o.observationCode] case final w? when w.afterEvent != null)
+        o.copyWith(period: _waited(o.period, w))
+      else if (observationIgnoresEnd(o.observationCode) &&
+          o.period?.end != null)
         o.copyWith(period: Period(start: o.period!.start))
       else if (waits[o.observationCode] case final w?)
         o.copyWith(period: _waited(o.period, w))

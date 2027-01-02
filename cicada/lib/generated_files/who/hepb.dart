@@ -77,7 +77,8 @@ final AntigenSupportingData whoHepb = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Pertussis vaccine.',
           'contraindicationGuidance':
-              'WHO Immunization in practice (2025), Table 1.13',
+              'WHO Immunization in practice (2025), Table 1.13; give DT or '
+              'Td: diphtheria and tetanus doses are still needed',
           'contraindicatedVaccine': [
             {'vaccineType': 'DTP-Hib-Hep B', 'cvx': '102'},
             {'vaccineType': 'DTaP-Hep B-IPV', 'cvx': '110'},
@@ -572,6 +573,7 @@ final AntigenSupportingData whoHepb = AntigenSupportingData.fromJson({
         'seriesPriority': 'A',
         'seriesPreference': '2',
         'minAgeToStart': '12 months',
+        'maxAgeToStart': '15 years',
       },
       'seriesDose': [
         {
@@ -581,6 +583,7 @@ final AntigenSupportingData whoHepb = AntigenSupportingData.fromJson({
               'absMinAge': '0 days',
               'minAge': '12 months',
               'earliestRecAge': '12 months',
+              'maxAge': '15 years',
             },
           ],
           'preferableVaccine': [
@@ -588,12 +591,13 @@ final AntigenSupportingData whoHepb = AntigenSupportingData.fromJson({
               'vaccineType': 'Hep B, adolescent or pediatric',
               'cvx': '08',
               'beginAge': '0 days',
+              'endAge': '15 years',
               'forecastVaccineType': 'Y',
             },
             {
               'vaccineType': 'Hep B, adult',
               'cvx': '43',
-              'beginAge': '0 days',
+              'beginAge': '15 years',
               'forecastVaccineType': 'Y',
             },
           ],
@@ -683,12 +687,13 @@ final AntigenSupportingData whoHepb = AntigenSupportingData.fromJson({
               'vaccineType': 'Hep B, adolescent or pediatric',
               'cvx': '08',
               'beginAge': '0 days',
+              'endAge': '15 years',
               'forecastVaccineType': 'Y',
             },
             {
               'vaccineType': 'Hep B, adult',
               'cvx': '43',
-              'beginAge': '0 days',
+              'beginAge': '15 years',
               'forecastVaccineType': 'Y',
             },
           ],
@@ -785,12 +790,324 @@ final AntigenSupportingData whoHepb = AntigenSupportingData.fromJson({
               'vaccineType': 'Hep B, adolescent or pediatric',
               'cvx': '08',
               'beginAge': '0 days',
+              'endAge': '15 years',
               'forecastVaccineType': 'Y',
             },
             {
               'vaccineType': 'Hep B, adult',
               'cvx': '43',
+              'beginAge': '15 years',
+              'forecastVaccineType': 'Y',
+            },
+          ],
+          'allowableVaccine': [
+            {
+              'vaccineType': 'DTP-HepB-Hib Pentavalent Non-US',
+              'cvx': '198',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Hep B, adolescent or pediatric',
+              'cvx': '08',
               'beginAge': '0 days',
+            },
+            {'vaccineType': 'Hep B, adult', 'cvx': '43', 'beginAge': '0 days'},
+            {'vaccineType': 'Hib-Hep B', 'cvx': '51', 'beginAge': '6 weeks'},
+            {
+              'vaccineType': 'DTP-Hib-Hep B',
+              'cvx': '102',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'DTaP-Hep B-IPV',
+              'cvx': '110',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'DTaP-IPV-HIB-HEP B, historical',
+              'cvx': '132',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'DTaP, IPV, Hib, HepB',
+              'cvx': '146',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Hep B, adolescent/high risk infant',
+              'cvx': '42',
+              'beginAge': '0 days',
+            },
+            {
+              'vaccineType': 'Hep B, dialysis',
+              'cvx': '44',
+              'beginAge': '0 days',
+            },
+            {
+              'vaccineType': 'Hep B, unspecified formulation',
+              'cvx': '45',
+              'beginAge': '0 days',
+            },
+            {
+              'vaccineType': 'Hep A-Hep B',
+              'cvx': '104',
+              'beginAge': '18 years',
+            },
+            {
+              'vaccineType': 'Hep A-Hep B, pediatric/adolescent',
+              'cvx': '193',
+              'beginAge': '1 year',
+            },
+            {
+              'vaccineType': 'Hep B, adjuvanted',
+              'cvx': '189',
+              'beginAge': '18 years',
+            },
+            {
+              'vaccineType': 'HepB recombinant, 3-antigen, Al(OH)3',
+              'cvx': '220',
+              'beginAge': '18 years',
+            },
+          ],
+          'recurringDose': 'No',
+        },
+      ],
+    },
+    {
+      'seriesName': 'WHO HepB adult 3-dose series (0, 1, 6 months)',
+      'targetDisease': 'HepB',
+      'vaccineGroup': 'HepB',
+      'seriesType': 'Standard',
+      'selectSeries': {
+        'defaultSeries': 'No',
+        'productPath': 'No',
+        'seriesGroupName': 'Standard',
+        'seriesGroup': '1',
+        'seriesPriority': 'A',
+        'seriesPreference': '3',
+        'minAgeToStart': '15 years',
+      },
+      'seriesDose': [
+        {
+          'doseNumber': 'Dose 1',
+          'age': [
+            {
+              'absMinAge': '15 years',
+              'minAge': '15 years',
+              'earliestRecAge': '15 years',
+            },
+          ],
+          'preferableVaccine': [
+            {
+              'vaccineType': 'Hep B, adolescent or pediatric',
+              'cvx': '08',
+              'beginAge': '0 days',
+              'endAge': '15 years',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Hep B, adult',
+              'cvx': '43',
+              'beginAge': '15 years',
+              'forecastVaccineType': 'Y',
+            },
+          ],
+          'allowableVaccine': [
+            {
+              'vaccineType': 'Hep B, adolescent or pediatric',
+              'cvx': '08',
+              'beginAge': '0 days',
+            },
+            {'vaccineType': 'Hep B, adult', 'cvx': '43', 'beginAge': '0 days'},
+            {
+              'vaccineType': 'Hep B, unspecified formulation',
+              'cvx': '45',
+              'beginAge': '0 days',
+            },
+            {'vaccineType': 'Hib-Hep B', 'cvx': '51', 'beginAge': '6 weeks'},
+            {
+              'vaccineType': 'DTP-HepB-Hib Pentavalent Non-US',
+              'cvx': '198',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Hep B, adolescent/high risk infant',
+              'cvx': '42',
+              'beginAge': '0 days',
+            },
+            {
+              'vaccineType': 'Hep B, dialysis',
+              'cvx': '44',
+              'beginAge': '0 days',
+            },
+            {
+              'vaccineType': 'DTP-Hib-Hep B',
+              'cvx': '102',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'DTaP-Hep B-IPV',
+              'cvx': '110',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'DTaP-IPV-HIB-HEP B, historical',
+              'cvx': '132',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'DTaP, IPV, Hib, HepB',
+              'cvx': '146',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Hep A-Hep B',
+              'cvx': '104',
+              'beginAge': '18 years',
+            },
+            {
+              'vaccineType': 'Hep A-Hep B, pediatric/adolescent',
+              'cvx': '193',
+              'beginAge': '1 year',
+            },
+            {
+              'vaccineType': 'Hep B, adjuvanted',
+              'cvx': '189',
+              'beginAge': '18 years',
+            },
+            {
+              'vaccineType': 'HepB recombinant, 3-antigen, Al(OH)3',
+              'cvx': '220',
+              'beginAge': '18 years',
+            },
+          ],
+          'recurringDose': 'No',
+        },
+        {
+          'doseNumber': 'Dose 2',
+          'interval': [
+            {
+              'fromPrevious': 'Y',
+              'absMinInt': '4 weeks',
+              'minInt': '4 weeks',
+              'earliestRecInt': '1 month',
+            },
+          ],
+          'preferableVaccine': [
+            {
+              'vaccineType': 'Hep B, adolescent or pediatric',
+              'cvx': '08',
+              'beginAge': '0 days',
+              'endAge': '15 years',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Hep B, adult',
+              'cvx': '43',
+              'beginAge': '15 years',
+              'forecastVaccineType': 'Y',
+            },
+          ],
+          'allowableVaccine': [
+            {
+              'vaccineType': 'DTP-HepB-Hib Pentavalent Non-US',
+              'cvx': '198',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Hep B, adolescent or pediatric',
+              'cvx': '08',
+              'beginAge': '0 days',
+            },
+            {'vaccineType': 'Hep B, adult', 'cvx': '43', 'beginAge': '0 days'},
+            {'vaccineType': 'Hib-Hep B', 'cvx': '51', 'beginAge': '6 weeks'},
+            {
+              'vaccineType': 'DTP-Hib-Hep B',
+              'cvx': '102',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'DTaP-Hep B-IPV',
+              'cvx': '110',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'DTaP-IPV-HIB-HEP B, historical',
+              'cvx': '132',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'DTaP, IPV, Hib, HepB',
+              'cvx': '146',
+              'beginAge': '6 weeks',
+            },
+            {
+              'vaccineType': 'Hep B, adolescent/high risk infant',
+              'cvx': '42',
+              'beginAge': '0 days',
+            },
+            {
+              'vaccineType': 'Hep B, dialysis',
+              'cvx': '44',
+              'beginAge': '0 days',
+            },
+            {
+              'vaccineType': 'Hep B, unspecified formulation',
+              'cvx': '45',
+              'beginAge': '0 days',
+            },
+            {
+              'vaccineType': 'Hep A-Hep B',
+              'cvx': '104',
+              'beginAge': '18 years',
+            },
+            {
+              'vaccineType': 'Hep A-Hep B, pediatric/adolescent',
+              'cvx': '193',
+              'beginAge': '1 year',
+            },
+            {
+              'vaccineType': 'Hep B, adjuvanted',
+              'cvx': '189',
+              'beginAge': '18 years',
+            },
+            {
+              'vaccineType': 'HepB recombinant, 3-antigen, Al(OH)3',
+              'cvx': '220',
+              'beginAge': '18 years',
+            },
+          ],
+          'recurringDose': 'No',
+        },
+        {
+          'doseNumber': 'Dose 3',
+          'interval': [
+            {
+              'fromPrevious': 'Y',
+              'absMinInt': '4 weeks',
+              'minInt': '4 weeks',
+              'earliestRecInt': '4 weeks',
+            },
+            {
+              'fromPrevious': 'N',
+              'fromTargetDose': '1',
+              'absMinInt': '16 weeks',
+              'minInt': '6 months',
+              'earliestRecInt': '6 months',
+            },
+          ],
+          'preferableVaccine': [
+            {
+              'vaccineType': 'Hep B, adolescent or pediatric',
+              'cvx': '08',
+              'beginAge': '0 days',
+              'endAge': '15 years',
+              'forecastVaccineType': 'Y',
+            },
+            {
+              'vaccineType': 'Hep B, adult',
+              'cvx': '43',
+              'beginAge': '15 years',
               'forecastVaccineType': 'Y',
             },
           ],

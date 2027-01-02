@@ -76,6 +76,17 @@ final AntigenSupportingData whoHepa = AntigenSupportingData.fromJson({
           ],
         },
         {
+          'observationCode': '1022',
+          'observationTitle': 'Immunocompromised individual',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Immunocompromised '
+              'individual.',
+          'contraindicationGuidance': 'WER 2022;97(40)',
+          'contraindicatedVaccine': [
+            {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
+          ],
+        },
+        {
           'observationCode': '1023',
           'observationTitle': 'Pregnant',
           'contraindicationText':
@@ -99,10 +110,11 @@ final AntigenSupportingData whoHepa = AntigenSupportingData.fromJson({
         {
           'observationCode': '1073',
           'observationTitle':
-              'Current leukemia, lymphoma, myeloma or metastatic cancer',
+              'Current leukemia, lymphoma, myeloma, other blood cancer or '
+              'metastatic cancer',
           'contraindicationText':
               'Do not vaccinate if the patient has: Current leukemia, '
-              'lymphoma, myeloma or metastatic cancer.',
+              'lymphoma, myeloma, other blood cancer or metastatic cancer.',
           'contraindicationGuidance': 'WER 2022;97(40)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},
@@ -111,10 +123,11 @@ final AntigenSupportingData whoHepa = AntigenSupportingData.fromJson({
         {
           'observationCode': '1074',
           'observationTitle':
-              'Graft-versus-host disease or combined immunodeficiency',
+              'Immunodeficiency other than a mild antibody, complement or '
+              'phagocyte defect',
           'contraindicationText':
-              'Do not vaccinate if the patient has: Graft-versus-host '
-              'disease or combined immunodeficiency.',
+              'Do not vaccinate if the patient has: Immunodeficiency other '
+              'than a mild antibody, complement or phagocyte defect.',
           'contraindicationGuidance': 'WER 2022;97(40)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Hep A, live attenuated', 'cvx': '169'},

@@ -1,4 +1,6 @@
 root	code	display
+1003550007	1003550007	Agenesis of thymus
+108631000119101	108631000119101	History of autologous bone marrow transplant
 109989006	109989006	Multiple myeloma
 109989006	277579002	Light chain myeloma
 109989006	277580004	Non-secretory myeloma
@@ -1598,6 +1600,35 @@ root	code	display
 128462008	94681006	Metastatic malignant neoplasm to vulva
 128462008	94682004	Metastatic malignant neoplasm to Waldeyer's ring
 128462008	94683009	Metastatic malignant neoplasm to zygomatic bone
+152621000119105	152621000119105	History of allotransplantation of bone marrow
+153351000119102	153351000119102	History of peripheral stem cell transplant
+161665007	161665007	History of renal transplant
+161666008	161666008	H/O: heart recipient
+161666008	784266000	History of heart-lung transplant recipient
+161667004	161667004	H/O: heart valve recipient
+161672008	161672008	H/O: lung recipient
+161672008	784266000	History of heart-lung transplant recipient
+165816005	1003680007	Human immunodeficiency virus Centers for Disease Control and Prevention undifferentiated type
+165816005	1004006009	World Health Organization human immunodeficiency virus infection clinical stage
+165816005	165816005	HIV detected
+165816005	713008009	Human immunodeficiency virus p24 antigen detected
+165816005	713742005	Human immunodeficiency virus antibody detected
+165816005	713745007	Reactive for both human immunodeficiency virus antibodies and p24 antigen
+165816005	719789000	Human immunodeficiency virus 2 antibody detected and Human immunodeficiency virus 1 antibody cross-reactivity
+165816005	735521001	Human immunodeficiency virus World Health Organization 2007 stage 1 co-occurrent with tuberculosis
+165816005	735522008	Human immunodeficiency virus World Health Organization 2007 stage 1 co-occurrent with malaria
+165816005	735523003	Human immunodeficiency virus World Health Organization 2007 stage 2 co-occurrent with tuberculosis
+165816005	735524009	Human immunodeficiency virus World Health Organization 2007 stage 2 co-occurrent with malaria
+165816005	735525005	Human immunodeficiency virus World Health Organization 2007 stage 3 co-occurrent with tuberculosis
+165816005	735526006	Human immunodeficiency virus World Health Organization 2007 stage 3 co-occurrent with malaria
+165816005	735527002	Human immunodeficiency virus World Health Organization 2007 stage 4 co-occurrent with tuberculosis
+165816005	735528007	Human immunodeficiency virus World Health Organization 2007 stage 4 co-occurrent with malaria
+165816005	737378009	World Health Organization 2007 Human immunodeficiency virus infection clinical stage 1
+165816005	737379001	World Health Organization 2007 Human immunodeficiency virus infection clinical stage 2
+165816005	737380003	World Health Organization 2007 Human immunodeficiency virus infection clinical stage 3
+165816005	737381004	World Health Organization 2007 Human immunodeficiency virus infection clinical stage 4
+174251000112102	174251000112102	History of transplantation of allogeneic hematopoietic stem cell
+190995003	190995003	Thymic aplasia or dysplasia with immunodeficiency
 20673009	1003550007	Agenesis of thymus
 20673009	105111000119109	Primary squamous cell carcinoma of thymus
 20673009	1144922006	Thymoma type AB
@@ -1645,6 +1676,621 @@ root	code	display
 20673009	94096009	Primary malignant neoplasm of thymus
 20673009	94632009	Metastatic malignant neoplasm to thymus
 20673009	95136000	Neoplasm of uncertain behavior of thymus
+234532001	1003381002	Onycho-tricho-dysplasia neutropenia syndrome
+234532001	103077004	Immunodeficiency secondary to neoplasm
+234532001	103078009	Immunodeficiency secondary to trauma
+234532001	103079001	Immunodeficiency secondary to corticosteroid
+234532001	103080003	Immunodeficiency due to radiotherapy
+234532001	103081004	Immunodeficiency secondary to chemotherapy
+234532001	105601003	Quantitative disorder of neutrophils
+234532001	105602005	Quantitative abnormality of granulocytes
+234532001	10746341000119109	Acquired immune deficiency syndrome complicating childbirth
+234532001	10838971000119103	Immunodeficiency caused by long term therapeutic use of drug
+234532001	111396008	Chédiak-Higashi syndrome
+234532001	111584000	Reticular dysgenesis
+234532001	111585004	Neutropenia associated with autoimmune disease
+234532001	111587007	SCID due to absent IL-2 receptor
+234532001	1144929002	Secondary agranulocytosis
+234532001	1153417000	Secondary hemophagocytic lymphohistiocytosis
+234532001	1156296001	Acquired neutropenia
+234532001	1156300000	Benign ethnic neutropenia
+234532001	1156801007	Macrophage activation syndrome due to juvenile systemic onset arthritis
+234532001	116133005	Congenital agammaglobulinemia
+234532001	1162263002	Complement component 8 deficiency
+234532001	1162505005	Agranulocytosis caused by antithyroid agent
+234532001	1162828001	X-linked lymphoproliferative disease due to SH2D1A deficiency
+234532001	1162830004	X-linked lymphoproliferative disease due to XIAP deficiency
+234532001	1172892009	Autosomal recessive mendelian susceptibility to mycobacterial disease due to complete RORgamma receptor mutation
+234532001	1172895006	Mendelian susceptibility to mycobacterial disease
+234532001	1173999006	IL21-related infantile inflammatory bowel disease
+234532001	1177173001	Congenital progressive bone marrow failure, B-cell immunodeficiency, skeletal dysplasia syndrome
+234532001	1177175008	Skeletal dysplasia, T-cell immunodeficiency, developmental delay syndrome
+234532001	1179284005	Severe combined immunodeficiency due to LAT deficiency
+234532001	1179285006	Combined immunodeficiency due to moesin deficiency
+234532001	1179286007	Combined immunodeficiency due to GINS1 deficiency
+234532001	1179288008	Combined immunodeficiency due to TFRC deficiency
+234532001	1179300002	BENTA disease
+234532001	1186652002	Inflammatory bowel disease, recurrent sinopulmonary infection syndrome
+234532001	1186654001	Immune dysregulation, inflammatory bowel disease, arthritis, recurrent infection, lymphopenia syndrome
+234532001	1186712009	Combined immunodeficiency due to CARMIL2 deficiency
+234532001	1186714005	Combined immunodeficiency due to ITK deficiency
+234532001	1186715006	Combined immunodeficiency due to CD70 deficiency
+234532001	1186719000	Predisposition to invasive fungal disease due to CARD9 deficiency
+234532001	1186720006	CEBPE-associated autoinflammation, immunodeficiency, neutrophil dysfunction syndrome
+234532001	1186721005	Infantile inflammatory bowel disease with neurological involvement
+234532001	1186725001	Warts, immunodeficiency, lymphedema, anogenital dysplasia syndrome
+234532001	1187233008	Leukocyte adhesion deficiency
+234532001	1187623009	PGM3-related congenital disorder of glycosylation
+234532001	1197205005	Combined immunodeficiency due to DOCK8 deficiency
+234532001	1197361002	Autoimmune lymphoproliferative syndrome due to CTLA4 haploinsufficiency
+234532001	1197362009	STAT3-related early-onset multisystem autoimmune disease
+234532001	1197366007	Autosomal recessive primary immunodeficiency with defective spontaneous natural killer cell cytotoxicity
+234532001	1197415001	Susceptibility to infection due to TYK2 deficiency
+234532001	1197428008	Combined immunodeficiency, enteropathy spectrum
+234532001	1197476009	Infantile-onset pulmonary alveolar proteinosis, hypogammaglobulinemia
+234532001	1197477000	Combined immunodeficiency due to LRBA deficiency
+234532001	1197478005	Primary immunodeficiency with multifaceted aberrant lymphoid immunity
+234532001	1197479002	DOCK2 deficiency
+234532001	1197482007	Susceptibility to localized juvenile periodontitis
+234532001	1197483002	Functional disorder of polymorphonuclear neutrophil
+234532001	1197594000	Periodic fever, infantile enterocolitis, autoinflammatory syndrome
+234532001	1222681008	Autoimmune hemolytic anemia, autoimmune thrombocytopenia, primary immunodeficiency syndrome
+234532001	122491000119108	Lymphoproliferative disorder after transplantation of bone marrow
+234532001	1229940001	Autosomal recessive T-cell negative, B-cell positive severe combined immunodeficiency due to IL-7Ralpha deficiency
+234532001	1229941002	Autosomal recessive T-cell negative, B-cell positive severe combined immunodeficiency due to CD45 deficiency
+234532001	1229942009	Severe combined immunodeficiency due to CORO1A deficiency
+234532001	1230295000	B-cell immunodeficiency, limb anomaly, urogenital malformation syndrome
+234532001	124950009	Disorder of immunoglobulin
+234532001	1254946006	Griscelli syndrome type 1
+234532001	1254947002	Griscelli syndrome type 3
+234532001	1260096003	AIDS (acquired immunodeficiency syndrome) wasting syndrome
+234532001	12631000119106	Immunoglobulin G deficiency
+234532001	1269234000	Predisposition to severe viral infection due to IRF7 deficiency
+234532001	1269277004	Leukocyte adhesion deficiency type III
+234532001	127067009	Stress neutrophilia
+234532001	1279842008	Autosomal recessive mendelian susceptibility to mycobacterial disease due to partial JAK1 deficiency
+234532001	1279887007	Complement hyperactivation, angiopathic thrombosis, protein losing enteropathy syndrome
+234532001	1290500002	Infection-associated macrophage activation syndrome
+234532001	129639005	Hereditary neutrophilia
+234532001	129641006	Chronic benign neutropenia of childhood
+234532001	129643009	Chronic hypoplastic neutropenia
+234532001	1297036006	Autosomal recessive agammaglobulinemia
+234532001	1335927007	T-cell negative B-cell positive severe combined immunodeficiency
+234532001	1336027001	Combined immunodeficiency due to RELA haploinsufficiency
+234532001	1336113009	CADINS disease
+234532001	1340041000	Combined immunodeficiency due to FCHO1 deficiency
+234532001	1340174002	Developmental delay, immunodeficiency, leukoencephalopathy, hypohomocysteinemia syndrome
+234532001	1342372000	Autosomal recessive hyper-IgE syndrome due to ZNF341 deficiency
+234532001	1350218008	Autosomal dominant combined immunodeficiency due to Aiolos deficiency
+234532001	1351209002	Autosomal recessive T- B+ severe combined immunodeficiency due to CD3D mutation
+234532001	1351210007	Autosomal recessive T- B+ severe combined immunodeficiency due to CD3E mutation
+234532001	1351211006	Autosomal recessive T- B+ severe combined immunodeficiency due to CD3Z mutation
+234532001	1351212004	Autosomal recessive T- B+ severe combined immunodeficiency due to SLP76 mutation
+234532001	1351235001	Autosomal dominant T-cell negative, B-cell negative severe combined immunodeficiency due to activated RAC2 defect
+234532001	1351236000	Autosomal recessive combined immunodeficiency due to ICOS deficiency
+234532001	1351245004	Autosomal recessive combined immunodeficiency due to ICOSLG deficiency
+234532001	1351267003	Autosomal recessive common variable immunodeficiency due to CD81 deficiency
+234532001	1351268008	Common variable immunodeficiency due to TACI deficiency
+234532001	1351324009	Autosomal dominant combined immunodeficiency due to ERBIN deficiency
+234532001	1351325005	Autosomal dominant combined immunodeficiency due to partial IL6ST deficiency
+234532001	1351326006	Autosomal dominant hyper-IgE syndrome due to STAT3 deficiency
+234532001	1351327002	Autosomal recessive combined immunodeficiency due to IL6R deficiency
+234532001	1351328007	Autosomal recessive combined immunodeficiency due to complete IL6ST deficiency
+234532001	1351329004	Autosomal recessive combined immunodeficiency due to partial IL6ST deficiency
+234532001	1351332001	Autosomal recessive combined immunodeficiency due to POLD1 mutation
+234532001	1351333006	Autosomal recessive combined immunodeficiency due to POLD2 mutation
+234532001	1351341006	Autosomal recessive combined immunodeficiency due to MCM10 deficiency
+234532001	1351351007	Major histocompatibility complex class I deficiency due to B2M mutation
+234532001	1351354004	Major histocompatibility complex class I deficiency due to TAP1 mutation
+234532001	1351355003	Major histocompatibility complex class I deficiency due to TAP2 mutation
+234532001	1351356002	Major histocompatibility complex class I deficiency due to TAPBP mutation
+234532001	1351501003	Major histocompatibility complex class II deficiency due to RFXAP mutation
+234532001	1351502005	Major histocompatibility complex class II deficiency due to CIITA mutation
+234532001	1351503000	Major histocompatibility complex class II deficiency due to RFXANK mutation
+234532001	1351504006	Major histocompatibility complex class II deficiency due to RFX5 mutation
+234532001	1351569004	Autosomal recessive hyperimmunoglobulin M syndrome due to UNG deficiency
+234532001	1351570003	Autosomal dominant hyperimmunoglobulin M syndrome due to AID deficiency
+234532001	1351572006	Autosomal recessive hyperimmunoglobulin M syndrome due to AID deficiency
+234532001	1351573001	Autosomal recessive hyperimmunoglobulin M syndrome due to APRIL deficiency
+234532001	1351575008	Autosomal recessive hyperimmunoglobulin M syndrome due to CTNNBL1 deficiency
+234532001	1351576009	Autosomal recessive hyperimmunoglobulin M syndrome due to MSH6 deficiency
+234532001	1351577000	Autosomal recessive hyperimmunoglobulin M syndrome due to INO80 deficiency
+234532001	1351613000	Severe combined immunodeficiency due to BCL11B deficiency
+234532001	1351642008	X-linked common variable immunodeficiency due to SH3KBP1 deficiency
+234532001	1351647002	Autosomal dominant agammaglobulinemia due to PU.1 deficiency
+234532001	1351648007	Autosomal recessive agammaglobulinemia due to FNIP1 deficiency
+234532001	1351650004	Autosomal recessive combined immunodeficiency due to RELB mutation
+234532001	1351651000	X-linked combined immunodeficiency due to SASH3 deficiency
+234532001	1351652007	Autosomal recessive combined immunodeficiency due to COPG1 deficiency
+234532001	1351665003	Autosomal recessive agammaglobulinemia due to SLC39A7 deficiency
+234532001	1351667006	Autosomal recessive agammaglobulinemia due to E47 transcription factor deficiency
+234532001	1351668001	Autosomal dominant agammaglobulinemia due to E47 transcription factor deficiency
+234532001	1351669009	Autosomal recessive agammaglobulinemia due to p85 deficiency
+234532001	1351670005	Autosomal recessive agammaglobulinemia due to p110 delta deficiency
+234532001	1351671009	Autosomal recessive agammaglobulinemia due to BLNK deficiency
+234532001	1351672002	Autosomal recessive agammaglobulinemia due to lambda 5 deficiency
+234532001	1351675000	Autosomal recessive agammaglobulinemia due to immunoglobulin heavy chain mu constant region deficiency
+234532001	1351678003	Autosomal recessive agammaglobulinemia due to immunoglobulin beta deficiency
+234532001	1351679006	Autosomal recessive agammaglobulinemia due to immunoglobulin alpha deficiency
+234532001	1351727000	Autosomal recessive combined immunodeficiency due to CD28 mutation
+234532001	1351776006	Autosomal recessive combined immunodeficiency due to WIP deficiency
+234532001	1351778007	Autosomal recessive combined immunodeficiency due to Arp2/3-mediated filament branching defect
+234532001	1351779004	Autosomal dominant combined immunodeficiency due to STAT5b mutation
+234532001	1351780001	Autosomal recessive combined immunodeficiency due to REL mutation
+234532001	1351781002	Autosomal recessive combined immunodeficiency due to BCL10 mutation
+234532001	1351800009	Autosomal recessive combined immunodeficiency due to CHUK mutation
+234532001	1351801008	Combined immunodeficiency due to IKZF2 mutation
+234532001	1351802001	Autosomal recessive combined immunodeficiency due to ITPKB mutation
+234532001	1351804000	Autosomal recessive combined immunodeficiency due to PAX1 mutation
+234532001	1351844007	Early-onset autoimmunity, autoinflammation, immunodeficiency syndrome due to SOCS1 haploinsufficiency
+234532001	1351853000	Familial hyperinflammatory lymphoproliferative immunodeficiency
+234532001	1351892007	Combined immunodeficiency due to CARD11 deficiency
+234532001	1351946008	Autosomal recessive combined immunodeficiency due to MAN2B2 mutation
+234532001	1351960005	Autosomal recessive common variable immunodeficiency due to CD20 mutation
+234532001	1351961009	Autosomal recessive common variable immunodeficiency due to CD21 mutation
+234532001	1352023006	Autosomal recessive combined variable immunodeficiency due to BAFF receptor deficiency
+234532001	1352026003	Autosomal dominant combined variable immunodeficiency due to TWEAK mutation
+234532001	1354416002	Autosomal dominant combined variable immunodeficiency due to NFKB1 mutation
+234532001	1354420003	Autosomal dominant combined variable immunodeficiency due to IRF2BP2 mutation
+234532001	1354472008	Autosomal recessive combined variable immunodeficiency due to ARHGEF1 mutation
+234532001	1354480001	Autosomal dominant combined variable immunodeficiency due to SEC61A1 mutation
+234532001	1354483004	Autosomal recessive combined variable immunodeficiency due to PIK3CG mutation
+234532001	1354596000	Autosomal recessive common variable immunodeficiency due to POU2AF1 mutation
+234532001	1354597009	Autosomal recessive DNA repair defect due to POLE2 deficiency
+234532001	1354646005	Anhidrotic ectodermal dysplasia with immune deficiency due to IKBA gain of function mutation
+234532001	1354649003	Autosomal recessive DNA repair defect due to LIG1 deficiency
+234532001	1354858008	Progressive microcephaly, seizures, cortical blindness, developmental delay with combined immunodeficiency due to DIAPH1 mutation
+234532001	1354861009	Lung disease, immunodeficiency, chromosome breakage syndrome
+234532001	1356782005	Autosomal recessive common variable immunodeficiency due to RAC2 deficiency
+234532001	1356823008	Constitutional mismatch repair deficiency syndrome due to PMS2 mutation
+234532001	1360083000	NOCARH syndrome
+234532001	1362020006	Hyperimmunoglobulin M syndrome type 3
+234532001	1363572000	Combined immunodeficiency due to FOXN1 haploinsufficiency
+234532001	1365687001	Autoinflammatory syndrome with pyogenic bacterial infection and amylopectinosis due to HOIP deficiency
+234532001	1366698006	Anhidrotic ectodermal dysplasia with immune deficiency due to IKBKB GOF mutation
+234532001	1370959009	Autosomal dominant predisposition to severe viral infection due to TLR3 deficiency
+234532001	1370960004	Autosomal recessive predisposition to severe viral infection due to TLR3 deficiency
+234532001	1371048007	Congenital neutropenia, combined immunodeficiency due to MKL1 deficiency
+234532001	1371049004	Autosomal recessive predisposition to severe viral infection due to UNC93B1 deficiency
+234532001	1371051000	Autosomal dominant predisposition to severe viral infection due to TRAF3 deficiency
+234532001	1371052007	Recurrent HSV-2 (herpes simplex virus 2) meningitis due to autosomal dominant ATG4A deficiency
+234532001	1371054008	Autosomal recessive mendelian susceptibility to mycobacterial disease due to IL23R deficiency
+234532001	1371275005	Autosomal recessive severe combined immunodeficiency due to DNA POLD3 deficiency
+234532001	1386281005	Oral hairy leukoplakia with immunodeficiency
+234532001	1386284002	Autosomal dominant severe congenital neutropenia due to GFI1 mutation
+234532001	1388546002	Combined immunodeficiency due to TBX1 mutation
+234532001	1388563003	Infection caused by Pneumocystis jirovecii with acquired immunodeficiency syndrome
+234532001	14333004	Alloimmune neonatal neutropenia
+234532001	16894671000119102	Immunoglobulin G deficiency due to monoclonal gammopathy of undetermined significance
+234532001	16894711000119103	Immunoglobulin G deficiency due to multiple myeloma
+234532001	17182001	Agranulocytosis
+234532001	18827005	Complement abnormality
+234532001	190959006	Hemophagocytic lymphohistiocytosis due to infection
+234532001	190979003	Selective immunoglobulin A deficiency
+234532001	190980000	Selective immunoglobulin M deficiency
+234532001	190981001	Selective immunoglobulin G deficiency
+234532001	190995003	Thymic aplasia or dysplasia with immunodeficiency
+234532001	190996002	Severe combined immunodeficiency with reticular dysgenesis
+234532001	190997006	Severe combined immunodeficiency with low T- and B-cell numbers
+234532001	190998001	Severe combined immunodeficiency with low or normal B-cell numbers
+234532001	191002000	Major histocompatibility complex class II deficiency
+234532001	191008001	Immunodeficiency following hereditary defective response to Epstein-Barr virus
+234532001	191009009	Hyperimmunoglobulin E syndrome
+234532001	191010004	Common variable immunodeficiency
+234532001	191011000	Common variable immunodeficiency with predominant abnormalities of B-cell numbers and functions
+234532001	191012007	Common variable immunodeficiency with predominant immunoregulatory T-cell disorders
+234532001	191013002	Common variable immunodeficiency with autoantibodies to B- or T-cells
+234532001	191018006	Lymphocyte function antigen-1 defect
+234532001	191338000	Primary splenic neutropenia
+234532001	191345000	Neonatal acquired neutropenia
+234532001	191347008	Cyclical neutropenia
+234532001	21527007	Chronic granulomatous disease, type IV
+234532001	22406001	SCID (severe combined immunodeficiency) due to absent lymphoid stem cells
+234532001	230202002	Vacuolar myelopathy
+234532001	23238000	Common variable agammaglobulinemia
+234532001	234146006	Hennekam syndrome
+234532001	234423001	Chronic benign neutropenia
+234532001	234424007	Metabolic neutropenia
+234532001	234425008	Autoimmune neutropenia
+234532001	234426009	Corticosteroid-induced neutrophilia
+234532001	234433009	Myeloperoxidase deficiency
+234532001	234437005	Hemophagocytic lymphohistiocytosis
+234532001	234532001	Immunodeficiency disorder
+234532001	234533006	X-linked agammaglobulinemia with growth hormone deficiency
+234532001	234534000	Autosomal agammaglobulinemia with absent B-cells
+234532001	234539005	Immunoglobulin heavy chain deficiency
+234532001	234540007	Selective immunoglobulin E deficiency
+234532001	234541006	Selective immunoglobulin D deficiency
+234532001	234542004	Selective immunoglobulin M and immunoglobulin A deficiency
+234532001	234543009	Immunoglobulin light chain deficiency
+234532001	234544003	Immunoglobulin subclass deficiency
+234532001	234546001	Immunoglobulin G2 deficiency
+234532001	234547005	Combined immunoglobulin G2 and G4 deficiency
+234532001	234548000	Immunoglobulin G3 deficiency
+234532001	234549008	Immunoglobulin G4 deficiency
+234532001	234550008	Immunoglobulin G1 deficiency
+234532001	234551007	Immunoglobulin A1 deficiency
+234532001	234552000	Immunoglobulin A2 deficiency
+234532001	234553005	Immunoglobulin-associated molecule deficiency
+234532001	234554004	Secretory piece deficiency
+234532001	234555003	Defective immunoglobulin glycosylation
+234532001	234556002	Specific antibody deficiency
+234532001	234557006	Anti-polysaccharide antibody deficiency
+234532001	234558001	Anti-Haemophilus influenzae type b capsular polysaccharide antibody deficiency
+234532001	234559009	Anti-pneumococcal polysaccharide antibody deficiency
+234532001	234560004	Anti-meningococcal polysaccharide A antibody deficiency
+234532001	234561000	Anti-meningococcal polysaccharide C antibody deficiency
+234532001	234562007	Anti-protein antibody deficiency
+234532001	234563002	Anti-staphylococcal antibody deficiency
+234532001	234564008	Primary immunoglobulin catabolism abnormality
+234532001	234565009	Immunoglobulin hypercatabolism
+234532001	234566005	Familial immunoglobulin hypercatabolism
+234532001	234570002	Severe combined immunodeficiency with maternofetal engraftment
+234532001	234571003	Warts, hypogammaglobulinemia, infections, and myelokathexis
+234532001	234572005	Benign combined immunodeficiency
+234532001	234573000	Phagocytic cell defect
+234532001	234574006	Disorder of phagocytic cell number
+234532001	234576008	Chronic familial neutropenia
+234532001	234577004	Lipochrome histiocytosis - familial
+234532001	234578009	Defective phagocytic cell opsonization
+234532001	234579001	Mannan-binding protein deficiency
+234532001	234580003	Defective phagocytic cell chemotaxis
+234532001	234581004	Defective phagocytic cell adhesion
+234532001	234582006	Leukocyte adhesion deficiency - type 1
+234532001	234583001	Leukocyte adhesion deficiency - type 2
+234532001	234584007	Tuftsin deficiency
+234532001	234585008	Defective phagocytic cell killing
+234532001	234586009	Leukocyte glucose-6-phosphate dehydrogenase deficiency
+234532001	234587000	Neutrophil lactoferrin deficiency
+234532001	234588005	Neutrophil secondary granule deficiency
+234532001	234589002	Glutathione synthetase deficiency
+234532001	234590006	Gluthathione peroxidase deficiency
+234532001	234591005	Combined phagocytic defect
+234532001	234593008	Classical complement pathway abnormality
+234532001	234594002	Complement 1q deficiency
+234532001	234595001	Complement 1q beta chain deficiency
+234532001	234596000	Complement 1q dysfunction
+234532001	234597009	Complement 1r deficiency
+234532001	234598004	Complement 1s deficiency
+234532001	234599007	Complement 2 deficiency
+234532001	234600005	Complement 4 deficiency
+234532001	234601009	Complement 4A deficiency
+234532001	234602002	Complement 4B deficiency
+234532001	234604001	Alternative pathway deficiency
+234532001	234605000	Factor B deficiency
+234532001	234607008	Factor D deficiency
+234532001	234608003	Terminal component deficiency
+234532001	234609006	Complement 5 deficiency
+234532001	234611002	Complement 6 deficiency
+234532001	234612009	Complement 7 deficiency
+234532001	234613004	Combined complement 6 and 7 deficiencies
+234532001	234614005	Complement 8 beta chain deficiency
+234532001	234615006	Complement 8 beta chain dysfunction
+234532001	234616007	Complement 8 alpha-gamma deficiency
+234532001	234617003	Complement 9 deficiency
+234532001	234618008	Complement regulatory factor defect
+234532001	234619000	Hereditary C1 esterase inhibitor deficiency - deficient factor
+234532001	234620006	Hereditary C1 esterase inhibitor deficiency - dysfunctional factor
+234532001	234621005	Complement factor I deficiency
+234532001	234622003	Factor H deficiency
+234532001	234623008	Complement 4 binding protein deficiency
+234532001	234624002	Decay accelerating factor deficiency
+234532001	234625001	Homologous restriction factor deficiency
+234532001	234626000	Complement 5a inhibitor deficiency
+234532001	234627009	Anaphylotoxin inactivator deficiency
+234532001	234628004	Complement receptor deficiency
+234532001	234629007	Complement receptor 1 deficiency
+234532001	234630002	Complement receptor 3 deficiency
+234532001	234631003	Immunodeficiency with major anomalies
+234532001	234632005	Immunodeficiency associated with chromosomal abnormality
+234532001	234633000	Centromeric instability of chromosomes 1,9 and 16 and immunodeficiency
+234532001	234634006	Chromosome 18 syndromes and antibody deficiency
+234532001	234635007	Chromosome 22 abnormalities with hypogammaglobulinemia
+234532001	234636008	Monosomy 22 and absence of immunoglobulin A
+234532001	234637004	Deletion of X-chromosome and hypogammaglobulinemia
+234532001	234638009	Microcephaly, normal intelligence and immunodeficiency
+234532001	234639001	Triple X syndrome, epilepsy, and hypogammaglobulinemia
+234532001	234640004	Immunodeficiency associated with 18p syndrome
+234532001	234641000	Immunodeficiency associated with multiple organ system abnormalities
+234532001	234642007	Age-related immunodeficiency
+234532001	234643002	Transient immunodeficiency of infancy
+234532001	234645009	Drug-induced immunodeficiency
+234532001	237926007	Glutathione synthase deficiency without 5-oxoprolinuria
+234532001	24181002	Aplasia of thymus gland with immunodeficiency
+234532001	24419001	Disorder of complement
+234532001	24743004	Complement deficiency disease
+234532001	247860002	Familial neutropenia
+234532001	248693006	Chronic idiopathic neutropenia
+234532001	24974008	Myelokathexis
+234532001	254067002	Immuno-osseous dysplasia
+234532001	254290004	Lymphoproliferative disorder following transplantation
+234532001	26252007	Chronic granulomatous disease, type IIA
+234532001	263661007	Complement 5 dysfunction
+234532001	267540007	Radiation agranulocytosis
+234532001	276576000	Neutropenia of the small for gestational age baby
+234532001	276628009	Chloramphenicol-induced neutropenia
+234532001	29260007	Immunoglobulin A deficiency
+234532001	29272001	Chronic granulomatous disease, type I
+234532001	302874002	Phagocytic cell dysfunction
+234532001	303011007	Neutropenic disorder
+234532001	312514006	Netherton syndrome
+234532001	31323000	Severe combined immunodeficiency disease
+234532001	32092008	Toxic neutropenia
+234532001	33286000	Secondary immune deficiency disorder
+234532001	3439009	SCID (severe combined immunodeficiency) due to absent peripheral T cell maturation
+234532001	350353007	De Vaal's syndrome
+234532001	350691000119103	Agranulocytosis due to and following administration of antineoplastic agent
+234532001	351287008	Reticular dysgenesis with congenital aleukocytosis
+234532001	36070007	Wiskott-Aldrich syndrome
+234532001	36138009	Congenital immunodeficiency disease
+234532001	362993009	Autosomal recessive SCID (severe combined immunodeficiency disease)
+234532001	363009005	Complement component deficiency
+234532001	363040003	Congenital immunodeficiency involving the hematopoietic system
+234532001	363265005	Predominant humoral immune deficiency
+234532001	36980009	SCID (severe combined immunodeficiency) due to absent adenosine deaminase
+234532001	37548006	Hypopigmentation-immunodeficiency disease
+234532001	387759001	Chronic granulomatous disease
+234532001	3902000	Non dose-related drug-induced neutropenia
+234532001	39112005	Glutathione synthase deficiency with 5-oxoprolinuria
+234532001	39674000	Familial C3B inhibitor deficiency syndrome
+234532001	398250003	Familial hemophagocytic lymphohistiocytosis
+234532001	40197009	Chronic granulomatous disease, type IA
+234532001	402791005	B-lymphocyte immunodeficiency
+234532001	402792003	T-lymphocyte immunodeficiency
+234532001	403835002	X-linked hyper-IgM syndrome
+234532001	403836001	Autosomal recessive hyperimmunoglobulin M syndrome
+234532001	403837005	Wiskott-Aldrich autosomal dominant variant syndrome
+234532001	409089005	Febrile neutropenia
+234532001	414850009	Neutrophilia disorder
+234532001	416729007	Neutropenia with AIDS (acquired immunodeficiency syndrome)
+234532001	41814009	Neutropenia with dysgranulopoiesis
+234532001	420244003	Encephalitis with AIDS (acquired immunodeficiency syndrome)
+234532001	420281004	Skin rash with AIDS (acquired immunodeficiency syndrome)
+234532001	420302007	Reticulosarcoma with AIDS (acquired immunodeficiency syndrome)
+234532001	420308006	Retinal vascular changes with AIDS (acquired immunodeficiency syndrome)
+234532001	420321004	Intestinal malabsorption with AIDS (acquired immunodeficiency syndrome)
+234532001	420384005	Hematopoietic system disease with AIDS (acquired immunodeficiency syndrome)
+234532001	420395004	Acute endocarditis with AIDS (acquired immunodeficiency syndrome)
+234532001	420452002	Myelopathy with AIDS (acquired immunodeficiency syndrome)
+234532001	420524008	Kaposi's sarcoma with AIDS (acquired immunodeficiency syndrome)
+234532001	420544002	Bacterial pneumonia with AIDS (acquired immunodeficiency syndrome)
+234532001	420549007	Salivary gland disease with AIDS (acquired immunodeficiency syndrome)
+234532001	420554003	Progressive multifocal leukoencephalopathy with AIDS (acquired immunodeficiency syndrome)
+234532001	420614009	Organic dementia with AIDS (acquired immunodeficiency syndrome)
+234532001	420658009	Radiculitis with AIDS (acquired immunodeficiency syndrome)
+234532001	420691000	Nutritional deficiency with AIDS (acquired immunodeficiency syndrome)
+234532001	420718004	Central nervous system demyelinating disease with AIDS (acquired immunodeficiency syndrome)
+234532001	420721002	Acquired immunodeficiency syndrome-associated disorder
+234532001	420764009	Salmonella infection with AIDS (acquired immunodeficiency syndrome)
+234532001	420774007	Organic brain syndrome with AIDS (acquired immunodeficiency syndrome)
+234532001	420787001	Pneumococcal pneumonia with AIDS (acquired immunodeficiency syndrome)
+234532001	420801006	Malaise with AIDS (acquired immunodeficiency syndrome)
+234532001	420818005	Mycobacteriosis with AIDS (acquired immunodeficiency syndrome)
+234532001	420877009	Dermatomycosis with AIDS (acquired immunodeficiency syndrome)
+234532001	420900006	Fatigue with AIDS (acquired immunodeficiency syndrome)
+234532001	420938005	Subacute endocarditis with AIDS (acquired immunodeficiency syndrome)
+234532001	420945005	Histoplasmosis with AIDS (acquired immunodeficiency syndrome)
+234532001	421023003	Presenile dementia with AIDS (acquired immunodeficiency syndrome)
+234532001	421047005	Candidiasis of lung with AIDS (acquired immunodeficiency syndrome)
+234532001	421077004	Disseminated candidiasis with AIDS (acquired immunodeficiency syndrome)
+234532001	421102007	Aplastic anemia with AIDS (acquired immunodeficiency syndrome)
+234532001	421230000	Hepatomegaly with AIDS (acquired immunodeficiency syndrome)
+234532001	421272004	Subacute myocarditis with AIDS (acquired immunodeficiency syndrome)
+234532001	421283008	Primary lymphoma of brain with AIDS (acquired immunodeficiency syndrome)
+234532001	421312009	Agranulocytosis with AIDS (acquired immunodeficiency syndrome)
+234532001	421315006	Myelitis with AIDS (acquired immunodeficiency syndrome)
+234532001	421394009	Skin disorder with AIDS (acquired immunodeficiency syndrome)
+234532001	421403008	Cryptococcosis with AIDS (acquired immunodeficiency syndrome)
+234532001	421415007	Subacute adenoviral encephalitis with AIDS (acquired immunodeficiency syndrome)
+234532001	421431004	Nocardiosis with AIDS (acquired immunodeficiency syndrome)
+234532001	421454008	Infectious gastroenteritis with AIDS (acquired immunodeficiency syndrome)
+234532001	421460008	Retinopathy with AIDS (acquired immunodeficiency syndrome)
+234532001	421508002	Viral pneumonia with AIDS (acquired immunodeficiency syndrome)
+234532001	421529006	Dementia with AIDS (acquired immunodeficiency syndrome)
+234532001	421571007	Tuberculosis with AIDS (acquired immunodeficiency syndrome)
+234532001	421597001	Polyneuropathy with AIDS (acquired immunodeficiency syndrome)
+234532001	421660003	Failure to thrive in infant with AIDS (acquired immunodeficiency syndrome)
+234532001	421671002	Pneumonia with AIDS (acquired immunodeficiency syndrome)
+234532001	421706001	Blindness with AIDS (acquired immunodeficiency syndrome)
+234532001	421708000	Infective arthritis with AIDS (acquired immunodeficiency syndrome)
+234532001	421710003	Candidiasis of mouth with AIDS (acquired immunodeficiency syndrome)
+234532001	421766003	Thrombocytopenia with AIDS (acquired immunodeficiency syndrome)
+234532001	421827003	Encephalopathy with AIDS (acquired immunodeficiency syndrome)
+234532001	421874007	Respiratory disorder with AIDS (acquired immunodeficiency syndrome)
+234532001	421883002	Strongyloidiasis with AIDS (acquired immunodeficiency syndrome)
+234532001	421929001	Myocarditis with AIDS (acquired immunodeficiency syndrome)
+234532001	421983003	Noninfectious gastroenteritis with AIDS (acquired immunodeficiency syndrome)
+234532001	421998001	Central nervous disorder with AIDS (acquired immunodeficiency syndrome)
+234532001	422012004	Neuritis with AIDS (acquired immunodeficiency syndrome)
+234532001	422089004	Encephalomyelitis with AIDS (acquired immunodeficiency syndrome)
+234532001	422127002	Herpes zoster with AIDS (acquired immunodeficiency syndrome)
+234532001	422136003	Neuralgia with AIDS (acquired immunodeficiency syndrome)
+234532001	422177004	Dyspnea with AIDS (acquired immunodeficiency syndrome)
+234532001	422189002	Low vision with AIDS (acquired immunodeficiency syndrome)
+234532001	422194002	Hyperhidrosis with AIDS (acquired immunodeficiency syndrome)
+234532001	422282000	Malignant neoplasm with AIDS (acquired immunodeficiency syndrome)
+234532001	422337001	Coccidioidomycosis with AIDS (acquired immunodeficiency syndrome)
+234532001	430478003	Macrophage activation syndrome
+234532001	442459007	Combined immunodeficiency disease
+234532001	4434006	Bloom syndrome
+234532001	445945000	Infectious disease with acquired immune deficiency syndrome
+234532001	445964006	Monomorphic posttransplant lymphoproliferative disorder
+234532001	449187006	Kappa light chain deficiency
+234532001	449384005	Lambda light chain deficiency
+234532001	44940001	Adenosine deaminase deficiency
+234532001	449853003	Interleukin-12 deficiency
+234532001	45390000	SCID (severe combined immunodeficiency) due to absent IL-2 (interleukin-2) production
+234532001	46359005	Neutropenia associated with infectious disease
+234532001	47144000	Acute neutrophilia
+234532001	47318007	Drug-induced neutropenia
+234532001	48119005	Dysplasia of thymus gland with immunodeficiency
+234532001	49555001	SCID (severe combined immunodeficiency) due to absent T cell receptor
+234532001	55444004	Transient neonatal neutropenia
+234532001	55602000	Nezelof's syndrome
+234532001	56918001	Dose-related drug-induced neutropenia
+234532001	58034007	Congenital hypergammaglobulinemia
+234532001	58606001	Primary immune deficiency disorder
+234532001	60743005	Purine-nucleoside phosphorylase deficiency
+234532001	62479008	AIDS
+234532001	63484008	Drug-induced neutrophilia
+234532001	65623009	Immune neutropenia
+234532001	65880007	X-linked agammaglobulinemia
+234532001	68504005	Ataxia-telangiectasia syndrome
+234532001	697965002	Cholangitis with AIDS (acquired immunodeficiency syndrome)
+234532001	699861000	Granulomatous inflammatory arthritis, dermatitis and uveitis, familial
+234532001	700053002	Sepsis with acquired immunodeficiency syndrome
+234532001	702444009	Autoimmune lymphoproliferative syndrome
+234532001	70349007	Pseudoneutrophilia
+234532001	703525006	Anhidrotic ectodermal dysplasia with immune deficiency
+234532001	703538003	Mannose-binding lectin deficiency
+234532001	703540008	Majeed syndrome
+234532001	707152007	Phagocytic immunodeficiency
+234532001	711480000	Activated PI3K-delta syndrome
+234532001	713444005	Hemophagocytic syndrome with human immunodeficiency virus infection
+234532001	713530002	Agranulocytosis co-occurrent with human immunodeficiency virus infection
+234532001	71436005	Periodic fever, immunodeficiency, thrombocytopenia syndrome
+234532001	715982006	Severe combined immunodeficiency due to DCLRE1C deficiency
+234532001	71610005	Neutrophilic leukemoid reaction
+234532001	716378008	Combined immunodeficiency due to ZAP70 deficiency
+234532001	716869006	Mendelian susceptibility to mycobacterial disease due to complete IL12RB1 deficiency
+234532001	716871006	Severe combined immunodeficiency due to deoxyribonucleic acid dependent protein kinase catalytic subunit deficiency
+234532001	717811007	Combined immunodeficiency due to CRAC (calcium release activated calcium) channel dysfunction
+234532001	718107000	T-cell negative B-cell positive severe combined immunodeficiency due to JAK3 deficiency
+234532001	718230004	Mendelian susceptibility to mycobacterial disease due to complete interferon gamma receptor 1 deficiency
+234532001	718232007	Pyogenic bacterial infection due to MyD88 deficiency
+234532001	718717004	Primary immunodeficiency syndrome due to p14 deficiency
+234532001	718882006	X-linked severe congenital neutropenia
+234532001	719685004	Absent thumb with short stature and immunodeficiency syndrome
+234532001	719814009	X-linked mendelian susceptibility to mycobacterial disease
+234532001	719824001	Vici syndrome
+234532001	719827008	X-linked immunoneurologic disorder
+234532001	720345008	Severe T-cell immunodeficiency, congenital alopecia, nail dystrophy syndrome
+234532001	720520009	Attenuated Chédiak-Higashi syndrome
+234532001	720853005	Severe combined immunodeficiency, microcephaly, growth retardation, sensitivity to ionizing radiation syndrome
+234532001	720986005	Anhidrotic ectodermal dysplasia, immunodeficiency, osteopetrosis, lymphedema syndrome
+234532001	721876004	Mendelian susceptibility to mycobacterial disease due to complete interferon gamma receptor 2 deficiency
+234532001	721877008	Mendelian susceptibility to mycobacterial disease due to complete interleukin 12 subunit beta deficiency
+234532001	721903007	Microcephaly, hypogammaglobulinemia, abnormal immunity syndrome
+234532001	721977007	Lung fibrosis, immunodeficiency, 46,XX gonadal dysgenesis syndrome
+234532001	722067005	Omenn syndrome
+234532001	722281001	Agammaglobulinemia, microcephaly, craniosynostosis, severe dermatitis syndrome
+234532001	722288007	Autoimmune enteropathy and endocrinopathy with susceptibility to chronic infection syndrome
+234532001	722290008	Autoimmune lymphoproliferative syndrome with recurrent viral infection
+234532001	722925004	Transient neonatal neutropenia due to congenital viral infection
+234532001	722926003	Transient neonatal neutropenia due to neonatal bacterial sepsis
+234532001	722956007	Early post-transplant lymphoproliferative disorder
+234532001	722957003	Reactive plasmacytic hyperplasia post-transplant lymphoproliferative disorder
+234532001	722958008	Infectious mononucleosis-like post-transplant lymphoproliferative disorder
+234532001	723334006	FADD-related immunodeficiency
+234532001	723384004	Mendelian susceptibility to mycobacterial disease due to complete ISG15 deficiency
+234532001	723385003	Mendelian susceptibility to mycobacterial disease due to partial IRF8 deficiency
+234532001	723386002	Mendelian susceptibility to mycobacterial disease due to partial STAT1 deficiency
+234532001	723443003	Neutrophil immunodeficiency syndrome
+234532001	723508002	RAS-associated autoimmune leukoproliferative disease
+234532001	723995003	Schimke immuno-osseous dysplasia
+234532001	724015007	Pyogenic arthritis, pyoderma gangrenosum, acne syndrome
+234532001	724177005	LIG4 syndrome
+234532001	724179008	Laron syndrome with immunodeficiency
+234532001	724275005	Primary immunodeficiency with natural killer cell deficiency and adrenal insufficiency
+234532001	724276006	X-linked immune dysregulation, polyendocrinopathy, enteropathy syndrome
+234532001	724361001	Hepatic veno-occlusive disease with immunodeficiency syndrome
+234532001	725135004	Combined immunodeficiency due to CD3gamma deficiency
+234532001	725136003	Major histocompatibility complex class I deficiency
+234532001	725137007	Neutropenia, monocytopenia, deafness syndrome
+234532001	725150008	Autosomal dominant mendelian susceptibility to mycobacterial disease due to partial interferon gamma receptor 1 deficiency
+234532001	725151007	Autosomal dominant mendelian susceptibility to mycobacterial disease due to partial interferon gamma receptor 2 deficiency
+234532001	725290000	Combined immunodeficiency due to partial RAG1 deficiency
+234532001	725431001	Autosomal recessive mendelian susceptibility to mycobacterial disease due to partial interferon gamma receptor 1 deficiency
+234532001	725432008	Autosomal recessive mendelian susceptibility to mycobacterial disease due to partial interferon gamma receptor 2 deficiency
+234532001	726078000	Sporadic Blau syndrome
+234532001	735434003	Acquired neutrophilia
+234532001	735435002	Constitutional neutrophilia
+234532001	735536003	Adult-onset immunodeficiency
+234532001	737307003	Natural-killer cell deficiency
+234532001	762316003	Polymorphic lymphoproliferative disorder following transplant
+234532001	76243000	Chronic granulomatous disease, type IVA
+234532001	763623001	Severe combined immunodeficiency due to CTPS1 deficiency
+234532001	763668009	Lichtenstein syndrome
+234532001	763713000	Idiopathic CD4 lymphocytopenia
+234532001	764858009	Isolated agammaglobulinemia
+234532001	764946008	Constitutional mismatch repair deficiency syndrome
+234532001	765145001	T cell negative B cell positive severe combined immunodeficiency due to gamma chain deficiency
+234532001	765188009	Severe combined immunodeficiency due to complete RAG1 and/or RAG2 deficiency
+234532001	765327005	Congenital sideroblastic anemia, B-cell immunodeficiency, periodic fever, developmental delay syndrome
+234532001	766705006	Immunodeficiency due to ficolin 3 deficiency
+234532001	766879006	Combined immunodeficiency due to OX40 deficiency
+234532001	766983005	Susceptibility to respiratory infection associated with CD8alpha chain mutation
+234532001	767658000	Neutropenia due to and following chemotherapy
+234532001	768560008	MDA5 deficiency
+234532001	770625006	Combined immunodeficiency with faciooculoskeletal anomalies syndrome
+234532001	770687001	Vasculitis due to adenosine deaminase 2 deficiency
+234532001	770785002	T-cell immunodeficiency with epidermodysplasia verruciformis
+234532001	770942003	Kostmann syndrome
+234532001	770947009	Autosomal dominant severe congenital neutropenia
+234532001	771073006	Lymphoproliferative disorder caused by methotrexate
+234532001	771078002	Immunodeficiency due to MASP-2 deficiency
+234532001	77121009	X-linked lymphoproliferative syndrome
+234532001	771309000	Autosomal recessive lymphoproliferative disease
+234532001	771333006	Immune dysregulation, inflammatory bowel disease, arthritis, recurrent infection syndrome
+234532001	771443008	Complement component 3 deficiency
+234532001	771479000	Combined immunodeficiency due to STK4 deficiency
+234532001	771515001	Facial dysmorphism, immunodeficiency, livedo, short stature syndrome
+234532001	772126000	Poikiloderma with neutropenia
+234532001	77330006	Chronic granulomatous disease, type II
+234532001	773404000	Roifman syndrome
+234532001	773488000	Combined immunodeficiency due to MALT1 deficiency
+234532001	773646003	PLCG2-associated antibody deficiency and immune dysregulation
+234532001	773662009	Neonatal inflammatory skin and bowel disease
+234532001	773664005	Deficiency in anterior pituitary function, variable immunodeficiency syndrome
+234532001	773702002	Sterile multifocal osteomyelitis with periostitis and pustulosis
+234532001	773730002	Osteopetrosis hypogammaglobulinemia syndrome
+234532001	774211005	Severe dermatitis, multiple allergies, metabolic wasting syndrome
+234532001	775909002	Congenital neutropenia, myelofibrosis, nephromegaly syndrome
+234532001	778023004	Syndromic multisystem autoimmune disease due to ITCH deficiency
+234532001	778024005	Monocytopenia with susceptibility to infections
+234532001	778027003	Primary CD59 deficiency
+234532001	778028008	Immunodeficiency due to CD25 deficiency
+234532001	778045003	Susceptibility to viral and mycobacterial infection
+234532001	782750002	T-cell receptor alpha-beta-positive T-cell deficiency
+234532001	782751003	Severe combined immunodeficiency due to IKK2 deficiency
+234532001	782759001	X-linked dyserythropoietic anemia with abnormal platelets and neutropenia
+234532001	782915004	Acquired hemophagocytic lymphohistiocytosis associated with malignant disease
+234532001	783007005	Recurrent Neisseria infection due to factor D deficiency
+234532001	783058007	Autosomal recessive severe congenital neutropenia due to G6PC3 deficiency
+234532001	783099001	RIDDLE syndrome
+234532001	783142006	Pancytopenia due to IKZF1 mutations
+234532001	783150002	Iatrogenic immunodeficiency-associated lymphoproliferative disorder
+234532001	783199003	Autosomal recessive severe congenital neutropenia due to JAGN1 deficiency
+234532001	783200000	Autosomal recessive severe congenital neutropenia due to CXCR2 deficiency
+234532001	783201001	Autosomal recessive severe congenital neutropenia due to CSF3R deficiency
+234532001	783205005	Alopecia antibody deficiency
+234532001	783245001	Primary immunodeficiency with post-measles-mumps-rubella vaccine viral infection
+234532001	783248004	Hyperimmunoglobulin M syndrome with susceptibility to opportunistic infection
+234532001	783249007	Hyperimmunoglobulin M syndrome without susceptibility to opportunistic infection
+234532001	783617001	Severe combined immunodeficiency due to LCK deficiency
+234532001	783621008	Immunodeficiency with factor I anomaly
+234532001	783743009	Combined immunodeficiency with granulomatosis
+234532001	78378009	Isoimmune neutropenia
+234532001	784339002	Deficiency of interleukin 36 receptor antagonist
+234532001	784340000	Combined immunodeficiency due to interleukin 21 receptor deficiency
+234532001	784392009	Adult chronic idiopathic neutropenia
+234532001	784393004	Adult-onset immunodeficiency with anti-interferon-gamma autoantibodies
+234532001	789777007	Short-limb skeletal dysplasia with severe combined immunodeficiency
+234532001	7990002	Immunoglobulinemia with isolated somatotropin deficiency
+234532001	80255009	Maternal transfer neutropenia
+234532001	80369006	Chronic neutrophilia
+234532001	81166004	Properdin deficiency disease
+234532001	818950005	Blau syndrome
+234532001	82286005	Hyperimmunoglobulin M syndrome
+234532001	82317007	Chronic granulomatous disease, type III
+234532001	829973009	Autoinflammatory syndrome with pyogenic bacterial infection and amylopectinosis
+234532001	840472009	Deficiency of immunoglobulin A with immunoglobulin G subclass deficiency
+234532001	88714009	Transient hypogammaglobulinemia of infancy
+234532001	89454001	Shwachman syndrome
+234532001	89655007	Congenital neutropenia
+234532001	950410381000119107	Immunodeficiency caused by long term therapeutic use of immunosuppressant
+234532001	987840791000119102	Adenosine deaminase 2 deficiency
+234532001	9893005	Immunodeficiency with thymoma
 234646005	1144907001	Late acute graft-versus-host disease
 234646005	1144908006	Late chronic graft-versus-host disease
 234646005	1144963000	Acute on chronic graft-versus-host disease
@@ -1664,6 +2310,15 @@ root	code	display
 234646005	444547006	Cutaneous graft-versus-host disease
 234646005	762618008	Bronchiolitis obliterans syndrome due to and after lung transplantation
 234646005	846606007	Graft versus host disease of liver
+24181002	24181002	Aplasia of thymus gland with immunodeficiency
+2631000119108	108631000119101	History of autologous bone marrow transplant
+2631000119108	152621000119105	History of allotransplantation of bone marrow
+2631000119108	2631000119108	History of bone marrow transplant
+293711000119108	293711000119108	History of islet cell transplant
+370388006	1264007008	Adenovirus infection in immunocompromised person
+370388006	370388006	Patient immunocompromised
+370391006	370391006	Patient immunosuppressed
+38013005	38013005	Immunosuppression
 399600009	397448007	Lymphoma involves a single lymph node region
 399600009	397449004	Lymphoma involves multiple lymph node regions
 399600009	397450004	Lymphoma involves spleen
@@ -1823,6 +2478,501 @@ root	code	display
 442459007	789777007	Short-limb skeletal dysplasia with severe combined immunodeficiency
 442459007	829973009	Autoinflammatory syndrome with pyogenic bacterial infection and amylopectinosis
 442459007	987840791000119102	Adenosine deaminase 2 deficiency
+58606001	1003381002	Onycho-tricho-dysplasia neutropenia syndrome
+58606001	105601003	Quantitative disorder of neutrophils
+58606001	105602005	Quantitative abnormality of granulocytes
+58606001	111396008	Chédiak-Higashi syndrome
+58606001	111584000	Reticular dysgenesis
+58606001	111585004	Neutropenia associated with autoimmune disease
+58606001	111587007	SCID due to absent IL-2 receptor
+58606001	1144929002	Secondary agranulocytosis
+58606001	1153417000	Secondary hemophagocytic lymphohistiocytosis
+58606001	1156296001	Acquired neutropenia
+58606001	1156300000	Benign ethnic neutropenia
+58606001	1156801007	Macrophage activation syndrome due to juvenile systemic onset arthritis
+58606001	1162263002	Complement component 8 deficiency
+58606001	1162505005	Agranulocytosis caused by antithyroid agent
+58606001	1162828001	X-linked lymphoproliferative disease due to SH2D1A deficiency
+58606001	1162830004	X-linked lymphoproliferative disease due to XIAP deficiency
+58606001	1172892009	Autosomal recessive mendelian susceptibility to mycobacterial disease due to complete RORgamma receptor mutation
+58606001	1172895006	Mendelian susceptibility to mycobacterial disease
+58606001	1173999006	IL21-related infantile inflammatory bowel disease
+58606001	1177173001	Congenital progressive bone marrow failure, B-cell immunodeficiency, skeletal dysplasia syndrome
+58606001	1177175008	Skeletal dysplasia, T-cell immunodeficiency, developmental delay syndrome
+58606001	1179284005	Severe combined immunodeficiency due to LAT deficiency
+58606001	1179285006	Combined immunodeficiency due to moesin deficiency
+58606001	1179286007	Combined immunodeficiency due to GINS1 deficiency
+58606001	1179288008	Combined immunodeficiency due to TFRC deficiency
+58606001	1179300002	BENTA disease
+58606001	1186652002	Inflammatory bowel disease, recurrent sinopulmonary infection syndrome
+58606001	1186654001	Immune dysregulation, inflammatory bowel disease, arthritis, recurrent infection, lymphopenia syndrome
+58606001	1186712009	Combined immunodeficiency due to CARMIL2 deficiency
+58606001	1186714005	Combined immunodeficiency due to ITK deficiency
+58606001	1186715006	Combined immunodeficiency due to CD70 deficiency
+58606001	1186719000	Predisposition to invasive fungal disease due to CARD9 deficiency
+58606001	1186720006	CEBPE-associated autoinflammation, immunodeficiency, neutrophil dysfunction syndrome
+58606001	1186721005	Infantile inflammatory bowel disease with neurological involvement
+58606001	1186725001	Warts, immunodeficiency, lymphedema, anogenital dysplasia syndrome
+58606001	1187233008	Leukocyte adhesion deficiency
+58606001	1187623009	PGM3-related congenital disorder of glycosylation
+58606001	1197205005	Combined immunodeficiency due to DOCK8 deficiency
+58606001	1197361002	Autoimmune lymphoproliferative syndrome due to CTLA4 haploinsufficiency
+58606001	1197362009	STAT3-related early-onset multisystem autoimmune disease
+58606001	1197366007	Autosomal recessive primary immunodeficiency with defective spontaneous natural killer cell cytotoxicity
+58606001	1197415001	Susceptibility to infection due to TYK2 deficiency
+58606001	1197428008	Combined immunodeficiency, enteropathy spectrum
+58606001	1197476009	Infantile-onset pulmonary alveolar proteinosis, hypogammaglobulinemia
+58606001	1197477000	Combined immunodeficiency due to LRBA deficiency
+58606001	1197478005	Primary immunodeficiency with multifaceted aberrant lymphoid immunity
+58606001	1197479002	DOCK2 deficiency
+58606001	1197482007	Susceptibility to localized juvenile periodontitis
+58606001	1197483002	Functional disorder of polymorphonuclear neutrophil
+58606001	1197594000	Periodic fever, infantile enterocolitis, autoinflammatory syndrome
+58606001	1222681008	Autoimmune hemolytic anemia, autoimmune thrombocytopenia, primary immunodeficiency syndrome
+58606001	1229940001	Autosomal recessive T-cell negative, B-cell positive severe combined immunodeficiency due to IL-7Ralpha deficiency
+58606001	1229941002	Autosomal recessive T-cell negative, B-cell positive severe combined immunodeficiency due to CD45 deficiency
+58606001	1229942009	Severe combined immunodeficiency due to CORO1A deficiency
+58606001	124950009	Disorder of immunoglobulin
+58606001	1254946006	Griscelli syndrome type 1
+58606001	1254947002	Griscelli syndrome type 3
+58606001	12631000119106	Immunoglobulin G deficiency
+58606001	1269234000	Predisposition to severe viral infection due to IRF7 deficiency
+58606001	1269277004	Leukocyte adhesion deficiency type III
+58606001	127067009	Stress neutrophilia
+58606001	1279842008	Autosomal recessive mendelian susceptibility to mycobacterial disease due to partial JAK1 deficiency
+58606001	1279887007	Complement hyperactivation, angiopathic thrombosis, protein losing enteropathy syndrome
+58606001	1290500002	Infection-associated macrophage activation syndrome
+58606001	129639005	Hereditary neutrophilia
+58606001	129641006	Chronic benign neutropenia of childhood
+58606001	129643009	Chronic hypoplastic neutropenia
+58606001	1297036006	Autosomal recessive agammaglobulinemia
+58606001	1335927007	T-cell negative B-cell positive severe combined immunodeficiency
+58606001	1336027001	Combined immunodeficiency due to RELA haploinsufficiency
+58606001	1336113009	CADINS disease
+58606001	1340041000	Combined immunodeficiency due to FCHO1 deficiency
+58606001	1340174002	Developmental delay, immunodeficiency, leukoencephalopathy, hypohomocysteinemia syndrome
+58606001	1342372000	Autosomal recessive hyper-IgE syndrome due to ZNF341 deficiency
+58606001	1350218008	Autosomal dominant combined immunodeficiency due to Aiolos deficiency
+58606001	1351209002	Autosomal recessive T- B+ severe combined immunodeficiency due to CD3D mutation
+58606001	1351210007	Autosomal recessive T- B+ severe combined immunodeficiency due to CD3E mutation
+58606001	1351211006	Autosomal recessive T- B+ severe combined immunodeficiency due to CD3Z mutation
+58606001	1351212004	Autosomal recessive T- B+ severe combined immunodeficiency due to SLP76 mutation
+58606001	1351235001	Autosomal dominant T-cell negative, B-cell negative severe combined immunodeficiency due to activated RAC2 defect
+58606001	1351236000	Autosomal recessive combined immunodeficiency due to ICOS deficiency
+58606001	1351245004	Autosomal recessive combined immunodeficiency due to ICOSLG deficiency
+58606001	1351267003	Autosomal recessive common variable immunodeficiency due to CD81 deficiency
+58606001	1351268008	Common variable immunodeficiency due to TACI deficiency
+58606001	1351324009	Autosomal dominant combined immunodeficiency due to ERBIN deficiency
+58606001	1351325005	Autosomal dominant combined immunodeficiency due to partial IL6ST deficiency
+58606001	1351326006	Autosomal dominant hyper-IgE syndrome due to STAT3 deficiency
+58606001	1351327002	Autosomal recessive combined immunodeficiency due to IL6R deficiency
+58606001	1351328007	Autosomal recessive combined immunodeficiency due to complete IL6ST deficiency
+58606001	1351329004	Autosomal recessive combined immunodeficiency due to partial IL6ST deficiency
+58606001	1351332001	Autosomal recessive combined immunodeficiency due to POLD1 mutation
+58606001	1351333006	Autosomal recessive combined immunodeficiency due to POLD2 mutation
+58606001	1351341006	Autosomal recessive combined immunodeficiency due to MCM10 deficiency
+58606001	1351351007	Major histocompatibility complex class I deficiency due to B2M mutation
+58606001	1351354004	Major histocompatibility complex class I deficiency due to TAP1 mutation
+58606001	1351355003	Major histocompatibility complex class I deficiency due to TAP2 mutation
+58606001	1351356002	Major histocompatibility complex class I deficiency due to TAPBP mutation
+58606001	1351501003	Major histocompatibility complex class II deficiency due to RFXAP mutation
+58606001	1351502005	Major histocompatibility complex class II deficiency due to CIITA mutation
+58606001	1351503000	Major histocompatibility complex class II deficiency due to RFXANK mutation
+58606001	1351504006	Major histocompatibility complex class II deficiency due to RFX5 mutation
+58606001	1351569004	Autosomal recessive hyperimmunoglobulin M syndrome due to UNG deficiency
+58606001	1351570003	Autosomal dominant hyperimmunoglobulin M syndrome due to AID deficiency
+58606001	1351572006	Autosomal recessive hyperimmunoglobulin M syndrome due to AID deficiency
+58606001	1351573001	Autosomal recessive hyperimmunoglobulin M syndrome due to APRIL deficiency
+58606001	1351575008	Autosomal recessive hyperimmunoglobulin M syndrome due to CTNNBL1 deficiency
+58606001	1351576009	Autosomal recessive hyperimmunoglobulin M syndrome due to MSH6 deficiency
+58606001	1351577000	Autosomal recessive hyperimmunoglobulin M syndrome due to INO80 deficiency
+58606001	1351613000	Severe combined immunodeficiency due to BCL11B deficiency
+58606001	1351642008	X-linked common variable immunodeficiency due to SH3KBP1 deficiency
+58606001	1351650004	Autosomal recessive combined immunodeficiency due to RELB mutation
+58606001	1351651000	X-linked combined immunodeficiency due to SASH3 deficiency
+58606001	1351652007	Autosomal recessive combined immunodeficiency due to COPG1 deficiency
+58606001	1351665003	Autosomal recessive agammaglobulinemia due to SLC39A7 deficiency
+58606001	1351667006	Autosomal recessive agammaglobulinemia due to E47 transcription factor deficiency
+58606001	1351668001	Autosomal dominant agammaglobulinemia due to E47 transcription factor deficiency
+58606001	1351669009	Autosomal recessive agammaglobulinemia due to p85 deficiency
+58606001	1351670005	Autosomal recessive agammaglobulinemia due to p110 delta deficiency
+58606001	1351671009	Autosomal recessive agammaglobulinemia due to BLNK deficiency
+58606001	1351672002	Autosomal recessive agammaglobulinemia due to lambda 5 deficiency
+58606001	1351675000	Autosomal recessive agammaglobulinemia due to immunoglobulin heavy chain mu constant region deficiency
+58606001	1351678003	Autosomal recessive agammaglobulinemia due to immunoglobulin beta deficiency
+58606001	1351679006	Autosomal recessive agammaglobulinemia due to immunoglobulin alpha deficiency
+58606001	1351727000	Autosomal recessive combined immunodeficiency due to CD28 mutation
+58606001	1351776006	Autosomal recessive combined immunodeficiency due to WIP deficiency
+58606001	1351778007	Autosomal recessive combined immunodeficiency due to Arp2/3-mediated filament branching defect
+58606001	1351779004	Autosomal dominant combined immunodeficiency due to STAT5b mutation
+58606001	1351780001	Autosomal recessive combined immunodeficiency due to REL mutation
+58606001	1351781002	Autosomal recessive combined immunodeficiency due to BCL10 mutation
+58606001	1351800009	Autosomal recessive combined immunodeficiency due to CHUK mutation
+58606001	1351801008	Combined immunodeficiency due to IKZF2 mutation
+58606001	1351802001	Autosomal recessive combined immunodeficiency due to ITPKB mutation
+58606001	1351804000	Autosomal recessive combined immunodeficiency due to PAX1 mutation
+58606001	1351844007	Early-onset autoimmunity, autoinflammation, immunodeficiency syndrome due to SOCS1 haploinsufficiency
+58606001	1351853000	Familial hyperinflammatory lymphoproliferative immunodeficiency
+58606001	1351892007	Combined immunodeficiency due to CARD11 deficiency
+58606001	1351946008	Autosomal recessive combined immunodeficiency due to MAN2B2 mutation
+58606001	1351960005	Autosomal recessive common variable immunodeficiency due to CD20 mutation
+58606001	1351961009	Autosomal recessive common variable immunodeficiency due to CD21 mutation
+58606001	1352023006	Autosomal recessive combined variable immunodeficiency due to BAFF receptor deficiency
+58606001	1352026003	Autosomal dominant combined variable immunodeficiency due to TWEAK mutation
+58606001	1354416002	Autosomal dominant combined variable immunodeficiency due to NFKB1 mutation
+58606001	1354420003	Autosomal dominant combined variable immunodeficiency due to IRF2BP2 mutation
+58606001	1354472008	Autosomal recessive combined variable immunodeficiency due to ARHGEF1 mutation
+58606001	1354480001	Autosomal dominant combined variable immunodeficiency due to SEC61A1 mutation
+58606001	1354483004	Autosomal recessive combined variable immunodeficiency due to PIK3CG mutation
+58606001	1354596000	Autosomal recessive common variable immunodeficiency due to POU2AF1 mutation
+58606001	1354597009	Autosomal recessive DNA repair defect due to POLE2 deficiency
+58606001	1354646005	Anhidrotic ectodermal dysplasia with immune deficiency due to IKBA gain of function mutation
+58606001	1354649003	Autosomal recessive DNA repair defect due to LIG1 deficiency
+58606001	1354858008	Progressive microcephaly, seizures, cortical blindness, developmental delay with combined immunodeficiency due to DIAPH1 mutation
+58606001	1354861009	Lung disease, immunodeficiency, chromosome breakage syndrome
+58606001	1356782005	Autosomal recessive common variable immunodeficiency due to RAC2 deficiency
+58606001	1356823008	Constitutional mismatch repair deficiency syndrome due to PMS2 mutation
+58606001	1360083000	NOCARH syndrome
+58606001	1362020006	Hyperimmunoglobulin M syndrome type 3
+58606001	1363572000	Combined immunodeficiency due to FOXN1 haploinsufficiency
+58606001	1365687001	Autoinflammatory syndrome with pyogenic bacterial infection and amylopectinosis due to HOIP deficiency
+58606001	1366698006	Anhidrotic ectodermal dysplasia with immune deficiency due to IKBKB GOF mutation
+58606001	1370959009	Autosomal dominant predisposition to severe viral infection due to TLR3 deficiency
+58606001	1370960004	Autosomal recessive predisposition to severe viral infection due to TLR3 deficiency
+58606001	1371048007	Congenital neutropenia, combined immunodeficiency due to MKL1 deficiency
+58606001	1371049004	Autosomal recessive predisposition to severe viral infection due to UNC93B1 deficiency
+58606001	1371051000	Autosomal dominant predisposition to severe viral infection due to TRAF3 deficiency
+58606001	1371052007	Recurrent HSV-2 (herpes simplex virus 2) meningitis due to autosomal dominant ATG4A deficiency
+58606001	1371054008	Autosomal recessive mendelian susceptibility to mycobacterial disease due to IL23R deficiency
+58606001	1371275005	Autosomal recessive severe combined immunodeficiency due to DNA POLD3 deficiency
+58606001	1386284002	Autosomal dominant severe congenital neutropenia due to GFI1 mutation
+58606001	1388546002	Combined immunodeficiency due to TBX1 mutation
+58606001	14333004	Alloimmune neonatal neutropenia
+58606001	16894671000119102	Immunoglobulin G deficiency due to monoclonal gammopathy of undetermined significance
+58606001	16894711000119103	Immunoglobulin G deficiency due to multiple myeloma
+58606001	17182001	Agranulocytosis
+58606001	18827005	Complement abnormality
+58606001	190959006	Hemophagocytic lymphohistiocytosis due to infection
+58606001	190979003	Selective immunoglobulin A deficiency
+58606001	190980000	Selective immunoglobulin M deficiency
+58606001	190981001	Selective immunoglobulin G deficiency
+58606001	190996002	Severe combined immunodeficiency with reticular dysgenesis
+58606001	190997006	Severe combined immunodeficiency with low T- and B-cell numbers
+58606001	190998001	Severe combined immunodeficiency with low or normal B-cell numbers
+58606001	191002000	Major histocompatibility complex class II deficiency
+58606001	191009009	Hyperimmunoglobulin E syndrome
+58606001	191010004	Common variable immunodeficiency
+58606001	191011000	Common variable immunodeficiency with predominant abnormalities of B-cell numbers and functions
+58606001	191012007	Common variable immunodeficiency with predominant immunoregulatory T-cell disorders
+58606001	191013002	Common variable immunodeficiency with autoantibodies to B- or T-cells
+58606001	191338000	Primary splenic neutropenia
+58606001	191345000	Neonatal acquired neutropenia
+58606001	191347008	Cyclical neutropenia
+58606001	21527007	Chronic granulomatous disease, type IV
+58606001	22406001	SCID (severe combined immunodeficiency) due to absent lymphoid stem cells
+58606001	23238000	Common variable agammaglobulinemia
+58606001	234146006	Hennekam syndrome
+58606001	234423001	Chronic benign neutropenia
+58606001	234424007	Metabolic neutropenia
+58606001	234425008	Autoimmune neutropenia
+58606001	234426009	Corticosteroid-induced neutrophilia
+58606001	234433009	Myeloperoxidase deficiency
+58606001	234437005	Hemophagocytic lymphohistiocytosis
+58606001	234539005	Immunoglobulin heavy chain deficiency
+58606001	234540007	Selective immunoglobulin E deficiency
+58606001	234541006	Selective immunoglobulin D deficiency
+58606001	234542004	Selective immunoglobulin M and immunoglobulin A deficiency
+58606001	234543009	Immunoglobulin light chain deficiency
+58606001	234544003	Immunoglobulin subclass deficiency
+58606001	234546001	Immunoglobulin G2 deficiency
+58606001	234547005	Combined immunoglobulin G2 and G4 deficiency
+58606001	234548000	Immunoglobulin G3 deficiency
+58606001	234549008	Immunoglobulin G4 deficiency
+58606001	234550008	Immunoglobulin G1 deficiency
+58606001	234551007	Immunoglobulin A1 deficiency
+58606001	234552000	Immunoglobulin A2 deficiency
+58606001	234553005	Immunoglobulin-associated molecule deficiency
+58606001	234554004	Secretory piece deficiency
+58606001	234555003	Defective immunoglobulin glycosylation
+58606001	234556002	Specific antibody deficiency
+58606001	234557006	Anti-polysaccharide antibody deficiency
+58606001	234558001	Anti-Haemophilus influenzae type b capsular polysaccharide antibody deficiency
+58606001	234559009	Anti-pneumococcal polysaccharide antibody deficiency
+58606001	234560004	Anti-meningococcal polysaccharide A antibody deficiency
+58606001	234561000	Anti-meningococcal polysaccharide C antibody deficiency
+58606001	234562007	Anti-protein antibody deficiency
+58606001	234563002	Anti-staphylococcal antibody deficiency
+58606001	234564008	Primary immunoglobulin catabolism abnormality
+58606001	234565009	Immunoglobulin hypercatabolism
+58606001	234566005	Familial immunoglobulin hypercatabolism
+58606001	234570002	Severe combined immunodeficiency with maternofetal engraftment
+58606001	234571003	Warts, hypogammaglobulinemia, infections, and myelokathexis
+58606001	234572005	Benign combined immunodeficiency
+58606001	234573000	Phagocytic cell defect
+58606001	234574006	Disorder of phagocytic cell number
+58606001	234576008	Chronic familial neutropenia
+58606001	234577004	Lipochrome histiocytosis - familial
+58606001	234578009	Defective phagocytic cell opsonization
+58606001	234579001	Mannan-binding protein deficiency
+58606001	234580003	Defective phagocytic cell chemotaxis
+58606001	234581004	Defective phagocytic cell adhesion
+58606001	234582006	Leukocyte adhesion deficiency - type 1
+58606001	234583001	Leukocyte adhesion deficiency - type 2
+58606001	234584007	Tuftsin deficiency
+58606001	234585008	Defective phagocytic cell killing
+58606001	234586009	Leukocyte glucose-6-phosphate dehydrogenase deficiency
+58606001	234587000	Neutrophil lactoferrin deficiency
+58606001	234588005	Neutrophil secondary granule deficiency
+58606001	234589002	Glutathione synthetase deficiency
+58606001	234590006	Gluthathione peroxidase deficiency
+58606001	234591005	Combined phagocytic defect
+58606001	234593008	Classical complement pathway abnormality
+58606001	234594002	Complement 1q deficiency
+58606001	234595001	Complement 1q beta chain deficiency
+58606001	234596000	Complement 1q dysfunction
+58606001	234597009	Complement 1r deficiency
+58606001	234598004	Complement 1s deficiency
+58606001	234599007	Complement 2 deficiency
+58606001	234600005	Complement 4 deficiency
+58606001	234601009	Complement 4A deficiency
+58606001	234602002	Complement 4B deficiency
+58606001	234604001	Alternative pathway deficiency
+58606001	234605000	Factor B deficiency
+58606001	234607008	Factor D deficiency
+58606001	234608003	Terminal component deficiency
+58606001	234609006	Complement 5 deficiency
+58606001	234611002	Complement 6 deficiency
+58606001	234612009	Complement 7 deficiency
+58606001	234613004	Combined complement 6 and 7 deficiencies
+58606001	234614005	Complement 8 beta chain deficiency
+58606001	234615006	Complement 8 beta chain dysfunction
+58606001	234616007	Complement 8 alpha-gamma deficiency
+58606001	234617003	Complement 9 deficiency
+58606001	234618008	Complement regulatory factor defect
+58606001	234619000	Hereditary C1 esterase inhibitor deficiency - deficient factor
+58606001	234620006	Hereditary C1 esterase inhibitor deficiency - dysfunctional factor
+58606001	234621005	Complement factor I deficiency
+58606001	234622003	Factor H deficiency
+58606001	234623008	Complement 4 binding protein deficiency
+58606001	234624002	Decay accelerating factor deficiency
+58606001	234625001	Homologous restriction factor deficiency
+58606001	234626000	Complement 5a inhibitor deficiency
+58606001	234627009	Anaphylotoxin inactivator deficiency
+58606001	234628004	Complement receptor deficiency
+58606001	234629007	Complement receptor 1 deficiency
+58606001	234630002	Complement receptor 3 deficiency
+58606001	234631003	Immunodeficiency with major anomalies
+58606001	234632005	Immunodeficiency associated with chromosomal abnormality
+58606001	234633000	Centromeric instability of chromosomes 1,9 and 16 and immunodeficiency
+58606001	234634006	Chromosome 18 syndromes and antibody deficiency
+58606001	234635007	Chromosome 22 abnormalities with hypogammaglobulinemia
+58606001	234636008	Monosomy 22 and absence of immunoglobulin A
+58606001	234637004	Deletion of X-chromosome and hypogammaglobulinemia
+58606001	234638009	Microcephaly, normal intelligence and immunodeficiency
+58606001	234639001	Triple X syndrome, epilepsy, and hypogammaglobulinemia
+58606001	234640004	Immunodeficiency associated with 18p syndrome
+58606001	234641000	Immunodeficiency associated with multiple organ system abnormalities
+58606001	237926007	Glutathione synthase deficiency without 5-oxoprolinuria
+58606001	24419001	Disorder of complement
+58606001	24743004	Complement deficiency disease
+58606001	247860002	Familial neutropenia
+58606001	248693006	Chronic idiopathic neutropenia
+58606001	24974008	Myelokathexis
+58606001	254067002	Immuno-osseous dysplasia
+58606001	26252007	Chronic granulomatous disease, type IIA
+58606001	263661007	Complement 5 dysfunction
+58606001	267540007	Radiation agranulocytosis
+58606001	276576000	Neutropenia of the small for gestational age baby
+58606001	276628009	Chloramphenicol-induced neutropenia
+58606001	29260007	Immunoglobulin A deficiency
+58606001	29272001	Chronic granulomatous disease, type I
+58606001	302874002	Phagocytic cell dysfunction
+58606001	303011007	Neutropenic disorder
+58606001	312514006	Netherton syndrome
+58606001	31323000	Severe combined immunodeficiency disease
+58606001	32092008	Toxic neutropenia
+58606001	3439009	SCID (severe combined immunodeficiency) due to absent peripheral T cell maturation
+58606001	350353007	De Vaal's syndrome
+58606001	350691000119103	Agranulocytosis due to and following administration of antineoplastic agent
+58606001	351287008	Reticular dysgenesis with congenital aleukocytosis
+58606001	36070007	Wiskott-Aldrich syndrome
+58606001	362993009	Autosomal recessive SCID (severe combined immunodeficiency disease)
+58606001	363265005	Predominant humoral immune deficiency
+58606001	36980009	SCID (severe combined immunodeficiency) due to absent adenosine deaminase
+58606001	37548006	Hypopigmentation-immunodeficiency disease
+58606001	387759001	Chronic granulomatous disease
+58606001	3902000	Non dose-related drug-induced neutropenia
+58606001	39112005	Glutathione synthase deficiency with 5-oxoprolinuria
+58606001	39674000	Familial C3B inhibitor deficiency syndrome
+58606001	398250003	Familial hemophagocytic lymphohistiocytosis
+58606001	40197009	Chronic granulomatous disease, type IA
+58606001	403835002	X-linked hyper-IgM syndrome
+58606001	403836001	Autosomal recessive hyperimmunoglobulin M syndrome
+58606001	403837005	Wiskott-Aldrich autosomal dominant variant syndrome
+58606001	409089005	Febrile neutropenia
+58606001	414850009	Neutrophilia disorder
+58606001	416729007	Neutropenia with AIDS (acquired immunodeficiency syndrome)
+58606001	41814009	Neutropenia with dysgranulopoiesis
+58606001	421312009	Agranulocytosis with AIDS (acquired immunodeficiency syndrome)
+58606001	430478003	Macrophage activation syndrome
+58606001	442459007	Combined immunodeficiency disease
+58606001	4434006	Bloom syndrome
+58606001	449187006	Kappa light chain deficiency
+58606001	449384005	Lambda light chain deficiency
+58606001	44940001	Adenosine deaminase deficiency
+58606001	449853003	Interleukin-12 deficiency
+58606001	45390000	SCID (severe combined immunodeficiency) due to absent IL-2 (interleukin-2) production
+58606001	46359005	Neutropenia associated with infectious disease
+58606001	47144000	Acute neutrophilia
+58606001	47318007	Drug-induced neutropenia
+58606001	49555001	SCID (severe combined immunodeficiency) due to absent T cell receptor
+58606001	55444004	Transient neonatal neutropenia
+58606001	55602000	Nezelof's syndrome
+58606001	56918001	Dose-related drug-induced neutropenia
+58606001	58606001	Primary immune deficiency disorder
+58606001	63484008	Drug-induced neutrophilia
+58606001	65623009	Immune neutropenia
+58606001	65880007	X-linked agammaglobulinemia
+58606001	68504005	Ataxia-telangiectasia syndrome
+58606001	699861000	Granulomatous inflammatory arthritis, dermatitis and uveitis, familial
+58606001	702444009	Autoimmune lymphoproliferative syndrome
+58606001	70349007	Pseudoneutrophilia
+58606001	703525006	Anhidrotic ectodermal dysplasia with immune deficiency
+58606001	703538003	Mannose-binding lectin deficiency
+58606001	703540008	Majeed syndrome
+58606001	711480000	Activated PI3K-delta syndrome
+58606001	713444005	Hemophagocytic syndrome with human immunodeficiency virus infection
+58606001	713530002	Agranulocytosis co-occurrent with human immunodeficiency virus infection
+58606001	71436005	Periodic fever, immunodeficiency, thrombocytopenia syndrome
+58606001	715982006	Severe combined immunodeficiency due to DCLRE1C deficiency
+58606001	71610005	Neutrophilic leukemoid reaction
+58606001	716378008	Combined immunodeficiency due to ZAP70 deficiency
+58606001	716869006	Mendelian susceptibility to mycobacterial disease due to complete IL12RB1 deficiency
+58606001	716871006	Severe combined immunodeficiency due to deoxyribonucleic acid dependent protein kinase catalytic subunit deficiency
+58606001	717811007	Combined immunodeficiency due to CRAC (calcium release activated calcium) channel dysfunction
+58606001	718107000	T-cell negative B-cell positive severe combined immunodeficiency due to JAK3 deficiency
+58606001	718230004	Mendelian susceptibility to mycobacterial disease due to complete interferon gamma receptor 1 deficiency
+58606001	718232007	Pyogenic bacterial infection due to MyD88 deficiency
+58606001	718717004	Primary immunodeficiency syndrome due to p14 deficiency
+58606001	718882006	X-linked severe congenital neutropenia
+58606001	719685004	Absent thumb with short stature and immunodeficiency syndrome
+58606001	719814009	X-linked mendelian susceptibility to mycobacterial disease
+58606001	719824001	Vici syndrome
+58606001	719827008	X-linked immunoneurologic disorder
+58606001	720345008	Severe T-cell immunodeficiency, congenital alopecia, nail dystrophy syndrome
+58606001	720520009	Attenuated Chédiak-Higashi syndrome
+58606001	720853005	Severe combined immunodeficiency, microcephaly, growth retardation, sensitivity to ionizing radiation syndrome
+58606001	720986005	Anhidrotic ectodermal dysplasia, immunodeficiency, osteopetrosis, lymphedema syndrome
+58606001	721876004	Mendelian susceptibility to mycobacterial disease due to complete interferon gamma receptor 2 deficiency
+58606001	721877008	Mendelian susceptibility to mycobacterial disease due to complete interleukin 12 subunit beta deficiency
+58606001	721903007	Microcephaly, hypogammaglobulinemia, abnormal immunity syndrome
+58606001	721977007	Lung fibrosis, immunodeficiency, 46,XX gonadal dysgenesis syndrome
+58606001	722067005	Omenn syndrome
+58606001	722288007	Autoimmune enteropathy and endocrinopathy with susceptibility to chronic infection syndrome
+58606001	722290008	Autoimmune lymphoproliferative syndrome with recurrent viral infection
+58606001	722925004	Transient neonatal neutropenia due to congenital viral infection
+58606001	722926003	Transient neonatal neutropenia due to neonatal bacterial sepsis
+58606001	723334006	FADD-related immunodeficiency
+58606001	723384004	Mendelian susceptibility to mycobacterial disease due to complete ISG15 deficiency
+58606001	723385003	Mendelian susceptibility to mycobacterial disease due to partial IRF8 deficiency
+58606001	723386002	Mendelian susceptibility to mycobacterial disease due to partial STAT1 deficiency
+58606001	723443003	Neutrophil immunodeficiency syndrome
+58606001	723508002	RAS-associated autoimmune leukoproliferative disease
+58606001	723995003	Schimke immuno-osseous dysplasia
+58606001	724015007	Pyogenic arthritis, pyoderma gangrenosum, acne syndrome
+58606001	724177005	LIG4 syndrome
+58606001	724179008	Laron syndrome with immunodeficiency
+58606001	724275005	Primary immunodeficiency with natural killer cell deficiency and adrenal insufficiency
+58606001	724276006	X-linked immune dysregulation, polyendocrinopathy, enteropathy syndrome
+58606001	724361001	Hepatic veno-occlusive disease with immunodeficiency syndrome
+58606001	725135004	Combined immunodeficiency due to CD3gamma deficiency
+58606001	725136003	Major histocompatibility complex class I deficiency
+58606001	725137007	Neutropenia, monocytopenia, deafness syndrome
+58606001	725150008	Autosomal dominant mendelian susceptibility to mycobacterial disease due to partial interferon gamma receptor 1 deficiency
+58606001	725151007	Autosomal dominant mendelian susceptibility to mycobacterial disease due to partial interferon gamma receptor 2 deficiency
+58606001	725290000	Combined immunodeficiency due to partial RAG1 deficiency
+58606001	725431001	Autosomal recessive mendelian susceptibility to mycobacterial disease due to partial interferon gamma receptor 1 deficiency
+58606001	725432008	Autosomal recessive mendelian susceptibility to mycobacterial disease due to partial interferon gamma receptor 2 deficiency
+58606001	726078000	Sporadic Blau syndrome
+58606001	735434003	Acquired neutrophilia
+58606001	735435002	Constitutional neutrophilia
+58606001	76243000	Chronic granulomatous disease, type IVA
+58606001	763623001	Severe combined immunodeficiency due to CTPS1 deficiency
+58606001	763668009	Lichtenstein syndrome
+58606001	763713000	Idiopathic CD4 lymphocytopenia
+58606001	764858009	Isolated agammaglobulinemia
+58606001	764946008	Constitutional mismatch repair deficiency syndrome
+58606001	765145001	T cell negative B cell positive severe combined immunodeficiency due to gamma chain deficiency
+58606001	765188009	Severe combined immunodeficiency due to complete RAG1 and/or RAG2 deficiency
+58606001	765327005	Congenital sideroblastic anemia, B-cell immunodeficiency, periodic fever, developmental delay syndrome
+58606001	766705006	Immunodeficiency due to ficolin 3 deficiency
+58606001	766879006	Combined immunodeficiency due to OX40 deficiency
+58606001	766983005	Susceptibility to respiratory infection associated with CD8alpha chain mutation
+58606001	767658000	Neutropenia due to and following chemotherapy
+58606001	768560008	MDA5 deficiency
+58606001	770625006	Combined immunodeficiency with faciooculoskeletal anomalies syndrome
+58606001	770687001	Vasculitis due to adenosine deaminase 2 deficiency
+58606001	770785002	T-cell immunodeficiency with epidermodysplasia verruciformis
+58606001	770942003	Kostmann syndrome
+58606001	770947009	Autosomal dominant severe congenital neutropenia
+58606001	771078002	Immunodeficiency due to MASP-2 deficiency
+58606001	77121009	X-linked lymphoproliferative syndrome
+58606001	771309000	Autosomal recessive lymphoproliferative disease
+58606001	771333006	Immune dysregulation, inflammatory bowel disease, arthritis, recurrent infection syndrome
+58606001	771443008	Complement component 3 deficiency
+58606001	771479000	Combined immunodeficiency due to STK4 deficiency
+58606001	771515001	Facial dysmorphism, immunodeficiency, livedo, short stature syndrome
+58606001	772126000	Poikiloderma with neutropenia
+58606001	77330006	Chronic granulomatous disease, type II
+58606001	773404000	Roifman syndrome
+58606001	773488000	Combined immunodeficiency due to MALT1 deficiency
+58606001	773646003	PLCG2-associated antibody deficiency and immune dysregulation
+58606001	773662009	Neonatal inflammatory skin and bowel disease
+58606001	773664005	Deficiency in anterior pituitary function, variable immunodeficiency syndrome
+58606001	773702002	Sterile multifocal osteomyelitis with periostitis and pustulosis
+58606001	773730002	Osteopetrosis hypogammaglobulinemia syndrome
+58606001	774211005	Severe dermatitis, multiple allergies, metabolic wasting syndrome
+58606001	775909002	Congenital neutropenia, myelofibrosis, nephromegaly syndrome
+58606001	778023004	Syndromic multisystem autoimmune disease due to ITCH deficiency
+58606001	778024005	Monocytopenia with susceptibility to infections
+58606001	778027003	Primary CD59 deficiency
+58606001	778028008	Immunodeficiency due to CD25 deficiency
+58606001	778045003	Susceptibility to viral and mycobacterial infection
+58606001	782750002	T-cell receptor alpha-beta-positive T-cell deficiency
+58606001	782751003	Severe combined immunodeficiency due to IKK2 deficiency
+58606001	782759001	X-linked dyserythropoietic anemia with abnormal platelets and neutropenia
+58606001	782915004	Acquired hemophagocytic lymphohistiocytosis associated with malignant disease
+58606001	783007005	Recurrent Neisseria infection due to factor D deficiency
+58606001	783058007	Autosomal recessive severe congenital neutropenia due to G6PC3 deficiency
+58606001	783099001	RIDDLE syndrome
+58606001	783142006	Pancytopenia due to IKZF1 mutations
+58606001	783199003	Autosomal recessive severe congenital neutropenia due to JAGN1 deficiency
+58606001	783200000	Autosomal recessive severe congenital neutropenia due to CXCR2 deficiency
+58606001	783201001	Autosomal recessive severe congenital neutropenia due to CSF3R deficiency
+58606001	783205005	Alopecia antibody deficiency
+58606001	783245001	Primary immunodeficiency with post-measles-mumps-rubella vaccine viral infection
+58606001	783248004	Hyperimmunoglobulin M syndrome with susceptibility to opportunistic infection
+58606001	783249007	Hyperimmunoglobulin M syndrome without susceptibility to opportunistic infection
+58606001	783617001	Severe combined immunodeficiency due to LCK deficiency
+58606001	783621008	Immunodeficiency with factor I anomaly
+58606001	783743009	Combined immunodeficiency with granulomatosis
+58606001	78378009	Isoimmune neutropenia
+58606001	784339002	Deficiency of interleukin 36 receptor antagonist
+58606001	784340000	Combined immunodeficiency due to interleukin 21 receptor deficiency
+58606001	784392009	Adult chronic idiopathic neutropenia
+58606001	789777007	Short-limb skeletal dysplasia with severe combined immunodeficiency
+58606001	7990002	Immunoglobulinemia with isolated somatotropin deficiency
+58606001	80255009	Maternal transfer neutropenia
+58606001	80369006	Chronic neutrophilia
+58606001	81166004	Properdin deficiency disease
+58606001	818950005	Blau syndrome
+58606001	82286005	Hyperimmunoglobulin M syndrome
+58606001	82317007	Chronic granulomatous disease, type III
+58606001	829973009	Autoinflammatory syndrome with pyogenic bacterial infection and amylopectinosis
+58606001	840472009	Deficiency of immunoglobulin A with immunoglobulin G subclass deficiency
+58606001	89454001	Shwachman syndrome
+58606001	89655007	Congenital neutropenia
+58606001	987840791000119102	Adenosine deaminase 2 deficiency
 62479008	10746341000119109	Acquired immune deficiency syndrome complicating childbirth
 62479008	1260096003	AIDS (acquired immunodeficiency syndrome) wasting syndrome
 62479008	1388563003	Infection caused by Pneumocystis jirovecii with acquired immunodeficiency syndrome
@@ -1898,6 +3048,392 @@ root	code	display
 62479008	62479008	AIDS
 62479008	697965002	Cholangitis with AIDS (acquired immunodeficiency syndrome)
 62479008	700053002	Sepsis with acquired immunodeficiency syndrome
+698362007	698362007	History of transplantation of pancreas
+698367001	698367001	History of transplantation of intestine
+702623002	1003550007	Agenesis of thymus
+702623002	190995003	Thymic aplasia or dysplasia with immunodeficiency
+702623002	702623002	Aplasia of thymus
+737295003	1144941009	Chronic tubulointerstitial nephritis following renal transplantation
+737295003	1396186009	Acute rejection of renal transplant - grade IA
+737295003	1396187000	Acute rejection of renal transplant - grade IB
+737295003	1396188005	Acute rejection of renal transplant - grade IIA
+737295003	1396189002	Acute rejection of renal transplant - grade IIB
+737295003	145781000119106	Infection of transplanted kidney
+737295003	213150003	Kidney transplant failure and rejection
+737295003	236569000	Primary non-function of renal transplant
+737295003	236570004	Renal transplant rejection
+737295003	236571000	Hyperacute rejection of renal transplant
+737295003	236572007	Accelerated rejection of renal transplant
+737295003	236573002	Very mild acute rejection of renal transplant
+737295003	236574008	Acute rejection of renal transplant
+737295003	236575009	Acute rejection of renal transplant - grade I
+737295003	236576005	Acute rejection of renal transplant - grade II
+737295003	236577001	Acute rejection of renal transplant - grade III
+737295003	236578006	Chronic rejection of renal transplant
+737295003	236579003	Chronic rejection of renal transplant - grade I
+737295003	236580000	Chronic rejection of renal transplant - grade II
+737295003	236581001	Chronic rejection of renal transplant - grade III
+737295003	236582008	Acute-on-chronic rejection of renal transplant
+737295003	236583003	Failed renal transplant
+737295003	236584009	Perfusion injury of renal transplant
+737295003	236587002	Transplant glomerulopathy
+737295003	236588007	Transplant glomerulopathy - early form
+737295003	236589004	Transplant glomerulopathy - late form
+737295003	236614007	Perirenal and periureteric post-transplant lymphocele
+737295003	277010001	Unexplained episode of renal transplant dysfunction
+737295003	426136000	Delayed renal graft function
+737295003	58797008	Disorder of transplanted kidney
+737295003	707148007	Recurrent renal disease following transplantation of kidney
+737295003	737295003	Transplanted kidney present
+737296002	12200321000119107	Failure of lung transplant
+737296002	213152006	Heart-lung transplant failure and rejection
+737296002	233634002	Post-lung transplantation bronchiectasis
+737296002	312603000	Lung transplant rejection
+737296002	431223003	Acute rejection of lung transplant
+737296002	431507002	Accelerated rejection of lung transplant
+737296002	432774005	Hyperacute rejection of lung transplant
+737296002	432958009	Chronic rejection of lung transplant
+737296002	44165003	Complication of transplanted lung
+737296002	737296002	Transplanted lung present
+737296002	739025007	Transplanted heart-lung present
+737297006	1197150002	Recurrent hepatitis C virus induced liver disease following liver transplant
+737297006	12224501000119108	Infection of liver transplant
+737297006	1230342001	Hepatitis B reinfection following liver transplantation
+737297006	213153001	Liver transplant failure and rejection
+737297006	235911006	Liver transplant rejection
+737297006	235912004	Liver transplant failure
+737297006	33167004	Complication of transplanted liver
+737297006	431222008	Acute rejection of liver transplant
+737297006	432772009	Hyperacute rejection of liver transplant
+737297006	432777003	Accelerated rejection of liver transplant
+737297006	432908002	Chronic rejection of liver transplant
+737297006	737297006	Transplanted liver present
+737300001	234519006	Bone marrow transplant rejection
+737300001	234520000	Bone marrow transplant failure
+737300001	234522008	Disease relapse in transplant marrow
+737300001	428103008	Disorder of transplanted bone marrow
+737300001	431456004	Accelerated rejection of bone marrow transplant
+737300001	431862001	Acute rejection of bone marrow transplant
+737300001	431953002	Chronic rejection of bone marrow transplant
+737300001	432782005	Hyperacute rejection of bone marrow transplant
+737300001	737300001	Bone marrow transplant present
+739024006	12224461000119108	Infection of heart transplant
+739024006	15960861000119108	Preinfarction syndrome due to coronary arteriosclerosis in artery of transplanted heart
+739024006	213151004	Heart transplant failure and rejection
+739024006	213152006	Heart-lung transplant failure and rejection
+739024006	233844002	Accelerated coronary artery disease in transplanted heart
+739024006	233933006	Cardiac transplant rejection
+739024006	233934000	Cardiac transplant failure
+739024006	292696521000119104	Refractory angina due to coronary arteriosclerosis in artery of transplanted heart
+739024006	429257001	Disorder of transplanted heart
+739024006	431186002	Accelerated rejection of cardiac transplant
+739024006	431896008	Chronic rejection of cardiac transplant
+739024006	432773004	Hyperacute rejection of cardiac transplant
+739024006	432843002	Acute rejection of cardiac transplant
+739024006	444855007	Arteriosclerosis of coronary artery bypass graft of transplanted heart
+739024006	739024006	Transplanted heart present
+739024006	739025007	Transplanted heart-lung present
+739024006	792842004	Coronary arteriosclerosis in artery of transplanted heart
+739025007	213152006	Heart-lung transplant failure and rejection
+739025007	739025007	Transplanted heart-lung present
+784266000	784266000	History of heart-lung transplant recipient
+81000119104	10746341000119109	Acquired immune deficiency syndrome complicating childbirth
+81000119104	1260096003	AIDS (acquired immunodeficiency syndrome) wasting syndrome
+81000119104	1388563003	Infection caused by Pneumocystis jirovecii with acquired immunodeficiency syndrome
+81000119104	186706006	Human immunodeficiency virus infection constitutional disease
+81000119104	186707002	Human immunodeficiency virus infection with neurological disease
+81000119104	186708007	Human immunodeficiency virus infection with secondary clinical infectious disease
+81000119104	230202002	Vacuolar myelopathy
+81000119104	230598008	Neuropathy caused by human immunodeficiency virus
+81000119104	235726002	Human immunodeficiency virus enteropathy
+81000119104	236406007	Acquired immune deficiency syndrome-related nephropathy
+81000119104	240103002	Human immunodeficiency virus myopathy
+81000119104	276665006	Congenital acquired immune deficiency syndrome
+81000119104	315019000	Aseptic meningitis due to human immunodeficiency virus infection
+81000119104	397763006	Human immunodeficiency virus encephalopathy
+81000119104	416729007	Neutropenia with AIDS (acquired immunodeficiency syndrome)
+81000119104	420244003	Encephalitis with AIDS (acquired immunodeficiency syndrome)
+81000119104	420281004	Skin rash with AIDS (acquired immunodeficiency syndrome)
+81000119104	420302007	Reticulosarcoma with AIDS (acquired immunodeficiency syndrome)
+81000119104	420308006	Retinal vascular changes with AIDS (acquired immunodeficiency syndrome)
+81000119104	420321004	Intestinal malabsorption with AIDS (acquired immunodeficiency syndrome)
+81000119104	420384005	Hematopoietic system disease with AIDS (acquired immunodeficiency syndrome)
+81000119104	420395004	Acute endocarditis with AIDS (acquired immunodeficiency syndrome)
+81000119104	420452002	Myelopathy with AIDS (acquired immunodeficiency syndrome)
+81000119104	420524008	Kaposi's sarcoma with AIDS (acquired immunodeficiency syndrome)
+81000119104	420544002	Bacterial pneumonia with AIDS (acquired immunodeficiency syndrome)
+81000119104	420549007	Salivary gland disease with AIDS (acquired immunodeficiency syndrome)
+81000119104	420554003	Progressive multifocal leukoencephalopathy with AIDS (acquired immunodeficiency syndrome)
+81000119104	420614009	Organic dementia with AIDS (acquired immunodeficiency syndrome)
+81000119104	420658009	Radiculitis with AIDS (acquired immunodeficiency syndrome)
+81000119104	420691000	Nutritional deficiency with AIDS (acquired immunodeficiency syndrome)
+81000119104	420718004	Central nervous system demyelinating disease with AIDS (acquired immunodeficiency syndrome)
+81000119104	420721002	Acquired immunodeficiency syndrome-associated disorder
+81000119104	420764009	Salmonella infection with AIDS (acquired immunodeficiency syndrome)
+81000119104	420774007	Organic brain syndrome with AIDS (acquired immunodeficiency syndrome)
+81000119104	420787001	Pneumococcal pneumonia with AIDS (acquired immunodeficiency syndrome)
+81000119104	420801006	Malaise with AIDS (acquired immunodeficiency syndrome)
+81000119104	420818005	Mycobacteriosis with AIDS (acquired immunodeficiency syndrome)
+81000119104	420877009	Dermatomycosis with AIDS (acquired immunodeficiency syndrome)
+81000119104	420900006	Fatigue with AIDS (acquired immunodeficiency syndrome)
+81000119104	420938005	Subacute endocarditis with AIDS (acquired immunodeficiency syndrome)
+81000119104	420945005	Histoplasmosis with AIDS (acquired immunodeficiency syndrome)
+81000119104	421023003	Presenile dementia with AIDS (acquired immunodeficiency syndrome)
+81000119104	421047005	Candidiasis of lung with AIDS (acquired immunodeficiency syndrome)
+81000119104	421077004	Disseminated candidiasis with AIDS (acquired immunodeficiency syndrome)
+81000119104	421102007	Aplastic anemia with AIDS (acquired immunodeficiency syndrome)
+81000119104	421230000	Hepatomegaly with AIDS (acquired immunodeficiency syndrome)
+81000119104	421272004	Subacute myocarditis with AIDS (acquired immunodeficiency syndrome)
+81000119104	421283008	Primary lymphoma of brain with AIDS (acquired immunodeficiency syndrome)
+81000119104	421312009	Agranulocytosis with AIDS (acquired immunodeficiency syndrome)
+81000119104	421315006	Myelitis with AIDS (acquired immunodeficiency syndrome)
+81000119104	421394009	Skin disorder with AIDS (acquired immunodeficiency syndrome)
+81000119104	421403008	Cryptococcosis with AIDS (acquired immunodeficiency syndrome)
+81000119104	421415007	Subacute adenoviral encephalitis with AIDS (acquired immunodeficiency syndrome)
+81000119104	421431004	Nocardiosis with AIDS (acquired immunodeficiency syndrome)
+81000119104	421454008	Infectious gastroenteritis with AIDS (acquired immunodeficiency syndrome)
+81000119104	421460008	Retinopathy with AIDS (acquired immunodeficiency syndrome)
+81000119104	421508002	Viral pneumonia with AIDS (acquired immunodeficiency syndrome)
+81000119104	421529006	Dementia with AIDS (acquired immunodeficiency syndrome)
+81000119104	421571007	Tuberculosis with AIDS (acquired immunodeficiency syndrome)
+81000119104	421597001	Polyneuropathy with AIDS (acquired immunodeficiency syndrome)
+81000119104	421660003	Failure to thrive in infant with AIDS (acquired immunodeficiency syndrome)
+81000119104	421671002	Pneumonia with AIDS (acquired immunodeficiency syndrome)
+81000119104	421706001	Blindness with AIDS (acquired immunodeficiency syndrome)
+81000119104	421708000	Infective arthritis with AIDS (acquired immunodeficiency syndrome)
+81000119104	421710003	Candidiasis of mouth with AIDS (acquired immunodeficiency syndrome)
+81000119104	421766003	Thrombocytopenia with AIDS (acquired immunodeficiency syndrome)
+81000119104	421827003	Encephalopathy with AIDS (acquired immunodeficiency syndrome)
+81000119104	421874007	Respiratory disorder with AIDS (acquired immunodeficiency syndrome)
+81000119104	421883002	Strongyloidiasis with AIDS (acquired immunodeficiency syndrome)
+81000119104	421929001	Myocarditis with AIDS (acquired immunodeficiency syndrome)
+81000119104	421983003	Noninfectious gastroenteritis with AIDS (acquired immunodeficiency syndrome)
+81000119104	421998001	Central nervous disorder with AIDS (acquired immunodeficiency syndrome)
+81000119104	422012004	Neuritis with AIDS (acquired immunodeficiency syndrome)
+81000119104	422089004	Encephalomyelitis with AIDS (acquired immunodeficiency syndrome)
+81000119104	422127002	Herpes zoster with AIDS (acquired immunodeficiency syndrome)
+81000119104	422136003	Neuralgia with AIDS (acquired immunodeficiency syndrome)
+81000119104	422177004	Dyspnea with AIDS (acquired immunodeficiency syndrome)
+81000119104	422189002	Low vision with AIDS (acquired immunodeficiency syndrome)
+81000119104	422194002	Hyperhidrosis with AIDS (acquired immunodeficiency syndrome)
+81000119104	422282000	Malignant neoplasm with AIDS (acquired immunodeficiency syndrome)
+81000119104	422337001	Coccidioidomycosis with AIDS (acquired immunodeficiency syndrome)
+81000119104	445945000	Infectious disease with acquired immune deficiency syndrome
+81000119104	48794007	HIV infection with infectious mononucleosis-like syndrome
+81000119104	62479008	AIDS
+81000119104	697965002	Cholangitis with AIDS (acquired immunodeficiency syndrome)
+81000119104	700053002	Sepsis with acquired immunodeficiency syndrome
+81000119104	735523003	Human immunodeficiency virus World Health Organization 2007 stage 2 co-occurrent with tuberculosis
+81000119104	735524009	Human immunodeficiency virus World Health Organization 2007 stage 2 co-occurrent with malaria
+81000119104	735525005	Human immunodeficiency virus World Health Organization 2007 stage 3 co-occurrent with tuberculosis
+81000119104	735526006	Human immunodeficiency virus World Health Organization 2007 stage 3 co-occurrent with malaria
+81000119104	735527002	Human immunodeficiency virus World Health Organization 2007 stage 4 co-occurrent with tuberculosis
+81000119104	735528007	Human immunodeficiency virus World Health Organization 2007 stage 4 co-occurrent with malaria
+81000119104	81000119104	Symptomatic human immunodeficiency virus infection
+81000119104	87117006	HIV infection with acute lymphadenitis
+81000119104	95892003	Persistent generalized lymphadenopathy caused by human immunodeficiency virus
+86406008	10746341000119109	Acquired immune deficiency syndrome complicating childbirth
+86406008	10755671000119100	Human immunodeficiency virus in mother complicating childbirth
+86406008	111880001	Acute HIV infection
+86406008	1142045004	Primary human immunodeficiency virus infection
+86406008	1142055000	Human immunodeficiency virus modified skin disease
+86406008	1187000005	Infectious mononucleosis caused by human immunodeficiency virus
+86406008	1187001009	Infectious mononucleosis caused by human immunodeficiency virus type I
+86406008	1260096003	AIDS (acquired immunodeficiency syndrome) wasting syndrome
+86406008	1371407003	Perinatal infection of fetus and/or neonate caused by human immunodeficiency virus
+86406008	1388562008	Infection caused by Pneumocystis jirovecii with infection caused by human immunodeficiency virus
+86406008	1388563003	Infection caused by Pneumocystis jirovecii with acquired immunodeficiency syndrome
+86406008	15928141000119107	Human immunodeficiency virus infection with cognitive impairment
+86406008	186706006	Human immunodeficiency virus infection constitutional disease
+86406008	186707002	Human immunodeficiency virus infection with neurological disease
+86406008	186708007	Human immunodeficiency virus infection with secondary clinical infectious disease
+86406008	230180003	Human immunodeficiency virus leukoencephalopathy
+86406008	230202002	Vacuolar myelopathy
+86406008	230598008	Neuropathy caused by human immunodeficiency virus
+86406008	235726002	Human immunodeficiency virus enteropathy
+86406008	236406007	Acquired immune deficiency syndrome-related nephropathy
+86406008	240103002	Human immunodeficiency virus myopathy
+86406008	276665006	Congenital acquired immune deficiency syndrome
+86406008	276666007	Congenital human immunodeficiency virus positive status syndrome
+86406008	315019000	Aseptic meningitis due to human immunodeficiency virus infection
+86406008	397763006	Human immunodeficiency virus encephalopathy
+86406008	398329009	Human immunodeficiency virus encephalitis
+86406008	405631006	Pediatric human immunodeficiency virus infection
+86406008	40780007	Human immunodeficiency virus I infection
+86406008	416729007	Neutropenia with AIDS (acquired immunodeficiency syndrome)
+86406008	420244003	Encephalitis with AIDS (acquired immunodeficiency syndrome)
+86406008	420281004	Skin rash with AIDS (acquired immunodeficiency syndrome)
+86406008	420302007	Reticulosarcoma with AIDS (acquired immunodeficiency syndrome)
+86406008	420308006	Retinal vascular changes with AIDS (acquired immunodeficiency syndrome)
+86406008	420321004	Intestinal malabsorption with AIDS (acquired immunodeficiency syndrome)
+86406008	420384005	Hematopoietic system disease with AIDS (acquired immunodeficiency syndrome)
+86406008	420395004	Acute endocarditis with AIDS (acquired immunodeficiency syndrome)
+86406008	420452002	Myelopathy with AIDS (acquired immunodeficiency syndrome)
+86406008	420524008	Kaposi's sarcoma with AIDS (acquired immunodeficiency syndrome)
+86406008	420544002	Bacterial pneumonia with AIDS (acquired immunodeficiency syndrome)
+86406008	420549007	Salivary gland disease with AIDS (acquired immunodeficiency syndrome)
+86406008	420554003	Progressive multifocal leukoencephalopathy with AIDS (acquired immunodeficiency syndrome)
+86406008	420614009	Organic dementia with AIDS (acquired immunodeficiency syndrome)
+86406008	420658009	Radiculitis with AIDS (acquired immunodeficiency syndrome)
+86406008	420691000	Nutritional deficiency with AIDS (acquired immunodeficiency syndrome)
+86406008	420718004	Central nervous system demyelinating disease with AIDS (acquired immunodeficiency syndrome)
+86406008	420721002	Acquired immunodeficiency syndrome-associated disorder
+86406008	420764009	Salmonella infection with AIDS (acquired immunodeficiency syndrome)
+86406008	420774007	Organic brain syndrome with AIDS (acquired immunodeficiency syndrome)
+86406008	420787001	Pneumococcal pneumonia with AIDS (acquired immunodeficiency syndrome)
+86406008	420801006	Malaise with AIDS (acquired immunodeficiency syndrome)
+86406008	420818005	Mycobacteriosis with AIDS (acquired immunodeficiency syndrome)
+86406008	420877009	Dermatomycosis with AIDS (acquired immunodeficiency syndrome)
+86406008	420900006	Fatigue with AIDS (acquired immunodeficiency syndrome)
+86406008	420938005	Subacute endocarditis with AIDS (acquired immunodeficiency syndrome)
+86406008	420945005	Histoplasmosis with AIDS (acquired immunodeficiency syndrome)
+86406008	421020000	Microsporidiosis associated with acquired immunodeficiency syndrome
+86406008	421023003	Presenile dementia with AIDS (acquired immunodeficiency syndrome)
+86406008	421047005	Candidiasis of lung with AIDS (acquired immunodeficiency syndrome)
+86406008	421077004	Disseminated candidiasis with AIDS (acquired immunodeficiency syndrome)
+86406008	421102007	Aplastic anemia with AIDS (acquired immunodeficiency syndrome)
+86406008	421230000	Hepatomegaly with AIDS (acquired immunodeficiency syndrome)
+86406008	421272004	Subacute myocarditis with AIDS (acquired immunodeficiency syndrome)
+86406008	421283008	Primary lymphoma of brain with AIDS (acquired immunodeficiency syndrome)
+86406008	421312009	Agranulocytosis with AIDS (acquired immunodeficiency syndrome)
+86406008	421315006	Myelitis with AIDS (acquired immunodeficiency syndrome)
+86406008	421394009	Skin disorder with AIDS (acquired immunodeficiency syndrome)
+86406008	421403008	Cryptococcosis with AIDS (acquired immunodeficiency syndrome)
+86406008	421415007	Subacute adenoviral encephalitis with AIDS (acquired immunodeficiency syndrome)
+86406008	421431004	Nocardiosis with AIDS (acquired immunodeficiency syndrome)
+86406008	421454008	Infectious gastroenteritis with AIDS (acquired immunodeficiency syndrome)
+86406008	421460008	Retinopathy with AIDS (acquired immunodeficiency syndrome)
+86406008	421508002	Viral pneumonia with AIDS (acquired immunodeficiency syndrome)
+86406008	421529006	Dementia with AIDS (acquired immunodeficiency syndrome)
+86406008	421571007	Tuberculosis with AIDS (acquired immunodeficiency syndrome)
+86406008	421597001	Polyneuropathy with AIDS (acquired immunodeficiency syndrome)
+86406008	421660003	Failure to thrive in infant with AIDS (acquired immunodeficiency syndrome)
+86406008	421671002	Pneumonia with AIDS (acquired immunodeficiency syndrome)
+86406008	421706001	Blindness with AIDS (acquired immunodeficiency syndrome)
+86406008	421708000	Infective arthritis with AIDS (acquired immunodeficiency syndrome)
+86406008	421710003	Candidiasis of mouth with AIDS (acquired immunodeficiency syndrome)
+86406008	421766003	Thrombocytopenia with AIDS (acquired immunodeficiency syndrome)
+86406008	421827003	Encephalopathy with AIDS (acquired immunodeficiency syndrome)
+86406008	421874007	Respiratory disorder with AIDS (acquired immunodeficiency syndrome)
+86406008	421883002	Strongyloidiasis with AIDS (acquired immunodeficiency syndrome)
+86406008	421929001	Myocarditis with AIDS (acquired immunodeficiency syndrome)
+86406008	421983003	Noninfectious gastroenteritis with AIDS (acquired immunodeficiency syndrome)
+86406008	421998001	Central nervous disorder with AIDS (acquired immunodeficiency syndrome)
+86406008	422012004	Neuritis with AIDS (acquired immunodeficiency syndrome)
+86406008	422089004	Encephalomyelitis with AIDS (acquired immunodeficiency syndrome)
+86406008	422127002	Herpes zoster with AIDS (acquired immunodeficiency syndrome)
+86406008	422136003	Neuralgia with AIDS (acquired immunodeficiency syndrome)
+86406008	422177004	Dyspnea with AIDS (acquired immunodeficiency syndrome)
+86406008	422189002	Low vision with AIDS (acquired immunodeficiency syndrome)
+86406008	422194002	Hyperhidrosis with AIDS (acquired immunodeficiency syndrome)
+86406008	422282000	Malignant neoplasm with AIDS (acquired immunodeficiency syndrome)
+86406008	422337001	Coccidioidomycosis with AIDS (acquired immunodeficiency syndrome)
+86406008	445945000	Infectious disease with acquired immune deficiency syndrome
+86406008	48794007	HIV infection with infectious mononucleosis-like syndrome
+86406008	52079000	Congenital human immunodeficiency virus infection
+86406008	62479008	AIDS
+86406008	697965002	Cholangitis with AIDS (acquired immunodeficiency syndrome)
+86406008	700053002	Sepsis with acquired immunodeficiency syndrome
+86406008	713260006	Subacute adenoviral encephalitis co-occurrent with human immunodeficiency virus infection
+86406008	713275003	Splenomegaly co-occurrent with human immunodeficiency virus infection
+86406008	713278001	Neuralgia co-occurrent with human immunodeficiency virus infection
+86406008	713297001	Candidiasis of esophagus co-occurrent with human immunodeficiency virus infection
+86406008	713298006	Heart disease co-occurrent with human immunodeficiency virus infection
+86406008	713299003	Disorder of eye proper co-occurrent with human immunodeficiency virus infection
+86406008	713300006	Disorder of gastrointestinal tract co-occurrent with human immunodeficiency virus infection
+86406008	713316008	Eruption of skin co-occurrent with human immunodeficiency virus infection
+86406008	713318009	Myocarditis co-occurrent with human immunodeficiency virus infection
+86406008	713320007	Radiculitis co-occurrent with human immunodeficiency virus infection
+86406008	713325002	Primary cerebral lymphoma co-occurrent with human immunodeficiency virus infection
+86406008	713339002	Infection caused by Strongyloides co-occurrent with human immunodeficiency virus infection
+86406008	713340000	Disorder of skin co-occurrent with human immunodeficiency virus infection
+86406008	713341001	Myelitis co-occurrent with human immunodeficiency virus infection
+86406008	713342008	Infection caused by Salmonella co-occurrent with human immunodeficiency virus infection
+86406008	713349004	Anemia co-occurrent with human immunodeficiency virus infection
+86406008	713444005	Hemophagocytic syndrome with human immunodeficiency virus infection
+86406008	713445006	Disseminated infection caused by Strongyloides co-occurrent with human immunodeficiency virus infection
+86406008	713446007	Chronic infection caused by herpes simplex virus co-occurrent with human immunodeficiency virus infection
+86406008	713483007	Reticulosarcoma co-occurrent with human immunodeficiency virus infection
+86406008	713484001	Disorder of respiratory system co-occurrent with human immunodeficiency virus infection
+86406008	713487008	Progressive multifocal leukoencephalopathy co-occurrent with human immunodeficiency virus infection
+86406008	713488003	Presenile dementia co-occurrent with human immunodeficiency virus infection
+86406008	713489006	Polyneuropathy co-occurrent with human immunodeficiency virus infection
+86406008	713491003	Organic brain syndrome co-occurrent with human immunodeficiency virus infection
+86406008	713497004	Candidiasis of mouth co-occurrent with human immunodeficiency virus infection
+86406008	713503007	Disorder of spinal cord co-occurrent with human immunodeficiency virus infection
+86406008	713504001	Disorder of kidney co-occurrent with human immunodeficiency virus infection
+86406008	713505000	Gastrointestinal malabsorption syndrome co-occurrent with human immunodeficiency virus infection
+86406008	713506004	Neuritis co-occurrent with human immunodeficiency virus infection
+86406008	713507008	Lymphadenopathy co-occurrent with human immunodeficiency virus infection
+86406008	713508003	Aplastic anemia co-occurrent with human immunodeficiency virus infection
+86406008	713510001	Enlargement of liver co-occurrent with human immunodeficiency virus infection
+86406008	713511002	Acute endocarditis co-occurrent with human immunodeficiency virus infection
+86406008	713523008	Cardiomyopathy co-occurrent with human immunodeficiency virus infection
+86406008	713526000	Recurrent bacterial pneumonia co-occurrent with human immunodeficiency virus infection
+86406008	713527009	Disorder of peripheral nervous system co-occurrent with human immunodeficiency virus infection
+86406008	713530002	Agranulocytosis co-occurrent with human immunodeficiency virus infection
+86406008	713531003	Visual impairment co-occurrent with human immunodeficiency virus infection
+86406008	713532005	Infective arthritis co-occurrent with human immunodeficiency virus infection
+86406008	713533000	Acquired hemolytic anemia co-occurrent with human immunodeficiency virus infection
+86406008	713543002	Demyelinating disease of central nervous system co-occurrent with human immunodeficiency virus infection
+86406008	713544008	Bacterial pneumonia co-occurrent with human immunodeficiency virus infection
+86406008	713545009	Infection caused by Nocardia co-occurrent with human immunodeficiency virus infection
+86406008	713546005	Isosporiasis co-occurrent with human immunodeficiency virus infection
+86406008	713570009	Infectious gastroenteritis co-occurrent with human immunodeficiency virus infection
+86406008	713571008	Disorder of central nervous system co-occurrent with human immunodeficiency virus infection
+86406008	713572001	Malignant neoplastic disease co-occurrent with human immunodeficiency virus infection
+86406008	713695001	Nephrotic syndrome co-occurrent with human immunodeficiency virus infection
+86406008	713696000	Renal failure syndrome co-occurrent with human immunodeficiency virus infection
+86406008	713718006	Diffuse non-Hodgkin immunoblastic lymphoma co-occurrent with human immunodeficiency virus infection
+86406008	713722001	Infection caused by Cytomegalovirus co-occurrent with human immunodeficiency virus infection
+86406008	713729005	Coccidiosis co-occurrent with human immunodeficiency virus infection
+86406008	713730000	Infection caused by herpes simplex virus co-occurrent with human immunodeficiency virus infection
+86406008	713731001	Pyrexia of unknown origin co-occurrent with human immunodeficiency virus infection
+86406008	713732008	Aspergillosis co-occurrent with human immunodeficiency virus infection
+86406008	713733003	Infection caused by herpes zoster virus co-occurrent with human immunodeficiency virus infection
+86406008	713734009	Dermatophytosis co-occurrent with human immunodeficiency virus infection
+86406008	713844000	Dementia co-occurrent with human immunodeficiency virus infection
+86406008	713845004	Infection caused by Cryptosporidium co-occurrent with human immunodeficiency virus infection
+86406008	713880000	Opportunistic mycosis co-occurrent with human immunodeficiency virus infection
+86406008	713881001	Microsporidiosis co-occurrent with human immunodeficiency virus infection
+86406008	713887002	Focal segmental glomerulosclerosis co-occurrent with human immunodeficiency virus infection
+86406008	713897006	Burkitt lymphoma co-occurrent with human immunodeficiency virus infection
+86406008	713964006	Multidermatomal infection caused by Herpes zoster co-occurrent with human immunodeficiency virus infection
+86406008	713967004	Disseminated atypical infection caused by Mycobacterium co-occurrent with human immunodeficiency virus infection
+86406008	714083007	Recurrent salmonella sepsis co-occurrent with human immunodeficiency virus infection
+86406008	719522009	Candidiasis of upper respiratory tract co-occurrent with human immunodeficiency virus infection
+86406008	721166000	Human immunodeficiency virus complicating pregnancy childbirth and the puerperium
+86406008	722557007	Parkinsonism due to human immunodeficiency virus infection
+86406008	733834006	Invasive carcinoma of uterine cervix co-occurrent with human immunodeficiency virus infection
+86406008	733835007	Extrapulmonary tuberculosis co-occurrent with human immunodeficiency virus infection
+86406008	735521001	Human immunodeficiency virus World Health Organization 2007 stage 1 co-occurrent with tuberculosis
+86406008	735522008	Human immunodeficiency virus World Health Organization 2007 stage 1 co-occurrent with malaria
+86406008	735523003	Human immunodeficiency virus World Health Organization 2007 stage 2 co-occurrent with tuberculosis
+86406008	735524009	Human immunodeficiency virus World Health Organization 2007 stage 2 co-occurrent with malaria
+86406008	735525005	Human immunodeficiency virus World Health Organization 2007 stage 3 co-occurrent with tuberculosis
+86406008	735526006	Human immunodeficiency virus World Health Organization 2007 stage 3 co-occurrent with malaria
+86406008	735527002	Human immunodeficiency virus World Health Organization 2007 stage 4 co-occurrent with tuberculosis
+86406008	735528007	Human immunodeficiency virus World Health Organization 2007 stage 4 co-occurrent with malaria
+86406008	771119002	Infection caused by Coccidia co-occurrent with acquired immunodeficiency syndrome
+86406008	771126002	Infection caused by Toxoplasma gondii co-occurrent with acquired immunodeficiency syndrome
+86406008	771127006	Infection caused by Isospora co-occurrent with acquired immunodeficiency syndrome
+86406008	79019005	Human immunodeficiency virus II infection
+86406008	80191000119101	Symptomatic human immunodeficiency virus (HIV) I infection
+86406008	81000119104	Symptomatic human immunodeficiency virus infection
+86406008	838377003	Chronic hepatitis C co-occurrent with human immunodeficiency virus infection
+86406008	840442003	Encephalitis caused by human immunodeficiency virus type 2
+86406008	840498003	Encephalitis caused by human immunodeficiency virus type 1
+86406008	86406008	Human immunodeficiency virus infection
+86406008	87117006	HIV infection with acute lymphadenitis
+86406008	90681000119107	Asymptomatic human immunodeficiency virus A1 infection
+86406008	90691000119105	Asymptomatic human immunodeficiency virus A2 infection
+86406008	91947003	Asymptomatic human immunodeficiency virus infection
+86406008	91948008	Asymptomatic human immunodeficiency virus infection in pregnancy
+86406008	95892003	Persistent generalized lymphadenopathy caused by human immunodeficiency virus
+91918005	1003550007	Agenesis of thymus
+91918005	190995003	Thymic aplasia or dysplasia with immunodeficiency
+91918005	702623002	Aplasia of thymus
+91918005	91918005	Congenital absence of thymus
 93143009	109991003	Acute panmyelosis with myelofibrosis
 93143009	110002002	Mast cell leukemia
 93143009	110004001	Acute promyelocytic leukemia, FAB M3

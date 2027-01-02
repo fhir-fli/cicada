@@ -10,6 +10,9 @@ import 'package:fhir_r4/fhir_r4.dart';
 const _own =
     'http://fhirfli.dev/fhir/ig/cicada/CodeSystem/cdsi-observation-codes';
 
+// Living where, or doing what, makes the other vaccines due.
+const _due = ['1010', '1011', '1012', '1013', '1014', '1015', '1020', '1027'];
+
 ForecastResult _run(String born, String? code) => evaluateForForecast(
   Parameters.fromJson({
     'resourceType': 'Parameters',
@@ -24,12 +27,12 @@ ForecastResult _run(String born, String? code) => evaluateForForecast(
           'birthDate': born,
         },
       },
-      if (code != null)
+      for (final code in {?code, ..._due})
         {
           'name': 'condition',
           'resource': {
             'resourceType': 'Condition',
-            'id': 'c',
+            'id': 'c$code',
             'code': {
               'coding': [
                 {'system': _own, 'code': code},

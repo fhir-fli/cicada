@@ -13,7 +13,8 @@ final AntigenSupportingData whoPertussis = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had an adverse reaction '
               'to a vaccine component.',
           'contraindicationGuidance':
-              'WHO Immunization in practice (2025), Table 1.13',
+              'WHO Immunization in practice (2025), Table 1.13; give DT or '
+              'Td: diphtheria and tetanus doses are still needed',
         },
         {
           'observationCode': '086',
@@ -23,7 +24,8 @@ final AntigenSupportingData whoPertussis = AntigenSupportingData.fromJson({
               'Do not vaccinate if the patient has had a severe allergic '
               'reaction after a previous dose of Pertussis vaccine.',
           'contraindicationGuidance':
-              'WHO Immunization in practice (2025), Table 1.13',
+              'WHO Immunization in practice (2025), Table 1.13; give DT or '
+              'Td: diphtheria and tetanus doses are still needed',
         },
       ],
     },

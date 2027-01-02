@@ -462,14 +462,26 @@ final AntigenSupportingData whoCovid19 = AntigenSupportingData.fromJson({
         },
         {
           'observationCode': {
-            'text': 'Current leukemia, lymphoma, myeloma or metastatic cancer',
+            'text':
+                'Current leukemia, lymphoma, myeloma, other blood cancer '
+                'or metastatic cancer',
             'code': '1073',
           },
         },
         {
           'observationCode': {
-            'text': 'Graft-versus-host disease or combined immunodeficiency',
+            'text':
+                'Immunodeficiency other than a mild antibody, complement '
+                'or phagocyte defect',
             'code': '1074',
+          },
+        },
+        {
+          'observationCode': {
+            'text':
+                'Primary immunodeficiency short of severe (mild antibody, '
+                'complement, phagocyte, interferon-gamma axis)',
+            'code': '1076',
           },
         },
       ],
@@ -495,6 +507,14 @@ final AntigenSupportingData whoCovid19 = AntigenSupportingData.fromJson({
               'cvx': '207',
               'beginAge': '12 years',
               'forecastVaccineType': 'N',
+            },
+            {
+              'vaccineType':
+                  'COVID-19, subunit, rS-nanoparticle, adjuvanted, PF, 5 '
+                  'mcg/0.5 mL',
+              'cvx': '313',
+              'beginAge': '12 years',
+              'forecastVaccineType': 'Y',
             },
           ],
           'allowableVaccine': [
@@ -801,6 +821,14 @@ final AntigenSupportingData whoCovid19 = AntigenSupportingData.fromJson({
               'cvx': '207',
               'beginAge': '12 years',
               'forecastVaccineType': 'N',
+            },
+            {
+              'vaccineType':
+                  'COVID-19, subunit, rS-nanoparticle, adjuvanted, PF, 5 '
+                  'mcg/0.5 mL',
+              'cvx': '313',
+              'beginAge': '12 years',
+              'forecastVaccineType': 'Y',
             },
           ],
           'allowableVaccine': [

@@ -127,10 +127,11 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
         {
           'observationCode': '1073',
           'observationTitle':
-              'Current leukemia, lymphoma, myeloma or metastatic cancer',
+              'Current leukemia, lymphoma, myeloma, other blood cancer or '
+              'metastatic cancer',
           'contraindicationText':
               'Do not vaccinate if the patient has: Current leukemia, '
-              'lymphoma, myeloma or metastatic cancer.',
+              'lymphoma, myeloma, other blood cancer or metastatic cancer.',
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
@@ -140,10 +141,11 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
         {
           'observationCode': '1074',
           'observationTitle':
-              'Graft-versus-host disease or combined immunodeficiency',
+              'Immunodeficiency other than a mild antibody, complement or '
+              'phagocyte defect',
           'contraindicationText':
-              'Do not vaccinate if the patient has: Graft-versus-host '
-              'disease or combined immunodeficiency.',
+              'Do not vaccinate if the patient has: Immunodeficiency other '
+              'than a mild antibody, complement or phagocyte defect.',
           'contraindicationGuidance': 'WER 2026;101(32)',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid oral, live, attenuated', 'cvx': '25'},
@@ -159,7 +161,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance':
               'WHO position paper, WER 2026;101(32): carrier is tetanus '
               'toxoid, diphtheria toxoid or CRM197 by product, and CVX 190 '
-              'does not say which',
+              'does not say which: give a product with another carrier',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid conjugate vaccine (TCV)', 'cvx': '190'},
             {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},
@@ -174,7 +176,7 @@ final AntigenSupportingData whoTyphoid = AntigenSupportingData.fromJson({
           'contraindicationGuidance':
               'WHO position paper, WER 2026;101(32): carrier is tetanus '
               'toxoid, diphtheria toxoid or CRM197 by product, and CVX 190 '
-              'does not say which',
+              'does not say which: give a product with another carrier',
           'contraindicatedVaccine': [
             {'vaccineType': 'Typhoid conjugate vaccine (TCV)', 'cvx': '190'},
             {'vaccineType': 'typhoid, unspecified formulation', 'cvx': '91'},

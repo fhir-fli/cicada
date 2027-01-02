@@ -73,6 +73,18 @@
                     ]
                 },
                 {
+                    "observationCode": "1022",
+                    "observationTitle": "Immunocompromised individual",
+                    "contraindicationText": "Do not vaccinate if the patient has: Immunocompromised individual.",
+                    "contraindicationGuidance": "WER 2022;97(40)",
+                    "contraindicatedVaccine": [
+                        {
+                            "vaccineType": "Hep A, live attenuated",
+                            "cvx": "169"
+                        }
+                    ]
+                },
+                {
                     "observationCode": "1023",
                     "observationTitle": "Pregnant",
                     "contraindicationText": "Do not vaccinate if the patient has: Pregnant.",
@@ -98,8 +110,8 @@
                 },
                 {
                     "observationCode": "1073",
-                    "observationTitle": "Current leukemia, lymphoma, myeloma or metastatic cancer",
-                    "contraindicationText": "Do not vaccinate if the patient has: Current leukemia, lymphoma, myeloma or metastatic cancer.",
+                    "observationTitle": "Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer",
+                    "contraindicationText": "Do not vaccinate if the patient has: Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer.",
                     "contraindicationGuidance": "WER 2022;97(40)",
                     "contraindicatedVaccine": [
                         {
@@ -110,8 +122,8 @@
                 },
                 {
                     "observationCode": "1074",
-                    "observationTitle": "Graft-versus-host disease or combined immunodeficiency",
-                    "contraindicationText": "Do not vaccinate if the patient has: Graft-versus-host disease or combined immunodeficiency.",
+                    "observationTitle": "Immunodeficiency other than a mild antibody, complement or phagocyte defect",
+                    "contraindicationText": "Do not vaccinate if the patient has: Immunodeficiency other than a mild antibody, complement or phagocyte defect.",
                     "contraindicationGuidance": "WER 2022;97(40)",
                     "contraindicatedVaccine": [
                         {

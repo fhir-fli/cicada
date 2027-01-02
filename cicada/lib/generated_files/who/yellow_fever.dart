@@ -82,6 +82,17 @@ final AntigenSupportingData whoYellowFever = AntigenSupportingData.fromJson({
               '5.1; WER 2013;88(27)',
         },
         {
+          'observationCode': '151',
+          'observationTitle':
+              'Persistent complement, properdin, or factor B deficiency',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Persistent complement, '
+              'properdin, or factor B deficiency.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.22 and Table '
+              '5.1; WER 2013;88(27)',
+        },
+        {
           'observationCode': '152',
           'observationTitle':
               'Phagocytic function - Chronic granulomatous disease',
@@ -97,6 +108,19 @@ final AntigenSupportingData whoYellowFever = AntigenSupportingData.fromJson({
           'observationTitle': 'Disorder of the thymus',
           'contraindicationText':
               'Do not vaccinate if the patient has: Disorder of the thymus.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.22 and Table '
+              '5.1; WER 2013;88(27)',
+        },
+        {
+          'observationCode': '1076',
+          'observationTitle':
+              'Primary immunodeficiency short of severe (mild antibody, '
+              'complement, phagocyte, interferon-gamma axis)',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Primary '
+              'immunodeficiency short of severe (mild antibody, '
+              'complement, phagocyte, interferon-gamma axis).',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.22 and Table '
               '5.1; WER 2013;88(27)',
@@ -297,10 +321,11 @@ final AntigenSupportingData whoYellowFever = AntigenSupportingData.fromJson({
         {
           'observationCode': '1073',
           'observationTitle':
-              'Current leukemia, lymphoma, myeloma or metastatic cancer',
+              'Current leukemia, lymphoma, myeloma, other blood cancer or '
+              'metastatic cancer',
           'contraindicationText':
               'Do not vaccinate if the patient has: Current leukemia, '
-              'lymphoma, myeloma or metastatic cancer.',
+              'lymphoma, myeloma, other blood cancer or metastatic cancer.',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.22 and Table '
               '5.1; WER 2013;88(27)',
@@ -308,10 +333,21 @@ final AntigenSupportingData whoYellowFever = AntigenSupportingData.fromJson({
         {
           'observationCode': '1074',
           'observationTitle':
-              'Graft-versus-host disease or combined immunodeficiency',
+              'Immunodeficiency other than a mild antibody, complement or '
+              'phagocyte defect',
           'contraindicationText':
-              'Do not vaccinate if the patient has: Graft-versus-host '
-              'disease or combined immunodeficiency.',
+              'Do not vaccinate if the patient has: Immunodeficiency other '
+              'than a mild antibody, complement or phagocyte defect.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.22 and Table '
+              '5.1; WER 2013;88(27)',
+        },
+        {
+          'observationCode': '1022',
+          'observationTitle': 'Immunocompromised individual',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: Immunocompromised '
+              'individual.',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.22 and Table '
               '5.1; WER 2013;88(27)',

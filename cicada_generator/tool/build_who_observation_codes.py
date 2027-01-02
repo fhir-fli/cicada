@@ -7,6 +7,9 @@ read again from tx.fhir.org into lib/crosswalk/who_snomed_subtypes.tsv (a read
 short of the server's own total stops the build); without it that file is used.
 
 Usage: build_who_observation_codes.py [--fetch]
+
+The codes that result are also written, with names, to
+lib/crosswalk/who_observation_codes.tsv, so they can be read.
 """
 import csv
 import json
@@ -21,12 +24,15 @@ CROSS = os.path.join(ROOT, 'cicada_generator', 'lib', 'crosswalk')
 DEFS = os.path.join(CROSS, 'who_observation_codes.json')
 SUBTYPES = os.path.join(CROSS, 'who_snomed_subtypes.tsv')
 MAP = os.path.join(CROSS, 'ConceptMap-cdsi-observations.json')
+LISTED = os.path.join(CROSS, 'who_observation_codes.tsv')
 CLOSURE = os.path.join(CROSS, 'snomed_closure.tsv')
 OUT = os.path.join(
     ROOT, 'cicada', 'lib', 'generated_files', 'who',
     'who_observation_codes.dart')
 ICD = 'http://hl7.org/fhir/sid/icd-10-cm'
 SCT = 'http://snomed.info/sct'
+CDC = 'urn:oid:2.16.840.1.114222.4.5.274'
+SYSTEMS = (ICD, SCT, CDC)
 PAGE = 1000
 
 
@@ -56,8 +62,12 @@ def fetch(defs):
     with open(SUBTYPES, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, delimiter='\t', lineterminator='\n')
         w.writerow(['root', 'code', 'display'])
-        for root in sorted({r for d in defs.values() for r in d['snomed_roots']}):
+        alone = {c for d in defs.values() for c in d.get('snomed_codes', [])}
+        for root in sorted(alone | {
+                r for d in defs.values() for r in d['snomed_roots']}):
             found = expand(root)
+            if root not in found:
+                sys.exit(f'{root}: not in the server\'s release')
             print(root, len(found), flush=True)
             for code, display in sorted(found.items()):
                 w.writerow([root, code, display])
@@ -78,8 +88,36 @@ def asserted():
     return out
 
 
+def load():
+    """The definitions, with MILD and DROP in their patterns filled in."""
+    with open(DEFS, encoding='utf-8') as f:
+        raw = json.load(f)
+    mild = f"(?!.*({raw['_mild_not']})).*({raw['_mild']})"
+    defs = {k: v for k, v in raw.items() if not k.startswith('_')}
+    for d in defs.values():
+        for key in ('keep_display', 'exclude_display'):
+            if key in d:
+                d[key] = d[key].replace('MILD', f'^{mild}').replace(
+                    'DROP', f"({raw['_drop']})")
+    return defs
+
+
+def read_rows():
+    """(root, code, display) for every subtype known."""
+    with open(SUBTYPES, encoding='utf-8', newline='') as f:
+        rows = [(r['root'], r['code'], r['display'])
+                for r in csv.DictReader(f, delimiter='\t')]
+    # CDC mode's closure keeps retired concepts no server lists any more
+    # (420403001 Pneumocystosis with AIDS).
+    with open(CLOSURE, encoding='utf-8', newline='') as f:
+        rows += [(r['ancestor'], r['descendant'], r['display'])
+                 for r in csv.DictReader(f, delimiter='\t')]
+    return rows
+
+
 def build(defs, rows, mapped):
     """observation -> {system: {code: display}}."""
+    never = re.compile('(?!)')
     out = {}
     for obs, d in defs.items():
         icd = {c: '' for c in d.get('icd10cm', [])}
@@ -91,39 +129,55 @@ def build(defs, rows, mapped):
             if not found:
                 sys.exit(f'{obs}: no code of 198 starts {prefix}')
             icd.update(found)
-        sct = {c: n for r, c, n in rows if r in d['snomed_roots']}
+        root_drop = {r: re.compile(p, re.I)
+                     for r, p in d.get('root_exclude', {}).items()}
+        sct = {c: n for r, c, n in rows if r in d['snomed_roots']
+               and not root_drop.get(r, never).search(n)}
+        for c in d.get('snomed_codes', []):
+            names = [n for r, k, n in rows if k == c]
+            if not names:
+                sys.exit(f'{obs}: {c} has no name; run with --fetch')
+            sct[c] = names[0]
         skip = tuple(d.get('exclude_icd10cm_prefixes', []))
         drop = re.compile(d.get('exclude_display', '(?!)'), re.I)
+        keep = re.compile(d.get('keep_display', ''), re.I)
         out[obs] = {
             ICD: {c: n for c, n in icd.items()
                   if not (skip and c.startswith(skip)) and not drop.search(n)},
-            SCT: {c: n for c, n in sct.items() if not drop.search(n)},
+            SCT: {c: n for c, n in sct.items()
+                  if keep.search(n) and not drop.search(n)
+                  or c in d.get('snomed_codes', [])},
+            CDC: {c: '' for c in d.get('cdcphinvs', [])},
         }
+    for obs, d in defs.items():
+        for other in d.get('minus_observations', []):
+            for system in SYSTEMS:
+                for c in out.get(other, {}).get(system, {}) | mapped.get(
+                        (other, system), {}):
+                    out[obs][system].pop(c, None)
     return out
 
 
 def main():
-    with open(DEFS, encoding='utf-8') as f:
-        defs = {k: v for k, v in json.load(f).items() if k != '_'}
+    defs = load()
     if '--fetch' in sys.argv:
         fetch(defs)
-    with open(SUBTYPES, encoding='utf-8', newline='') as f:
-        rows = [(r['root'], r['code'], r['display'])
-                for r in csv.DictReader(f, delimiter='\t')]
-    # CDC mode's closure keeps retired concepts no server lists any more
-    # (420403001 Pneumocystosis with AIDS).
-    with open(CLOSURE, encoding='utf-8', newline='') as f:
-        rows += [(r['ancestor'], r['descendant'], r['display'])
-                 for r in csv.DictReader(f, delimiter='\t')]
-    codes = build(defs, rows, asserted())
+    codes = build(defs, read_rows(), asserted())
+    with open(LISTED, 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f, delimiter='\t', lineterminator='\n')
+        w.writerow(['observation', 'title', 'system', 'code', 'display'])
+        for obs in sorted(codes):
+            for system in SYSTEMS:
+                for c, n in sorted(codes[obs][system].items()):
+                    w.writerow([obs, defs[obs]['title'], system, c, n])
     lines = [
         '// GENERATED by cicada_generator/tool/build_who_observation_codes.py',
         '// from crosswalk/who_observation_codes.json -- do not edit.',
         '//',
-        '// System -> code -> WHO-only observations (1072 to 1075).',
+        '// System -> code -> observations WHO mode adds to the reviewed map.',
         'const Map<String, Map<String, List<String>>> whoObservationCodes = {',
     ]
-    for system in (ICD, SCT):
+    for system in SYSTEMS:
         by = {}
         for obs in sorted(codes):
             for c in codes[obs][system]:
@@ -136,7 +190,7 @@ def main():
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write('\n'.join(lines) + '\n')
     for obs in sorted(codes):
-        print(obs, {s.rsplit('/', 1)[1]: len(c) for s, c in codes[obs].items()},
+        print(obs, {s[-12:]: len(c) for s, c in codes[obs].items()},
               flush=True)
 
 

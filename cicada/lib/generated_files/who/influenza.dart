@@ -430,10 +430,11 @@ final AntigenSupportingData whoInfluenza = AntigenSupportingData.fromJson({
         {
           'observationCode': '1073',
           'observationTitle':
-              'Current leukemia, lymphoma, myeloma or metastatic cancer',
+              'Current leukemia, lymphoma, myeloma, other blood cancer or '
+              'metastatic cancer',
           'contraindicationText':
               'Do not vaccinate if the patient has: Current leukemia, '
-              'lymphoma, myeloma or metastatic cancer.',
+              'lymphoma, myeloma, other blood cancer or metastatic cancer.',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.18',
           'contraindicatedVaccine': [
@@ -460,10 +461,11 @@ final AntigenSupportingData whoInfluenza = AntigenSupportingData.fromJson({
         {
           'observationCode': '1074',
           'observationTitle':
-              'Graft-versus-host disease or combined immunodeficiency',
+              'Immunodeficiency other than a mild antibody, complement or '
+              'phagocyte defect',
           'contraindicationText':
-              'Do not vaccinate if the patient has: Graft-versus-host '
-              'disease or combined immunodeficiency.',
+              'Do not vaccinate if the patient has: Immunodeficiency other '
+              'than a mild antibody, complement or phagocyte defect.',
           'contraindicationGuidance':
               'WHO Immunization in practice (2025), Table 1.18',
           'contraindicatedVaccine': [
@@ -1263,14 +1265,26 @@ final AntigenSupportingData whoInfluenza = AntigenSupportingData.fromJson({
         },
         {
           'observationCode': {
-            'text': 'Current leukemia, lymphoma, myeloma or metastatic cancer',
+            'text':
+                'Current leukemia, lymphoma, myeloma, other blood cancer '
+                'or metastatic cancer',
             'code': '1073',
           },
         },
         {
           'observationCode': {
-            'text': 'Graft-versus-host disease or combined immunodeficiency',
+            'text':
+                'Immunodeficiency other than a mild antibody, complement '
+                'or phagocyte defect',
             'code': '1074',
+          },
+        },
+        {
+          'observationCode': {
+            'text':
+                'Primary immunodeficiency short of severe (mild antibody, '
+                'complement, phagocyte, interferon-gamma axis)',
+            'code': '1076',
           },
         },
         {

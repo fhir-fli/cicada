@@ -29,6 +29,14 @@
                         {
                             "vaccineType": "Japanese Encephalitis, VC",
                             "cvx": "134"
+                        },
+                        {
+                            "vaccineType": "Japanese encephalitis SC",
+                            "cvx": "39"
+                        },
+                        {
+                            "vaccineType": "Japanese Encephalitis, unspecified formulation",
+                            "cvx": "129"
                         }
                     ]
                 }

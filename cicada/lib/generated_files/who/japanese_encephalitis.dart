@@ -42,6 +42,11 @@ whoJapaneseEncephalitis = AntigenSupportingData.fromJson({
               'WHO Immunization in practice (2025), Table 1.6',
           'contraindicatedVaccine': [
             {'vaccineType': 'Japanese Encephalitis, VC', 'cvx': '134'},
+            {'vaccineType': 'Japanese encephalitis SC', 'cvx': '39'},
+            {
+              'vaccineType': 'Japanese Encephalitis, unspecified formulation',
+              'cvx': '129',
+            },
           ],
         },
       ],
