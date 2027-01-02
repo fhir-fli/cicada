@@ -1251,6 +1251,11 @@ void main() {
         ('191018006', true), ('763065008', true), ('36138009', true),
         ('737307003', true), ('234619000', false), ('1184703009', false),
         ('442537007', true),
+        // One ICD-10-CM code for a lifelong disease and for ones that end
+        // (D80.1 holds common variable agammaglobulinemia, D76.1 familial
+        // hemophagocytic reticulosis): kept, with the note (seventh review).
+        ('D76.1', true), ('D80.1', true), ('D80.8', true), ('D80.9', true),
+        ('D84.89', true),
       ]) {
         final current = child([
           _condition(system(code), code, onset: '2025-09-10'),
@@ -1284,8 +1289,8 @@ void main() {
         // subclass deficiency in most (41229043); the others take in
         // secondary or unspecified conditions.
         'D80.2', '190979003', '29260007', 'D80.3', '234546001', //
-        'D80.6', '234556002', 'D76.1', '234437005', 'D80.1',
-        '763713000', 'D84.89', '129643009',
+        'D80.6', '234556002', '234437005', '119250001',
+        '763713000', '129643009',
       ]) {
         expect(
           _one(child([ended(code)]), 'Polio').forecastCvxCodes,
@@ -1515,6 +1520,180 @@ void main() {
         }),
       );
       expect(notes(cdc), isNot(contains('ended-record-still-counts')));
+    });
+  });
+
+  // Found by the seventh outside review, 2027-01-02.
+  group('reviewed a seventh time', () {
+    final area = _condition(_own, '1012');
+    ForecastResult child(List<Map<String, dynamic>> chart) =>
+        _who('2025-07-10', '2026-04-20', chart: [...chart, area]);
+    Map<String, dynamic> coded(String system, String code) => {
+      'coding': [
+        {'system': system, 'code': code},
+      ],
+    };
+    const interpretation =
+        'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation';
+    Map<String, dynamic> observation(
+      String system,
+      String code, {
+      Map<String, dynamic> more = const {},
+      String status = 'final',
+      String? end = '2026-01-10',
+    }) => {
+      'resourceType': 'Observation',
+      'id': 'o1',
+      'status': status,
+      'code': coded(system, code),
+      'subject': {'reference': 'Patient/p'},
+      'effectivePeriod': {'start': '2025-09-10', 'end': ?end},
+      ...more,
+    };
+
+    test('an Observation answered no asserts nothing, in either mode', () {
+      for (final (system, code) in [
+        (_snomed, '86406008'), (_icd, 'B20'), (_icd, 'D83.9'), //
+        (_own, '186'), (_own, '1072'),
+      ]) {
+        for (final no in <Map<String, dynamic>>[
+          {'valueCodeableConcept': coded(_snomed, '260385009')},
+          {'valueCodeableConcept': coded('http://loinc.org', 'LA32-8')},
+          {
+            'valueCodeableConcept': coded(
+              'http://terminology.hl7.org/CodeSystem/v2-0136',
+              'N',
+            ),
+          },
+          {'valueBoolean': false},
+          {
+            'interpretation': [coded(interpretation, 'NEG')],
+          },
+        ]) {
+          for (final end in ['2026-01-10', null]) {
+            final r = child([observation(system, code, more: no, end: end)]);
+            final reason = '$code $no $end';
+            expect(_status(r, 'BCG'), SeriesStatus.notComplete, reason: reason);
+            expect(
+              _one(r, 'Polio').forecastCvxCodes,
+              contains('178'),
+              reason: reason,
+            );
+          }
+        }
+        final yes = child([
+          observation(system, code, more: {'valueBoolean': true}),
+        ]);
+        expect(_status(yes, 'BCG'), SeriesStatus.contraindicated, reason: code);
+      }
+      List<String?> cdc(Map<String, dynamic> more) {
+        setForecastMode(ForecastMode.cdc);
+        return [
+          for (final o in evaluateForForecast(
+            Parameters.fromJson({
+              'resourceType': 'Parameters',
+              'parameter': [
+                {'name': 'assessmentDate', 'valueDate': '2026-04-20'},
+                {
+                  'name': 'patient',
+                  'resource': {
+                    'resourceType': 'Patient',
+                    'id': 'p',
+                    'birthDate': '2025-07-10',
+                    'gender': 'female',
+                  },
+                },
+                {
+                  'name': 'observation',
+                  'resource': observation(_snomed, '86406008', more: more),
+                },
+              ],
+            }),
+          ).patient.observations.observation!)
+            o.observationCode,
+        ];
+      }
+
+      expect(cdc({'valueBoolean': true}), contains('186'));
+      expect(cdc({'valueBoolean': false}), isNot(contains('186')));
+    });
+
+    test("an infant's positive HIV test ends with its record", () {
+      final r = child([
+        observation(
+          'http://loinc.org',
+          '75325-1',
+          more: {'valueCodeableConcept': coded(_snomed, '165816005')},
+        ),
+      ]);
+      expect(_status(r, 'BCG'), SeriesStatus.notComplete);
+      final current = child([
+        observation(
+          'http://loinc.org',
+          '75325-1',
+          more: {'valueCodeableConcept': coded(_snomed, '165816005')},
+          end: null,
+        ),
+      ]);
+      expect(_status(current, 'BCG'), SeriesStatus.contraindicated);
+    });
+
+    test('a value that names a lifelong condition lasts; a preliminary '
+        'record does not outlast its end', () {
+      final value = {'valueCodeableConcept': coded(_snomed, '65880007')};
+      final r = child([
+        observation('http://loinc.org', '75325-1', more: value),
+      ]);
+      expect(_status(r, 'MR'), SeriesStatus.contraindicated);
+      final preliminary = child([
+        observation(_icd, 'B20', status: 'preliminary'),
+      ]);
+      expect(_status(preliminary, 'MR'), SeriesStatus.notComplete);
+    });
+
+    test("a lifelong chart code stands beside the engine's own code, and "
+        'only for what it names', () {
+      Map<String, dynamic> pair(String own, String code) => {
+        ..._condition(_icd, code, onset: '2025-09-10'),
+        'code': {
+          'coding': [
+            {'system': _own, 'code': own},
+            {'system': _icd, 'code': code},
+          ],
+        },
+        'clinicalStatus': coded(
+          'http://terminology.hl7.org/CodeSystem/condition-clinical',
+          'inactive',
+        ),
+        'abatementDateTime': '2026-01-10',
+      };
+      for (final own in ['003', '146', '246', '1022', '1073', '1074', '1075']) {
+        final r = child([pair(own, 'D83.9')]);
+        expect(_status(r, 'MR'), SeriesStatus.contraindicated, reason: own);
+        expect(_one(r, 'Polio').forecastCvxCodes, ['10'], reason: own);
+      }
+      // 155 says the HIV is not severe (CDC's case 2024-UC-0013 pairs them).
+      expect(
+        _status(child([pair('155', 'B20')]), 'MR'),
+        SeriesStatus.notComplete,
+      );
+      for (final own in ['003', '246', '1074']) {
+        final r = child([pair(own, 'Z21')]);
+        expect(_status(r, 'BCG'), SeriesStatus.contraindicated, reason: own);
+        expect(_status(r, 'MR'), SeriesStatus.notComplete, reason: own);
+      }
+    });
+
+    test('an ended record beside an open one shows no note', () {
+      final r = child([
+        observation(_icd, 'D83.9'),
+        _condition(_icd, 'D83.9', onset: '2025-09-10'),
+      ]);
+      expect(
+        r.patient.clinicalNotes.map((n) => n.code),
+        isNot(contains('ended-record-still-counts')),
+      );
+      expect(_status(r, 'MR'), SeriesStatus.contraindicated);
     });
   });
 }

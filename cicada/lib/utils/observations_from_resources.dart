@@ -70,17 +70,6 @@ bool _whoEndIgnored(
   Set<(String, String)> results = const <(String, String)>{},
 }) {
   if (currentForecastMode != ForecastMode.who) return false;
-  // 003, 246 and 1074 sent as themselves name no condition, so a lifelong
-  // chart code beside one in the same record says what it is.
-  final unnamed =
-      const {'003', '246', '1074'}.contains(observation) &&
-      (codings ?? const <Coding>[]).any(
-        (c) =>
-            cdsiObservationSystems.contains(c.system?.toString()) &&
-            (c.code?.toString() == observation ||
-                c.code?.toString() == '003' &&
-                    observation == _whoImmunodeficiency),
-      );
   return (codings ?? const <Coding>[]).any((c) {
     if (c.system == null || c.code == null) return false;
     if (cdsiObservationSystems.contains(c.system.toString())) {
@@ -92,10 +81,9 @@ bool _whoEndIgnored(
               c.code.toString(),
             ) ??
             false) &&
-        (unnamed ||
-            _matchCodingsToObservations([
-              c,
-            ], results: results).any((o) => o.observationCode == observation));
+        _matchCodingsToObservations([
+          c,
+        ], results: results).any((o) => o.observationCode == observation);
   });
 }
 
@@ -580,6 +568,57 @@ Set<(String, String)> resultsOfObservation(Observation observation) {
   };
 }
 
+/// Whether [observation] answers no: a value of false or a coded no, or a
+/// negative interpretation with no value that names a condition.
+/// An Observation coded as a condition and answered no says the patient does
+/// not have it. Until 2027-01-02 the answer was not read, so "HIV infection:
+/// negative" counted as HIV in both modes. A value of unknown is not a no.
+bool observationSaysNo(Observation observation) {
+  bool no(CodeableConcept? concept) =>
+      (concept?.coding ?? const <Coding>[]).any(
+        (c) =>
+            _noAnswers[c.system?.toString()]?.contains(c.code?.toString()) ??
+            false,
+      );
+  final value = observation.valueX;
+  if (value is FhirBoolean) return value.valueBoolean == false;
+  if (value is CodeableConcept) {
+    if (no(value)) return true;
+    // A value naming a condition is the finding, whatever its flag.
+    if (_matchCodingsToObservations(value.coding).isNotEmpty) return false;
+  }
+  return (observation.interpretation ?? const <CodeableConcept>[]).any(no);
+}
+
+/// The published codes that answer no, each display read 2027-01-02: SNOMED CT
+/// and LOINC answers on tx.fhir.org, the HL7 ones in hl7.terminology.r5
+/// 7.1.0 (v3-ObservationInterpretation, v2-0532; v2-0136 is the same N).
+const Map<String, Set<String>> _noAnswers = {
+  'http://snomed.info/sct': {
+    '260385009', // Negative
+    '260415000', // Not detected
+    '131194007', // Non-Reactive
+    '2667000', // Absent
+    '410516002', // Known absent
+    '410594000', // Definitely not present
+    '373067005', // No
+  },
+  'http://loinc.org': {
+    'LA32-8', // No
+    'LA6577-6', // Negative
+    'LA11883-8', // Not detected
+  },
+  'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation': {
+    'NEG', 'ND', 'NR', //
+  },
+  // HL7 version 2 tables, under the addresses a version 2 sender's map gives.
+  'http://terminology.hl7.org/CodeSystem/v2-0078': {'NEG', 'ND', 'NR'},
+  'http://terminology.hl7.org/CodeSystem/v2-0136': {'N'},
+  'http://terminology.hl7.org/CodeSystem/v2-0532': {'N', 'NP'},
+  'urn:oid:2.16.840.1.113883.12.136': {'N'},
+  'urn:oid:2.16.840.1.113883.12.532': {'N', 'NP'},
+};
+
 /// Every CDSi observation the map gives one of [codings] only as a possible
 /// match (R4 ConceptMap equivalence 'inexact'; OpenEvidence's "possible,
 /// verify", 2026-12-22), less those it asserts: the exact (system, code),
@@ -668,6 +707,30 @@ List<VaxObservation> _matchCodingsToObservations(
   // codes that reach 003 are split instead, because asymptomatic HIV is one.
   if (currentForecastMode == ForecastMode.who && direct.contains('003')) {
     direct.add(_whoImmunodeficiency);
+  }
+  // WHO mode: a lifelong chart code beside the engine's own code says what
+  // the condition is, so its observations stand too. Until 2027-01-02 the own
+  // code hid them, and an end date on the record brought live vaccines back.
+  // Not beside 155 (HIV, not severely immunocompromised) or 1076 (a mild
+  // primary immunodeficiency): those state how severe it is, and the chart
+  // code (62479008 AIDS) is the vaguer of the two.
+  if (currentForecastMode == ForecastMode.who &&
+      direct.isNotEmpty &&
+      !direct.contains('155') &&
+      !direct.contains('1076')) {
+    for (final c in codings) {
+      if (c.system != null &&
+          (whoLastingCodes[canonicalCodeSystem(c.system.toString())]?.contains(
+                c.code?.toString(),
+              ) ??
+              false)) {
+        direct.addAll(
+          _matchCodingsToObservations([
+            c,
+          ], results: results).map((o) => o.observationCode).nonNulls,
+        );
+      }
+    }
   }
   if (direct.isNotEmpty) {
     final found = inOrder(direct);

@@ -4047,8 +4047,12 @@ lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D71
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D71.1	
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D71.8	
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D71.9	
+lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D76.1	Hemophagocytic lymphohistiocytosis
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D80.0	Hereditary hypogammaglobulinemia
+lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D80.1	Nonfamilial hypogammaglobulinemia
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D80.5	Immunodeficiency with increased immunoglobulin M [IgM]
+lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D80.8	Other immunodeficiencies with predominantly antibody defects
+lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D80.9	Immunodeficiency with predominantly antibody defects, unspecified
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D81.0	Severe combined immunodeficiency [SCID] with reticular dysgenesis
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D81.1	Severe combined immunodeficiency [SCID] with low T- and B-cell numbers
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D81.2	Severe combined immunodeficiency [SCID] with low or normal B-cell numbers
@@ -4078,6 +4082,8 @@ lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D83.8	Othe
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D83.9	Common variable immunodeficiency, unspecified
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D84.0	
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D84.1	Defects in the complement system
+lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D84.8	Other specified immunodeficiencies
+lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D84.89	Other immunodeficiencies
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	D89.82	Autoimmune lymphoproliferative syndrome [ALPS]
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	E70.330	Chediak-Higashi syndrome
 lasting	An end date does not end it	http://hl7.org/fhir/sid/icd-10-cm	E88.14	
@@ -4285,7 +4291,6 @@ lasting	An end date does not end it	http://snomed.info/sct	1388546002	Combined i
 lasting	An end date does not end it	http://snomed.info/sct	1388562008	Infection caused by Pneumocystis jirovecii with infection caused by human immunodeficiency virus
 lasting	An end date does not end it	http://snomed.info/sct	1388563003	Infection caused by Pneumocystis jirovecii with acquired immunodeficiency syndrome
 lasting	An end date does not end it	http://snomed.info/sct	15928141000119107	Human immunodeficiency virus infection with cognitive impairment
-lasting	An end date does not end it	http://snomed.info/sct	165816005	HIV detected
 lasting	An end date does not end it	http://snomed.info/sct	186706006	Human immunodeficiency virus infection constitutional disease
 lasting	An end date does not end it	http://snomed.info/sct	186707002	Human immunodeficiency virus infection with neurological disease
 lasting	An end date does not end it	http://snomed.info/sct	186708007	Human immunodeficiency virus infection with secondary clinical infectious disease
@@ -4398,7 +4403,6 @@ lasting	An end date does not end it	http://snomed.info/sct	263661007	Complement 
 lasting	An end date does not end it	http://snomed.info/sct	267460002	Congenital hypogammaglobulinemia
 lasting	An end date does not end it	http://snomed.info/sct	267524009	Constitutional aplastic anemia with malformation
 lasting	An end date does not end it	http://snomed.info/sct	276665006	Congenital acquired immune deficiency syndrome
-lasting	An end date does not end it	http://snomed.info/sct	276666007	Congenital human immunodeficiency virus positive status syndrome
 lasting	An end date does not end it	http://snomed.info/sct	281388009	HIV-related sclerosing cholangitis
 lasting	An end date does not end it	http://snomed.info/sct	28975000	Constitutional aplastic anemia
 lasting	An end date does not end it	http://snomed.info/sct	29272001	Chronic granulomatous disease, type I
@@ -4415,6 +4419,7 @@ lasting	An end date does not end it	http://snomed.info/sct	36138009	Congenital i
 lasting	An end date does not end it	http://snomed.info/sct	362993009	Autosomal recessive SCID (severe combined immunodeficiency disease)
 lasting	An end date does not end it	http://snomed.info/sct	363009005	Complement component deficiency
 lasting	An end date does not end it	http://snomed.info/sct	363040003	Congenital immunodeficiency involving the hematopoietic system
+lasting	An end date does not end it	http://snomed.info/sct	363265005	Predominant humoral immune deficiency
 lasting	An end date does not end it	http://snomed.info/sct	36980009	SCID (severe combined immunodeficiency) due to absent adenosine deaminase
 lasting	An end date does not end it	http://snomed.info/sct	37548006	Hypopigmentation-immunodeficiency disease
 lasting	An end date does not end it	http://snomed.info/sct	387759001	Chronic granulomatous disease

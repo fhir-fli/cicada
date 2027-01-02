@@ -148,10 +148,12 @@ row for each vaccine. WER is the Weekly Epidemiological Record, year;volume(issu
   vaccine, with a note to review the record. The list is by chart code ("lasting" in
   `who_observation_codes.tsv`), so transient hypogammaglobulinemia of infancy does end. It
   holds for any record type, and each code of a record speaks only for itself. IgA, IgM,
-  IgG subclass and specific antibody deficiency, a low CD4 count, and hemophagocytic
-  lymphohistiocytosis of no stated cause also end: they can resolve (PubMed 30269248,
-  31129864, 41009569, 41229043, 37933937, 39294904, 7986126) or the code takes in
-  secondary forms. A current record of any of them still counts. The mother's HIV
+  IgG subclass and specific antibody deficiency and idiopathic CD4 lymphocytopenia also
+  end: they can resolve (PubMed 30269248, 31129864, 41009569, 41229043, 37933937,
+  39294904, 18456875). So does a positive HIV test, which in an infant may be the
+  mother's antibodies. An ICD-10-CM code that is the only one for a lifelong disease does
+  not end, though it also covers conditions that do (D76.1, D80.1, D80.8, D84.89).
+  An Observation answered no, negative or not detected asserts nothing, in both modes. A current record of any of them still counts. The mother's HIV
   infection (428571000124107) is not the child's. CDC mode is as it was.
 - A leukemia stated in remission with no date is over. An immunodeficiency,
   graft-versus-host disease or drug treatment stated resolved with no end date still

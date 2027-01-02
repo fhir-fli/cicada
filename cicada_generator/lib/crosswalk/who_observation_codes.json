@@ -285,7 +285,7 @@
     "snomed_roots": []
   },
   "_lasting": {
-    "why": "Polio position paper 2022: 'Individuals with primary immunodeficiency disorders should not be vaccinated with OPV'. HIV and a primary immunodeficiency do not end, so an end date on the record (a closed problem-list entry) is ignored and noted for the clinician. Not transient hypogammaglobulinemia or transient immunodeficiency of infancy, nor anything acquired. Not an HIV antibody test alone either: an infant's may be the mother's and go.",
+    "why": "Polio position paper 2022: 'Individuals with primary immunodeficiency disorders should not be vaccinated with OPV'. HIV and a primary immunodeficiency do not end, so an end date on the record (a closed problem-list entry) is ignored and noted for the clinician. Not transient hypogammaglobulinemia or transient immunodeficiency of infancy, nor anything acquired. Not a positive HIV test alone either (165816005 and its kin): an infant's antibodies may be the mother's and go. An ICD-10-CM code that is the only one for a lifelong disease stays, though it takes in others that end: D80.1 (common variable agammaglobulinemia), D76.1 (familial hemophagocytic reticulosis), D80.8 (kappa light chain deficiency), D84.89 (natural killer cell deficiency). The chart cannot say which, and the note asks for a review. SNOMED has a code for each, so its general codes end.",
     "observations": [
       "145",
       "147",
@@ -312,25 +312,23 @@
       "D89.82",
       "E70.330",
       "D80.0",
-      "D80.5"
+      "D80.5",
+      "D76.1",
+      "D80.1",
+      "D80.8",
+      "D80.9"
     ],
     "exclude_display": "^(?!.*(immunodeficiency virus|immun(e |o)deficiency syndrome|AIDS)).*(transient|acquired|drug-induced|secondary (?!granule)|macrophage activation|due to (infection|monoclonal gammopathy|multiple myeloma|and following)|associated with malignant|antithyroid|radiation agran|DROP)|virus( \\d)? antibody detected",
     "exclude_codes": [
-      "D76.1",
-      "D80.1",
       "D80.2",
       "D80.3",
       "D80.4",
       "D80.6",
       "D80.7",
-      "D80.8",
-      "D80.9",
-      "D84.8",
       "D84.81",
       "D84.82",
       "D84.821",
       "D84.822",
-      "D84.89",
       "763713000",
       "129643009",
       "234437005",
@@ -359,13 +357,14 @@
       "190986006",
       "190980000",
       "234535004",
-      "363265005",
-      "1144933009"
+      "1144933009",
+      "165816005",
+      "276666007"
     ],
     "icd10cm": [
       "D84.0"
     ],
-    "exclude_codes_why": "Codes whose condition can go, or whose title takes in one that does. IgA, IgG subclass, IgM and specific antibody deficiency can resolve, and a low CD4 count can be transient (PubMed 30269248, 31129864, 41229043, 41009569, 37933937, 39294904, 7986126, abstracts read 2027-01-02). D76.1 takes in secondary hemophagocytic lymphohistiocytosis, D80.1 and D80.8-9 any low antibody level, D84.89 transient immunodeficiency of infancy (NLM's SNOMED to ICD-10-CM map). A current record of any of them still counts.",
+    "exclude_codes_why": "Conditions that can go. IgA, IgG subclass, IgM and specific antibody deficiency can resolve (PubMed 30269248, 31129864, 41229043, 41009569, 37933937, 39294904), and idiopathic CD4 lymphocytopenia normalized in 7 of 39 patients (18456875); abstracts read 2027-01-02. No report was found of IgE, IgD or cyclic neutropenia ending, so they last. A current record of any of them still counts.",
     "snomed_also": [
       "722281001",
       "1003550007",

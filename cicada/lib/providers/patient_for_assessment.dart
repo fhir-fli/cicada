@@ -208,6 +208,11 @@ class PatientForAssessment extends _$PatientForAssessment {
                 );
               }
               if (code != null) {
+                _notFinal[code] = !const {
+                  'final',
+                  'amended',
+                  'corrected',
+                }.contains(observation.status.toString());
                 otherResourceCodes.add((
                   code: code,
                   reference: observation.id == null
@@ -860,7 +865,10 @@ class PatientForAssessment extends _$PatientForAssessment {
             : pair.period;
         apply(
           (
-            observation: period == null ? obs : obs.copyWith(period: period),
+            observation: obs.copyWith(
+              period: period,
+              endIgnored: obs.endIgnored && !(_notFinal[pair.code] ?? false),
+            ),
             // A CDSi observation code sent directly is met as stated.
             assertion: isDirectCdsiCode(pair.code)
                 ? AllergyAssertion.met
@@ -1299,7 +1307,8 @@ bool _isOpenRequest(ServiceRequest request) =>
 ///   (ObservationMapTarget.resultAnyOf: interpretation POS/DET/RR, or value
 ///   SNOMED 10828004 and its kin), which [resultsOfObservation] supplies;
 /// - any other Observation asserts its coded value, then its code.
-/// Cancelled and entered-in-error Observations assert nothing.
+/// Cancelled and entered-in-error Observations assert nothing, nor does one
+/// answered no ([observationSaysNo]).
 CodeableConcept? _observationConcept(Observation observation) {
   if (const {
     'cancelled',
@@ -1307,6 +1316,14 @@ CodeableConcept? _observationConcept(Observation observation) {
   }.contains(observation.status.toString())) {
     return null;
   }
+  // The transplant date (171) is a date, not a question: a no there leaves a
+  // transplant whose date is unknown, which is held ([_statedDates]).
+  final transplantDate = (observation.code.coding ?? const <Coding>[]).any(
+    (c) =>
+        c.code?.toString() == transplantDateObservation &&
+        cdsiObservationSystems.contains(c.system?.toString()),
+  );
+  if (!transplantDate && observationSaysNo(observation)) return null;
   final value = observation.valueX is CodeableConcept
       ? observation.valueX! as CodeableConcept
       : null;
@@ -1361,6 +1378,10 @@ final _performedAges = Expando<Object>();
 
 /// The date an Observation states as its value, kept with its code object.
 final _statedDates = Expando<({Period period, bool point})>();
+
+/// The codes of Observations that are not final, amended or corrected: an end
+/// date on one is not overruled ([VaxObservation.endIgnored]).
+final _notFinal = Expando<bool>();
 
 /// The maternal RSV vaccine window, appended to the confirm-gestational-age
 /// note (OpenEvidence 2026-12-25, v2-reply-2026-12-25.md, 7).
