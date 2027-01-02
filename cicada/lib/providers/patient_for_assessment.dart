@@ -1323,7 +1323,10 @@ bool _saysQuit(Observation observation) {
     (w) => RegExp(
       r'^(yes\W+)?(but )?((has|have|just|recently|was able to) )*'
       '(quit|stopped|former|formerly|ex|previous|previously)'
-      r'\b(?!\W*(attempt|vaccinat))(?!.*(\b(now|current|currently|works)\b|(?<!\b(not|never) )\brestarted\b))',
+      r'\b(?!\W*(attempt|vaccinat))'
+      r'(?!.*(\b(now|current|currently)\b(?!\W*(abstinent|retired|unemployed'
+      r'|using|on|not|former))|(?<!smok.*)\bworks\b'
+      r'|(?<!\b(not|never) )\brestarted\b))',
       caseSensitive: false,
     ).hasMatch(w ?? ''),
   );

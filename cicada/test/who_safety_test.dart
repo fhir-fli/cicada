@@ -3239,6 +3239,15 @@ void main() {
           ('Positive (urine)', true),
           ('Positive; EDD 2026-10-01', true),
           ('UPT positive', true),
+          ('Pregnancy test positive, O positive', true),
+          ('hCG positive, GBS positive', true),
+          ('hCG positive, GBS negative', true),
+          ('Positive, partner HIV positive', true),
+          ('Partner present, UPT positive', true),
+          ('Flu vaccine given today, UPT positive', true),
+          ('Yes, no. 2', true),
+          ('Yes (no. 3)', true),
+          ('Yes, not pregnant 03/01/2026', false),
           ('Home pregnancy test positive', true),
           ('Pregnancy test is positive', true),
           ('Pregnancy status: positive', true),
@@ -3352,6 +3361,9 @@ void main() {
         ('Yes, previously 2 ppd, now 1 ppd', true),
         ('Yes, quit 2019, has not restarted', false),
         ('Yes, was able to quit 2019', false),
+        ('Yes, former smoker, currently abstinent', false),
+        ('Yes, quit, currently using nicotine gum', false),
+        ('Yes, quit smoking, works as a nurse', false),
       ]) {
         expect(
           observed(
@@ -3384,7 +3396,7 @@ void main() {
           ('NO', 'No - negative test', false),
           ('NO', 'No - test done 2026-02-01', false),
           ('NO', 'No - information per patient', false),
-          ('NO', 'No - declined test', false),
+          ('NO', 'No - declined test', true),
           ('NO', 'No pregnancy test done, tubal ligation', true),
           ('NEG', 'No test evidence of HIV', true),
           // Nineteenth review. In doubt the condition stays, so "No test
@@ -3404,6 +3416,17 @@ void main() {
           ('NO', 'No sample received by lab', true),
           ('NO', 'No test performed today', true),
           ('NO', 'No testing done', true),
+          // Twentieth review.
+          ('NO', 'No - test not performed', true),
+          ('NO', 'No -test not done', true),
+          ('NO', 'No - not tested', true),
+          ('NO', 'No - awaiting results', true),
+          ('NO', 'No \u2013 unknown', true),
+          ('NO', 'No - IUD', false),
+          ('NEG', 'HIV negative, no further testing', false),
+          ('NEG', 'Negative no further testing required', false),
+          ('NEG', 'Pregnancy test negative, no other information', false),
+          ('NO', 'Not tested, no sample', true),
           ('NO', 'No specimen received', true),
           ('NO', 'No test performed', true),
           ('NO', 'No pregnancy test done', true),
@@ -3461,14 +3484,19 @@ void main() {
           reason: text,
         );
       }
-      expect(
-        observed(
-          ForecastMode.cdc,
-          [('http://loinc.org', '11341-5'), (_snomed, '223366009')],
-          {'valueString': 'Yes, former nurse'},
-        ),
-        isNot(contains('055')),
-      );
+      for (final text in [
+        'Yes, former nurse', 'Yes, former nurse, currently retired', //
+      ]) {
+        expect(
+          observed(
+            ForecastMode.cdc,
+            [('http://loinc.org', '11341-5'), (_snomed, '223366009')],
+            {'valueString': text},
+          ),
+          isNot(contains('055')),
+          reason: text,
+        );
+      }
     });
 
     test('words that say positive beat a negative flag', () {
@@ -3476,6 +3504,7 @@ void main() {
         for (final (text, hiv) in [
           ('HIV positive', true), ('Positive, on ART', true), //
           ('Confirmed positive', true), ('Positive on ART', true), //
+          ('HIV and hepatitis B positive', true), //
           ('Positive for HIV', true), ('HIV-1 Ab positive', true), //
           ('Not positive', false), ('False positive', false), //
           ('Uninfected, mother HIV positive', false), //
@@ -3500,6 +3529,21 @@ void main() {
             reason: '$mode $text',
           );
         }
+      }
+    });
+
+    test('a very long answer does not hold the forecast', () {
+      for (final text in [
+        'Positive, ${'seen in clinic today ' * 3000}',
+        'pregnant, ${'?' * 65000}',
+        'pregnant, ${': ' * 32000}',
+      ]) {
+        final clock = Stopwatch()..start();
+        expect(
+          observed(ForecastMode.cdc, [question], {'valueString': text}),
+          contains('007'),
+        );
+        expect(clock.elapsed, lessThan(const Duration(seconds: 5)));
       }
     });
   });
