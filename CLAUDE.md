@@ -974,7 +974,8 @@ series of any antigen.
   parses back the same), then `main.dart --who`.
 - An Observation coded as a condition and answered no (false, a coded no, the word, or a
   negative interpretation beside a value that says neither yes nor no) asserts nothing, in both modes (`observationSaysNo`, 2027-01-02; 171
-  keeps its own reading). Before, "HIV infection: negative" counted as HIV. Unknown is
+  keeps its own reading). Before, "HIV infection: negative" counted as HIV. LOINC 82810-3
+  answered Pregnant in any form is 77386006 (IPS's example asserted nothing before). Unknown is
   not read as no, any yes in the value (or a value naming the condition) beats a no beside it, an
   interpretation of N is Normal, and for 074 and 243 (negative
   findings themselves) only a plain no denies.

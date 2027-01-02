@@ -2245,4 +2245,271 @@ void main() {
       }
     });
   });
+
+  // Found by the tenth outside review, 2027-01-02.
+  group('reviewed a tenth time', () {
+    final area = _condition(_own, '1012');
+    const flag =
+        'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation';
+    const loinc = 'http://loinc.org';
+    Map<String, dynamic> coding(
+      String? system,
+      String? code, [
+      String? display,
+    ]) => {'system': ?system, 'code': ?code, 'display': ?display};
+    Map<String, dynamic> concept(
+      String? system,
+      String? code, [
+      String? display,
+    ]) => {
+      'coding': [coding(system, code, display)],
+    };
+    Set<String?> asserted(
+      String system,
+      String code,
+      Map<String, dynamic> more,
+      ForecastMode mode,
+    ) {
+      setForecastMode(mode);
+      return {
+        for (final o in evaluateForForecast(
+          Parameters.fromJson({
+            'resourceType': 'Parameters',
+            'parameter': [
+              {'name': 'assessmentDate', 'valueDate': '2026-04-20'},
+              {
+                'name': 'patient',
+                'resource': {
+                  'resourceType': 'Patient',
+                  'id': 'p',
+                  'birthDate': '1996-07-10',
+                  'gender': 'female',
+                },
+              },
+              {
+                'name': 'observation',
+                'resource': {
+                  'resourceType': 'Observation',
+                  'id': 'o',
+                  'status': 'final',
+                  'code': concept(system, code),
+                  'subject': {'reference': 'Patient/p'},
+                  'effectiveDateTime': '2026-02-10',
+                  ...more,
+                },
+              },
+            ],
+          }),
+          mode: mode,
+        ).patient.observations.observation!)
+          o.observationCode,
+      };
+    }
+
+    ForecastResult on(Map<String, dynamic> record) =>
+        _who('2026-01-25', '2026-04-20', chart: [record, area]);
+    Map<String, dynamic> both(
+      String own,
+      String system,
+      String code, {
+      String? end,
+    }) => {
+      ..._condition(system, code, onset: '2026-02-01'),
+      'code': {
+        'coding': [coding(_own, own), coding(system, code)],
+      },
+      if (end != null) ...{
+        'clinicalStatus': concept(
+          'http://terminology.hl7.org/CodeSystem/condition-clinical',
+          'inactive',
+        ),
+        'abatementDateTime': end,
+      },
+    };
+
+    test('pregnancy status answered Pregnant is a pregnancy', () {
+      for (final mode in ForecastMode.values) {
+        for (final (value, holds) in <(Map<String, dynamic>, bool)>[
+          // The answer list IPS binds (LL4129-4).
+          ({'valueCodeableConcept': concept(loinc, 'LA15173-0')}, true),
+          ({'valueCodeableConcept': concept(loinc, 'LA26683-5')}, false),
+          ({'valueCodeableConcept': concept(loinc, 'LA4489-6')}, false),
+          ({'valueCodeableConcept': concept(_snomed, '77386006')}, true),
+          (
+            {
+              'valueCodeableConcept': {'text': 'Pregnant'},
+            },
+            true,
+          ),
+          ({'valueString': 'Pregnant'}, true),
+          ({'valueBoolean': true}, true),
+          ({'valueBoolean': false}, false),
+          ({}, false),
+        ]) {
+          expect(
+            asserted(loinc, '82810-3', value, mode).contains('007'),
+            holds,
+            reason: '$mode $value',
+          );
+        }
+      }
+    });
+
+    test('every published yes beats a negative flag; N shown as Normal is '
+        'not no', () {
+      final negative = {
+        'interpretation': [concept(flag, 'NEG')],
+      };
+      for (final mode in ForecastMode.values) {
+        for (final c in [
+          for (final code in ['POS', 'DET', 'RR']) coding(flag, code),
+          for (final code in ['POS', 'DET', 'RR'])
+            coding('http://terminology.hl7.org/CodeSystem/v2-0078', code),
+          for (final code in [
+            '10828004', '260373001', '11214006', '52101004', //
+            '410515003', '410605003', '410592001', '373066001',
+          ])
+            coding(_snomed, code),
+          for (final code in [
+            'LA33-6', 'LA6576-8', 'LA11882-0', 'LA9633-4', 'LA15255-5', //
+          ])
+            coding(loinc, code),
+        ]) {
+          expect(
+            asserted(_snomed, '86406008', {
+              'valueCodeableConcept': {
+                'coding': [
+                  c,
+                  {'code': 'N'},
+                ],
+              },
+              ...negative,
+            }, mode),
+            contains('186'),
+            reason: '$mode $c',
+          );
+        }
+        for (final c in [
+          coding(null, 'N', 'Normal'), coding(null, 'N', 'Not known'), //
+          coding('http://local', 'N'),
+        ]) {
+          expect(
+            asserted(_snomed, '86406008', {
+              'valueCodeableConcept': {
+                'coding': [c],
+              },
+            }, mode),
+            contains('186'),
+            reason: '$mode $c',
+          );
+        }
+      }
+    });
+
+    test('more ways of saying no', () {
+      for (final mode in ForecastMode.values) {
+        for (final more in <Map<String, dynamic>>[
+          {'valueCodeableConcept': concept('http://local', 'NEG')},
+          {'valueCodeableConcept': concept(_snomed, '260413007')},
+          {'valueCodeableConcept': concept(loinc, 'LA137-2')},
+          for (final i in [
+            {'text': 'No'},
+            concept(null, 'X', 'No'),
+            concept(null, 'ND'),
+            concept(null, 'NR'),
+          ])
+            {
+              'interpretation': [i],
+            },
+        ]) {
+          expect(
+            asserted(_snomed, '86406008', more, mode),
+            isNot(contains('186')),
+            reason: '$mode $more',
+          );
+        }
+      }
+    });
+
+    test('which codes give way to an own code', () {
+      for (final (system, code) in [
+        (_icd, 'D80.1'), (_icd, 'D80.8'), (_icd, 'D80.9'), //
+        (_icd, 'D84.8'), (_icd, 'D84.89'), (_icd, 'D84.9'),
+        (_snomed, '58606001'), (_snomed, '36138009'),
+        (_snomed, '267460002'), (_snomed, '363265005'),
+        (_snomed, '363040003'), (_snomed, '119250001'),
+        (_snomed, '103075007'), (_snomed, '402791005'),
+        (_snomed, '234532001'), (_snomed, '71922006'),
+        (_snomed, '370388006'),
+      ]) {
+        final r = on(both('146', system, code));
+        expect(_status(r, 'MR'), SeriesStatus.notComplete, reason: code);
+        expect(
+          _status(r, 'Rotavirus'),
+          isNot(SeriesStatus.contraindicated),
+          reason: code,
+        );
+        expect(_one(r, 'Polio').forecastCvxCodes, ['10'], reason: code);
+      }
+      // Combined and cellular defects do not.
+      for (final (system, code) in [
+        (_icd, 'D82.9'), (_icd, 'D81.30'), (_icd, 'D81.9'), //
+        (_snomed, '442459007'),
+      ]) {
+        final alone = on(_condition(system, code, onset: '2026-02-01'));
+        final r = on(both('146', system, code));
+        for (final group in ['MR', 'Rotavirus']) {
+          if (_status(alone, group) == SeriesStatus.contraindicated) {
+            expect(
+              _status(r, group),
+              SeriesStatus.contraindicated,
+              reason: '$code $group',
+            );
+          }
+        }
+      }
+    });
+
+    test('155 beside a general code: an antibody deficiency is a second '
+        'disease, immunodeficiency is not', () {
+      for (final code in ['D80.1', 'D80.8', 'D80.9', 'D84.8', 'D84.89']) {
+        final r = on(both('155', _icd, code));
+        expect(_status(r, 'MR'), SeriesStatus.contraindicated, reason: code);
+        expect(_one(r, 'Polio').forecastCvxCodes, ['10'], reason: code);
+      }
+      for (final (system, code) in [
+        (_icd, 'D84.9'), (_snomed, '234532001'), //
+        (_snomed, '370388006'), (_snomed, '71922006'),
+      ]) {
+        expect(
+          _status(on(both('155', system, code)), 'MR'),
+          SeriesStatus.notComplete,
+          reason: code,
+        );
+      }
+    });
+
+    test('a leukemia beside the own code for cancer still counts', () {
+      for (final own in ['198', '189', '186', '155']) {
+        expect(
+          _status(on(both(own, _snomed, '93143009')), 'MR'),
+          SeriesStatus.contraindicated,
+          reason: own,
+        );
+      }
+    });
+
+    test('HIV beside 146 does not make the antibody deficiency last', () {
+      for (final code in ['O98.711', 'B97.35']) {
+        expect(
+          _one(
+            on(both('146', _icd, code, end: '2026-03-10')),
+            'Polio',
+          ).forecastCvxCodes,
+          isNot(['10']),
+          reason: code,
+        );
+      }
+    });
+  });
 }

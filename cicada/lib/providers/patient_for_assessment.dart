@@ -1332,6 +1332,25 @@ CodeableConcept? _observationConcept(Observation observation) {
   final isLoinc = codes.any((c) => c.system?.toString() == 'http://loinc.org');
   const valueBearing = {'11341-5', '72166-2', '82810-3'};
   if (isLoinc && codes.any((c) => valueBearing.contains(c.code?.toString()))) {
+    // "Pregnancy status: Pregnant" in the answer codes IPS binds (LOINC
+    // LA15173-0), in words, or as true says what SNOMED CT 77386006, CDC's
+    // own code for 007, says. Until 2027-01-02 IPS's published example
+    // (hl7.fhir.uv.ips#2.0.1 Observation-pregnancy-status-example.json)
+    // asserted nothing.
+    final pregnancyStatus = codes.any((c) => c.code?.toString() == '82810-3');
+    if (pregnancyStatus &&
+        observationsFromCodeableConcept(value).isEmpty &&
+        (observationAnswer(observation) ?? false)) {
+      return CodeableConcept(
+        coding: [
+          Coding(
+            system: FhirUri('http://snomed.info/sct'),
+            code: FhirCode('77386006'),
+            display: 'Pregnancy'.toFhirString,
+          ),
+        ],
+      );
+    }
     return value;
   }
   if (observationsFromCodeableConcept(

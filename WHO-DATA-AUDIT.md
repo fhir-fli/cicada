@@ -195,6 +195,11 @@ row for each vaccine. WER is the Weekly Epidemiological Record, year;volume(issu
 - Who must not have oral polio vaccine gets a 3-dose injected series: "should
   receive IPV alone" (WER 2022;97(25)), 3 doses from 6 weeks, 4 weeks apart, no
   booster since March 2025 (Table 2 note 3).
+- One record with the engine's own code and a chart code asserts both, in WHO mode. Our
+  reading, not WHO's words: where the own code states the severity (145 to 153, 1076),
+  a chart code general enough to hold mild defects adds nothing (D80.1, D80.8, D80.9,
+  D84.8, D84.89, D84.9 and eleven SNOMED codes such as 58606001 primary immune
+  deficiency disorder). Beside 155, AIDS codes and "immunodeficiency" alone add nothing.
 - High fever and acute illness, which WHO calls a reason to postpone, are not
   contraindications here.
 - Not built, because no CVX code names the vaccine: live Japanese encephalitis

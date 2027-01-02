@@ -54,27 +54,46 @@ const Set<String> _whoLastingWhenDirect = {
 };
 
 /// Own codes that state which part of the immune system fails and how badly:
-/// 145 to 153 (146 "Less severe antibody deficiencies"), 155 HIV not severely
-/// immunocompromised, and 1076 a mild primary immunodeficiency.
+/// 145 to 153 (146 "Less severe antibody deficiencies") and 1076 a mild
+/// primary immunodeficiency.
 const Set<String> _whoStatesSeverity = {
   '145', '146', '147', '148', '149', '150', '151', '152', '153', //
-  '155', '1076',
+  '1076',
 };
 
-/// ICD-10-CM codes so general that a mild defect is filed under them too:
-/// D80.1 nonfamilial hypogammaglobulinemia, D80.8 and D80.9 other and
-/// unspecified antibody deficiency, D84.8 and D84.89 other immunodeficiency.
-/// Beside a code of [_whoStatesSeverity] they add nothing.
-const Set<String> _whoGeneralCodes = {
+/// Codes for a primary or antibody deficiency so general that a mild one is
+/// filed under them too. Beside a code of [_whoStatesSeverity] they add
+/// nothing. Beside 155 they add what they stand for: HIV has its own codes, so
+/// the record names a second disease.
+const Set<String> _whoGeneralPrimary = {
+  // Nonfamilial hypogammaglobulinemia; other and unspecified antibody
+  // deficiency; other immunodeficiency.
   'D80.1', 'D80.8', 'D80.9', 'D84.8', 'D84.89', //
+  '58606001', // Primary immune deficiency disorder
+  '36138009', // Congenital immunodeficiency disease
+  '363040003', // Congenital immunodeficiency, hematopoietic system
+  '267460002', // Congenital hypogammaglobulinemia
+  '119250001', // Hypogammaglobulinemia
+  '363265005', // Predominant humoral immune deficiency
+  '103075007', // Humoral immune defect
+  '402791005', // B-lymphocyte immunodeficiency
 };
 
-/// What a lifelong chart [coding] adds beside the engine's own codes [own] in
-/// the same record, of the observations [asserted] it stands for: all of them,
-/// so that a record naming severe combined immunodeficiency and 145 or 146 is
-/// never read as less than the chart code alone. Two exceptions, where the own
-/// code is the more exact: a general code ([_whoGeneralCodes]) beside one that
-/// states the severity, and severe or symptomatic HIV (154, 1072) beside 155,
+/// Codes for any immunodeficiency at all, HIV included: they add nothing
+/// beside a code of [_whoStatesSeverity] or 155.
+const Set<String> _whoGeneralAny = {
+  'D84.9', // Immunodeficiency, unspecified
+  '234532001', // Immunodeficiency disorder
+  '71922006', // Immune defect
+  '370388006', // Patient immunocompromised
+};
+
+/// What a chart [coding] adds beside the engine's own codes [own] in the same
+/// record, of the observations [asserted] it stands for: all of them, so that
+/// a record naming severe combined immunodeficiency and 145 or 146 is never
+/// read as less than the chart code alone. The exceptions are where the own
+/// code is the more exact: a general code ([_whoGeneralPrimary],
+/// [_whoGeneralAny]), and severe or symptomatic HIV (154, 1072) beside 155,
 /// which says the HIV is not severe (CDC's case 2024-UC-0013 sends 155 with
 /// SNOMED CT 62479008 AIDS).
 Iterable<String> _besideOwn(
@@ -82,8 +101,10 @@ Iterable<String> _besideOwn(
   Set<String> own,
   Iterable<String> asserted,
 ) {
-  if (_whoGeneralCodes.contains(coding.code?.toString()) &&
-      own.any(_whoStatesSeverity.contains)) {
+  final code = coding.code?.toString();
+  final severity = own.any(_whoStatesSeverity.contains);
+  if (_whoGeneralPrimary.contains(code) && severity ||
+      _whoGeneralAny.contains(code) && (severity || own.contains('155'))) {
     return const <String>[];
   }
   return own.contains('155')
@@ -108,6 +129,12 @@ bool madeBefore18Months(Period? period, VaxDate birthdate) {
       VaxDate.tryFhirEnd(period?.end) ?? VaxDate.tryFhirEnd(period?.start);
   return on != null && on < birthdate.change('18 months');
 }
+
+/// Whether [coding] stands for HIV (186), which says nothing about whether a
+/// primary immunodeficiency beside it lasts.
+bool _isHiv(Coding coding) =>
+    _matchCodingsToObservations([coding])
+        .any((o) => o.observationCode == '186' || o.observationCode == '1072');
 
 /// Whether [coding] names a lifelong condition (WHO mode).
 bool _isLasting(Coding coding) =>
@@ -144,7 +171,8 @@ bool _whoEndIgnored(
     if (cdsiObservationSystems.contains(c.system.toString())) {
       return c.code.toString() == observation &&
           (_whoLastingWhenDirect.contains(observation) ||
-              _whoStatesSeverity.contains(observation) && all.any(lasts));
+              _whoStatesSeverity.contains(observation) &&
+                  all.any((other) => lasts(other) && !_isHiv(other)));
     }
     return _whoLastingObservations.contains(observation) &&
         lasts(c) &&
@@ -667,7 +695,12 @@ Set<(String, String)> resultsOfObservation(Observation observation) {
 /// and 074 "Negative serological screening for varicella" are themselves
 /// negative findings, so a negative test is their yes and only a plain no
 /// denies them.
-bool observationSaysNo(Observation observation) {
+bool observationSaysNo(Observation observation) =>
+    observationAnswer(observation) == false;
+
+/// The answer [observation] gives: yes (true), no (false) or neither. See
+/// [observationSaysNo].
+bool? observationAnswer(Observation observation) {
   final ofNegative = _matchCodingsToObservations(
     observation.code.coding,
     results: resultsOfObservation(observation),
@@ -684,13 +717,15 @@ bool observationSaysNo(Observation observation) {
     },
     _ => const <bool>{},
   };
-  if (said.isNotEmpty) return !said.contains(true);
-  if (ofNegative) return false;
-  return (observation.interpretation ?? const <CodeableConcept>[]).any(
-    (i) =>
-        (i.coding ?? const <Coding>[]).any(_isNegativeFlag) ||
-        _negativeWords.hasMatch(_plain(i.text?.valueString)),
-  );
+  if (said.isNotEmpty) return said.contains(true);
+  if (ofNegative) return null;
+  final negative = (observation.interpretation ?? const <CodeableConcept>[])
+      .any(
+        (i) =>
+            (i.coding ?? const <Coding>[]).any(_isNegativeFlag) ||
+            _negativeFlagWords.hasMatch(_plain(i.text?.valueString)),
+      );
+  return negative ? false : null;
 }
 
 /// Whether one coding of an answer says yes (true), no (false) or neither.
@@ -704,9 +739,17 @@ bool? _codingSays(Coding c, {required bool ofNegative}) {
   // The answer names the condition itself, as "Pregnancy" does for LOINC
   // 82810-3 Pregnancy status.
   if (_matchCodingsToObservations([c]).isNotEmpty) return true;
-  // Otherwise by its words, and by its code when it has no published system.
-  return _wordSays(c.display?.valueString, ofNegative: ofNegative) ??
-      (system == null ? _wordSays(code, ofNegative: ofNegative) : null);
+  // Otherwise by its words. Only a coding with no display is read by its
+  // code: "N" displayed "Normal" is not no, and a local system's own "N" may
+  // mean that too.
+  if (_plain(c.display?.valueString).isNotEmpty) {
+    return _wordSays(c.display?.valueString, ofNegative: ofNegative);
+  }
+  if (system != null &&
+      (_noAnswers.containsKey(system) || _plain(code).toUpperCase() == 'N')) {
+    return null;
+  }
+  return _wordSays(code, ofNegative: ofNegative);
 }
 
 /// Whether the whole of [text] says yes (true), no (false) or neither.
@@ -723,10 +766,10 @@ bool _isNegativeFlag(Coding c) {
   final code = c.code?.toString();
   final system = _answerSystems[c.system?.toString()] ?? c.system?.toString();
   return (_noAnswers[system]?.contains(code) ?? false) ||
-      _negativeWords.hasMatch(_plain(c.display?.valueString)) ||
+      _negativeFlagWords.hasMatch(_plain(c.display?.valueString)) ||
       system == null &&
           (const {'ND', 'NR'}.contains(code) ||
-              _negativeWords.hasMatch(_plain(code)));
+              _negativeFlagWords.hasMatch(_plain(code)));
 }
 
 /// [text] with its spaces and hyphens made single spaces.
@@ -738,6 +781,12 @@ final _plainNo = RegExp(r'^(no|n|false)\.?$', caseSensitive: false);
 final _negativeWords = RegExp(
   '^(neg|negative|absent|none|none detected|undetected|non ?reactive'
   r'|not (detected|present|reactive|pregnant))\.?$',
+  caseSensitive: false,
+);
+
+/// What an interpretation says when it denies. Never a bare "N", Normal there.
+final _negativeFlagWords = RegExp(
+  '${_negativeWords.pattern}|^(no|false)\\.?\$',
   caseSensitive: false,
 );
 final _yesWords = RegExp(
@@ -758,6 +807,10 @@ const Map<String, Set<String>> _yesAnswers = {
     '410592001', // Probably present
     '373066001', // Yes
   },
+  'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation': {
+    'POS', 'DET', 'RR', //
+  },
+  'http://terminology.hl7.org/CodeSystem/v2-0078': {'POS', 'DET', 'RR'},
   'http://loinc.org': {
     'LA33-6', // Yes
     'LA6576-8', // Positive
@@ -794,6 +847,7 @@ const Map<String, Set<String>> _noAnswers = {
     '260415000', // Not detected
     '131194007', // Non-Reactive
     '2667000', // Absent
+    '260413007', // None
     '410516002', // Known absent
     '410594000', // Definitely not present
     '373067005', // No
@@ -805,6 +859,7 @@ const Map<String, Set<String>> _noAnswers = {
     'LA6577-6', // Negative
     'LA11883-8', // Not detected
     'LA9634-2', // Absent
+    'LA137-2', // None
     'LA15256-3', // Nonreactive
     'LA26683-5', // Not pregnant
   },
@@ -912,7 +967,7 @@ List<VaxObservation> _matchCodingsToObservations(
   if (currentForecastMode == ForecastMode.who && direct.isNotEmpty) {
     final own = {...direct};
     for (final c in codings) {
-      if (_isLasting(c)) {
+      if (!cdsiObservationSystems.contains(c.system?.toString())) {
         direct.addAll(
           _besideOwn(
             c,
