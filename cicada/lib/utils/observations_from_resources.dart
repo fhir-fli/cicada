@@ -824,6 +824,12 @@ bool? observationAnswer(Observation observation) {
   };
   if (said.isNotEmpty) return said.contains(true);
   if (ofNegative) return null;
+  final words = switch (value) {
+    FhirString() => value.valueString,
+    CodeableConcept() => value.text?.valueString,
+    _ => null,
+  };
+  if (_treated.hasMatch(_plain(words))) return null;
   final negative = (observation.interpretation ?? const <CodeableConcept>[])
       .any(
         (i) =>
@@ -868,34 +874,32 @@ bool? _codingSays(Coding c, {required bool ofNegative}) {
 }
 
 /// Whether [sent], the words beside a code of no, leave doubt: they say yes
-/// ("HIV positive"), or that there is no answer ("No test performed", "No -
-/// not tested") and do not say no before that ("HIV antibody negative, RNA not
-/// done").
+/// ("HIV positive"), or anywhere that there is no answer ("No - patient
+/// declined", "Sample not received") with no word that denies the condition
+/// ("Not pregnant, test not done").
+///
+/// The denials are the closed list, not the ways to have no answer: a word
+/// missing from it withholds a live vaccine, and never offers one.
 bool _leavesDoubt(String sent) {
-  final display = _plain(sent);
-  final opening = _opensWithNo.firstMatch(sent.trim());
-  if (opening != null) {
-    return _onlyNoAnswer.hasMatch(_plain(sent.trim().substring(opening.end)));
-  }
-  if (_yesInside.hasMatch(display) && !_negation.hasMatch(display)) return true;
-  final noResult = _noResult.firstMatch(display);
-  if (noResult != null &&
-      !_negation.hasMatch(display.substring(0, noResult.start))) {
-    return true;
-  }
-  final noAnswer = _noAnswerGiven.firstMatch(display);
-  return noAnswer != null &&
-      !_negation.hasMatch(display.substring(0, noAnswer.start)) &&
-      !_deniesAfter.hasMatch(display.substring(noAnswer.end));
+  final words = _plain(sent.replaceAll(RegExp(r'\s[-\u2013\u2014]+\s?'), '; '))
+      .replaceAll(_datesUnknown, '');
+  if (_yesInside.hasMatch(words) && !_negation.hasMatch(words)) return true;
+  if (_treated.hasMatch(words)) return true;
+  return _noAnswerGiven.hasMatch(words) && !_denial.hasMatch(words);
 }
 
 /// Whether [words] report the test asked about as positive. Each clause is
 /// read alone: in "Pregnancy test positive, O positive" the blood group does
 /// not undo the test.
-bool _isPositive(String words) => words
-    .split(RegExp('[,;.(/]'))
-    .map((clause) => clause.trim())
-    .any((c) => _saysPositive.hasMatch(c) && !_otherPositive.hasMatch(c));
+bool _isPositive(String words) =>
+    !_opensNegative.hasMatch(words) &&
+    words
+        // "Ab" is an antibody, "AB" a blood group.
+        .replaceAll(RegExp(r'\bAb\b'), 'antibody')
+        .replaceAll(RegExp(r'\brh ?\(d\)', caseSensitive: false), 'Rh')
+        .split(RegExp('[,;.(]|(?<=positive|negative|neg) ?/'))
+        .map((clause) => clause.trim())
+        .any((c) => _saysPositive.hasMatch(c) && !_otherPositive.hasMatch(c));
 
 /// Whether the whole of [text] says yes (true), no (false) or neither.
 bool? _wordSays(String? text, {required bool ofNegative}) {
@@ -943,50 +947,64 @@ final _negativeWords = RegExp(
 
 /// Words inside a longer display, read only against a code that says no
 /// ([_codingSays]).
-final _yesInside = RegExp(r'\b(yes|positive)\b', caseSensitive: false);
+final _yesInside = RegExp(
+  r'\b(yes|positive|reactive|detected)\b',
+  caseSensitive: false,
+);
 final _negation = RegExp(
   r'\b(no|non|not|never|false|neg|negative|without|denie[sd]|absent|none'
   r'|undetected|nonreactive|uninfected|seronegative)\b',
   caseSensitive: false,
 );
 
-/// Words that say there is no answer: "Not obtained", "Pregnancy status
-/// unknown".
+/// Words that say there is no answer: "Not obtained", "No HIV test results
+/// available", "Pregnancy status unknown".
 final _noAnswerGiven = RegExp(
-  r'\b(unknown|pending|awaiting|declined|refused|indeterminate|inconclusive'
-  '|cancell?ed|not (known|done|obtained|performed|tested|asked|available'
-  r'|recorded|applicable|determined|collected|reported|assessed))\b',
+  r'\b(unknown|pending|awaiting|await|declin\w*|refus\w*|unable|unavailable'
+  '|indeterminate|inconclusive|equivocal|invalid|cancell?ed|missing|untested'
+  '|unsure|not sure|deferred|rejected|insufficient|not sufficient|error|n/a'
+  '|none (available|done|performed|obtained|recorded|on file)'
+  '|(could|can|did) ?(not|n.t)|does not know|cannot|unwilling'
+  '|(not|never)( yet| been| be)* (known|done|obtained|performed|tested|asked'
+  '|available|recorded|applicable|determined|collected|reported|assessed'
+  '|received|drawn|ordered|seen|screened|sent|taken|given|provided|answered'
+  '|documented|checked|completed|run|resulted|indicated|needed|required)'
+  r'|no ((?!positive|negative)\w+ ){0,4}(results?|information|info|data'
+  '|answer|response|reply|sample|specimen|record|records|documentation'
+  '|labs?|upt|hcg|history|consent|show'
+  r'|test(s|ing)?|screen(ing)?))\b',
   caseSensitive: false,
 );
 
-/// A no followed by a comment: "No - negative test", "Negative, confirmation
-/// pending". Read on the display as sent, dashes and all.
-final _opensWithNo = RegExp(
-  '^(no|neg|negative|none|never|absent|(not|non)[ -]?(detected|present'
-  r'|reactive|pregnant))(\s*[,;:.(/]|\s+[-\u2013\u2014]|\s*$)',
+/// An undetectable viral load is how someone living with HIV does on
+/// treatment, not a test without HIV.
+final _treated = RegExp(
+  r'\b(undetectable|(viral load|rna) (is )?(not detected|negative|undetected)'
+  r'|on (treatment|art|antiretroviral\w*))\b',
   caseSensitive: false,
 );
 
-/// What follows a no and only says there is no answer: "No - test not done".
-final _onlyNoAnswer = RegExp(
-  r'^\W*((the )?(pregnancy |hiv )?(test|testing|results?|screen|screening|status)'
-  r' (is |was )?)?(unknown|pending|awaiting( \w+)?|declined( \w+)?|refused'
-  '|not (known|done|obtained|performed|tested|asked|available|recorded'
-  r'|applicable|determined|collected|reported|assessed))\W*$',
+/// Words that deny the condition itself. An old result is no denial.
+final _denial = RegExp(
+  r'(?<!\b(prior|previous|previously|last|earlier|past) )'
+  r'\b(neg|negative|non ?reactive|undetected|uninfected|seronegative'
+  '|not (currently |now )?(pregnant|detected|(?<!patient not )present|reactive'
+  '|infected)'
+  r'|not known to (be|have)|no evidence|no history of|denie[sd](?! test))\b',
   caseSensitive: false,
 );
 
-/// "No test performed", "No results available at this time". "No test evidence
-/// of HIV" is caught too, and the condition stays: the cautious reading.
-final _noResult = RegExp(
-  r'\bno ((?!positive|negative)\w+ )?(results?|information|data|answer'
-  r'|response|sample|specimen|test(s|ing)?)\b',
+/// "LMP unknown" is about a date, not the answer.
+final _datesUnknown = RegExp(
+  r'\b(lmp|edd|edc|ega|ga|gestational age|due date)( is|:)? '
+  r'(unknown|not known)\b',
   caseSensitive: false,
 );
 
-/// "LMP unknown, not pregnant" is a no.
-final _deniesAfter = RegExp(
-  r'\bnot (currently )?pregnant\b',
+/// An answer that is a no before anything else: "Negative, O positive".
+final _opensNegative = RegExp(
+  '^(no|neg|negative|non ?reactive|not pregnant|not detected)'
+  r'\s?([,;:.(]|$)',
   caseSensitive: false,
 );
 
@@ -1016,21 +1034,23 @@ final _yesButDenied = RegExp(
 
 /// "Positive pregnancy test", "Positive, no complications", "UPT positive".
 final _saysPositive = RegExp(
-  r'^positive\b'
-  r'|^((?!\b(no|non|not|never|false|neg|negative|without|denie[sd]'
-  r'|uninfected|seronegative)\b).)*\bpositive\W*$',
+  r'^((?!\b(no|non|not|never|false|neg|negative|without|denie[sd]|if'
+  r'|uninfected|seronegative)\b).)*\bpositive\b',
   caseSensitive: false,
 );
 
-/// A positive that answers another question: a blood group, another person or
-/// another infection. What is not listed here counts, the cautious reading.
+/// A positive that answers another question: a blood group, another person, or
+/// another infection with no word of the test asked about beside it. What is
+/// not listed here counts, the cautious reading.
 final _otherPositive = RegExp(
-  r'(^((blood )?(group|type)\W+)?(a|b|ab|o|rh\w*)\W*(rh\w*\W*)?'
-  r'|^(?!hiv\b).*\b(gbs|strep|covid|sars|flu|influenza|hepatitis|hbsag|hbv|hcv|syphilis'
-  '|rpr|chlamydia|gonorrh?ea|partner|spouse|husband|wife|boyfriend|mother'
-  r'|maternal|father|baby|donor|contact)\b.*)\bpositive\b'
-  r'|\bpositive for (gbs|strep|covid|sars|flu|influenza|hepatitis|hbsag|hbv'
-  r'|hcv|syphilis|chlamydia|gonorrh?ea|uti)\b',
+  r'^(?!.*\bpatient and\b).*\b(partner|spouse|husband|wife|boyfriend|mother'
+  r'|maternal|father|baby|donor|contact)\b.*\bpositive\b'
+  r'|^(?!.*\b(hiv|upt|hcg|preg\w*)\b)(((blood )?(group|type)\W+)?'
+  r'(a|b|ab|o|rh\w*)\W*(rh\w*\W*)?positive\b'
+  r'|.*\b(gbs|strep|covid|sars|flu|influenza|hepatitis|hbsag|hbv|hcv|syphilis'
+  r'|rpr|chlamydia|gonorrh?ea)\b.*\bpositive\b'
+  r'|.*\bpositive for (gbs|strep|covid|sars|flu|influenza|hepatitis|hbsag|hbv'
+  r'|hcv|syphilis|chlamydia|gonorrh?ea|uti)\b)',
   caseSensitive: false,
 );
 

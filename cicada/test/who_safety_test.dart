@@ -3239,6 +3239,13 @@ void main() {
           ('Positive (urine)', true),
           ('Positive; EDD 2026-10-01', true),
           ('UPT positive', true),
+          ('Negative, O Rh(D) positive', false),
+          ('Negative (internal control positive)', false),
+          ('Negative. Call if positive', false),
+          ('UPT positive, O Rh(D) positive', true),
+          ('UPT positive 2026-02-10', true),
+          ('Flu and UPT positive', true),
+          ('A positive pregnancy test', true),
           ('Pregnancy test positive, O positive', true),
           ('hCG positive, GBS positive', true),
           ('hCG positive, GBS negative', true),
@@ -3364,6 +3371,8 @@ void main() {
         ('Yes, former smoker, currently abstinent', false),
         ('Yes, quit, currently using nicotine gum', false),
         ('Yes, quit smoking, works as a nurse', false),
+        ('Yes, quit 2019, now on 5 cigarettes a day', true),
+        ('Yes, former smoker, currently using cigarettes', true),
       ]) {
         expect(
           observed(
@@ -3427,6 +3436,39 @@ void main() {
           ('NEG', 'Negative no further testing required', false),
           ('NEG', 'Pregnancy test negative, no other information', false),
           ('NO', 'Not tested, no sample', true),
+          // Twenty-first review.
+          ('NO', 'Sample not received, no result', true),
+          ('NO', 'Specimen not received', true),
+          ('NEG', 'Never tested, no results on file', true),
+          ('NO', 'Test not ordered, no result', true),
+          ('NO', 'Lab not drawn, no result', true),
+          ('NO', 'Patient not seen, no data', true),
+          ('NO', 'Could not obtain sample, no result', true),
+          ('NO', 'No - patient declined', true),
+          ('NO', 'No - patient refused', true),
+          ('NO', 'No - declined to answer', true),
+          ('NO', 'No - not tested yet', true),
+          ('NO', 'No - test not done today', true),
+          ('NO', 'No, no test done', true),
+          ('NO', 'No - urine pregnancy test not done', true),
+          ('NO', 'No - unable to obtain', true),
+          ('NO', 'No recent HIV test', true),
+          ('NEG', 'Test not done - prior negative', true),
+          ('NO', 'Not pregnant (test not done)', false),
+          ('NO', 'Not pregnant, not tested', false),
+          ('NO', 'Patient denies, test not done', false),
+          ('NO', 'No, hysterectomy', false),
+          ('NO', 'No history of HIV', false),
+          ('NO', 'No - patient unsure', true),
+          ('NO', 'No - insufficient sample', true),
+          ('NO', 'No - N/A', true),
+          ('NO', 'None done', true),
+          ('NO', 'No UPT done', true),
+          ('NO', 'Denies testing, no results', true),
+          ('NEG', 'Undetectable viral load', true),
+          ('NEG', 'Repeatedly reactive', true),
+          ('NO', 'No, EDD not known', false),
+          ('NEG', 'Negative (low risk)', false),
           ('NO', 'No specimen received', true),
           ('NO', 'No test performed', true),
           ('NO', 'No pregnancy test done', true),
@@ -3472,7 +3514,9 @@ void main() {
     test('an occupation answered yes stands, unless it is over', () {
       for (final text in [
         'Yes, former EMT, now RN', 'Yes, former EMT, currently RN', //
-        'Yes, former military, works as nurse', 'Yes, previously vaccinated', //
+        'Yes, former military, works as nurse', //
+        'Yes, previously in billing, now on the nursing staff', //
+        'Yes, former smoker, works as nurse', 'Yes, previously vaccinated', //
       ]) {
         expect(
           observed(
@@ -3505,6 +3549,8 @@ void main() {
           ('HIV positive', true), ('Positive, on ART', true), //
           ('Confirmed positive', true), ('Positive on ART', true), //
           ('HIV and hepatitis B positive', true), //
+          ('HIV 1/2 Ag/Ab positive', true), //
+          ('Undetectable viral load', true), ('HCV/HIV positive', true), //
           ('Positive for HIV', true), ('HIV-1 Ab positive', true), //
           ('Not positive', false), ('False positive', false), //
           ('Uninfected, mother HIV positive', false), //
@@ -3533,6 +3579,18 @@ void main() {
     });
 
     test('a very long answer does not hold the forecast', () {
+      for (final text in [
+        'Former smoker. ${'Quit in 2019 after counselling. ' * 2000}',
+        'quit ${'smoking ' * 8000}',
+      ]) {
+        final clock = Stopwatch()..start();
+        observed(
+          ForecastMode.cdc,
+          [('http://loinc.org', '72166-2'), (_snomed, '77176002')],
+          {'valueString': text},
+        );
+        expect(clock.elapsed, lessThan(const Duration(seconds: 5)));
+      }
       for (final text in [
         'Positive, ${'seen in clinic today ' * 3000}',
         'pregnant, ${'?' * 65000}',

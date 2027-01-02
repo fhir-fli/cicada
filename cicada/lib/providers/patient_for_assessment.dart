@@ -1319,18 +1319,33 @@ bool _saysQuit(Observation observation) {
       for (final c in value.coding ?? const <Coding>[]) c.display?.valueString,
     ],
   ];
-  return words.any(
-    (w) => RegExp(
-      r'^(yes\W+)?(but )?((has|have|just|recently|was able to) )*'
-      '(quit|stopped|former|formerly|ex|previous|previously)'
-      r'\b(?!\W*(attempt|vaccinat))'
-      r'(?!.*(\b(now|current|currently)\b(?!\W*(abstinent|retired|unemployed'
-      r'|using|on|not|former))|(?<!smok.*)\bworks\b'
-      r'|(?<!\b(not|never) )\brestarted\b))',
-      caseSensitive: false,
-    ).hasMatch(w ?? ''),
+  final ofWork = (observation.code.coding ?? const <Coding>[]).any(
+    (c) => c.code?.toString() == '11341-5',
   );
+  return words.any((w) {
+    final text = w ?? '';
+    // The opening is enough: no answer is longer.
+    final read = text.length > 1000 ? text.substring(0, 1000) : text;
+    return _quit.hasMatch(read) &&
+        !_again.hasMatch(read) &&
+        !(ofWork && _works.hasMatch(read));
+  });
 }
+
+final _quit = RegExp(
+  r'^(yes\W+)?(but )?((has|have|just|recently|was able to) )*'
+  '(quit|stopped|former|formerly|ex|previous|previously)'
+  r'\b(?!\W*(attempt|vaccinat))',
+  caseSensitive: false,
+);
+final _again = RegExp(
+  r'\b(now|current|currently)\b(?!\W*(abstinent|retired|unemployed|not'
+  r'|former|quit|((using|on) )?(a )?(nicotine|nrt|gum|patch\w*|vap\w*'
+  '|varenicline|chantix|bupropion|leave|disability)))'
+  r'|(?<!\b(not|never) )\brestarted\b',
+  caseSensitive: false,
+);
+final _works = RegExp(r'\b(works|working)\b', caseSensitive: false);
 
 /// The concept an Observation asserts, as the published guides send it
 /// (TEST-RESOURCE-REVIEW.md):
