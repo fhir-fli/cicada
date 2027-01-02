@@ -208,6 +208,11 @@ class PatientForAssessment extends _$PatientForAssessment {
                 );
               }
               if (code != null) {
+                _notFinal[code] = !const {
+                  'final',
+                  'amended',
+                  'corrected',
+                }.contains(observation.status.toString());
                 otherResourceCodes.add((
                   code: code,
                   reference: observation.id == null
@@ -658,6 +663,7 @@ class PatientForAssessment extends _$PatientForAssessment {
         // (con-4 broken) is not read, so it re-checks.
         final lapsed =
             v.assertion == AllergyAssertion.met &&
+            v.observation.observationCode == acuteIllnessObservation &&
             countsOnItsDateOnly(condition.code) &&
             periodOfCondition(condition, bd).end == null &&
             end != null &&
@@ -789,10 +795,18 @@ class PatientForAssessment extends _$PatientForAssessment {
     // a record has no reaction or severity, so a severe-tier allergy
     // observation it reaches needs its code to be a severe reaction.
     for (final pair in otherResourceCodes) {
-      for (final obs in observationsFromCodeableConcept(
-        pair.code,
-        results: pair.results,
-      )) {
+      for (final (part, obs) in [
+        // The engine's own code and a chart code in one record are read each
+        // by itself in WHO mode ([recordParts]).
+        for (final part in recordParts(pair.code))
+          for (final obs in observationsFromPart(
+            part,
+            whole: pair.code,
+            results: pair.results,
+            infant: madeBefore18Months(pair.period, bd),
+          ))
+            (part.concept, obs),
+      ]) {
         // DELIBERATE DEVIATION (no CDSi rule covers chart codes): a
         // MedicationStatement, MedicationRequest or MedicationAdministration
         // names a product given or ordered, never a reaction to it, so it
@@ -805,7 +819,10 @@ class PatientForAssessment extends _$PatientForAssessment {
         // dose given, not a reaction (found 2026-12-27 by review: a DTaP
         // Procedure raised "allergy to verify" for 086-088, and with R2's
         // diphtheria rows for 117 on the pneumococcal recommendation too).
-        if ((pair.medication || _namesVaccine(pair.code)) &&
+        // The engine's own code names the reaction, whatever vaccine code is
+        // beside it.
+        if ((pair.medication ||
+                _namesVaccine(part) && !isDirectCdsiCode(part)) &&
             (severeAllergyObservations.contains(obs.observationCode) ||
                 nonSevereAllergyObservations.contains(obs.observationCode))) {
           continue;
@@ -860,17 +877,17 @@ class PatientForAssessment extends _$PatientForAssessment {
             : pair.period;
         apply(
           (
-            observation: period == null ? obs : obs.copyWith(period: period),
+            observation: obs.copyWith(
+              period: period,
+              endIgnored: obs.endIgnored && !(_notFinal[pair.code] ?? false),
+            ),
             // A CDSi observation code sent directly is met as stated.
-            assertion: isDirectCdsiCode(pair.code)
+            assertion: isDirectCdsiCode(part)
                 ? AllergyAssertion.met
-                : codedRecordAssertion(pair.code, obs.observationCode ?? ''),
-            reason: isDirectCdsiCode(pair.code)
+                : codedRecordAssertion(part, obs.observationCode ?? ''),
+            reason: isDirectCdsiCode(part)
                 ? null
-                : codedRecordDecision(
-                    pair.code,
-                    obs.observationCode ?? '',
-                  ).reason,
+                : codedRecordDecision(part, obs.observationCode ?? '').reason,
           ),
           pair.reference,
           pair.code,
@@ -1290,6 +1307,49 @@ bool _isOpenRequest(ServiceRequest request) =>
     request.intent.toString() != 'option' &&
     request.doNotPerform?.valueBoolean != true;
 
+/// Whether the answer's words say the habit or the job is over: "Yes, quit
+/// 2019", "Yes, former nurse". Only the words straight after the yes say so:
+/// not "trying to quit", "never quit", or "former EMT, now RN".
+bool _saysQuit(Observation observation) {
+  final value = observation.valueX;
+  final words = [
+    if (value is FhirString) value.valueString,
+    if (value is CodeableConcept) ...[
+      value.text?.valueString,
+      for (final c in value.coding ?? const <Coding>[]) c.display?.valueString,
+    ],
+  ];
+  final ofWork = (observation.code.coding ?? const <Coding>[]).any(
+    (c) => c.code?.toString() == '11341-5',
+  );
+  return words.any((w) {
+    final text = w ?? '';
+    // The opening is enough: no answer is longer.
+    final read = text.length > 1000 ? text.substring(0, 1000) : text;
+    return _quit.hasMatch(read) &&
+        !_again.hasMatch(read) &&
+        !(ofWork && _works.hasMatch(read));
+  });
+}
+
+final _quit = RegExp(
+  r'^(yes\W+)?(but )?((has|have|just|recently|was able to) )*'
+  '(quit|stopped|former|formerly|ex|previous|previously)'
+  r'\b(?!\W*(attempt|vaccinat))',
+  caseSensitive: false,
+);
+final _again = RegExp(
+  r'\b(now|current|currently)\b(?!\W*(abstinent|retired|unemployed|not'
+  r'|former|quit|((using|on) )?((a|the) )?(nicotine|nrt|gum|patch\w*|vap\w*'
+  '|varenicline|chantix|bupropion|leave|disability)))'
+  r'|(?<!\b(not|never) )\brestarted\b',
+  caseSensitive: false,
+);
+final _works = RegExp(
+  r'\bworks\b|(?<!\b(not|longer|stopped|quit) )\bworking\b',
+  caseSensitive: false,
+);
+
 /// The concept an Observation asserts, as the published guides send it
 /// (TEST-RESOURCE-REVIEW.md):
 /// - a social-history Observation (occupation LOINC 11341-5, smoking status
@@ -1299,7 +1359,8 @@ bool _isOpenRequest(ServiceRequest request) =>
 ///   (ObservationMapTarget.resultAnyOf: interpretation POS/DET/RR, or value
 ///   SNOMED 10828004 and its kin), which [resultsOfObservation] supplies;
 /// - any other Observation asserts its coded value, then its code.
-/// Cancelled and entered-in-error Observations assert nothing.
+/// Cancelled and entered-in-error Observations assert nothing, nor does one
+/// answered no ([observationSaysNo]).
 CodeableConcept? _observationConcept(Observation observation) {
   if (const {
     'cancelled',
@@ -1307,6 +1368,14 @@ CodeableConcept? _observationConcept(Observation observation) {
   }.contains(observation.status.toString())) {
     return null;
   }
+  // The transplant date (171) is a date, not a question: a no there leaves a
+  // transplant whose date is unknown, which is held ([_statedDates]).
+  final transplantDate = (observation.code.coding ?? const <Coding>[]).any(
+    (c) =>
+        c.code?.toString() == transplantDateObservation &&
+        cdsiObservationSystems.contains(c.system?.toString()),
+  );
+  if (!transplantDate && observationSaysNo(observation)) return null;
   final value = observation.valueX is CodeableConcept
       ? observation.valueX! as CodeableConcept
       : null;
@@ -1314,6 +1383,41 @@ CodeableConcept? _observationConcept(Observation observation) {
   final isLoinc = codes.any((c) => c.system?.toString() == 'http://loinc.org');
   const valueBearing = {'11341-5', '72166-2', '82810-3'};
   if (isLoinc && codes.any((c) => valueBearing.contains(c.code?.toString()))) {
+    // "Pregnancy status: Pregnant" in the answer codes IPS binds (LOINC
+    // LA15173-0), in words, or as true says what SNOMED CT 77386006, CDC's
+    // own code for 007, says. Until 2027-01-02 IPS's published example
+    // (hl7.fhir.uv.ips#2.0.1 Observation-pregnancy-status-example.json)
+    // asserted nothing.
+    final pregnancyStatus = codes.any((c) => c.code?.toString() == '82810-3');
+    if (pregnancyStatus &&
+        observationsFromCodeableConcept(value).isEmpty &&
+        (observationAnswer(observation) ?? false)) {
+      return CodeableConcept(
+        coding: [
+          Coding(
+            system: FhirUri('http://snomed.info/sct'),
+            code: FhirCode('77386006'),
+            display: 'Pregnancy'.toFhirString,
+          ),
+        ],
+      );
+    }
+    // A code beside the question that names a condition (007, or SNOMED CT
+    // 77386006, beside 82810-3) stands when the answer is yes, or when there
+    // is none and no reason given for that. Any other answer, "not yet
+    // confirmed", "unknown" or "never smoked" too, is the answer. "Yes, quit
+    // 2019" to the smoking question is no smoker.
+    if (!(!pregnancyStatus && _saysQuit(observation)) &&
+        ((observationAnswer(observation) ?? false) ||
+            observation.valueX == null &&
+                observation.dataAbsentReason == null) &&
+        (value == null || observationsFromCodeableConcept(value).isEmpty) &&
+        observationsFromCodeableConcept(
+          observation.code,
+          results: resultsOfObservation(observation),
+        ).isNotEmpty) {
+      return observation.code;
+    }
     return value;
   }
   if (observationsFromCodeableConcept(
@@ -1361,6 +1465,10 @@ final _performedAges = Expando<Object>();
 
 /// The date an Observation states as its value, kept with its code object.
 final _statedDates = Expando<({Period period, bool point})>();
+
+/// The codes of Observations that are not final, amended or corrected: an end
+/// date on one is not overruled ([VaxObservation.endIgnored]).
+final _notFinal = Expando<bool>();
 
 /// The maternal RSV vaccine window, appended to the confirm-gestational-age
 /// note (OpenEvidence 2026-12-25, v2-reply-2026-12-25.md, 7).
@@ -1589,7 +1697,7 @@ List<ClinicalNote> _recordCodeNotes(
 }
 
 /// Whether [code] carries a CVX coding (a vaccine product).
-bool _namesVaccine(CodeableConcept code) => (code.coding ?? const <Coding>[])
+bool _namesVaccine(CodeableConcept? code) => (code?.coding ?? const <Coding>[])
     .any((c) => c.system?.toString() == 'http://hl7.org/fhir/sid/cvx');
 
 /// Whether [allergy] records a reaction coded as one of the reaction codes

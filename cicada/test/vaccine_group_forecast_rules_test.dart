@@ -281,17 +281,14 @@ void main() {
   });
 
   test('FORECASTVG-9: the vaccines of every antigen that needs a dose', () {
-    // WHO mode: CDC marks no DTaP/Tdap/Td or MMR vaccine for forecasting. At
-    // 12 months the diphtheria and pertussis series are on different doses.
+    // WHO mode: CDC marks no DTaP/Tdap/Td or MMR vaccine for forecasting.
+    // Three DT doses (CVX 28) leave pertussis on dose 1. Until 2027-01-01 the
+    // patient had four doses of CVX 120, which our WHO data wrongly refused
+    // for tetanus.
     final dtp = _patient(
-      born: '2025-10-14',
+      born: '2025-08-14',
       assessed: '2026-10-14',
-      doses: [
-        ('120', '2025-12-14'),
-        ('120', '2026-02-14'),
-        ('120', '2026-04-14'),
-        ('120', '2026-10-09'),
-      ],
+      doses: [('28', '2025-10-14'), ('28', '2025-12-14'), ('28', '2026-02-14')],
       mode: ForecastMode.who,
     ).vaccineGroupForecasts['DTP']!.single;
     expect(dtp.forecastCvxCodes.toSet(), {'01', '198'});

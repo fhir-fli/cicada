@@ -62,6 +62,8 @@ python3 -I cicada_generator/tool/write_snomed_closure.py \
   cicada_generator/lib/crosswalk/observation_map_policy.json \
   cicada_generator/lib/generated_files/schedule_supporting_data.json \
   SNOMED-SUBTYPE-REVIEW.tsv cicada/lib/generated_files/snomed_closure.dart
+# WHO mode's own observations take codes from the ConceptMap and the closure.
+python3 -I cicada_generator/tool/build_who_observation_codes.py
 
 # Every row of both sheets that OpenEvidence has not answered goes to it: one paste file each in OE-PASTE/,
 # at most 4,000 characters, indexed by CHART-CODE-OE-QUESTIONS.md; all rebuilt here.

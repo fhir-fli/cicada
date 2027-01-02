@@ -173,7 +173,16 @@ CdcRecords cdcRecords(V2Message message, Map<String, Object?> bundle) {
     // that is a calendar date as that date, anything else as the string it
     // is, when any repetition has text (a "N", or two dates, must not leave
     // the record dated by OBX-14).
+    //
+    // For any other code a single answer is kept as its text: an ID "N" was
+    // lost, and the condition it denies counted (2027-01-02).
     final converted = _resource(entry);
+    if (!_isTransplantDate(converted['code']) &&
+        !converted.keys.any((k) => k.startsWith('value')) &&
+        s.field(5).toList().length == 1 &&
+        (_text(s, 5) ?? '').isNotEmpty) {
+      converted['valueString'] = _text(s, 5);
+    }
     if (_isTransplantDate(converted['code']) &&
         !converted.keys.any((k) => k.startsWith('value'))) {
       final repeats = s.field(5).toList();

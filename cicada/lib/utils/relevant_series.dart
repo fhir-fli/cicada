@@ -80,11 +80,18 @@ List<Indication> applicableIndications(
     if (code == null || code.isEmpty) return false;
     // Pregnant (007) applies only while the pregnancy lasts on the assessment
     // date: DELIBERATE DEVIATION FROM CDSi, OpenEvidence 2026-12-19
-    // ([pregnancyPeriods]). Every other indication is read as CDSi gives it,
+    // ([pregnancyPeriods]). In CDC mode the others are read as CDSi gives them,
     // undated: a history keeps counting (OpenEvidence 2026-12-19, Z85).
     if (code == pregnantObservation) {
       if (!pregnantOn(patient, patient.assessmentDate)) return false;
     } else if (patient.observations.codeIndex(code) == -1) {
+      return false;
+    } else if (currentForecastMode == ForecastMode.who &&
+        _hasEnded(patient, code)) {
+      // Injected polio vaccine alone is for someone who is immunodeficient
+      // (WHO polio position paper, WER 2022;97(25)), so a course of steroids
+      // that ended brings no child onto that schedule. One that has yet to
+      // start still counts: a trip or a job is vaccinated for beforehand.
       return false;
     }
     final beforeEnd =
@@ -96,6 +103,16 @@ List<Indication> applicableIndications(
         beforeEnd;
   }).toList();
 }
+
+/// Whether every record of observation [code] ended before the assessment.
+bool _hasEnded(VaxPatient patient, String code) => patient
+    .observations
+    .observation!
+    .where((o) => o.observationCode == code)
+    .every((o) {
+      final end = VaxDate.tryFhirEnd(o.period?.end);
+      return end != null && end < patient.assessmentDate;
+    });
 
 /// 🛑 DELIBERATE DEVIATION FROM CDSi. A recorded sex must not exclude a
 /// pregnant patient from Tdap.

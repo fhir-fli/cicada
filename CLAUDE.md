@@ -951,12 +951,56 @@ series of any antigen.
   the wrong way round (116 is pentavalent RotaTeq), so two RotaTeq doses read as a
   complete RV1 series. `test/who_series_group_test.dart`. An infant with one PCV
   dose is forecast on 3+0 (it finishes earlier), one with none on 2+1.
-- 🔴 WHO data known wrong, not fixed (each needs WHO's own text, its own PR): OPV
-  and measles-rubella vaccines conflict for 28 days in our sheet, where WHO's Table 3
-  (updated December 2026, read 2026-12-31) says OPV can be given at any time before
-  or after them; the OPV and RV1 conflict has no source; CVX 163 is Bexsero, not
-  MenAfriVac; 215 is PCV15, not PCV20 (216); 152 is unspecified PCV, not PCV15;
-  rotavirus stops at 8 months where WHO recommends it to 24 months.
+- 🔴 WHO data, `WHO-DATA-AUDIT.md` (against WHO Tables 2 and 3 of December 2026):
+  the safety rows (contraindications, wrong SNOMED and CVX codes, early measles
+  doses, hepatitis B, influenza, oral polio conflicts) were fixed 2027-01-01
+  (`test/who_safety_test.dart`). The rest (8, 11 to 19, 21 to 24; 22 is ICD-10 codes and 24 medicines reaching nothing) are not. Do not
+  rely on `ForecastMode.who` until they are.
+- WHO mode reads CDC mode's reviewed chart code map and asserts only observations
+  the WHO schedule lists. WHO data uses CDSi's observation numbers for what CDSi
+  names, 1010 and up for the rest. 1072 to 1076 (symptomatic HIV; current blood or
+  metastatic cancer; immunodeficiency not known to be mild; thymus disorders; mild
+  primary immunodeficiency), and a few codes the map lacks for 004, 148, 153, 157, 158, 159, 168, 186,
+  come from `crosswalk/who_observation_codes.json` ->
+  `who_snomed_word_search.tsv` (concepts outside the trees, found by word with
+  `tool/who_snomed_word_search.py`, each decided by hand; rerun it after a SNOMED
+  release) -> `tool/build_who_observation_codes.py` (`--fetch` rereads SNOMED subtypes; read the
+  `.tsv` it lists them in after any change) ->
+  `generated_files/who/who_observation_codes.dart`.
+  `cicada/tool/who_contraindication_sweep.dart` lists any due forecast that names no
+  vaccine (only typhoid with a toxoid allergy, 2027-01-01). To edit
+  the WHO data by script, change `lib/generated_files/who/*.json`, then
+  `dart run lib/write_who_workbooks.dart --from-json` (stops unless every workbook
+  parses back the same), then `main.dart --who`.
+- An Observation coded as a condition and answered no (false, a coded no, the word, or a
+  negative interpretation beside a value that says neither yes nor no) asserts nothing, in both modes (`observationSaysNo`, 2027-01-02; 171
+  keeps its own reading). Before, "HIV infection: negative" counted as HIV. LOINC 82810-3
+  answered Pregnant in any form is 77386006 (IPS's example asserted nothing before). Unknown is
+  not read as no, any yes in the value (or a value naming the condition) beats a no beside it, an
+  interpretation of N is Normal, and for 074 and 243 (negative
+  findings themselves) only a plain no denies. Words in a display or in text are read by
+  `_wordSays` and `_codingSays`: text that opens with "yes" is a yes whatever comment
+  follows, unless the whole comment denies it ("Yes, no longer pregnant" is neither; "Yes, delivered" is a yes).
+  Do not add comment words that take a yes back: each one tried lost real pregnancies.
+  A no with words beside it, in the text or in the display of a published or local code, is a
+  no only when every one of them opens with a listed denial (`_denies`) and every comment after
+  a bare "No" is a listed one (`_plainComment`). A wording missing from those lists withholds a
+  vaccine and never offers one; do not add a list of ways to say there is no answer.
+- WHO mode: a record with the engine's own code and a chart code is read as two records
+  (`recordParts`, 2027-01-02), so the own code neither hides the chart code nor lifts its
+  allergy, remission or end rules; the general-code exceptions are listed there. CDC mode:
+  the own code stands alone. `who_safety_test.dart` checks every own code beside every kind
+  of chart code.
+- WHO mode: a risk series stops once every record of its observation has ended, except
+  lifelong ones; one yet to start counts (`applicableIndications`, `_hasEnded`). An end
+  date on HIV or a primary immunodeficiency is ignored for indications and
+  contraindications alike (`whoLastingCodes`, by chart code, for every record type; `VaxObservation.endIgnored`;
+  the list and its reasons: `_lasting` in `who_observation_codes.json`); CDC mode reads indications undated, as before.
+- FORECASTRECVAC-1 (`VaxSeries._recommendVaccines`, 2027-01-01, both modes): a forecast
+  names no contraindicated vaccine and none outside its age on the forecast dates.
+  Until then the filtered list was computed and dropped: an infant with a severe
+  diphtheria toxoid allergy was recommended PCV15 and PCV20. CDC-REPORT.md finding 22:
+  the rule tests age on the earliest date, so an overdue adult dose can name none.
 - Table 8-3's fifth rule takes the default series of the group, scorable or not
   (SELECTB-7 defines default on a relevant series; until 2026-12-30 it looked among
   scorable series only), so a child who started Hib and aged out reads Aged Out

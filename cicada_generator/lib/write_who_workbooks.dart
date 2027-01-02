@@ -4,6 +4,8 @@
 //   dart run lib/write_who_workbooks.dart          # WHO: write to results/, compare
 //   dart run lib/write_who_workbooks.dart --apply  # ... and replace lib/WHO/antigen
 //   dart run lib/write_who_workbooks.dart --cdc    # round-trip CDC's 30 into results/
+//   dart run lib/write_who_workbooks.dart --from-json   # write lib/WHO from
+//       the model in lib/generated_files/who/*.json, after an edit to it
 //   ... --schedule [--cdc] [--apply]   # the same for the 5 schedule workbooks
 //
 // For every workbook: parse it (AntigenSheetParser), write the model through
@@ -13,6 +15,7 @@
 // the WHO ones do not, so they are the real test of the writer.
 // Results go to results/<mode>_roundtrip.tsv, one row per workbook as it
 // finishes; exit code is non-zero if any workbook differs.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:cicada/cicada.dart';
@@ -24,6 +27,10 @@ import 'package:cicada_generator/schedule_sheet_parser.dart';
 import 'package:cicada_generator/schedule_workbook_writer.dart';
 
 Future<void> main(List<String> args) async {
+  if (args.contains('--from-json')) {
+    _fromJson();
+    return;
+  }
   if (args.contains('--schedule')) {
     _schedule(args);
     return;
@@ -97,6 +104,58 @@ Future<void> main(List<String> args) async {
     '${files.length} workbooks, $failures not round-tripping'
     '${apply ? ', matching ones replaced in ${sourceDir.path}' : ''}.',
   );
+  exit(failures == 0 ? 0 : 1);
+}
+
+/// Writes every WHO workbook from the JSON model, then parses each back and
+/// compares. Nothing is replaced unless all of them match.
+void _fromJson() {
+  Map<String, dynamic> read(File f) =>
+      json.decode(f.readAsStringSync()) as Map<String, dynamic>;
+  final jsonDir = Directory(
+    repoPath('cicada_generator/lib/generated_files/who'),
+  );
+  final outDir = Directory(repoPath('cicada_generator/results/who_from_json'))
+    ..createSync(recursive: true);
+  final replace = <String, String>{};
+  var failures = 0;
+  void check(String name, List<String> diffs) {
+    if (diffs.isNotEmpty) failures++;
+    stdout.writeln('$name: ${diffs.isEmpty ? 'MATCH' : diffs.take(5)}');
+  }
+
+  final files = jsonDir.listSync().whereType<File>().toList()
+    ..sort((a, b) => a.path.compareTo(b.path));
+  for (final f in files) {
+    final stem = f.path.split('/').last.replaceAll('.json', '');
+    if (stem == 'schedule_supporting_data') {
+      final data = ScheduleSupportingData.fromJson(read(f));
+      var after = ScheduleSupportingData();
+      for (final e in ScheduleWorkbookWriter().write(data).entries) {
+        final path = '${outDir.path}/WHO ${e.key}.xlsx';
+        File(path).writeAsBytesSync(e.value.encode()!);
+        after = ScheduleSheetParser().parseFile(path, after);
+        replace[path] = repoPath(
+          'cicada_generator/lib/WHO/schedule/WHO ${e.key}.xlsx',
+        );
+      }
+      check(stem, jsonDiff(data.toJson(), after.toJson()));
+    } else {
+      final data = AntigenSupportingData.fromJson(read(f));
+      final path = '${outDir.path}/$stem.xlsx';
+      File(path)
+          .writeAsBytesSync(AntigenWorkbookWriter().write(data).encode()!);
+      check(
+        stem,
+        jsonDiff(data.toJson(), AntigenSheetParser().parseFile(path).toJson()),
+      );
+      replace[path] = repoPath('cicada_generator/lib/WHO/antigen/$stem.xlsx');
+    }
+  }
+  if (failures == 0) {
+    replace.forEach((from, to) => File(from).copySync(to));
+    stdout.writeln('replaced ${replace.length} workbooks.');
+  }
   exit(failures == 0 ? 0 : 1);
 }
 

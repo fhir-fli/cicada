@@ -1,0 +1,411 @@
+{
+  "_": "Chart codes WHO mode adds to the reviewed ConceptMap (WHO-DATA-AUDIT.md). 1072 to 1076 are conditions WHO names as contraindications that no CDSi observation stands for; the CDSi numbers at the end take codes the reviewed map does not reach. Read by tool/build_who_observation_codes.py. from_observations: the codes the map asserts for a CDSi observation. snomed_roots: a concept and every subtype. snomed_codes: that concept alone. keep_display / exclude_display: regular expressions on the concept's name. root_exclude: exclude_display for one root only. Every code that results is listed in who_observation_codes.tsv, to be read. Codes found by word and decided one by one are in who_snomed_word_search.tsv.",
+  "1072": {
+    "title": "Symptomatic HIV infection or AIDS",
+    "why": "Immunization in practice (2025) Table 5.1, 'Symptomatic HIV infection/AIDS'. An illness recorded as occurring with HIV counts as symptomatic. Persistent generalized lymphadenopathy is WHO clinical stage 1, as asymptomatic infection is.",
+    "icd10cm": [
+      "B20"
+    ],
+    "snomed_roots": [
+      "62479008",
+      "81000119104",
+      "86406008"
+    ],
+    "exclude_display": "persistent generalized lymphadenopathy|\\bstage 1\\b",
+    "root_exclude": {
+      "86406008": "^human immunodeficiency virus( I| II)? infection$|asymptomatic|^(congenital|pediatric|primary|acute) (human immunodeficiency virus|HIV)|perinatal infection|pregnan|^human immunodeficiency virus in mother|hepatitis C"
+    },
+    "snomed_codes": [
+      "1153348007",
+      "442537007"
+    ]
+  },
+  "1073": {
+    "title": "Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer",
+    "why": "Measles position paper 2017: 'advanced leukaemia or lymphoma; other serious malignant disease'. Rubella 2020: 'malignancies'. No code says 'advanced', so any not in remission counts. A history (Z85), remission or in situ disease does not; smoldering myeloma counts, as its ICD-10-CM code C90.00 does. Myelodysplastic syndrome counts. The three-character-plus-one C86 and C88 codes were retired in October 2024 and stay for older charts.",
+    "from_observations": [
+      "178",
+      "179",
+      "180",
+      "181"
+    ],
+    "icd10cm_prefixes_of_198": [
+      "C77",
+      "C78",
+      "C79",
+      "C7B",
+      "C80.0",
+      "C80.2",
+      "C86",
+      "C88",
+      "C90.2",
+      "C90.3",
+      "C94.6",
+      "C96.0",
+      "C96.2",
+      "C96.4",
+      "C96.5",
+      "C96.9",
+      "C96.A",
+      "C96.Z",
+      "D47.Z1",
+      "D46"
+    ],
+    "snomed_roots": [
+      "93143009",
+      "399600009",
+      "118600007",
+      "118599009",
+      "109989006",
+      "128462008"
+    ],
+    "exclude_icd10cm_prefixes": [
+      "Z85"
+    ],
+    "exclude_display": "in (complete |partial )?remission|history of|in situ",
+    "icd10cm": [
+      "C86.0",
+      "C86.1",
+      "C86.2",
+      "C86.3",
+      "C86.4",
+      "C86.5",
+      "C86.6",
+      "C88.0",
+      "C88.2",
+      "C88.3",
+      "C88.4",
+      "C88.8",
+      "C88.9"
+    ]
+  },
+  "1074": {
+    "title": "Immunodeficiency other than a mild antibody, complement or phagocyte defect",
+    "why": "'Severe immunodeficiency'; rubella position paper 2020: 'congenital immune disorders'. Every code the reviewed map calls immunocompromised (003), less those another listed observation already carries, a mild defect, HIV without symptoms, or a cancer in remission. A code that says only 'immunodeficiency' counts. An unnamed transplanted organ (Z94.9) counts here: CDSi has no live-vaccine observation for it.",
+    "from_observations": [
+      "003"
+    ],
+    "snomed_roots": [
+      "234646005",
+      "442459007",
+      "234532001",
+      "58606001",
+      "370388006"
+    ],
+    "snomed_codes": [
+      "370391006",
+      "38013005",
+      "190995003",
+      "24181002",
+      "91918005",
+      "1003550007",
+      "702623002"
+    ],
+    "exclude_icd10cm_prefixes": [
+      "B97.35",
+      "Z21",
+      "D61.09",
+      "D70.0",
+      "D70.4",
+      "D80.2",
+      "D80.3",
+      "D80.4",
+      "D80.6",
+      "D80.7",
+      "D81.32",
+      "T86.0",
+      "T86.5",
+      "Z48.290",
+      "Z94.81",
+      "Z94.84"
+    ],
+    "exclude_display": "in (complete |partial )?remission|MILD|DROP",
+    "minus_observations": [
+      "013",
+      "145",
+      "147",
+      "148",
+      "150",
+      "153",
+      "156",
+      "157",
+      "158",
+      "168",
+      "190",
+      "216",
+      "246",
+      "1072",
+      "1073"
+    ],
+    "cdcphinvs": [
+      "VXC27"
+    ],
+    "icd10cm": [
+      "D76.2",
+      "D80.5",
+      "D81.3",
+      "Z94.9"
+    ]
+  },
+  "1076": {
+    "title": "Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis)",
+    "why": "Polio position paper 2022: no oral polio vaccine in 'individuals with primary immunodeficiency disorders'. BCG 2018: 'congenital immunodeficiency'. Yellow fever 2013: 'primary immunodeficiencies'. Measles and rubella name only severe immunodeficiency.",
+    "icd10cm": [
+      "D61.09",
+      "D70.0",
+      "D70.4",
+      "D71.8",
+      "D71.9",
+      "D81.32",
+      "D71",
+      "D61.02",
+      "D61.03"
+    ],
+    "snomed_roots": [
+      "234532001",
+      "58606001"
+    ],
+    "keep_display": "MILD",
+    "exclude_display": "DROP",
+    "minus_observations": [
+      "1074"
+    ]
+  },
+  "1075": {
+    "title": "Disorder of the thymus",
+    "why": "Yellow fever position paper 2013 ('thymus disorder') and polio position paper 2022 ('disorders of the thymus').",
+    "icd10cm": [
+      "E32.0",
+      "E32.1",
+      "E32.8",
+      "E32.9",
+      "C37",
+      "C7A.091",
+      "D15.0",
+      "D38.4",
+      "D3A.091"
+    ],
+    "snomed_roots": [
+      "20673009"
+    ],
+    "exclude_display": "injury|laceration|hematoma|hemorrhage|accessory|ectopic|remnant|abnormal shape|malposition|cleft|cyst"
+  },
+  "004": {
+    "title": "Recipient of a hematopoietic stem cell transplant",
+    "why": "SNOMED histories of a stem cell or bone marrow transplant, and aftercare following one. Graft-versus-host disease counts as it does in ICD-10-CM (D89.81-), where 24 months run from its start, a day by which the transplant had happened. While it lasts 1074 rules the vaccines out too.",
+    "icd10cm": [
+      "Z48.290",
+      "M31.11"
+    ],
+    "snomed_codes": [
+      "2631000119108",
+      "152621000119105",
+      "108631000119101",
+      "153351000119102",
+      "174251000112102",
+      "737300001"
+    ],
+    "snomed_roots": [
+      "234646005"
+    ]
+  },
+  "153": {
+    "title": "Leukocyte adhesion defect",
+    "why": "D71.1 is leukocyte adhesion deficiency.",
+    "icd10cm": [
+      "D71.1"
+    ],
+    "snomed_roots": []
+  },
+  "157": {
+    "title": "Solid organ transplantation",
+    "why": "SNOMED histories and states of a solid organ transplant; the map has only the procedure.",
+    "snomed_codes": [
+      "161665007",
+      "161666008",
+      "161672008",
+      "784266000",
+      "698367001",
+      "698362007",
+      "293711000119108",
+      "161671001"
+    ],
+    "snomed_roots": [
+      "737295003",
+      "737296002",
+      "737297006",
+      "739024006",
+      "739025007"
+    ],
+    "icd10cm": [
+      "J4A.0",
+      "J4A.8",
+      "J4A.9"
+    ]
+  },
+  "186": {
+    "title": "HIV Infection",
+    "why": "HIV detected. R75 (inconclusive) is not here: WHO wants BCG given to an infant of unknown HIV status.",
+    "snomed_codes": [
+      "165816005"
+    ],
+    "snomed_roots": [],
+    "icd10cm": [
+      "E88.14"
+    ]
+  },
+  "_mild": "complement|properdin|\\bfactor [BDHI]\\b|factor I anomaly|C3B|anaphylotoxin|decay accelerating|CD59|homologous restriction|alternative pathway|terminal component|mannan-|mannose-|tuftsin|immunoglobulin [ADEGM]\\d?\\b.*(deficiency|absence)|absence of immunoglobulin A|immunoglobulin (subclass|heavy chain|light chain) deficiency|(kappa|lambda) light chain|secretory piece|transient hypogamma|transient immunodeficiency of infancy|(specific|polysaccharide( [AC])?|protein|capsular .*|staphylococcal|alopecia) antibody deficiency|neutropeni|kostmann|shwachman|myelokathexis|chronic granulomatous|phagocyt|myeloperoxidase|lactoferrin|secondary granule|glucose-6|lipochrome|adenosine deaminase 2|polymorphonuclear neutrophil|localized juvenile periodontitis|neutrophil immunodeficiency|ficolin|MASP-2|mendelian susceptibility|interleukin-12 deficiency|CARD9|MyD88",
+  "_mild_not": "hemophagocyt|ch[eé]diak|leukocyte adhesion|phagocytic cell adhesion|CEBPE|hypogammaglobulinemia, |X-linked dyserythro|hyperimmunoglobulin M|combined immunodeficiency|AIDS|due to multiple myeloma",
+  "_drop": "neutrophilia|leukemoid|C1 esterase|interleukin 36|hypercatabolism|catabolism abnormality|hypergammaglobulinemia|(acquired|drug-induced|immune|isoimmune|autoimmune|benign|metabolic|toxic|febrile|maternal transfer|idiopathic|splenic|caused|induced) neutropeni|(acquired|transient neonatal|alloimmune neonatal|neonatal acquired|benign ethnic|chloramphenicol-induced) neutropenia|neutropenia (associated|due to and|of the small)|^neutropenic disorder$|agranulocytosis|abnormality of granulocytes|disorder of neutrophils|phagocytic cell number|^disorder of immunoglobulin$|immunoglobulin glycosylation|glutathione|gluthathione|Blau|Majeed|granulomatous inflammatory arthritis|sterile multifocal|pyogenic arthritis, pyoderma|periodic fever, infantile|autoinflammatory syndrome with|neonatal inflammatory skin|infantile inflammatory bowel disease with neuro|pseudoneutro",
+  "148": {
+    "title": "T-lymphocyte partial defects",
+    "why": "Retired SNOMED DiGeorge concept; current ones and D82.1 reach 148.",
+    "snomed_roots": [],
+    "snomed_codes": [
+      "190991007"
+    ]
+  },
+  "158": {
+    "title": "Immunosuppressive therapy",
+    "why": "SNOMED long-term use of an immunosuppressive drug, as ICD-10-CM Z79.52 and Z79.6-. Short or undated steroid treatment is not here: dose and length are not in the code.",
+    "snomed_roots": [],
+    "icd10cm": [
+      "Z79.61",
+      "T80.82XA"
+    ]
+  },
+  "159": {
+    "title": "Radiation therapy",
+    "why": "SNOMED radiotherapy given; the map has few of them.",
+    "snomed_roots": []
+  },
+  "168": {
+    "title": "Chemotherapy",
+    "why": "SNOMED chemotherapy given, and its toxic effects, as D70.1.",
+    "snomed_roots": []
+  },
+  "_lasting": {
+    "why": "Polio position paper 2022: 'Individuals with primary immunodeficiency disorders should not be vaccinated with OPV'. HIV and a primary immunodeficiency do not end, so an end date on the record (a closed problem-list entry) is ignored and noted for the clinician. Not transient hypogammaglobulinemia or transient immunodeficiency of infancy, nor anything acquired. Not an HIV antibody test alone either. A positive HIV test (165816005) lasts only when recorded at 18 months of age or later; before that the antibodies may be the mother's and go (the engine checks the age). An ICD-10-CM code that is the only one for a lifelong disease stays, though it takes in others that end: D80.1 (common variable agammaglobulinemia), D76.1 (familial hemophagocytic reticulosis), D80.8 (kappa light chain deficiency), D84.89 (natural killer cell deficiency). The chart cannot say which, and the note asks for a review. SNOMED has a code for each, so its general codes end.",
+    "observations": [
+      "145",
+      "147",
+      "148",
+      "149",
+      "150",
+      "151",
+      "152",
+      "153",
+      "186",
+      "1072",
+      "1076"
+    ],
+    "snomed_roots": [
+      "58606001"
+    ],
+    "icd10cm_prefixes_of_1074": [
+      "D81",
+      "D82",
+      "D83",
+      "D84.0",
+      "D84.1",
+      "D84.8",
+      "D89.82",
+      "E70.330",
+      "D80.0",
+      "D80.5",
+      "D76.1",
+      "D80.1",
+      "D80.8",
+      "D80.9"
+    ],
+    "exclude_display": "^(?!.*(immunodeficiency virus|immun(e |o)deficiency syndrome|AIDS)).*(transient|acquired|drug-induced|secondary (?!granule)|macrophage activation|due to (infection|monoclonal gammopathy|multiple myeloma|and following)|associated with malignant|antithyroid|radiation agran|DROP)|virus( \\d)? antibody detected",
+    "exclude_codes": [
+      "D80.2",
+      "D80.3",
+      "D80.4",
+      "D80.6",
+      "D80.7",
+      "D84.81",
+      "D84.82",
+      "D84.821",
+      "D84.822",
+      "763713000",
+      "129643009",
+      "234437005",
+      "29260007",
+      "190979003",
+      "234551007",
+      "234552000",
+      "234542004",
+      "12631000119106",
+      "234550008",
+      "234546001",
+      "234548000",
+      "234549008",
+      "190981001",
+      "234544003",
+      "234547005",
+      "840472009",
+      "234556002",
+      "234557006",
+      "234558001",
+      "234559009",
+      "234560004",
+      "234561000",
+      "234562007",
+      "234563002",
+      "190986006",
+      "190980000",
+      "234535004",
+      "1144933009",
+      "363265005"
+    ],
+    "icd10cm": [
+      "D84.0"
+    ],
+    "exclude_codes_why": "Conditions that can go. IgA, IgG subclass, IgM and specific antibody deficiency can resolve (PubMed 30269248, 31129864, 41229043, 41009569, 37933937, 39294904), and idiopathic CD4 lymphocytopenia normalized in 7 of 39 patients (18456875); abstracts read 2027-01-02. No report was found of IgE, IgD or cyclic neutropenia ending, so they last. A current record of any of them still counts.",
+    "snomed_also": [
+      "722281001",
+      "1003550007",
+      "702623002",
+      "24181002",
+      "768556005",
+      "763065008",
+      "778004006",
+      "234534000",
+      "1351647002",
+      "1351648007",
+      "1230295000",
+      "1259708007",
+      "91918005",
+      "116133005",
+      "267460002",
+      "36138009",
+      "363040003",
+      "721093000",
+      "48119005",
+      "1260334009",
+      "707276009",
+      "191008001",
+      "191018006",
+      "1373748007",
+      "1234831009",
+      "766753005",
+      "1184703009",
+      "1187148008",
+      "737307003",
+      "60743005",
+      "703523004",
+      "190995003",
+      "723555007",
+      "234533006",
+      "711481001",
+      "719156006",
+      "38824008",
+      "93297002",
+      "234619000",
+      "234620006"
+    ],
+    "snomed_also_why": "Inherited or congenital conditions outside SNOMED's primary immune deficiency tree, chosen by reading every immune, HIV and thymus concept the rule left out (2027-01-02)."
+  }
+}
