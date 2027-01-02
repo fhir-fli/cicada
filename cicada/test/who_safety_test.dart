@@ -1667,7 +1667,7 @@ void main() {
         ),
         'abatementDateTime': '2026-01-10',
       };
-      for (final own in ['003', '246', '1022', '1073', '1074', '1075']) {
+      for (final own in ['003', '146', '246', '1022', '1073', '1074', '1075']) {
         final r = child([pair(own, 'D83.9')]);
         expect(_status(r, 'MR'), SeriesStatus.contraindicated, reason: own);
         expect(_one(r, 'Polio').forecastCvxCodes, ['10'], reason: own);
@@ -1762,8 +1762,10 @@ void main() {
       final positive = {'valueCodeableConcept': coded(_snomed, '165816005')};
       for (final (born, status) in [
         ('2025-07-10', SeriesStatus.notComplete), // 2 months at the test
-        ('2024-03-11', SeriesStatus.notComplete), // one day under 18 months
-        ('2024-03-10', SeriesStatus.contraindicated), // 18 months
+        // The Observation ends 2026-01-10; the Condition is over that day,
+        // so its last day is the 9th.
+        ('2024-07-11', SeriesStatus.notComplete), // one day under 18 months
+        ('2024-07-09', SeriesStatus.contraindicated), // 18 months
         ('2012-07-10', SeriesStatus.contraindicated),
       ]) {
         for (final record in [
@@ -1790,7 +1792,7 @@ void main() {
     test('an own code that states the severity is not widened, and lasts '
         'with the chart code beside it', () {
       for (final (own, code) in [
-        ('146', 'D80.1'), ('146', 'D83.9'), ('149', 'D84.89'), //
+        ('146', 'D80.1'), ('146', 'D80.9'), ('149', 'D84.89'), //
         ('151', 'D84.89'), ('152', 'D84.89'),
       ]) {
         for (final ended in [false, true]) {
@@ -1917,7 +1919,9 @@ void main() {
         for (final mode in ForecastMode.values) {
           for (final more in [
             answer,
-            if (answer.isNotEmpty) {...answer, ...negativeFlag},
+            // Unknown with a negative result is a no (ninth review).
+            if (answer.isNotEmpty && !'$answer'.contains('UNK'))
+              {...answer, ...negativeFlag},
           ]) {
             expect(
               asserted(observation(_snomed, '86406008', more), mode: mode),
@@ -1962,6 +1966,283 @@ void main() {
         asserted(observation(_own, '171', {'valueBoolean': false})),
         contains('171'),
       );
+    });
+  });
+
+  // Found by the ninth outside review, 2027-01-02.
+  group('reviewed a ninth time', () {
+    final area = _condition(_own, '1012');
+    const flag =
+        'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation';
+    Map<String, dynamic> concept(
+      String? system,
+      String? code, [
+      String? display,
+    ]) => {
+      'coding': [
+        {'system': ?system, 'code': ?code, 'display': ?display},
+      ],
+    };
+    Set<String?> asserted(
+      String system,
+      String code,
+      Map<String, dynamic> more, {
+      ForecastMode mode = ForecastMode.cdc,
+    }) {
+      setForecastMode(mode);
+      return {
+        for (final o in evaluateForForecast(
+          Parameters.fromJson({
+            'resourceType': 'Parameters',
+            'parameter': [
+              {'name': 'assessmentDate', 'valueDate': '2026-04-20'},
+              {
+                'name': 'patient',
+                'resource': {
+                  'resourceType': 'Patient',
+                  'id': 'p',
+                  'birthDate': '1996-07-10',
+                  'gender': 'female',
+                },
+              },
+              {
+                'name': 'observation',
+                'resource': {
+                  'resourceType': 'Observation',
+                  'id': 'o',
+                  'status': 'final',
+                  'code': concept(system, code),
+                  'subject': {'reference': 'Patient/p'},
+                  'effectiveDateTime': '2026-02-10',
+                  ...more,
+                },
+              },
+            ],
+          }),
+          mode: mode,
+        ).patient.observations.observation!)
+          o.observationCode,
+      };
+    }
+
+    void expectPregnantAndHiv(
+      Map<String, dynamic> more, {
+      required bool holds,
+    }) {
+      for (final mode in ForecastMode.values) {
+        for (final (code, own) in [('77386006', '007'), ('86406008', '186')]) {
+          expect(
+            asserted(_snomed, code, more, mode: mode).contains(own),
+            holds,
+            reason: '$mode $code $more',
+          );
+        }
+      }
+    }
+
+    Map<String, dynamic> both(String own, String system, String code) => {
+      ..._condition(system, code, onset: '2026-02-01'),
+      'code': {
+        'coding': [
+          {'system': _own, 'code': own},
+          {'system': system, 'code': code},
+        ],
+      },
+    };
+
+    test('no own code makes a record less safe than its chart code alone', () {
+      const groups = ['MR', 'Rotavirus', 'BCG', 'Polio'];
+      for (final (system, code) in [
+        (_snomed, '31323000'), // severe combined immunodeficiency
+        (_snomed, '111584000'), // reticular dysgenesis
+        (_icd, 'D82.1'), (_icd, 'D83.9'), (_icd, 'D81.9'), (_icd, 'B20'), //
+      ]) {
+        ForecastResult on(Map<String, dynamic> record) =>
+            _who('2026-01-25', '2026-04-20', chart: [record, area]);
+        final alone = on(_condition(system, code, onset: '2026-02-01'));
+        for (final own in [
+          '145', '146', '147', '148', '149', //
+          '150', '151', '152', '153', '1076',
+        ]) {
+          final r = on(both(own, system, code));
+          for (final group in groups) {
+            if (_status(alone, group) == SeriesStatus.contraindicated) {
+              expect(
+                _status(r, group),
+                SeriesStatus.contraindicated,
+                reason: '$own beside $code, $group',
+              );
+            }
+          }
+          if (_one(alone, 'Polio').forecastCvxCodes.join() == '10') {
+            expect(_one(r, 'Polio').forecastCvxCodes, [
+              '10',
+            ], reason: '$own beside $code');
+          }
+        }
+      }
+    });
+
+    test('155 is not overruled by an AIDS code, but is by severe combined '
+        'immunodeficiency', () {
+      ForecastResult on(Map<String, dynamic> record) =>
+          _who('2025-07-10', '2026-04-20', chart: [record, area]);
+      for (final (system, code) in [(_snomed, '62479008'), (_icd, 'B20')]) {
+        expect(
+          _status(on(both('155', system, code)), 'MR'),
+          SeriesStatus.notComplete,
+          reason: code,
+        );
+      }
+      expect(
+        _status(on(both('155', _snomed, '31323000')), 'MR'),
+        SeriesStatus.contraindicated,
+      );
+    });
+
+    test('BCG is withheld for HIV called not severe, alone or with an AIDS '
+        'code', () {
+      // IIP Table 1.20 allows BCG on treatment, clinically well AND stable;
+      // 155 says only the last.
+      for (final record in [
+        _condition(_own, '155', onset: '2026-02-01'),
+        both('155', _snomed, '62479008'),
+      ]) {
+        final r = _who('2025-07-10', '2026-04-20', chart: [record, area]);
+        expect(_status(r, 'BCG'), SeriesStatus.contraindicated);
+        expect(_status(r, 'MR'), SeriesStatus.notComplete);
+      }
+    });
+
+    test('an interpretation of N is Normal, not no', () {
+      for (final more in <Map<String, dynamic>>[
+        {
+          'interpretation': [
+            {'text': 'N'},
+          ],
+        },
+        {
+          'interpretation': [concept(null, 'N')],
+        },
+        {
+          'interpretation': [concept(null, 'N', 'Normal')],
+        },
+        {
+          'interpretation': [concept(flag, 'N', 'N')],
+        },
+        {
+          'valueString': 'Pregnant 12 weeks',
+          'interpretation': [concept(null, 'N')],
+        },
+      ]) {
+        expectPregnantAndHiv(more, holds: true);
+      }
+    });
+
+    test('a value that says neither yes nor no leaves it to the flag', () {
+      for (final value in <Map<String, dynamic>>[
+        {'valueCodeableConcept': concept('http://local', 'X', 'Qual result')},
+        {'valueCodeableConcept': concept('http://loinc.org', 'LA4489-6')},
+        {
+          'valueCodeableConcept': {'text': 'Negative for antibodies'},
+        },
+        {'valueString': 'NEG (-)'},
+        {
+          'valueQuantity': {'value': 0.1},
+        },
+      ]) {
+        expectPregnantAndHiv(value, holds: true);
+        for (final negative in [
+          concept(flag, 'NEG'),
+          concept(null, 'NEG'),
+          {'text': 'Negative'},
+        ]) {
+          expectPregnantAndHiv({
+            ...value,
+            'interpretation': [negative],
+          }, holds: false);
+        }
+      }
+      expectPregnantAndHiv({
+        'valueCodeableConcept': {'text': 'None detected'},
+      }, holds: false);
+      expectPregnantAndHiv({'valueString': 'Not-detected'}, holds: false);
+    });
+
+    test('where the parts of a value disagree, the condition stands', () {
+      for (final value in <Map<String, dynamic>>[
+        {
+          'coding': [
+            {'system': _snomed, 'code': '10828004'},
+            {'code': 'N'},
+          ],
+        },
+        {
+          'coding': [
+            {'system': _snomed, 'code': '10828004'},
+          ],
+          'text': 'No',
+        },
+        {
+          'coding': [
+            {'code': 'N'},
+          ],
+          'text': 'Yes',
+        },
+      ]) {
+        expectPregnantAndHiv({'valueCodeableConcept': value}, holds: true);
+      }
+      expect(
+        asserted('http://loinc.org', '82810-3', {
+          'valueCodeableConcept': {
+            'coding': [
+              {'system': _snomed, 'code': '77386006'},
+              {'code': 'N'},
+            ],
+          },
+        }),
+        contains('007'),
+      );
+    });
+
+    test('the last day of a positive HIV record decides the 18 months', () {
+      for (final (born, onset, end, recorded, status) in [
+        // 2 months to 30 months of age: it stood past 18 months.
+        (
+          '2023-07-10',
+          '2023-09-10',
+          '2026-01-10',
+          null,
+          SeriesStatus.contraindicated,
+        ),
+        // Over at 16 months, entered at 18.
+        (
+          '2024-03-10',
+          null,
+          '2025-07-10',
+          '2025-10-01',
+          SeriesStatus.notComplete,
+        ),
+        // A year alone may be past 18 months.
+        ('2023-07-20', '2025', '2025', null, SeriesStatus.contraindicated),
+      ]) {
+        final record = {
+          ..._condition(_snomed, '165816005'),
+          'onsetDateTime': ?onset,
+          'recordedDate': ?recorded,
+          'abatementDateTime': end,
+          'clinicalStatus': concept(
+            'http://terminology.hl7.org/CodeSystem/condition-clinical',
+            'inactive',
+          ),
+        };
+        if (onset == null) record.remove('onsetDateTime');
+        expect(
+          _status(_who(born, '2026-04-20', chart: [record, area]), 'BCG'),
+          status,
+          reason: '$born $onset $end $recorded',
+        );
+      }
     });
   });
 }

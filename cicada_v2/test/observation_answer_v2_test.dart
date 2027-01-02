@@ -50,6 +50,13 @@ void main() {
     expect(_asserted('ST', '', flag: 'NEG'), isNot(contains('186')));
   });
 
+  test('a negative flag decides when the value says neither', () {
+    expect(_asserted('CE', '^See report'), contains('186'));
+    expect(_asserted('CE', '^See report', flag: 'NEG'), isNot(contains('186')));
+    expect(_asserted('CE', '^None detected'), isNot(contains('186')));
+    expect(_asserted('CE', '^See report', flag: 'N'), contains('186'));
+  });
+
   test('a yes counts, whatever the flag', () {
     for (final (type, value) in [
       ('CE', 'Y^Yes^HL70136'), ('ID', 'Y'), ('ST', 'Positive'), //

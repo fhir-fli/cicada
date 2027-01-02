@@ -150,12 +150,12 @@ row for each vaccine. WER is the Weekly Epidemiological Record, year;volume(issu
   each code of a record speaks only for itself. IgA, IgM, IgG subclass and specific
   antibody deficiency and idiopathic CD4 lymphocytopenia also end: they can resolve
   (PubMed 30269248, 31129864, 41009569, 41229043, 37933937, 39294904, 18456875). So does
-  a positive HIV test recorded before 18 months of age, which may be the mother's
-  antibodies. A current record of any of these still counts. An ICD-10-CM code that is
-  the only one for a lifelong disease does not end, though it also covers conditions
-  that do (D76.1, D80.1, D80.8, D84.89). An Observation answered no, negative or not
-  detected asserts nothing, in both modes. The mother's HIV infection (428571000124107)
-  is not the child's. Nothing else changes in CDC mode.
+  a positive HIV test whose record ended before 18 months of age, which may be the
+  mother's antibodies. A current record of any of these still counts. An ICD-10-CM code
+  that is the only one for a lifelong disease does not end, though it also covers
+  conditions that do (D76.1, D80.1, D80.8, D84.89). An Observation answered no, negative
+  or not detected asserts nothing, in both modes. The mother's HIV infection
+  (428571000124107) is not the child's. Nothing else changes in CDC mode.
 - A leukemia stated in remission with no date is over. An immunodeficiency,
   graft-versus-host disease or drug treatment stated resolved with no end date still
   counts: the waiting time after it cannot be worked out. Entering the date clears it.
@@ -188,8 +188,9 @@ row for each vaccine. WER is the Weekly Epidemiological Record, year;volume(issu
 - Rotavirus: IIP Table 1.16 says "but not HIV infection", and IIP Table 5.1 says
   do not vaccinate in symptomatic HIV infection or AIDS. We follow Table 5.1.
 - BCG in HIV: WHO allows it when the patient is on antiretroviral therapy,
-  clinically well and immunologically stable. No chart code says that, so any HIV
-  rules it out; the guidance text says when it may be given.
+  clinically well and immunologically stable. No chart code says all three, so any HIV
+  rules it out, 155 (not severely immunocompromised, which speaks only for the third)
+  included; the guidance text says when it may be given.
 - Pregnancy does not rule out yellow fever vaccine (a risk-benefit assessment).
 - Who must not have oral polio vaccine gets a 3-dose injected series: "should
   receive IPV alone" (WER 2022;97(25)), 3 doses from 6 weeks, 4 weeks apart, no
@@ -287,7 +288,7 @@ row for each vaccine. WER is the Weekly Epidemiological Record, year;volume(issu
 | Tetanus | CVX 110, 120, 130, 132, 146, 170 | 111 | WHO Immunization in practice (2025), Table 1.15 |
 | Tuberculosis | all | Adverse reaction to vaccine component (080) | WHO Immunization in practice (2025), Table 1.20 |
 | Tuberculosis | all | Pregnant (007); Pregnant (1023) | WHO position paper, WER 2018;93(8) |
-| Tuberculosis | all | Severe Combined Immunodeficiency [SCID] (013); B-lymphocyte [humoral] - Severe antibody deficiencies (145); B-lymphocyte [humoral] - Less severe antibody deficiencies (146); T-lymphocyte [cell-mediated and humoral] - Complete defects (147); T-lymphocyte [cell-mediated and humoral] - Partial defects (148); T-lymphocyte [cell-mediated and humoral] - interferon-gamma/Interleukin 12 axis deficiencies (149); T-lymphocyte [cell-mediated and humoral] - interferon-gamma or interferon-alpha deficiencies (150); Persistent complement, properdin, or factor B deficiency (151); Phagocytic function - Chronic granulomatous disease (152); Phagocytic function - Leukocyte adhesion defect, and myeloperoxidase deficiency (153); Recipient of a hematopoietic stem cell transplant (004); HIV/AIDS - severely immunocompromised (154); HIV Infection (186); Symptomatic HIV infection or AIDS (1072); Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer (1073); Immunodeficiency other than a mild antibody, complement or phagocyte defect (1074); Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis) (1076); Generalized malignant neoplasm (156); Cancer (198); Active treatment for solid tumors (189); Active treatment for hematologic malignancies (190); Solid organ transplantation (157); Immunosuppressive therapy (158); Radiation therapy (159); Chemotherapy (168); Iatrogenic Immunosuppression (216); Severe immunocompromise (246); Immunocompromised individual (1022) | WHO Immunization in practice (2025), Table 1.20; vaccinate if HIV infected, on antiretroviral therapy, clinically well and immunologically stable |
+| Tuberculosis | all | Severe Combined Immunodeficiency [SCID] (013); B-lymphocyte [humoral] - Severe antibody deficiencies (145); B-lymphocyte [humoral] - Less severe antibody deficiencies (146); T-lymphocyte [cell-mediated and humoral] - Complete defects (147); T-lymphocyte [cell-mediated and humoral] - Partial defects (148); T-lymphocyte [cell-mediated and humoral] - interferon-gamma/Interleukin 12 axis deficiencies (149); T-lymphocyte [cell-mediated and humoral] - interferon-gamma or interferon-alpha deficiencies (150); Persistent complement, properdin, or factor B deficiency (151); Phagocytic function - Chronic granulomatous disease (152); Phagocytic function - Leukocyte adhesion defect, and myeloperoxidase deficiency (153); Recipient of a hematopoietic stem cell transplant (004); HIV/AIDS - severely immunocompromised (154); HIV/AIDS - not severely immunocompromised (155); HIV Infection (186); Symptomatic HIV infection or AIDS (1072); Current leukemia, lymphoma, myeloma, other blood cancer or metastatic cancer (1073); Immunodeficiency other than a mild antibody, complement or phagocyte defect (1074); Primary immunodeficiency short of severe (mild antibody, complement, phagocyte, interferon-gamma axis) (1076); Generalized malignant neoplasm (156); Cancer (198); Active treatment for solid tumors (189); Active treatment for hematologic malignancies (190); Solid organ transplantation (157); Immunosuppressive therapy (158); Radiation therapy (159); Chemotherapy (168); Iatrogenic Immunosuppression (216); Severe immunocompromise (246); Immunocompromised individual (1022) | WHO Immunization in practice (2025), Table 1.20; vaccinate if HIV infected, on antiretroviral therapy, clinically well and immunologically stable |
 | Typhoid | all | Adverse reaction to vaccine component (080); Severe allergic reaction after previous dose of Typhoid (084) | WHO Immunization in practice (2025), Table 1.21 |
 | Typhoid | CVX 25, 91 | 003, 004, 007, 013, 035, 1022, 1023, 1072, 1073, 1074, 1076, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 156, 157, 158, 159, 168, 190, 216, 246 | WER 2026;101(32) |
 | Typhoid | CVX 190, 91 | 117, 118 | WHO position paper, WER 2026;101(32): carrier is tetanus toxoid, diphtheria toxoid or CRM197 by product, and CVX 190 does not say which: give a product with another carrier |

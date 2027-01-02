@@ -53,26 +53,59 @@ const Set<String> _whoLastingWhenDirect = {
   '154', '155', '186', '1072', '1076',
 };
 
-/// Own codes that state how severe the condition is, so a broader chart code
-/// in the same record adds nothing to what they rule out: 145 to 153, the
-/// parts of the immune system and their degree (146 "Less severe antibody
-/// deficiencies"), 155 HIV not severely immunocompromised, and 1076 a mild
-/// primary immunodeficiency. The chart code still says whether it ends.
+/// Own codes that state which part of the immune system fails and how badly:
+/// 145 to 153 (146 "Less severe antibody deficiencies"), 155 HIV not severely
+/// immunocompromised, and 1076 a mild primary immunodeficiency.
 const Set<String> _whoStatesSeverity = {
   '145', '146', '147', '148', '149', '150', '151', '152', '153', //
   '155', '1076',
 };
 
+/// ICD-10-CM codes so general that a mild defect is filed under them too:
+/// D80.1 nonfamilial hypogammaglobulinemia, D80.8 and D80.9 other and
+/// unspecified antibody deficiency, D84.8 and D84.89 other immunodeficiency.
+/// Beside a code of [_whoStatesSeverity] they add nothing.
+const Set<String> _whoGeneralCodes = {
+  'D80.1', 'D80.8', 'D80.9', 'D84.8', 'D84.89', //
+};
+
+/// What a lifelong chart [coding] adds beside the engine's own codes [own] in
+/// the same record, of the observations [asserted] it stands for: all of them,
+/// so that a record naming severe combined immunodeficiency and 145 or 146 is
+/// never read as less than the chart code alone. Two exceptions, where the own
+/// code is the more exact: a general code ([_whoGeneralCodes]) beside one that
+/// states the severity, and severe or symptomatic HIV (154, 1072) beside 155,
+/// which says the HIV is not severe (CDC's case 2024-UC-0013 sends 155 with
+/// SNOMED CT 62479008 AIDS).
+Iterable<String> _besideOwn(
+  Coding coding,
+  Set<String> own,
+  Iterable<String> asserted,
+) {
+  if (_whoGeneralCodes.contains(coding.code?.toString()) &&
+      own.any(_whoStatesSeverity.contains)) {
+    return const <String>[];
+  }
+  return own.contains('155')
+      ? asserted.where((o) => o != '154' && o != '1072')
+      : asserted;
+}
+
 /// SNOMED CT "HIV detected": a test, not a diagnosis.
 const String _hivDetected = '165816005';
 
-/// Whether a record dated [period] was made before the patient was 18 months
+/// Whether a record dated [period] was over before the patient was 18 months
 /// old, when a positive HIV antibody test may show the mother's antibodies.
 /// CDC's 2014 HIV surveillance case definition (MMWR 2014;63(RR-03), read
 /// 2027-01-02) has separate criteria for "Children Aged <18 Months", and a
 /// later negative antibody test undoes the diagnosis there.
+///
+/// The record's last day decides, read as its latest: a positive status that
+/// stood past 18 months is not the mother's, and one that ended before it was
+/// found before it, whenever it was entered. With no end, its first day.
 bool madeBefore18Months(Period? period, VaxDate birthdate) {
-  final on = VaxDate.tryFhir(period?.start) ?? VaxDate.tryFhir(period?.end);
+  final on =
+      VaxDate.tryFhirEnd(period?.end) ?? VaxDate.tryFhirEnd(period?.start);
   return on != null && on < birthdate.change('18 months');
 }
 
@@ -176,7 +209,7 @@ List<ObservationVerdict> conditionObservationVerdicts(
       : period;
   final direct = isDirectCdsiCode(condition.code);
   final infant = madeBefore18Months(
-    period.start == null && condition.recordedDate != null
+    period.start == null && period.end == null && condition.recordedDate != null
         ? Period(start: condition.recordedDate)
         : period,
     birthdate,
@@ -616,14 +649,19 @@ Set<(String, String)> resultsOfObservation(Observation observation) {
   };
 }
 
-/// Whether [observation] answers no: a value of false, a coded no, or the
-/// word; or, with no coded or yes/no value, a negative interpretation.
+/// Whether [observation] answers no.
 ///
 /// An Observation coded as a condition and answered no says the patient does
 /// not have it. Until 2027-01-02 the answer was not read, so "HIV infection:
-/// negative" counted as HIV in both modes. A value of unknown is not a no,
-/// and a yes is not undone by a negative flag beside it: where the two
-/// contradict, the condition stands.
+/// negative" counted as HIV in both modes.
+///
+/// The value is read first. A yes in any part of it (true, a code or word that
+/// says yes, or a code that itself names a condition) lets the condition
+/// stand, whatever else the record says: where a record contradicts itself,
+/// the condition is not dismissed. Otherwise a no in any part of it denies.
+/// A value that says neither (none at all, a number, "unknown", words not
+/// known here) leaves it to the interpretation, where only a negative result
+/// denies.
 ///
 /// CDSi 243 "Lack of laboratory confirmation of a previous Dengue infection"
 /// and 074 "Negative serological screening for varicella" are themselves
@@ -634,46 +672,103 @@ bool observationSaysNo(Observation observation) {
     observation.code.coding,
     results: resultsOfObservation(observation),
   ).any((o) => const {'074', '243'}.contains(o.observationCode));
-  final words = ofNegative ? _plainNo : _noWords;
-  bool word(String? text) =>
-      text != null &&
-      words.hasMatch(text.trim().replaceAll(RegExp(r'\s+'), ' '));
-  bool coded(Coding c) {
-    final code = c.code?.toString();
-    final system = _answerSystems[c.system?.toString()] ?? c.system?.toString();
-    return (_noAnswers[system]?.contains(code) ?? false) &&
-            (!ofNegative || _plainNoCodes.contains(code)) ||
-        // A code with no published system is read by its words.
-        word(c.display?.valueString) ||
-        system == null && word(code);
-  }
-
-  bool no(CodeableConcept? concept) =>
-      (concept?.coding ?? const <Coding>[]).any(coded) ||
-      word(concept?.text?.valueString);
 
   final value = observation.valueX;
-  if (value is FhirBoolean) return value.valueBoolean == false;
-  if (value is CodeableConcept) return no(value);
-  if (value is FhirString) {
-    if (word(value.valueString)) return true;
-    if (_yesWords.hasMatch(value.valueString?.trim() ?? '')) return false;
-  }
-  return (observation.interpretation ?? const <CodeableConcept>[]).any(no);
+  final said = switch (value) {
+    FhirBoolean() => {?value.valueBoolean},
+    FhirString() => {?_wordSays(value.valueString, ofNegative: ofNegative)},
+    CodeableConcept() => {
+      for (final c in value.coding ?? const <Coding>[])
+        ?_codingSays(c, ofNegative: ofNegative),
+      ?_wordSays(value.text?.valueString, ofNegative: ofNegative),
+    },
+    _ => const <bool>{},
+  };
+  if (said.isNotEmpty) return !said.contains(true);
+  if (ofNegative) return false;
+  return (observation.interpretation ?? const <CodeableConcept>[]).any(
+    (i) =>
+        (i.coding ?? const <Coding>[]).any(_isNegativeFlag) ||
+        _negativeWords.hasMatch(_plain(i.text?.valueString)),
+  );
 }
 
-/// A whole answer that says no, in words: "Not detected", never a sentence
-/// that holds one of them.
-final _noWords = RegExp(
-  '^(no|n|neg|negative|absent|false|not (detected|present|reactive|pregnant)'
-  r'|undetected|non[- ]?reactive)\.?$',
-  caseSensitive: false,
-);
+/// Whether one coding of an answer says yes (true), no (false) or neither.
+bool? _codingSays(Coding c, {required bool ofNegative}) {
+  final code = c.code?.toString();
+  final system = _answerSystems[c.system?.toString()] ?? c.system?.toString();
+  if (_yesAnswers[system]?.contains(code) ?? false) return true;
+  if (_noAnswers[system]?.contains(code) ?? false) {
+    return !ofNegative || _plainNoCodes.contains(code) ? false : null;
+  }
+  // The answer names the condition itself, as "Pregnancy" does for LOINC
+  // 82810-3 Pregnancy status.
+  if (_matchCodingsToObservations([c]).isNotEmpty) return true;
+  // Otherwise by its words, and by its code when it has no published system.
+  return _wordSays(c.display?.valueString, ofNegative: ofNegative) ??
+      (system == null ? _wordSays(code, ofNegative: ofNegative) : null);
+}
+
+/// Whether the whole of [text] says yes (true), no (false) or neither.
+bool? _wordSays(String? text, {required bool ofNegative}) {
+  final words = _plain(text);
+  if (_plainNo.hasMatch(words)) return false;
+  if (!ofNegative && _negativeWords.hasMatch(words)) return false;
+  return _yesWords.hasMatch(words) ? true : null;
+}
+
+/// Whether an interpretation coding says the result is negative. A bare "N"
+/// there is Normal (v3-ObservationInterpretation), never no.
+bool _isNegativeFlag(Coding c) {
+  final code = c.code?.toString();
+  final system = _answerSystems[c.system?.toString()] ?? c.system?.toString();
+  return (_noAnswers[system]?.contains(code) ?? false) ||
+      _negativeWords.hasMatch(_plain(c.display?.valueString)) ||
+      system == null &&
+          (const {'ND', 'NR'}.contains(code) ||
+              _negativeWords.hasMatch(_plain(code)));
+}
+
+/// [text] with its spaces and hyphens made single spaces.
+String _plain(String? text) =>
+    (text ?? '').trim().replaceAll(RegExp(r'[\s-]+'), ' ');
+
+/// Whole answers only: "Not detected", never a sentence that holds one.
 final _plainNo = RegExp(r'^(no|n|false)\.?$', caseSensitive: false);
-final _yesWords = RegExp(
-  r'^(yes|y|true|pos|positive|present|detected|reactive)\.?$',
+final _negativeWords = RegExp(
+  '^(neg|negative|absent|none|none detected|undetected|non ?reactive'
+  r'|not (detected|present|reactive|pregnant))\.?$',
   caseSensitive: false,
 );
+final _yesWords = RegExp(
+  r'^(yes|y|true|pos|positive|present|detected|reactive|pregnant)\.?$',
+  caseSensitive: false,
+);
+
+/// The published codes that answer yes, each display read 2027-01-02 on
+/// tx.fhir.org (SNOMED CT, LOINC).
+const Map<String, Set<String>> _yesAnswers = {
+  'http://snomed.info/sct': {
+    '10828004', // Positive
+    '260373001', // Detected
+    '11214006', // Reactive
+    '52101004', // Present
+    '410515003', // Known present
+    '410605003', // Confirmed present
+    '410592001', // Probably present
+    '373066001', // Yes
+  },
+  'http://loinc.org': {
+    'LA33-6', // Yes
+    'LA6576-8', // Positive
+    'LA11882-0', // Detected
+    'LA9633-4', // Present
+    'LA15255-5', // Reactive
+    'LA15173-0', // Pregnant
+  },
+  'http://terminology.hl7.org/CodeSystem/v2-0136': {'Y'},
+  'http://terminology.hl7.org/CodeSystem/v2-0532': {'Y'},
+};
 
 /// The codes of [_noAnswers] that say no and not "negative".
 const Set<String> _plainNoCodes = {'373067005', 'LA32-8', 'N'};
@@ -813,16 +908,19 @@ List<VaxObservation> _matchCodingsToObservations(
   // WHO mode: a lifelong chart code beside the engine's own code says what
   // the condition is, so its observations stand too. Until 2027-01-02 the own
   // code hid them, and an end date on the record brought live vaccines back.
-  // Not beside a code that states how severe it is ([_whoStatesSeverity]).
-  if (currentForecastMode == ForecastMode.who &&
-      direct.isNotEmpty &&
-      !direct.any(_whoStatesSeverity.contains)) {
+  // What it adds is limited by [_besideOwn].
+  if (currentForecastMode == ForecastMode.who && direct.isNotEmpty) {
+    final own = {...direct};
     for (final c in codings) {
       if (_isLasting(c)) {
         direct.addAll(
-          _matchCodingsToObservations([
+          _besideOwn(
             c,
-          ], results: results).map((o) => o.observationCode).nonNulls,
+            own,
+            _matchCodingsToObservations([
+              c,
+            ], results: results).map((o) => o.observationCode).nonNulls,
+          ),
         );
       }
     }

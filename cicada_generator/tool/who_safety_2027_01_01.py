@@ -242,7 +242,7 @@ G={ # antigen: [(codes, source)]
  'Mumps':[(MMR+['092'],IIP+'12')],
  'Rubella':[(MMR+['093'],IIP+'17'),(['031']+GIG,'WHO position paper, WER 2020;95(27)')],
  'Tuberculosis':[(['080'],IIP+'20'),(['007'],'WHO position paper, WER 2018;93(8)'),
-   (['013']+PID+['004','154','186','1072','1073','1074','1076','156','198','189','190','157','158','159','168','216','246'],IIP+'20; vaccinate if HIV infected, on antiretroviral therapy, clinically well and immunologically stable')],
+   (['013']+PID+['004','154','155','186','1072','1073','1074','1076','156','198','189','190','157','158','159','168','216','246'],IIP+'20; vaccinate if HIV infected, on antiretroviral therapy, clinically well and immunologically stable')],
  'Rotavirus':[(['080','083','028']+[c for c in SEV if c not in('145','150','153','158')],IIP+'16 and Table 5.1')],
  'Yellow Fever':[(['080','099','101','102','105','146','149','151','152','1075','1076']+SEV,IIP+'22 and Table 5.1; WER 2013;88(27)')],
  'HPV':[(['080','090'],IIP+'5'),(['007'],'WHO position paper, WER 2022;97(50)')],

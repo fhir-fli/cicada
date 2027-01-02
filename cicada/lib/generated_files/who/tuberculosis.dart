@@ -186,6 +186,17 @@ final AntigenSupportingData whoTuberculosis = AntigenSupportingData.fromJson({
               'and immunologically stable',
         },
         {
+          'observationCode': '155',
+          'observationTitle': 'HIV/AIDS - not severely immunocompromised',
+          'contraindicationText':
+              'Do not vaccinate if the patient has: HIV/AIDS - not '
+              'severely immunocompromised.',
+          'contraindicationGuidance':
+              'WHO Immunization in practice (2025), Table 1.20; vaccinate '
+              'if HIV infected, on antiretroviral therapy, clinically well '
+              'and immunologically stable',
+        },
+        {
           'observationCode': '186',
           'observationTitle': 'HIV Infection',
           'contraindicationText':
