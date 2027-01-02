@@ -980,7 +980,7 @@ series of any antigen.
   interpretation of N is Normal, and for 074 and 243 (negative
   findings themselves) only a plain no denies. Words in a display or in text are read by
   `_wordSays` and `_codingSays`: text that opens with "yes" is a yes whatever comment
-  follows, unless the whole comment ends or denies it ("Yes, delivered 2026-03-01" is neither).
+  follows, unless the whole comment denies it ("Yes, no longer pregnant" is neither; "Yes, delivered" is a yes).
   Do not add comment words that take a yes back: each one tried lost real pregnancies.
 - WHO mode: a record with the engine's own code and a chart code is read as two records
   (`recordParts`, 2027-01-02), so the own code neither hides the chart code nor lifts its

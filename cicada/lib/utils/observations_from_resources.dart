@@ -859,15 +859,20 @@ bool? _codingSays(Coding c, {required bool ofNegative}) {
   // A code of no whose words say yes ("NEG", "HIV positive") or that there is
   // no answer ("NO", "Not obtained") is neither, unless they say no first:
   // "Negative, confirmation pending" is a no. A code of yes stands, except
-  // over words that say it has ended ("Yes, delivered").
-  final noAnswer = _noAnswerGiven.firstMatch(display);
+  // over words that deny it ("Yes, no longer pregnant").
+  final noAnswer =
+      _noResult.firstMatch(
+        // "No - negative test" is a no with a comment, not "no test".
+        _plain(c.display?.valueString?.replaceAll(RegExp(r'\s-\s'), ', ')),
+      ) ??
+      _noAnswerGiven.firstMatch(display);
   final contradicted = switch (byCode) {
     false =>
       noAnswer != null &&
               !_negation.hasMatch(display.substring(0, noAnswer.start)) &&
               !_deniesAfter.hasMatch(display.substring(noAnswer.end)) ||
           _yesInside.hasMatch(display) && !_negation.hasMatch(display),
-    true => _yesButOver.hasMatch(display),
+    true => _yesButDenied.hasMatch(display),
     null => false,
   };
   return contradicted ? null : byCode;
@@ -879,9 +884,9 @@ bool? _wordSays(String? text, {required bool ofNegative}) {
   if (_plainNo.hasMatch(words)) return false;
   if (!ofNegative && _negativeWords.hasMatch(words)) return false;
   return _yesWords.hasMatch(words) ||
-          _opensWithYes.hasMatch(words) && !_yesButOver.hasMatch(words) ||
+          _opensWithYes.hasMatch(words) && !_yesButDenied.hasMatch(words) ||
           _saysPregnant.hasMatch(words) ||
-          _saysPositive.hasMatch(words) && !_negation.hasMatch(words)
+          _saysPositive.hasMatch(words)
       ? true
       : null;
 }
@@ -915,18 +920,27 @@ final _negativeWords = RegExp(
 final _yesInside = RegExp(r'\b(yes|positive)\b', caseSensitive: false);
 final _negation = RegExp(
   r'\b(no|non|not|never|false|neg|negative|without|denie[sd]|absent|none'
-  r'|undetected|nonreactive)\b',
+  r'|undetected|nonreactive|uninfected|seronegative)\b',
   caseSensitive: false,
 );
 
 /// Words that say there is no answer: "Not obtained", "Pregnancy status
 /// unknown".
 final _noAnswerGiven = RegExp(
-  r'\b(no (results?|information|data|answer|response|sample|(\w+ )?test)'
-  ' (available|provided|given|recorded|received|on file)'
-  '|unknown|pending|awaiting|declined|refused|indeterminate|inconclusive'
+  r'\b(unknown|pending|awaiting|declined|refused|indeterminate|inconclusive'
   '|cancell?ed|not (known|done|obtained|performed|tested|asked|available'
   r'|recorded|applicable|determined|collected|reported|assessed))\b',
+  caseSensitive: false,
+);
+
+/// "No test performed", "No results found" and "No HIV test on file, status
+/// unknown": the whole display, so that "No test evidence of HIV" stays a no.
+final _noResult = RegExp(
+  r'^no ((?!positive|negative)\w+ )?'
+  '(test results?|results?|information|data|answer|response|sample|test)'
+  '( (found|yet|done|performed|available|provided|given|recorded|reported'
+  '|received|obtained|on file|on record))*'
+  r'(\W*|\W.*\b(unknown|pending|not \w+)\W*)$',
   caseSensitive: false,
 );
 
@@ -948,24 +962,22 @@ final _yesWords = RegExp(
 );
 
 /// Text that opens with "yes" is a yes whatever comment follows ("Yes, unknown
-/// EDD"), as version 2 sends it when the answer names no coding system. Only
-/// an ending or a denial that is the whole comment, but for a date, takes it
-/// back: "Yes, delivered 2026-03-01". Read more of the comment than that and
-/// "Yes, previous C-section" stops being a pregnancy.
+/// EDD"), as version 2 sends it when the answer names no coding system. Only a
+/// denial that is the whole comment takes it back: "Yes, no longer pregnant".
+/// A delivery or a loss does not: "Yes, miscarriage 2019" is a history, and
+/// telling it from an ending would be a guess.
 final _opensWithYes = RegExp(r'^(pregnant\W+)?yes\b', caseSensitive: false);
-final _yesButOver = RegExp(
-  r'^yes\W+(but )?(delivered|miscarried|miscarriage|terminated|post ?partum'
-  '|negative|no|no longer( pregnant)?|not (anymore|any more)'
-  '|not (currently |now )?pregnant)'
-  r'(\W|\d|\b(on|in|at|by|st|nd|rd|th|ago|last|days?|weeks?|months?|years?'
-  '|jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?'
-  r'|sep(t|tember)?|oct(ober)?|nov(ember)?|dec(ember)?)\b)*$',
+final _yesButDenied = RegExp(
+  r'^yes\W+(but )?(negative|no|no longer( pregnant)?|not (anymore|any more)'
+  r'|not (currently |now )?pregnant)\W*$',
   caseSensitive: false,
 );
 
-/// "HIV positive" and "Positive, on ART".
+/// "HIV positive" and "Positive, on ART": the test the question asks for. Not
+/// "O positive", "GBS positive" or "Mother HIV positive".
 final _saysPositive = RegExp(
-  r'^positive\b|\bpositive\.?$',
+  '^((hiv|hcg|pregnancy|urine|serum|blood|test|result|screen|antibody|ab|1|2)'
+  r'\W+)*positive(\W*$|,(?!.*\bnegative\b))',
   caseSensitive: false,
 );
 

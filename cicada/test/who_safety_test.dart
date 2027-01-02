@@ -3214,7 +3214,7 @@ void main() {
 
     const question = ('http://loinc.org', '82810-3');
 
-    test('free text that opens with a yes is one, unless it has ended', () {
+    test('free text that opens with a yes is one, unless it is denied', () {
       for (final mode in ForecastMode.values) {
         for (final (text, pregnant) in [
           ('Yes, no complications', true),
@@ -3226,9 +3226,22 @@ void main() {
           ('Pregnant, no complications', true),
           ('Patient is pregnant', true),
           ('Currently pregnant, 12 weeks', true),
-          ('Yes, delivered 2026-03-01', false),
-          ('Yes, miscarried 2026-02-01', false),
-          ('Yes, postpartum', false),
+          // Eighteenth review: a delivery or a loss after a yes may be history
+          // ("Yes, miscarriage 2019"), so the yes stands.
+          ('Yes, miscarriage 2019', true),
+          ('Yes, miscarriage 2 years ago', true),
+          ('Yes, terminated 2015', true),
+          ('Positive, no complications', true),
+          ('hCG positive, EDD not known', true),
+          ('Pregnancy test positive', true),
+          ('O positive', false),
+          ('Rh positive', false),
+          ('GBS positive', false),
+          ('Partner positive', false),
+          ('Positive for chlamydia', false),
+          ('Yes, delivered 2026-03-01', true),
+          ('Yes, miscarried 2026-02-01', true),
+          ('Yes, postpartum', true),
           // Sixteenth review: a comment does not take a yes back, and someone
           // breastfeeding can be pregnant.
           ('Yes, breastfeeding', true),
@@ -3263,10 +3276,10 @@ void main() {
           ('Pregnant, no', false),
           ('Pregnant partner', false),
           // Seventeenth review.
-          ('Yes, delivered on 2026-03-01', false),
-          ('Yes, delivered March 2026', false),
-          ('Yes, terminated 2026-02-20', false),
-          ('Yes, miscarriage 2026-02-20', false),
+          ('Yes, delivered on 2026-03-01', true),
+          ('Yes, delivered March 2026', true),
+          ('Yes, terminated 2026-02-20', true),
+          ('Yes, miscarriage 2026-02-20', true),
           ('Yes, no longer pregnant', false),
           ('Yes, not anymore', false),
           ('Yes, no', false),
@@ -3322,6 +3335,12 @@ void main() {
         ('Yes, not ready to quit', true),
         ('Yes, stopped then restarted', true),
         ('Yes, previous attempts to quit', true),
+        ("Yes, hasn't quit", true), ('Yes, never quit', true), //
+        ('Yes, has not yet quit', true), ('Yes, cannot quit', true), //
+        ('Yes, quit attempt 2025', true),
+        ('Yes, previously 2 ppd, now 1 ppd', true),
+        ('Yes, quit 2019, has not restarted', false),
+        ('Yes, was able to quit 2019', false),
       ]) {
         expect(
           observed(
@@ -3357,6 +3376,16 @@ void main() {
           ('NO', 'No - declined test', false),
           ('NO', 'No pregnancy test done, tubal ligation', false),
           ('NEG', 'No test evidence of HIV', false),
+          ('NO', 'No test performed', true),
+          ('NO', 'No pregnancy test done', true),
+          ('NO', 'No HIV test results available', true),
+          ('NO', 'No results found', true),
+          ('NO', 'No results', true),
+          ('NO', 'No data', true),
+          ('NO', 'No sample', true),
+          ('NO', 'No information, test not done', true),
+          ('NO', 'No data to suggest infection', false),
+          ('NO', 'No positive test', false),
           ('NEG', 'Pending, prior negative', true),
           ('NEG', 'No result available, pending', true),
           ('NEG', 'No HIV test on file, status unknown', true),
@@ -3388,7 +3417,7 @@ void main() {
       }
     });
 
-    test('an occupation answered yes stands, whatever was before it', () {
+    test('an occupation answered yes stands, unless it is over', () {
       expect(
         observed(
           ForecastMode.cdc,
@@ -3397,6 +3426,14 @@ void main() {
         ),
         contains('055'),
       );
+      expect(
+        observed(
+          ForecastMode.cdc,
+          [('http://loinc.org', '11341-5'), (_snomed, '223366009')],
+          {'valueString': 'Yes, former nurse'},
+        ),
+        isNot(contains('055')),
+      );
     });
 
     test('words that say positive beat a negative flag', () {
@@ -3404,6 +3441,8 @@ void main() {
         for (final (text, hiv) in [
           ('HIV positive', true), ('Positive, on ART', true), //
           ('Not positive', false), ('False positive', false), //
+          ('Uninfected, mother HIV positive', false), //
+          ('Mother HIV positive', false), //
         ]) {
           expect(
             observed(
